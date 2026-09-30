@@ -4,10 +4,12 @@ Actualizado: 2026-09-30 · cuenta A
 
 ## Ahora
 
-- En curso: bloque A del piloto. Hechas: S00 (base), A01, A02.
-- A medio hacer: nada.
+- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03.
+- A medio hacer: A04, exploración en `referencias/alex-hormozi-21flGkcZO3A/analisis/_exploracion/`:
+  - `vista_cada10s.png` (1 cuadro cada 10 s): talking head sentado, fondo azul oscuro, 2 ángulos de cámara; gráficos a pantalla completa sobre azul marino (diagramas, mapas, tortas, tuits) en blanco, amarillo y morado; paneles laterales con capturas; textos clave abajo al centro (línea chica blanca + línea grande amarilla en mayúsculas); tarjetas de título.
+  - PySceneDetect: `detect-adaptive` → 59 planos (10,5 s promedio, 112 s de proceso); `detect-content --threshold 15 --min-scene-len 6` → 81 planos (7,7 s promedio). Falta comprobar mirando cuadros si hay jump cuts que ninguno detecta y cuáles son zooms animados.
 - Siguiente acción:
-  1. A03 transcripción de la referencia (instalar WhisperX en el venv), después A04 visual.
+  1. A04 visual. Exploración hecha (ver "A medio hacer").
 
 ## Caso piloto (A-012)
 
@@ -29,7 +31,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | S00 | Herramientas → `_sistema/herramientas/`: base (Python + venv, FFmpeg, yt-dlp) y, a medida que cada etapa lo necesite, lo demás (WhisperX, PySceneDetect, OpenCV, Remotion, HyperFrames; de remedios lo útil, A-009) | §2, §49 | documentada |
 | A01 | Ingesta de la referencia → `referencias/<id>/` | §4 (pasos 1-2); C-2 | documentada |
 | A02 | Análisis técnico de la referencia | §5 (3-4); C-1 | documentada |
-| A03 | Transcripción de la referencia con tiempo por palabra (A-014) | §8 (paso 21); C-7 | plan |
+| A03 | Transcripción de la referencia con tiempo por palabra (A-014) | §8 (paso 21); C-7 | documentada |
 | A04 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | plan |
 | A05 | Reverse engineering del audio | §7 (17-20) | plan |
 | A06 | Análisis narrativo | §8 (22-23); C-3 | plan |
