@@ -8,6 +8,8 @@ Actualizado: 2026-09-30 · cuenta A
 - A medio hacer: A04, exploración en `referencias/alex-hormozi-21flGkcZO3A/analisis/_exploracion/`:
   - `vista_cada10s.png` (1 cuadro cada 10 s): talking head sentado, fondo azul oscuro, 2 ángulos de cámara; gráficos a pantalla completa sobre azul marino (diagramas, mapas, tortas, tuits) en blanco, amarillo y morado; paneles laterales con capturas; textos clave abajo al centro (línea chica blanca + línea grande amarilla en mayúsculas); tarjetas de título.
   - PySceneDetect: `detect-adaptive` → 59 planos (10,5 s promedio, 112 s de proceso); `detect-content --threshold 15 --min-scene-len 6` → 81 planos (7,7 s promedio). Falta comprobar mirando cuadros si hay jump cuts que ninguno detecta y cuáles son zooms animados.
+  - FFmpeg `scdet` (320 px de ancho, 90 s en 2 s): en 0-90 s hay ~22 picos de puntaje ≥ 4 (un cambio visual cada ~4 s, contra 10,5 s de PySceneDetect: PySceneDetect se pierde cambios). Los picos altos (12-41) son cortes o entradas de gráficos; los racimos de 4-9 seguidos (ej. 16,5-19,9 s) son animaciones; los tramos con puntaje 0,000 exacto (ej. 28,5-31,2 s) son gráficos quietos a pantalla completa. Decisión: A04 detecta eventos con `scdet`, no con PySceneDetect → slice S-003 `eventos.py` (eventos + tramos quietos + hojas antes/después).
+  - OJO tokens: `metadata=print` de `scdet` imprime TODOS los cuadros; nunca volcarlo a la salida (costó ~40 mil tokens). Siempre a archivo y resumir.
 - Siguiente acción:
   1. A04 visual. Exploración hecha (ver "A medio hacer").
 

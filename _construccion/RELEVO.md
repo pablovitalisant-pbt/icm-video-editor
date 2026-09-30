@@ -50,7 +50,7 @@ Recién entonces se sigue.
 - Para mirar un video: hojas de contacto (muchos cuadros en una imagen), no cuadros sueltos.
 - El código lo escribe `claude-deep`: no pases código largo por tu contexto. Lee el resultado del slice (stat del diff y salida de tests).
 - ESTADO.md se mantiene corto; lo detallado va al CONTEXT.md de cada etapa.
-- Nunca listar recursivo ni volcar a la salida carpetas con `.venv` o `node_modules`, ni logs de descarga (miles de líneas de progreso): filtrar antes (medido: un listado recursivo de `_sistema/herramientas` con `.venv` gastó ~10 mil tokens).
+- Nunca volcar a la salida datos por cuadro (FFmpeg `metadata=print`, csv de cuadros), listados recursivos con `.venv`/`node_modules` ni logs de descarga: siempre a archivo, y a la salida solo un resumen (conteos, picos, primeras líneas). Medido: un listado con `.venv` gastó ~10 mil tokens y un `scdet` por cuadro ~40 mil.
 
 ## 6. Entorno (verificado el 2026-09-30)
 
