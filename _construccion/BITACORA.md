@@ -8,3 +8,4 @@ Una línea por sesión, la más nueva abajo: `AAAA-MM-DD · cuenta A|B · qué q
 - 2026-09-30 · cuenta A · A04 cerrada: 70 eventos clasificados, 5 secuencias cuadro a cuadro, reference-visual.json. · Siguiente: A05 audio.
 - 2026-09-30 · cuenta A · S-005 (suaves.py, A04 sin código propio del agente); A05 cerrada: Demucs, S-006 sfx.py, S-007 voz.py, reference-audio.json. · Siguiente: A06 narrativo.
 - 2026-09-30 · cuenta A · A06 cerrada: 16 secciones, S-008/S-009 narrativa.py, reference-narrative.json. Bloque de análisis de la referencia completo (A01-A06). · Siguiente: A07 estilo + marca + perfil reel.
+- 2026-09-30 · cuenta A · A-015 (copy por video); A07: marca desde la web (navegador), perfil reel con zonas seguras, EDITING_STYLE.md de 20 secciones. · Siguiente: parada de Pablo (aprobar estilo) y A08.

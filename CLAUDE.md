@@ -20,7 +20,9 @@ Edita videos profesionales, en formato Reel o largo (A-013), con un estilo del r
 | Estado de la construcción y siguiente acción | `_construccion/ESTADO.md` |
 | Fuentes del diseño (flujo v1 y v2, conversación, Shortify, ejemplo) | `_construccion/fuentes/` — solo las secciones que indica ESTADO.md |
 | Etapas terminadas | `etapas/<ID>_<nombre>/CONTEXT.md` (existen solo las documentadas) |
-| Herramientas | `_sistema/herramientas/CONTEXT.md` (cuando exista) |
+| Herramientas | `_sistema/herramientas/CONTEXT.md` |
+| Perfiles de formato (reel, largo) | `_sistema/formatos/<formato>.md` |
+| Estilos (repositorio, A-011) | `estilos/<slug>/` (estilo.md, EDITING_STYLE.md, marca/) |
 
 ## Rutas del agente editor
 
@@ -28,6 +30,6 @@ Se llena a medida que cada etapa queda documentada (A-005, A-007). Una etapa que
 
 | Si Pablo pide | Ir a |
 |---|---|
-| crear un estilo nuevo (nombre + referencia + marca) | `etapas/A01_ingesta-referencia/CONTEXT.md`; después, en orden: `etapas/A02_analisis-tecnico/CONTEXT.md`, `etapas/A03_transcripcion-referencia/CONTEXT.md`, `etapas/A04_visual/CONTEXT.md`, `etapas/A05_audio/CONTEXT.md`, `etapas/A06_narrativa/CONTEXT.md` |
+| crear un estilo nuevo (nombre + referencia + marca) | `etapas/A01_ingesta-referencia/CONTEXT.md`; después, en orden: `etapas/A02_analisis-tecnico/CONTEXT.md`, `etapas/A03_transcripcion-referencia/CONTEXT.md`, `etapas/A04_visual/CONTEXT.md`, `etapas/A05_audio/CONTEXT.md`, `etapas/A06_narrativa/CONTEXT.md`, `etapas/A07_estilo/CONTEXT.md` |
 | seguir un estilo a medias | ver qué salidas ya existen en `referencias/<id>/` y `estilos/<slug>/` (cada CONTEXT.md dice las suyas) y seguir con la primera etapa sin salida |
 | editar un video | todavía no se puede: el bloque B no está construido |

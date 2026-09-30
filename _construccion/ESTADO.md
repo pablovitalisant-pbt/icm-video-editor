@@ -4,10 +4,11 @@ Actualizado: 2026-09-30 · cuenta A
 
 ## Ahora
 
-- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06.
+- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06, A07.
 - A medio hacer: nada.
+- Esperando a Pablo: aprobar o corregir el estilo (parada de A07): `estilos/servicios-digitales-pbt/EDITING_STYLE.md` y `marca/marca.json`.
 - Siguiente acción:
-  1. A07 `EDITING_STYLE.md` del estilo "Servicios Digitales PBT" + marca (sacar colores, tipografías y logo de https://www.serviciosdigitalespbt.site/) + perfil `_sistema/formatos/reel.md`. Traduce lo medido en A04-A06 (16:9, largo) a reglas para Reel 9:16. De A06 toma solo el tratamiento por función narrativa, no la estructura (A-015).
+  1. A08 Style System (tokens de marca + componentes Remotion de frase clave, contador, gráfico, panel, rótulo de enlace) y `GRAPHICS_GUIDE.md`. Instalar Remotion (S00). Si Pablo corrige el estilo, se corrige antes.
 
 ## Caso piloto (A-012)
 
@@ -33,7 +34,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | A04 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | documentada |
 | A05 | Reverse engineering del audio | §7 (17-20) | documentada |
 | A06 | Análisis narrativo | §8 (22-23); C-3 | documentada |
-| A07 | `EDITING_STYLE.md` + marca del dueño → `estilos/<slug>/`; perfil `_sistema/formatos/reel.md` (A-013) | §9 (24), §32; C-4; ejemplo 1 y 5 | plan |
+| A07 | `EDITING_STYLE.md` + marca del dueño → `estilos/<slug>/`; perfil `_sistema/formatos/reel.md` (A-013) | §9 (24), §32; C-4; ejemplo 1 y 5 | documentada |
 | A08 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | plan |
 | B01 | Ingesta del raw + elegir estilo y formato → `videos/<id>/` (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | plan |
 | B02 | Transcripción del raw | §11 (27-28); C-7 | plan |

@@ -1,0 +1,24 @@
+{
+ "dueño": "Servicios Digitales PBT",
+ "fuente": "https://www.serviciosdigitalespbt.site/ (estilos calculados en el navegador, 2026-09-30)",
+ "colores": {
+  "acento_principal": {"hex": "#F26522", "en_la_web": "color de énfasis de títulos y fondo de botones", "reemplaza_en_referencia": "#F8FF30 amarillo (frases clave, títulos)"},
+  "fondo_oscuro": {"hex": "#111111", "en_la_web": "secciones oscuras", "reemplaza_en_referencia": "#131627 azul marino (fondo de gráficos)"},
+  "fondo_claro": {"hex": "#F9F9F9", "en_la_web": "fondo de la página", "reemplaza_en_referencia": "blanco de los gráficos tipo documento"},
+  "texto_sobre_oscuro": {"hex": "#FFFFFF", "en_la_web": "texto sobre naranja y secciones oscuras"},
+  "texto_sobre_claro": {"hex": "#1A1C1C", "en_la_web": "títulos"},
+  "texto_secundario": {"hex": "#594138", "en_la_web": "texto de párrafos (marrón)"},
+  "acento_secundario": {"hex": "#E1BFB3", "en_la_web": "bordes y marcos (beige rosado)", "reemplaza_en_referencia": "#6604EF morado (círculos, íconos, mapas)"},
+  "linea": {"hex": "#8D7166", "en_la_web": "bordes finos"},
+  "positivo": {"hex": "#25D366", "en_la_web": "botón de WhatsApp", "reemplaza_en_referencia": "verde (flecha arriba)"},
+  "negativo": {"hex": "#D7263D", "en_la_web": "no existe en la web: elegido por Claude para la X y la flecha abajo (A-008)", "reemplaza_en_referencia": "rojo (X, flecha abajo)"}
+ },
+ "tipografias": {
+  "titulos": {"familia": "Archivo Narrow", "pesos": [600, 700], "origen": "Google Fonts (la web la usa en h1/h2, 700)", "uso_en_video": "línea grande de la frase clave, contadores, títulos de gráficos: 700, MAYÚSCULAS"},
+  "texto": {"familia": "Hanken Grotesk", "pesos": [400, 700], "origen": "Google Fonts (la web la usa en el cuerpo)", "uso_en_video": "línea chica de la frase clave (400, tipo oración), textos de diagramas y listas (400/700), rótulo de enlace (700, MAYÚSCULAS, espaciado 1,4 px a 14 px = 0,1 em)"},
+  "iconos": {"familia": "Material Symbols Outlined", "origen": "Google Fonts (la web la usa)", "uso_en_video": "íconos de línea de los diagramas"}
+ },
+ "boton_web": {"fondo": "#F26522", "texto": "#FFFFFF, Hanken Grotesk 700, MAYÚSCULAS, espaciado 0,1 em", "radio": "4 px", "uso_en_video": "modelo del rótulo de enlace (CTA)"},
+ "logos": {"sobre_claro": "logo-pbt.png (864x258)", "sobre_oscuro": "logo-pbt-white.png (864x258)", "foto_dueño": "yo.png (938x938, para tarjeta de título o círculo con foto)"},
+ "tono_visual_web": "limpio y claro: fondo casi blanco, títulos casi negros, una línea de énfasis en naranja, botones naranjas con texto blanco"
+}
