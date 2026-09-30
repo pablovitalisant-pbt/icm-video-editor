@@ -5,7 +5,11 @@ Actualizado: 2026-09-30 · cuenta A
 ## Ahora
 
 - En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04.
-- A medio hacer: nada.
+- A medio hacer: A05. Medido en la exploración (2026-09-30):
+  - Voz (vocals.wav de Demucs): −16,7 LUFS, rango 3,5 LU (muy comprimida), pico −0,1 dBTP. Resto (no_vocals.wav): −43,5 LUFS.
+  - Fondo: el resto está a −55,5 dBFS en las pausas y −51,5 con voz; la voz a −19,9 dBFS: ~35 dB por encima. En el espectrograma el resto es una cama grave (20-200 Hz) sin contenido armónico visible: no hay música audible (o está ~35 dB bajo la voz).
+  - Efectos: con picos > 24 dB sobre la mediana salen 18 sonidos: golpes graves en los cambios del gancho (3,75 caída/boom, 8,25, 10,75, 13,8, 20,0 s), uno en la transición de luz (38,85 s), agudos al cambiar de bloque (140,95, 359,15 s), el final (620,65 s) y foley real de libros (230-232 s). En el espectrograma de 0-30 s también se ven tics agudos mientras corre el contador (5,6-6,6 s) y pings tonales (~2,75 y ~9,4 s). Después de ~40 s casi no hay efectos.
+  - Slices lanzados: S-006 `sfx.py` (candidatos + espectrogramas para clasificar) y S-007 `voz.py` (medidas de voz y fondo).
 - Siguiente acción:
   1. A05 reverse engineering del audio (voz, música, efectos, sincronía). Hecho: Demucs separó la referencia en `analisis/audio/demucs/htdemucs/reference/` (vocals.wav, no_vocals.wav).
 
