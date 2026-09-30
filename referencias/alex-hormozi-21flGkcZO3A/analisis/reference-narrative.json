@@ -1,0 +1,305 @@
+{
+ "referencia": "alex-hormozi-21flGkcZO3A",
+ "fecha": "2026-09-30",
+ "fuentes": {
+  "secciones": "narrativa/secciones.json",
+  "densidad": "narrativa/densidad.json (narrativa.py)"
+ },
+ "regla": "no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)",
+ "estructura": [
+  {
+   "nombre": "gancho",
+   "funcion": "HOOK",
+   "inicio_s": 0.0,
+   "fin_s": 4.4,
+   "que_hace": "pregunta directa al espectador + giro que contradice lo esperado, en 2 oraciones (4,4 s)",
+   "s_por_cambio": 0.88,
+   "palabras_por_plano": 3.8,
+   "efectos": 2
+  },
+  {
+   "nombre": "credenciales",
+   "funcion": "PRUEBA",
+   "inicio_s": 4.4,
+   "fin_s": 21.1,
+   "que_hace": "4 cifras de autoridad seguidas, cada una con su imagen (contador, captura, b-roll)",
+   "s_por_cambio": 1.39,
+   "palabras_por_plano": 4.58,
+   "efectos": 6
+  },
+  {
+   "nombre": "promesa",
+   "funcion": "PROMESA",
+   "inicio_s": 21.1,
+   "fin_s": 38.8,
+   "que_hace": "que se va a enseñar + por que es distinto de lo que dicen todos + dato prometido + loop abierto (\"guess what? they are not the same\")",
+   "s_por_cambio": 2.53,
+   "palabras_por_plano": 11.43,
+   "efectos": 3
+  },
+  {
+   "nombre": "punto_1_para_que",
+   "funcion": "PUNTO",
+   "inicio_s": 38.8,
+   "fin_s": 79.1,
+   "que_hace": "punto numerado (\"Number one\") que plantea el marco (dos modelos opuestos) con diagrama; cierra con llamado directo (\"si ese eres tu, presta atencion\")",
+   "s_por_cambio": 4.03,
+   "palabras_por_plano": 15.2,
+   "efectos": 0
+  },
+  {
+   "nombre": "historia_nicho",
+   "funcion": "HISTORIA",
+   "inicio_s": 79.1,
+   "fin_s": 118.2,
+   "que_hace": "anecdota de un tercero que rompio la creencia del autor (caso extremo con numeros)",
+   "s_por_cambio": 13.03,
+   "palabras_por_plano": 51.67,
+   "efectos": 0
+  },
+  {
+   "nombre": "experimento_1",
+   "funcion": "DEMOSTRACION",
+   "inicio_s": 118.2,
+   "fin_s": 175.3,
+   "que_hace": "\"lo puse a prueba\": experimento propio, resultado sorprendente con metricas, decision personal",
+   "s_por_cambio": 7.14,
+   "palabras_por_plano": 27.88,
+   "efectos": 1
+  },
+  {
+   "nombre": "experimento_2_vistas",
+   "funcion": "DEMOSTRACION",
+   "inicio_s": 175.3,
+   "fin_s": 250.7,
+   "que_hace": "segundo experimento con datos reales en pantalla (lista de videos), revelacion (\"no vendieron nada\") y confesion personal",
+   "s_por_cambio": 9.42,
+   "palabras_por_plano": 31.5,
+   "efectos": 0
+  },
+  {
+   "nombre": "experimento_2_ingresos",
+   "funcion": "DEMOSTRACION",
+   "inicio_s": 250.7,
+   "fin_s": 321.3,
+   "que_hace": "ranking (\"numero uno\") con cifras y explicacion con datos de poblacion (mapa, torta)",
+   "s_por_cambio": 10.09,
+   "palabras_por_plano": 39.86,
+   "efectos": 0
+  },
+  {
+   "nombre": "cta_intermedio",
+   "funcion": "CTA",
+   "inicio_s": 321.3,
+   "fin_s": 359.5,
+   "que_hace": "\"real quick\": regalo gratis (lead magnet) con demostracion visual y enlace en pantalla, a mitad del video (52 %)",
+   "s_por_cambio": 1.91,
+   "palabras_por_plano": 7.45,
+   "efectos": 2
+  },
+  {
+   "nombre": "experimento_2_cierre",
+   "funcion": "DEMOSTRACION",
+   "inicio_s": 359.5,
+   "fin_s": 380.2,
+   "que_hace": "cierra el ranking y deja un loop abierto (\"algo secreto que te dire despues\")",
+   "s_por_cambio": 6.9,
+   "palabras_por_plano": 24.67,
+   "efectos": 0
+  },
+  {
+   "nombre": "revelacion",
+   "funcion": "REVELACION",
+   "inicio_s": 380.2,
+   "fin_s": 441.1,
+   "que_hace": "principio general que explica todo (\"el algoritmo te da la senal equivocada\") + concepto con nombre propio y grafico ($2 contra $98, \"qualume\")",
+   "s_por_cambio": 5.54,
+   "palabras_por_plano": 20.18,
+   "efectos": 0
+  },
+  {
+   "nombre": "matiz_embudo",
+   "funcion": "MATIZ",
+   "inicio_s": 441.1,
+   "fin_s": 532.8,
+   "que_hace": "responde la objecion obvia (\"y el embudo?\") con \"si y no\" + segundo concepto con nombre (\"vertical value\") + ejemplos",
+   "s_por_cambio": 10.19,
+   "palabras_por_plano": 38.67,
+   "efectos": 0
+  },
+  {
+   "nombre": "desafio",
+   "funcion": "DESAFIO",
+   "inicio_s": 532.8,
+   "fin_s": 580.4,
+   "que_hace": "\"este es mi desafio para ti\": reencuadre emocional y analogia de negocio",
+   "s_por_cambio": 15.87,
+   "palabras_por_plano": 60.33,
+   "efectos": 0
+  },
+  {
+   "nombre": "pasos",
+   "funcion": "PASOS",
+   "inicio_s": 580.4,
+   "fin_s": 599.8,
+   "que_hace": "pasos concretos en lista (\"mira a tus clientes, el 20 % de arriba...\") con vinetas en pantalla",
+   "s_por_cambio": 6.47,
+   "palabras_por_plano": 30.33,
+   "efectos": 0
+  },
+  {
+   "nombre": "remate",
+   "funcion": "PAYOFF",
+   "inicio_s": 599.8,
+   "fin_s": 605.7,
+   "que_hace": "cierre en tres golpes paralelos (\"vistas abajo, suscriptores abajo, ventas arriba\")",
+   "s_por_cambio": 2.95,
+   "palabras_por_plano": 10.0,
+   "efectos": 0
+  },
+  {
+   "nombre": "extra_medicion",
+   "funcion": "EXTRA",
+   "inicio_s": 605.7,
+   "fin_s": 620.9,
+   "que_hace": "como medirlo (dato practico final)",
+   "s_por_cambio": 5.07,
+   "palabras_por_plano": 19.33,
+   "efectos": 1
+  }
+ ],
+ "gramatica": {
+  "orden": "HOOK -> PRUEBA -> PROMESA (con loop abierto) -> PUNTO numerado -> HISTORIA -> DEMOSTRACION x4 (con CTA intermedio al 52 %) -> REVELACION -> MATIZ -> DESAFIO -> PASOS -> PAYOFF -> EXTRA",
+  "hitos": {
+   "gancho_termina_s": 4.4,
+   "prueba_termina_s": 21.1,
+   "promesa_y_loop_terminan_s": 38.8,
+   "arranque_pct_del_video": 6.2,
+   "cta_intermedio_pct": 51.7,
+   "remate_pct": 96.6
+  },
+  "peso_por_funcion_pct": {
+   "HOOK": 0.7,
+   "PRUEBA": 2.7,
+   "PROMESA": 2.9,
+   "PUNTO": 6.5,
+   "HISTORIA": 6.3,
+   "DEMOSTRACION": 36.0,
+   "CTA": 6.2,
+   "REVELACION": 9.8,
+   "MATIZ": 14.8,
+   "DESAFIO": 7.7,
+   "PASOS": 3.1,
+   "PAYOFF": 1.0,
+   "EXTRA": 2.4
+  },
+  "gancho": "2 oraciones: pregunta que el espectador se hace + respuesta a contramano (\"no necesariamente la que mas alcance tiene\"). Todo el gancho dura 4,4 s y ya trae frase clave, contador y 2 efectos."
+ },
+ "densidad": {
+  "global": {
+   "duracion_s": 620.9,
+   "palabras": 2358,
+   "palabras_por_s": 3.8,
+   "oraciones": 130,
+   "cambios": 98,
+   "cambios_por_min": 9.47,
+   "s_por_cambio": 6.27,
+   "palabras_por_plano": 23.82,
+   "cambios_por_oracion": 0.75,
+   "efectos": 15,
+   "efectos_por_min": 1.45,
+   "cambios_entre_oraciones_pct": 37.76,
+   "cambios_en_enfasis_pct": 28.57
+  },
+  "lectura": [
+   "arranque (gancho + credenciales + promesa, primeros 38,8 s = 6 % del video): un cambio de imagen cada 0,9 / 1,4 / 2,5 s y 4 a 11 palabras por plano; ahi estan 11 de los 15 efectos",
+   "desarrollo: un cambio cada 4 a 16 s y 15 a 60 palabras por plano; las historias y el desafio son los tramos mas quietos (13 y 16 s por cambio)",
+   "el CTA intermedio vuelve a ser denso (1,9 s por cambio): grafico 3D, b-roll, frases y rotulo del enlace",
+   "62 % de los cambios caen dentro de una oracion (no esperan el punto): siguen las ideas y las palabras, no la puntuacion",
+   "29 % de los cambios caen en una palabra enfatizada (por definicion el 20 % de las palabras lo son): el enfasis atrae cambios, pero no manda"
+  ]
+ },
+ "dispositivos_de_retencion": [
+  {
+   "t": 2.8,
+   "tipo": "contradiccion",
+   "ejemplo": "\"Not necessarily gets the most reach.\""
+  },
+  {
+   "t": 31.5,
+   "tipo": "promesa de dato exclusivo",
+   "ejemplo": "\"I am also going to show you our behind the scenes data\""
+  },
+  {
+   "t": 37.7,
+   "tipo": "loop abierto",
+   "ejemplo": "\"And guess what? They are not the same.\""
+  },
+  {
+   "t": 38.8,
+   "tipo": "numeracion",
+   "ejemplo": "\"Number one is...\""
+  },
+  {
+   "t": 76.8,
+   "tipo": "llamado directo",
+   "ejemplo": "\"if that is you, then pay attention\""
+  },
+  {
+   "t": 79.1,
+   "tipo": "historia",
+   "ejemplo": "\"I remember when I had my biggest belief broken\""
+  },
+  {
+   "t": 118.2,
+   "tipo": "experimento",
+   "ejemplo": "\"I decided to put this to the test\""
+  },
+  {
+   "t": 181.8,
+   "tipo": "anticipacion",
+   "ejemplo": "\"I wanted to show you something really, really cool. Check this out.\""
+  },
+  {
+   "t": 214.8,
+   "tipo": "enfasis",
+   "ejemplo": "\"Think about how wild that is.\""
+  },
+  {
+   "t": 256.4,
+   "tipo": "ranking",
+   "ejemplo": "\"So number one, most revenue video\""
+  },
+  {
+   "t": 321.3,
+   "tipo": "CTA intermedio",
+   "ejemplo": "\"Real quick, I am gonna show you...\""
+  },
+  {
+   "t": 359.5,
+   "tipo": "loop abierto",
+   "ejemplo": "\"something secretive, which I will tell you later\""
+  },
+  {
+   "t": 432.5,
+   "tipo": "concepto con nombre",
+   "ejemplo": "\"quality + volume = qualume\""
+  },
+  {
+   "t": 466.8,
+   "tipo": "concepto con nombre",
+   "ejemplo": "\"vertical value\""
+  },
+  {
+   "t": 532.8,
+   "tipo": "desafio",
+   "ejemplo": "\"So this is my challenge to you.\""
+  },
+  {
+   "t": 599.8,
+   "tipo": "remate en tres golpes",
+   "ejemplo": "\"views go down, subscribers go down, sales go up\""
+  }
+ ],
+ "patron_de_retencion": "cada 30-60 s aparece un dispositivo nuevo (loop abierto, numeracion, historia, experimento, dato en pantalla, concepto con nombre); los loops abiertos se abren temprano (37,7 s) y a mitad (359,5 s)"
+}

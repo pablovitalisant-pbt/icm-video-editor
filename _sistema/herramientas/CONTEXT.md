@@ -20,6 +20,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
 | `sfx.py` | S-006 | efectos en la pista "resto": candidatos por banda, relación con cambios de imagen y palabras, hojas de espectrogramas (A05) | `...\.venv\Scripts\python.exe _sistema\herramientas\sfx.py <resto.wav> <carpeta> [--eventos <carpeta_eventos>] [--transcript <json>] [--umbral 18]` |
+| `narrativa.py` | S-008, S-009 | densidad por sección narrativa: palabras/s, cambios de imagen y efectos por sección, cambios entre/dentro de oraciones y en palabras enfatizadas (A06, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\narrativa.py <secciones.json> <whisperx.json> <salida.json> [--eventos <carpeta>] [--suaves-tsv <tsv>] [--sfx <sfx.json>] [--sfx-tsv <tsv>] [--voz <voz.wav>]` |
 | Demucs | 4.1.0 | separar la voz del resto (música, efectos) (A05, B11) | `_sistema\herramientas\.venv\Scripts\demucs.exe --two-stems=vocals -n htdemucs -o <carpeta> <audio.wav>` |
 | Python del sistema | 3.14.5 | solo `_construccion/verificar.py` (biblioteca estándar) | `python` |
 
@@ -51,6 +52,10 @@ Sonoridad (ebur128, vía tecnico.py) de voz y resto; `fondo` = RMS del resto en 
 ## sfx.py (S-006)
 
 Ventanas de 50 ms; energía total y por banda (`sub` 20-150 Hz, `medio` 150-3000, `agudo` 3000-16000); candidato = máximo local más de `umbral` dB sobre la mediana del archivo, separados 0,3 s; `inicio_s` = comienzo de la subida; `dur_s` hasta que baja a 10 dB sobre la mediana. Con `--eventos` agrega el cambio de imagen más cercano (≤ 1 s) y su delta. Hojas de espectrogramas `hojas/sfx_NN.png` (24 por hoja, 1,5 s cada una, línea en el inicio; colores normalizados por celda).
+
+## narrativa.py (S-008, S-009)
+
+Cambios de imagen = eventos + suaves que no sean SIN_EDICION, MOV_3D ni DESCARTE_VOZ. Efectos = sonidos clasificados como GOLPE_GRAVE, DROP_BOOM, PING, CLICK, TICS_CONTADOR, WHOOSH, RISER o CIERRE. Por sección y global: `duracion_s`, `palabras`, `palabras_por_s`, `oraciones`, `cambios`, `cambios_por_min`, `s_por_cambio`, `palabras_por_plano`, `cambios_por_oracion`, `efectos`, `efectos_por_min`; global además `cambios_entre_oraciones_pct` y `cambios_en_enfasis_pct` (palabra enfatizada = nivel ≥ percentil 80, ventana −0,2/+0,4 s). `criterios` guarda estas reglas.
 
 ## Instalar desde cero
 

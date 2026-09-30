@@ -4,10 +4,10 @@ Actualizado: 2026-09-30 · cuenta A
 
 ## Ahora
 
-- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05.
-- A medio hacer: A06. Hecho: transcripción leída y segmentada en 16 secciones con función (`referencias/alex-hormozi-21flGkcZO3A/analisis/narrativa/secciones.json`). Lanzado S-008 `narrativa.py` (densidad por sección). Falta: correrlo, escribir `reference-narrative.json` (estructura, gramática, dispositivos de retención) y el CONTEXT de A06.
+- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06.
+- A medio hacer: nada.
 - Siguiente acción:
-  1. A06 análisis narrativo de la referencia (estructura, gancho, densidad; C-3).
+  1. A07 `EDITING_STYLE.md` del estilo "Servicios Digitales PBT" + marca (sacar colores, tipografías y logo de https://www.serviciosdigitalespbt.site/) + perfil `_sistema/formatos/reel.md`. Traduce lo medido en A04-A06 (16:9, largo) a reglas para Reel 9:16.
 
 ## Caso piloto (A-012)
 
@@ -32,7 +32,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | A03 | Transcripción de la referencia con tiempo por palabra (A-014) | §8 (paso 21); C-7 | documentada |
 | A04 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | documentada |
 | A05 | Reverse engineering del audio | §7 (17-20) | documentada |
-| A06 | Análisis narrativo | §8 (22-23); C-3 | plan |
+| A06 | Análisis narrativo | §8 (22-23); C-3 | documentada |
 | A07 | `EDITING_STYLE.md` + marca del dueño → `estilos/<slug>/`; perfil `_sistema/formatos/reel.md` (A-013) | §9 (24), §32; C-4; ejemplo 1 y 5 | plan |
 | A08 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | plan |
 | B01 | Ingesta del raw + elegir estilo y formato → `videos/<id>/` (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | plan |
@@ -63,3 +63,5 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-005 | `_sistema/herramientas/suaves.py`: cambios bajo el umbral + hojas (A04) | verde | ver `git log` |
 | S-006 | `_sistema/herramientas/sfx.py`: efectos + espectrogramas (A05) | verde | ver `git log` |
 | S-007 | `_sistema/herramientas/voz.py`: voz y fondo (A05, B) | verde | ver `git log` |
+| S-008 | `_sistema/herramientas/narrativa.py`: densidad por sección (A06, B) | verde | ver `git log` |
+| S-009 | narrativa.py: `criterios` guarda las reglas | verde | ver `git log` |

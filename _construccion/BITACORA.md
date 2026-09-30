@@ -7,3 +7,4 @@ Una línea por sesión, la más nueva abajo: `AAAA-MM-DD · cuenta A|B · qué q
 - 2026-09-30 · cuenta A · A-013 (Reel y largo en un ICM), A-014 (transcribir antes de analizar); WhisperX instalado; A03 documentada; S-003 y S-004 verdes (eventos.py); A04 a medio hacer (ver ESTADO). · Siguiente: clasificar eventos de A04 mirando las hojas.
 - 2026-09-30 · cuenta A · A04 cerrada: 70 eventos clasificados, 5 secuencias cuadro a cuadro, reference-visual.json. · Siguiente: A05 audio.
 - 2026-09-30 · cuenta A · S-005 (suaves.py, A04 sin código propio del agente); A05 cerrada: Demucs, S-006 sfx.py, S-007 voz.py, reference-audio.json. · Siguiente: A06 narrativo.
+- 2026-09-30 · cuenta A · A06 cerrada: 16 secciones, S-008/S-009 narrativa.py, reference-narrative.json. Bloque de análisis de la referencia completo (A01-A06). · Siguiente: A07 estilo + marca + perfil reel.
