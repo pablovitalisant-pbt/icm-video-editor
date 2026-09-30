@@ -5,7 +5,7 @@ Actualizado: 2026-09-30 · cuenta A
 ## Ahora
 
 - En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06, A07.
-- A medio hacer: nada.
+- A medio hacer: A08. Hecho: tokens del estilo en `estilos/servicios-digitales-pbt/style-system.json` (colores, tipografías, tamaños reel, tiempos de animación, sacados de EDITING_STYLE.md). Lanzado S-010 (proyecto Remotion base en `_sistema/remotion/`, remotion 4.0.531). Plan de slices de componentes, en serie (todos tocan Root.tsx): S-011 FraseClave (dos niveles, palabra por palabra), S-012 Contador, S-013 primitivas de gráfico (Lienzo con asentamiento, Pop, Escalonado, MaquinaEscribir, Brillo), S-014 DisenoPanel + RotuloEnlace + TarjetaTitulo, S-015 transiciones (entrada con desenfoque, luz, fundido). Después: GRAPHICS_GUIDE.md y un render de catálogo para mirarlo contra las secuencias de A04.
 - Siguiente acción:
   1. A08 Style System (tokens de marca + componentes Remotion de frase clave, contador, gráfico, panel, rótulo de enlace) y `GRAPHICS_GUIDE.md`. Instalar Remotion (S00). Estilo aprobado (A-016).
 
