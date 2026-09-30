@@ -7,7 +7,7 @@ Actualizado: 2026-09-30 · cuenta A
 - En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04.
 - A medio hacer: nada.
 - Siguiente acción:
-  1. A05 reverse engineering del audio (voz, música, efectos, sincronía).
+  1. A05 reverse engineering del audio (voz, música, efectos, sincronía). Hecho: Demucs separó la referencia en `analisis/audio/demucs/htdemucs/reference/` (vocals.wav, no_vocals.wav).
 
 ## Caso piloto (A-012)
 
@@ -60,3 +60,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-002 | `_sistema/herramientas/tecnico.py`: ficha técnica (A02, B01) | verde | ver `git log` |
 | S-003 | `_sistema/herramientas/eventos.py`: eventos visuales + hojas (A04) | verde | ver `git log` |
 | S-004 | bug: eventos.py con un evento en el último cuadro | verde | ver `git log` |
+| S-005 | `_sistema/herramientas/suaves.py`: cambios bajo el umbral + hojas (A04) | verde | ver `git log` |

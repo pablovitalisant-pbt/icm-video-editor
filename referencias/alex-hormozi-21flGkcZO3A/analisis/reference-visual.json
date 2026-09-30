@@ -15,6 +15,11 @@
    "secuencias/s3_panel_lateral.png",
    "secuencias/s4_transicion_a_grafico.png",
    "secuencias/s5_diagrama_se_arma.png"
+  ],
+  "suaves": "eventos/suaves.json",
+  "hojas_suaves": [
+   "eventos/hojas/suaves_01.png",
+   "eventos/hojas/suaves_02.png"
   ]
  },
  "metricas": {
@@ -31,7 +36,24 @@
    "s": 44.8,
    "que": "graficos que terminan de armarse y quedan fijos"
   },
-  "cambios_bajo_umbral": "jump cuts de la camara A, cambios de frase y brillos sobre paneles dan puntajes de 1,5 a 4 y no entran como eventos; confirmados mirando: 70,24 / 197,36 / 368,57 / 515,28 / 593,16 s (jump cuts), 164,8 y 211,71 s (frases), 498,97 s (brillo). Paneles y graficos que se arman de a poco tampoco (ej. 181,8-183,1 s).",
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py (S-005): 48 candidatos (29 picos, 19 graduales), todos mirados y clasificados en _exploracion/suaves_clasificados.tsv",
+   "conteo": {
+    "FRASE_CRECE": 4,
+    "CONTADOR": 6,
+    "JUMP_CUT": 6,
+    "SIN_EDICION": 10,
+    "FRASE_NUEVA": 2,
+    "ZOOM_ANIMADO": 1,
+    "GRAFICO_SE_ARMA": 1,
+    "MOV_3D": 10,
+    "FRASE_SALE": 2,
+    "ROTULO_ENLACE": 3,
+    "PANEL_SE_ARMA": 1,
+    "BRILLO": 2
+   },
+   "lectura": "10 son movimiento sin edicion (la persona o una camara en mano); 10 son el documento 3D moviendose; el resto es edicion: 8 frases que crecen, cambian o salen, 6 contadores, 6 jump cuts, 3 del rotulo de enlace, 2 brillos, 2 armados de grafico o panel y 1 zoom animado"
+  },
   "sincronia_palabra": {
    "mediana_ms": 90,
    "mediana_abs_ms": 113,
@@ -61,7 +83,7 @@
  },
  "camara": {
   "A_vs_B": "la camara B aparece 6 veces, tramos de ~10-15 s; se entra y se sale de ella al inicio de una frase",
-  "jump_cuts": "entre A y A_CERRADO, sin transicion, cada tanto (7 confirmados); nunca dos seguidos",
+  "jump_cuts": "entre A y A_CERRADO (tambien en los reencuadres con panel), sin transicion: 8 en 621 s (2 como eventos + 6 bajo el umbral); nunca dos seguidos",
   "zoom_enfasis": "acercamiento animado de ~0,6-0,9 s hasta ~125 % cuando muestra un objeto (231,3-232,2 s)",
   "reencuadre": "para poner un panel, lista o grafico al lado, la persona se corre a un tercio y el otro lado se oscurece casi a negro"
  },
@@ -118,6 +140,11 @@
   "aviso_legal": {
    "forma": "texto blanco muy chico abajo al centro",
    "ejemplo": "~79 s"
+  },
+  "rotulo_enlace": {
+   "forma": "texto blanco en MAYUSCULAS extra negrita dentro de una caja morada rectangular, abajo a la izquierda",
+   "uso": "llamado a la accion con el enlace (ACQUISITION.COM/ROADMAP)",
+   "entrada": "la caja crece de izquierda a derecha con el texto (355,6-358,3 s)"
   }
  },
  "animaciones": {
@@ -784,6 +811,296 @@
    "que": "fin: fundido a negro con resplandor azul",
    "palabra": null,
    "delta_palabra_ms": -211
+  }
+ ],
+ "suaves": [
+  {
+   "n": 1,
+   "t": 3.336667,
+   "tipo": "gradual",
+   "clase": "FRASE_CRECE"
+  },
+  {
+   "n": 2,
+   "t": 5.572233,
+   "tipo": "gradual",
+   "clase": "CONTADOR"
+  },
+  {
+   "n": 3,
+   "t": 6.072733,
+   "tipo": "gradual",
+   "clase": "CONTADOR"
+  },
+  {
+   "n": 4,
+   "t": 11.644967,
+   "tipo": "pico",
+   "clase": "CONTADOR"
+  },
+  {
+   "n": 5,
+   "t": 12.5125,
+   "tipo": "gradual",
+   "clase": "CONTADOR"
+  },
+  {
+   "n": 6,
+   "t": 19.953267,
+   "tipo": "gradual",
+   "clase": "FRASE_CRECE"
+  },
+  {
+   "n": 7,
+   "t": 70.236833,
+   "tipo": "pico",
+   "clase": "JUMP_CUT"
+  },
+  {
+   "n": 8,
+   "t": 107.3072,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 9,
+   "t": 164.797967,
+   "tipo": "pico",
+   "clase": "FRASE_NUEVA"
+  },
+  {
+   "n": 10,
+   "t": 197.363833,
+   "tipo": "pico",
+   "clase": "JUMP_CUT"
+  },
+  {
+   "n": 11,
+   "t": 209.475933,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 12,
+   "t": 211.7115,
+   "tipo": "pico",
+   "clase": "FRASE_NUEVA"
+  },
+  {
+   "n": 13,
+   "t": 231.9317,
+   "tipo": "gradual",
+   "clase": "ZOOM_ANIMADO"
+  },
+  {
+   "n": 14,
+   "t": 322.9226,
+   "tipo": "gradual",
+   "clase": "GRAFICO_SE_ARMA"
+  },
+  {
+   "n": 15,
+   "t": 325.558567,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 16,
+   "t": 325.7254,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 17,
+   "t": 325.892233,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 18,
+   "t": 327.060067,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 19,
+   "t": 327.760767,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 20,
+   "t": 328.261267,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 21,
+   "t": 330.496833,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 22,
+   "t": 330.997333,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 23,
+   "t": 336.7364,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 24,
+   "t": 336.903233,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 25,
+   "t": 337.070067,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 26,
+   "t": 337.2369,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 27,
+   "t": 338.905233,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 28,
+   "t": 342.909233,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 29,
+   "t": 343.076067,
+   "tipo": "pico",
+   "clase": "MOV_3D"
+  },
+  {
+   "n": 30,
+   "t": 346.412733,
+   "tipo": "pico",
+   "clase": "FRASE_CRECE"
+  },
+  {
+   "n": 31,
+   "t": 348.715033,
+   "tipo": "gradual",
+   "clase": "FRASE_CRECE"
+  },
+  {
+   "n": 32,
+   "t": 350.917233,
+   "tipo": "pico",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 33,
+   "t": 351.2509,
+   "tipo": "pico",
+   "clase": "FRASE_SALE"
+  },
+  {
+   "n": 34,
+   "t": 351.417733,
+   "tipo": "pico",
+   "clase": "FRASE_SALE"
+  },
+  {
+   "n": 35,
+   "t": 352.018333,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 36,
+   "t": 352.518833,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 37,
+   "t": 355.588567,
+   "tipo": "pico",
+   "clase": "ROTULO_ENLACE"
+  },
+  {
+   "n": 38,
+   "t": 355.7554,
+   "tipo": "pico",
+   "clase": "ROTULO_ENLACE"
+  },
+  {
+   "n": 39,
+   "t": 358.291267,
+   "tipo": "pico",
+   "clase": "ROTULO_ENLACE"
+  },
+  {
+   "n": 40,
+   "t": 359.726033,
+   "tipo": "gradual",
+   "clase": "PANEL_SE_ARMA"
+  },
+  {
+   "n": 41,
+   "t": 368.5682,
+   "tipo": "pico",
+   "clase": "JUMP_CUT"
+  },
+  {
+   "n": 42,
+   "t": 411.3109,
+   "tipo": "pico",
+   "clase": "CONTADOR"
+  },
+  {
+   "n": 43,
+   "t": 411.9115,
+   "tipo": "pico",
+   "clase": "CONTADOR"
+  },
+  {
+   "n": 44,
+   "t": 426.6262,
+   "tipo": "pico",
+   "clase": "JUMP_CUT"
+  },
+  {
+   "n": 45,
+   "t": 498.965133,
+   "tipo": "pico",
+   "clase": "BRILLO"
+  },
+  {
+   "n": 46,
+   "t": 515.281433,
+   "tipo": "pico",
+   "clase": "JUMP_CUT"
+  },
+  {
+   "n": 47,
+   "t": 521.6211,
+   "tipo": "gradual",
+   "clase": "BRILLO"
+  },
+  {
+   "n": 48,
+   "t": 593.159233,
+   "tipo": "pico",
+   "clase": "JUMP_CUT"
   }
  ]
 }

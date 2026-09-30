@@ -17,6 +17,8 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | uv | 0.11.0 | crear el entorno e instalar paquetes | `uv` (ya estaba en el PC) |
 | `tecnico.py` | S-002 | ficha técnica de un video: pistas, dimensiones con rotación, fps, CFR/VFR, cuadros, sonoridad (A02, B01) | `...\.venv\Scripts\python.exe _sistema\herramientas\tecnico.py <video> <salida.json> [--frames]` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
+| `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
+| Demucs | 4.1.0 | separar la voz del resto (música, efectos) (A05, B11) | `_sistema\herramientas\.venv\Scripts\demucs.exe --two-stems=vocals -n htdemucs -o <carpeta> <audio.wav>` |
 | Python del sistema | 3.14.5 | solo `_construccion/verificar.py` (biblioteca estándar) | `python` |
 
 ## tecnico.py (S-002)
@@ -36,12 +38,17 @@ Biblioteca estándar + Pillow + FFmpeg; corre con el Python del entorno. Tests: 
 - `<carpeta>/eventos.json`: `eventos`, `quietos`, `resumen` {`n_eventos`, `n_cortes`, `n_animaciones`, `eventos_por_minuto`, `mediana_entre_eventos_s`, `n_quietos`, `s_quietos`}, `hojas`.
 - Nunca imprime datos por cuadro; al terminar: `OK <n> eventos, <m> tramos quietos -> <eventos.json>`.
 
+## suaves.py (S-005)
+
+Lee `puntajes.csv` y `eventos.json` de eventos.py (no los toca). Picos aislados: 1,5 ≤ puntaje < umbral, con los 2 vecinos de cada lado < 35 % del pico, a más de 0,5 s de un evento. Graduales: ventanas de 0,5 s con suma ≥ 6 y ningún cuadro ≥ umbral, a más de 0,6 s de eventos y picos, sin solaparse. Escribe `suaves.json` y `hojas/suaves_NN.png` (mismo formato que las de eventos).
+
 ## Instalar desde cero
 
 ```powershell
 uv venv _sistema\herramientas\.venv --python 3.13
 uv pip install --python _sistema\herramientas\.venv\Scripts\python.exe yt-dlp
 uv pip install --python _sistema\herramientas\.venv\Scripts\python.exe "whisperx==3.8.6" scenedetect opencv-python praat-parselmouth soundfile
+uv pip install --python _sistema\herramientas\.venv\Scripts\python.exe demucs
 ```
 La segunda línea tarda ~2 min (baja torch): lanzarla en segundo plano.
 
@@ -54,3 +61,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30 (S-002): `ffprobe -show_entries packet=pts_time` no devuelve los tiempos en orden de presentación; `tecnico.py` los ordena.
 - 2026-09-30: WhisperX y compañía instalados con uv en ~2 min (torch 2.8.0+cpu). `scenedetect[opencv]` ya no existe como extra en 0.7.1: OpenCV se instala aparte (`opencv-python`).
 - 2026-09-30 (S-004): FFmpeg no da cuadro si se le pide un instante después del último cuadro de la pista de video, aunque el contenedor dure más (la pista de audio puede ser más larga). `eventos.py` limita al último instante medido.
+- 2026-09-30: Demucs 4.1.0 se instaló sin cambiar torch (3 paquetes). `htdemucs` con 2 pistas (voz / resto) sobre 10:26 de audio estéreo 44,1 kHz: 276 s en CPU, incluye bajar el modelo la primera vez.

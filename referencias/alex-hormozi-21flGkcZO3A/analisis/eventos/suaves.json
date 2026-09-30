@@ -1,0 +1,477 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\alex-hormozi-21flGkcZO3A\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 3.336667,
+      "t_fin": 3.8038,
+      "suma": 6.162,
+      "n": 1,
+      "palabra_antes": "gets",
+      "palabra_despues": "the",
+      "delta_palabra_ms": 58
+    },
+    {
+      "tipo": "gradual",
+      "t": 5.572233,
+      "t_fin": 6.039367,
+      "suma": 6.288,
+      "n": 2,
+      "palabra_antes": "total",
+      "palabra_despues": "three",
+      "delta_palabra_ms": -35
+    },
+    {
+      "tipo": "gradual",
+      "t": 6.072733,
+      "t_fin": 6.539867,
+      "suma": 11.006,
+      "n": 3,
+      "palabra_antes": "billion",
+      "palabra_despues": "impressions",
+      "delta_palabra_ms": -115
+    },
+    {
+      "tipo": "pico",
+      "t": 11.644967,
+      "puntaje": 1.587,
+      "n": 4,
+      "palabra_antes": "making",
+      "palabra_despues": "35,000",
+      "delta_palabra_ms": 39
+    },
+    {
+      "tipo": "gradual",
+      "t": 12.5125,
+      "t_fin": 12.979633,
+      "suma": 6.18,
+      "n": 5,
+      "palabra_antes": "content.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": -87
+    },
+    {
+      "tipo": "gradual",
+      "t": 19.953267,
+      "t_fin": 20.4204,
+      "suma": 11.451,
+      "n": 6,
+      "palabra_antes": "my",
+      "palabra_despues": "book",
+      "delta_palabra_ms": 60
+    },
+    {
+      "tipo": "pico",
+      "t": 70.236833,
+      "puntaje": 2.624,
+      "n": 7,
+      "palabra_antes": "making",
+      "palabra_despues": "content",
+      "delta_palabra_ms": 103
+    },
+    {
+      "tipo": "gradual",
+      "t": 107.3072,
+      "t_fin": 107.774333,
+      "suma": 6.129,
+      "n": 8,
+      "palabra_antes": "literally",
+      "palabra_despues": "just",
+      "delta_palabra_ms": 191
+    },
+    {
+      "tipo": "pico",
+      "t": 164.797967,
+      "puntaje": 2.193,
+      "n": 9,
+      "palabra_antes": "me,",
+      "palabra_despues": "I'm",
+      "delta_palabra_ms": 78
+    },
+    {
+      "tipo": "pico",
+      "t": 197.363833,
+      "puntaje": 1.91,
+      "n": 10,
+      "palabra_antes": "Now,",
+      "palabra_despues": "these",
+      "delta_palabra_ms": 153
+    },
+    {
+      "tipo": "gradual",
+      "t": 209.475933,
+      "t_fin": 209.943067,
+      "suma": 6.499,
+      "n": 11,
+      "palabra_antes": "viewed",
+      "palabra_despues": "videos.",
+      "delta_palabra_ms": 36
+    },
+    {
+      "tipo": "pico",
+      "t": 211.7115,
+      "puntaje": 1.976,
+      "n": 12,
+      "palabra_antes": "is",
+      "palabra_despues": "they",
+      "delta_palabra_ms": -78
+    },
+    {
+      "tipo": "gradual",
+      "t": 231.9317,
+      "t_fin": 232.398833,
+      "suma": 6.101,
+      "n": 13,
+      "palabra_antes": "books",
+      "palabra_despues": "is",
+      "delta_palabra_ms": 477
+    },
+    {
+      "tipo": "gradual",
+      "t": 322.9226,
+      "t_fin": 323.389733,
+      "suma": 8.347,
+      "n": 14,
+      "palabra_antes": "10",
+      "palabra_despues": "stage",
+      "delta_palabra_ms": -111
+    },
+    {
+      "tipo": "pico",
+      "t": 325.558567,
+      "puntaje": 3.985,
+      "n": 15,
+      "palabra_antes": "plus.",
+      "palabra_despues": "that",
+      "delta_palabra_ms": -25
+    },
+    {
+      "tipo": "pico",
+      "t": 325.7254,
+      "puntaje": 3.162,
+      "n": 16,
+      "palabra_antes": "plus.",
+      "palabra_despues": "that",
+      "delta_palabra_ms": -191
+    },
+    {
+      "tipo": "pico",
+      "t": 325.892233,
+      "puntaje": 2.1,
+      "n": 17,
+      "palabra_antes": "plus.",
+      "palabra_despues": "that",
+      "delta_palabra_ms": -358
+    },
+    {
+      "tipo": "gradual",
+      "t": 327.060067,
+      "t_fin": 327.5272,
+      "suma": 8.185,
+      "n": 18,
+      "palabra_antes": "that",
+      "palabra_despues": "less",
+      "delta_palabra_ms": 36
+    },
+    {
+      "tipo": "gradual",
+      "t": 327.760767,
+      "t_fin": 328.2279,
+      "suma": 6.309,
+      "n": 19,
+      "palabra_antes": "of",
+      "palabra_despues": "companies",
+      "delta_palabra_ms": -25
+    },
+    {
+      "tipo": "gradual",
+      "t": 328.261267,
+      "t_fin": 328.7284,
+      "suma": 8.714,
+      "n": 20,
+      "palabra_antes": "finish,",
+      "palabra_despues": "I've",
+      "delta_palabra_ms": -144
+    },
+    {
+      "tipo": "gradual",
+      "t": 330.496833,
+      "t_fin": 330.963967,
+      "suma": 7.073,
+      "n": 21,
+      "palabra_antes": "with",
+      "palabra_despues": "a",
+      "delta_palabra_ms": -38
+    },
+    {
+      "tipo": "gradual",
+      "t": 330.997333,
+      "t_fin": 331.464467,
+      "suma": 6.657,
+      "n": 22,
+      "palabra_antes": "confidence",
+      "palabra_despues": "that",
+      "delta_palabra_ms": -178
+    },
+    {
+      "tipo": "pico",
+      "t": 336.7364,
+      "puntaje": 2.826,
+      "n": 23,
+      "palabra_antes": "down",
+      "palabra_despues": "by",
+      "delta_palabra_ms": -31
+    },
+    {
+      "tipo": "pico",
+      "t": 336.903233,
+      "puntaje": 2.25,
+      "n": 24,
+      "palabra_antes": "down",
+      "palabra_despues": "by",
+      "delta_palabra_ms": -198
+    },
+    {
+      "tipo": "pico",
+      "t": 337.070067,
+      "puntaje": 1.913,
+      "n": 25,
+      "palabra_antes": "down",
+      "palabra_despues": "by",
+      "delta_palabra_ms": 55
+    },
+    {
+      "tipo": "pico",
+      "t": 337.2369,
+      "puntaje": 1.617,
+      "n": 26,
+      "palabra_antes": "by",
+      "palabra_despues": "eight",
+      "delta_palabra_ms": -112
+    },
+    {
+      "tipo": "pico",
+      "t": 338.905233,
+      "puntaje": 1.576,
+      "n": 27,
+      "palabra_antes": "business,",
+      "palabra_despues": "what",
+      "delta_palabra_ms": 122
+    },
+    {
+      "tipo": "pico",
+      "t": 342.909233,
+      "puntaje": 2.113,
+      "n": 28,
+      "palabra_antes": "then",
+      "palabra_despues": "what",
+      "delta_palabra_ms": -58
+    },
+    {
+      "tipo": "pico",
+      "t": 343.076067,
+      "puntaje": 1.524,
+      "n": 29,
+      "palabra_antes": "what",
+      "palabra_despues": "steps",
+      "delta_palabra_ms": -5
+    },
+    {
+      "tipo": "pico",
+      "t": 346.412733,
+      "puntaje": 1.572,
+      "n": 30,
+      "palabra_antes": "software,",
+      "palabra_despues": "physical",
+      "delta_palabra_ms": 41
+    },
+    {
+      "tipo": "gradual",
+      "t": 348.715033,
+      "t_fin": 349.182167,
+      "suma": 6.296,
+      "n": 31,
+      "palabra_antes": "businesses,",
+      "palabra_despues": "brick",
+      "delta_palabra_ms": 121
+    },
+    {
+      "tipo": "pico",
+      "t": 350.917233,
+      "puntaje": 2.965,
+      "n": 32,
+      "palabra_antes": "and",
+      "palabra_despues": "it",
+      "delta_palabra_ms": 1
+    },
+    {
+      "tipo": "pico",
+      "t": 351.2509,
+      "puntaje": 2.545,
+      "n": 33,
+      "palabra_antes": "works.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": -173
+    },
+    {
+      "tipo": "pico",
+      "t": 351.417733,
+      "puntaje": 1.999,
+      "n": 34,
+      "palabra_antes": "works.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 200
+    },
+    {
+      "tipo": "gradual",
+      "t": 352.018333,
+      "t_fin": 352.485467,
+      "suma": 9.439,
+      "n": 35,
+      "palabra_antes": "my",
+      "palabra_despues": "gift",
+      "delta_palabra_ms": -39
+    },
+    {
+      "tipo": "gradual",
+      "t": 352.518833,
+      "t_fin": 352.985967,
+      "suma": 7.25,
+      "n": 36,
+      "palabra_antes": "you.",
+      "palabra_despues": "It's",
+      "delta_palabra_ms": 0
+    },
+    {
+      "tipo": "pico",
+      "t": 355.588567,
+      "puntaje": 1.563,
+      "n": 37,
+      "palabra_antes": "acquisition.com",
+      "palabra_despues": "forward",
+      "delta_palabra_ms": -128
+    },
+    {
+      "tipo": "pico",
+      "t": 355.7554,
+      "puntaje": 1.969,
+      "n": 38,
+      "palabra_antes": "acquisition.com",
+      "palabra_despues": "forward",
+      "delta_palabra_ms": -294
+    },
+    {
+      "tipo": "pico",
+      "t": 358.291267,
+      "puntaje": 1.542,
+      "n": 39,
+      "palabra_antes": "right",
+      "palabra_despues": "back",
+      "delta_palabra_ms": -67
+    },
+    {
+      "tipo": "gradual",
+      "t": 359.726033,
+      "t_fin": 360.193167,
+      "suma": 10.507,
+      "n": 40,
+      "palabra_antes": "these",
+      "palabra_despues": "other",
+      "delta_palabra_ms": -1
+    },
+    {
+      "tipo": "pico",
+      "t": 368.5682,
+      "puntaje": 3.259,
+      "n": 41,
+      "palabra_antes": "later.",
+      "palabra_despues": "But",
+      "delta_palabra_ms": 84
+    },
+    {
+      "tipo": "pico",
+      "t": 411.3109,
+      "puntaje": 2.063,
+      "n": 42,
+      "palabra_antes": "$98.",
+      "palabra_despues": "Right?",
+      "delta_palabra_ms": -764
+    },
+    {
+      "tipo": "pico",
+      "t": 411.9115,
+      "puntaje": 1.613,
+      "n": 43,
+      "palabra_antes": "$98.",
+      "palabra_despues": "Right?",
+      "delta_palabra_ms": 797
+    },
+    {
+      "tipo": "pico",
+      "t": 426.6262,
+      "puntaje": 1.85,
+      "n": 44,
+      "palabra_antes": "because",
+      "palabra_despues": "it's",
+      "delta_palabra_ms": 135
+    },
+    {
+      "tipo": "pico",
+      "t": 498.965133,
+      "puntaje": 3.37,
+      "n": 45,
+      "palabra_antes": "this",
+      "palabra_despues": "fourth",
+      "delta_palabra_ms": 87
+    },
+    {
+      "tipo": "pico",
+      "t": 515.281433,
+      "puntaje": 2.132,
+      "n": 46,
+      "palabra_antes": "like",
+      "palabra_despues": "the",
+      "delta_palabra_ms": -55
+    },
+    {
+      "tipo": "gradual",
+      "t": 521.6211,
+      "t_fin": 522.088233,
+      "suma": 6.377,
+      "n": 47,
+      "palabra_antes": "right?",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 211
+    },
+    {
+      "tipo": "pico",
+      "t": 593.159233,
+      "puntaje": 2.553,
+      "n": 48,
+      "palabra_antes": "messaging",
+      "palabra_despues": "and",
+      "delta_palabra_ms": 165
+    }
+  ],
+  "resumen": {
+    "n": 48,
+    "n_picos": 29,
+    "n_graduales": 19
+  },
+  "hojas": [
+    "hojas/suaves_01.png",
+    "hojas/suaves_02.png"
+  ]
+}
