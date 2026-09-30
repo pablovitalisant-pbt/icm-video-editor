@@ -7,8 +7,7 @@ Actualizado: 2026-09-30 · cuenta A
 - En curso: nada. Esqueleto del ICM creado.
 - A medio hacer: nada.
 - Siguiente acción:
-  1. S-001 `verificar.py` (control mecánico de A-007): contrato listo en `slices/S-001.md`. Lanzarlo con `claude-deep` estrena el lanzamiento headless: el comando que funcione se escribe en `PROGRAMADOR.md` (A-007).
-  2. S00 herramientas.
+  1. S00 base (venv + yt-dlp) y A01 con la referencia del piloto.
 
 ## Caso piloto (A-012)
 
@@ -16,6 +15,9 @@ Actualizado: 2026-09-30 · cuenta A
 - Referencia: Alex Hormozi, https://www.youtube.com/watch?v=21flGkcZO3A → `referencias/<id>/`
 - Marca: https://www.serviciosdigitalespbt.site/
 - Raw: `C:\Users\pablo\Videos\Servicios Digitales PBT\Cómo construir\Método pBRAVO\raw.mp4` (guion en la misma carpeta). Solo el tramo "el cambio de paradigma".
+- Medido 2026-09-30 (ffprobe): raw de 1741 s (29 min), H.264 guardado 1920×1080 con rotación 90 → se ve vertical 1080×1920; ~30 fps con frame rate promedio no exacto (2109145967/70295759: tratar como VFR); audio AAC mono 48 kHz, pista 0 (el video es la pista 1).
+- Tramo: "BLOQUE 1 — EL CAMBIO DE PARADIGMA", líneas 12-69 de `Guion Introducción  al Método pBRAVO.md` (~200 palabras; trae una "Pantalla" ANTES/AHORA). Dónde cae en el raw: se ubica transcribiendo (B02).
+- En la misma carpeta: `Slides PNG/` (21 láminas), `Metodo_pBRAVO_Presentacion.pptx` y `Método pBRAVO - Introducción.mp4` (1920×1080, 1689 s: otra edición, no se usa).
 
 ## Etapas
 
@@ -53,4 +55,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 
 | ID | Qué | Estado | Commit |
 |---|---|---|---|
-| S-001 | `_construccion/verificar.py`: control mecánico de A-007 | contrato listo | — |
+| S-001 | `_construccion/verificar.py`: control mecánico de A-007 | verde | ver `git log` |

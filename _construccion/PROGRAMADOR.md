@@ -34,9 +34,16 @@ Si no aplica ninguno: igual hay 1 test de humo del flujo principal y se escribe 
 
 ## Cómo lo lanza el Director (headless, sin Pablo de mensajero)
 
-Estado: A VERIFICAR con S-001 (primer uso). Lo que se sabe hoy:
-- `claude-deep` es una función del perfil de pwsh (`C:\Users\pablo\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`) que apunta Claude Code a DeepSeek. No se modifica (PBT-IA-AUTO).
-- En modo `-p` (headless) cada llamada empieza una conversación nueva: por eso el contrato es autocontenido.
-- El puente de PowerShell de Cowork corta a ~60 s: se lanza en segundo plano con salida a un archivo y se consulta después.
+Comando (verificado con S-001 el 2026-09-30: arranca y el programador escribe archivos), lanzado en segundo plano porque el puente de PowerShell corta a ~60 s:
 
-Al verificarlo con S-001, este bloque se reemplaza por el comando exacto que funcionó (A-007).
+```powershell
+$s = 'C:\Users\pablo\Documents\icm-video-editor\_construccion\lanzar-slice.ps1'
+$cmd = "`"C:\Program Files\PowerShell\7\pwsh.exe`" -NoProfile -ExecutionPolicy Bypass -File `"$s`" -Slice S-NNN"
+Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = 'C:\Users\pablo\Documents\icm-video-editor' }
+```
+
+- `lanzar-slice.ps1` (script de arranque; lo escribió el Director porque el programador no puede escribir su propio lanzador) toma solo las líneas `$env:` de la función `claude-deep` del perfil de pwsh (DeepSeek, `deepseek-v4-flash`, effort low) sin modificar el perfil ni copiar la clave, y corre `claude -p` con `--output-format json --permission-mode acceptEdits --allowedTools "Read,Write,Edit,Glob,Grep,Bash(python *),Bash(git status*),Bash(git diff*)"`.
+- `claude-deep` a secas no sirve para headless: la función llama a `claude` sin pasarle argumentos.
+- Cada llamada es una conversación nueva: el contrato tiene que ser autocontenido.
+- Seguimiento: el proceso `claude.exe` es hijo del `pwsh` lanzado; la respuesta queda en `_construccion/slices/S-NNN.log.json` al terminar (la última línea dice `FIN S-NNN en N s`). Mientras corre, el log está vacío.
+- Después: el Director verifica con comandos reales (corre él mismo los tests), revisa `git diff --stat` y hace commit (A-005).

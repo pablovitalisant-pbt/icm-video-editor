@@ -25,7 +25,7 @@ Cerrar una etapa: estos 5 pasos, en orden, en el mismo turno en que se comprueba
 2. Scripts y herramientas en su ruta definitiva y probados desde ahí, no desde una carpeta temporal.
 3. `ACUERDOS.md`, si se decidió algo.
 4. `CLAUDE.md` → "Rutas del agente editor": se agrega la etapa. `ESTADO.md`: la etapa pasa a `documentada` y "Ahora" apunta a la siguiente acción.
-5. `python _construccion/verificar.py` en verde (cuando exista: slice S-001) y commit: `git add -A; git commit -m "<ID>: <qué quedó>"`.
+5. `python _construccion/verificar.py` en verde y commit: `git add -A; git commit -m "<ID>: <qué quedó>"`.
 
 Recién entonces se sigue.
 

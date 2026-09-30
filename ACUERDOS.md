@@ -78,7 +78,7 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - Apenas una etapa, una herramienta o un hallazgo queda comprobado, se integra al ICM en ese mismo momento, antes de cualquier otra acción.
 - Prohibido empezar la etapa siguiente, programar otra cosa o decirle "listo" a Pablo mientras haya algo comprobado sin integrar.
 - Dentro de una etapa, cada hallazgo comprobado (un comando que funciona, una medida, un umbral, un error y su arreglo) se escribe en el momento en la sección "Medido" del CONTEXT.md de la etapa, y se actualiza "Ahora" en `ESTADO.md`. Si la sesión se corta por límite, la otra cuenta retoma sin perder nada.
-- Integrar una etapa = los 5 pasos de "Cerrar una etapa" en `_construccion/RELEVO.md`, con `verificar.py` en verde (cuando exista: slice S-001).
+- Integrar una etapa = los 5 pasos de "Cerrar una etapa" en `_construccion/RELEVO.md`, con `python _construccion/verificar.py` en verde.
 
 ### Forma de trabajo
 
