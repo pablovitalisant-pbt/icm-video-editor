@@ -9,29 +9,30 @@ Actualizado: 2026-09-30 · cuenta A
 - Siguiente acción:
   1. S-001 `verificar.py` (control mecánico de A-007): contrato listo en `slices/S-001.md`. Lanzarlo con `claude-deep` estrena el lanzamiento headless: el comando que funcione se escribe en `PROGRAMADOR.md` (A-007).
   2. S00 herramientas.
-- Bloqueo: falta el caso piloto (lo aporta Pablo). Se necesita desde A01.
 
-## Caso piloto
+## Caso piloto (A-012)
 
-- Video de referencia: (falta)
-- Raw footage: (falta)
+- Estilo a crear: "Servicios Digitales PBT" → `estilos/servicios-digitales-pbt/`
+- Referencia: Alex Hormozi, https://www.youtube.com/watch?v=21flGkcZO3A → `referencias/<id>/`
+- Marca: https://www.serviciosdigitalespbt.site/
+- Raw: `C:\Users\pablo\Videos\Servicios Digitales PBT\Cómo construir\Método pBRAVO\raw.mp4` (guion en la misma carpeta). Solo el tramo "el cambio de paradigma".
 
 ## Etapas
 
-Plan (A-010); se ajusta al construir. Estados: `plan` → `en curso` → `documentada`. Solo `documentada` cuenta como terminada (A-007).
+Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez por estilo). Bloque B = editar un Reel con un estilo elegido por nombre. Estados: `plan` → `en curso` → `documentada`. Solo `documentada` cuenta como terminada (A-007).
 "Fuentes": secciones (§) y pasos de `fuentes/flujo_agente_IA_edicion_reels_v2.md`; C-n = complementos de A-003; "ejemplo" = `fuentes/ejemplo de REVERSE ENGINEER PROMPT...md` (solo referencia).
 
 | ID | Etapa | Fuentes | Estado |
 |---|---|---|---|
-| S00 | Herramientas: instalar y probar FFmpeg, Python + venv, WhisperX, PySceneDetect, OpenCV, Remotion, HyperFrames; copiar de remedios lo útil (A-009) → `_sistema/herramientas/` | §2, §49 | plan |
-| A01 | Ingesta de la referencia | §4 (pasos 1-2); C-2 | plan |
+| S00 | Herramientas → `_sistema/herramientas/`: base (Python + venv, FFmpeg, yt-dlp) y, a medida que cada etapa lo necesite, lo demás (WhisperX, PySceneDetect, OpenCV, Remotion, HyperFrames; de remedios lo útil, A-009) | §2, §49 | plan |
+| A01 | Ingesta de la referencia → `referencias/<id>/` | §4 (pasos 1-2); C-2 | plan |
 | A02 | Análisis técnico de la referencia | §5 (3-4); C-1 | plan |
 | A03 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | plan |
 | A04 | Reverse engineering del audio | §7 (17-20) | plan |
 | A05 | Análisis narrativo | §8 (21-23); C-3, C-7 | plan |
-| A06 | `EDITING_STYLE.md` | §9 (24), §32; C-4; ejemplo 1 y 5 | plan |
+| A06 | `EDITING_STYLE.md` + marca del dueño → `estilos/<slug>/` | §9 (24), §32; C-4; ejemplo 1 y 5 | plan |
 | A07 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | plan |
-| B01 | Ingesta del raw (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | plan |
+| B01 | Ingesta del raw + elegir estilo por nombre (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | plan |
 | B02 | Transcripción del raw | §11 (27-28); C-7 | plan |
 | B03 | Análisis visual del raw | §12 (29-30) | plan |
 | B04 | `content-map.json` | §13 (31) | plan |
@@ -46,7 +47,7 @@ Plan (A-010); se ajusta al construir. Estados: `plan` → `en curso` → `docume
 | B13 | QA técnico, render final y reporte | §26, §27 (60-62); C-6 | plan |
 | B14 | Portada y paquete de publicación (opcional) | §44, §45; C-8 | plan |
 
-Principios y estructura (leer una vez, al diseñar las carpetas `estilos/` y `reels/` en A01/B01): §3, §28-§31, §47, §50, §51.
+Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, `estilos/` y `reels/`): §3, §28-§31, §47, §50, §51.
 
 ## Slices PBT-IA
 

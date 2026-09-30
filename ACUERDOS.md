@@ -34,11 +34,24 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - C-8 Queda previsto, opcional y sin construir hasta que Pablo lo pida, un calendario de publicación (`CONTENT_CALENDAR.md`) después del paquete de publicación. → B14
 - C-9 Cold read: revisar también si hay números sin fuente. → B05
 
-**A-010** (2026-09-30, Claude) — Arquitectura (plan; se ajusta al construir cada etapa):
+**A-010** (2026-09-30, Claude) — Arquitectura (plan; se ajusta al construir cada etapa). *Bloques A y B: precisados por A-011.*
 - Un solo agente recorre etapas numeradas; los roles de §46 son etapas, no agentes separados. Una etapa puede delegar en un subagente solo si su CONTEXT.md lo dice.
 - Bloque A "aprender un estilo": una vez por referencia; produce un estilo reutilizable en `estilos/<id>/` (v2 §31: EDITING_STYLE.md es reutilizable para varios Reels).
 - Bloque B "editar un Reel": una vez por Reel, usando un estilo; trabaja en `reels/<id>/`.
 - Motor: Remotion como núcleo de composición, FFmpeg para operaciones de bajo nivel, HyperFrames como complemento de motion graphics (v2 §2, §49). Licencia de Remotion: gratis para individuos, también en uso comercial, y para equipos de hasta 3 personas (remotion.dev/docs/license/faq, verificado 2026-09-30).
+
+**A-011** (2026-09-30, Pablo; detalle de carpetas: Claude) — Repositorio de estilos. Cambia el flujo de v2, que analizaba una referencia por cada Reel:
+- Un estilo se extrae UNA vez desde un video de referencia (edición, gráficos, sonido, todo) y queda guardado como plantilla. Para editar un Reel se elige un estilo por su nombre; no se analiza ninguna referencia por Reel.
+- Cada estilo tiene un nombre personalizado. Con clientes, cada cliente tiene su estilo identificable.
+- Un estilo = gramática de edición (sale de la referencia) + identidad de marca (colores, tipografías, logo: salen de la marca del dueño del estilo, no de la referencia).
+- Carpetas (Claude): `referencias/<id>/` guarda el video de referencia y su análisis (A01-A05), reutilizable por varios estilos. `estilos/<slug-del-nombre>/` guarda el estilo: `estilo.md` (nombre, dueño, referencia de origen), `EDITING_STYLE.md`, la marca, el Style System y `GRAPHICS_GUIDE.md` (A06-A07). Estilo nuevo para un cliente con la misma gramática = copiar la carpeta del estilo y cambiar la marca (sin volver a analizar la referencia).
+- El bloque B recibe el nombre del estilo. La comparación contra la referencia (v2 §24) se hace contra el análisis guardado en `referencias/<id>/`: se compara la gramática (ritmo, cortes, movimientos, sonido); los colores y tipografías se comparan contra la marca.
+
+**A-012** (2026-09-30, Pablo) — Caso piloto:
+- Estilo "Servicios Digitales PBT", extraído del último video de Alex Hormozi: https://www.youtube.com/watch?v=21flGkcZO3A
+- Colores, tipografías y todo lo de identidad: según la marca de Servicios Digitales PBT, https://www.serviciosdigitalespbt.site/
+- Raw footage: `C:\Users\pablo\Videos\Servicios Digitales PBT\Cómo construir\Método pBRAVO\raw.mp4`; el guion está en la misma carpeta.
+- (Claude) El raw es muy largo: el piloto usa solo el tramo de la primera idea, "el cambio de paradigma".
 
 ### Método de construcción
 
@@ -78,3 +91,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
+- 2026-09-30 — A-011 repositorio de estilos (precisa A-010), A-012 caso piloto.

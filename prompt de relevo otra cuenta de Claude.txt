@@ -1,0 +1,1 @@
+Estamos construyendo el ICM de C:\Users\pablo\Documents\icm-video-editor. Lee _construccion/RELEVO.md y sigue su protocolo de arranque.
