@@ -21,11 +21,11 @@ Durante una etapa, cada hallazgo comprobado (comando que funciona, medida, umbra
 - y se actualiza "Ahora" en ESTADO.md.
 
 Cerrar una etapa: estos 5 pasos, en orden, en el mismo turno en que se comprueba.
-1. `etapas/<ID>_<nombre>/CONTEXT.md` completo, con estas secciones: `## Entradas` (rutas exactas y qué NO cargar), `## Proceso` (pasos con el comando exacto de cada script), `## Salidas` (rutas y formato), `## Revisión` (parada de Pablo o chequeo automático), `## Medido` (lo aprendido, con fecha y caso).
+1. `etapas/<ID>_<nombre>/CONTEXT.md` completo, con estas secciones: `## Entradas` (rutas exactas y qué NO cargar), `## Proceso` (pasos con el comando exacto de cada script; todo script entre backticks va con su ruta desde la raíz del ICM, así lo revisa verificar.py), `## Salidas` (rutas y formato), `## Revisión` (parada de Pablo o chequeo automático), `## Medido` (lo aprendido, con fecha y caso).
 2. Scripts y herramientas en su ruta definitiva y probados desde ahí, no desde una carpeta temporal.
 3. `ACUERDOS.md`, si se decidió algo.
 4. `CLAUDE.md` → "Rutas del agente editor": se agrega la etapa. `ESTADO.md`: la etapa pasa a `documentada` y "Ahora" apunta a la siguiente acción.
-5. `python _construccion/verificar.py` en verde y commit: `git add -A; git commit -m "<ID>: <qué quedó>"`.
+5. `python _construccion/verificar.py` en verde y recién ahí commit, en una sola línea que no deja commitear si falla: `python _construccion/verificar.py; if ($LASTEXITCODE -eq 0) { git add -A; git commit -m "<ID>: <qué quedó>" }`.
 
 Recién entonces se sigue.
 

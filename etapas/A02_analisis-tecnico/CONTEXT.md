@@ -5,7 +5,7 @@ Un solo trabajo: medir el video de referencia (contenedor, pistas, dimensiones c
 ## Entradas
 
 - `referencias/<id>/reference.mp4` (de A01).
-- Referencia: `_sistema/herramientas/CONTEXT.md` → `tecnico.py` (formato de la ficha).
+- Referencia: `_sistema/herramientas/CONTEXT.md`, sección tecnico.py (formato de la ficha).
 - No cargar: nada del estilo ni de otras referencias.
 
 ## Proceso
@@ -29,4 +29,4 @@ Sin parada de Pablo. Chequeo automático: el script termina con `OK <ruta>` y `v
 ## Medido
 
 - 2026-09-30, `alex-hormozi-21flGkcZO3A`: 4,5 s. H.264 1920×1080 (16:9), 29,97 fps constantes, 18.607 cuadros; AAC 44,1 kHz estéreo. Sonoridad: −16,6 LUFS integrada, rango 3,4 LU, pico verdadero +0,1 dBTP (el pico puede salir positivo).
-- 2026-09-30, prueba de `tecnico.py` con el raw del piloto (1741 s, 4,4 GB): ~40 s. Rotación 90 → 1080×1920 (9:16); audio en la pista 0 y video en la 1; frame rate variable (30/1 nominal, 2109145967/70295759 promedio) → csv de 52.248 cuadros. Sonoridad −29,1 LUFS: el raw está muy bajo (dato para B11).
+- 2026-09-30, prueba de `_sistema/herramientas/tecnico.py` con el raw del piloto (1741 s, 4,4 GB): ~40 s. Rotación 90 → 1080×1920 (9:16); audio en la pista 0 y video en la 1; frame rate variable (30/1 nominal, 2109145967/70295759 promedio) → csv de 52.248 cuadros. Sonoridad −29,1 LUFS: el raw está muy bajo (dato para B11).
