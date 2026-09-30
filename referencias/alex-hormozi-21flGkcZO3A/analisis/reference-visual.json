@@ -1,0 +1,789 @@
+{
+ "referencia": "alex-hormozi-21flGkcZO3A",
+ "fecha": "2026-09-30",
+ "formato_origen": "largo 16:9, 1920x1080, 29,97 fps, 620,9 s",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": [
+   "eventos/hojas/eventos_01.png",
+   "eventos/hojas/eventos_02.png",
+   "eventos/hojas/eventos_03.png"
+  ],
+  "secuencias": [
+   "secuencias/s1_caption_y_contador.png",
+   "secuencias/s2_grafico_pantalla_completa.png",
+   "secuencias/s3_panel_lateral.png",
+   "secuencias/s4_transicion_a_grafico.png",
+   "secuencias/s5_diagrama_se_arma.png"
+  ]
+ },
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 70,
+   "cortes": 58,
+   "animaciones": 12,
+   "por_minuto": 6.76,
+   "mediana_entre_eventos_s": 5.74
+  },
+  "gancho": "los primeros 25 s tienen 11 eventos (uno cada ~2,3 s); el resto, 59 en 596 s (uno cada ~10 s): el arranque es ~4 veces mas denso",
+  "tramos_quietos": {
+   "n": 32,
+   "s": 44.8,
+   "que": "graficos que terminan de armarse y quedan fijos"
+  },
+  "cambios_bajo_umbral": "jump cuts de la camara A, cambios de frase y brillos sobre paneles dan puntajes de 1,5 a 4 y no entran como eventos; confirmados mirando: 70,24 / 197,36 / 368,57 / 515,28 / 593,16 s (jump cuts), 164,8 y 211,71 s (frases), 498,97 s (brillo). Paneles y graficos que se arman de a poco tampoco (ej. 181,8-183,1 s).",
+  "sincronia_palabra": {
+   "mediana_ms": 90,
+   "mediana_abs_ms": 113,
+   "dentro_200ms": "61/70",
+   "dentro_300ms": "67/70",
+   "cambio_antes_de_la_palabra": "51/70",
+   "regla": "el cambio visual cae ~0,1 s antes del inicio de la palabra que abre la frase o idea nueva (And, So, The, But, If)"
+  }
+ },
+ "estados": {
+  "TH_A": "camara A frontal, plano medio, sentado a la mesa, fondo azul oscuro con cortinas y luces",
+  "TH_A_CERRADO": "camara A mas cerrada (jump cut ~110-120 %)",
+  "TH_B": "camara B lateral, mas abierta, fondo oscuro con luces de estudio",
+  "TH_A_IZQ": "camara A reencuadrada: persona a la izquierda y la derecha oscurecida para un panel",
+  "TH_A_DER": "camara A reencuadrada: persona a la derecha y la izquierda oscurecida para lista o grafico",
+  "TH_RECORTE": "persona recortada (fondo quitado) delante de un muro de capturas",
+  "GRAFICO": "grafico a pantalla completa sobre azul marino",
+  "GRAFICO_BLANCO": "grafico a pantalla completa sobre blanco (documento en 3D)",
+  "CAPTURA": "captura de pantalla a pantalla completa (web, canal)",
+  "BROLL": "otra filmacion o foto a pantalla completa",
+  "FRASE": "frase clave sobreimpresa",
+  "NUM": "contador grande",
+  "PANEL": "panel lateral de capturas",
+  "LISTA": "lista o texto al costado de la persona",
+  "TITULO": "tarjeta de titulo",
+  "NEGRO": "negro final"
+ },
+ "camara": {
+  "A_vs_B": "la camara B aparece 6 veces, tramos de ~10-15 s; se entra y se sale de ella al inicio de una frase",
+  "jump_cuts": "entre A y A_CERRADO, sin transicion, cada tanto (7 confirmados); nunca dos seguidos",
+  "zoom_enfasis": "acercamiento animado de ~0,6-0,9 s hasta ~125 % cuando muestra un objeto (231,3-232,2 s)",
+  "reencuadre": "para poner un panel, lista o grafico al lado, la persona se corre a un tercio y el otro lado se oscurece casi a negro"
+ },
+ "elementos": {
+  "frase_clave": {
+   "donde": "abajo al centro (~75-85 % del alto)",
+   "forma": "dos niveles: linea chica blanca en tipo oracion (peso medio) + linea grande amarilla en MAYUSCULAS (extra negrita); a veces solo la amarilla",
+   "cuando": "solo en ideas clave (gancho, cifras, conclusiones), no durante todo el video",
+   "entrada": "palabra por palabra al inicio de cada palabra dicha",
+   "salida": "se apaga en 1-2 cuadros con desenfoque cuando empieza la frase siguiente"
+  },
+  "contador": {
+   "forma": "numero enorme blanco con sombra suave, junto a la frase amarilla que lo nombra",
+   "animacion": "entra con desenfoque y cuenta hacia arriba rapido hasta la cifra dicha (1,7-2,7 s: de ~0,8 a 6,2 millones)",
+   "ejemplos": [
+    "1,67-2,74 s",
+    "~8 s 3.000.000.000 IMPRESSIONS",
+    "16,5-19 s 106.000.000",
+    "410,8-411,9 s $2 / $0 -> $98"
+   ]
+  },
+  "grafico_pantalla_completa": {
+   "fondo": "azul marino liso",
+   "contenido": "diagramas con iconos de linea blancos, mapas de puntos, tortas, barras, tuits, iconos en cuadrados morados, camino que se bifurca con carteles",
+   "texto": "titulos amarillos en MAYUSCULAS extra negrita; secundarios blancos; palabras clave en amarillo dentro de parrafos",
+   "negacion": "X roja sobre lo descartado; flecha roja abajo / verde arriba",
+   "bloques": "~15 bloques en 621 s (uno cada ~40 s), de 2 a 35 s; tipico 5-8 s",
+   "se_arma": "nunca aparece completo: sus partes entran en orden con la narracion"
+  },
+  "panel_lateral": {
+   "forma": "columna de filas tipo YouTube (miniatura + titulo + datos) a la derecha, ~30 % del ancho",
+   "entrada": "filas escalonadas de arriba a abajo (~0,1-0,15 s entre filas; cada una aparece en ~0,2-0,3 s)",
+   "duracion": "tramos largos (30-50 s) mientras habla del tema"
+  },
+  "lista_al_costado": {
+   "forma": "vinetas blancas o frase amarilla al lado de la persona reencuadrada",
+   "entrada": "renglon por renglon con la narracion"
+  },
+  "tarjeta_titulo": {
+   "forma": "foto + titulo blanco extra negrita + subtitulo chico, arriba a la izquierda",
+   "ejemplo": "397,8 s THE 51-1 RULE"
+  },
+  "recorte_fondo": {
+   "forma": "persona recortada delante de un muro de capturas",
+   "ejemplo": "33-38,6 s"
+  },
+  "captura_pantalla": {
+   "forma": "captura de web o canal a pantalla completa, con contador o frase encima",
+   "movimiento": "deriva lenta (zoom o paneo)"
+  },
+  "broll": {
+   "forma": "otras filmaciones o fotos del autor (escenario, estudio), a veces con contador y etiqueta"
+  },
+  "aviso_legal": {
+   "forma": "texto blanco muy chico abajo al centro",
+   "ejemplo": "~79 s"
+  }
+ },
+ "animaciones": {
+  "inicio_video": "de desenfocado a nitido en ~0,1 s",
+  "palabra_por_palabra": "cada palabra aparece en su lugar final (la linea ya esta compuesta y centrada) con fundido + desenfoque de 2-3 cuadros, al inicio de la palabra dicha; si la linea crece, se re-centra suave",
+  "pop_con_rebote": "escala 0 -> ~110 % -> 100 % en ~0,25 s (circulos, iconos); la foto de adentro sube desde abajo con mascara (161,27-161,53 s)",
+  "escalonado": "filas o items de a uno, ~0,1-0,15 s entre si",
+  "maquina_de_escribir": "letra por letra, ~25 caracteres por segundo (rotulos de diagramas, carteles)",
+  "asentamiento": "al entrar, el grafico esta a ~105 % y baja a 100 % en ~0,4 s con freno; despues queda quieto",
+  "transicion_luz": "destello de luz / quemado de pelicula de ~0,3 s (rojo, azul, naranja, blanco) para entrar a un bloque grande; poco frecuente (38,57-38,9 s)",
+  "brillo": "barrido de brillo sobre un elemento del panel para senalarlo (498,97 s)",
+  "movimiento_3d": "documento en perspectiva que la camara recorre y en el que se acerca a un detalle (321-348 s)",
+  "fin": "fundido a negro con resplandor azul",
+  "entre_planos": "corte seco (no hay barridos ni deslizamientos entre planos en lo observado)"
+ },
+ "colores_observados": {
+  "nota": "medidos en cuadros JPG de 240 px: aproximados. En el estilo se reemplazan por la marca (A-011); aca importa el ROL de cada color.",
+  "fondo_graficos": "#131627 azul marino",
+  "acento_principal": "#F8FF30 amarillo limon (frases clave, titulos)",
+  "acento_secundario": "#6604EF morado (circulos, iconos, mapas)",
+  "texto": "blanco",
+  "negativo": "rojo ~#C40F22 (pocos pixeles)",
+  "positivo": "verde ~#1EE318"
+ },
+ "composicion_16_9": {
+  "persona": "centrada en A; en reencuadres ocupa ~40 % a un lado",
+  "frase_clave": "abajo al centro",
+  "panel": "derecha ~30 %",
+  "graficos": "centrados, margenes amplios, mucho espacio vacio"
+ },
+ "no_observado": [
+  "barridos o deslizamientos entre planos",
+  "subtitulos continuos durante todo el video",
+  "emojis",
+  "pantalla dividida entre dos personas"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 1.67,
+   "de": "TH_A+FRASE",
+   "a": "TH_A+FRASE+NUM",
+   "que": "cambio de frase + entra contador",
+   "palabra": "makes",
+   "delta_palabra_ms": 5
+  },
+  {
+   "n": 2,
+   "t": 2.74,
+   "de": "TH_A+FRASE+NUM",
+   "a": "TH_A+FRASE",
+   "que": "sale contador, frase nueva",
+   "palabra": "Not",
+   "delta_palabra_ms": 38
+  },
+  {
+   "n": 3,
+   "t": 4.27,
+   "de": "TH_A+FRASE",
+   "a": "TH_A",
+   "que": "sale frase",
+   "palabra": "And",
+   "delta_palabra_ms": 105
+  },
+  {
+   "n": 4,
+   "t": 8.01,
+   "de": "TH_A+NUM",
+   "a": "CAPTURA",
+   "que": "corte a captura",
+   "palabra": "We",
+   "delta_palabra_ms": 12
+  },
+  {
+   "n": 5,
+   "t": 10.54,
+   "de": "CAPTURA",
+   "a": "CAPTURA",
+   "que": "cambio de captura",
+   "palabra": "And",
+   "delta_palabra_ms": 199
+  },
+  {
+   "n": 6,
+   "t": 13.75,
+   "de": "CAPTURA+NUM",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "just",
+   "delta_palabra_ms": 39
+  },
+  {
+   "n": 7,
+   "t": 16.48,
+   "de": "TH_A",
+   "a": "BROLL+NUM",
+   "que": "corte a b-roll con contador",
+   "palabra": "we",
+   "delta_palabra_ms": 166
+  },
+  {
+   "n": 8,
+   "t": 18.18,
+   "de": "BROLL+NUM",
+   "a": "BROLL+NUM+FRASE",
+   "que": "entra etiqueta del número",
+   "palabra": "sales",
+   "delta_palabra_ms": -14
+  },
+  {
+   "n": 9,
+   "t": 19.22,
+   "de": "BROLL+NUM+FRASE",
+   "a": "CAPTURA+FRASE",
+   "que": "corte a captura",
+   "palabra": "at",
+   "delta_palabra_ms": 113
+  },
+  {
+   "n": 10,
+   "t": 21.35,
+   "de": "CAPTURA+FRASE",
+   "a": "TH_A+FRASE",
+   "que": "vuelta a cámara",
+   "palabra": "big",
+   "delta_palabra_ms": 119
+  },
+  {
+   "n": 11,
+   "t": 24.76,
+   "de": "TH_A+FRASE",
+   "a": "TH_A",
+   "que": "sale frase",
+   "palabra": "so",
+   "delta_palabra_ms": 19
+  },
+  {
+   "n": 12,
+   "t": 31.23,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "FYI,",
+   "delta_palabra_ms": -9
+  },
+  {
+   "n": 13,
+   "t": 33.67,
+   "de": "TH_RECORTE",
+   "a": "TH_RECORTE",
+   "que": "cambio dentro del muro de capturas",
+   "palabra": "the",
+   "delta_palabra_ms": -23
+  },
+  {
+   "n": 14,
+   "t": 36.4,
+   "de": "TH_RECORTE",
+   "a": "TH_RECORTE",
+   "que": "cambio dentro del muro de capturas",
+   "palabra": "the",
+   "delta_palabra_ms": 103
+  },
+  {
+   "n": 15,
+   "t": 38.67,
+   "de": "TH_RECORTE",
+   "a": "GRAFICO",
+   "que": "transición de luz a gráfico",
+   "palabra": "Number",
+   "delta_palabra_ms": -165
+  },
+  {
+   "n": 16,
+   "t": 43.24,
+   "de": "GRAFICO",
+   "a": "GRAFICO",
+   "que": "gráfico nuevo (lienzo vacío que se arma)",
+   "palabra": "If",
+   "delta_palabra_ms": 148
+  },
+  {
+   "n": 17,
+   "t": 55.89,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "right?",
+   "delta_palabra_ms": 86
+  },
+  {
+   "n": 18,
+   "t": 62.66,
+   "de": "TH_A",
+   "a": "GRAFICO",
+   "que": "corte a diagrama",
+   "palabra": "audience",
+   "delta_palabra_ms": -86
+  },
+  {
+   "n": 19,
+   "t": 64.7,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "And",
+   "delta_palabra_ms": 100
+  },
+  {
+   "n": 20,
+   "t": 70.94,
+   "de": "TH_A",
+   "a": "GRAFICO",
+   "que": "corte a diagrama (con X roja)",
+   "palabra": "are",
+   "delta_palabra_ms": 182
+  },
+  {
+   "n": 21,
+   "t": 76.68,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "And",
+   "delta_palabra_ms": 106
+  },
+  {
+   "n": 22,
+   "t": 78.01,
+   "de": "TH_A",
+   "a": "TH_A_CERRADO",
+   "que": "jump cut punch-in",
+   "palabra": "pay",
+   "delta_palabra_ms": -7
+  },
+  {
+   "n": 23,
+   "t": 79.01,
+   "de": "TH_A_CERRADO",
+   "a": "TH_B",
+   "que": "cambio de cámara (+ aviso legal chico abajo)",
+   "palabra": "So",
+   "delta_palabra_ms": 113
+  },
+  {
+   "n": 24,
+   "t": 93.53,
+   "de": "TH_B",
+   "a": "TH_A",
+   "que": "cambio de cámara",
+   "palabra": "And",
+   "delta_palabra_ms": 186
+  },
+  {
+   "n": 25,
+   "t": 109.64,
+   "de": "TH_A",
+   "a": "TH_B",
+   "que": "cambio de cámara",
+   "palabra": "how",
+   "delta_palabra_ms": -84
+  },
+  {
+   "n": 26,
+   "t": 120.69,
+   "de": "TH_B",
+   "a": "TH_A",
+   "que": "cambio de cámara",
+   "palabra": "And",
+   "delta_palabra_ms": 194
+  },
+  {
+   "n": 27,
+   "t": 140.84,
+   "de": "GRAFICO+FRASE",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "And",
+   "delta_palabra_ms": 196
+  },
+  {
+   "n": 28,
+   "t": 149.12,
+   "de": "TH_A",
+   "a": "TH_B",
+   "que": "cambio de cámara",
+   "palabra": "The",
+   "delta_palabra_ms": 89
+  },
+  {
+   "n": 29,
+   "t": 159.83,
+   "de": "TH_B+LISTA",
+   "a": "TH_A",
+   "que": "vuelta a cámara frontal",
+   "palabra": "And",
+   "delta_palabra_ms": 127
+  },
+  {
+   "n": 30,
+   "t": 161.23,
+   "de": "TH_A",
+   "a": "GRAFICO",
+   "que": "corte a gráfico que se arma",
+   "palabra": "what",
+   "delta_palabra_ms": 26
+  },
+  {
+   "n": 31,
+   "t": 167.07,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "That's",
+   "delta_palabra_ms": -129
+  },
+  {
+   "n": 32,
+   "t": 181.71,
+   "de": "TH_A",
+   "a": "TH_A_IZQ+PANEL",
+   "que": "reencuadre a la izquierda; el panel se arma",
+   "palabra": "So",
+   "delta_palabra_ms": 114
+  },
+  {
+   "n": 33,
+   "t": 183.75,
+   "de": "TH_A_IZQ+PANEL",
+   "a": "TH_A_IZQ+PANEL",
+   "que": "cambio dentro del panel",
+   "palabra": "And",
+   "delta_palabra_ms": 140
+  },
+  {
+   "n": 34,
+   "t": 230.5,
+   "de": "TH_A_IZQ+PANEL+FRASE",
+   "a": "TH_A_IZQ+PANEL+FRASE",
+   "que": "frase nueva",
+   "palabra": "I",
+   "delta_palabra_ms": -99
+  },
+  {
+   "n": 35,
+   "t": 243.61,
+   "de": "TH_A",
+   "a": "TH_B",
+   "que": "cambio de cámara",
+   "palabra": "And",
+   "delta_palabra_ms": -335
+  },
+  {
+   "n": 36,
+   "t": 278.38,
+   "de": "TH_A_IZQ+PANEL+FRASE",
+   "a": "TH_A",
+   "que": "sale el panel",
+   "palabra": "By",
+   "delta_palabra_ms": -394
+  },
+  {
+   "n": 37,
+   "t": 291.19,
+   "de": "TH_A",
+   "a": "GRAFICO",
+   "que": "corte a gráfico (entra con desenfoque)",
+   "palabra": "only",
+   "delta_palabra_ms": 80
+  },
+  {
+   "n": 38,
+   "t": 296.6,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "like",
+   "delta_palabra_ms": -22
+  },
+  {
+   "n": 39,
+   "t": 309.98,
+   "de": "TH_A",
+   "a": "GRAFICO",
+   "que": "corte a gráfico que se arma",
+   "palabra": "even",
+   "delta_palabra_ms": 127
+  },
+  {
+   "n": 40,
+   "t": 315.45,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "right?",
+   "delta_palabra_ms": 239
+  },
+  {
+   "n": 41,
+   "t": 321.15,
+   "de": "TH_A",
+   "a": "BROLL",
+   "que": "corte a otra filmación",
+   "palabra": "Real",
+   "delta_palabra_ms": -103
+  },
+  {
+   "n": 42,
+   "t": 321.62,
+   "de": "BROLL",
+   "a": "GRAFICO_BLANCO",
+   "que": "corte a gráfico sobre blanco",
+   "palabra": "I'm",
+   "delta_palabra_ms": -90
+  },
+  {
+   "n": 43,
+   "t": 323.56,
+   "de": "GRAFICO_BLANCO",
+   "a": "GRAFICO_BLANCO",
+   "que": "movimiento 3D del gráfico",
+   "palabra": "from",
+   "delta_palabra_ms": -84
+  },
+  {
+   "n": 44,
+   "t": 324.56,
+   "de": "GRAFICO_BLANCO",
+   "a": "GRAFICO_BLANCO",
+   "que": "movimiento 3D del gráfico",
+   "palabra": "to",
+   "delta_palabra_ms": -325
+  },
+  {
+   "n": 45,
+   "t": 326.46,
+   "de": "GRAFICO_BLANCO",
+   "a": "BROLL",
+   "que": "corte a b-roll",
+   "palabra": "that",
+   "delta_palabra_ms": 116
+  },
+  {
+   "n": 46,
+   "t": 329.9,
+   "de": "BROLL",
+   "a": "BROLL",
+   "que": "corte entre tomas de b-roll",
+   "palabra": "And",
+   "delta_palabra_ms": 42
+  },
+  {
+   "n": 47,
+   "t": 335.44,
+   "de": "BROLL",
+   "a": "GRAFICO_BLANCO",
+   "que": "corte a gráfico",
+   "palabra": "And",
+   "delta_palabra_ms": 229
+  },
+  {
+   "n": 48,
+   "t": 336.24,
+   "de": "GRAFICO_BLANCO",
+   "a": "GRAFICO_BLANCO",
+   "que": "acercamiento 3D a un detalle",
+   "palabra": "each",
+   "delta_palabra_ms": 88
+  },
+  {
+   "n": 49,
+   "t": 345.48,
+   "de": "GRAFICO_BLANCO",
+   "a": "BROLL+FRASE",
+   "que": "corte a b-roll con frase",
+   "palabra": "software,",
+   "delta_palabra_ms": 215
+  },
+  {
+   "n": 50,
+   "t": 349.68,
+   "de": "BROLL+FRASE",
+   "a": "BROLL+FRASE",
+   "que": "lista de palabras",
+   "palabra": "all",
+   "delta_palabra_ms": 194
+  },
+  {
+   "n": 51,
+   "t": 353.35,
+   "de": "BROLL",
+   "a": "BROLL+FRASE",
+   "que": "frase nueva",
+   "palabra": "And",
+   "delta_palabra_ms": 167
+  },
+  {
+   "n": 52,
+   "t": 359.13,
+   "de": "BROLL",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "And",
+   "delta_palabra_ms": -241
+  },
+  {
+   "n": 53,
+   "t": 381.95,
+   "de": "TH_A_IZQ+PANEL+FRASE",
+   "a": "GRAFICO",
+   "que": "corte a gráfico que se arma (máquina de escribir)",
+   "palabra": "the",
+   "delta_palabra_ms": 229
+  },
+  {
+   "n": 54,
+   "t": 389.89,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "And",
+   "delta_palabra_ms": 91
+  },
+  {
+   "n": 55,
+   "t": 397.83,
+   "de": "TH_A+TITULO",
+   "a": "GRAFICO",
+   "que": "corte a gráfico",
+   "palabra": "if",
+   "delta_palabra_ms": 92
+  },
+  {
+   "n": 56,
+   "t": 414.01,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "And",
+   "delta_palabra_ms": 115
+  },
+  {
+   "n": 57,
+   "t": 427.16,
+   "de": "TH_A",
+   "a": "GRAFICO",
+   "que": "corte a gráfico",
+   "palabra": "but",
+   "delta_palabra_ms": 82
+  },
+  {
+   "n": 58,
+   "t": 435.64,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "But",
+   "delta_palabra_ms": 155
+  },
+  {
+   "n": 59,
+   "t": 440.97,
+   "de": "TH_A+GRAFICOS_LATERALES",
+   "a": "GRAFICO",
+   "que": "corte a gráfico",
+   "palabra": "So",
+   "delta_palabra_ms": 103
+  },
+  {
+   "n": 60,
+   "t": 453.05,
+   "de": "GRAFICO",
+   "a": "GRAFICO",
+   "que": "gráfico nuevo (tuit)",
+   "palabra": "We",
+   "delta_palabra_ms": 199
+  },
+  {
+   "n": 61,
+   "t": 469.07,
+   "de": "GRAFICO",
+   "a": "GRAFICO",
+   "que": "gráfico nuevo",
+   "palabra": "call",
+   "delta_palabra_ms": 87
+  },
+  {
+   "n": 62,
+   "t": 476.18,
+   "de": "GRAFICO",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "Whereas",
+   "delta_palabra_ms": 130
+  },
+  {
+   "n": 63,
+   "t": 495.03,
+   "de": "TH_A",
+   "a": "TH_B",
+   "que": "cambio de cámara",
+   "palabra": "And",
+   "delta_palabra_ms": 140
+  },
+  {
+   "n": 64,
+   "t": 532.57,
+   "de": "TH_A_IZQ+PANEL",
+   "a": "TH_A",
+   "que": "sale el panel",
+   "palabra": "So",
+   "delta_palabra_ms": 196
+  },
+  {
+   "n": 65,
+   "t": 535.2,
+   "de": "TH_A_CERRADO",
+   "a": "TH_A",
+   "que": "jump cut punch-out",
+   "palabra": "If",
+   "delta_palabra_ms": -139
+  },
+  {
+   "n": 66,
+   "t": 580.31,
+   "de": "TH_A",
+   "a": "GRAFICO",
+   "que": "corte a gráfico que se arma",
+   "palabra": "If",
+   "delta_palabra_ms": 88
+  },
+  {
+   "n": 67,
+   "t": 585.55,
+   "de": "GRAFICO",
+   "a": "TH_A_DER+LISTA",
+   "que": "vuelta a cámara reencuadrada con lista",
+   "palabra": "you",
+   "delta_palabra_ms": 131
+  },
+  {
+   "n": 68,
+   "t": 599.9,
+   "de": "TH_A_DER+FRASE",
+   "a": "TH_B",
+   "que": "cambio de cámara",
+   "palabra": "prepared",
+   "delta_palabra_ms": 67
+  },
+  {
+   "n": 69,
+   "t": 605.74,
+   "de": "TH_A_DER+GRAFICO_LATERAL",
+   "a": "TH_A",
+   "que": "vuelta a cámara",
+   "palabra": "and",
+   "delta_palabra_ms": 53
+  },
+  {
+   "n": 70,
+   "t": 620.62,
+   "de": "TH_A",
+   "a": "NEGRO",
+   "que": "fin: fundido a negro con resplandor azul",
+   "palabra": null,
+   "delta_palabra_ms": -211
+  }
+ ]
+}
