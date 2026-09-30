@@ -40,4 +40,4 @@ Sin parada de Pablo. Chequeo automático del paso 4 (códecs y duración).
 
 - 2026-09-30, `alex-hormozi-21flGkcZO3A` (621 s informados): sin filtro de códec, yt-dlp bajó el formato 616 (VP9 dentro de mp4, 232 MB). Con `vcodec^=avc1` baja 137+140: H.264 1920×1080 a 29,97 fps constantes + AAC 44,1 kHz estéreo, 150 MB, 620,90 s. Bajada completa en ~1 min.
 - 2026-09-30: sin `--js-runtimes node`, yt-dlp avisa que falta un runtime de JavaScript y que pueden faltar formatos (YouTube). Con Node 22 no avisa.
-- 2026-09-30: la referencia del piloto es horizontal 16:9 y el Reel es vertical 9:16. La gramática (ritmo, cortes, movimientos, captions, gráficos, sonido) se toma igual; la composición se traduce a 9:16 en A06.
+- 2026-09-30: la referencia del piloto es horizontal 16:9 y el Reel es vertical 9:16. La gramática (ritmo, cortes, movimientos, captions, gráficos, sonido) se toma igual; la composición se traduce al perfil `reel` en A07.

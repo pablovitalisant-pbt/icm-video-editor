@@ -26,25 +26,25 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 **A-003** (2026-09-30, Claude) — Complementos al flujo: piezas propuestas en `primera-conversacion.md` que Pablo aceptó ("no dejes NADA afuera") y que quedaron fuera de v1 y de v2. Cada una se integra en su etapa:
 - C-1 Análisis técnico de la referencia: medir también la sonoridad (loudness). → A02
 - C-2 Ingesta: identificador único por referencia y por Reel. → A01, B01
-- C-3 Análisis narrativo: también setup, cambio de ritmo, duración de cada sección, densidad de información y patrón de retención. No se copia el contenido del referente: se extrae su gramática narrativa. → A05
-- C-4 `EDITING_STYLE.md` suma secciones propias para: texto en pantalla (distinto de captions), B-roll, color, composición, zoom/punch-in, y "qué NO hacer". → A06
+- C-3 Análisis narrativo: también setup, cambio de ritmo, duración de cada sección, densidad de información y patrón de retención. No se copia el contenido del referente: se extrae su gramática narrativa. → A06
+- C-4 `EDITING_STYLE.md` suma secciones propias para: texto en pantalla (distinto de captions), B-roll, color, composición, zoom/punch-in, y "qué NO hacer". → A07
 - C-5 El raw puede traer varias cámaras, varias tomas, clips repetidos y audio grabado aparte: se sincronizan cámaras y audio externo antes de transcribir. → B01
 - C-6 Render final: 9:16 y metadata explícitos. La validación final revisa también captions, sincronización y volumen. → B13
-- C-7 Roles que faltaban en §46: Transcript Analyst (→ A05, B02) y Graphics Planner (→ B06).
+- C-7 Roles que faltaban en §46: Transcript Analyst (→ A03, B02) y Graphics Planner (→ B06).
 - C-8 Queda previsto, opcional y sin construir hasta que Pablo lo pida, un calendario de publicación (`CONTENT_CALENDAR.md`) después del paquete de publicación. → B14
 - C-9 Cold read: revisar también si hay números sin fuente. → B05
 
 **A-010** (2026-09-30, Claude) — Arquitectura (plan; se ajusta al construir cada etapa). *Bloques A y B: precisados por A-011.*
 - Un solo agente recorre etapas numeradas; los roles de §46 son etapas, no agentes separados. Una etapa puede delegar en un subagente solo si su CONTEXT.md lo dice.
 - Bloque A "aprender un estilo": una vez por referencia; produce un estilo reutilizable en `estilos/<id>/` (v2 §31: EDITING_STYLE.md es reutilizable para varios Reels).
-- Bloque B "editar un Reel": una vez por Reel, usando un estilo; trabaja en `reels/<id>/`.
+- Bloque B "editar un video": una vez por video, usando un estilo; trabaja en `videos/<id>/` (A-013).
 - Motor: Remotion como núcleo de composición, FFmpeg para operaciones de bajo nivel, HyperFrames como complemento de motion graphics (v2 §2, §49). Licencia de Remotion: gratis para individuos, también en uso comercial, y para equipos de hasta 3 personas (remotion.dev/docs/license/faq, verificado 2026-09-30).
 
 **A-011** (2026-09-30, Pablo; detalle de carpetas: Claude) — Repositorio de estilos. Cambia el flujo de v2, que analizaba una referencia por cada Reel:
 - Un estilo se extrae UNA vez desde un video de referencia (edición, gráficos, sonido, todo) y queda guardado como plantilla. Para editar un Reel se elige un estilo por su nombre; no se analiza ninguna referencia por Reel.
 - Cada estilo tiene un nombre personalizado. Con clientes, cada cliente tiene su estilo identificable.
 - Un estilo = gramática de edición (sale de la referencia) + identidad de marca (colores, tipografías, logo: salen de la marca del dueño del estilo, no de la referencia).
-- Carpetas (Claude): `referencias/<id>/` guarda el video de referencia y su análisis (A01-A05), reutilizable por varios estilos. `estilos/<slug-del-nombre>/` guarda el estilo: `estilo.md` (nombre, dueño, referencia de origen), `EDITING_STYLE.md`, la marca, el Style System y `GRAPHICS_GUIDE.md` (A06-A07). Estilo nuevo para un cliente con la misma gramática = copiar la carpeta del estilo y cambiar la marca (sin volver a analizar la referencia).
+- Carpetas (Claude): `referencias/<id>/` guarda el video de referencia y su análisis (A01-A06), reutilizable por varios estilos. `estilos/<slug-del-nombre>/` guarda el estilo: `estilo.md` (nombre, dueño, referencia de origen), `EDITING_STYLE.md`, la marca, el Style System y `GRAPHICS_GUIDE.md` (A07-A08). Estilo nuevo para un cliente con la misma gramática = copiar la carpeta del estilo y cambiar la marca (sin volver a analizar la referencia).
 - El bloque B recibe el nombre del estilo. La comparación contra la referencia (v2 §24) se hace contra el análisis guardado en `referencias/<id>/`: se compara la gramática (ritmo, cortes, movimientos, sonido); los colores y tipografías se comparan contra la marca.
 
 **A-012** (2026-09-30, Pablo) — Caso piloto:
@@ -52,6 +52,14 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - Colores, tipografías y todo lo de identidad: según la marca de Servicios Digitales PBT, https://www.serviciosdigitalespbt.site/
 - Raw footage: `C:\Users\pablo\Videos\Servicios Digitales PBT\Cómo construir\Método pBRAVO\raw.mp4`; el guion está en la misma carpeta.
 - (Claude) El raw es muy largo: el piloto usa solo el tramo de la primera idea, "el cambio de paradigma".
+
+**A-013** (2026-09-30, Pablo; detalle: Claude) — Un solo ICM edita los dos formatos: Reel (vertical) y contenido largo (long form). Para el piloto se construye primero el Reel.
+- (Claude) El formato es un dato del pedido de edición ("edita este raw con el estilo X, formato reel|largo"). Cada formato tiene su perfil en `_sistema/formatos/<formato>.md`: relación de aspecto y resolución, zonas seguras, duración máxima, ritmo esperado, reglas de gancho, tamaño de captions y entregables (portada en Reel; miniatura y capítulos en largo). Las etapas que dependen del formato leen ese perfil; la cadena de etapas es la misma.
+- (Claude) Un estilo guarda la gramática una vez y agrega una sección por formato solo donde la regla cambia.
+- (Claude) La carpeta de trabajo del bloque B es `videos/<id>/` (no `reels/`). Nada se escribe con 9:16 fijo fuera del perfil `reel`.
+- (Claude) El largo se procesa por tramos (capítulos) donde mirar cuadro por cuadro no es viable. El perfil `largo` se construye cuando el Reel funcione de punta a punta.
+
+**A-014** (2026-09-30, Claude) — La transcripción de la referencia (v2 paso 21) pasa antes del análisis visual y del de audio: los pasos 7, 8 y 20 piden relacionar cortes, zooms y sonidos con la palabra dicha, y sin tiempos por palabra no se puede. Orden del bloque A: A01 ingesta, A02 técnico, A03 transcripción, A04 visual, A05 audio, A06 narrativo, A07 `EDITING_STYLE.md` + marca, A08 Style System y gráficos.
 
 ### Método de construcción
 
@@ -92,3 +100,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 
 - 2026-09-30 — Creación: A-001 a A-010.
 - 2026-09-30 — A-011 repositorio de estilos (precisa A-010), A-012 caso piloto.
+- 2026-09-30 — A-013 un ICM para Reel y largo. A-014 transcripción de la referencia antes del análisis visual.

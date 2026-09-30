@@ -1,6 +1,6 @@
 # ICM Video Editor
 
-Edita Reels profesionales: recibe un video de referencia y una carpeta de raw footage, aprende el lenguaje audiovisual del referente (ritmo, cortes, captions, gráficos, sonido) y lo aplica al material nuevo con Remotion + FFmpeg (+ HyperFrames). Sale `FINAL.mp4`.
+Edita videos profesionales, en formato Reel o largo (A-013), con un estilo del repositorio (A-011): cada estilo se aprende una vez de un video de referencia (ritmo, cortes, captions, gráficos, sonido) y lleva la marca de su dueño. Remotion + FFmpeg (+ HyperFrames). Sale `FINAL.mp4`.
 
 `ACUERDOS.md` manda: si otro archivo lo contradice, vale ACUERDOS.md.
 
@@ -10,7 +10,7 @@ Edita Reels profesionales: recibe un video de referencia y una carpeta de raw fo
 |---|---|
 | construir o seguir construyendo el ICM (cualquier cuenta de Claude) | `_construccion/RELEVO.md` |
 | programar un slice PBT-IA (Claude Code) | `_construccion/PROGRAMADOR.md` y el contrato `_construccion/slices/S-NNN.md` que te pasaron |
-| crear un estilo o editar un Reel | "Rutas del agente editor", abajo |
+| crear un estilo o editar un video | "Rutas del agente editor", abajo |
 
 ## Dónde está cada cosa
 
@@ -30,4 +30,4 @@ Se llena a medida que cada etapa queda documentada (A-005, A-007). Una etapa que
 |---|---|
 | crear un estilo nuevo (nombre + referencia + marca) | `etapas/A01_ingesta-referencia/CONTEXT.md`; después, en orden: `etapas/A02_analisis-tecnico/CONTEXT.md` |
 | seguir un estilo a medias | ver qué salidas ya existen en `referencias/<id>/` y `estilos/<slug>/` (cada CONTEXT.md dice las suyas) y seguir con la primera etapa sin salida |
-| editar un Reel | todavía no se puede: el bloque B no está construido |
+| editar un video | todavía no se puede: el bloque B no está construido |
