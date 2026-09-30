@@ -1,0 +1,1025 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\alex-hormozi-21flGkcZO3A\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 620.901587,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 18607,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 1.668333,
+      "fin_s": 1.668333,
+      "pico_s": 1.668333,
+      "pico": 4.337,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "that",
+      "palabra_despues": "makes",
+      "delta_palabra_ms": 5
+    },
+    {
+      "n": 2,
+      "inicio_s": 2.736067,
+      "fin_s": 2.736067,
+      "pico_s": 2.736067,
+      "pico": 8.116,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "money?",
+      "palabra_despues": "Not",
+      "delta_palabra_ms": 38
+    },
+    {
+      "n": 3,
+      "inicio_s": 4.270933,
+      "fin_s": 4.270933,
+      "pico_s": 4.270933,
+      "pico": 15.113,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "reach.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 105
+    },
+    {
+      "n": 4,
+      "inicio_s": 8.008,
+      "fin_s": 8.008,
+      "pico_s": 8.008,
+      "pico": 11.319,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "year.",
+      "palabra_despues": "We",
+      "delta_palabra_ms": 12
+    },
+    {
+      "n": 5,
+      "inicio_s": 10.543867,
+      "fin_s": 10.543867,
+      "pico_s": 10.543867,
+      "pico": 5.447,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "subscribers.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 199
+    },
+    {
+      "n": 6,
+      "inicio_s": 13.747067,
+      "fin_s": 13.747067,
+      "pico_s": 13.747067,
+      "pico": 16.208,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "And",
+      "palabra_despues": "just",
+      "delta_palabra_ms": 39
+    },
+    {
+      "n": 7,
+      "inicio_s": 16.483133,
+      "fin_s": 17.684333,
+      "pico_s": 16.483133,
+      "pico": 38.426,
+      "n_cuadros": 9,
+      "clase": "animacion",
+      "palabra_antes": "part,",
+      "palabra_despues": "we",
+      "delta_palabra_ms": 166
+    },
+    {
+      "n": 8,
+      "inicio_s": 18.184833,
+      "fin_s": 18.852167,
+      "pico_s": 18.5185,
+      "pico": 7.121,
+      "n_cuadros": 5,
+      "clase": "animacion",
+      "palabra_antes": "in",
+      "palabra_despues": "sales",
+      "delta_palabra_ms": -14
+    },
+    {
+      "n": 9,
+      "inicio_s": 19.2192,
+      "fin_s": 19.9199,
+      "pico_s": 19.9199,
+      "pico": 15.067,
+      "n_cuadros": 6,
+      "clase": "animacion",
+      "palabra_antes": "weekend",
+      "palabra_despues": "at",
+      "delta_palabra_ms": 113
+    },
+    {
+      "n": 10,
+      "inicio_s": 21.354667,
+      "fin_s": 21.354667,
+      "pico_s": 21.354667,
+      "pico": 18.013,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "a",
+      "palabra_despues": "big",
+      "delta_palabra_ms": 119
+    },
+    {
+      "n": 11,
+      "inicio_s": 24.758067,
+      "fin_s": 24.758067,
+      "pico_s": 24.758067,
+      "pico": 4.336,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "And",
+      "palabra_despues": "so",
+      "delta_palabra_ms": 19
+    },
+    {
+      "n": 12,
+      "inicio_s": 31.2312,
+      "fin_s": 31.2312,
+      "pico_s": 31.2312,
+      "pico": 21.249,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "do.",
+      "palabra_despues": "FYI,",
+      "delta_palabra_ms": -9
+    },
+    {
+      "n": 13,
+      "inicio_s": 33.666967,
+      "fin_s": 33.666967,
+      "pico_s": 33.666967,
+      "pico": 5.587,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "of",
+      "palabra_despues": "the",
+      "delta_palabra_ms": -23
+    },
+    {
+      "n": 14,
+      "inicio_s": 36.403033,
+      "fin_s": 36.403033,
+      "pico_s": 36.403033,
+      "pico": 5.27,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "importantly,",
+      "palabra_despues": "the",
+      "delta_palabra_ms": 103
+    },
+    {
+      "n": 15,
+      "inicio_s": 38.671967,
+      "fin_s": 38.805433,
+      "pico_s": 38.772067,
+      "pico": 41.528,
+      "n_cuadros": 5,
+      "clase": "animacion",
+      "palabra_antes": "same.",
+      "palabra_despues": "Number",
+      "delta_palabra_ms": -165
+    },
+    {
+      "n": 16,
+      "inicio_s": 43.2432,
+      "fin_s": 43.2432,
+      "pico_s": 43.2432,
+      "pico": 26.29,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "with?",
+      "palabra_despues": "If",
+      "delta_palabra_ms": 148
+    },
+    {
+      "n": 17,
+      "inicio_s": 55.889167,
+      "fin_s": 55.889167,
+      "pico_s": 55.889167,
+      "pico": 13.356,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "spots,",
+      "palabra_despues": "right?",
+      "delta_palabra_ms": 86
+    },
+    {
+      "n": 18,
+      "inicio_s": 62.6626,
+      "fin_s": 62.6626,
+      "pico_s": 62.6626,
+      "pico": 12.749,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "of",
+      "palabra_despues": "audience",
+      "delta_palabra_ms": -86
+    },
+    {
+      "n": 19,
+      "inicio_s": 64.697967,
+      "fin_s": 64.697967,
+      "pico_s": 64.697967,
+      "pico": 14.199,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "views.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 100
+    },
+    {
+      "n": 20,
+      "inicio_s": 70.937533,
+      "fin_s": 70.937533,
+      "pico_s": 70.937533,
+      "pico": 12.949,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "content",
+      "palabra_despues": "are",
+      "delta_palabra_ms": 182
+    },
+    {
+      "n": 21,
+      "inicio_s": 76.6766,
+      "fin_s": 76.6766,
+      "pico_s": 76.6766,
+      "pico": 14.675,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "customers.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 106
+    },
+    {
+      "n": 22,
+      "inicio_s": 78.011267,
+      "fin_s": 78.011267,
+      "pico_s": 78.011267,
+      "pico": 4.969,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "then",
+      "palabra_despues": "pay",
+      "delta_palabra_ms": -7
+    },
+    {
+      "n": 23,
+      "inicio_s": 79.012267,
+      "fin_s": 79.012267,
+      "pico_s": 79.012267,
+      "pico": 12.759,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "attention.",
+      "palabra_despues": "So",
+      "delta_palabra_ms": 113
+    },
+    {
+      "n": 24,
+      "inicio_s": 93.526767,
+      "fin_s": 93.526767,
+      "pico_s": 93.526767,
+      "pico": 12.12,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "that.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 186
+    },
+    {
+      "n": 25,
+      "inicio_s": 109.642867,
+      "fin_s": 109.642867,
+      "pico_s": 109.642867,
+      "pico": 9.775,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "like,",
+      "palabra_despues": "how",
+      "delta_palabra_ms": -84
+    },
+    {
+      "n": 26,
+      "inicio_s": 120.687233,
+      "fin_s": 120.687233,
+      "pico_s": 120.687233,
+      "pico": 8.835,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "test.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 194
+    },
+    {
+      "n": 27,
+      "inicio_s": 140.8407,
+      "fin_s": 141.007533,
+      "pico_s": 140.9408,
+      "pico": 55.98,
+      "n_cuadros": 5,
+      "clase": "animacion",
+      "palabra_antes": "customers.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 196
+    },
+    {
+      "n": 28,
+      "inicio_s": 149.115633,
+      "fin_s": 149.115633,
+      "pico_s": 149.115633,
+      "pico": 9.567,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "up.",
+      "palabra_despues": "The",
+      "delta_palabra_ms": 89
+    },
+    {
+      "n": 29,
+      "inicio_s": 159.826333,
+      "fin_s": 159.826333,
+      "pico_s": 159.826333,
+      "pico": 14.735,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "up.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 127
+    },
+    {
+      "n": 30,
+      "inicio_s": 161.227733,
+      "fin_s": 161.227733,
+      "pico_s": 161.227733,
+      "pico": 11.579,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "of",
+      "palabra_despues": "what",
+      "delta_palabra_ms": 26
+    },
+    {
+      "n": 31,
+      "inicio_s": 167.0669,
+      "fin_s": 167.0669,
+      "pico_s": 167.0669,
+      "pico": 12.401,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "it.",
+      "palabra_despues": "That's",
+      "delta_palabra_ms": -129
+    },
+    {
+      "n": 32,
+      "inicio_s": 181.714867,
+      "fin_s": 181.714867,
+      "pico_s": 181.714867,
+      "pico": 16.21,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "recently.",
+      "palabra_despues": "So",
+      "delta_palabra_ms": 114
+    },
+    {
+      "n": 33,
+      "inicio_s": 183.750233,
+      "fin_s": 183.750233,
+      "pico_s": 183.750233,
+      "pico": 5.382,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "cool.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 140
+    },
+    {
+      "n": 34,
+      "inicio_s": 230.496933,
+      "fin_s": 230.5303,
+      "pico_s": 230.496933,
+      "pico": 8.643,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "reason",
+      "palabra_despues": "I",
+      "delta_palabra_ms": -99
+    },
+    {
+      "n": 35,
+      "inicio_s": 243.610033,
+      "fin_s": 243.610033,
+      "pico_s": 243.610033,
+      "pico": 11.962,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "out.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": -335
+    },
+    {
+      "n": 36,
+      "inicio_s": 278.3781,
+      "fin_s": 278.3781,
+      "pico_s": 278.3781,
+      "pico": 19.574,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "business.",
+      "palabra_despues": "By",
+      "delta_palabra_ms": -394
+    },
+    {
+      "n": 37,
+      "inicio_s": 291.1909,
+      "fin_s": 291.1909,
+      "pico_s": 291.1909,
+      "pico": 12.514,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "because",
+      "palabra_despues": "only",
+      "delta_palabra_ms": 80
+    },
+    {
+      "n": 38,
+      "inicio_s": 296.5963,
+      "fin_s": 296.5963,
+      "pico_s": 296.5963,
+      "pico": 15.289,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "including",
+      "palabra_despues": "like",
+      "delta_palabra_ms": -22
+    },
+    {
+      "n": 39,
+      "inicio_s": 309.976333,
+      "fin_s": 309.976333,
+      "pico_s": 309.976333,
+      "pico": 12.94,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "so",
+      "palabra_despues": "even",
+      "delta_palabra_ms": 127
+    },
+    {
+      "n": 40,
+      "inicio_s": 315.448467,
+      "fin_s": 315.448467,
+      "pico_s": 315.448467,
+      "pico": 13.555,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "thirds,",
+      "palabra_despues": "right?",
+      "delta_palabra_ms": 239
+    },
+    {
+      "n": 41,
+      "inicio_s": 321.154167,
+      "fin_s": 321.154167,
+      "pico_s": 321.154167,
+      "pico": 14.616,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "it.",
+      "palabra_despues": "Real",
+      "delta_palabra_ms": -103
+    },
+    {
+      "n": 42,
+      "inicio_s": 321.6213,
+      "fin_s": 322.7224,
+      "pico_s": 322.7224,
+      "pico": 45.355,
+      "n_cuadros": 9,
+      "clase": "animacion",
+      "palabra_antes": "quick,",
+      "palabra_despues": "I'm",
+      "delta_palabra_ms": -90
+    },
+    {
+      "n": 43,
+      "inicio_s": 323.556567,
+      "fin_s": 324.2239,
+      "pico_s": 324.057067,
+      "pico": 15.421,
+      "n_cuadros": 5,
+      "clase": "animacion",
+      "palabra_antes": "roadmap",
+      "palabra_despues": "from",
+      "delta_palabra_ms": -84
+    },
+    {
+      "n": 44,
+      "inicio_s": 324.557567,
+      "fin_s": 325.391733,
+      "pico_s": 324.891233,
+      "pico": 9.412,
+      "n_cuadros": 6,
+      "clase": "animacion",
+      "palabra_antes": "zero",
+      "palabra_despues": "to",
+      "delta_palabra_ms": -325
+    },
+    {
+      "n": 45,
+      "inicio_s": 326.459467,
+      "fin_s": 326.459467,
+      "pico_s": 326.459467,
+      "pico": 32.232,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "plus.",
+      "palabra_despues": "that",
+      "delta_palabra_ms": 116
+    },
+    {
+      "n": 46,
+      "inicio_s": 329.896233,
+      "fin_s": 329.896233,
+      "pico_s": 329.896233,
+      "pico": 23.124,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "times.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 42
+    },
+    {
+      "n": 47,
+      "inicio_s": 335.4351,
+      "fin_s": 335.4351,
+      "pico_s": 335.4351,
+      "pico": 47.819,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "through.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 229
+    },
+    {
+      "n": 48,
+      "inicio_s": 336.2359,
+      "fin_s": 336.402733,
+      "pico_s": 336.2359,
+      "pico": 5.429,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "broke",
+      "palabra_despues": "each",
+      "delta_palabra_ms": 88
+    },
+    {
+      "n": 49,
+      "inicio_s": 345.478467,
+      "fin_s": 345.478467,
+      "pico_s": 345.478467,
+      "pico": 44.717,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "across",
+      "palabra_despues": "software,",
+      "delta_palabra_ms": 215
+    },
+    {
+      "n": 50,
+      "inicio_s": 349.682667,
+      "fin_s": 349.682667,
+      "pico_s": 349.682667,
+      "pico": 16.564,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "mortar,",
+      "palabra_despues": "all",
+      "delta_palabra_ms": 194
+    },
+    {
+      "n": 51,
+      "inicio_s": 353.353,
+      "fin_s": 353.353,
+      "pico_s": 353.353,
+      "pico": 23.378,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "free.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 167
+    },
+    {
+      "n": 52,
+      "inicio_s": 359.125433,
+      "fin_s": 359.292267,
+      "pico_s": 359.225533,
+      "pico": 59.54,
+      "n_cuadros": 5,
+      "clase": "animacion",
+      "palabra_antes": "free.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": -241
+    },
+    {
+      "n": 53,
+      "inicio_s": 381.948233,
+      "fin_s": 381.948233,
+      "pico_s": 381.948233,
+      "pico": 12.139,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "that",
+      "palabra_despues": "the",
+      "delta_palabra_ms": 229
+    },
+    {
+      "n": 54,
+      "inicio_s": 389.8895,
+      "fin_s": 389.8895,
+      "pico_s": 389.8895,
+      "pico": 15.686,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "like.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 91
+    },
+    {
+      "n": 55,
+      "inicio_s": 397.830767,
+      "fin_s": 397.830767,
+      "pico_s": 397.830767,
+      "pico": 13.772,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "like,",
+      "palabra_despues": "if",
+      "delta_palabra_ms": 92
+    },
+    {
+      "n": 56,
+      "inicio_s": 414.0136,
+      "fin_s": 414.0136,
+      "pico_s": 414.0136,
+      "pico": 16.33,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "more.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 115
+    },
+    {
+      "n": 57,
+      "inicio_s": 427.160067,
+      "fin_s": 427.160067,
+      "pico_s": 427.160067,
+      "pico": 12.688,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "wait,",
+      "palabra_despues": "but",
+      "delta_palabra_ms": 82
+    },
+    {
+      "n": 58,
+      "inicio_s": 435.6352,
+      "fin_s": 435.6352,
+      "pico_s": 435.6352,
+      "pico": 13.622,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "together.",
+      "palabra_despues": "But",
+      "delta_palabra_ms": 155
+    },
+    {
+      "n": 59,
+      "inicio_s": 440.973867,
+      "fin_s": 440.973867,
+      "pico_s": 440.973867,
+      "pico": 26.71,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "revenue.",
+      "palabra_despues": "So",
+      "delta_palabra_ms": 103
+    },
+    {
+      "n": 60,
+      "inicio_s": 453.0526,
+      "fin_s": 453.0526,
+      "pico_s": 453.0526,
+      "pico": 27.543,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "no.",
+      "palabra_despues": "We",
+      "delta_palabra_ms": 199
+    },
+    {
+      "n": 61,
+      "inicio_s": 469.0686,
+      "fin_s": 469.0686,
+      "pico_s": 469.0686,
+      "pico": 6.247,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "I'll",
+      "palabra_despues": "call",
+      "delta_palabra_ms": 87
+    },
+    {
+      "n": 62,
+      "inicio_s": 476.1757,
+      "fin_s": 476.1757,
+      "pico_s": 476.1757,
+      "pico": 14.124,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "video.",
+      "palabra_despues": "Whereas",
+      "delta_palabra_ms": 130
+    },
+    {
+      "n": 63,
+      "inicio_s": 495.027867,
+      "fin_s": 495.027867,
+      "pico_s": 495.027867,
+      "pico": 12.84,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "challenge.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 140
+    },
+    {
+      "n": 64,
+      "inicio_s": 532.565367,
+      "fin_s": 532.565367,
+      "pico_s": 532.565367,
+      "pico": 16.448,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "quarter.",
+      "palabra_despues": "So",
+      "delta_palabra_ms": 196
+    },
+    {
+      "n": 65,
+      "inicio_s": 535.201333,
+      "fin_s": 535.201333,
+      "pico_s": 535.201333,
+      "pico": 6.08,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "you.",
+      "palabra_despues": "If",
+      "delta_palabra_ms": -139
+    },
+    {
+      "n": 66,
+      "inicio_s": 580.313067,
+      "fin_s": 580.313067,
+      "pico_s": 580.313067,
+      "pico": 12.393,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "is.",
+      "palabra_despues": "If",
+      "delta_palabra_ms": 88
+    },
+    {
+      "n": 67,
+      "inicio_s": 585.551633,
+      "fin_s": 585.551633,
+      "pico_s": 585.551633,
+      "pico": 13.242,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "are,",
+      "palabra_despues": "you",
+      "delta_palabra_ms": 131
+    },
+    {
+      "n": 68,
+      "inicio_s": 599.8993,
+      "fin_s": 599.8993,
+      "pico_s": 599.8993,
+      "pico": 14.85,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Be",
+      "palabra_despues": "prepared",
+      "delta_palabra_ms": 67
+    },
+    {
+      "n": 69,
+      "inicio_s": 605.738467,
+      "fin_s": 605.738467,
+      "pico_s": 605.738467,
+      "pico": 14.255,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Yeah,",
+      "palabra_despues": "and",
+      "delta_palabra_ms": 53
+    },
+    {
+      "n": 70,
+      "inicio_s": 620.62,
+      "fin_s": 620.786833,
+      "pico_s": 620.7201,
+      "pico": 60.468,
+      "n_cuadros": 5,
+      "clase": "animacion",
+      "palabra_antes": "business.",
+      "palabra_despues": null,
+      "delta_palabra_ms": -211
+    }
+  ],
+  "quietos": [
+    {
+      "inicio_s": 13.146467,
+      "fin_s": 13.7137,
+      "dur_s": 0.567233
+    },
+    {
+      "inicio_s": 28.395033,
+      "fin_s": 31.197833,
+      "dur_s": 2.8028
+    },
+    {
+      "inicio_s": 40.073367,
+      "fin_s": 41.174467,
+      "dur_s": 1.1011
+    },
+    {
+      "inicio_s": 42.308933,
+      "fin_s": 43.209833,
+      "dur_s": 0.9009
+    },
+    {
+      "inicio_s": 44.677967,
+      "fin_s": 45.578867,
+      "dur_s": 0.9009
+    },
+    {
+      "inicio_s": 46.1461,
+      "fin_s": 46.880167,
+      "dur_s": 0.734067
+    },
+    {
+      "inicio_s": 47.580867,
+      "fin_s": 49.115733,
+      "dur_s": 1.534866
+    },
+    {
+      "inicio_s": 49.215833,
+      "fin_s": 51.384667,
+      "dur_s": 2.168834
+    },
+    {
+      "inicio_s": 52.118733,
+      "fin_s": 54.888167,
+      "dur_s": 2.769434
+    },
+    {
+      "inicio_s": 54.9549,
+      "fin_s": 55.8558,
+      "dur_s": 0.9009
+    },
+    {
+      "inicio_s": 63.696967,
+      "fin_s": 64.6646,
+      "dur_s": 0.967633
+    },
+    {
+      "inicio_s": 71.071,
+      "fin_s": 73.5735,
+      "dur_s": 2.5025
+    },
+    {
+      "inicio_s": 74.507767,
+      "fin_s": 76.643233,
+      "dur_s": 2.135466
+    },
+    {
+      "inicio_s": 163.129633,
+      "fin_s": 163.830333,
+      "dur_s": 0.7007
+    },
+    {
+      "inicio_s": 165.8657,
+      "fin_s": 167.033533,
+      "dur_s": 1.167833
+    },
+    {
+      "inicio_s": 295.228267,
+      "fin_s": 295.8956,
+      "dur_s": 0.667333
+    },
+    {
+      "inicio_s": 311.7114,
+      "fin_s": 312.2119,
+      "dur_s": 0.5005
+    },
+    {
+      "inicio_s": 312.278633,
+      "fin_s": 312.845867,
+      "dur_s": 0.567234
+    },
+    {
+      "inicio_s": 313.446467,
+      "fin_s": 314.480833,
+      "dur_s": 1.034366
+    },
+    {
+      "inicio_s": 314.881233,
+      "fin_s": 315.4151,
+      "dur_s": 0.533867
+    },
+    {
+      "inicio_s": 388.4881,
+      "fin_s": 389.856133,
+      "dur_s": 1.368033
+    },
+    {
+      "inicio_s": 413.479733,
+      "fin_s": 413.980233,
+      "dur_s": 0.5005
+    },
+    {
+      "inicio_s": 445.111333,
+      "fin_s": 449.182067,
+      "dur_s": 4.070734
+    },
+    {
+      "inicio_s": 450.7503,
+      "fin_s": 453.019233,
+      "dur_s": 2.268933
+    },
+    {
+      "inicio_s": 454.720933,
+      "fin_s": 455.922133,
+      "dur_s": 1.2012
+    },
+    {
+      "inicio_s": 457.490367,
+      "fin_s": 459.091967,
+      "dur_s": 1.6016
+    },
+    {
+      "inicio_s": 459.3589,
+      "fin_s": 459.8594,
+      "dur_s": 0.5005
+    },
+    {
+      "inicio_s": 460.593467,
+      "fin_s": 461.427633,
+      "dur_s": 0.834166
+    },
+    {
+      "inicio_s": 464.897767,
+      "fin_s": 469.035233,
+      "dur_s": 4.137466
+    },
+    {
+      "inicio_s": 470.1697,
+      "fin_s": 471.0706,
+      "dur_s": 0.9009
+    },
+    {
+      "inicio_s": 473.239433,
+      "fin_s": 473.9735,
+      "dur_s": 0.734067
+    },
+    {
+      "inicio_s": 474.5741,
+      "fin_s": 476.142333,
+      "dur_s": 1.568233
+    }
+  ],
+  "resumen": {
+    "n_eventos": 70,
+    "n_quietos": 32,
+    "n_cortes": 58,
+    "n_animaciones": 12,
+    "eventos_por_minuto": 6.764,
+    "mediana_entre_eventos_s": 5.739,
+    "s_quietos": 44.845
+  },
+  "hojas": [
+    "hojas/eventos_01.png",
+    "hojas/eventos_02.png",
+    "hojas/eventos_03.png"
+  ]
+}

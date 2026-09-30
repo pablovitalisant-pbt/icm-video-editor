@@ -42,7 +42,7 @@ $cmd = "`"C:\Program Files\PowerShell\7\pwsh.exe`" -NoProfile -ExecutionPolicy B
 Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = 'C:\Users\pablo\Documents\icm-video-editor' }
 ```
 
-- `lanzar-slice.ps1` (script de arranque; lo escribió el Director porque el programador no puede escribir su propio lanzador) toma solo las líneas `$env:` de la función `claude-deep` del perfil de pwsh (DeepSeek, `deepseek-v4-flash`, effort low) sin modificar el perfil ni copiar la clave, y corre `claude -p` con `--output-format json --permission-mode acceptEdits --allowedTools "Read,Write,Edit,Glob,Grep,Bash(python *),Bash(ffmpeg *),Bash(ffprobe *),Bash(git status*),Bash(git diff*)"`.
+- `lanzar-slice.ps1` (script de arranque; lo escribió el Director porque el programador no puede escribir su propio lanzador) toma solo las líneas `$env:` de la función `claude-deep` del perfil de pwsh (DeepSeek, `deepseek-v4-flash`, effort low) sin modificar el perfil ni copiar la clave, y corre `claude -p` con `--output-format json --permission-mode acceptEdits --allowedTools "Read,Write,Edit,Glob,Grep,Bash(python *),Bash(_sistema/herramientas/.venv/Scripts/python.exe *),Bash(ffmpeg *),Bash(ffprobe *),Bash(git status*),Bash(git diff*)"`.
 - `claude-deep` a secas no sirve para headless: la función llama a `claude` sin pasarle argumentos.
 - Cada llamada es una conversación nueva: el contrato tiene que ser autocontenido.
 - Seguimiento: el proceso `claude.exe` es hijo del `pwsh` lanzado; la respuesta queda en `_construccion/slices/S-NNN.log.json` al terminar (la última línea dice `FIN S-NNN en N s`). Mientras corre, el log está vacío.

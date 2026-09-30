@@ -16,6 +16,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | Node | 22.20.0 | runtime de JavaScript para yt-dlp; más adelante Remotion y HyperFrames | `node` (ya estaba en el PC) |
 | uv | 0.11.0 | crear el entorno e instalar paquetes | `uv` (ya estaba en el PC) |
 | `tecnico.py` | S-002 | ficha técnica de un video: pistas, dimensiones con rotación, fps, CFR/VFR, cuadros, sonoridad (A02, B01) | `...\.venv\Scripts\python.exe _sistema\herramientas\tecnico.py <video> <salida.json> [--frames]` |
+| `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | Python del sistema | 3.14.5 | solo `_construccion/verificar.py` (biblioteca estándar) | `python` |
 
 ## tecnico.py (S-002)
@@ -25,6 +26,15 @@ Escribe `<salida.json>`: `archivo`, `ruta`, `tamano_bytes`, `contenedor` {`forma
 - `video`/`audio` = la primera pista de cada tipo, esté en el índice que esté. `cfr` = true solo si r_frame_rate y avg_frame_rate son la misma fracción.
 - Si es VFR (o con `--frames`) escribe además `<salida>.frames.csv` (`cuadro,t_s`, en orden de presentación).
 - Error (archivo inexistente, sin pistas, falta ffprobe): mensaje a stderr, código 1, no escribe el JSON. Éxito: imprime `OK <salida.json>`.
+
+## eventos.py (S-003, S-004)
+
+Biblioteca estándar + Pillow + FFmpeg; corre con el Python del entorno. Tests: `_sistema\herramientas\.venv\Scripts\python.exe -m unittest discover -s _sistema/herramientas/tests` (18 en total con tecnico.py).
+- Puntaje de cambio por cuadro con el filtro `scdet` de FFmpeg (a 320 px de ancho) → `<carpeta>/puntajes.csv`. Evento = cuadros con puntaje ≥ umbral (4,0), agrupados si están a ≤ 0,25 s: `clase` "corte" (1 cuadro) o "animacion" (varios). Tramo quieto = puntaje < 0,01 durante ≥ 0,5 s (gráfico fijo o imagen congelada).
+- Con `--transcript` (WhisperX) agrega por evento `palabra_antes`, `palabra_despues` y `delta_palabra_ms`.
+- Hojas `<carpeta>/hojas/eventos_NN.png`: 24 eventos por hoja, 3 pares antes|después por fila, etiqueta `#n t p=pico "palabra"`. Cuadros en `<carpeta>/cuadros/`.
+- `<carpeta>/eventos.json`: `eventos`, `quietos`, `resumen` {`n_eventos`, `n_cortes`, `n_animaciones`, `eventos_por_minuto`, `mediana_entre_eventos_s`, `n_quietos`, `s_quietos`}, `hojas`.
+- Nunca imprime datos por cuadro; al terminar: `OK <n> eventos, <m> tramos quietos -> <eventos.json>`.
 
 ## Instalar desde cero
 
@@ -43,3 +53,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30: yt-dlp necesita `--js-runtimes node` para YouTube (detalle en `etapas/A01_ingesta-referencia/CONTEXT.md`).
 - 2026-09-30 (S-002): `ffprobe -show_entries packet=pts_time` no devuelve los tiempos en orden de presentación; `tecnico.py` los ordena.
 - 2026-09-30: WhisperX y compañía instalados con uv en ~2 min (torch 2.8.0+cpu). `scenedetect[opencv]` ya no existe como extra en 0.7.1: OpenCV se instala aparte (`opencv-python`).
+- 2026-09-30 (S-004): FFmpeg no da cuadro si se le pide un instante después del último cuadro de la pista de video, aunque el contenedor dure más (la pista de audio puede ser más larga). `eventos.py` limita al último instante medido.

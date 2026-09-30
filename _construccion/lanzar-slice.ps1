@@ -19,7 +19,7 @@ Invoke-Expression ($lineasEnv -join "`n")
 
 $log = Join-Path $PSScriptRoot "slices\$Slice.log.json"
 $prompt = "Eres el Programador PBT-IA de este ICM. Lee _construccion/PROGRAMADOR.md y ejecuta completo el slice _construccion/slices/$Slice.md (fases A a D). Escribe el resultado en la seccion '## Resultado' de ese mismo archivo. No hagas commit."
-$herramientas = 'Read,Write,Edit,Glob,Grep,Bash(python *),Bash(ffmpeg *),Bash(ffprobe *),Bash(git status*),Bash(git diff*)'
+$herramientas = 'Read,Write,Edit,Glob,Grep,Bash(python *),Bash(_sistema/herramientas/.venv/Scripts/python.exe *),Bash(ffmpeg *),Bash(ffprobe *),Bash(git status*),Bash(git diff*)'
 Set-Location $raiz
 $inicio = Get-Date
 claude -p $prompt --output-format json --permission-mode acceptEdits --allowedTools $herramientas | Out-File -FilePath $log -Encoding utf8
