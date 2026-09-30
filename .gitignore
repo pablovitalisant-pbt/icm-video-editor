@@ -14,6 +14,8 @@
 # Entornos y dependencias
 .venv/
 node_modules/
+# Salidas del proyecto Remotion (A08): renders, stills y props temporales de los tests
+_sistema/remotion/out/
 __pycache__/
 *.pyc
 _construccion/slices/*.log.json

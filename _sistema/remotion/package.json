@@ -1,0 +1,22 @@
+{
+  "name": "icm-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proyecto Remotion del ICM (A08): arma los videos a partir de un estilo del repositorio.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:prueba": "remotion render Prueba out/prueba.mp4 --props=props/prueba.json"
+  },
+  "dependencies": {
+    "@remotion/google-fonts": "4.0.531",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.531"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.531",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

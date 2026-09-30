@@ -21,6 +21,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
 | `sfx.py` | S-006 | efectos en la pista "resto": candidatos por banda, relación con cambios de imagen y palabras, hojas de espectrogramas (A05) | `...\.venv\Scripts\python.exe _sistema\herramientas\sfx.py <resto.wav> <carpeta> [--eventos <carpeta_eventos>] [--transcript <json>] [--umbral 18]` |
 | `narrativa.py` | S-008, S-009 | densidad por sección narrativa: palabras/s, cambios de imagen y efectos por sección, cambios entre/dentro de oraciones y en palabras enfatizadas (A06, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\narrativa.py <secciones.json> <whisperx.json> <salida.json> [--eventos <carpeta>] [--suaves-tsv <tsv>] [--sfx <sfx.json>] [--sfx-tsv <tsv>] [--voz <voz.wav>]` |
+| Remotion (+ @remotion/cli, @remotion/google-fonts; React 19.2.3, TypeScript 5.9.3) | 4.0.531 | composición y render de los videos (A08, B08-B13) | proyecto en `_sistema/remotion/`; desde ahí: `npx remotion render <Composicion> out/<archivo>.mp4 --props=<props.json>` o `npx remotion still <Composicion> out/<archivo>.png --frame=<n> --props=<props.json>` |
 | Demucs | 4.1.0 | separar la voz del resto (música, efectos) (A05, B11) | `_sistema\herramientas\.venv\Scripts\demucs.exe --two-stems=vocals -n htdemucs -o <carpeta> <audio.wav>` |
 | Python del sistema | 3.14.5 | solo `_construccion/verificar.py` (biblioteca estándar) | `python` |
 
@@ -57,6 +58,12 @@ Ventanas de 50 ms; energía total y por banda (`sub` 20-150 Hz, `medio` 150-3000
 
 Cambios de imagen = eventos + suaves que no sean SIN_EDICION, MOV_3D ni DESCARTE_VOZ. Efectos = sonidos clasificados como GOLPE_GRAVE, DROP_BOOM, PING, CLICK, TICS_CONTADOR, WHOOSH, RISER o CIERRE. Por sección y global: `duracion_s`, `palabras`, `palabras_por_s`, `oraciones`, `cambios`, `cambios_por_min`, `s_por_cambio`, `palabras_por_plano`, `cambios_por_oracion`, `efectos`, `efectos_por_min`; global además `cambios_entre_oraciones_pct` y `cambios_en_enfasis_pct` (palabra enfatizada = nivel ≥ percentil 80, ventana −0,2/+0,4 s). `criterios` guarda estas reglas.
 
+## Remotion (S-010)
+
+- Proyecto en `_sistema/remotion/` (`src/Root.tsx` registra las composiciones; `src/estilo.ts` tipa los tokens de `style-system.json` y carga las fuentes). Los colores, tamaños y tiempos NUNCA van en el código: llegan en los props (`estilo` = contenido de `estilos/<slug>/style-system.json`).
+- Instalar: `cd _sistema/remotion; npm ci`. Tests: `_sistema\herramientas\.venv\Scripts\python.exe -m unittest discover -s _sistema/remotion/tests`.
+- Necesita red: `npm` para instalar, Google Fonts en cada render (las fuentes no quedan en caché) y, la primera vez, el navegador de Remotion (Chrome Headless Shell, 270 MB, en `node_modules/.remotion/`). Sin red el render falla (no entrega otra letra en silencio).
+
 ## Instalar desde cero
 
 ```powershell
@@ -77,3 +84,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30: WhisperX y compañía instalados con uv en ~2 min (torch 2.8.0+cpu). `scenedetect[opencv]` ya no existe como extra en 0.7.1: OpenCV se instala aparte (`opencv-python`).
 - 2026-09-30 (S-004): FFmpeg no da cuadro si se le pide un instante después del último cuadro de la pista de video, aunque el contenedor dure más (la pista de audio puede ser más larga). `eventos.py` limita al último instante medido.
 - 2026-09-30: Demucs 4.1.0 se instaló sin cambiar torch (3 paquetes). `htdemucs` con 2 pistas (voz / resto) sobre 10:26 de audio estéreo 44,1 kHz: 276 s en CPU, incluye bajar el modelo la primera vez.
+- 2026-09-30 (S-010): render de prueba de 60 cuadros 1080 × 1920 + 3 cuadros sueltos: 28,8 s en total; la primera vez +30 s por bajar el navegador de Remotion.

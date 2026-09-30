@@ -5,7 +5,7 @@ Actualizado: 2026-09-30 · cuenta A
 ## Ahora
 
 - En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06, A07.
-- A medio hacer: A08. Hecho: tokens del estilo en `estilos/servicios-digitales-pbt/style-system.json` (colores, tipografías, tamaños reel, tiempos de animación, sacados de EDITING_STYLE.md). Lanzado S-010 (proyecto Remotion base en `_sistema/remotion/`, remotion 4.0.531). Plan de slices de componentes, en serie (todos tocan Root.tsx): S-011 FraseClave (dos niveles, palabra por palabra), S-012 Contador, S-013 primitivas de gráfico (Lienzo con asentamiento, Pop, Escalonado, MaquinaEscribir, Brillo), S-014 DisenoPanel + RotuloEnlace + TarjetaTitulo, S-015 transiciones (entrada con desenfoque, luz, fundido). Después: GRAPHICS_GUIDE.md y un render de catálogo para mirarlo contra las secuencias de A04.
+- A medio hacer: A08. Hecho: tokens del estilo en `estilos/servicios-digitales-pbt/style-system.json` (colores, tipografías, tamaños reel, tiempos de animación, sacados de EDITING_STYLE.md). S-010 verde (proyecto Remotion base en `_sistema/remotion/`, remotion 4.0.531). Lanzado S-011 FraseClave. Plan de slices de componentes, en serie (todos tocan Root.tsx): S-011 FraseClave (dos niveles, palabra por palabra), S-012 Contador, S-013 primitivas de gráfico (Lienzo con asentamiento, Pop, Escalonado, MaquinaEscribir, Brillo), S-014 DisenoPanel + RotuloEnlace + TarjetaTitulo, S-015 transiciones (entrada con desenfoque, luz, fundido), S-016 fuentes como archivos dentro de cada estilo (sin Google Fonts en el render). Después: GRAPHICS_GUIDE.md y un render de catálogo para mirarlo contra las secuencias de A04.
 - Siguiente acción:
   1. A08 Style System (tokens de marca + componentes Remotion de frase clave, contador, gráfico, panel, rótulo de enlace) y `GRAPHICS_GUIDE.md`. Instalar Remotion (S00). Estilo aprobado (A-016).
 
@@ -65,3 +65,5 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-007 | `_sistema/herramientas/voz.py`: voz y fondo (A05, B) | verde | ver `git log` |
 | S-008 | `_sistema/herramientas/narrativa.py`: densidad por sección (A06, B) | verde | ver `git log` |
 | S-009 | narrativa.py: `criterios` guarda las reglas | verde | ver `git log` |
+| S-010 | `_sistema/remotion/`: proyecto Remotion base (A08) | verde | ver `git log` |
+| S-011 | Componente FraseClave (A08) | en curso | — |
