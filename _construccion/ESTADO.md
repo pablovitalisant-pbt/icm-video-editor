@@ -1,0 +1,55 @@
+# ESTADO de la construcción
+
+Actualizado: 2026-09-30 · cuenta A
+
+## Ahora
+
+- En curso: nada. Esqueleto del ICM creado.
+- A medio hacer: nada.
+- Siguiente acción:
+  1. S-001 `verificar.py` (control mecánico de A-007): contrato listo en `slices/S-001.md`. Lanzarlo con `claude-deep` estrena el lanzamiento headless: el comando que funcione se escribe en `PROGRAMADOR.md` (A-007).
+  2. S00 herramientas.
+- Bloqueo: falta el caso piloto (lo aporta Pablo). Se necesita desde A01.
+
+## Caso piloto
+
+- Video de referencia: (falta)
+- Raw footage: (falta)
+
+## Etapas
+
+Plan (A-010); se ajusta al construir. Estados: `plan` → `en curso` → `documentada`. Solo `documentada` cuenta como terminada (A-007).
+"Fuentes": secciones (§) y pasos de `fuentes/flujo_agente_IA_edicion_reels_v2.md`; C-n = complementos de A-003; "ejemplo" = `fuentes/ejemplo de REVERSE ENGINEER PROMPT...md` (solo referencia).
+
+| ID | Etapa | Fuentes | Estado |
+|---|---|---|---|
+| S00 | Herramientas: instalar y probar FFmpeg, Python + venv, WhisperX, PySceneDetect, OpenCV, Remotion, HyperFrames; copiar de remedios lo útil (A-009) → `_sistema/herramientas/` | §2, §49 | plan |
+| A01 | Ingesta de la referencia | §4 (pasos 1-2); C-2 | plan |
+| A02 | Análisis técnico de la referencia | §5 (3-4); C-1 | plan |
+| A03 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | plan |
+| A04 | Reverse engineering del audio | §7 (17-20) | plan |
+| A05 | Análisis narrativo | §8 (21-23); C-3, C-7 | plan |
+| A06 | `EDITING_STYLE.md` | §9 (24), §32; C-4; ejemplo 1 y 5 | plan |
+| A07 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | plan |
+| B01 | Ingesta del raw (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | plan |
+| B02 | Transcripción del raw | §11 (27-28); C-7 | plan |
+| B03 | Análisis visual del raw | §12 (29-30) | plan |
+| B04 | `content-map.json` | §13 (31) | plan |
+| B05 | Decisión editorial, guion, cold read, `SCRIPT_LOCK.md` | §14 (32-34), §37; C-9 | plan |
+| B06 | Visual moments (`visual-moments.json`) | §33, §34, §39; C-7 | plan |
+| B07 | `EDIT_PLAN.md` | §15 | plan |
+| B08 | Rough cut + QA narrativo | §16, §17 (35-40) | plan |
+| B09 | Captions, reencuadres, B-roll y visuales adicionales | §18 (41-44) | plan |
+| B10 | Motion graphics y efectos | §19, §20 (45-47) | plan |
+| B11 | SFX, música y mezcla | §21 (48-51) | plan |
+| B12 | Render candidato, revisión por cuadros, legibilidad, QA por función, comparación e iteración | §22-§25 (52-59), §40-§42 | plan |
+| B13 | QA técnico, render final y reporte | §26, §27 (60-62); C-6 | plan |
+| B14 | Portada y paquete de publicación (opcional) | §44, §45; C-8 | plan |
+
+Principios y estructura (leer una vez, al diseñar las carpetas `estilos/` y `reels/` en A01/B01): §3, §28-§31, §47, §50, §51.
+
+## Slices PBT-IA
+
+| ID | Qué | Estado | Commit |
+|---|---|---|---|
+| S-001 | `_construccion/verificar.py`: control mecánico de A-007 | contrato listo | — |

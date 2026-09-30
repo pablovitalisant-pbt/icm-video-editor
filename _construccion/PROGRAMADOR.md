@@ -1,0 +1,42 @@
+# PROGRAMADOR — Claude Code en un slice de este ICM
+
+## Si eres Claude Code (claude-deep)
+
+1. Lee el contrato `_construccion/slices/S-NNN.md` que te pasaron. Es autocontenido: no leas otras partes del ICM salvo las que el contrato nombra.
+2. Fase A: revisa el contrato contra el árbol de archivos (impacto lateral: ¿qué archivo existente debe cambiar para que esto quede integrado?). Si el contrato tiene un error o falta algo bloqueante, NO sigas: escríbelo en `## Resultado` y termina.
+3. Fase B: marca los riesgos de la lista de abajo que aplican, escribe los tests que intentan romper el slice y córrelos: tienen que fallar. Guarda la salida real.
+4. Fase C: implementación mínima para pasar los tests. Máximo 200 líneas de implementación.
+5. Fase D: corre los tests (y lint si el contrato lo pide). Guarda la salida real.
+6. Escribe en `## Resultado` del contrato: archivos tocados, `git diff --stat`, riesgos cubiertos, salida roja, salida verde y dudas. No pegues el código: queda en git.
+7. No hagas commit. No toques archivos fuera de "Archivos" del contrato. No inventes rutas, comandos ni dependencias.
+
+Reglas del código en este ICM:
+- Corre en Windows: rutas con espacios, tildes y ñ. Usar `pathlib`; abrir texto con `encoding="utf-8"`; en scripts que imprimen, `sys.stdout.reconfigure(encoding="utf-8")`.
+- Tests con medios sintéticos generados con FFmpeg (`-f lavfi`: testsrc2, sine, anullsrc), nunca con videos reales de Pablo.
+- Solo las dependencias que el contrato autoriza.
+
+## Riesgos de herramientas de medios (Fase B; reemplaza la lista web, A-005)
+
+- [ ] Rutas Windows con espacios, tildes o ñ.
+- [ ] Video sin pista de audio, o audio sin video.
+- [ ] Frame rate variable (VFR) o timestamps que no empiezan en 0.
+- [ ] Rotación en metadata (vertical guardado como horizontal + rotate).
+- [ ] Códecs que alguna herramienta no lee (AV1, HEVC): normalizar a H.264.
+- [ ] Archivo corrupto, vacío o truncado.
+- [ ] Duraciones distintas entre contenedor, pista de video y pista de audio.
+- [ ] Sample rate o canales distintos entre archivos que se mezclan.
+- [ ] Procesos largos en CPU (sin GPU): tiempo y memoria; nunca cargar un video entero en RAM.
+- [ ] Salida JSON: esquema estable; tiempos en segundos (float) y en cuadros cuando corresponda.
+- [ ] Idempotencia: correr dos veces no duplica ni corrompe salidas.
+- [ ] Dependencia externa (red, modelo que se descarga, API con cupo): qué pasa si falla.
+
+Si no aplica ninguno: igual hay 1 test de humo del flujo principal y se escribe por qué no hay más.
+
+## Cómo lo lanza el Director (headless, sin Pablo de mensajero)
+
+Estado: A VERIFICAR con S-001 (primer uso). Lo que se sabe hoy:
+- `claude-deep` es una función del perfil de pwsh (`C:\Users\pablo\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`) que apunta Claude Code a DeepSeek. No se modifica (PBT-IA-AUTO).
+- En modo `-p` (headless) cada llamada empieza una conversación nueva: por eso el contrato es autocontenido.
+- El puente de PowerShell de Cowork corta a ~60 s: se lanza en segundo plano con salida a un archivo y se consulta después.
+
+Al verificarlo con S-001, este bloque se reemplaza por el comando exacto que funcionó (A-007).

@@ -1,0 +1,80 @@
+# ACUERDOS — Contrato del ICM Video Editor
+
+Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contradice, manda este documento.
+
+## Cómo se usa
+
+- Se anota en el momento en que se decide, no al final de la sesión.
+- Cada acuerdo lleva ID (A-001, A-002, ...), fecha y quién decidió: Pablo, o Claude por delegación de Pablo (A-008).
+- Nada se borra. Si un acuerdo cambia, se tacha, se marca "REEMPLAZADO POR A-0XX" y se agrega el nuevo.
+- Para consultar: buscar el ID con grep; no hace falta leerlo entero.
+
+---
+
+## Acuerdos vigentes
+
+### Objetivo
+
+**A-001** (2026-09-30, Pablo) — Se crea el workspace ICM `icm-video-editor` en `C:\Users\pablo\Documents\icm-video-editor`. Un agente recibe un video de referencia (URL o archivo) y una carpeta de raw footage, y produce un Reel profesional que reproduce el ritmo, feeling, emoción, dinámica, composición, edición visual y diseño sonoro del referente: convierte el análisis del referente en reglas operativas y las aplica al material nuevo.
+
+### Diseño
+
+**A-002** (2026-09-30, Pablo) — El diseño base es `_construccion/fuentes/flujo_agente_IA_edicion_reels_v2.md` (v2).
+- Verificado por Claude el 2026-09-30 con un script de comparación: las secciones 1 a 31 de v2 son idénticas en texto a v1 (solo cambia el formato: saltos de línea, guiones, separadores). v2 = v1 completo + secciones 32 a 51 tomadas de Shortify.
+- Si v2 se contradice consigo mismo, mandan los pasos detallados (§4 a §45) sobre los resúmenes (§46 arquitectura, §48 flujo maestro, §49 responsabilidades). Esos resúmenes omiten piezas que siguen vigentes: crear el proyecto Remotion (paso 35), el render final (paso 61), `final-report.md` (paso 62), HyperFrames y FFmpeg en el diagrama de §46 y "cómo reproducir el patrón del referente" en §49.
+
+**A-003** (2026-09-30, Claude) — Complementos al flujo: piezas propuestas en `primera-conversacion.md` que Pablo aceptó ("no dejes NADA afuera") y que quedaron fuera de v1 y de v2. Cada una se integra en su etapa:
+- C-1 Análisis técnico de la referencia: medir también la sonoridad (loudness). → A02
+- C-2 Ingesta: identificador único por referencia y por Reel. → A01, B01
+- C-3 Análisis narrativo: también setup, cambio de ritmo, duración de cada sección, densidad de información y patrón de retención. No se copia el contenido del referente: se extrae su gramática narrativa. → A05
+- C-4 `EDITING_STYLE.md` suma secciones propias para: texto en pantalla (distinto de captions), B-roll, color, composición, zoom/punch-in, y "qué NO hacer". → A06
+- C-5 El raw puede traer varias cámaras, varias tomas, clips repetidos y audio grabado aparte: se sincronizan cámaras y audio externo antes de transcribir. → B01
+- C-6 Render final: 9:16 y metadata explícitos. La validación final revisa también captions, sincronización y volumen. → B13
+- C-7 Roles que faltaban en §46: Transcript Analyst (→ A05, B02) y Graphics Planner (→ B06).
+- C-8 Queda previsto, opcional y sin construir hasta que Pablo lo pida, un calendario de publicación (`CONTENT_CALENDAR.md`) después del paquete de publicación. → B14
+- C-9 Cold read: revisar también si hay números sin fuente. → B05
+
+**A-010** (2026-09-30, Claude) — Arquitectura (plan; se ajusta al construir cada etapa):
+- Un solo agente recorre etapas numeradas; los roles de §46 son etapas, no agentes separados. Una etapa puede delegar en un subagente solo si su CONTEXT.md lo dice.
+- Bloque A "aprender un estilo": una vez por referencia; produce un estilo reutilizable en `estilos/<id>/` (v2 §31: EDITING_STYLE.md es reutilizable para varios Reels).
+- Bloque B "editar un Reel": una vez por Reel, usando un estilo; trabaja en `reels/<id>/`.
+- Motor: Remotion como núcleo de composición, FFmpeg para operaciones de bajo nivel, HyperFrames como complemento de motion graphics (v2 §2, §49). Licencia de Remotion: gratis para individuos, también en uso comercial, y para equipos de hasta 3 personas (remotion.dev/docs/license/faq, verificado 2026-09-30).
+
+### Método de construcción
+
+**A-004** (2026-09-30, Claude; Pablo sugirió PBT-IA) — Construcción híbrida:
+- Código (herramientas deterministas: medir, extraer, transcribir, compilar planes, validar; y el proyecto Remotion: Style System y componentes): ciclos PBT-IA. Programador: Claude Code con `claude-deep`, según `~/.claude/PBT-IA-AUTO.md` ("el Programador es siempre claude-deep, nunca claude a secas"). El Director opera el ciclo sin usar a Pablo de mensajero. Detalle: `_construccion/PROGRAMADOR.md`.
+- Etapas de juicio (analizar un estilo, decidir la edición, revisar un render): se corren de verdad sobre el caso piloto y lo que funciona se escribe en el CONTEXT.md de la etapa. Un test unitario no valida un juicio; el caso piloto sí.
+- Motivo: en el plan Pro los límites son compartidos entre Claude y Claude Code (support.claude.com, artículo 11145838, verificado 2026-09-30). Si el código lo escribe Opus o `claude` a secas, se gasta el mismo cupo; con `claude-deep` el código no gasta cupo de Claude y el Director solo escribe contratos y verifica.
+
+**A-005** (2026-09-30, Claude) — Adaptación de PBT-IA a este ICM:
+- Feature flag = ruta en CLAUDE.md: una etapa o herramienta nueva no se agrega a "Rutas del agente editor" hasta quedar documentada. No hay `config/feature-flags.json`.
+- La Fase B usa la lista de riesgos de medios de `PROGRAMADOR.md`, no la lista web (hydration, DB).
+- Un slice = un contrato autocontenido `_construccion/slices/S-NNN.md`; el programador escribe su resultado en el mismo archivo: `git diff --stat`, salida roja y salida verde de los tests. El diff completo queda en git (el Director lo lee solo si lo necesita).
+- Commits: los hace el Director después de verificar con comandos reales, y avisa después (PBT-IA-AUTO). No hay remoto: no hay push.
+
+### Dos cuentas y documentación
+
+**A-006** (2026-09-30, Pablo) — El ICM se construye con dos cuentas de Claude: la cuenta A (la de Pablo) y una cuenta B (segunda cuenta Pro, solo para este ICM) que sigue cuando A agota sus límites de sesión o semanales.
+- Todo lo necesario para seguir vive en esta carpeta. Nada depende de la memoria, el Proyecto ni las preferencias de una cuenta.
+- Toda sesión arranca con `_construccion/RELEVO.md`: en 3 lecturas sabe dónde está y qué sigue, gastando el mínimo de tokens.
+- Cada sesión deja una línea en `_construccion/BITACORA.md`.
+- (Claude) La carpeta es un repo git local: cada cosa integrada = un commit; `git log` muestra qué hizo cada sesión.
+
+**A-007** (2026-09-30, Pablo) — REGLA ESTRICTA: comprobado = integrado.
+- Apenas una etapa, una herramienta o un hallazgo queda comprobado, se integra al ICM en ese mismo momento, antes de cualquier otra acción.
+- Prohibido empezar la etapa siguiente, programar otra cosa o decirle "listo" a Pablo mientras haya algo comprobado sin integrar.
+- Dentro de una etapa, cada hallazgo comprobado (un comando que funciona, una medida, un umbral, un error y su arreglo) se escribe en el momento en la sección "Medido" del CONTEXT.md de la etapa, y se actualiza "Ahora" en `ESTADO.md`. Si la sesión se corta por límite, la otra cuenta retoma sin perder nada.
+- Integrar una etapa = los 5 pasos de "Cerrar una etapa" en `_construccion/RELEVO.md`, con `verificar.py` en verde (cuando exista: slice S-001).
+
+### Forma de trabajo
+
+**A-008** (2026-09-30, Pablo; preferencias que ya dio para sus ICMs) — Claude decide lo técnico y de producción desde los acuerdos y la evidencia: decide, lo anota aquí y sigue. A Pablo solo le llegan sus paradas (cada etapa define la suya en su CONTEXT.md) y las decisiones de producto o alcance. El ICM lleva reglas generales que sirvan para cualquier video, nunca reglas para un caso o un efecto puntual. Un cambio chico se hace y se entrega rápido. Nada se asume: lo no verificado se declara.
+
+**A-009** (2026-09-30, Claude; mismo criterio que Pablo fijó en icm-remedios-caseros) — Lo que sirva de `icm-remedios-caseros` (WhisperX, PySceneDetect, `edicion.py`, `prosodia.py`, `visual.py`, HyperFrames, motion-broll, el plugin `/watch`, el método de descarga de reels de Facebook) se copia o se instala en este ICM y se vuelve a probar aquí. No hay rutas ni dependencias hacia otros ICMs.
+
+---
+
+## Historial de cambios
+
+- 2026-09-30 — Creación: A-001 a A-010.
