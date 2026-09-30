@@ -6,3 +6,4 @@ Una línea por sesión, la más nueva abajo: `AAAA-MM-DD · cuenta A|B · qué q
 - 2026-09-30 · cuenta A · A-011 repositorio de estilos, A-012 piloto; S-001 y S-002 verdes con claude-deep (lanzador headless probado); S00 base, A01 y A02 documentadas. · Siguiente: A03.
 - 2026-09-30 · cuenta A · A-013 (Reel y largo en un ICM), A-014 (transcribir antes de analizar); WhisperX instalado; A03 documentada; S-003 y S-004 verdes (eventos.py); A04 a medio hacer (ver ESTADO). · Siguiente: clasificar eventos de A04 mirando las hojas.
 - 2026-09-30 · cuenta A · A04 cerrada: 70 eventos clasificados, 5 secuencias cuadro a cuadro, reference-visual.json. · Siguiente: A05 audio.
+- 2026-09-30 · cuenta A · S-005 (suaves.py, A04 sin código propio del agente); A05 cerrada: Demucs, S-006 sfx.py, S-007 voz.py, reference-audio.json. · Siguiente: A06 narrativo.

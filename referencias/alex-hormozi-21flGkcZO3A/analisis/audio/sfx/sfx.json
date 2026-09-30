@@ -1,0 +1,531 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\alex-hormozi-21flGkcZO3A\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 17.337,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 2.8,
+      "sobre_base_db": 23.231,
+      "banda": "agudo",
+      "inicio_s": 2.8,
+      "dur_s": 0.2,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 2,
+        "t": 2.736067
+      },
+      "delta_evento_ms": -64,
+      "palabra_antes": "Not",
+      "palabra_despues": "necessarily",
+      "delta_palabra_ms": -26
+    },
+    {
+      "n": 2,
+      "pico_s": 3.75,
+      "sobre_base_db": 35.694,
+      "banda": "medio",
+      "inicio_s": 3.75,
+      "dur_s": 2.7,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 1,
+        "t": 3.336667
+      },
+      "delta_evento_ms": -413,
+      "palabra_antes": "most",
+      "palabra_despues": "reach.",
+      "delta_palabra_ms": 45
+    },
+    {
+      "n": 3,
+      "pico_s": 4.2,
+      "sobre_base_db": 28.723,
+      "banda": "sub",
+      "inicio_s": 3.9,
+      "dur_s": 2.55,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 3,
+        "t": 4.270933
+      },
+      "delta_evento_ms": 371,
+      "palabra_antes": "reach.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": -105
+    },
+    {
+      "n": 4,
+      "pico_s": 4.6,
+      "sobre_base_db": 22.417,
+      "banda": "sub",
+      "inicio_s": 4.3,
+      "dur_s": 2.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 3,
+        "t": 4.270933
+      },
+      "delta_evento_ms": -29,
+      "palabra_antes": "reach.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 76
+    },
+    {
+      "n": 5,
+      "pico_s": 5.15,
+      "sobre_base_db": 18.87,
+      "banda": "sub",
+      "inicio_s": 4.85,
+      "dur_s": 1.6,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 3,
+        "t": 4.270933
+      },
+      "delta_evento_ms": -579,
+      "palabra_antes": "so",
+      "palabra_despues": "I've",
+      "delta_palabra_ms": 86
+    },
+    {
+      "n": 6,
+      "pico_s": 7.15,
+      "sobre_base_db": 23.467,
+      "banda": "agudo",
+      "inicio_s": 7.15,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 4,
+        "t": 8.008
+      },
+      "delta_evento_ms": 858,
+      "palabra_antes": "last",
+      "palabra_despues": "year.",
+      "delta_palabra_ms": -91
+    },
+    {
+      "n": 7,
+      "pico_s": 8.25,
+      "sobre_base_db": 27.936,
+      "banda": "sub",
+      "inicio_s": 7.95,
+      "dur_s": 0.55,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 4,
+        "t": 8.008
+      },
+      "delta_evento_ms": 58,
+      "palabra_antes": "year.",
+      "palabra_despues": "We",
+      "delta_palabra_ms": 70
+    },
+    {
+      "n": 8,
+      "pico_s": 10.65,
+      "sobre_base_db": 23.894,
+      "banda": "sub",
+      "inicio_s": 10.5,
+      "dur_s": 0.7,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 5,
+        "t": 10.543867
+      },
+      "delta_evento_ms": 44,
+      "palabra_antes": "subscribers.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 243
+    },
+    {
+      "n": 9,
+      "pico_s": 13.6,
+      "sobre_base_db": 20.69,
+      "banda": "sub",
+      "inicio_s": 13.55,
+      "dur_s": 0.45,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 6,
+        "t": 13.747067
+      },
+      "delta_evento_ms": 197,
+      "palabra_antes": "And",
+      "palabra_despues": "just",
+      "delta_palabra_ms": -204
+    },
+    {
+      "n": 10,
+      "pico_s": 19.9,
+      "sobre_base_db": 23.947,
+      "banda": "sub",
+      "inicio_s": 19.75,
+      "dur_s": 0.4,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 6,
+        "t": 19.953267
+      },
+      "delta_evento_ms": 203,
+      "palabra_antes": "my",
+      "palabra_despues": "book",
+      "delta_palabra_ms": 263
+    },
+    {
+      "n": 11,
+      "pico_s": 20.25,
+      "sobre_base_db": 26.216,
+      "banda": "medio",
+      "inicio_s": 20.25,
+      "dur_s": 0.1,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 6,
+        "t": 19.953267
+      },
+      "delta_evento_ms": -297,
+      "palabra_antes": "launch.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": -97
+    },
+    {
+      "n": 12,
+      "pico_s": 23.95,
+      "sobre_base_db": 22.627,
+      "banda": "agudo",
+      "inicio_s": 23.95,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 11,
+        "t": 24.758067
+      },
+      "delta_evento_ms": 808,
+      "palabra_antes": "content",
+      "palabra_despues": "strategy.",
+      "delta_palabra_ms": -74
+    },
+    {
+      "n": 13,
+      "pico_s": 25.75,
+      "sobre_base_db": 19.471,
+      "banda": "sub",
+      "inicio_s": 25.55,
+      "dur_s": 1.0,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 11,
+        "t": 24.758067
+      },
+      "delta_evento_ms": -792,
+      "palabra_antes": "to",
+      "palabra_despues": "outline",
+      "delta_palabra_ms": -53
+    },
+    {
+      "n": 14,
+      "pico_s": 26.2,
+      "sobre_base_db": 19.032,
+      "banda": "sub",
+      "inicio_s": 25.9,
+      "dur_s": 0.65,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "outline",
+      "palabra_despues": "high",
+      "delta_palabra_ms": -283
+    },
+    {
+      "n": 15,
+      "pico_s": 38.7,
+      "sobre_base_db": 23.863,
+      "banda": "sub",
+      "inicio_s": 38.55,
+      "dur_s": 0.65,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 15,
+        "t": 38.671967
+      },
+      "delta_evento_ms": 122,
+      "palabra_antes": "same.",
+      "palabra_despues": "Number",
+      "delta_palabra_ms": -43
+    },
+    {
+      "n": 16,
+      "pico_s": 84.65,
+      "sobre_base_db": 20.435,
+      "banda": "medio",
+      "inicio_s": 84.65,
+      "dur_s": 0.05,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "lady",
+      "palabra_despues": "who",
+      "delta_palabra_ms": -482
+    },
+    {
+      "n": 17,
+      "pico_s": 135.85,
+      "sobre_base_db": 19.067,
+      "banda": "medio",
+      "inicio_s": 135.85,
+      "dur_s": 0.05,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "absolute",
+      "palabra_despues": "number",
+      "delta_palabra_ms": 201
+    },
+    {
+      "n": 18,
+      "pico_s": 140.95,
+      "sobre_base_db": 34.281,
+      "banda": "agudo",
+      "inicio_s": 140.85,
+      "dur_s": 0.25,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 27,
+        "t": 140.8407
+      },
+      "delta_evento_ms": -9,
+      "palabra_antes": "customers.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 187
+    },
+    {
+      "n": 19,
+      "pico_s": 217.1,
+      "sobre_base_db": 21.377,
+      "banda": "agudo",
+      "inicio_s": 217.05,
+      "dur_s": 0.25,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "is.",
+      "palabra_despues": "Zero,",
+      "delta_palabra_ms": 151
+    },
+    {
+      "n": 20,
+      "pico_s": 230.35,
+      "sobre_base_db": 30.009,
+      "banda": "agudo",
+      "inicio_s": 230.3,
+      "dur_s": 0.95,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 34,
+        "t": 230.496933
+      },
+      "delta_evento_ms": 197,
+      "palabra_antes": "like,",
+      "palabra_despues": "the",
+      "delta_palabra_ms": 18
+    },
+    {
+      "n": 21,
+      "pico_s": 230.75,
+      "sobre_base_db": 30.949,
+      "banda": "agudo",
+      "inicio_s": 230.45,
+      "dur_s": 0.8,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 34,
+        "t": 230.496933
+      },
+      "delta_evento_ms": 47,
+      "palabra_antes": "reason",
+      "palabra_despues": "I",
+      "delta_palabra_ms": -52
+    },
+    {
+      "n": 22,
+      "pico_s": 231.45,
+      "sobre_base_db": 26.73,
+      "banda": "agudo",
+      "inicio_s": 231.35,
+      "dur_s": 0.8,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 13,
+        "t": 231.9317
+      },
+      "delta_evento_ms": 582,
+      "palabra_antes": "books",
+      "palabra_despues": "is",
+      "delta_palabra_ms": -331
+    },
+    {
+      "n": 23,
+      "pico_s": 231.95,
+      "sobre_base_db": 21.631,
+      "banda": "agudo",
+      "inicio_s": 231.65,
+      "dur_s": 0.5,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 13,
+        "t": 231.9317
+      },
+      "delta_evento_ms": 282,
+      "palabra_antes": "books",
+      "palabra_despues": "is",
+      "delta_palabra_ms": -631
+    },
+    {
+      "n": 24,
+      "pico_s": 233.45,
+      "sobre_base_db": 22.398,
+      "banda": "agudo",
+      "inicio_s": 233.45,
+      "dur_s": 0.1,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "I",
+      "palabra_despues": "always",
+      "delta_palabra_ms": 0
+    },
+    {
+      "n": 25,
+      "pico_s": 234.0,
+      "sobre_base_db": 18.719,
+      "banda": "agudo",
+      "inicio_s": 233.95,
+      "dur_s": 0.1,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "I",
+      "palabra_despues": "always",
+      "delta_palabra_ms": 360
+    },
+    {
+      "n": 26,
+      "pico_s": 236.35,
+      "sobre_base_db": 21.523,
+      "banda": "agudo",
+      "inicio_s": 236.35,
+      "dur_s": 0.1,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "show",
+      "palabra_despues": "me",
+      "delta_palabra_ms": 81
+    },
+    {
+      "n": 27,
+      "pico_s": 243.85,
+      "sobre_base_db": 18.673,
+      "banda": "medio",
+      "inicio_s": 243.85,
+      "dur_s": 0.1,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 35,
+        "t": 243.610033
+      },
+      "delta_evento_ms": -240,
+      "palabra_antes": "out.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": -575
+    },
+    {
+      "n": 28,
+      "pico_s": 353.6,
+      "sobre_base_db": 20.646,
+      "banda": "agudo",
+      "inicio_s": 353.6,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 51,
+        "t": 353.353
+      },
+      "delta_evento_ms": -247,
+      "palabra_antes": "And",
+      "palabra_despues": "so",
+      "delta_palabra_ms": 40
+    },
+    {
+      "n": 29,
+      "pico_s": 359.15,
+      "sobre_base_db": 26.252,
+      "banda": "agudo",
+      "inicio_s": 359.15,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 52,
+        "t": 359.125433
+      },
+      "delta_evento_ms": -25,
+      "palabra_antes": "free.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": -266
+    },
+    {
+      "n": 30,
+      "pico_s": 595.05,
+      "sobre_base_db": 19.909,
+      "banda": "sub",
+      "inicio_s": 595.05,
+      "dur_s": 0.1,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "problems",
+      "palabra_despues": "that",
+      "delta_palabra_ms": -105
+    },
+    {
+      "n": 31,
+      "pico_s": 620.65,
+      "sobre_base_db": 35.44,
+      "banda": "agudo",
+      "inicio_s": 620.65,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 70,
+        "t": 620.62
+      },
+      "delta_evento_ms": -30,
+      "palabra_antes": "business.",
+      "palabra_despues": null,
+      "delta_palabra_ms": -241
+    }
+  ],
+  "resumen": {
+    "n": 31,
+    "por_banda": {
+      "sub": 11,
+      "medio": 5,
+      "agudo": 15
+    },
+    "con_evento_cercano": 23,
+    "en_primeros_35s": 14,
+    "mediana_delta_evento_ms": 44
+  },
+  "hojas": [
+    "hojas/sfx_01.png",
+    "hojas/sfx_02.png"
+  ]
+}

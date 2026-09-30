@@ -4,14 +4,10 @@ Actualizado: 2026-09-30 · cuenta A
 
 ## Ahora
 
-- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04.
-- A medio hacer: A05. Medido en la exploración (2026-09-30):
-  - Voz (vocals.wav de Demucs): −16,7 LUFS, rango 3,5 LU (muy comprimida), pico −0,1 dBTP. Resto (no_vocals.wav): −43,5 LUFS.
-  - Fondo: el resto está a −55,5 dBFS en las pausas y −51,5 con voz; la voz a −19,9 dBFS: ~35 dB por encima. En el espectrograma el resto es una cama grave (20-200 Hz) sin contenido armónico visible: no hay música audible (o está ~35 dB bajo la voz).
-  - Efectos: con picos > 24 dB sobre la mediana salen 18 sonidos: golpes graves en los cambios del gancho (3,75 caída/boom, 8,25, 10,75, 13,8, 20,0 s), uno en la transición de luz (38,85 s), agudos al cambiar de bloque (140,95, 359,15 s), el final (620,65 s) y foley real de libros (230-232 s). En el espectrograma de 0-30 s también se ven tics agudos mientras corre el contador (5,6-6,6 s) y pings tonales (~2,75 y ~9,4 s). Después de ~40 s casi no hay efectos.
-  - Slices lanzados: S-006 `sfx.py` (candidatos + espectrogramas para clasificar) y S-007 `voz.py` (medidas de voz y fondo).
+- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05.
+- A medio hacer: nada.
 - Siguiente acción:
-  1. A05 reverse engineering del audio (voz, música, efectos, sincronía). Hecho: Demucs separó la referencia en `analisis/audio/demucs/htdemucs/reference/` (vocals.wav, no_vocals.wav).
+  1. A06 análisis narrativo de la referencia (estructura, gancho, densidad; C-3).
 
 ## Caso piloto (A-012)
 
@@ -35,7 +31,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | A02 | Análisis técnico de la referencia | §5 (3-4); C-1 | documentada |
 | A03 | Transcripción de la referencia con tiempo por palabra (A-014) | §8 (paso 21); C-7 | documentada |
 | A04 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | documentada |
-| A05 | Reverse engineering del audio | §7 (17-20) | plan |
+| A05 | Reverse engineering del audio | §7 (17-20) | documentada |
 | A06 | Análisis narrativo | §8 (22-23); C-3 | plan |
 | A07 | `EDITING_STYLE.md` + marca del dueño → `estilos/<slug>/`; perfil `_sistema/formatos/reel.md` (A-013) | §9 (24), §32; C-4; ejemplo 1 y 5 | plan |
 | A08 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | plan |
@@ -65,3 +61,5 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-003 | `_sistema/herramientas/eventos.py`: eventos visuales + hojas (A04) | verde | ver `git log` |
 | S-004 | bug: eventos.py con un evento en el último cuadro | verde | ver `git log` |
 | S-005 | `_sistema/herramientas/suaves.py`: cambios bajo el umbral + hojas (A04) | verde | ver `git log` |
+| S-006 | `_sistema/herramientas/sfx.py`: efectos + espectrogramas (A05) | verde | ver `git log` |
+| S-007 | `_sistema/herramientas/voz.py`: voz y fondo (A05, B) | verde | ver `git log` |

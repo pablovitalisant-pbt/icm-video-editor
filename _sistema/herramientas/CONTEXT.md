@@ -18,6 +18,8 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `tecnico.py` | S-002 | ficha técnica de un video: pistas, dimensiones con rotación, fps, CFR/VFR, cuadros, sonoridad (A02, B01) | `...\.venv\Scripts\python.exe _sistema\herramientas\tecnico.py <video> <salida.json> [--frames]` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
+| `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
+| `sfx.py` | S-006 | efectos en la pista "resto": candidatos por banda, relación con cambios de imagen y palabras, hojas de espectrogramas (A05) | `...\.venv\Scripts\python.exe _sistema\herramientas\sfx.py <resto.wav> <carpeta> [--eventos <carpeta_eventos>] [--transcript <json>] [--umbral 18]` |
 | Demucs | 4.1.0 | separar la voz del resto (música, efectos) (A05, B11) | `_sistema\herramientas\.venv\Scripts\demucs.exe --two-stems=vocals -n htdemucs -o <carpeta> <audio.wav>` |
 | Python del sistema | 3.14.5 | solo `_construccion/verificar.py` (biblioteca estándar) | `python` |
 
@@ -41,6 +43,14 @@ Biblioteca estándar + Pillow + FFmpeg; corre con el Python del entorno. Tests: 
 ## suaves.py (S-005)
 
 Lee `puntajes.csv` y `eventos.json` de eventos.py (no los toca). Picos aislados: 1,5 ≤ puntaje < umbral, con los 2 vecinos de cada lado < 35 % del pico, a más de 0,5 s de un evento. Graduales: ventanas de 0,5 s con suma ≥ 6 y ningún cuadro ≥ umbral, a más de 0,6 s de eventos y picos, sin solaparse. Escribe `suaves.json` y `hojas/suaves_NN.png` (mismo formato que las de eventos).
+
+## voz.py (S-007)
+
+Sonoridad (ebur128, vía tecnico.py) de voz y resto; `fondo` = RMS del resto en pausas de más de 0,6 s y con voz, y la voz sobre el fondo en dB; `habla` (palabras/s, % del tiempo hablando); `pausas` entre palabras; `tono` (parselmouth: mediana Hz, rango p10-p90 en semitonos, movimiento en st/s). ~7 s para 10 min.
+
+## sfx.py (S-006)
+
+Ventanas de 50 ms; energía total y por banda (`sub` 20-150 Hz, `medio` 150-3000, `agudo` 3000-16000); candidato = máximo local más de `umbral` dB sobre la mediana del archivo, separados 0,3 s; `inicio_s` = comienzo de la subida; `dur_s` hasta que baja a 10 dB sobre la mediana. Con `--eventos` agrega el cambio de imagen más cercano (≤ 1 s) y su delta. Hojas de espectrogramas `hojas/sfx_NN.png` (24 por hoja, 1,5 s cada una, línea en el inicio; colores normalizados por celda).
 
 ## Instalar desde cero
 

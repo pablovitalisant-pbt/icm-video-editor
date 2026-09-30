@@ -1,0 +1,40 @@
+{
+  "archivo": "vocals.wav",
+  "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\alex-hormozi-21flGkcZO3A\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "tamano_bytes": 109527084,
+  "contenedor": {
+    "formato": "wav",
+    "duracion_s": 620.901587,
+    "bitrate_bps": 1411200,
+    "n_pistas": 1
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "audio",
+      "codec": "pcm_s16le",
+      "duracion_s": 620.901587
+    }
+  ],
+  "video": null,
+  "audio": {
+    "index": 0,
+    "codec": "pcm_s16le",
+    "sample_rate": 44100,
+    "canales": 2,
+    "layout": null,
+    "bitrate_bps": 1411200,
+    "duracion_s": 620.901587,
+    "loudness": {
+      "integrado_lufs": -16.7,
+      "rango_lra": 3.5,
+      "pico_verdadero_dbtp": -0.1
+    }
+  },
+  "tiempo": {
+    "base": "vfr",
+    "fps": null,
+    "regla": "cuadro = floor(t * fps)",
+    "archivo_frames": null
+  }
+}
