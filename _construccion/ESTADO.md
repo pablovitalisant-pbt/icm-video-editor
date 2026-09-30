@@ -5,7 +5,7 @@ Actualizado: 2026-09-30 · cuenta A
 ## Ahora
 
 - En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05.
-- A medio hacer: nada.
+- A medio hacer: A06. Hecho: transcripción leída y segmentada en 16 secciones con función (`referencias/alex-hormozi-21flGkcZO3A/analisis/narrativa/secciones.json`). Lanzado S-008 `narrativa.py` (densidad por sección). Falta: correrlo, escribir `reference-narrative.json` (estructura, gramática, dispositivos de retención) y el CONTEXT de A06.
 - Siguiente acción:
   1. A06 análisis narrativo de la referencia (estructura, gancho, densidad; C-3).
 

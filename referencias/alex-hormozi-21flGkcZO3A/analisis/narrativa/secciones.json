@@ -1,0 +1,18 @@
+[
+ {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.0, "fin_s": 4.4},
+ {"nombre": "credenciales", "funcion": "PRUEBA", "inicio_s": 4.4, "fin_s": 21.1},
+ {"nombre": "promesa", "funcion": "PROMESA", "inicio_s": 21.1, "fin_s": 38.8},
+ {"nombre": "punto_1_para_que", "funcion": "PUNTO", "inicio_s": 38.8, "fin_s": 79.1},
+ {"nombre": "historia_nicho", "funcion": "HISTORIA", "inicio_s": 79.1, "fin_s": 118.2},
+ {"nombre": "experimento_1", "funcion": "DEMOSTRACION", "inicio_s": 118.2, "fin_s": 175.3},
+ {"nombre": "experimento_2_vistas", "funcion": "DEMOSTRACION", "inicio_s": 175.3, "fin_s": 250.7},
+ {"nombre": "experimento_2_ingresos", "funcion": "DEMOSTRACION", "inicio_s": 250.7, "fin_s": 321.3},
+ {"nombre": "cta_intermedio", "funcion": "CTA", "inicio_s": 321.3, "fin_s": 359.5},
+ {"nombre": "experimento_2_cierre", "funcion": "DEMOSTRACION", "inicio_s": 359.5, "fin_s": 380.2},
+ {"nombre": "revelacion", "funcion": "REVELACION", "inicio_s": 380.2, "fin_s": 441.1},
+ {"nombre": "matiz_embudo", "funcion": "MATIZ", "inicio_s": 441.1, "fin_s": 532.8},
+ {"nombre": "desafio", "funcion": "DESAFIO", "inicio_s": 532.8, "fin_s": 580.4},
+ {"nombre": "pasos", "funcion": "PASOS", "inicio_s": 580.4, "fin_s": 599.8},
+ {"nombre": "remate", "funcion": "PAYOFF", "inicio_s": 599.8, "fin_s": 605.7},
+ {"nombre": "extra_medicion", "funcion": "EXTRA", "inicio_s": 605.7, "fin_s": 620.9}
+]
