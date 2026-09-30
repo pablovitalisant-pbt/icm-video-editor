@@ -4,10 +4,10 @@ Actualizado: 2026-09-30 · cuenta A
 
 ## Ahora
 
-- En curso: nada. Esqueleto del ICM creado.
+- En curso: bloque A del piloto. Hechas: S00 (base), A01.
 - A medio hacer: nada.
 - Siguiente acción:
-  1. S00 base (venv + yt-dlp) y A01 con la referencia del piloto.
+  1. A02 análisis técnico de la referencia (`referencias/alex-hormozi-21flGkcZO3A`).
 
 ## Caso piloto (A-012)
 
@@ -26,8 +26,8 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 
 | ID | Etapa | Fuentes | Estado |
 |---|---|---|---|
-| S00 | Herramientas → `_sistema/herramientas/`: base (Python + venv, FFmpeg, yt-dlp) y, a medida que cada etapa lo necesite, lo demás (WhisperX, PySceneDetect, OpenCV, Remotion, HyperFrames; de remedios lo útil, A-009) | §2, §49 | plan |
-| A01 | Ingesta de la referencia → `referencias/<id>/` | §4 (pasos 1-2); C-2 | plan |
+| S00 | Herramientas → `_sistema/herramientas/`: base (Python + venv, FFmpeg, yt-dlp) y, a medida que cada etapa lo necesite, lo demás (WhisperX, PySceneDetect, OpenCV, Remotion, HyperFrames; de remedios lo útil, A-009) | §2, §49 | documentada |
+| A01 | Ingesta de la referencia → `referencias/<id>/` | §4 (pasos 1-2); C-2 | documentada |
 | A02 | Análisis técnico de la referencia | §5 (3-4); C-1 | plan |
 | A03 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | plan |
 | A04 | Reverse engineering del audio | §7 (17-20) | plan |

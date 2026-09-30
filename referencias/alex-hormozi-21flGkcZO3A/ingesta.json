@@ -1,0 +1,21 @@
+{
+  "id": "alex-hormozi-21flGkcZO3A",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.youtube.com/watch?v=21flGkcZO3A",
+    "titulo": "How to become rich with social media (my exact playbook)",
+    "canal": "Alex Hormozi",
+    "fecha_publicacion": "2026-09-25",
+    "vistas_al_ingresar": 329979,
+    "duracion_informada_s": 621
+  },
+  "fecha_ingesta": "2026-09-30",
+  "archivo": "reference.mp4",
+  "formato_descargado": "137+140",
+  "tamano_bytes": 149510857,
+  "sha256": "4251B23E679A31AF1D7C27B44B87685977DA12B33EE1836FF0DA1447DD78E7DC",
+  "duracion_medida_s": 620.901587,
+  "video": {"codec": "h264", "ancho": 1920, "alto": 1080, "fps": "30000/1001"},
+  "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
+  "validacion": "ok: duración medida a menos de 1 s de la informada"
+}

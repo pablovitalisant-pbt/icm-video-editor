@@ -10,7 +10,7 @@ Edita Reels profesionales: recibe un video de referencia y una carpeta de raw fo
 |---|---|
 | construir o seguir construyendo el ICM (cualquier cuenta de Claude) | `_construccion/RELEVO.md` |
 | programar un slice PBT-IA (Claude Code) | `_construccion/PROGRAMADOR.md` y el contrato `_construccion/slices/S-NNN.md` que te pasaron |
-| editar un Reel | todavía no se puede: ninguna etapa está documentada (`_construccion/ESTADO.md`) |
+| crear un estilo o editar un Reel | "Rutas del agente editor", abajo |
 
 ## Dónde está cada cosa
 
@@ -25,3 +25,8 @@ Edita Reels profesionales: recibe un video de referencia y una carpeta de raw fo
 ## Rutas del agente editor
 
 Se llena a medida que cada etapa queda documentada (A-005, A-007). Una etapa que no aparece aquí no existe para el agente editor.
+
+| Si Pablo pide | Ir a |
+|---|---|
+| crear un estilo nuevo (nombre + referencia + marca) | `etapas/A01_ingesta-referencia/CONTEXT.md` |
+| editar un Reel | todavía no se puede: el bloque B no está construido |
