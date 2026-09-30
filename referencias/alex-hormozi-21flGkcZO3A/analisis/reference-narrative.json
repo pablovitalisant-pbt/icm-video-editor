@@ -301,5 +301,6 @@
    "ejemplo": "\"views go down, subscribers go down, sales go up\""
   }
  ],
- "patron_de_retencion": "cada 30-60 s aparece un dispositivo nuevo (loop abierto, numeracion, historia, experimento, dato en pantalla, concepto con nombre); los loops abiertos se abren temprano (37,7 s) y a mitad (359,5 s)"
+ "patron_de_retencion": "cada 30-60 s aparece un dispositivo nuevo (loop abierto, numeracion, historia, experimento, dato en pantalla, concepto con nombre); los loops abiertos se abren temprano (37,7 s) y a mitad (359,5 s)",
+ "uso": "A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir"
 }

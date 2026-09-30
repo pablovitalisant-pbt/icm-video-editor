@@ -1,6 +1,6 @@
 # A06_narrativa — la gramática narrativa de la referencia
 
-Un solo trabajo: saber qué función cumple cada tramo de la referencia, en qué orden, con qué ritmo de palabras, cambios de imagen y efectos, y con qué recursos retiene al espectador (v2 §8 pasos 22-23; C-3). No se copia el contenido (temas, cifras, historias): se extrae la gramática.
+Un solo trabajo: saber qué función cumple cada tramo de la referencia, en qué orden, con qué ritmo de palabras, cambios de imagen y efectos, y con qué recursos retiene al espectador (v2 §8 pasos 22-23; C-3). No se copia el contenido (temas, cifras, historias): se extrae la gramática. Uso (A-015): el estilo (A07) toma de aquí cómo se edita cada función cuando aparece; el orden y las proporciones del referente NO pasan al estilo (la estructura de cada video se decide en B05 con su raw).
 
 ## Entradas
 

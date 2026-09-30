@@ -7,7 +7,7 @@ Actualizado: 2026-09-30 · cuenta A
 - En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06.
 - A medio hacer: nada.
 - Siguiente acción:
-  1. A07 `EDITING_STYLE.md` del estilo "Servicios Digitales PBT" + marca (sacar colores, tipografías y logo de https://www.serviciosdigitalespbt.site/) + perfil `_sistema/formatos/reel.md`. Traduce lo medido en A04-A06 (16:9, largo) a reglas para Reel 9:16.
+  1. A07 `EDITING_STYLE.md` del estilo "Servicios Digitales PBT" + marca (sacar colores, tipografías y logo de https://www.serviciosdigitalespbt.site/) + perfil `_sistema/formatos/reel.md`. Traduce lo medido en A04-A06 (16:9, largo) a reglas para Reel 9:16. De A06 toma solo el tratamiento por función narrativa, no la estructura (A-015).
 
 ## Caso piloto (A-012)
 
@@ -39,7 +39,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | B02 | Transcripción del raw | §11 (27-28); C-7 | plan |
 | B03 | Análisis visual del raw | §12 (29-30) | plan |
 | B04 | `content-map.json` | §13 (31) | plan |
-| B05 | Decisión editorial, guion, cold read, `SCRIPT_LOCK.md` | §14 (32-34), §37; C-9 | plan |
+| B05 | Estructura de copy desde el raw (A-015), guion, cold read, `SCRIPT_LOCK.md`; parada de Pablo | §14 (32-34), §37; C-9 | plan |
 | B06 | Visual moments (`visual-moments.json`) | §33, §34, §39; C-7 | plan |
 | B07 | `EDIT_PLAN.md` | §15 | plan |
 | B08 | Rough cut + QA narrativo | §16, §17 (35-40) | plan |

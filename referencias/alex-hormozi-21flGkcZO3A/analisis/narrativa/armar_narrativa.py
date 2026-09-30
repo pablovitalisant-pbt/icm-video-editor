@@ -22,6 +22,7 @@ for s in D['secciones']:
     por_funcion[s['funcion']]=round(por_funcion.get(s['funcion'],0)+s['duracion_s']/dur*100,1)
 N={'referencia':'alex-hormozi-21flGkcZO3A','fecha':'2026-09-30',
 'fuentes':{'secciones':'narrativa/secciones.json','densidad':'narrativa/densidad.json (narrativa.py)'},
+'uso':'A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir',
 'regla':'no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)',
 'estructura':[dict(nombre=s['nombre'],funcion=s['funcion'],inicio_s=s['inicio_s'],fin_s=s['fin_s'],que_hace=Q[s['nombre']],s_por_cambio=s['s_por_cambio'],palabras_por_plano=s['palabras_por_plano'],efectos=s['efectos']) for s in D['secciones']],
 'gramatica':{

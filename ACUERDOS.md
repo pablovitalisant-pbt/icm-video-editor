@@ -61,6 +61,10 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 
 **A-014** (2026-09-30, Claude) — La transcripción de la referencia (v2 paso 21) pasa antes del análisis visual y del de audio: los pasos 7, 8 y 20 piden relacionar cortes, zooms y sonidos con la palabra dicha, y sin tiempos por palabra no se puede. Orden del bloque A: A01 ingesta, A02 técnico, A03 transcripción, A04 visual, A05 audio, A06 narrativo, A07 `EDITING_STYLE.md` + marca, A08 Style System y gráficos.
 
+**A-015** (2026-09-30, Pablo; detalle: Claude) — La estructura de copy NO es parte del estilo: se decide por cada video (B05), con el material que trae el raw. Motivo (Pablo): un estilo con una estructura fija haría todos los videos iguales sin importar el tema, y el raw casi nunca trae todos los elementos de la estructura del referente.
+- (Claude) Del análisis narrativo de la referencia (A06) pasa al estilo solo lo que sirve para cualquier estructura: cómo se edita cada función narrativa cuando aparece (gancho, prueba, promesa, demostración, CTA, remate, etc.): densidad de cambios, elementos gráficos, efectos y recursos de retención (A07). El orden y las proporciones del referente no pasan al estilo: quedan como un ejemplo en `referencias/<id>/analisis/reference-narrative.json`, que B05 puede consultar, no seguir.
+- (Claude) B05 arma la estructura desde la transcripción del raw: qué funciones hay de verdad en el material, en qué orden sirven mejor al tema y al formato, con cold read y script lock (v2 §14, §37). Si falta algo importante (por ejemplo, un gancho), lo dice y propone opciones con material del raw; no inventa frases (v2 paso 33: sin voz sintética ni grabación nueva salvo que Pablo lo autorice). El guion bloqueado pasa por Pablo antes del montaje.
+
 ### Método de construcción
 
 **A-004** (2026-09-30, Claude; Pablo sugirió PBT-IA) — Construcción híbrida:
@@ -101,3 +105,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-09-30 — Creación: A-001 a A-010.
 - 2026-09-30 — A-011 repositorio de estilos (precisa A-010), A-012 caso piloto.
 - 2026-09-30 — A-013 un ICM para Reel y largo. A-014 transcripción de la referencia antes del análisis visual.
+- 2026-09-30 — A-015 la estructura de copy se decide por video (B05), no en el estilo.
