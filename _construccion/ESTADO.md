@@ -4,10 +4,10 @@ Actualizado: 2026-09-30 · cuenta A
 
 ## Ahora
 
-- En curso: bloque A del piloto. Hechas: S00 (base), A01.
+- En curso: bloque A del piloto. Hechas: S00 (base), A01, A02.
 - A medio hacer: nada.
 - Siguiente acción:
-  1. A02 análisis técnico de la referencia (`referencias/alex-hormozi-21flGkcZO3A`).
+  1. A03 reverse engineering visual de la referencia (la etapa más pesada: medir con scripts y mirar con hojas de contacto).
 
 ## Caso piloto (A-012)
 
@@ -15,7 +15,7 @@ Actualizado: 2026-09-30 · cuenta A
 - Referencia: Alex Hormozi, https://www.youtube.com/watch?v=21flGkcZO3A → `referencias/<id>/`
 - Marca: https://www.serviciosdigitalespbt.site/
 - Raw: `C:\Users\pablo\Videos\Servicios Digitales PBT\Cómo construir\Método pBRAVO\raw.mp4` (guion en la misma carpeta). Solo el tramo "el cambio de paradigma".
-- Medido 2026-09-30 (ffprobe): raw de 1741 s (29 min), H.264 guardado 1920×1080 con rotación 90 → se ve vertical 1080×1920; ~30 fps con frame rate promedio no exacto (2109145967/70295759: tratar como VFR); audio AAC mono 48 kHz, pista 0 (el video es la pista 1).
+- Medido 2026-09-30 (ffprobe): raw de 1741 s (29 min), H.264 guardado 1920×1080 con rotación 90 → se ve vertical 1080×1920; ~30 fps con frame rate promedio no exacto (2109145967/70295759: tratar como VFR); audio AAC mono 48 kHz, pista 0 (el video es la pista 1). Sonoridad −29,1 LUFS integrada (muy baja).
 - Tramo: "BLOQUE 1 — EL CAMBIO DE PARADIGMA", líneas 12-69 de `Guion Introducción  al Método pBRAVO.md` (~200 palabras; trae una "Pantalla" ANTES/AHORA). Dónde cae en el raw: se ubica transcribiendo (B02).
 - En la misma carpeta: `Slides PNG/` (21 láminas), `Metodo_pBRAVO_Presentacion.pptx` y `Método pBRAVO - Introducción.mp4` (1920×1080, 1689 s: otra edición, no se usa).
 
@@ -28,7 +28,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 |---|---|---|---|
 | S00 | Herramientas → `_sistema/herramientas/`: base (Python + venv, FFmpeg, yt-dlp) y, a medida que cada etapa lo necesite, lo demás (WhisperX, PySceneDetect, OpenCV, Remotion, HyperFrames; de remedios lo útil, A-009) | §2, §49 | documentada |
 | A01 | Ingesta de la referencia → `referencias/<id>/` | §4 (pasos 1-2); C-2 | documentada |
-| A02 | Análisis técnico de la referencia | §5 (3-4); C-1 | plan |
+| A02 | Análisis técnico de la referencia | §5 (3-4); C-1 | documentada |
 | A03 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | plan |
 | A04 | Reverse engineering del audio | §7 (17-20) | plan |
 | A05 | Análisis narrativo | §8 (21-23); C-3, C-7 | plan |
@@ -56,3 +56,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | ID | Qué | Estado | Commit |
 |---|---|---|---|
 | S-001 | `_construccion/verificar.py`: control mecánico de A-007 | verde | ver `git log` |
+| S-002 | `_sistema/herramientas/tecnico.py`: ficha técnica (A02, B01) | verde | ver `git log` |

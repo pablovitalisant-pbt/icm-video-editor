@@ -1,0 +1,64 @@
+{
+  "archivo": "reference.mp4",
+  "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\alex-hormozi-21flGkcZO3A\\reference.mp4",
+  "tamano_bytes": 149510857,
+  "contenedor": {
+    "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duracion_s": 620.901587,
+    "bitrate_bps": 1926371,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "video",
+      "codec": "h264",
+      "duracion_s": 620.853567
+    },
+    {
+      "index": 1,
+      "tipo": "audio",
+      "codec": "aac",
+      "duracion_s": 620.901587
+    }
+  ],
+  "video": {
+    "index": 0,
+    "codec": "h264",
+    "perfil": "High",
+    "pix_fmt": "yuv420p",
+    "ancho_guardado": 1920,
+    "alto_guardado": 1080,
+    "rotacion": 0,
+    "ancho": 1920,
+    "alto": 1080,
+    "relacion_aspecto": "16:9",
+    "fps_nominal": "30000/1001",
+    "fps_promedio": "30000/1001",
+    "fps": 29.97003,
+    "cfr": true,
+    "n_frames": 18607,
+    "duracion_s": 620.853567,
+    "bitrate_bps": 1790262
+  },
+  "audio": {
+    "index": 1,
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 128010,
+    "duracion_s": 620.901587,
+    "loudness": {
+      "integrado_lufs": -16.6,
+      "rango_lra": 3.4,
+      "pico_verdadero_dbtp": 0.1
+    }
+  },
+  "tiempo": {
+    "base": "cfr",
+    "fps": 29.97003,
+    "regla": "cuadro = floor(t * fps)",
+    "archivo_frames": null
+  }
+}

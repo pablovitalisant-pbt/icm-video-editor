@@ -28,5 +28,6 @@ Se llena a medida que cada etapa queda documentada (A-005, A-007). Una etapa que
 
 | Si Pablo pide | Ir a |
 |---|---|
-| crear un estilo nuevo (nombre + referencia + marca) | `etapas/A01_ingesta-referencia/CONTEXT.md` |
+| crear un estilo nuevo (nombre + referencia + marca) | `etapas/A01_ingesta-referencia/CONTEXT.md`; después, en orden: `etapas/A02_analisis-tecnico/CONTEXT.md` |
+| seguir un estilo a medias | ver qué salidas ya existen en `referencias/<id>/` y `estilos/<slug>/` (cada CONTEXT.md dice las suyas) y seguir con la primera etapa sin salida |
 | editar un Reel | todavía no se puede: el bloque B no está construido |
