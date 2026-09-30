@@ -65,6 +65,8 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - (Claude) Del análisis narrativo de la referencia (A06) pasa al estilo solo lo que sirve para cualquier estructura: cómo se edita cada función narrativa cuando aparece (gancho, prueba, promesa, demostración, CTA, remate, etc.): densidad de cambios, elementos gráficos, efectos y recursos de retención (A07). El orden y las proporciones del referente no pasan al estilo: quedan como un ejemplo en `referencias/<id>/analisis/reference-narrative.json`, que B05 puede consultar, no seguir.
 - (Claude) B05 arma la estructura desde la transcripción del raw: qué funciones hay de verdad en el material, en qué orden sirven mejor al tema y al formato, con cold read y script lock (v2 §14, §37). Si falta algo importante (por ejemplo, un gancho), lo dice y propone opciones con material del raw; no inventa frases (v2 paso 33: sin voz sintética ni grabación nueva salvo que Pablo lo autorice). El guion bloqueado pasa por Pablo antes del montaje.
 
+**A-016** (2026-09-30, Pablo) — Estilo "Servicios Digitales PBT" aprobado tal como quedó en A07: `estilos/servicios-digitales-pbt/EDITING_STYLE.md` y `marca/marca.json` (colores por rol, Archivo Narrow + Hanken Grotesk, rótulo de enlace = botón de la web, reglas de la sección 20 para reel).
+
 ### Método de construcción
 
 **A-004** (2026-09-30, Claude; Pablo sugirió PBT-IA) — Construcción híbrida:
@@ -106,3 +108,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-09-30 — A-011 repositorio de estilos (precisa A-010), A-012 caso piloto.
 - 2026-09-30 — A-013 un ICM para Reel y largo. A-014 transcripción de la referencia antes del análisis visual.
 - 2026-09-30 — A-015 la estructura de copy se decide por video (B05), no en el estilo.
+- 2026-09-30 — A-016 estilo Servicios Digitales PBT aprobado.

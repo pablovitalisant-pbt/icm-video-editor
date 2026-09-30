@@ -6,9 +6,8 @@ Actualizado: 2026-09-30 · cuenta A
 
 - En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06, A07.
 - A medio hacer: nada.
-- Esperando a Pablo: aprobar o corregir el estilo (parada de A07): `estilos/servicios-digitales-pbt/EDITING_STYLE.md` y `marca/marca.json`.
 - Siguiente acción:
-  1. A08 Style System (tokens de marca + componentes Remotion de frase clave, contador, gráfico, panel, rótulo de enlace) y `GRAPHICS_GUIDE.md`. Instalar Remotion (S00). Si Pablo corrige el estilo, se corrige antes.
+  1. A08 Style System (tokens de marca + componentes Remotion de frase clave, contador, gráfico, panel, rótulo de enlace) y `GRAPHICS_GUIDE.md`. Instalar Remotion (S00). Estilo aprobado (A-016).
 
 ## Caso piloto (A-012)
 

@@ -5,6 +5,7 @@ dueño: Servicios Digitales PBT (Pablo)
 marca: https://www.serviciosdigitalespbt.site/
 referencia: referencias/alex-hormozi-21flGkcZO3A
 creado: 2026-09-30
+aprobado: 2026-09-30 (A-016)
 ---
 
 # Estilo "Servicios Digitales PBT"
