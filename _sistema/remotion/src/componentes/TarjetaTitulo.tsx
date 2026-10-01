@@ -1,5 +1,5 @@
 import {Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {cargarFuentes, type Estilo} from '../estilo';
+import {type Estilo} from '../estilo';
 import {Pop} from './graficos/Pop';
 
 export type PropsTarjetaTitulo = {
@@ -28,8 +28,6 @@ const BORDE_PX = 6;
 const TITULO_PX = 96;
 const SUBTITULO_PX = 44;
 const SEPARACION_PX = 24;
-
-const FUENTES = cargarFuentes();
 
 /** Tarjeta de titulo (EDITING_STYLE.md §6): foto en circulo, titulo grande y subtitulo chico. */
 export const TarjetaTitulo = ({
@@ -87,7 +85,7 @@ export const TarjetaTitulo = ({
           <div
             style={{
               marginTop: SEPARACION_PX,
-              fontFamily: FUENTES.titulos,
+              fontFamily: estilo.tipografias.titulos.familia,
               fontWeight: 700,
               fontSize: TITULO_PX,
               lineHeight: 1,
@@ -101,7 +99,7 @@ export const TarjetaTitulo = ({
             <div
               style={{
                 marginTop: SEPARACION_PX,
-                fontFamily: FUENTES.texto,
+                fontFamily: estilo.tipografias.texto.familia,
                 fontWeight: 400,
                 fontSize: SUBTITULO_PX,
                 lineHeight: 1,

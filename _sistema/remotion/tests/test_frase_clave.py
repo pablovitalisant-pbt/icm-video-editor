@@ -15,6 +15,7 @@ from PIL import Image, ImageChops
 RAIZ = Path(__file__).resolve().parents[1]
 PROPS = RAIZ / "props" / "demo-frase.json"
 SALIDA = RAIZ / "out"
+PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 
 # Del style-system.json de servicios-digitales-pbt (A07/A-016).
 FONDO_OSCURO = "#111111"
@@ -40,7 +41,7 @@ def rgb(hexadecimal):
 def remotion(*args, timeout=900):
     """Corre `npx remotion ...` con cwd = _sistema/remotion. Devuelve el resultado crudo."""
     return subprocess.run(
-        ["cmd", "/c", "npx", "remotion", *args],
+        ["cmd", "/c", "npx", "remotion", *args, "--public-dir=" + PUBLIC_DIR],
         cwd=str(RAIZ),
         capture_output=True,
         text=True,

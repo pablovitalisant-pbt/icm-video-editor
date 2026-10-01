@@ -18,15 +18,20 @@
    "titulos": {
     "familia": "Archivo Narrow",
     "peso": 700,
-    "mayusculas": true
+    "mayusculas": true,
+    "archivo": "fuentes/ArchivoNarrow-wght.ttf",
+    "rango_peso": "400 700"
    },
    "texto": {
     "familia": "Hanken Grotesk",
     "pesos": [
      400,
      700
-    ]
-   }
+    ],
+    "archivo": "fuentes/HankenGrotesk-wght.ttf",
+    "rango_peso": "100 900"
+   },
+   "nota": "Archivos de fuente dentro de marca/ (se sirven con --public-dir); fuentes variables (el peso sale del eje wght), de github.com/google/fonts, licencia OFL (marca/fuentes/OFL-*.txt). `rango_peso` = el eje wght del archivo (medido con Pillow, get_variation_axes); una fuente estatica lleva su unico peso (ej. \"700\")."
   },
   "formatos": {
    "reel": {
@@ -64,7 +69,12 @@
       270,
       960
      ],
-     "margen_x": 65
+     "margen_x": 65,
+     "cara_y": [
+      1050,
+      1200
+     ],
+     "nota": "perfil reel: la persona debajo del panel, reencuadrada con la cara hacia y 1050-1200 (sin achicar: se baja la capa)"
     },
     "grafico": {
      "centro_y": [
@@ -80,7 +90,25 @@
      ],
      "radio_px": 4,
      "espaciado_em": 0.1,
-     "centro_y": 1150
+     "centro_y": 1150,
+     "logo_ancho_px": 360,
+     "logo_separacion_px": 24
+    },
+    "persona": {
+     "ojos_y": [
+      560,
+      760
+     ],
+     "nota": "perfil reel: ojos de la persona a pantalla completa"
+    },
+    "tarjeta": {
+     "centro_y": 380,
+     "foto_px": 160,
+     "borde_px": 6,
+     "titulo_px": 80,
+     "subtitulo_px": 40,
+     "separacion_px": 24,
+     "nota": "reel: foto a la izquierda y textos a la derecha, el grupo centrado en x y por encima de los ojos (y < 560). Ajustar en el primer render."
     }
    }
   },
@@ -121,10 +149,12 @@
    "brillo": {
     "s": 0.6
    },
-   "jump_cut_escala": [
-    1.0,
-    1.2
-   ],
+   "jump_cut": {
+    "escala_min": 1.0,
+    "escala_max": 1.25,
+    "escala_cerrada": 1.2,
+    "nota": "EDITING_STYLE §4: 100 % <-> 115-125 %; nunca dos seguidos en el mismo sentido"
+   },
    "zoom_enfasis": {
     "escala_final": 1.25,
     "s": 0.75,
@@ -135,6 +165,34 @@
    },
    "fundido_final": {
     "s": 0.4
+   }
+  },
+  "numeros": {
+   "separador_miles": ".",
+   "separador_decimal": ",",
+   "nota": "formato chileno (A-008: publico hispanohablante de Pablo)"
+  },
+  "audio": {
+   "voz": {
+    "lufs": -16.7,
+    "lra_max": 4.0,
+    "lra_min": 3.0,
+    "tp_max": -1.0,
+    "nota": "EDITING_STYLE §11 (referente: -16,7 LUFS, 3,5 LU, -0,1 dBTP; aqui pico <= -1 dBTP para no saturar al convertir)"
+   },
+   "musica": null,
+   "sfx": {
+    "niveles_db": {
+     "golpe_grave": -8,
+     "drop": 2,
+     "ping": -14,
+     "click": -16,
+     "tics": -20,
+     "whoosh": -12,
+     "cierre": -12
+    },
+    "nota": "dB respecto de la sonoridad de la voz (EDITING_STYLE §9: por debajo de la voz, salvo el drop del gancho). Valores iniciales: ajustar al oir el primer render.",
+    "sincronia_s": 0.0
    }
   }
  },

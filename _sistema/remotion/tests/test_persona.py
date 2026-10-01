@@ -24,6 +24,7 @@ if hasattr(sys.stdout, "reconfigure"):
 RAIZ = Path(__file__).resolve().parents[1]
 PROPS = "props/demo-persona.json"
 SALIDA = RAIZ / "out"
+PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 
 # Del style-system.json de servicios-digitales-pbt (A07/A-016).
 ACENTO_SECUNDARIO = "#E1BFB3"
@@ -49,7 +50,7 @@ def rgb(hexadecimal):
 def remotion(*args, timeout=900, esperar_fallo=False):
     """Corre `npx remotion ...` con cwd = _sistema/remotion. Devuelve el CompletedProcess."""
     r = subprocess.run(
-        ["cmd", "/c", "npx", "remotion", *args],
+        ["cmd", "/c", "npx", "remotion", *args, "--public-dir=" + PUBLIC_DIR],
         cwd=str(RAIZ),
         capture_output=True,
         text=True,

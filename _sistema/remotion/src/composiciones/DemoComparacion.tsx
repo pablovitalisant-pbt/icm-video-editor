@@ -1,4 +1,4 @@
-import {type Estilo} from '../estilo';
+import {type Estilo, usarFuentes} from '../estilo';
 import {DosColumnas, type Columna} from '../componentes/graficos/DosColumnas';
 import {Lienzo} from '../componentes/graficos/Lienzo';
 
@@ -28,11 +28,14 @@ const AHORA: Columna = {
 };
 
 /** Demo del grafico ANTES/AHORA del Bloque 1 del piloto (S-026). 1080 x 1920, 30 fps, 180 cuadros. */
-export const DemoComparacion = ({estilo}: PropsComparacion) => (
-  <Lienzo
-    estilo={estilo}
-    fondo="oscuro"
-    inicio_s={0}
-    hijos={<DosColumnas estilo={estilo} izquierda={ANTES} derecha={AHORA} />}
-  />
-);
+export const DemoComparacion = ({estilo}: PropsComparacion) => {
+  usarFuentes(estilo);
+  return (
+    <Lienzo
+      estilo={estilo}
+      fondo="oscuro"
+      inicio_s={0}
+      hijos={<DosColumnas estilo={estilo} izquierda={ANTES} derecha={AHORA} />}
+    />
+  );
+};

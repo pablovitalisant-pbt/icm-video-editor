@@ -1,5 +1,5 @@
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {cargarFuentes, type Estilo} from '../../estilo';
+import {type Estilo} from '../../estilo';
 import {caracteresVisibles} from '../../logica/animacion';
 
 export type PropsMaquinaEscribir = {
@@ -14,8 +14,6 @@ export type PropsMaquinaEscribir = {
 };
 
 type TokensAnim = {maquina_de_escribir: {caracteres_por_s: number}};
-
-const FUENTES = cargarFuentes();
 
 /** Máquina de escribir (EDITING_STYLE.md §7): letra por letra, sin correr lo ya escrito. */
 export const MaquinaEscribir = ({
@@ -38,7 +36,7 @@ export const MaquinaEscribir = ({
         display: 'inline-block',
         position: 'relative',
         whiteSpace: 'pre',
-        fontFamily: FUENTES[familia],
+        fontFamily: tipografia.familia,
         fontWeight: 'peso' in tipografia ? tipografia.peso : tipografia.pesos[0],
         fontSize: tamano_px,
         lineHeight: `${tamano_px}px`,

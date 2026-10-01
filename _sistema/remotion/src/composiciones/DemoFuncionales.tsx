@@ -1,12 +1,10 @@
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {cargarFuentes, type Estilo} from '../estilo';
+import {type Estilo, usarFuentes} from '../estilo';
 import {Lienzo} from '../componentes/graficos/Lienzo';
 import {Lista, type ItemLista} from '../componentes/graficos/Lista';
 import {Marca} from '../componentes/graficos/Marca';
 
 export type PropsFuncionales = {estilo: Estilo; formato: 'reel'};
-
-const FUENTES = cargarFuentes();
 
 const CENTRO_X = 540;
 const Y_TEXTO = 500;
@@ -22,6 +20,7 @@ const ITEMS: ItemLista[] = [
 
 /** Composición de prueba de Marca y Lista (S-016): CONTRASTE (0-2,4 s) y PASOS (2,5-5 s). */
 export const DemoFuncionales = ({estilo}: PropsFuncionales) => {
+  usarFuentes(estilo);
   const t = useCurrentFrame() / useVideoConfig().fps;
   const centrado = {position: 'absolute' as const, left: 0, width: '100%', textAlign: 'center' as const};
 
@@ -38,7 +37,7 @@ export const DemoFuncionales = ({estilo}: PropsFuncionales) => {
               top: Y_TEXTO,
               transform: 'translateY(-50%)',
               opacity: t < 0.1 ? 0 : 1,
-              fontFamily: FUENTES.texto,
+              fontFamily: estilo.tipografias.texto.familia,
               fontWeight: 700,
               fontSize: TEXTO_PX,
               color: estilo.colores.texto_sobre_oscuro,

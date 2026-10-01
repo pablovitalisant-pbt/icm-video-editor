@@ -3,6 +3,7 @@ import demoComparacion from '../props/demo-comparacion.json';
 import demoComposicion from '../props/demo-composicion.json';
 import demoContador from '../props/demo-contador.json';
 import demoFrase from '../props/demo-frase.json';
+import demoFuentes from '../props/demo-fuentes.json';
 import demoFuncionales from '../props/demo-funcionales.json';
 import demoGraficos from '../props/demo-graficos.json';
 import demoPersona from '../props/demo-persona.json';
@@ -12,6 +13,7 @@ import {DemoComparacion, type PropsComparacion} from './composiciones/DemoCompar
 import {DemoComposicion, type PropsComposicion} from './composiciones/DemoComposicion';
 import {DemoContador, type PropsContador} from './composiciones/DemoContador';
 import {DemoFrase, type PropsFraseClave} from './composiciones/DemoFrase';
+import {DemoFuentes, type PropsFuentes} from './composiciones/DemoFuentes';
 import {DemoFuncionales, type PropsFuncionales} from './composiciones/DemoFuncionales';
 import {DemoGraficos, type PropsGraficos} from './composiciones/DemoGraficos';
 import {DemoPersona, type PropsPersona} from './composiciones/DemoPersona';
@@ -23,6 +25,7 @@ const PROPS_FRASE = demoFrase as unknown as PropsFraseClave;
 const PROPS_CONTADOR = demoContador as unknown as PropsContador;
 const PROPS_GRAFICOS = demoGraficos as unknown as PropsGraficos;
 const PROPS_FUNCIONALES = demoFuncionales as unknown as PropsFuncionales;
+const PROPS_FUENTES = demoFuentes as unknown as PropsFuentes;
 const PROPS_COMPOSICION = demoComposicion as unknown as PropsComposicion;
 const PROPS_COMPARACION = demoComparacion as unknown as PropsComparacion;
 const PROPS_TRANSICIONES = demoTransiciones as unknown as PropsTransiciones;
@@ -33,6 +36,15 @@ export const RemotionRoot = () => {
 
   return (
     <>
+      <Composition
+        id="DemoFuentes"
+        component={DemoFuentes}
+        durationInFrames={30}
+        fps={reel.fps}
+        width={reel.ancho}
+        height={reel.alto}
+        defaultProps={PROPS_FUENTES}
+      />
       <Composition
         id="Prueba"
         component={Prueba}

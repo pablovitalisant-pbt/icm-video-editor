@@ -1,4 +1,4 @@
-import {cargarFuentes, type Estilo} from '../estilo';
+import {type Estilo, usarFuentes} from '../estilo';
 import {Brillo} from '../componentes/graficos/Brillo';
 import {Escalonado} from '../componentes/graficos/Escalonado';
 import {Lienzo} from '../componentes/graficos/Lienzo';
@@ -10,8 +10,6 @@ export type PropsGraficos = {estilo: Estilo; formato: 'reel'};
 // ponytail: los tokens que esta composición usa, declarados acá (mismo criterio que los componentes).
 type Tokens = {grafico: {centro_y: number[]}};
 
-const FUENTES = cargarFuentes();
-
 const TITULO = 'CAMBIO DE PARADIGMA';
 const RENGLONES = ['Tú', 'Director Técnico IA', 'Programador IA'];
 const ALTO_RENGLON = 56;
@@ -19,6 +17,7 @@ const Y_CIRCULO = 850;
 
 /** Composición de prueba de las primitivas de gráficos (S-013): título, círculo, lista y brillo. */
 export const DemoGraficos = ({estilo, formato}: PropsGraficos) => {
+  usarFuentes(estilo);
   const [y_titulo, y_lista] = (estilo.formatos[formato] as unknown as Tokens).grafico.centro_y;
   // Centrado vertical en la y dada (el renglón 2, el que señala el brillo, es el del medio).
   const centrado = {position: 'absolute' as const, left: 0, width: '100%', transform: 'translateY(-50%)'};
@@ -27,7 +26,7 @@ export const DemoGraficos = ({estilo, formato}: PropsGraficos) => {
     height: ALTO_RENGLON,
     lineHeight: `${ALTO_RENGLON}px`,
     textAlign: 'center' as const,
-    fontFamily: FUENTES.texto,
+    fontFamily: estilo.tipografias.texto.familia,
     fontSize: ALTO_RENGLON,
     color: estilo.colores.texto_sobre_oscuro,
   };

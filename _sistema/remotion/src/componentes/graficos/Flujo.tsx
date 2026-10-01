@@ -1,5 +1,5 @@
 import {Fragment} from 'react';
-import {cargarFuentes, type Estilo} from '../../estilo';
+import {type Estilo} from '../../estilo';
 import {Pop} from './Pop';
 
 export type Paso = {
@@ -22,7 +22,6 @@ export type PropsFlujo = {
   tamano_px?: number;
 };
 
-const FUENTES = cargarFuentes();
 // El alto de la flecha deja 10 px de aire a cada lado: el hueco separa la flecha de las cajas.
 const ALTO_FLECHA = 56;
 const LADO_FLECHA = 30;
@@ -85,7 +84,7 @@ export const Flujo = ({estilo, pasos, x_centro, y0, ancho, tamano_px = 44}: Prop
                   border: `${GROSOR_BORDE}px solid ${estilo.colores.acento_secundario}`,
                   borderRadius: radio,
                   backgroundColor: paso.destacado ? estilo.colores.acento_principal : 'transparent',
-                  fontFamily: FUENTES.texto,
+                  fontFamily: estilo.tipografias.texto.familia,
                   fontWeight: 700,
                   fontSize: tamano_px,
                   lineHeight: 1.25,

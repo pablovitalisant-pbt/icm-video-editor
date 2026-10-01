@@ -1,12 +1,11 @@
 import {AbsoluteFill} from 'remotion';
-import {cargarFuentes, type Estilo} from '../estilo';
+import {type Estilo, usarFuentes} from '../estilo';
 
 export type PropsPrueba = {estilo: Estilo; texto: string};
 
-const FUENTES = cargarFuentes();
-
 /** Composición de prueba: fondo del estilo + una frase clave en la banda del estilo. */
 export const Prueba = ({estilo, texto}: PropsPrueba) => {
+  usarFuentes(estilo);
   const reel = estilo.formatos.reel;
   const [bandaY0, bandaY1] = reel.frase_clave.banda_y;
   const alto = reel.frase_clave.linea_fuerte_px;
@@ -23,7 +22,7 @@ export const Prueba = ({estilo, texto}: PropsPrueba) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily: FUENTES.titulos,
+          fontFamily: estilo.tipografias.titulos.familia,
           fontWeight: 700,
           fontSize: alto,
           lineHeight: `${alto}px`,

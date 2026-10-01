@@ -1,5 +1,5 @@
 import {AbsoluteFill} from 'remotion';
-import {type Estilo} from '../estilo';
+import {type Estilo, usarFuentes} from '../estilo';
 import {Encuadre, type Corte} from '../componentes/persona/Encuadre';
 import {ZoomEnfasis} from '../componentes/persona/ZoomEnfasis';
 
@@ -36,18 +36,21 @@ const Persona = ({estilo}: {estilo: Estilo}) => (
  * 1080 x 1920, 30 fps, 150 cuadros. El negro de fondo no se ve nunca: si aparece, el
  * escalado dejó un borde vacío.
  */
-export const DemoPersona = ({estilo, cortes}: PropsPersona) => (
-  <AbsoluteFill style={{backgroundColor: '#000000'}}>
-    <Encuadre
-      estilo={estilo}
-      cortes={cortes}
-      hijos={
-        <ZoomEnfasis
-          estilo={estilo}
-          inicio_s={ZOOM_INICIO_S}
-          hijos={<Persona estilo={estilo} />}
-        />
-      }
-    />
-  </AbsoluteFill>
-);
+export const DemoPersona = ({estilo, cortes}: PropsPersona) => {
+  usarFuentes(estilo);
+  return (
+    <AbsoluteFill style={{backgroundColor: '#000000'}}>
+      <Encuadre
+        estilo={estilo}
+        cortes={cortes}
+        hijos={
+          <ZoomEnfasis
+            estilo={estilo}
+            inicio_s={ZOOM_INICIO_S}
+            hijos={<Persona estilo={estilo} />}
+          />
+        }
+      />
+    </AbsoluteFill>
+  );
+};

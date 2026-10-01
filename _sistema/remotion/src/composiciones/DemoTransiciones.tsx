@@ -1,5 +1,5 @@
 import {AbsoluteFill} from 'remotion';
-import {type Estilo} from '../estilo';
+import {type Estilo, usarFuentes} from '../estilo';
 import {Lienzo} from '../componentes/graficos/Lienzo';
 import {EntradaDesenfoque} from '../componentes/transiciones/EntradaDesenfoque';
 import {FundidoNegro} from '../componentes/transiciones/FundidoNegro';
@@ -50,21 +50,24 @@ const Bloque = ({estilo}: PropsTransiciones) => (
  * Demo de las transiciones (S-015): desenfoque de entrada, transición de luz al entrar a
  * un bloque de gráficos y fundido final. 1080 x 1920, 30 fps, 180 cuadros.
  */
-export const DemoTransiciones = ({estilo}: PropsTransiciones) => (
-  <AbsoluteFill style={{backgroundColor: '#000000'}}>
-    <EntradaDesenfoque
-      estilo={estilo}
-      hijos={
-        <TransicionLuz
-          estilo={estilo}
-          centro_s={5}
-          antes={<Persona estilo={estilo} />}
-          despues={
-            <Lienzo estilo={estilo} inicio_s={5} fondo="oscuro" hijos={<Bloque estilo={estilo} />} />
-          }
-        />
-      }
-    />
-    <FundidoNegro estilo={estilo} fin_s={6} />
-  </AbsoluteFill>
-);
+export const DemoTransiciones = ({estilo}: PropsTransiciones) => {
+  usarFuentes(estilo);
+  return (
+    <AbsoluteFill style={{backgroundColor: '#000000'}}>
+      <EntradaDesenfoque
+        estilo={estilo}
+        hijos={
+          <TransicionLuz
+            estilo={estilo}
+            centro_s={5}
+            antes={<Persona estilo={estilo} />}
+            despues={
+              <Lienzo estilo={estilo} inicio_s={5} fondo="oscuro" hijos={<Bloque estilo={estilo} />} />
+            }
+          />
+        }
+      />
+      <FundidoNegro estilo={estilo} fin_s={6} />
+    </AbsoluteFill>
+  );
+};

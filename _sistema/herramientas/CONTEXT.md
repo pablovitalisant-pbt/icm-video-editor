@@ -24,12 +24,13 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `cortes.py` | S-027 | lista de cortes del montaje: ajusta cada tramo del script al habla real (energía del audio, umbral relativo al piso de ruido), recorta las pausas internas y da los tiempos raw → montaje de cada palabra (B08) | `...\.venv\Scripts\python.exe _sistema\herramientas\cortes.py <video_o_audio> <script-lock.json> <whisperx.json> <salida.json> [--pausa_max 0.3] [--pausa_deja 0.15] [--margen_db 10] [--pre 0.05] [--post 0.08] [--silencio_min 0.12]` |
 | `montar.py` | S-028 | arma `corte.mp4` con los segmentos de `cortes.py`: orientación aplicada, 30 fps constantes, audio sin clics en los cortes, y verifica duración y sincronía (B08) | `...\.venv\Scripts\python.exe _sistema\herramientas\montar.py <raw> <cortes.json> <salida.mp4> [--fps 30] [--crf 16] [--fundido_ms 8]` |
 | `master_voz.py` | S-030 | la voz del corte a la sonoridad del estilo (paso alto, compresor solo si hace falta, ganancia fija con limitador de picos) sin tocar el video, y verifica el objetivo (B11) | `...\.venv\Scripts\python.exe _sistema\herramientas\master_voz.py <entrada> <salida> --lufs -16.7 --lra 4 --tp -1.0` |
+| `sfx_kit.py` | S-031 | genera por síntesis (semilla fija) el kit de efectos de un estilo: golpe grave, drop, ping, click, tics, whoosh, cierre, + `kit.json` (B11) | `...\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py estilos\<slug>\sonidos --semilla 7` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
 | `sfx.py` | S-006 | efectos en la pista "resto": candidatos por banda, relación con cambios de imagen y palabras, hojas de espectrogramas (A05) | `...\.venv\Scripts\python.exe _sistema\herramientas\sfx.py <resto.wav> <carpeta> [--eventos <carpeta_eventos>] [--transcript <json>] [--umbral 18]` |
 | `narrativa.py` | S-008, S-009 | densidad por sección narrativa: palabras/s, cambios de imagen y efectos por sección, cambios entre/dentro de oraciones y en palabras enfatizadas (A06, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\narrativa.py <secciones.json> <whisperx.json> <salida.json> [--eventos <carpeta>] [--suaves-tsv <tsv>] [--sfx <sfx.json>] [--sfx-tsv <tsv>] [--voz <voz.wav>]` |
-| Remotion (+ @remotion/cli, @remotion/google-fonts; React 19.2.3, TypeScript 5.9.3) | 4.0.531 | composición y render de los videos (A08, B08-B13) | proyecto en `_sistema/remotion/`; desde ahí: `npx remotion render <Composicion> out/<archivo>.mp4 --props=<props.json>` o `npx remotion still <Composicion> out/<archivo>.png --frame=<n> --props=<props.json>` |
+| Remotion (+ @remotion/cli, @remotion/fonts; React 19.2.3, TypeScript 5.9.3) | 4.0.531 | composición y render de los videos (A08, B08-B13) | proyecto en `_sistema/remotion/`; desde ahí: `npx remotion render <Composicion> out/<archivo>.mp4 --props=<props.json>` o `npx remotion still <Composicion> out/<archivo>.png --frame=<n> --props=<props.json>` |
 | YuNet (modelo de detección de caras para `cv2.FaceDetectorYN`) | `face_detection_yunet_2026may.onnx` | encuadre de la persona en el raw (B03) | `_sistema\herramientas\modelos\face_detection_yunet_2026may.onnx` (no va a git; se baja con el comando de "Instalar desde cero") |
 | Demucs | 4.1.0 | separar la voz del resto (música, efectos) (A05, B11) | `_sistema\herramientas\.venv\Scripts\demucs.exe --two-stems=vocals -n htdemucs -o <carpeta> <audio.wav>` |
 | Python del sistema | 3.14.5 | solo `_construccion/verificar.py` (biblioteca estándar) | `python` |
@@ -89,6 +90,10 @@ Biblioteca estándar + FFmpeg. mp4 (video copiado) o wav. Escribe `<salida>.json
 - `--lra_min`/`--lra`: tres ramas según el LRA de la entrada (sin compresor, compresor con el margen más chico que entra en el rango, o entrada ya bajo el piso); el `.json` dice `rama` y `margen_db` (S-032).
 - La voz sube con ganancia fija y un limitador de picos rápido (`alimiter` a 192 kHz) delante, no con `loudnorm` (para subir mucho, `loudnorm` cae a modo dinámico y comprime: `ffmpeg -h filter=loudnorm`, "normalize linearly if possible"). El `.json` suma `ganancia_db` y `bajada_limitador_db` (S-034). Con el piloto: +14,3 dB, picos bajados hasta 7,5 dB.
 
+## sfx_kit.py (S-031)
+
+numpy + soundfile. WAV 48 kHz 24 bits mono con pico en −3 dBFS, sin corriente continua, con fundido de salida (salvo click y tics). Los tipos y sus formas salen de lo medido en el referente (A05). Los WAV no van a git: misma semilla, mismos bytes. Los efectos del referente no se usan (son de otro).
+
 ## eventos.py (S-003, S-004)
 
 Biblioteca estándar + Pillow + FFmpeg; corre con el Python del entorno. Tests: `_sistema\herramientas\.venv\Scripts\python.exe -m unittest discover -s _sistema/herramientas/tests` (18 en total con tecnico.py).
@@ -114,12 +119,14 @@ Ventanas de 50 ms; energía total y por banda (`sub` 20-150 Hz, `medio` 150-3000
 
 Cambios de imagen = eventos + suaves que no sean SIN_EDICION, MOV_3D ni DESCARTE_VOZ. Efectos = sonidos clasificados como GOLPE_GRAVE, DROP_BOOM, PING, CLICK, TICS_CONTADOR, WHOOSH, RISER o CIERRE. Por sección y global: `duracion_s`, `palabras`, `palabras_por_s`, `oraciones`, `cambios`, `cambios_por_min`, `s_por_cambio`, `palabras_por_plano`, `cambios_por_oracion`, `efectos`, `efectos_por_min`; global además `cambios_entre_oraciones_pct` y `cambios_en_enfasis_pct` (palabra enfatizada = nivel ≥ percentil 80, ventana −0,2/+0,4 s). `criterios` guarda estas reglas.
 
-## Remotion (S-010)
+## Remotion (S-010, S-017)
 
-- Proyecto en `_sistema/remotion/` (`src/Root.tsx` registra las composiciones; `src/estilo.ts` tipa los tokens de `style-system.json` y carga las fuentes). Los colores, tamaños y tiempos NUNCA van en el código: llegan en los props (`estilo` = contenido de `estilos/<slug>/style-system.json`).
+- Proyecto en `_sistema/remotion/` (`src/Root.tsx` registra las composiciones; `src/estilo.ts` tipa los tokens de `style-system.json` y carga las fuentes del estilo con `usarFuentes(estilo)`). Los colores, tamaños y tiempos NUNCA van en el código: llegan en los props (`estilo` = contenido de `estilos/<slug>/style-system.json`).
 - Componentes (frase clave, contador, gráficos, paneles, transiciones): qué hace cada uno y qué recibe en `_sistema/remotion/COMPONENTES.md`.
 - Instalar: `cd _sistema/remotion; npm ci`. Tests: `_sistema\herramientas\.venv\Scripts\python.exe -m unittest discover -s _sistema/remotion/tests`.
-- Necesita red: `npm` para instalar, Google Fonts en cada render (las fuentes no quedan en caché) y, la primera vez, el navegador de Remotion (Chrome Headless Shell, 270 MB, en `node_modules/.remotion/`). Sin red el render falla (no entrega otra letra en silencio).
+- Fuentes (S-017): son archivos del estilo (`estilos/<slug>/marca/fuentes/`, nombrados en `tipografias.<rol>.archivo`). Todo still o render se corre desde `_sistema/remotion` con `--public-dir` apuntando a la carpeta `marca/` del estilo (para un video, a su carpeta de render, que trae copia de esa carpeta y el `corte.mp4`). Si un archivo de fuente falta, el render FALLA nombrándolo. Los componentes que miden texto esperan un render más después de cargar las fuentes (si miden con la fuente de reserva, los anchos salen mal).
+- `props/sincronizar.py <slug>` copia `style-system.json` en la clave `estilo` de cada `props/*.json` (correrlo cada vez que cambia el estilo).
+- Necesita red solo para `npm` y, la primera vez, para bajar el navegador de Remotion (Chrome Headless Shell, 270 MB, en `node_modules/.remotion/`). El render ya no usa la red.
 
 ## Instalar desde cero
 

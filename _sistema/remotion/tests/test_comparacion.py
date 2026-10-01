@@ -19,6 +19,7 @@ from PIL import Image, ImageChops
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "out"
+PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 PROPS = "props/demo-comparacion.json"
 COMPOSICION = "DemoComparacion"
 
@@ -112,7 +113,7 @@ def corrida_max(im, banda, color, tol=TOL):
 
 def remotion(*args, timeout=900):
     return subprocess.run(
-        ["cmd", "/c", "npx", "remotion", *args],
+        ["cmd", "/c", "npx", "remotion", *args, "--public-dir=" + PUBLIC_DIR],
         cwd=str(RAIZ),
         capture_output=True,
         text=True,

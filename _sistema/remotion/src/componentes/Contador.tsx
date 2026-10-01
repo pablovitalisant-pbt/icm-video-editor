@@ -1,5 +1,5 @@
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {cargarFuentes, type Estilo} from '../estilo';
+import {type Estilo} from '../estilo';
 import {formatear, valorEn} from '../logica/contador';
 
 export type PropsContador = {
@@ -32,8 +32,6 @@ type TokensAnim = {
   contador: {entrada_desenfoque_s: number; conteo_s: number};
   salida_frase: {cuadros: number; desenfoque_px: number};
 };
-
-const FUENTES = cargarFuentes();
 
 /** Ancho de un texto en px, con la fuente del estilo ya cargada en el navegador. */
 const medir = (texto: string, familia: string, peso: number, tamano: number): number => {
@@ -74,7 +72,8 @@ export const Contador = ({
 
   // Ancho de la zona segura (x0-x1): si la cifra no entra, se achica hasta entrar.
   const ancho_max = tokens.zona_segura.x1 - tokens.zona_segura.x0;
-  const natural = medir(texto, FUENTES.titulos, 700, tokens.contador.cifra_px);
+  const familia = estilo.tipografias.titulos.familia;
+  const natural = medir(texto, familia, 700, tokens.contador.cifra_px);
   const cifra_px =
     natural <= ancho_max ? tokens.contador.cifra_px : Math.floor((tokens.contador.cifra_px * ancho_max) / natural);
 
@@ -99,7 +98,7 @@ export const Contador = ({
           width: '100%',
           transform: 'translateY(-50%)',
           textAlign: 'center',
-          fontFamily: FUENTES.titulos,
+          fontFamily: familia,
           fontWeight: 700,
           fontSize: cifra_px,
           lineHeight: `${cifra_px}px`,
@@ -118,7 +117,7 @@ export const Contador = ({
             top: tokens.contador.centro_y + cifra_px / 2 + 0.2 * tokens.contador.cifra_px,
             width: '100%',
             textAlign: 'center',
-            fontFamily: FUENTES.titulos,
+            fontFamily: familia,
             fontWeight: 700,
             fontSize: tokens.contador.etiqueta_px,
             lineHeight: `${tokens.contador.etiqueta_px}px`,

@@ -4,7 +4,7 @@ Cada componente recibe `estilo` (el contenido de `estilos/<slug>/style-system.js
 
 Los tiempos (`*_s`) son segundos desde el inicio de la composición donde se usa el componente; antes de su tiempo de entrada no se ve nada. Por ahora solo hay formato `reel` (A-013; el largo se agrega cuando haya perfil).
 
-Para mirar uno: `npx remotion still <Demo> out/x.png --frame=N --props=props/<demo>.json` desde `_sistema/remotion`. Para agregar uno: slice PBT-IA (contrato en `_construccion/slices/`), con demo y tests, y su entrada aquí en cuanto queda verde (A-007).
+Para mirar uno: `npx remotion still <Demo> out/x.png --frame=N --props=props/<demo>.json --public-dir ../../estilos/servicios-digitales-pbt/marca` desde `_sistema/remotion` (las fuentes, el logo y la foto son archivos del estilo). Las fuentes las carga cada composición una vez con `usarFuentes(estilo)`; los componentes usan `estilo.tipografias.<rol>.familia` (S-017). Para agregar uno: slice PBT-IA (contrato en `_construccion/slices/`), con demo y tests, y su entrada aquí en cuanto queda verde (A-007).
 
 ## FraseClave (S-011)
 

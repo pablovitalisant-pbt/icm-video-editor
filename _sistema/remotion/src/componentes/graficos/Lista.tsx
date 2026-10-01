@@ -1,4 +1,4 @@
-import {cargarFuentes, type Estilo} from '../../estilo';
+import {type Estilo} from '../../estilo';
 import {Escalonado} from './Escalonado';
 
 export type ItemLista = {
@@ -18,7 +18,6 @@ export type PropsLista = {
   interlineado?: number;
 };
 
-const FUENTES = cargarFuentes();
 const PROPORCION_VINETA = 0.35;
 
 /** Parte el renglón en tramos: los impares van entre *asteriscos* (palabras clave, §6). */
@@ -42,7 +41,7 @@ export const Lista = ({estilo, items, x0, y0, ancho = 950, tamano_px = 56, inter
               style={{
                 display: 'flex',
                 alignItems: 'flex-start',
-                fontFamily: FUENTES.texto,
+                fontFamily: estilo.tipografias.texto.familia,
                 fontSize: tamano_px,
                 lineHeight: `${linea}px`,
               }}

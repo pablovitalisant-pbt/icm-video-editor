@@ -14,6 +14,7 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "out"
+PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 
 # Cuadros de la demo (30 fps): 33 = 1,1 s (la X todavia no entra), 44 = 1,467 s
 # (la flecha todavia no entra), 45 = 1,5 s (X puesta sobre el texto),
@@ -92,7 +93,7 @@ def franjas(im, banda=ZONA_VINETAS, hueco=10):
 
 def remotion_ok(*args, timeout=900):
     r = subprocess.run(
-        ["cmd", "/c", "npx", "remotion", *args],
+        ["cmd", "/c", "npx", "remotion", *args, "--public-dir=" + PUBLIC_DIR],
         cwd=str(RAIZ),
         capture_output=True,
         text=True,

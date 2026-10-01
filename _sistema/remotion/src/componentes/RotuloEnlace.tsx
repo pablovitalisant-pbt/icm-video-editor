@@ -1,5 +1,5 @@
 import {Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {cargarFuentes, type Estilo} from '../estilo';
+import {type Estilo} from '../estilo';
 
 export type PropsRotuloEnlace = {
   estilo: Estilo;
@@ -28,11 +28,9 @@ const ENTRADA_S = 0.3;
 const ANCHO_LOGO_PX = 360;
 const SEPARACION_LOGO_PX = 24;
 
-const FUENTES = cargarFuentes();
-
-const medir = (texto: string, peso: number, tamano: number): number => {
+const medir = (texto: string, familia: string, peso: number, tamano: number): number => {
   const ctx = document.createElement('canvas').getContext('2d')!;
-  ctx.font = `${peso} ${tamano}px ${FUENTES.texto}`;
+  ctx.font = `${peso} ${tamano}px ${familia}`;
   return ctx.measureText(texto).width;
 };
 
@@ -53,7 +51,8 @@ export const RotuloEnlace = ({
   const rotulo = tokens.rotulo_enlace;
 
   const visible = texto.toUpperCase();
-  const ancho = (px: number) => medir(visible, 700, px) + rotulo.espaciado_em * px * visible.length;
+  const familia = estilo.tipografias.texto.familia;
+  const ancho = (px: number) => medir(visible, familia, 700, px) + rotulo.espaciado_em * px * visible.length;
   // Riesgo: texto largo. Si no entra en la zona segura, se achica hasta entrar.
   const disponible = tokens.zona_segura.x1 - tokens.zona_segura.x0 - 2 * rotulo.relleno_px[1];
   const texto_px =
@@ -98,7 +97,7 @@ export const RotuloEnlace = ({
             backgroundColor: estilo.colores.acento_principal,
             borderRadius: rotulo.radio_px,
             padding: `${rotulo.relleno_px[0]}px ${rotulo.relleno_px[1]}px`,
-            fontFamily: FUENTES.texto,
+            fontFamily: familia,
             fontWeight: 700,
             fontSize: texto_px,
             lineHeight: 1,

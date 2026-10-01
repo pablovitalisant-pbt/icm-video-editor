@@ -1,5 +1,5 @@
 import {useCurrentFrame} from 'remotion';
-import {cargarFuentes, type Estilo} from '../estilo';
+import {type Estilo, usarFuentes} from '../estilo';
 import {DisenoPanel} from '../componentes/DisenoPanel';
 import {RotuloEnlace} from '../componentes/RotuloEnlace';
 import {TarjetaTitulo} from '../componentes/TarjetaTitulo';
@@ -10,16 +10,15 @@ export type PropsComposicion = {estilo: Estilo; formato: 'reel'};
 const RENGLONES = ['Capturas', 'Listas', 'Cifras'];
 const ALTO_RENGLON = 72;
 
-const FUENTES = cargarFuentes();
-
 /** Demo de las piezas de composicion (S-014): persona + panel, tarjeta de titulo y rotulo de enlace. */
 export const DemoComposicion = ({estilo, formato}: PropsComposicion) => {
+  usarFuentes(estilo);
   const frame = useCurrentFrame();
   const renglon = {
     height: ALTO_RENGLON,
     lineHeight: `${ALTO_RENGLON}px`,
     textAlign: 'center' as const,
-    fontFamily: FUENTES.texto,
+    fontFamily: estilo.tipografias.texto.familia,
     fontSize: 56,
     color: estilo.colores.texto_sobre_oscuro,
   };

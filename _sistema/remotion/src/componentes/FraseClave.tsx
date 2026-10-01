@@ -1,5 +1,5 @@
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {cargarFuentes, type Estilo} from '../estilo';
+import {type Estilo} from '../estilo';
 
 /** Una palabra de la frase, con el segundo en que se dice (desde el inicio de la composición). */
 export type Palabra = {texto: string; inicio_s: number};
@@ -31,8 +31,6 @@ type TokensAnim = {
   palabra: {entrada_cuadros: number; desenfoque_px: number};
   salida_frase: {cuadros: number; desenfoque_px: number};
 };
-
-const FUENTES = cargarFuentes();
 
 /** Ancho de un texto en px, con la fuente del estilo ya cargada en el navegador. */
 const medir = (texto: string, familia: string, peso: number, tamano: number): number => {
@@ -172,7 +170,7 @@ export const FraseClave = ({estilo, formato, chica, fuerte, salida_s}: PropsFras
           {...comun}
           palabras={chica.map((p) => p.texto)}
           inicios={chica.map((p) => p.inicio_s)}
-          familia={FUENTES.texto}
+          familia={estilo.tipografias.texto.familia}
           peso={400}
           tamano={tokens.linea_chica_px}
           color={estilo.colores.texto_sobre_oscuro}
@@ -185,7 +183,7 @@ export const FraseClave = ({estilo, formato, chica, fuerte, salida_s}: PropsFras
           key={i}
           palabras={linea.map((p) => p.texto)}
           inicios={linea.map((p) => p.inicio_s)}
-          familia={FUENTES.titulos}
+          familia={estilo.tipografias.titulos.familia}
           peso={700}
           tamano={tokens.linea_fuerte_px}
           color={estilo.colores.acento_principal}
