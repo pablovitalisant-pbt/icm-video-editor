@@ -48,4 +48,5 @@ Se construye con un slice cuando el primer video lo necesite (v2 §43: se reutil
 
 - Documento en perspectiva (3D) que la cámara recorre, para mostrar un recurso completo [321-348 s del referente].
 - Persona recortada delante de un muro de capturas (quitar el fondo) [33-38,6 s].
+- `Contador` y `TarjetaTitulo` todavía no tienen el tratamiento "tarjetas": se dibujan como antes (letra sobre el video). La primera vez que un video los use con este estilo, slice para pasarlos a tarjetas (como S-041 a S-043) antes de renderizar.
 - Íconos: hay 8 propios de trazo en `_sistema/remotion/src/componentes/graficos/iconos.tsx` (S-042); si un video necesita otro, se agrega ahí (dibujo propio, 24 × 24).

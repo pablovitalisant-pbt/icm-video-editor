@@ -14,6 +14,7 @@ Reglas del código en este ICM:
 - Corre en Windows: rutas con espacios, tildes y ñ. Usar `pathlib`; abrir texto con `encoding="utf-8"`; en scripts que imprimen, `sys.stdout.reconfigure(encoding="utf-8")`.
 - Tests con medios sintéticos generados con FFmpeg (`-f lavfi`: testsrc2, sine, anullsrc), nunca con videos reales de Pablo.
 - Solo las dependencias que el contrato autoriza.
+- Tests de Remotion: renderizan con `props_fijos(<props>, "texto" | "tarjetas")` de `_sistema/remotion/tests/estilo_fijo.py` (estilos fijos en `_sistema/remotion/tests/estilos/`), NUNCA con el `estilo` que traen los `props/*.json`: `test_fuentes` corre `props/sincronizar.py`, que pisa esa clave con el estilo real, y un cambio de tokens del estilo rompería tests que no tienen nada que ver (S-044). Valores esperados: los del estilo fijo, no los del estilo real. No tocar `tests/estilos/*.json` (los mantiene el Director).
 
 ## Riesgos de herramientas de medios (Fase B; reemplaza la lista web, A-005)
 
