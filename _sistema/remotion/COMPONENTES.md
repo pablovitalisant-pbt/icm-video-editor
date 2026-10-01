@@ -64,3 +64,13 @@ Archivos en `src/componentes/graficos/`. Demo: `DemoComparacion` (`props/demo-co
 
 - `Flujo` — props `pasos` [{`texto`, `aparece_s`, `destacado`?}], `x_centro`, `y0`, `ancho`, `tamano_px` (44). Cajas con borde `acento_secundario` de 3 px y radio de `rotulo_enlace.radio_px`, texto `texto` 700 MAYÚSCULAS blanco (salta de línea si no cabe); el `destacado` va lleno de `acento_principal`. Flecha hacia abajo entre pasos, que aparece con el de abajo. Cada paso entra con `Pop`.
 - `DosColumnas` — props `izquierda`, `derecha` ({`titulo`, `titulo_aparece_s`, `forma` "lista" | "flujo", `items`}), `y0` (300). Dos columnas en x 65-1015 con 40 px entre ellas y una línea `linea` al medio (hasta el pie de la zona segura) que aparece con el primer título; títulos `titulos` 700 MAYÚSCULAS `acento_principal` de 72 px con `MaquinaEscribir`; debajo, `Lista` (48 px) o `Flujo`. Lee la zona segura de `formatos.reel` (hoy el único perfil).
+
+## Montaje (S-029): el video entero desde un plan
+
+Archivo: `src/composiciones/Montaje.tsx` (tipos y validación del plan en `src/logica/plan.ts`). Demo: `props/demo-montaje.json`. Tests: `tests/test_montaje.py`. Ningún video tiene código propio: el plan (`plan.json`, lo arma `armar_plan.py`) dice todo.
+
+- Plan: `estilo`, `formato`, `video` {`archivo`, `duracion_s`} (el `corte-voz.mp4`), `audio` (null o {`archivo`}: la mezcla; con ella el video va muteado), `encuadre` {`origen_y`, `cortes` [{`desde_s`, `escala`}]}, `zoom` (null o {`inicio_s`, `hasta_s`, `origen_y`}), `paneles` [{`desde_s`, `hasta_s`, `capas`, `persona_ojos_y`?}], `capas` [{`componente`, `desde_s`, `hasta_s`, `props`}], `luz` (null o {`centro_s`}), `fundido` (null o {`fin_s`}), `entrada_desenfoque`.
+- Pila: persona (`OffthreadVideo` en `Encuadre`, `ZoomEnfasis` hasta `hasta_s`, `EntradaDesenfoque`), paneles (`DisenoPanel`), capas en orden (cada una solo entre `desde_s` y `hasta_s`), luz, fundido. Tiempos absolutos (nada reinicia el reloj).
+- La validación hace fallar el render nombrando la capa: componente desconocido, tiempos al revés o fuera del video, paneles que se pisan, más de un zoom o una luz.
+- Render: desde `_sistema/remotion`, `npx remotion render Montaje <salida.mp4> --props=<plan.json> --public-dir <carpeta con corte-voz.mp4, mezcla.wav y copia de estilos/<slug>/marca/> --pixel-format yuv420p`. 60 s de reel ≈ 2 min.
+- Pendiente S-038: `caja` por capa para posicionar lo que no se posiciona solo (hoy `MaquinaEscribir` dentro de un `Lienzo` o un panel sale arriba a la izquierda).
