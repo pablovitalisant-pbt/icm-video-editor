@@ -20,6 +20,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `segmentos.py` | S-020 | en una transcripción de WhisperX: pausas, repeticiones (tomas repetidas), falsos arranques y palabras dudosas, con tiempos; no corta nada (B02) | `...\.venv\Scripts\python.exe _sistema\herramientas\segmentos.py <whisperx.json> <salida.json> [--desde S] [--hasta S] [--pausa 0.3] [--confianza 0.5] [--ventana 30]` |
 | `ubicar.py` | S-021 | dónde se dice cada línea de un texto (guion) en una transcripción de WhisperX: todas las tomas, la cadena en orden y el tramo que cubre (B02-B05) | `...\.venv\Scripts\python.exe _sistema\herramientas\ubicar.py <whisperx.json> <texto.txt> <salida.json> [--umbral 0.6] [--ventana 120]` |
 | `rostro.py` | S-024 | dónde está la cara de la persona en un video (caja, ojos, nariz, boca) cada N s, y su mediana y movimiento, en coordenadas del video como se ve (B03) | `...\.venv\Scripts\python.exe _sistema\herramientas\rostro.py <video> <salida.json> [--desde S] [--hasta S] [--cada 0.5] [--ancho 540]` |
+| `unidades.py` | S-025 | un tramo de una transcripción de WhisperX partido en oraciones, con el tiempo de su primera y última palabra, pausas y velocidad (B04) | `...\.venv\Scripts\python.exe _sistema\herramientas\unidades.py <whisperx.json> <salida.json> [--desde S] [--hasta S] [--pausa_corte 0.7]` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -62,6 +63,10 @@ Solo biblioteca estándar (`difflib`). `texto.txt`: una línea dicha por rengló
 
 OpenCV (`cv2.FaceDetectorYN` con el modelo YuNet de `modelos/`, ver "Instalar desde cero") + FFmpeg en una sola pasada por tramo. Escribe `<salida.json>`: `video` {`ancho`, `alto`} como se ve; `muestras` [{`t`, `cara`: null o {`x`, `y`, `ancho`, `alto`, `ojo_izq`, `ojo_der`, `nariz`, `boca_izq`, `boca_der`, `confianza`, `caras_extra`}}] a tamaño completo (si hay varias caras, la más grande); `resumen` {`muestras`, `con_cara`, `sin_cara`, `ojos_y_mediana`, `ojos_x_mediana`, `ojos_y_p10_p90`, `alto_cara_mediana`, `movimiento_px` {`x`, `y`} (desviación estándar)}.
 - OpenCV 5 imprime un aviso `Targets are not supported by the new graph engine` en cada corrida: no afecta.
+
+## unidades.py (S-025)
+
+Solo biblioteca estándar; importa `segmentos.py` (misma regla para palabras sin tiempo y tramos). Una oración termina en `.`, `?`, `!` o `…` o en una pausa mayor que `--pausa_corte`. Escribe `<salida.json>`: `unidades` [{`n`, `texto`, `desde`, `hasta`, `duracion_s`, `palabras`, `desde_i`, `hasta_i`, `pausa_antes_s`, `pausa_despues_s`, `palabras_por_s`, `pausas_internas`}]; `resumen` {`unidades`, `duracion_tramo_s`, `duracion_hablada_s`, `pausas_entre_s`}.
 
 ## eventos.py (S-003, S-004)
 
@@ -129,3 +134,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30 (S-020): `segmentos.py` sobre 2.970 palabras (29 min de raw): 0,2 s.
 - 2026-09-30 (S-021): `ubicar.py` con 2.970 palabras y 12 líneas: 0,5 s.
 - 2026-09-30 (S-024): `rostro.py` sobre 114 s del raw del piloto (4,4 GB, 1080 × 1920) cada 0,5 s: 228 muestras en 9,6 s.
+- 2026-09-30 (S-025): `unidades.py` sobre 114 s de tramo: 21 oraciones, al instante.
