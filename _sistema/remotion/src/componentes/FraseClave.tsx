@@ -171,7 +171,7 @@ export const FraseClave = ({estilo, formato, chica, fuerte, salida_s}: PropsFras
           palabras={chica.map((p) => p.texto)}
           inicios={chica.map((p) => p.inicio_s)}
           familia={estilo.tipografias.texto.familia}
-          peso={400}
+          peso={estilo.tipografias.texto.pesos[0]}
           tamano={tokens.linea_chica_px}
           color={estilo.colores.texto_sobre_oscuro}
           mayusculas={false}
@@ -184,7 +184,7 @@ export const FraseClave = ({estilo, formato, chica, fuerte, salida_s}: PropsFras
           palabras={linea.map((p) => p.texto)}
           inicios={linea.map((p) => p.inicio_s)}
           familia={estilo.tipografias.titulos.familia}
-          peso={700}
+          peso={estilo.tipografias.titulos.peso}
           tamano={tokens.linea_fuerte_px}
           color={estilo.colores.acento_principal}
           mayusculas

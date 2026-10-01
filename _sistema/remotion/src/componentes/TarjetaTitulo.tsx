@@ -62,9 +62,11 @@ export const TarjetaTitulo = ({
   });
 
   // Riesgo: textos largos. Si el grupo no entra en la zona segura, se achican los textos (piso 70 %).
+  const pesoTitulo = estilo.tipografias.titulos.peso;
+  const pesoTexto = estilo.tipografias.texto.pesos[0];
   const ancho_textos = Math.max(
-    medir(titulo.toUpperCase(), estilo.tipografias.titulos.familia, 700, t.titulo_px),
-    subtitulo ? medir(subtitulo.toUpperCase(), estilo.tipografias.texto.familia, 400, t.subtitulo_px) : 0
+    medir(titulo.toUpperCase(), estilo.tipografias.titulos.familia, pesoTitulo, t.titulo_px),
+    subtitulo ? medir(subtitulo.toUpperCase(), estilo.tipografias.texto.familia, pesoTexto, t.subtitulo_px) : 0
   );
   const disponible =
     tokens.zona_segura.x1 - tokens.zona_segura.x0 - (foto ? t.foto_px + t.separacion_px : 0);
@@ -118,7 +120,7 @@ export const TarjetaTitulo = ({
               <div
                 style={{
                   fontFamily: estilo.tipografias.titulos.familia,
-                  fontWeight: 700,
+                  fontWeight: pesoTitulo,
                   fontSize: t.titulo_px * factor,
                   lineHeight: 1,
                   color: estilo.colores.texto_sobre_oscuro,
@@ -132,7 +134,7 @@ export const TarjetaTitulo = ({
                   style={{
                     marginTop: t.separacion_px,
                     fontFamily: estilo.tipografias.texto.familia,
-                    fontWeight: 400,
+                    fontWeight: pesoTexto,
                     fontSize: t.subtitulo_px * factor,
                     lineHeight: 1,
                     color: estilo.colores.acento_secundario,

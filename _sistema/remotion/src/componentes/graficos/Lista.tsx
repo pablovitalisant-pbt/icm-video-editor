@@ -59,7 +59,7 @@ export const Lista = ({estilo, items, x0, y0, ancho = 950, tamano_px = 56, inter
               <div style={{flex: 1, color: estilo.colores.texto_sobre_oscuro}}>
                 {partes(item.texto).map((parte, j) =>
                   j % 2 ? (
-                    <span key={j} style={{color: estilo.colores.acento_principal, fontWeight: 700}}>
+                    <span key={j} style={{color: estilo.colores.acento_principal, fontWeight: estilo.tipografias.texto.pesos[1]}}>
                       {parte}
                     </span>
                   ) : (

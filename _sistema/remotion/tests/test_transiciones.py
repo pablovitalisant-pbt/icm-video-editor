@@ -11,11 +11,13 @@ from pathlib import Path
 
 from PIL import Image, ImageStat
 
+from estilo_fijo import props_fijos
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 RAIZ = Path(__file__).resolve().parents[1]
-PROPS = "props/demo-transiciones.json"
+PROPS = props_fijos("demo-transiciones.json", "texto")  # S-044: estilo fijo, no el real
 SALIDA = RAIZ / "out"
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 

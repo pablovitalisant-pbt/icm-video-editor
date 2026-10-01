@@ -14,8 +14,11 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageStat
 
+from estilo_fijo import props_fijos
+
 RAIZ = Path(__file__).resolve().parents[1]
-PROPS = RAIZ / "props" / "demo-graficos.json"
+PROPS_REL = props_fijos("demo-graficos.json", "texto")  # S-044: estilo fijo, no el real
+PROPS = RAIZ / PROPS_REL
 MODULO = RAIZ / "src" / "logica" / "animacion.ts"
 SALIDA = RAIZ / "out"
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
@@ -156,7 +159,7 @@ def remotion_ok(*args, timeout=900):
     return r
 
 
-def still(nombre, frame, props="props/demo-graficos.json"):
+def still(nombre, frame, props=PROPS_REL):
     destino = SALIDA / nombre
     if destino.exists():
         destino.unlink()

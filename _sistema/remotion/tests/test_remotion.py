@@ -11,8 +11,11 @@ from pathlib import Path
 
 from PIL import Image
 
+from estilo_fijo import props_fijos
+
 RAIZ = Path(__file__).resolve().parents[1]
-PROPS = RAIZ / "props" / "prueba.json"
+PROPS_REL = props_fijos("prueba.json", "texto")  # S-044: estilo fijo, no el real
+PROPS = RAIZ / PROPS_REL
 SALIDA = RAIZ / "out"
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 
@@ -64,7 +67,7 @@ def ffprobe(archivo, *args):
 
 
 def props_con(nombre, cambios):
-    """props/prueba.json con `texto` y/o colores pisados; devuelve la ruta relativa a RAIZ."""
+    """La prueba con estilo fijo, con `texto` y/o colores pisados; ruta relativa a RAIZ."""
     props = json.loads(PROPS.read_text(encoding="utf-8"))
     if "texto" in cambios:
         props["texto"] = cambios["texto"]
@@ -88,7 +91,7 @@ class TestRemotionBase(unittest.TestCase):
         destino = SALIDA / "prueba.mp4"
         if destino.exists():
             destino.unlink()
-        remotion("render", "Prueba", "out/prueba.mp4", "--props=props/prueba.json")
+        remotion("render", "Prueba", "out/prueba.mp4", "--props=" + PROPS_REL)
         self.assertTrue(destino.exists(), "no se generó out/prueba.mp4")
 
         datos = ffprobe(
@@ -105,7 +108,7 @@ class TestRemotionBase(unittest.TestCase):
         self.assertLessEqual(abs(int(v["nb_read_frames"]) - 60), 1, "no tiene 60 cuadros (±1)")
 
     def test_2_still_fondo_del_estilo_y_texto_en_la_banda(self):
-        im = still("prueba.png", "props/prueba.json")
+        im = still("prueba.png", PROPS_REL)
         self.assertEqual(im.size, (1080, 1920))
         self.assertTrue(
             parecido(im.getpixel((20, 20)), rgb(FONDO_OSCURO), 6),

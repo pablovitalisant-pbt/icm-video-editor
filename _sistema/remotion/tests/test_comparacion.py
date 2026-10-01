@@ -17,10 +17,12 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
+from estilo_fijo import props_fijos
+
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "out"
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
-PROPS = "props/demo-comparacion.json"
+PROPS = props_fijos("demo-comparacion.json", "texto")  # S-044: estilo fijo, no el real
 COMPOSICION = "DemoComparacion"
 
 # Del style-system.json de servicios-digitales-pbt (A07/A-016).

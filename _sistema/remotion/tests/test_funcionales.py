@@ -12,7 +12,10 @@ from pathlib import Path
 
 from PIL import Image
 
+from estilo_fijo import props_fijos
+
 RAIZ = Path(__file__).resolve().parents[1]
+PROPS_REL = props_fijos("demo-funcionales.json", "texto")  # S-044: estilo fijo, no el real
 SALIDA = RAIZ / "out"
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 
@@ -112,7 +115,7 @@ def still(nombre, frame):
     destino = SALIDA / nombre
     if destino.exists():
         destino.unlink()
-    remotion_ok("still", "DemoFuncionales", "out/" + nombre, "--frame=%d" % frame, "--props=props/demo-funcionales.json")
+    remotion_ok("still", "DemoFuncionales", "out/" + nombre, "--frame=%d" % frame, "--props=" + PROPS_REL)
     return Image.open(destino).convert("RGB")
 
 

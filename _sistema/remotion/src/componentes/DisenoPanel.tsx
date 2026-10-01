@@ -17,7 +17,7 @@ export type PropsDisenoPanel = {
 
 // ponytail: los tokens que este componente usa, declarados aca (mismo criterio que Contador/Lienzo).
 type Tokens = {
-  panel: {y: number[]; margen_x: number; cara_y: number[]};
+  panel: {y: number[]; margen_x: number; cara_y: number[]; fondo?: string};
   persona: {ojos_y: number[]};
 };
 
@@ -28,6 +28,9 @@ export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel, persona_
   const tokens = estilo.formatos[formato] as unknown as Tokens;
   const [y0, y1] = tokens.panel.y;
   const conPanel = frame >= inicio_s * fps;
+  // El fondo del panel puede nombrar otro color del estilo (S-040: `panel.fondo`); si no, fondo_oscuro.
+  const nombreFondo = tokens.panel.fondo;
+  const fondo = (nombreFondo ? estilo.colores[nombreFondo] : undefined) ?? estilo.colores.fondo_oscuro;
 
   // La persona no se achica: se baja entera para que sus ojos caigan en el medio de `cara_y`.
   // Lo que queda debajo del cuadro se recorta con el `overflow` del marco.
@@ -35,7 +38,7 @@ export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel, persona_
   const desplazamiento = conPanel ? (tokens.panel.cara_y[0] + tokens.panel.cara_y[1]) / 2 - ojos_y : 0;
 
   return (
-    <AbsoluteFill style={{backgroundColor: estilo.colores.fondo_oscuro}}>
+    <AbsoluteFill style={{backgroundColor: fondo}}>
       <div style={{position: 'absolute', left: 0, top: 0, width, height, overflow: 'hidden'}}>
         <div style={{width, height, transform: `translateY(${desplazamiento}px)`}}>{persona}</div>
       </div>
@@ -49,7 +52,7 @@ export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel, persona_
             top: 0,
             width,
             height: y1,
-            backgroundColor: estilo.colores.fondo_oscuro,
+            backgroundColor: fondo,
           }}
         />
       ) : null}
@@ -61,7 +64,7 @@ export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel, persona_
             top: y0,
             width: width - 2 * tokens.panel.margen_x,
             height: y1 - y0,
-            backgroundColor: estilo.colores.fondo_oscuro,
+            backgroundColor: fondo,
           }}
         >
           {panel}

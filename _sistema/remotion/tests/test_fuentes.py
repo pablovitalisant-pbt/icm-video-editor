@@ -19,9 +19,13 @@ from pathlib import Path
 
 from PIL import Image, ImageFont
 
+from estilo_fijo import props_fijos
+
 RAIZ = Path(__file__).resolve().parents[1]
 ICM = RAIZ.parents[1]
-PROPS = "props/demo-fuentes.json"
+# S-044: los tests de fuentes renderizan con el estilo fijo "texto" (Archivo Narrow 700),
+# contra el que se escribieron; test_4 sí usa el estilo real (es su objeto).
+PROPS = props_fijos("demo-fuentes.json", "texto")
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 ESTILO = ICM / "estilos" / "servicios-digitales-pbt"
 STYLE_SYSTEM = ESTILO / "style-system.json"

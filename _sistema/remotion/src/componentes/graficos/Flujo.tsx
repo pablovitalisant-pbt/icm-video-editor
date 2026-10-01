@@ -85,7 +85,7 @@ export const Flujo = ({estilo, pasos, x_centro, y0, ancho, tamano_px = 44}: Prop
                   borderRadius: radio,
                   backgroundColor: paso.destacado ? estilo.colores.acento_principal : 'transparent',
                   fontFamily: estilo.tipografias.texto.familia,
-                  fontWeight: 700,
+                  fontWeight: estilo.tipografias.texto.pesos[1],
                   fontSize: tamano_px,
                   lineHeight: 1.25,
                   textTransform: 'uppercase',

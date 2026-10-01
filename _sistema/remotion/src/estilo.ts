@@ -15,6 +15,8 @@ export type Tipografia = {familia: string; archivo: string; rango_peso?: string}
  */
 export type Estilo = {
   estilo: string;
+  /** Tratamiento de los gráficos (S-040): "tarjetas" los dibuja como tarjetas; si falta, "texto". */
+  tratamiento_graficos?: 'texto' | 'tarjetas';
   colores: Record<string, string>;
   tipografias: {
     titulos: Tipografia & {peso: number; mayusculas: boolean};

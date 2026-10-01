@@ -13,8 +13,11 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
+from estilo_fijo import props_fijos
+
 RAIZ = Path(__file__).resolve().parents[1]
-PROPS = RAIZ / "props" / "demo-contador.json"
+PROPS_REL = props_fijos("demo-contador.json", "texto")  # S-044: estilo fijo, no el real
+PROPS = RAIZ / PROPS_REL
 CHECK = RAIZ / "tests" / "contador_check.mjs"
 MODULO_CABER = RAIZ / "src" / "logica" / "caber.ts"
 SALIDA = RAIZ / "out"
@@ -121,7 +124,7 @@ def remotion_ok(*args, timeout=900):
 
 
 def props_con(nombre, cambios):
-    """props/demo-contador.json con algunos campos pisados; devuelve la ruta relativa a RAIZ."""
+    """El contador con estilo fijo, con algunos campos pisados; ruta relativa a RAIZ."""
     props = json.loads(PROPS.read_text(encoding="utf-8"))
     props.update(cambios)
     SALIDA.mkdir(exist_ok=True)
@@ -130,7 +133,7 @@ def props_con(nombre, cambios):
     return destino.relative_to(RAIZ).as_posix()
 
 
-def still(nombre, frame, props="props/demo-contador.json"):
+def still(nombre, frame, props=PROPS_REL):
     destino = SALIDA / nombre
     if destino.exists():
         destino.unlink()

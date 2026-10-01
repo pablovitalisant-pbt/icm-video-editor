@@ -74,7 +74,8 @@ export const Contador = ({
   // Ancho de la zona segura (x0-x1): si la cifra no entra, se achica (piso 70 %).
   const ancho_max = tokens.zona_segura.x1 - tokens.zona_segura.x0;
   const familia = estilo.tipografias.titulos.familia;
-  const natural = medir(texto, familia, 700, tokens.contador.cifra_px);
+  const peso = estilo.tipografias.titulos.peso;
+  const natural = medir(texto, familia, peso, tokens.contador.cifra_px);
   const cifra_px = Math.floor(caber(natural, ancho_max, tokens.contador.cifra_px));
 
   const salidaFrame = salida_s * fps;
@@ -99,7 +100,7 @@ export const Contador = ({
           transform: 'translateY(-50%)',
           textAlign: 'center',
           fontFamily: familia,
-          fontWeight: 700,
+          fontWeight: peso,
           fontSize: cifra_px,
           lineHeight: `${cifra_px}px`,
           color: estilo.colores.texto_sobre_oscuro,
@@ -118,7 +119,7 @@ export const Contador = ({
             width: '100%',
             textAlign: 'center',
             fontFamily: familia,
-            fontWeight: 700,
+            fontWeight: peso,
             fontSize: tokens.contador.etiqueta_px,
             lineHeight: `${tokens.contador.etiqueta_px}px`,
             color: estilo.colores.acento_principal,

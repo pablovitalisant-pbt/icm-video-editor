@@ -25,11 +25,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageStat
 
+from estilo_fijo import props_fijos
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 RAIZ = Path(__file__).resolve().parents[1]
-PROPS_REL = "props/demo-montaje.json"
+PROPS_REL = props_fijos("demo-montaje.json", "texto")  # S-044: estilo fijo, no el real
 PROPS = RAIZ / PROPS_REL
 SALIDA = RAIZ / "out"
 MARCA = RAIZ.parents[1] / "estilos" / "servicios-digitales-pbt" / "marca"

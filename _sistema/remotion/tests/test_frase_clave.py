@@ -12,8 +12,11 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
+from estilo_fijo import props_fijos
+
 RAIZ = Path(__file__).resolve().parents[1]
-PROPS = RAIZ / "props" / "demo-frase.json"
+PROPS_REL = props_fijos("demo-frase.json", "texto")  # S-044: estilo fijo, no el real
+PROPS = RAIZ / PROPS_REL
 SALIDA = RAIZ / "out"
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 
@@ -62,7 +65,7 @@ def remotion_ok(*args, timeout=900):
 
 
 def props_con(nombre, cambios):
-    """props/demo-frase.json con algunos campos pisados; devuelve la ruta relativa a RAIZ."""
+    """La frase con estilo fijo, con algunos campos pisados; ruta relativa a RAIZ."""
     props = json.loads(PROPS.read_text(encoding="utf-8"))
     props.update(cambios)
     SALIDA.mkdir(exist_ok=True)
@@ -71,7 +74,7 @@ def props_con(nombre, cambios):
     return destino.relative_to(RAIZ).as_posix()
 
 
-def still(nombre, frame, props="props/demo-frase.json"):
+def still(nombre, frame, props=PROPS_REL):
     destino = SALIDA / nombre
     if destino.exists():
         destino.unlink()
