@@ -1,5 +1,6 @@
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {type Estilo} from '../estilo';
+import {caber} from '../logica/caber';
 import {formatear, valorEn} from '../logica/contador';
 
 export type PropsContador = {
@@ -70,12 +71,11 @@ export const Contador = ({
     formatear(valorEn(t, valor, inicio_s, anim.contador.conteo_s), decimales, nums.separador_miles, nums.separador_decimal) +
     sufijo;
 
-  // Ancho de la zona segura (x0-x1): si la cifra no entra, se achica hasta entrar.
+  // Ancho de la zona segura (x0-x1): si la cifra no entra, se achica (piso 70 %).
   const ancho_max = tokens.zona_segura.x1 - tokens.zona_segura.x0;
   const familia = estilo.tipografias.titulos.familia;
   const natural = medir(texto, familia, 700, tokens.contador.cifra_px);
-  const cifra_px =
-    natural <= ancho_max ? tokens.contador.cifra_px : Math.floor((tokens.contador.cifra_px * ancho_max) / natural);
+  const cifra_px = Math.floor(caber(natural, ancho_max, tokens.contador.cifra_px));
 
   const salidaFrame = salida_s * fps;
   const visible = interpolate(frame, [salidaFrame, salidaFrame + anim.salida_frase.cuadros], [1, 0], {
@@ -114,7 +114,7 @@ export const Contador = ({
           style={{
             position: 'absolute',
             left: 0,
-            top: tokens.contador.centro_y + cifra_px / 2 + 0.2 * tokens.contador.cifra_px,
+            top: tokens.contador.centro_y + cifra_px / 2 + 0.2 * cifra_px,
             width: '100%',
             textAlign: 'center',
             fontFamily: familia,

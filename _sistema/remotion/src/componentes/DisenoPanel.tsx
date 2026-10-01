@@ -40,6 +40,20 @@ export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel, persona_
         <div style={{width, height, transform: `translateY(${desplazamiento}px)`}}>{persona}</div>
       </div>
       {conPanel ? (
+        // El fondo del panel tapa TODO el ancho desde y 0 hasta el pie del panel:
+        // con la persona bajada, si no, se la ve a los costados.
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width,
+            height: y1,
+            backgroundColor: estilo.colores.fondo_oscuro,
+          }}
+        />
+      ) : null}
+      {conPanel ? (
         <div
           style={{
             position: 'absolute',

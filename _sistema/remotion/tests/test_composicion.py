@@ -153,6 +153,14 @@ class TestComposicion(unittest.TestCase):
         fin.paste(rgb(FONDO_OSCURO), OJOS_EN_BANDA)
         self.assertGreater(cuenta(fin, rgb(TEXTO_SOBRE_OSCURO), 30), 0, "el cuadro 130 no muestra el logo")
 
+    def test_6_cuadro_45_el_fondo_del_panel_tapa_todo_el_ancho(self):
+        im = still("comp-45.png", CUADRO_PANEL)
+        for x in (30, 1050):
+            self.assertTrue(
+                cerca(im, (x, 700), rgb(FONDO_OSCURO), 6),
+                "el fondo del panel no tapa el ancho en x %d: %s" % (x, im.getpixel((x, 700))),
+            )
+
     def test_5_ningun_tamano_en_px_escrito_en_los_componentes(self):
         permitidos = {"0", "1", "2", "50", "100"}
         propiedades = (

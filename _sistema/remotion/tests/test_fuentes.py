@@ -173,6 +173,19 @@ class TestFuentes(unittest.TestCase):
             actual = json.loads(p.read_text(encoding="utf-8")).get("estilo")
             self.assertEqual(actual, esperado, "el estilo de %s no quedo igual al style-system.json" % p.name)
 
+    def test_6_falta_rango_peso_hace_fallar_el_render(self):
+        props = json.loads((RAIZ / PROPS).read_text(encoding="utf-8"))
+        del props["estilo"]["tipografias"]["titulos"]["rango_peso"]
+        roto = RAIZ / "out" / "props-sin-rango.json"
+        roto.write_text(json.dumps(props, ensure_ascii=False, indent=1), encoding="utf-8")
+
+        r = remotion(
+            "still", "DemoFuentes", "out/fuentes-sin-rango.png", "--frame=%d" % CUADRO, "--props=out/props-sin-rango.json"
+        )
+        salida = (r.stdout or "") + (r.stderr or "")
+        self.assertNotEqual(r.returncode, 0, "el render no fallo sin rango_peso:\n%s" % salida[-2000:])
+        self.assertIn("Archivo Narrow", salida, "el error no nombra la tipografia:\n%s" % salida[-2000:])
+
     def test_5_sincronizar_sin_slug_o_con_uno_que_no_existe_no_toca_nada(self):
         self.assertTrue(SINCRONIZAR.exists(), "no está props/sincronizar.py")
         antes = {p.name: p.read_bytes() for p in PROPS_DIR.glob("*.json")}

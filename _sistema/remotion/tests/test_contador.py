@@ -16,8 +16,22 @@ from PIL import Image, ImageChops
 RAIZ = Path(__file__).resolve().parents[1]
 PROPS = RAIZ / "props" / "demo-contador.json"
 CHECK = RAIZ / "tests" / "contador_check.mjs"
+MODULO_CABER = RAIZ / "src" / "logica" / "caber.ts"
 SALIDA = RAIZ / "out"
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+
+# `caber.ts` es lógica pura sin React: se corre con node (type stripping) y el
+# guion va embebido acá (como test_graficos) para no agregar un archivo puente.
+GUION_CABER = """
+const {caber} = await import(%s);
+console.log(JSON.stringify({
+  entra: caber(100, 200, 40, 0.7),
+  justo: caber(200, 200, 40, 0.7),
+  proporcional: caber(250, 200, 40, 0.7),
+  piso: caber(4000, 200, 40, 0.7),
+  piso_por_defecto: caber(4000, 200, 40)
+}));
+"""
 
 # Del style-system.json de servicios-digitales-pbt (A07/A-016).
 FONDO_OSCURO = "#111111"
@@ -29,10 +43,11 @@ BANDA_CIFRA = (700, 920)  # alrededor de centro_y
 BANDA_ETIQUETA = (930, 1080)  # debajo de la cifra
 FRANJA_CONTADOR = (600, 1090)  # todo el contador, cifra + etiqueta
 
-# Cuadros de la demo (30 fps): 0 antes de 0,2 s; 12 mitad de la cuenta (0,7 s);
-# 45 cuenta terminada (1,5 s); 72 después de la salida (2,2 s -> cuadro 68).
+# Cuadros de la demo (30 fps): 0 antes de 0,2 s; 8 apenas empezada la cuenta
+# (0,27 s, ya con la entrada completa); 45 cuenta terminada (1,5 s);
+# 72 después de la salida (2,2 s -> cuadro 68).
 CUADRO_NADA = 0
-CUADRO_MITAD = 12
+CUADRO_MITAD = 8
 CUADRO_FIN = 45
 CUADRO_SALIDA = 72
 
@@ -61,6 +76,25 @@ def logica():
             % (r.returncode, (r.stdout or "")[-2000:], (r.stderr or "")[-2000:])
         )
     return json.loads(r.stdout)
+
+
+def logica_caber():
+    """Corre `caber.ts` con node y devuelve el JSON con los casos de la regla de achique."""
+    r = subprocess.run(
+        ["node", "--no-warnings", "--input-type=module", "-e", GUION_CABER % repr(MODULO_CABER.as_uri())],
+        cwd=str(RAIZ),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=120,
+    )
+    if r.returncode != 0:
+        raise AssertionError(
+            "node no pudo correr caber.ts (%s):\n%s\n%s"
+            % (r.returncode, (r.stdout or "")[-2000:], (r.stderr or "")[-2000:])
+        )
+    return json.loads(r.stdout.strip())
 
 
 def remotion(*args, timeout=900):
@@ -211,6 +245,47 @@ class TestContador(unittest.TestCase):
         f = banda(im, FRANJA_CONTADOR)
         self.assertEqual(cuenta(f, rgb(ACENTO_PRINCIPAL), 12), 0, "quedo acento_principal despues de la salida")
         self.assertEqual(cuenta(f, rgb(TEXTO_SOBRE_OSCURO), 60), 0, "quedo texto despues de la salida")
+
+    def test_9_caber_entra_proporcional_o_piso(self):
+        c = logica_caber()
+        self.assertEqual(c["entra"], 40, "si entra, el tamano: %s" % c["entra"])
+        self.assertEqual(c["justo"], 40, "si entra justo, el tamano: %s" % c["justo"])
+        self.assertAlmostEqual(
+            c["proporcional"], 32, places=6, msg="no entra: no es proporcional: %s" % c["proporcional"]
+        )
+        self.assertAlmostEqual(c["piso"], 28, places=6, msg="muy largo: no cae en el piso 0,7: %s" % c["piso"])
+        self.assertAlmostEqual(
+            c["piso_por_defecto"], 28, places=6, msg="el piso por defecto no es 0,7: %s" % c["piso_por_defecto"]
+        )
+
+    def test_10_cifra_gigante_respeta_el_piso_y_la_etiqueta_acompana(self):
+        # 999.999.999.999.999 a 200 px no entra ni achicada al 70 %: la cifra cae en el piso.
+        props = props_con("props-contador-piso", {"valor": 999999999999999})
+        im = still("contador-piso.png", CUADRO_FIN, props)
+        normal = still("contador-45.png", CUADRO_FIN)
+
+        grande = bbox_texto(banda(im, (650, 912)))
+        lleno = bbox_texto(banda(normal, (650, 912)))
+        self.assertIsNotNone(grande, "no se renderizo la cifra gigante")
+        self.assertIsNotNone(lleno, "no se renderizo la cifra normal")
+        alto_grande = grande[3] - grande[1]
+        alto_lleno = lleno[3] - lleno[1]
+        self.assertLess(
+            alto_grande, alto_lleno, "la cifra gigante no se achico: %s vs %s" % (alto_grande, alto_lleno)
+        )
+        self.assertGreaterEqual(
+            alto_grande, 0.68 * alto_lleno, "la cifra bajo del piso del 70 %%: %s vs %s" % (alto_grande, alto_lleno)
+        )
+
+        etiqueta_grande = bbox_color(banda(im, (912, 1120)), rgb(ACENTO_PRINCIPAL), 12)
+        etiqueta_llena = bbox_color(banda(normal, (912, 1120)), rgb(ACENTO_PRINCIPAL), 12)
+        self.assertIsNotNone(etiqueta_grande, "no hay etiqueta debajo de la cifra gigante")
+        self.assertIsNotNone(etiqueta_llena, "no hay etiqueta debajo de la cifra normal")
+        hueco_grande = etiqueta_grande[1] + 912 - (grande[3] + 650)
+        hueco_lleno = etiqueta_llena[1] + 912 - (lleno[3] + 650)
+        self.assertLess(
+            hueco_grande, hueco_lleno, "la etiqueta no acompano el achique: %s vs %s" % (hueco_grande, hueco_lleno)
+        )
 
     def test_8_numero_gigante_se_achica_hasta_caber(self):
         # Extra (no pedido en el contrato): cubre la rama de ajuste de ancho.

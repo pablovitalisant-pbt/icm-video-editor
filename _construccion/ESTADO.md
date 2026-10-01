@@ -80,7 +80,8 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-026 | Flujo y DosColumnas (A08) | verde | ver `git log` |
 | S-017 | Fuentes como archivos del estilo (A08) | verde | ver `git log` |
 | S-018 | Ajustes de DisenoPanel, TarjetaTitulo y RotuloEnlace (A08) | verde (fondo del panel en S-023) | ver `git log` |
-| S-023 | Ajustes de Contador, MaquinaEscribir, Brillo, EntradaDesenfoque, fuentes y DisenoPanel (A08) | en curso | — |
+| S-023 | Ajustes de Contador, MaquinaEscribir, Brillo, EntradaDesenfoque, fuentes y DisenoPanel (A08) | verde | ver `git log` |
+| S-029 | Composición Montaje: el video entero desde un plan en JSON (B09-B10) | en curso | — |
 | S-025 | `unidades.py`: el tramo en oraciones con sus tiempos (B04) | verde | ver `git log` |
 | S-027 | `cortes.py`: lista de cortes con el audio real y tiempos raw → montaje (B08) | verde | ver `git log` |
 | S-028 | `montar.py`: el corte del raw según la lista de cortes (B08) | verde | ver `git log` |
@@ -91,3 +92,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-031 | `sfx_kit.py`: el kit de efectos del estilo, generado (B11) | verde | ver `git log` |
 | S-035 | `mezclar.py`: voz + efectos a la sonoridad del estilo (B11) | verde | ver `git log` |
 | S-036 | `qa_final.py`: control técnico, audio, sincronía y legibilidad (B12-B13) | verde | ver `git log` |
+| S-037 | `armar_plan.py`: de los momentos visuales al plan de Montaje (B06-B07) | en curso | — |

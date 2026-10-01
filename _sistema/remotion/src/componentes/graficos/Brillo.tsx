@@ -22,7 +22,7 @@ export const Brillo = ({estilo, inicio_s, x, y, ancho, alto}: PropsBrillo) => {
   const s = (estilo.animacion as unknown as TokensAnim).brillo.s;
   const cruce = avance(frame / fps, inicio_s, s);
   const franja = ancho * 0.3;
-  // De fuera del rectángulo a fuera del rectángulo (el skew inclina la franja).
+  // De fuera del rectángulo a fuera del rectángulo (el skew inclina la franja ~20° de la vertical).
   const desde = -(franja + alto);
 
   return (
@@ -34,6 +34,8 @@ export const Brillo = ({estilo, inicio_s, x, y, ancho, alto}: PropsBrillo) => {
           bottom: 0,
           width: franja,
           transform: `translateX(${desde + cruce * (ancho + franja - desde)}px) skewX(-20deg)`,
+          // `overlay` aclara lo que hay debajo (la tarjeta) sin pintar de gris el fondo oscuro.
+          mixBlendMode: 'overlay',
           background:
             'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.55), rgba(255,255,255,0))',
         }}

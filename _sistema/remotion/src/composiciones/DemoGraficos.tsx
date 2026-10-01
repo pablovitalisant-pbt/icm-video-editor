@@ -1,3 +1,4 @@
+import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {type Estilo, usarFuentes} from '../estilo';
 import {Brillo} from '../componentes/graficos/Brillo';
 import {Escalonado} from '../componentes/graficos/Escalonado';
@@ -14,11 +15,29 @@ const TITULO = 'CAMBIO DE PARADIGMA';
 const RENGLONES = ['Tú', 'Director Técnico IA', 'Programador IA'];
 const ALTO_RENGLON = 56;
 const Y_CIRCULO = 850;
+// La tarjeta acento_secundario detrás del renglón 2 y el brillo que la barre: su uso
+// real (capturas, filas de un panel, botones). Aparece con la lista.
+const INICIO_RENGLONES_S = 1.2;
+const TARJETA_ANCHO = 700;
+const TARJETA_ALTO = 90;
 
 /** Composición de prueba de las primitivas de gráficos (S-013): título, círculo, lista y brillo. */
 export const DemoGraficos = ({estilo, formato}: PropsGraficos) => {
   usarFuentes(estilo);
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
   const [y_titulo, y_lista] = (estilo.formatos[formato] as unknown as Tokens).grafico.centro_y;
+  const ancho = estilo.formatos[formato].ancho;
+  // El pie de la tarjeta en el pie del renglón 2 (y_lista + ALTO_RENGLON / 2).
+  const tarjeta_y = y_lista + ALTO_RENGLON / 2 - TARJETA_ALTO;
+  const tarjeta = {
+    position: 'absolute' as const,
+    left: (ancho - TARJETA_ANCHO) / 2,
+    top: tarjeta_y,
+    width: TARJETA_ANCHO,
+    height: TARJETA_ALTO,
+    backgroundColor: estilo.colores.acento_secundario,
+  };
   // Centrado vertical en la y dada (el renglón 2, el que señala el brillo, es el del medio).
   const centrado = {position: 'absolute' as const, left: 0, width: '100%', transform: 'translateY(-50%)'};
   const circulo = {width: 240, height: 240, borderRadius: '50%', backgroundColor: estilo.colores.acento_secundario};
@@ -53,10 +72,12 @@ export const DemoGraficos = ({estilo, formato}: PropsGraficos) => {
             <Pop estilo={estilo} inicio_s={0.5} hijos={<div style={circulo} />} />
           </div>
 
+          {frame >= INICIO_RENGLONES_S * fps ? <div style={tarjeta} /> : null}
+
           <div style={{...centrado, top: y_lista}}>
             <Escalonado
               estilo={estilo}
-              inicio_s={1.2}
+              inicio_s={INICIO_RENGLONES_S}
               hijos={RENGLONES.map((texto) => (
                 <div key={texto} style={renglon}>
                   {texto}
@@ -65,14 +86,7 @@ export const DemoGraficos = ({estilo, formato}: PropsGraficos) => {
             />
           </div>
 
-          <Brillo
-            estilo={estilo}
-            inicio_s={2.6}
-            x={0}
-            y={y_lista - ALTO_RENGLON / 2}
-            ancho={estilo.formatos[formato].ancho}
-            alto={ALTO_RENGLON}
-          />
+          <Brillo estilo={estilo} inicio_s={2.6} x={0} y={tarjeta_y} ancho={ancho} alto={TARJETA_ALTO} />
         </>
       }
     />

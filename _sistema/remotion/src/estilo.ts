@@ -2,8 +2,11 @@ import {loadFont} from '@remotion/fonts';
 import {useEffect, useState} from 'react';
 import {continueRender, delayRender, staticFile} from 'remotion';
 
-/** Una tipografía del estilo: la familia con que se nombra en CSS y su archivo dentro de `marca/`. */
-export type Tipografia = {familia: string; archivo: string};
+/**
+ * Una tipografía del estilo: la familia con que se nombra en CSS, su archivo dentro
+ * de `marca/` y el eje `wght` del archivo (`rango_peso`, A07; ej. "400 700").
+ */
+export type Tipografia = {familia: string; archivo: string; rango_peso?: string};
 
 /**
  * Forma de `estilos/<slug>/style-system.json` (A07/A08).
@@ -34,9 +37,15 @@ export type Estilo = {
 
 /**
  * Las fuentes del estilo son variables (un solo archivo por familia, A07): el
- * peso sale del eje `wght`, así que la cara se declara cubriendo todo el rango.
+ * peso sale del eje `wght`, y el rango lo declara el estilo en `rango_peso`
+ * (medido con Pillow). Si falta, el render falla nombrando la tipografía.
  */
-const RANGO_WGHT = '100 900';
+const rangoDePeso = (tipografia: Tipografia): string => {
+  if (!tipografia.rango_peso) {
+    throw new Error(`Falta rango_peso en la tipografía "${tipografia.familia}" del estilo`);
+  }
+  return tipografia.rango_peso;
+};
 
 /**
  * Carga las fuentes del estilo (S-017) desde `marca/fuentes/` (servidas con
@@ -58,14 +67,16 @@ const RANGO_WGHT = '100 900';
 export const usarFuentes = (estilo: Estilo): void => {
   const {titulos, texto} = estilo.tipografias;
   const [, setCargadas] = useState(0);
+  // Se pide el rango acá (en el render, no en el efecto): sin él el render falla nombrando la tipografía.
+  const rangos = [rangoDePeso(titulos), rangoDePeso(texto)];
 
   useEffect(() => {
     const handle = delayRender('Cargando las fuentes del estilo');
     let vivo = true;
 
     Promise.all(
-      [titulos, texto].map((tipografia) =>
-        loadFont({family: tipografia.familia, url: staticFile(tipografia.archivo), weight: RANGO_WGHT})
+      [titulos, texto].map((tipografia, i) =>
+        loadFont({family: tipografia.familia, url: staticFile(tipografia.archivo), weight: rangos[i]})
       )
     ).then(() => {
       if (!vivo) {

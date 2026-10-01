@@ -32,6 +32,11 @@ BANDA_TITULO = (0, 400, 1080, 620)
 BANDA_CIRCULO = (0, 700, 1080, 1000)
 RENGLONES = [(0, 1016, 1080, 1072), (0, 1072, 1080, 1128), (0, 1128, 1080, 1184)]
 RECT_BRILLO = RENGLONES[1]  # el brillo señala el renglón 2
+ZONA_X = (65, 1015)  # zona_segura x0/x1
+
+# La tarjeta acento_secundario (700 x 90) detrás del renglón 2, centrada en x y con
+# el pie en el pie del renglón 2 (y 1128): de y 1038 a 1128.
+TARJETA = (190, 1038, 890, 1128)
 
 # Cuadros de la demo (30 fps): 3 = 0,1 s (nada); 20 y 60 el título escribiéndose;
 # 19 = 0,633 s (~60 % del pop que va de 0,5 a 0,75) y 30 ya asentado;
@@ -189,6 +194,19 @@ def brillo(im, banda):
     return ImageStat.Stat(im.crop(banda)).mean[0]
 
 
+def pixel_cerca(im, xy, color, tol):
+    return all(abs(a - b) <= tol for a, b in zip(im.getpixel(xy), rgb(color)))
+
+
+def primera_columna_clara(im, y, x0, x1, umbral=210):
+    """x de la primera columna con luminancia > `umbral` en la fila `y`, o None."""
+    gris = im.convert("L")
+    for x in range(x0, x1):
+        if gris.getpixel((x, y)) > umbral:
+            return x
+    return None
+
+
 class TestGraficos(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -283,15 +301,29 @@ class TestGraficos(unittest.TestCase):
                 visible(im75, renglon, TEXTO_SOBRE_OSCURO), 0, "no se ve el renglon %d en el cuadro 75" % (i + 1)
             )
 
-    def test_7_el_brillo_pasa_por_el_renglon_2_y_no_se_sale(self):
+    def test_7_el_brillo_pasa_sobre_la_tarjeta_del_renglon_2(self):
         im84 = still("graficos-84.png", CUADRO_BRILLO)
         im110 = still("graficos-110.png", CUADRO_SIN_BRILLO)
-        con_brillo = luz(im84, RECT_BRILLO)
-        sin_brillo = luz(im110, RECT_BRILLO)
         self.assertGreater(
-            con_brillo, sin_brillo * 1.5, "el brillo no aclara el renglon 2: %s vs %s" % (con_brillo, sin_brillo)
+            brillo(im84, TARJETA), brillo(im110, TARJETA), "el brillo no aclara la tarjeta del renglon 2"
         )
-        self.assertGreater(brillo(im84, RECT_BRILLO), brillo(im110, RECT_BRILLO), "el renglon 2 no esta mas claro")
+
+        # Dentro del rectangulo del brillo pero fuera de la tarjeta, el fondo oscuro sigue igual.
+        for xy in ((1000, 1080), (1000, 1100)):
+            self.assertTrue(
+                pixel_cerca(im84, xy, FONDO_OSCURO, 6),
+                "el brillo pinto de gris el fondo oscuro en %s: %s" % (xy, im84.getpixel(xy)),
+            )
+
+        # Los bordes de la franja estan inclinados: la columna mas a la izquierda aclarada
+        # cambia de x entre la fila de arriba y la de abajo de la tarjeta.
+        x_arriba = primera_columna_clara(im84, TARJETA[1] + 2, TARJETA[0], TARJETA[2])
+        x_abajo = primera_columna_clara(im84, TARJETA[1] + 32, TARJETA[0], TARJETA[2])
+        self.assertIsNotNone(x_arriba, "el brillo no aclara la tarjeta en la fila de arriba")
+        self.assertIsNotNone(x_abajo, "el brillo no aclara la tarjeta en la fila de abajo")
+        self.assertGreater(
+            abs(x_arriba - x_abajo), 6, "los bordes de la franja no estan inclinados: %s vs %s" % (x_arriba, x_abajo)
+        )
 
         # Fuera del rectangulo no se ve: el renglon 3 (mas abajo) queda igual.
         abajo84 = luz(im84, (0, 1132, 1080, 1180))
@@ -299,6 +331,14 @@ class TestGraficos(unittest.TestCase):
         self.assertLessEqual(
             abs(abajo84 - abajo110), 0.05 * max(abajo110, 1), "el brillo se sale del rectangulo: %s vs %s" % (abajo84, abajo110)
         )
+
+    def test_8_el_titulo_del_cuadro_60_entra_en_la_zona_segura(self):
+        im = still("graficos-60.png", CUADRO_TITULO_FIN)
+        titulo = caja(im.crop(BANDA_TITULO), rgb(ACENTO_PRINCIPAL), 12)
+        self.assertIsNotNone(titulo, "no hay titulo en el cuadro 60")
+        izquierda, _, derecha, _ = titulo
+        self.assertGreaterEqual(izquierda, ZONA_X[0], "el titulo se sale por la izquierda: %s" % (titulo,))
+        self.assertLessEqual(derecha, ZONA_X[1] + 1, "el titulo se sale por la derecha: %s" % (titulo,))
 
 
 if __name__ == "__main__":

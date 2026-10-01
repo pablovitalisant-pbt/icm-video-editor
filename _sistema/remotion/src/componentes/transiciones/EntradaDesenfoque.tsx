@@ -18,9 +18,15 @@ const DESENFOQUE_PX = 20;
 
 export const EntradaDesenfoque = ({estilo, hijos}: PropsEntradaDesenfoque) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, width} = useVideoConfig();
   const {desenfoque_s} = (estilo.animacion as unknown as TokensAnim).entrada_video;
   const desenfoque = DESENFOQUE_PX * (1 - avance(frame / fps, 0, desenfoque_s));
+  // Mientras está borrosa, la capa se agranda lo justo para que el borde no se oscurezca:
+  // el desenfoque tira del fondo oscuro hacia adentro. (En Chromium `blur(Npx)` usa
+  // desviación = N, así que el borde oscuro llega a ~2×N: hace falta 2×N por lado.)
+  const escala = 1 + (4 * desenfoque) / width;
 
-  return <AbsoluteFill style={{filter: `blur(${desenfoque}px)`}}>{hijos}</AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{filter: `blur(${desenfoque}px)`, transform: `scale(${escala})`}}>{hijos}</AbsoluteFill>
+  );
 };

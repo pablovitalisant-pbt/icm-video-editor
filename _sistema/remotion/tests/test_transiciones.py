@@ -142,6 +142,16 @@ class TestTransiciones(unittest.TestCase):
             "el cuadro 156 no corto al Lienzo (el bloque): %s" % (im156.getpixel(CENTRO),),
         )
 
+    def test_5_cuadro_0_sin_borde_oscuro(self):
+        # Con el desenfoque de entrada, la capa se agranda lo justo para que el borde
+        # no se oscurezca al tirar del fondo: a 5 px del borde todavia es la persona.
+        im = still(CUADRO_0)
+        for xy in ((5, 960), (1074, 960), (540, 5), (540, 1914)):
+            self.assertTrue(
+                cerca(im, xy, rgb(ACENTO_SECUNDARIO), 12),
+                "el pixel %s del borde no es del color de la persona: %s" % (xy, im.getpixel(xy)),
+            )
+
     def test_4_el_fundido_final_tapa_todo_en_el_ultimo_cuadro(self):
         im165, im179 = still(CUADRO_ANTES_FUNDIDO), still(CUADRO_ULTIMO)
         self.assertGreater(canal_max(im165), 100, "el cuadro 165 (antes del fundido) ya esta negro: %s" % canal_max(im165))
