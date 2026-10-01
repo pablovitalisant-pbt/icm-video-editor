@@ -20,7 +20,28 @@ import {Marca} from '../componentes/graficos/Marca';
 import {Lista} from '../componentes/graficos/Lista';
 import {Flujo} from '../componentes/graficos/Flujo';
 import {DosColumnas} from '../componentes/graficos/DosColumnas';
-import {type Capa, type Plan, validar} from '../logica/plan';
+import {type Caja, type Capa, type Plan, validar} from '../logica/plan';
+
+const JUSTIFICAR = {centro: 'center', izquierda: 'flex-start', derecha: 'flex-end'} as const;
+const ALINEAR_VERTICAL = {centro: 'center', arriba: 'flex-start', abajo: 'flex-end'} as const;
+
+/** La caja de una capa (S-038): un div absoluto de ese tamaño con el contenido alineado adentro. */
+const ConCaja = ({caja, children}: {caja: Caja; children: ReactNode}) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: caja.x,
+      top: caja.y,
+      width: caja.ancho,
+      height: caja.alto,
+      display: 'flex',
+      justifyContent: JUSTIFICAR[caja.alinear ?? 'centro'],
+      alignItems: ALINEAR_VERTICAL[caja.vertical ?? 'centro'],
+    }}
+  >
+    {children}
+  </div>
+);
 
 export type {Plan} from '../logica/plan';
 
@@ -39,8 +60,14 @@ const Ventana = ({desde_s, hasta_s, children}: {desde_s: number; hasta_s: number
   return t >= desde_s && t < hasta_s ? <>{children}</> : null;
 };
 
-/** Una capa: el componente del registro, con `estilo`/`formato` del plan y el resto de `props`. */
+/** Una capa: con `caja` va dentro de un div absoluto alineado; sin ella, como siempre. */
 const dibujarCapa = (capa: Capa, ctx: Ctx): ReactNode => {
+  const contenido = dibujarContenido(capa, ctx);
+  return capa.caja ? <ConCaja caja={capa.caja}>{contenido}</ConCaja> : contenido;
+};
+
+/** El componente del registro, con `estilo`/`formato` del plan y el resto de `props`. */
+const dibujarContenido = (capa: Capa, ctx: Ctx): ReactNode => {
   const p = (capa.props ?? {}) as Props;
   const hijos = (): ReactNode[] => dibujarCapas((p.hijos ?? []) as Capa[], ctx);
 

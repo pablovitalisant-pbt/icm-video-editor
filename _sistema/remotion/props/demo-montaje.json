@@ -290,8 +290,7 @@
         },
         {
          "texto": "Proceso",
-         "aparece_s": 4.3,
-         "destacado": true
+         "aparece_s": 4.3
         },
         {
          "texto": "Salida",
@@ -302,6 +301,24 @@
        "y0": 700,
        "ancho": 600,
        "tamano_px": 56
+      }
+     },
+     {
+      "componente": "MaquinaEscribir",
+      "desde_s": 4.0,
+      "hasta_s": 5.0,
+      "caja": {
+       "x": 65,
+       "y": 700,
+       "ancho": 950,
+       "alto": 300
+      },
+      "props": {
+       "inicio_s": 4.0,
+       "texto": "CAMBIO DE PARADIGMA",
+       "familia": "titulos",
+       "tamano_px": 90,
+       "color": "acento_principal"
       }
      }
     ]

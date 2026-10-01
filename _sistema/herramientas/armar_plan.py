@@ -128,7 +128,10 @@ def _capa(res, capa, contexto, desde_m, hasta_m, base):
     hasta = res.tiempo(capa["hasta"], contexto, base, "hasta") \
         if capa.get("hasta") is not None else hasta_m
     props = _props(res, comp, dict(capa.get("props") or {}), contexto, desde, hasta, base)
-    return {"componente": comp, "desde_s": desde, "hasta_s": hasta, "props": props}
+    plan = {"componente": comp, "desde_s": desde, "hasta_s": hasta, "props": props}
+    if "caja" in capa:                             # S-038: la posicion va tal cual al plan
+        plan["caja"] = capa["caja"]
+    return plan
 
 
 def _capas(res, items, contexto, desde, hasta, base):

@@ -8,7 +8,8 @@ otro tono (1200 Hz) para probar la pista de audio.
 
 El plan de la demo (props/demo-montaje.json):
     encuadre: 0 s -> 1,0 | 2 s -> 1,2 (corte seco)
-    FraseClave 0,5-1,8 s | panel 2,5-4 s (con una Lista) | Lienzo 4-5 s (con un Flujo)
+    FraseClave 0,5-1,8 s | panel 2,5-4 s (con una Lista) | Lienzo 4-5 s (un Flujo y un
+    MaquinaEscribir con `caja`, S-038)
     RotuloEnlace 5-6 s | fundido 6 s | entrada_desenfoque
 """
 
@@ -54,6 +55,7 @@ CUADRO_PANEL = 90    # 3,0 s
 CUADRO_LIENZO = 135  # 4,5 s
 CUADRO_ROTULO = 165  # 5,5 s
 CUADRO_FIN = 179     # 5,967 s
+CUADRO_CAJA = 147    # 4,9 s: el titulo del Lienzo ya esta entero y el lienzo asentado (S-038)
 
 _PUB = Path(tempfile.mkdtemp(prefix="montaje-publico-"))
 _STILLS = {}
@@ -138,6 +140,14 @@ def cerca(pixel, color, tol):
 def cuenta(im, color, tol, caja=None):
     region = im.crop(caja) if caja else im
     return sum(n for n, c in region.getcolors(maxcolors=1_000_000) if cerca(c, color, tol))
+
+
+def centro(im, color, tol):
+    """Centro (x, y) y cantidad de los pixeles que igualan el color (S-038)."""
+    a = np.asarray(im, dtype="int16")
+    m = np.abs(a - np.array(color, dtype="int16")).max(axis=2) <= tol
+    ys, xs = np.nonzero(m)
+    return float(xs.mean()), float(ys.mean()), int(m.sum())
 
 
 def borde_verde(im):
@@ -306,6 +316,46 @@ class TestMontaje(unittest.TestCase):
             cuenta(im, rgb("#F9F9F9"), 6), 0,
             "se ve el Lienzo claro, que va debajo del oscuro",
         )
+
+    def test_11_con_caja_el_titulo_del_lienzo_va_centrado(self):
+        """La `caja` {x 65, y 700, ancho 950, alto 300} centra el MaquinaEscribir del Lienzo:
+        su texto acento_principal queda con el centro en (540, 850) (S-038)."""
+        im = still(CUADRO_CAJA)
+        cx, cy, n = centro(im, rgb(ACENTO_PRINCIPAL), 40)
+        self.assertGreater(
+            n, 100,
+            "el cuadro %d no tiene texto acento_principal (la MaquinaEscribir del Lienzo)" % CUADRO_CAJA,
+        )
+        self.assertAlmostEqual(cx, 540, delta=20, msg="el titulo con caja no esta centrado en x: %.1f" % cx)
+        self.assertAlmostEqual(cy, 850, delta=40, msg="el titulo con caja no esta centrado en y: %.1f" % cy)
+
+    def test_12_sin_caja_el_titulo_queda_arriba_a_la_izquierda(self):
+        """El otro caso de la caja (S-038): sin ella el MaquinaEscribir sale arriba a la
+        izquierda, pegado al borde del Lienzo."""
+        plan = json.loads(PROPS.read_text(encoding="utf-8"))
+        for capa in plan["capas"]:
+            if capa["componente"] == "Lienzo":
+                for hijo in capa["props"]["hijos"]:
+                    hijo.pop("caja", None)
+        props = props_variante("montaje-sin-caja", {"capas": plan["capas"]})
+        destino = SALIDA / "montaje-sin-caja.png"
+        if destino.exists():
+            destino.unlink()
+        remotion("still", "Montaje", "out/" + destino.name, "--frame=%d" % CUADRO_CAJA, "--props=" + props)
+        im = Image.open(destino).convert("RGB")
+        cx, cy, n = centro(im, rgb(ACENTO_PRINCIPAL), 40)
+        self.assertGreater(n, 100, "el cuadro %d sin caja no tiene texto acento_principal" % CUADRO_CAJA)
+        self.assertLess(cx, 500, "sin caja el titulo no quedo a la izquierda: x %.1f" % cx)
+        self.assertLess(cy, 400, "sin caja el titulo no quedo arriba: y %.1f" % cy)
+
+    def test_13_caja_con_ancho_cero_rompe_el_render_nombrando_la_capa(self):
+        plan = json.loads(PROPS.read_text(encoding="utf-8"))
+        plan["capas"][0]["caja"] = {"x": 65, "y": 700, "ancho": 0, "alto": 300}
+        r = self._render_roto("roto-caja", plan)
+        salida = (r.stdout or "") + (r.stderr or "")
+        self.assertIn("capa 0", salida, "el error no nombra la capa:\n%s" % salida[-2000:])
+        self.assertIn("caja", salida.lower(), "el error no nombra la caja:\n%s" % salida[-2000:])
+        self.assertIn("ancho", salida, "el error no dice que 'ancho' es el problema:\n%s" % salida[-2000:])
 
     def _render_roto(self, nombre, plan):
         SALIDA.mkdir(exist_ok=True)

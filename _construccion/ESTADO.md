@@ -6,9 +6,9 @@ Actualizado: 2026-10-01 · cuenta A
 
 - Bloque A TERMINADO: S00, A01-A08 documentadas. El estilo `servicios-digitales-pbt` está listo para editar (tokens, fuentes, kit de efectos, GRAPHICS_GUIDE, 13 componentes en `_sistema/remotion/COMPONENTES.md`).
 - Bloque B: B01-B04 documentadas para el piloto (`videos/pbravo-cambio-paradigma-reel/`). B05 (estructura) ESPERA A PABLO: propuesta en `videos/pbravo-cambio-paradigma-reel/ESTRUCTURA.md` (opción 1 recomendada, ~57-60 s, más un CTA solo visual); se le preguntó dos veces. Borrador del CONTEXT en `_construccion/borradores/B05_CONTEXT.md`.
-- Herramientas del resto del bloque B ya verdes: `cortes.py`, `montar.py`, `master_voz.py`, `sfx_kit.py`, `mezclar.py`, `armar_plan.py`, `qa_final.py` (ver `_sistema/herramientas/CONTEXT.md`). S-029 composición `Montaje` verde: el reel provisorio ya se renderizó de punta a punta (`_sistema/remotion/out/prueba-piloto/reel.mp4`, QA en verde salvo `pix_fmt`). En curso: S-038 (`caja` para posicionar capas).
+- Herramientas del resto del bloque B ya verdes: `cortes.py`, `montar.py`, `master_voz.py`, `sfx_kit.py`, `mezclar.py`, `armar_plan.py`, `qa_final.py` (ver `_sistema/herramientas/CONTEXT.md`). S-029 composición `Montaje` verde: el reel provisorio ya se renderizó de punta a punta (`_sistema/remotion/out/prueba-piloto/reel.mp4`, QA en verde salvo `pix_fmt`). S-038 (`caja`) verde; segundo render provisorio con títulos centrados.
 - Prueba de punta a punta con la opción 1 PROVISORIA (no bloqueada) en `_sistema/remotion/out/prueba-piloto/` (fuera de git): `script-lock.json`, `cortes.json` (59,91 s), `corte.mp4`, `corte-voz.mp4`, `mezcla.wav`, `visual-moments.json`, `plan/` (plan.json, efectos.json, EDIT_PLAN.md). Borrador de B06 en `_construccion/borradores/B06_CONTEXT.md`.
-- Siguiente acción: 1) S-038 y rehacer el render provisorio con títulos posicionados y textos más grandes; 2) con la respuesta de Pablo a B05, escribir `SCRIPT_LOCK.md` + `script-lock.json` en `videos/<id>/`, rehacer cortes/plan si cambió algo, y documentar B05-B13 a medida que cada paso queda verificado en el piloto.
+- Siguiente acción: 1) mandarle a Pablo el reel provisorio y la pregunta de B05; 2) con la respuesta de Pablo a B05, escribir `SCRIPT_LOCK.md` + `script-lock.json` en `videos/<id>/`, rehacer cortes/plan si cambió algo, y documentar B05-B13 a medida que cada paso queda verificado en el piloto.
 
 ## Caso piloto (A-012)
 
@@ -83,7 +83,7 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-018 | Ajustes de DisenoPanel, TarjetaTitulo y RotuloEnlace (A08) | verde (fondo del panel en S-023) | ver `git log` |
 | S-023 | Ajustes de Contador, MaquinaEscribir, Brillo, EntradaDesenfoque, fuentes y DisenoPanel (A08) | verde | ver `git log` |
 | S-029 | Composición Montaje: el video entero desde un plan en JSON (B09-B10) | verde (posición de capas en S-038) | ver `git log` |
-| S-038 | Montaje: posición de cada capa (`caja`) (B09-B10) | en curso | — |
+| S-038 | Montaje: posición de cada capa (`caja`) (B09-B10) | verde | ver `git log` |
 | S-025 | `unidades.py`: el tramo en oraciones con sus tiempos (B04) | verde | ver `git log` |
 | S-027 | `cortes.py`: lista de cortes con el audio real y tiempos raw → montaje (B08) | verde | ver `git log` |
 | S-028 | `montar.py`: el corte del raw según la lista de cortes (B08) | verde | ver `git log` |

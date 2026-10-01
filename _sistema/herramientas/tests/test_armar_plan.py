@@ -243,6 +243,28 @@ class ArmarPlan(unittest.TestCase):
         self.assertEqual(plan["capas"][1]["desde_s"], 1.9)     # "hoy" de 2,00 s, no la de 9,0
 
 
+    def test_9_caja_se_copia_tal_cual_tambien_anidada(self):
+        """S-038: `caja` va del visual-moments.json al plan sin tocarla, en la capa suelta
+        y en la anidada en `Lienzo`."""
+        caja = {"x": 65, "y": 700, "ancho": 950, "alto": 300,
+                "alinear": "centro", "vertical": "centro"}
+        anidada = {"x": 10, "y": 20, "ancho": 100, "alto": 50}
+        capas = [
+            {"componente": "MaquinaEscribir", "desde": {"palabra": "La"},
+             "props": {"texto": "X"}, "caja": caja},
+            {"componente": "Lienzo", "desde": {"palabra": "pues"},
+             "props": {"fondo": "oscuro", "hijos": [
+                 {"componente": "MaquinaEscribir", "props": {"texto": "Y"}, "caja": anidada}]}},
+        ]
+        vm = base(momentos=[{"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                             "texto_hablado": "-", "motivo": "-", "capas": capas}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["capas"][0]["caja"], caja)
+        self.assertEqual(plan["capas"][1]["props"]["hijos"][0]["caja"], anidada)
+
+
 def plan_efectos(salida):
     return json.loads((salida / "efectos.json").read_text(encoding="utf-8"))["efectos"]
 

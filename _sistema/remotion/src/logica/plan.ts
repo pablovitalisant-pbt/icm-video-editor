@@ -7,12 +7,26 @@
 import type {Estilo} from '../estilo';
 import type {Corte} from '../componentes/persona/Encuadre';
 
+/** Donde va una capa que no se posiciona sola (S-038): caja en px y alineacion adentro. */
+export type Caja = {
+  x: number;
+  y: number;
+  ancho: number;
+  alto: number;
+  /** Alineacion horizontal del contenido en la caja; "centro" por defecto. */
+  alinear?: 'centro' | 'izquierda' | 'derecha';
+  /** Alineacion vertical del contenido en la caja; "centro" por defecto. */
+  vertical?: 'centro' | 'arriba' | 'abajo';
+};
+
 /** Una capa de graficos o texto, con su ventana de tiempo y las props del componente. */
 export type Capa = {
   componente: string;
   desde_s: number;
   hasta_s: number;
   props: Record<string, unknown>;
+  /** Sin `caja`, la capa se dibuja como siempre (cada componente se ubica a su modo). */
+  caja?: Caja;
 };
 
 /** Panel del estilo (S-018): reemplaza a la persona a pantalla completa y lleva sus capas. */
@@ -64,12 +78,39 @@ export const CON_HIJOS = new Set(['Lienzo', 'Pop', 'Escalonado']);
 
 const cuantos = (x: unknown): number => (Array.isArray(x) ? x.length : x ? 1 : 0);
 
+// ponytail: hoy solo hay perfil reel (A-013); el lienzo de la caja es el de la composicion.
+const LIENZO = {ancho: 1080, alto: 1920};
+
+/** Valida la `caja` de una capa (S-038): numeros, ancho/alto > 0 y dentro del lienzo. */
+const validarCaja = (caja: Caja | undefined, quien: string): void => {
+  if (!caja) {
+    return;
+  }
+  for (const k of ['x', 'y', 'ancho', 'alto'] as const) {
+    if (typeof caja[k] !== 'number' || Number.isNaN(caja[k])) {
+      throw new Error(`plan: ${quien}: caja.${k} no es un numero (${caja[k]})`);
+    }
+  }
+  if (!(caja.ancho > 0)) {
+    throw new Error(`plan: ${quien}: caja.ancho no es mayor que 0 (${caja.ancho})`);
+  }
+  if (!(caja.alto > 0)) {
+    throw new Error(`plan: ${quien}: caja.alto no es mayor que 0 (${caja.alto})`);
+  }
+  if (caja.x < 0 || caja.y < 0 || caja.x + caja.ancho > LIENZO.ancho || caja.y + caja.alto > LIENZO.alto) {
+    throw new Error(
+      `plan: ${quien}: caja [${caja.x}, ${caja.y}, ${caja.ancho}x${caja.alto}] fuera de ${LIENZO.ancho}x${LIENZO.alto}`,
+    );
+  }
+};
+
 /** Valida una capa (y sus hijas). Falla nombrando la capa: indice y componente. */
 export const validarCapa = (capa: Capa, i: number, duracion: number, donde = 'capa'): void => {
   const quien = `${donde} ${i} (${capa?.componente ?? 'sin componente'})`;
   if (!(COMPONENTES as readonly string[]).includes(capa?.componente)) {
     throw new Error(`plan: ${quien}: componente desconocido`);
   }
+  validarCaja(capa.caja, quien);
   if (!(capa.hasta_s > capa.desde_s)) {
     throw new Error(`plan: ${quien}: hasta_s (${capa.hasta_s}) no es mayor que desde_s (${capa.desde_s})`);
   }
