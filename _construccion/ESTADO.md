@@ -4,12 +4,13 @@ Actualizado: 2026-10-01 · cuenta A
 
 ## Ahora
 
-- Bloque A TERMINADO (A01-A08). Bloque B: B01-B11 documentadas con el piloto (orden real en A-017). Falta B12 (entrega; borrador en `_construccion/borradores/B12_CONTEXT.md`) y B13 (opcional, solo si Pablo lo pide).
+- Bloque A TERMINADO (A01-A08). Bloque B: B01-B11 documentadas con el piloto (orden real en A-017). B12 documentada. Falta B13 (opcional, solo si Pablo lo pide).
 - Piloto `videos/pbravo-cambio-paradigma-reel/`: Pablo aprobó la estructura (opción 1 + CTA visual, `SCRIPT_LOCK.md` v1).
 - B11, ronda 1 (Pablo vio el primer candidato, ahora `render/candidato-ronda1.mp4`): voz, volumen y oclusivas bien. Pidió textos grandes, bold y legibles de un vistazo, gráficos menos aburridos (diseñados con Claude Design y animados con Remotion) y otros whoosh y ping, populares (sin quitarlos).
 - Hecho: lienzo de Claude Design "Gráficos PBT — propuestas" (https://claude.ai/artifact/CPjeDX3QERb3rt974n2Z69) con 3 direcciones; Pablo eligió la B (Tarjetas) y aprobó el whoosh "Simple Whoosh" (DRAGON-STUDIO) y la campanita "ding" (Daronoxus), de Pixabay (fuente y licencia en `estilos/servicios-digitales-pbt/sonidos/fuentes.json`). Slices S-039 a S-044 verdes: kit con sonidos de archivo, tratamiento "tarjetas" (frase clave por golpes, lista con números e íconos, ANTES/AHORA, rótulo), títulos en Archivo SemiCondensed 900, tests de la fábrica con estilos fijos. `visual-moments.json` del piloto en opción B; plan, mezcla y render rehechos.
 - Candidato ronda 2: `render/candidato.mp4` (59,9 s, render 125 s), `qa_final.py` 76/76; después, a pedido de Pablo, x bajo el ANTES y check con campanita bajo el AHORA (el lienzo sigue hasta 43,8 s; render 123 s, QA 76/76); el corte no cambió (QA narrativo 8/8 de la ronda 1 sigue valiendo). Vista previa 720p mandada a Pablo.
-- Siguiente acción: parada de Pablo en B11, ronda 2 (que apruebe o pida cambios). Con su OK: B12 (`final/FINAL.mp4`, `qa-final.json`, `REPORTE.md`), documentarla y rutearla.
+- B11 ronda 2 aprobada por Pablo (2026-10-01). B12 hecha y documentada: `final/FINAL.mp4` (copia exacta del candidato), `final/qa-final.json` 76/76, `final/REPORTE.md`. El piloto está ENTREGADO.
+- A-018: el ICM lo ejecuta un solo agente, claude-deep. Siguiente acción: prueba de punta a punta con claude-deep solo (siguiente tramo del raw), mirando y anotando lo que falle; y decidir con Pablo la herramienta de diseño gratuita para las propuestas (B11 paso 5).
 - Limpieza pendiente (borrar necesita permiso de Pablo): `_construccion/borradores/A08_CONTEXT.md`, `B05_CONTEXT.md`, `B06_CONTEXT.md`, `B07-B13_CONTEXT.md` (ya pasados a `etapas/`), `videos/pbravo-cambio-paradigma-reel/analisis/silencios-tramo.txt` y `_sistema/remotion/out/` (pruebas, fuera de git).
 
 ## Caso piloto (A-012)
@@ -49,7 +50,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | B09 | Voz y mezcla: sonoridad del estilo y efectos del kit | §21 (48-51) | documentada |
 | B10 | Render del candidato con `Montaje` | §18, §19, §20 (41-47) | documentada |
 | B11 | Revisión del candidato: cuadros, legibilidad, sincronía, QA por función, iteración; parada de Pablo | §22-§25 (52-59), §40-§42 | documentada |
-| B12 | Entrega: render final, QA técnico (9:16, metadata, captions, sincronía, volumen) y reporte | §26, §27 (60-62); C-6 | plan |
+| B12 | Entrega: render final, QA técnico (9:16, metadata, captions, sincronía, volumen) y reporte | §26, §27 (60-62); C-6 | documentada |
 | B13 | Portada y paquete de publicación (opcional) | §44, §45; C-8 | plan |
 
 Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, `estilos/` y `videos/`): §3, §28-§31, §47, §50, §51.
