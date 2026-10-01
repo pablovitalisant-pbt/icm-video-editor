@@ -4,12 +4,10 @@ Actualizado: 2026-10-01 · cuenta A
 
 ## Ahora
 
-- Bloque A TERMINADO: S00, A01-A08 documentadas. El estilo `servicios-digitales-pbt` está listo para editar (tokens, fuentes, kit de efectos, GRAPHICS_GUIDE, 13 componentes en `_sistema/remotion/COMPONENTES.md`).
-- Bloque B: B01-B04 documentadas para el piloto (`videos/pbravo-cambio-paradigma-reel/`). B05 (estructura) ESPERA A PABLO: propuesta en `videos/pbravo-cambio-paradigma-reel/ESTRUCTURA.md` (opción 1 recomendada, ~57-60 s, más un CTA solo visual); se le preguntó dos veces. Borrador del CONTEXT en `_construccion/borradores/B05_CONTEXT.md`.
-- Herramientas del resto del bloque B ya verdes: `cortes.py`, `montar.py`, `master_voz.py`, `sfx_kit.py`, `mezclar.py`, `armar_plan.py`, `qa_final.py` (ver `_sistema/herramientas/CONTEXT.md`). S-029 composición `Montaje` verde: el reel provisorio ya se renderizó de punta a punta (`_sistema/remotion/out/prueba-piloto/reel.mp4`, QA en verde salvo `pix_fmt`). S-038 (`caja`) verde; segundo render provisorio con títulos centrados.
-- Prueba de punta a punta con la opción 1 PROVISORIA (no bloqueada) en `_sistema/remotion/out/prueba-piloto/` (fuera de git): `script-lock.json`, `cortes.json` (59,91 s), `corte.mp4`, `corte-voz.mp4`, `mezcla.wav`, `visual-moments.json`, `plan/` (plan.json, efectos.json, EDIT_PLAN.md). Borrador de B06 en `_construccion/borradores/B06_CONTEXT.md`.
-- 2026-10-01: render provisorio con `qa_final.py` en verde (75/75) mandado a Pablo como vista previa 720p (`_sistema/remotion/out/prueba-piloto/reel.mp4` el original, `reel-vista-previa.mp4` la liviana). QA narrativo del corte probado (12/12 líneas).
-- Siguiente acción: 1) esperar a Pablo: B05 (estructura) y su opinión del render; 2) con la respuesta de Pablo a B05, escribir `SCRIPT_LOCK.md` + `script-lock.json` en `videos/<id>/`, rehacer cortes/plan si cambió algo, y documentar B05-B13 a medida que cada paso queda verificado en el piloto.
+- Bloque A TERMINADO (A01-A08). Bloque B: B01-B11 documentadas con el piloto (orden real en A-017). Falta B12 (entrega; borrador en `_construccion/borradores/B12_CONTEXT.md`) y B13 (opcional, solo si Pablo lo pide).
+- Piloto `videos/pbravo-cambio-paradigma-reel/`: Pablo aprobó la estructura (opción 1 + CTA visual, `SCRIPT_LOCK.md` v1). Candidato renderizado (`render/candidato.mp4`, 59,9 s), `qa_final.py` 75/75 en verde, QA narrativo 8/8. Es idéntico al provisorio que Pablo ya recibió como vista previa.
+- Siguiente acción: parada de Pablo en B11 (que apruebe el candidato o pida cambios; que escuche las oclusivas). Con el OK: B12 (`final/FINAL.mp4`, `qa-final.json`, `REPORTE.md`), documentarla y rutearla.
+- Limpieza pendiente (borrar necesita permiso de Pablo): `_construccion/borradores/A08_CONTEXT.md`, `B05_CONTEXT.md`, `B06_CONTEXT.md`, `B07-B13_CONTEXT.md` (ya pasados a `etapas/`), `videos/pbravo-cambio-paradigma-reel/analisis/silencios-tramo.txt` y `_sistema/remotion/out/` (pruebas, fuera de git).
 
 ## Caso piloto (A-012)
 
@@ -42,12 +40,12 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | B03 | Análisis visual del raw | §12 (29-30) | documentada |
 | B04 | `content-map.json` | §13 (31) | documentada |
 | B05 | Estructura de copy desde el raw (A-015), guion, cold read, `SCRIPT_LOCK.md`; parada de Pablo | §14 (32-34), §37; C-9 | documentada |
-| B06 | Momentos visuales: cortes con el audio real + `visual-moments.json` anclado a palabras (A-017) | §33, §34, §39; C-7 | plan |
-| B07 | Plan de montaje y `EDIT_PLAN.md` (`armar_plan.py`) | §15 | plan |
-| B08 | Corte (`corte.mp4`) + QA narrativo | §16, §17 (35-40) | plan |
-| B09 | Voz y mezcla: sonoridad del estilo y efectos del kit | §21 (48-51) | plan |
-| B10 | Render del candidato con `Montaje` | §18, §19, §20 (41-47) | plan |
-| B11 | Revisión del candidato: cuadros, legibilidad, sincronía, QA por función, iteración; parada de Pablo | §22-§25 (52-59), §40-§42 | plan |
+| B06 | Momentos visuales: cortes con el audio real + `visual-moments.json` anclado a palabras (A-017) | §33, §34, §39; C-7 | documentada |
+| B07 | Plan de montaje y `EDIT_PLAN.md` (`armar_plan.py`) | §15 | documentada |
+| B08 | Corte (`corte.mp4`) + QA narrativo | §16, §17 (35-40) | documentada |
+| B09 | Voz y mezcla: sonoridad del estilo y efectos del kit | §21 (48-51) | documentada |
+| B10 | Render del candidato con `Montaje` | §18, §19, §20 (41-47) | documentada |
+| B11 | Revisión del candidato: cuadros, legibilidad, sincronía, QA por función, iteración; parada de Pablo | §22-§25 (52-59), §40-§42 | documentada |
 | B12 | Entrega: render final, QA técnico (9:16, metadata, captions, sincronía, volumen) y reporte | §26, §27 (60-62); C-6 | plan |
 | B13 | Portada y paquete de publicación (opcional) | §44, §45; C-8 | plan |
 
