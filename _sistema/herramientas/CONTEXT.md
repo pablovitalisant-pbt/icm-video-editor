@@ -61,6 +61,7 @@ Cambios de imagen = eventos + suaves que no sean SIN_EDICION, MOV_3D ni DESCARTE
 ## Remotion (S-010)
 
 - Proyecto en `_sistema/remotion/` (`src/Root.tsx` registra las composiciones; `src/estilo.ts` tipa los tokens de `style-system.json` y carga las fuentes). Los colores, tamaños y tiempos NUNCA van en el código: llegan en los props (`estilo` = contenido de `estilos/<slug>/style-system.json`).
+- Componentes (frase clave, contador, gráficos, paneles, transiciones): qué hace cada uno y qué recibe en `_sistema/remotion/COMPONENTES.md`.
 - Instalar: `cd _sistema/remotion; npm ci`. Tests: `_sistema\herramientas\.venv\Scripts\python.exe -m unittest discover -s _sistema/remotion/tests`.
 - Necesita red: `npm` para instalar, Google Fonts en cada render (las fuentes no quedan en caché) y, la primera vez, el navegador de Remotion (Chrome Headless Shell, 270 MB, en `node_modules/.remotion/`). Sin red el render falla (no entrega otra letra en silencio).
 

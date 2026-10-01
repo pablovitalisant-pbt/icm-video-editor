@@ -1,0 +1,19 @@
+# Componentes Remotion (fábrica, sirven a cualquier estilo)
+
+Cada componente recibe `estilo` (el contenido de `estilos/<slug>/style-system.json`) y saca de ahí colores, tamaños y tiempos: ningún valor de un estilo va escrito en el código. Qué componente usa cada función editorial, cuándo y con qué parámetros lo dice el `GRAPHICS_GUIDE.md` de cada estilo; aquí está qué hace cada uno y qué recibe.
+
+Los tiempos (`*_s`) son segundos desde el inicio de la composición donde se usa el componente; antes de su tiempo de entrada no se ve nada. Por ahora solo hay formato `reel` (A-013; el largo se agrega cuando haya perfil).
+
+Para mirar uno: `npx remotion still <Demo> out/x.png --frame=N --props=props/<demo>.json` desde `_sistema/remotion`. Para agregar uno: slice PBT-IA (contrato en `_construccion/slices/`), con demo y tests, y su entrada aquí en cuanto queda verde (A-007).
+
+## FraseClave (S-011)
+
+- Archivo: `src/componentes/FraseClave.tsx`. Demo: `DemoFrase` (`props/demo-frase.json`). Tests: `tests/test_frase_clave.py`.
+- Props: `formato` ("reel"), `chica` (lista de `{texto, inicio_s}`: línea chica de contexto, puede venir vacía), `fuerte` (lista de `{texto, inicio_s}`, al menos 1), `salida_s`.
+- Hace: dos niveles; la chica en `texto` 400 `texto_sobre_oscuro` de `frase_clave.linea_chica_px`; la fuerte en `titulos` 700 MAYÚSCULAS `acento_principal` de `frase_clave.linea_fuerte_px`, como máximo `max_palabras_por_linea` por línea y `max_lineas_fuertes` líneas. Cada palabra entra con desenfoque en su lugar final en su `inicio_s` (`animacion.palabra`); la frase sale entera en `salida_s` (`animacion.salida_frase`). Todo dentro de `frase_clave.banda_y`, con la sombra de `frase_clave.sombra`; una línea que no cabe en `ancho_max` achica hasta 70 %. Si las palabras fuertes dan más de `max_lineas_fuertes` líneas, el render FALLA con un mensaje: quien arma la frase (bloque B) tiene que partirla en dos frases.
+
+## Contador (S-012)
+
+- Archivo: `src/componentes/Contador.tsx` (lógica pura en `src/logica/contador.ts`: `progreso`, `valorEn`, `formatear`). Demo: `DemoContador` (`props/demo-contador.json`). Tests: `tests/test_contador.py`, `tests/contador_check.mjs`.
+- Props: `formato` ("reel"), `valor` (≥ 0), `inicio_s`, `salida_s`, opcionales `prefijo` ("$"), `sufijo` (" M"), `etiqueta`, `decimales`.
+- Hace: cifra en `titulos` 700 `texto_sobre_oscuro` de `contador.cifra_px`, centrada en `contador.centro_y`; entra con desenfoque (`animacion.contador.entrada_desenfoque_s`) y cuenta de 0 a `valor` en `animacion.contador.conteo_s` con freno; separadores de `numeros` (formato del estilo). La etiqueta va debajo en `acento_principal` de `contador.etiqueta_px`. Si la cifra no cabe en el ancho de la zona segura, achica. Sale como la frase clave (`animacion.salida_frase`).

@@ -17,15 +17,18 @@
   "titulos": {
    "familia": "Archivo Narrow",
    "peso": 700,
-   "mayusculas": true
+   "mayusculas": true,
+   "archivo": "fuentes/ArchivoNarrow-wght.ttf"
   },
   "texto": {
    "familia": "Hanken Grotesk",
    "pesos": [
     400,
     700
-   ]
-  }
+   ],
+   "archivo": "fuentes/HankenGrotesk-wght.ttf"
+  },
+  "nota": "Archivos de fuente dentro de marca/ (se sirven con --public-dir); fuentes variables (el peso sale del eje wght), de github.com/google/fonts, licencia OFL (marca/fuentes/OFL-*.txt)."
  },
  "formatos": {
   "reel": {

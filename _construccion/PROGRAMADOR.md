@@ -4,7 +4,7 @@
 
 1. Lee el contrato `_construccion/slices/S-NNN.md` que te pasaron. Es autocontenido: no leas otras partes del ICM salvo las que el contrato nombra.
 2. Fase A: revisa el contrato contra el árbol de archivos (impacto lateral: ¿qué archivo existente debe cambiar para que esto quede integrado?). Si el contrato tiene un error o falta algo bloqueante, NO sigas: escríbelo en `## Resultado` y termina.
-3. Fase B: marca los riesgos de la lista de abajo que aplican, escribe los tests que intentan romper el slice y córrelos: tienen que fallar. Guarda la salida real.
+3. Fase B: marca los riesgos de la lista de abajo que aplican, escribe los tests que intentan romper el slice y córrelos: tienen que fallar. Guarda la salida real. Antes de esta corrida no escribas ningún archivo de implementación, tampoco los de lógica pura (`logica/`): el rojo de cada test se tiene que ver.
 4. Fase C: implementación mínima para pasar los tests. Máximo 200 líneas de implementación.
 5. Fase D: corre los tests (y lint si el contrato lo pide). Guarda la salida real.
 6. Escribe en `## Resultado` del contrato: archivos tocados, `git diff --stat`, riesgos cubiertos, salida roja, salida verde y dudas. No pegues el código: queda en git.

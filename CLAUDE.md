@@ -23,6 +23,7 @@ Edita videos profesionales, en formato Reel o largo (A-013), con un estilo del r
 | Herramientas | `_sistema/herramientas/CONTEXT.md` |
 | Perfiles de formato (reel, largo) | `_sistema/formatos/<formato>.md` |
 | Estilos (repositorio, A-011) | `estilos/<slug>/` (estilo.md, EDITING_STYLE.md, marca/) |
+| Componentes de video (Remotion) | `_sistema/remotion/COMPONENTES.md` |
 
 ## Rutas del agente editor
 
