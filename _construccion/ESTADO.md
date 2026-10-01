@@ -4,8 +4,8 @@ Actualizado: 2026-09-30 · cuenta A
 
 ## Ahora
 
-- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06, A07.
-- A medio hacer: A08. Hecho: tokens del estilo en `estilos/servicios-digitales-pbt/style-system.json` (colores, tipografías, tamaños reel, tiempos de animación, sacados de EDITING_STYLE.md). S-010 verde (proyecto Remotion base en `_sistema/remotion/`, remotion 4.0.531). S-011 FraseClave verde. S-012 Contador verde. S-013 primitivas de gráfico verde. Lanzado S-014. Catálogo de componentes en `_sistema/remotion/COMPONENTES.md`. Plan de slices de componentes, en serie (todos tocan Root.tsx): S-011 FraseClave (dos niveles, palabra por palabra), S-012 Contador, S-013 primitivas de gráfico (Lienzo con asentamiento, Pop, Escalonado, MaquinaEscribir, Brillo), S-014 DisenoPanel + RotuloEnlace + TarjetaTitulo, S-015 transiciones (entrada con desenfoque, luz, fundido), S-016 Marca + Lista + DosColumnas (CONTRASTE, PASOS, comparación), S-017 fuentes como archivos dentro de cada estilo (sin Google Fonts en el render), S-018 ajustes (Contador: separación y piso; MaquinaEscribir: achicar a la zona segura; Brillo diagonal sobre el elemento; lo que salga de S-014 a S-017). Después: GRAPHICS_GUIDE.md y un render de catálogo para mirarlo contra las secuencias de A04.
+- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06, A07; del bloque B, B01 (`videos/pbravo-cambio-paradigma-reel/`). B02: transcripción del raw completo lanzada (WhisperX small, en `videos/pbravo-cambio-paradigma-reel/transcripcion/`).
+- A medio hacer: A08. Hecho: tokens del estilo en `estilos/servicios-digitales-pbt/style-system.json` (colores, tipografías, tamaños reel, tiempos de animación, sacados de EDITING_STYLE.md). S-010 verde (proyecto Remotion base en `_sistema/remotion/`, remotion 4.0.531). S-011 FraseClave verde. S-012 Contador verde. S-013 primitivas de gráfico verde. S-014 composición verde (ajustes en S-018). Lanzado S-015. Catálogo de componentes en `_sistema/remotion/COMPONENTES.md`. Cola de slices de Remotion, en serie (todos tocan Root.tsx): S-015 transiciones, S-022 Encuadre + ZoomEnfasis, S-016 Marca + Lista + DosColumnas, S-017 fuentes como archivos del estilo, S-018 ajustes de DisenoPanel/TarjetaTitulo/RotuloEnlace, S-023 ajustes de Contador/MaquinaEscribir/Brillo. En paralelo (herramientas Python del bloque B): S-020 segmentos.py, S-021 ubicar.py. Contratos escritos en `_construccion/slices/`. Borradores: `estilos/servicios-digitales-pbt/GRAPHICS_GUIDE.md` y `_construccion/borradores/A08_CONTEXT.md` (pasa a `etapas/A08_sistema-de-estilo/` al cerrar A08). Después: catálogo para mirar contra las secuencias de A04.
 - Siguiente acción:
   1. A08 Style System (tokens de marca + componentes Remotion de frase clave, contador, gráfico, panel, rótulo de enlace) y `GRAPHICS_GUIDE.md`. Instalar Remotion (S00). Estilo aprobado (A-016).
 
@@ -35,7 +35,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | A06 | Análisis narrativo | §8 (22-23); C-3 | documentada |
 | A07 | `EDITING_STYLE.md` + marca del dueño → `estilos/<slug>/`; perfil `_sistema/formatos/reel.md` (A-013) | §9 (24), §32; C-4; ejemplo 1 y 5 | documentada |
 | A08 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | plan |
-| B01 | Ingesta del raw + elegir estilo y formato → `videos/<id>/` (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | plan |
+| B01 | Ingesta del raw + elegir estilo y formato → `videos/<id>/` (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | documentada |
 | B02 | Transcripción del raw | §11 (27-28); C-7 | plan |
 | B03 | Análisis visual del raw | §12 (29-30) | plan |
 | B04 | `content-map.json` | §13 (31) | plan |
@@ -69,5 +69,7 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-011 | Componente FraseClave (A08) | verde | ver `git log` |
 | S-012 | Componente Contador (A08) | verde | ver `git log` |
 | S-013 | Primitivas de gráfico: Lienzo, Pop, Escalonado, MaquinaEscribir, Brillo (A08) | verde | ver `git log` |
-| S-014 | DisenoPanel, RotuloEnlace, TarjetaTitulo (A08) | en curso | — |
+| S-014 | DisenoPanel, RotuloEnlace, TarjetaTitulo (A08) | verde (con ajustes en S-018) | ver `git log` |
 | S-019 | `inventario.py`: inventario de la carpeta del raw (B01; corre en paralelo con los de Remotion) | verde | ver `git log` |
+| S-015 | Transiciones: EntradaDesenfoque, TransicionLuz, FundidoNegro (A08) | en curso | — |
+| S-020 | `segmentos.py`: pausas, repeticiones y palabras dudosas del raw (B02) | en curso | — |

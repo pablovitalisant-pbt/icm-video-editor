@@ -22,3 +22,6 @@ _construccion/slices/*.log.json
 *.log
 # Excepcion: los archivos de marca de cada estilo si van a git
 !estilos/*/marca/*.png
+
+# Tablas de cuadros de videos VFR (se regeneran con tecnico.py)
+videos/**/*.frames.csv

@@ -1,0 +1,150 @@
+{
+ "estilo": {
+  "estilo": "servicios-digitales-pbt",
+  "fuente": "EDITING_STYLE.md y marca/marca.json de este estilo (A07, aprobado A-016). Los valores marcados en EDITING_STYLE como 'ajustar en el primer render' se corrigen aqui.",
+  "colores": {
+   "acento_principal": "#F26522",
+   "fondo_oscuro": "#111111",
+   "fondo_claro": "#F9F9F9",
+   "texto_sobre_oscuro": "#FFFFFF",
+   "texto_sobre_claro": "#1A1C1C",
+   "texto_secundario": "#594138",
+   "acento_secundario": "#E1BFB3",
+   "linea": "#8D7166",
+   "positivo": "#25D366",
+   "negativo": "#D7263D"
+  },
+  "tipografias": {
+   "titulos": {
+    "familia": "Archivo Narrow",
+    "peso": 700,
+    "mayusculas": true,
+    "archivo": "fuentes/ArchivoNarrow-wght.ttf"
+   },
+   "texto": {
+    "familia": "Hanken Grotesk",
+    "pesos": [
+     400,
+     700
+    ],
+    "archivo": "fuentes/HankenGrotesk-wght.ttf"
+   },
+   "nota": "Archivos de fuente dentro de marca/ (se sirven con --public-dir); fuentes variables (el peso sale del eje wght), de github.com/google/fonts, licencia OFL (marca/fuentes/OFL-*.txt)."
+  },
+  "formatos": {
+   "reel": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30,
+    "zona_segura": {
+     "x0": 65,
+     "x1": 1015,
+     "y0": 270,
+     "y1": 1250
+    },
+    "frase_clave": {
+     "banda_y": [
+      1000,
+      1240
+     ],
+     "ancho_max": 950,
+     "linea_fuerte_px": 110,
+     "linea_chica_px": 52,
+     "max_palabras_por_linea": 3,
+     "max_lineas_fuertes": 2,
+     "sombra": {
+      "color": "rgba(0,0,0,0.4)",
+      "desenfoque_px": 12
+     }
+    },
+    "contador": {
+     "cifra_px": 200,
+     "etiqueta_px": 64,
+     "centro_y": 820
+    },
+    "panel": {
+     "y": [
+      270,
+      960
+     ],
+     "margen_x": 65
+    },
+    "grafico": {
+     "centro_y": [
+      500,
+      1100
+     ]
+    },
+    "rotulo_enlace": {
+     "texto_px": 44,
+     "relleno_px": [
+      22,
+      36
+     ],
+     "radio_px": 4,
+     "espaciado_em": 0.1,
+     "centro_y": 1150
+    }
+   }
+  },
+  "animacion": {
+   "entrada_video": {
+    "desenfoque_s": 0.1
+   },
+   "palabra": {
+    "entrada_cuadros": 3,
+    "desenfoque_px": 8,
+    "recentrado_s": 0.15
+   },
+   "salida_frase": {
+    "cuadros": 2,
+    "desenfoque_px": 8
+   },
+   "pop": {
+    "s": 0.25,
+    "escala_max": 1.1
+   },
+   "escalonado": {
+    "entre_items_s": 0.12,
+    "item_s": 0.25
+   },
+   "maquina_de_escribir": {
+    "caracteres_por_s": 25
+   },
+   "asentamiento": {
+    "escala_inicial": 1.05,
+    "s": 0.4,
+    "curva": "freno"
+   },
+   "contador": {
+    "entrada_desenfoque_s": 0.1,
+    "conteo_s": 1.0,
+    "curva": "freno"
+   },
+   "brillo": {
+    "s": 0.6
+   },
+   "jump_cut_escala": [
+    1.0,
+    1.2
+   ],
+   "zoom_enfasis": {
+    "escala_final": 1.25,
+    "s": 0.75,
+    "curva": "freno"
+   },
+   "transicion_luz": {
+    "s": 0.3
+   },
+   "fundido_final": {
+    "s": 0.4
+   }
+  },
+  "numeros": {
+   "separador_miles": ".",
+   "separador_decimal": ",",
+   "nota": "formato chileno (A-008: publico hispanohablante de Pablo)"
+  }
+ },
+ "formato": "reel"
+}

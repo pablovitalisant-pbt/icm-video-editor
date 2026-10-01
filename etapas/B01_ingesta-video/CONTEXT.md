@@ -1,0 +1,32 @@
+# B01_ingesta-video — abrir un video: material, estilo y formato
+
+Un solo trabajo: dejar armada la carpeta de un video nuevo con su identificador, el estilo y el formato elegidos y el inventario técnico de su material, sin tocar los originales (v2 §10 pasos 25-26; C-2, C-5; A-011, A-013). Sale `videos/<id>/`.
+
+## Entradas
+
+- Lo que pide Pablo: carpeta (o archivos) del material, nombre del estilo, formato (`reel` o `largo`) y qué parte se edita (todo, un tramo descrito o un tramo del guion).
+- El estilo: `estilos/<slug>/` con `style-system.json` y `GRAPHICS_GUIDE.md` (A08 hecho). Si no existe o le falta A08, no se puede editar con él: se crea o se termina primero (bloque A).
+- El perfil del formato: `_sistema/formatos/<formato>.md`. Si no existe, se escribe antes (como en A07 paso 4).
+
+## Proceso
+
+1. Identificador (C-2): `<proyecto>-<tema corto>-<formato>`, minúsculas sin tildes y con guiones (ej. `pbravo-cambio-paradigma-reel`). Si `videos/<id>/` ya existe, agregar `-2`, `-3`...
+2. Inventario, desde la raíz del ICM: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\inventario.py "<carpeta del material>" videos\<id>\ingesta\inventario.json`. Leer solo el resumen y los avisos que imprime (no volcar el JSON entero).
+3. Elegir el video principal (el raw): el que nombró Pablo; si no lo nombró y hay más de uno, una sola pregunta a Pablo. Los demás videos, imágenes y documentos quedan anotados como material de apoyo (b-roll, láminas, guion).
+4. Ficha del video principal con tabla de cuadros: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\tecnico.py "<raw>" videos\<id>\ingesta\raw-tecnico.json` (escribe además `raw-tecnico.frames.csv` si es VFR; ese CSV no va a git).
+5. Varias cámaras o audio grabado aparte (avisos del inventario, C-5): se sincronizan antes de transcribir. Todavía no hay herramienta: la primera vez que haga falta, slice PBT-IA (correlación del audio) y su línea aquí.
+6. Escribir `videos/<id>/video.md`: id, fecha, estilo (slug), formato, carpeta del material (ruta absoluta), video principal, material de apoyo con su uso posible, qué parte se edita, y lo que los avisos obligan a tener en cuenta (VFR, rotación, sonoridad baja).
+
+## Salidas
+
+- `videos/<id>/video.md`.
+- `videos/<id>/ingesta/inventario.json`, `raw-tecnico.json` (y `raw-tecnico.frames.csv` si es VFR).
+- Sigue B02 (transcripción del raw).
+
+## Revisión
+
+Sin parada de Pablo. El agente chequea que el estilo y el perfil existen y que la ficha del video principal coincide con lo que se ve (orientación, duración).
+
+## Medido
+
+- 2026-09-30, `pbravo-cambio-paradigma-reel`: inventario de la carpeta del piloto en ~35 s (2 videos, 21 láminas PNG 1920 × 1080, 4 documentos); `raw.mp4` 1741 s, 1080 × 1920 por rotación 90, VFR (52.248 cuadros, 30,004 fps de promedio), audio AAC mono 48 kHz, −29,1 LUFS; la ficha con tabla de cuadros (`_sistema\herramientas\tecnico.py`): 11 s.
