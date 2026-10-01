@@ -37,8 +37,12 @@
       "t": 34.603
     },
     {
-      "tipo": "whoosh",
+      "tipo": "ping",
       "t": 41.884
+    },
+    {
+      "tipo": "whoosh",
+      "t": 43.845
     },
     {
       "tipo": "click",

@@ -63,8 +63,14 @@
       "sonoridad_lufs": -17.13
     },
     {
-      "tipo": "whoosh",
+      "tipo": "ping",
       "t": 41.884,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "whoosh",
+      "t": 43.845,
       "ganancia_db": -9.84,
       "sonoridad_lufs": -19.06
     },

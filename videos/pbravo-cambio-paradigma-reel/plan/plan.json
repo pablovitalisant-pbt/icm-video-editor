@@ -611,16 +611,16 @@
     {
       "componente": "Lienzo",
       "desde_s": 34.603,
-      "hasta_s": 41.884,
+      "hasta_s": 43.845,
       "props": {
         "fondo": "claro",
         "hijos": [
           {
             "componente": "DosColumnas",
             "desde_s": 34.603,
-            "hasta_s": 41.884,
+            "hasta_s": 43.845,
             "props": {
-              "y0": 480,
+              "y0": 300,
               "izquierda": {
                 "titulo": "ANTES",
                 "forma": "flujo",
@@ -665,6 +665,30 @@
                 ],
                 "titulo_aparece_s": 36.384
               }
+            }
+          },
+          {
+            "componente": "Marca",
+            "desde_s": 41.3,
+            "hasta_s": 43.845,
+            "props": {
+              "tipo": "x",
+              "x": 292,
+              "y": 1165,
+              "tamano_px": 150,
+              "inicio_s": 41.3
+            }
+          },
+          {
+            "componente": "Marca",
+            "desde_s": 41.884,
+            "hasta_s": 43.845,
+            "props": {
+              "tipo": "check",
+              "x": 788,
+              "y": 1165,
+              "tamano_px": 150,
+              "inicio_s": 41.884
             }
           }
         ],

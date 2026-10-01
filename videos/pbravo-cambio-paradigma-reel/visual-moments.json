@@ -502,12 +502,12 @@
     "desde_s": 34.3
    },
    "hasta": {
-    "palabra": "yo",
-    "desde_s": 41.5
+    "palabra": "que",
+    "desde_s": 43.8
    },
    "funcion": "REVELACION",
    "texto_hablado": "La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software.",
-   "motivo": "la lámina ANTES/AHORA del guion, armada con la voz",
+   "motivo": "la lámina ANTES/AHORA del guion, armada con la voz; al terminar, x debajo del ANTES y check con campanita debajo del AHORA (pedido de Pablo en B11 ronda 2) y la lámina se queda hasta la frase siguiente",
    "capas": [
     {
      "componente": "Lienzo",
@@ -517,7 +517,7 @@
        {
         "componente": "DosColumnas",
         "props": {
-         "y0": 480,
+         "y0": 300,
          "izquierda": {
           "titulo": "ANTES",
           "titulo_aparece": {
@@ -590,6 +590,29 @@
           ]
          }
         }
+       },
+       {
+        "componente": "Marca",
+        "desde": 41.3,
+        "props": {
+         "tipo": "x",
+         "x": 292,
+         "y": 1165,
+         "tamano_px": 150
+        }
+       },
+       {
+        "componente": "Marca",
+        "desde": {
+         "palabra": "yo",
+         "desde_s": 41.5
+        },
+        "props": {
+         "tipo": "check",
+         "x": 788,
+         "y": 1165,
+         "tamano_px": 150
+        }
        }
       ]
      }
@@ -602,14 +625,21 @@
       "palabra": "la",
       "desde_s": 34.3
      }
+    },
+    {
+     "tipo": "ping",
+     "en": {
+      "palabra": "yo",
+      "desde_s": 41.5
+     }
     }
    ]
   },
   {
    "n": 9,
    "desde": {
-    "palabra": "yo",
-    "desde_s": 41.5
+    "palabra": "que",
+    "desde_s": 43.8
    },
    "hasta": {
     "palabra": "pero",
@@ -656,8 +686,8 @@
     {
      "tipo": "whoosh",
      "en": {
-      "palabra": "yo",
-      "desde_s": 41.5
+      "palabra": "que",
+      "desde_s": 43.8
      }
     },
     {

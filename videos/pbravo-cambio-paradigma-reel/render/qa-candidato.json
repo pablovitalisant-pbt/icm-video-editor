@@ -419,63 +419,63 @@
     {
       "nombre": "legibilidad \"ANTES\"",
       "ok": true,
-      "medido": 7.28,
+      "medido": 9.24,
       "esperado": 0.3,
       "detalle": ""
     },
     {
       "nombre": "legibilidad \"Tú\"",
       "ok": true,
-      "medido": 7.18,
+      "medido": 9.14,
       "esperado": 0.3,
       "detalle": ""
     },
     {
       "nombre": "legibilidad \"Programador\"",
       "ok": true,
-      "medido": 6.62,
+      "medido": 8.58,
       "esperado": 0.3,
       "detalle": ""
     },
     {
       "nombre": "legibilidad \"Software\"",
       "ok": true,
-      "medido": 5.8,
+      "medido": 7.76,
       "esperado": 0.3,
       "detalle": ""
     },
     {
       "nombre": "legibilidad \"AHORA\"",
       "ok": true,
-      "medido": 5.5,
+      "medido": 7.46,
       "esperado": 0.3,
       "detalle": ""
     },
     {
       "nombre": "legibilidad \"Tú, dueño del producto\"",
       "ok": true,
-      "medido": 4.78,
+      "medido": 6.74,
       "esperado": 1.21,
       "detalle": ""
     },
     {
       "nombre": "legibilidad \"Director Técnico IA\"",
       "ok": true,
-      "medido": 3.82,
+      "medido": 5.78,
       "esperado": 0.91,
       "detalle": ""
     },
     {
       "nombre": "legibilidad \"Programador IA\"",
       "ok": true,
-      "medido": 3.24,
+      "medido": 5.2,
       "esperado": 0.6,
       "detalle": ""
     },
     {
       "nombre": "legibilidad \"Producto\"",
       "ok": true,
-      "medido": 1.1,
+      "medido": 3.06,
       "esperado": 0.3,
       "detalle": ""
     },
