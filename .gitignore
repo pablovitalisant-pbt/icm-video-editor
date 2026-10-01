@@ -29,3 +29,7 @@ videos/**/*.frames.csv
 _sistema/herramientas/modelos/*.onnx
 # Carpeta publica de render de cada video (copias de la marca y del corte; se rearma con B10)
 videos/*/render/publico/
+
+# Claves (Stitch, etc.): nunca a git
+.env
+.env.*
