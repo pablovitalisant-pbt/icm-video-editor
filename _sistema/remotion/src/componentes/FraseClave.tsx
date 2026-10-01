@@ -1,8 +1,12 @@
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {type Estilo} from '../estilo';
+import {caber} from '../logica/caber';
+import {armarGolpes, type Golpe, type Linea as LineaGolpe, type Palabra} from '../logica/golpes';
+import {estiloPildora, estiloTarjeta, tarjetasDe, tratamiento} from '../logica/tarjetas';
+import {Pop} from './graficos/Pop';
 
 /** Una palabra de la frase, con el segundo en que se dice (desde el inicio de la composición). */
-export type Palabra = {texto: string; inicio_s: number};
+export type {Palabra};
 
 export type PropsFraseClave = {
   estilo: Estilo;
@@ -30,6 +34,14 @@ type Tokens = {
 type TokensAnim = {
   palabra: {entrada_cuadros: number; desenfoque_px: number};
   salida_frase: {cuadros: number; desenfoque_px: number};
+};
+
+/** Los tokens de `formatos.<formato>.tarjetas` (S-040) que usa esta rama. */
+type TokensTarjetas = {
+  borde_px: number;
+  relleno_titulos_px: number[];
+  separacion_px: number;
+  pildora: {relleno_px: number[]};
 };
 
 /** Ancho de un texto en px, con la fuente del estilo ya cargada en el navegador. */
@@ -125,12 +137,215 @@ const Linea = ({
   );
 };
 
+type PropsTarjetas = {
+  estilo: Estilo;
+  formato: 'reel';
+  chica: Palabra[];
+  fuerte: Palabra[];
+  salida_s: number;
+  tokens: Tokens;
+  anim: TokensAnim;
+  frame: number;
+  fps: number;
+  visible: number;
+};
+
+/**
+ * La frase en tarjetas (S-041, opción B de B11): cada línea fuerte es una tarjeta (la que
+ * lleva la idea, en acento), la línea chica una píldora oscura, y la frase se muestra por
+ * golpes, al ritmo de la voz. El bloque crece hacia arriba desde el borde de la banda.
+ */
+const FraseTarjetas = ({
+  estilo,
+  formato,
+  chica,
+  fuerte,
+  salida_s,
+  tokens,
+  anim,
+  frame,
+  fps,
+  visible,
+}: PropsTarjetas) => {
+  const tarjetas = tarjetasDe(estilo, formato) as unknown as TokensTarjetas;
+  const titulos = estilo.tipografias.titulos;
+  const fuente = estilo.tipografias.texto;
+
+  const golpes = armarGolpes(
+    fuerte,
+    {
+      ancho_max: tokens.ancho_max,
+      linea_fuerte_px: tokens.linea_fuerte_px,
+      max_palabras_por_linea: tokens.max_palabras_por_linea,
+      max_lineas_fuertes: tokens.max_lineas_fuertes,
+      relleno_horizontal_px: tarjetas.relleno_titulos_px[1] + tarjetas.relleno_titulos_px[3],
+      borde_px: tarjetas.borde_px,
+    },
+    (texto) => medir(texto.toUpperCase(), titulos.familia, titulos.peso, tokens.linea_fuerte_px),
+    salida_s
+  );
+
+  // La píldora: UNA, en la tipografía de texto y el peso fuerte; achica si no entra.
+  const chicaTexto = chica.map((p) => p.texto).join(' ');
+  const chicaPx = Math.floor(
+    caber(
+      medir(chicaTexto, fuente.familia, fuente.pesos[1], tokens.linea_chica_px),
+      tokens.ancho_max - 2 * tarjetas.pildora.relleno_px[1],
+      tokens.linea_chica_px
+    )
+  );
+
+  // ponytail: la altura del bloque cuenta texto + relleno, no el borde (4 px por lado): con el
+  // borde el demo queda 16 px justo por encima de banda_y[0], que está lejos de la zona segura.
+  const altoLinea = (l: LineaGolpe) => l.tamano_px + tarjetas.relleno_titulos_px[0] + tarjetas.relleno_titulos_px[2];
+  const altoGolpe = (g: Golpe) =>
+    g.lineas.reduce((suma, l) => suma + altoLinea(l), 0) + tarjetas.separacion_px * (g.lineas.length - 1);
+  const altoPildora = chica.length > 0 ? tokens.linea_chica_px + 2 * tarjetas.pildora.relleno_px[0] : 0;
+  const bloque = altoPildora + (chica.length > 0 ? tarjetas.separacion_px : 0) + Math.max(...golpes.map(altoGolpe));
+  const banda = tokens.banda_y[1] - tokens.banda_y[0];
+  if (bloque > banda) {
+    const frase = [...chica, ...fuerte].map((p) => p.texto).join(' ');
+    throw new Error(
+      `FraseClave: "${frase}" no entra en la banda: el bloque mide ${bloque}px, la banda ${banda}px ` +
+        `(faltan ${bloque - banda}px). Acortar la frase, bajar linea_fuerte_px o subir banda_y.`
+    );
+  }
+
+  // El golpe k se ve desde su primera palabra hasta la primera del siguiente (cambio seco).
+  const t = frame / fps;
+  let actual: Golpe | null = null;
+  for (const g of golpes) {
+    if (t >= g.inicio_s) actual = g;
+  }
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        top: tokens.banda_y[0],
+        width: '100%',
+        height: banda,
+        opacity: visible,
+        filter: visible < 1 ? `blur(${(1 - visible) * anim.salida_frase.desenfoque_px}px)` : undefined,
+      }}
+    >
+      {/* Columna centrada en x, anclada abajo: el bloque crece hacia arriba. */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          bottom: 0,
+          width: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: tarjetas.separacion_px,
+        }}
+      >
+        {chica.length > 0 ? (
+          <Pop
+            estilo={estilo}
+            inicio_s={chica[0].inicio_s}
+            hijos={
+              <div
+                style={{
+                  ...estiloPildora(estilo, formato),
+                  fontFamily: fuente.familia,
+                  fontWeight: fuente.pesos[1],
+                  fontSize: chicaPx,
+                  lineHeight: 1,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {chicaTexto}
+              </div>
+            }
+          />
+        ) : null}
+        {actual
+          ? actual.lineas.map((linea, k) => (
+              <Pop
+                key={linea.i}
+                estilo={estilo}
+                inicio_s={linea.palabras[0].inicio_s}
+                hijos={
+                  <div
+                    style={{
+                      ...estiloTarjeta(estilo, formato, {
+                        acento: k === actual!.acento,
+                        nivel: 'titulos',
+                        i: linea.i,
+                      }),
+                      display: 'flex',
+                      gap: medir(' ', titulos.familia, titulos.peso, linea.tamano_px),
+                      fontFamily: titulos.familia,
+                      fontWeight: titulos.peso,
+                      fontSize: linea.tamano_px,
+                      lineHeight: 1,
+                      textTransform: 'uppercase',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {linea.palabras.map((p, j) => {
+                      const inicio = p.inicio_s * fps;
+                      const aparece = interpolate(frame, [inicio, inicio + anim.palabra.entrada_cuadros], [0, 1], {
+                        extrapolateLeft: 'clamp',
+                        extrapolateRight: 'clamp',
+                      });
+                      return (
+                        <span
+                          key={j}
+                          style={{
+                            display: 'inline-block',
+                            opacity: aparece,
+                            filter: `blur(${(1 - aparece) * anim.palabra.desenfoque_px}px)`,
+                          }}
+                        >
+                          {p.texto.toUpperCase()}
+                        </span>
+                      );
+                    })}
+                  </div>
+                }
+              />
+            ))
+          : null}
+      </div>
+    </div>
+  );
+};
+
 /** La frase clave del estilo (EDITING_STYLE.md §5) en su banda. */
 export const FraseClave = ({estilo, formato, chica, fuerte, salida_s}: PropsFraseClave) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const tokens = estilo.formatos[formato].frase_clave as unknown as Tokens;
   const anim = estilo.animacion as unknown as TokensAnim;
+
+  const salidaFrame = salida_s * fps;
+  const visible = interpolate(frame, [salidaFrame, salidaFrame + anim.salida_frase.cuadros], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  // Con tratamiento "tarjetas" (S-040/S-041) la frase va por golpes, en tarjetas.
+  if (tratamiento(estilo) === 'tarjetas') {
+    return (
+      <FraseTarjetas
+        estilo={estilo}
+        formato={formato}
+        chica={chica}
+        fuerte={fuerte}
+        salida_s={salida_s}
+        tokens={tokens}
+        anim={anim}
+        frame={frame}
+        fps={fps}
+        visible={visible}
+      />
+    );
+  }
 
   const lineasFuertes = trocear(fuerte, tokens.max_palabras_por_linea);
   if (lineasFuertes.length > tokens.max_lineas_fuertes) {
@@ -140,12 +355,6 @@ export const FraseClave = ({estilo, formato, chica, fuerte, salida_s}: PropsFras
         'Acortar la frase o subir el token del estilo.'
     );
   }
-
-  const salidaFrame = salida_s * fps;
-  const visible = interpolate(frame, [salidaFrame, salidaFrame + anim.salida_frase.cuadros], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
 
   const comun = {tokens, entrada: anim.palabra, frame, fps};
 

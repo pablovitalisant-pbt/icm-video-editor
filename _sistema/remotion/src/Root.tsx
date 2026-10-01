@@ -71,7 +71,8 @@ export const RemotionRoot = () => {
       <Composition
         id="DemoFrase"
         component={DemoFrase}
-        durationInFrames={90}
+        // S-041: la demo de tarjetas dura hasta salida_s = 4,641 s + la salida de la frase.
+        durationInFrames={150}
         fps={reel.fps}
         width={reel.ancho}
         height={reel.alto}
