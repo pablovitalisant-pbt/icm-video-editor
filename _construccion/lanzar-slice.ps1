@@ -18,7 +18,7 @@ if (-not $lineasEnv) { throw "La funcion claude-deep no tiene lineas `$env:" }
 Invoke-Expression ($lineasEnv -join "`n")
 
 $log = Join-Path $PSScriptRoot "slices\$Slice.log.json"
-$prompt = "Eres el Programador PBT-IA de este ICM. Lee _construccion/PROGRAMADOR.md y ejecuta completo el slice _construccion/slices/$Slice.md (fases A a D). Escribe el resultado en la seccion '## Resultado' de ese mismo archivo. No hagas commit."
+$prompt = "Eres el Programador PBT-IA de este ICM. Lee _construccion/PROGRAMADOR.md y ejecuta completo el slice _construccion/slices/$Slice.md (fases A a D). Escribe el resultado en la seccion '## Resultado' de ese mismo archivo antes de terminar. Corre todos los comandos en primer plano y espera su salida (la suite completa tarda unos 11 min: usa timeout de 10 min y, si no alcanza, corre por archivo); nunca termines tu sesion esperando un proceso en segundo plano. No hagas commit."
 $herramientas = 'Read,Write,Edit,Glob,Grep,Bash(python *),Bash(_sistema/herramientas/.venv/Scripts/python.exe *),Bash(ffmpeg *),Bash(ffprobe *),Bash(npm *),Bash(npx *),Bash(node *),Bash(git status*),Bash(git diff*)'
 Set-Location $raiz
 $inicio = Get-Date

@@ -1,8 +1,17 @@
 import {type Estilo, usarFuentes} from '../estilo';
 import {DosColumnas, type Columna} from '../componentes/graficos/DosColumnas';
+import {type Tono} from '../componentes/graficos/Flujo';
 import {Lienzo} from '../componentes/graficos/Lienzo';
 
-export type PropsComparacion = {estilo: Estilo; formato: 'reel'};
+// S-043: `fondo` y el `tono` de cada columna entran por props (el props de demo en tarjetas
+// pide lienzo claro y la izquierda apagada); sin ellos, la composicion dibuja lo de S-026.
+export type PropsComparacion = {
+  estilo: Estilo;
+  formato: 'reel';
+  fondo?: 'oscuro' | 'claro';
+  izquierda?: {tono?: Tono};
+  derecha?: {tono?: Tono};
+};
 
 const ANTES: Columna = {
   titulo: 'Antes',
@@ -28,14 +37,16 @@ const AHORA: Columna = {
 };
 
 /** Demo del grafico ANTES/AHORA del Bloque 1 del piloto (S-026). 1080 x 1920, 30 fps, 180 cuadros. */
-export const DemoComparacion = ({estilo}: PropsComparacion) => {
+export const DemoComparacion = ({estilo, fondo = 'oscuro', izquierda, derecha}: PropsComparacion) => {
   usarFuentes(estilo);
   return (
     <Lienzo
       estilo={estilo}
-      fondo="oscuro"
+      fondo={fondo}
       inicio_s={0}
-      hijos={<DosColumnas estilo={estilo} izquierda={ANTES} derecha={AHORA} />}
+      hijos={
+        <DosColumnas estilo={estilo} izquierda={{...ANTES, ...izquierda}} derecha={{...AHORA, ...derecha}} />
+      }
     />
   );
 };

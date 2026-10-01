@@ -11,8 +11,8 @@
     {
       "tipo": "ping",
       "t": 0.0,
-      "ganancia_db": -15.65,
-      "sonoridad_lufs": -15.25
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
     },
     {
       "tipo": "drop",
@@ -29,8 +29,8 @@
     {
       "tipo": "ping",
       "t": 9.569,
-      "ganancia_db": -15.65,
-      "sonoridad_lufs": -15.25
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
     },
     {
       "tipo": "golpe_grave",
@@ -41,8 +41,8 @@
     {
       "tipo": "whoosh",
       "t": 18.298,
-      "ganancia_db": -13.19,
-      "sonoridad_lufs": -15.71
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
     },
     {
       "tipo": "golpe_grave",
@@ -53,8 +53,8 @@
     {
       "tipo": "whoosh",
       "t": 30.568,
-      "ganancia_db": -13.19,
-      "sonoridad_lufs": -15.71
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
     },
     {
       "tipo": "golpe_grave",
@@ -65,8 +65,8 @@
     {
       "tipo": "whoosh",
       "t": 41.884,
-      "ganancia_db": -13.19,
-      "sonoridad_lufs": -15.71
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
     },
     {
       "tipo": "click",
@@ -77,8 +77,8 @@
     {
       "tipo": "ping",
       "t": 48.491,
-      "ganancia_db": -15.65,
-      "sonoridad_lufs": -15.25
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
     },
     {
       "tipo": "golpe_grave",

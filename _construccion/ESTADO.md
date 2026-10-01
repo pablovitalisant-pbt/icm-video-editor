@@ -96,3 +96,9 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-035 | `mezclar.py`: voz + efectos a la sonoridad del estilo (B11) | verde | ver `git log` |
 | S-036 | `qa_final.py`: control técnico, audio, sincronía y legibilidad (B12-B13) | verde | ver `git log` |
 | S-037 | `armar_plan.py`: de los momentos visuales al plan de Montaje (B06-B07) | verde | ver `git log` |
+| S-039 | `sfx_kit.py`: sonidos tomados de un archivo real (`sonidos/fuentes.json`) (B09) | verde | ver `git log` |
+| S-040 | Tratamiento "tarjetas": base (`logica/tarjetas.ts`), pesos desde los tokens, panel claro, rótulo de enlace (B11) | verde | ver `git log` |
+| S-044 | Tests de la fábrica con estilos fijos de prueba (`tests/estilos/`, `props_fijos`) | verde | ver `git log` |
+| S-041 | FraseClave en tarjetas y por golpes (B11) | verde | ver `git log` |
+| S-042 | Lista en tarjetas con número, ícono y acento que sigue a la voz (B11) | verde | ver `git log` |
+| S-043 | DosColumnas y Flujo en tarjetas, columna apagada; contorno de Marca (B11) | verde | ver `git log` |

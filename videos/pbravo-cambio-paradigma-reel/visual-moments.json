@@ -190,7 +190,7 @@
     {
      "componente": "Lienzo",
      "props": {
-      "fondo": "oscuro",
+      "fondo": "claro",
       "hijos": [
        {
         "componente": "MaquinaEscribir",
@@ -198,7 +198,7 @@
          "texto": "EL CAMBIO DE PARADIGMA",
          "familia": "titulos",
          "tamano_px": 110,
-         "color": "acento_principal"
+         "color": "texto_sobre_claro"
         },
         "caja": {
          "x": 65,
@@ -284,7 +284,7 @@
         "texto": "DOS ALTERNATIVAS",
         "familia": "titulos",
         "tamano_px": 90,
-        "color": "acento_principal"
+        "color": "texto_sobre_claro"
        },
        "caja": {
         "x": 0,
@@ -305,14 +305,16 @@
           "aparece": {
            "palabra": "aprendías",
            "desde_s": 14.0
-          }
+          },
+          "icono": "codigo"
          },
          {
           "texto": "Buscar a alguien que *sepa*",
           "aparece": {
            "palabra": "buscabas",
            "desde_s": 15.5
-          }
+          },
+          "icono": "persona"
          }
         ]
        }
@@ -395,28 +397,32 @@
           "aparece": {
            "palabra": "explicarle",
            "desde_s": 21.5
-          }
+          },
+          "icono": "charla"
          },
          {
           "texto": "*Esperar*",
           "aparece": {
            "palabra": "esperar",
            "desde_s": 24.0
-          }
+          },
+          "icono": "reloj"
          },
          {
           "texto": "*Pagarle*",
           "aparece": {
            "palabra": "pagarle",
            "desde_s": 26.5
-          }
+          },
+          "icono": "billete"
          },
          {
           "texto": "*Corregir*",
           "aparece": {
            "palabra": "corregir",
            "desde_s": 29.0
-          }
+          },
+          "icono": "ciclo"
          }
         ]
        }
@@ -487,7 +493,7 @@
     {
      "componente": "Lienzo",
      "props": {
-      "fondo": "oscuro",
+      "fondo": "claro",
       "hijos": [
        {
         "componente": "DosColumnas",
@@ -522,7 +528,8 @@
              "desde_s": 35.8
             }
            }
-          ]
+          ],
+          "tono": "apagado"
          },
          "derecha": {
           "titulo": "AHORA",
