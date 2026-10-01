@@ -43,3 +43,10 @@ Archivos en `src/componentes/transiciones/`. Demo: `DemoTransiciones` (`props/de
 - `EntradaDesenfoque` — props `hijos`. Desde el cuadro 0, desenfoque de 20 px a 0 en `animacion.entrada_video.desenfoque_s`. Para el primer cuadro de todo video (HOOK). Pendiente S-023: que el borde no se oscurezca mientras está borroso.
 - `TransicionLuz` — props `centro_s`, `antes`, `despues`. Corta de `antes` a `despues` en `centro_s` y encima, durante `animacion.transicion_luz.s` centrado en el corte, manchas de luz cálida (`acento_principal` y blanco, mezcla `screen`) que llegan casi a blanco en el corte. Como máximo una por reel, para entrar al bloque grande de gráficos.
 - `FundidoNegro` — props `fin_s`. Negro de 0 a 1 en los últimos `animacion.fundido_final.s` antes de `fin_s`, con freno. Para el cierre de todo video.
+
+## Persona: Encuadre y ZoomEnfasis (S-022)
+
+Archivos en `src/componentes/persona/`. Demo: `DemoPersona` (`props/demo-persona.json`). Tests: `tests/test_persona.py`. Envuelven la capa de video de la persona (prop `hijos`).
+
+- `Encuadre` — props `cortes` [{`desde_s`, `escala`}], `origen_y` (fracción del alto donde se ancla la escala; por defecto 0,35, los ojos en reel). En cada `desde_s` la escala cambia seca (jump cut). Antes del primer corte, escala 1. Una escala fuera de `animacion.jump_cut.escala_min`-`escala_max` hace FALLAR el render con un mensaje. Con `origen_y` 1 (anclado abajo) y escala > 1 sirve también para subir a la persona en el cuadro (encuadre base).
+- `ZoomEnfasis` — props `inicio_s`, `origen_y`. Escala 1 → `animacion.zoom_enfasis.escala_final` en `zoom_enfasis.s` con freno, y se queda. Dentro de `Encuadre`, las escalas se multiplican. Como máximo uno por reel.
