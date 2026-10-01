@@ -173,6 +173,7 @@
   "voz": {
    "lufs": -16.7,
    "lra_max": 4.0,
+   "lra_min": 3.0,
    "tp_max": -1.0,
    "nota": "EDITING_STYLE §11 (referente: -16,7 LUFS, 3,5 LU, -0,1 dBTP; aqui pico <= -1 dBTP para no saturar al convertir)"
   },

@@ -81,4 +81,5 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-025 | `unidades.py`: el tramo en oraciones con sus tiempos (B04) | verde | ver `git log` |
 | S-027 | `cortes.py`: lista de cortes con el audio real y tiempos raw → montaje (B08) | verde | ver `git log` |
 | S-028 | `montar.py`: el corte del raw según la lista de cortes (B08) | verde | ver `git log` |
-| S-030 | `master_voz.py`: la voz a la sonoridad del estilo (B11) | en curso | — |
+| S-030 | `master_voz.py`: la voz a la sonoridad del estilo (B11) | verde (rango dinámico en S-032) | ver `git log` |
+| S-032 | `master_voz.py`: rango dinámico dentro del objetivo (B11) | en curso | — |
