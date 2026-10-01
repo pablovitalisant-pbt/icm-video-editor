@@ -22,6 +22,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `rostro.py` | S-024 | dónde está la cara de la persona en un video (caja, ojos, nariz, boca) cada N s, y su mediana y movimiento, en coordenadas del video como se ve (B03) | `...\.venv\Scripts\python.exe _sistema\herramientas\rostro.py <video> <salida.json> [--desde S] [--hasta S] [--cada 0.5] [--ancho 540]` |
 | `unidades.py` | S-025 | un tramo de una transcripción de WhisperX partido en oraciones, con el tiempo de su primera y última palabra, pausas y velocidad (B04) | `...\.venv\Scripts\python.exe _sistema\herramientas\unidades.py <whisperx.json> <salida.json> [--desde S] [--hasta S] [--pausa_corte 0.7]` |
 | `cortes.py` | S-027 | lista de cortes del montaje: ajusta cada tramo del script al habla real (energía del audio, umbral relativo al piso de ruido), recorta las pausas internas y da los tiempos raw → montaje de cada palabra (B08) | `...\.venv\Scripts\python.exe _sistema\herramientas\cortes.py <video_o_audio> <script-lock.json> <whisperx.json> <salida.json> [--pausa_max 0.3] [--pausa_deja 0.15] [--margen_db 10] [--pre 0.05] [--post 0.08]` |
+| `montar.py` | S-028 | arma `corte.mp4` con los segmentos de `cortes.py`: orientación aplicada, 30 fps constantes, audio sin clics en los cortes, y verifica duración y sincronía (B08) | `...\.venv\Scripts\python.exe _sistema\herramientas\montar.py <raw> <cortes.json> <salida.mp4> [--fps 30] [--crf 16] [--fundido_ms 8]` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -74,6 +75,11 @@ Solo biblioteca estándar; importa `segmentos.py` (misma regla para palabras sin
 Biblioteca estándar + numpy + FFmpeg (una pasada por tramo, mono 16 kHz, ventanas de 10 ms); importa `segmentos.py`. Piso de ruido = percentil 10 de todas las ventanas; habla = piso + `--margen_db`. Escribe `<salida.json>`: `segmentos` [{`raw_desde`, `raw_hasta`, `montaje_desde`, `montaje_hasta`, `tramo`, `corte_antes` ("inicio" | "entre_tramos" | "pausa_interna")}] contiguos; `palabras` [{`texto`, `raw_inicio`, `raw_fin`, `montaje_inicio`, `montaje_fin`, `tramo`}] (una palabra estirada sobre un silencio se recorta a su segmento); `resumen`; `avisos` (tramo sin habla en el borde pedido: usa los tiempos pedidos).
 - De cada pausa interna mayor que `--pausa_max` quedan `--pausa_deja` s (la mitad pegada a cada lado del habla): cada quite es un corte (jump cut) que el plan de montaje tiene que cubrir.
 - WhisperX a veces estira una palabra sobre un silencio (en el piloto, "usar" dura 8,4 s): por eso los bordes salen del audio, no de la transcripción.
+
+## montar.py (S-028)
+
+Biblioteca estándar + FFmpeg (una corrida; con más de ~150 segmentos, el filtro va a un archivo). `fps` al principio (el raw VFR pasa a una rejilla) y otra vez después del `concat`; los bordes de cada segmento se pegan a la rejilla de cuadros (hasta medio cuadro de diferencia con `cortes.py`). Fundido de `--fundido_ms` en cada borde de audio. H.264 CRF 16, AAC 48 kHz 256 kbps (los canales del raw). Escribe `<salida>.json` (duraciones de video y audio, cuadros, fps, tamaño, esperada, diferencia) y sale con código 1 si video y audio difieren en más de 1 cuadro o la duración en más de 2.
+- Tarda más que el puente de PowerShell (~64 s para 60 s de reel desde un raw de 4,4 GB): lanzarlo en segundo plano.
 
 ## eventos.py (S-003, S-004)
 
@@ -142,3 +148,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30 (S-021): `ubicar.py` con 2.970 palabras y 12 líneas: 0,5 s.
 - 2026-09-30 (S-024): `rostro.py` sobre 114 s del raw del piloto (4,4 GB, 1080 × 1920) cada 0,5 s: 228 muestras en 9,6 s.
 - 2026-09-30 (S-025): `unidades.py` sobre 114 s de tramo: 21 oraciones, al instante.
+- 2026-09-30 (S-027/S-028): con el raw del piloto, `cortes.py` (8 tramos) al instante y `montar.py` de 60 s de reel en 64 s.
