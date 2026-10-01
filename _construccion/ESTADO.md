@@ -5,7 +5,7 @@ Actualizado: 2026-09-30 · cuenta A
 ## Ahora
 
 - En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06, A07.
-- A medio hacer: A08. Hecho: tokens del estilo en `estilos/servicios-digitales-pbt/style-system.json` (colores, tipografías, tamaños reel, tiempos de animación, sacados de EDITING_STYLE.md). S-010 verde (proyecto Remotion base en `_sistema/remotion/`, remotion 4.0.531). S-011 FraseClave verde. S-012 Contador verde. Lanzado S-013. Plan de slices de componentes, en serie (todos tocan Root.tsx): S-011 FraseClave (dos niveles, palabra por palabra), S-012 Contador, S-013 primitivas de gráfico (Lienzo con asentamiento, Pop, Escalonado, MaquinaEscribir, Brillo), S-014 DisenoPanel + RotuloEnlace + TarjetaTitulo, S-015 transiciones (entrada con desenfoque, luz, fundido), S-016 Marca + Lista + DosColumnas (CONTRASTE, PASOS, comparación), S-017 fuentes como archivos dentro de cada estilo (sin Google Fonts en el render), S-018 ajustes de las dudas de S-012 a S-016. Después: GRAPHICS_GUIDE.md y un render de catálogo para mirarlo contra las secuencias de A04.
+- A medio hacer: A08. Hecho: tokens del estilo en `estilos/servicios-digitales-pbt/style-system.json` (colores, tipografías, tamaños reel, tiempos de animación, sacados de EDITING_STYLE.md). S-010 verde (proyecto Remotion base en `_sistema/remotion/`, remotion 4.0.531). S-011 FraseClave verde. S-012 Contador verde. S-013 primitivas de gráfico verde. Lanzado S-014. Catálogo de componentes en `_sistema/remotion/COMPONENTES.md`. Plan de slices de componentes, en serie (todos tocan Root.tsx): S-011 FraseClave (dos niveles, palabra por palabra), S-012 Contador, S-013 primitivas de gráfico (Lienzo con asentamiento, Pop, Escalonado, MaquinaEscribir, Brillo), S-014 DisenoPanel + RotuloEnlace + TarjetaTitulo, S-015 transiciones (entrada con desenfoque, luz, fundido), S-016 Marca + Lista + DosColumnas (CONTRASTE, PASOS, comparación), S-017 fuentes como archivos dentro de cada estilo (sin Google Fonts en el render), S-018 ajustes (Contador: separación y piso; MaquinaEscribir: achicar a la zona segura; Brillo diagonal sobre el elemento; lo que salga de S-014 a S-017). Después: GRAPHICS_GUIDE.md y un render de catálogo para mirarlo contra las secuencias de A04.
 - Siguiente acción:
   1. A08 Style System (tokens de marca + componentes Remotion de frase clave, contador, gráfico, panel, rótulo de enlace) y `GRAPHICS_GUIDE.md`. Instalar Remotion (S00). Estilo aprobado (A-016).
 
@@ -68,4 +68,5 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-010 | `_sistema/remotion/`: proyecto Remotion base (A08) | verde | ver `git log` |
 | S-011 | Componente FraseClave (A08) | verde | ver `git log` |
 | S-012 | Componente Contador (A08) | verde | ver `git log` |
-| S-013 | Primitivas de gráfico: Lienzo, Pop, Escalonado, MaquinaEscribir, Brillo (A08) | en curso | — |
+| S-013 | Primitivas de gráfico: Lienzo, Pop, Escalonado, MaquinaEscribir, Brillo (A08) | verde | ver `git log` |
+| S-014 | DisenoPanel, RotuloEnlace, TarjetaTitulo (A08) | en curso | — |

@@ -55,8 +55,9 @@ Recién entonces se sigue.
 ## 6. Entorno (verificado el 2026-09-30)
 
 - PC de Pablo: Windows 11, sin GPU NVIDIA (dato medido en icm-remedios-caseros el 2026-09-26). pwsh 7.6.3, Node 22.20.0, FFmpeg 8.1.1 en `C:\ffmpeg\bin`, git 2.51, Python en PATH, uv, Claude Code 2.1.174. Funciones `claude-deep`, `claude-orig` y `claude-nvidia` en el perfil de pwsh.
-- Desde Claude Desktop (Cowork): los comandos de Windows se corren con la herramienta PowerShell de Windows-MCP. El `device_bash` de Cowork es una VM Linux, no Windows: sirve para leer y editar archivos de la carpeta, no para correr las herramientas del ICM.
+- Desde Claude Desktop (Cowork): los comandos de Windows se corren con la herramienta PowerShell de Windows-MCP. El `device_bash` de Cowork es una VM Linux, no Windows: sirve para leer y editar archivos de la carpeta, no para correr las herramientas del ICM. No correr `git` en esa VM: muestra como cambiados archivos que no cambiaron (fines de línea) (medido el 2026-09-30); git solo en PowerShell.
 - El puente de PowerShell corta toda llamada a los ~60 s aunque se le pida más `timeout` (medido aquí el 2026-09-30): lo largo se lanza en segundo plano (`Invoke-CimMethod Win32_Process Create`, ver `PROGRAMADOR.md`) con salida a un archivo, y para esperar se usa `Start-Sleep` de 50 s como máximo por llamada.
+- Tests de Remotion (más de 60 s): `$s = 'C:\Users\pablo\Documents\icm-video-editor\_construccion\correr-tests-remotion.ps1'`; lanzarlo como `lanzar-slice.ps1` en PROGRAMADOR.md (mismo `Invoke-CimMethod`, sin `-Slice`). Resultado en `_sistema/remotion/out/tests.log`; última línea `FIN <código> <segundos> s`.
 - Carpetas a conectar en Cowork: `C:\Users\pablo\Documents\icm-video-editor`; y `C:\Users\pablo\Documents\icm-remedios-caseros` solo cuando haya que copiar herramientas (A-009).
 
 ## 7. Al terminar la sesión o si se acaba el límite

@@ -17,3 +17,13 @@ Para mirar uno: `npx remotion still <Demo> out/x.png --frame=N --props=props/<de
 - Archivo: `src/componentes/Contador.tsx` (lógica pura en `src/logica/contador.ts`: `progreso`, `valorEn`, `formatear`). Demo: `DemoContador` (`props/demo-contador.json`). Tests: `tests/test_contador.py`, `tests/contador_check.mjs`.
 - Props: `formato` ("reel"), `valor` (≥ 0), `inicio_s`, `salida_s`, opcionales `prefijo` ("$"), `sufijo` (" M"), `etiqueta`, `decimales`.
 - Hace: cifra en `titulos` 700 `texto_sobre_oscuro` de `contador.cifra_px`, centrada en `contador.centro_y`; entra con desenfoque (`animacion.contador.entrada_desenfoque_s`) y cuenta de 0 a `valor` en `animacion.contador.conteo_s` con freno; separadores de `numeros` (formato del estilo). La etiqueta va debajo en `acento_principal` de `contador.etiqueta_px`. Si la cifra no cabe en el ancho de la zona segura, achica. Sale como la frase clave (`animacion.salida_frase`).
+
+## Primitivas de gráfico (S-013)
+
+Archivos en `src/componentes/graficos/`; curvas y tiempos puros en `src/logica/animacion.ts` (`freno`, `avance`, `escalaAsentamiento`, `escalaPop`, `opacidadPop`, `caracteresVisibles`). Demo: `DemoGraficos` (`props/demo-graficos.json`). Tests: `tests/test_graficos.py`. Todas reciben `estilo` e `inicio_s`.
+
+- `Lienzo` — props `fondo` ("oscuro" | "claro"), `hijos`. Fondo `fondo_oscuro` / `fondo_claro` a pantalla completa; el contenido entra a `animacion.asentamiento.escala_inicial` y baja a 1 en `asentamiento.s` con freno. Para todo gráfico a pantalla completa.
+- `Pop` — props `hijos`. Escala 0 → `animacion.pop.escala_max` → 1 en `pop.s` y opacidad 0 → 1 en el primer tercio. Para círculos, íconos, marcas, tarjetas.
+- `Escalonado` — props `hijos` (lista), `direccion` ("vertical" por defecto | "horizontal"). El ítem i entra en `inicio_s + i × escalonado.entre_items_s`, en `escalonado.item_s` (opacidad y 20 px hacia arriba). Para partes de un gráfico que se arman solas, rápido. Si cada ítem tiene que entrar cuando la voz lo dice, usar `Lista` (tiempos por ítem).
+- `MaquinaEscribir` — props `texto`, `familia` ("titulos" | "texto"), `tamano_px`, `color` (nombre de un color del estilo). Letra por letra a `maquina_de_escribir.caracteres_por_s`; el ancho de la línea completa queda reservado (el texto no se corre); respeta peso y MAYÚSCULAS de la tipografía. Pendiente S-018: achicar si no cabe en la zona segura.
+- `Brillo` — props `x`, `y`, `ancho`, `alto` (rectángulo a señalar). Franja de luz que cruza el rectángulo de izquierda a derecha en `brillo.s`, a velocidad pareja; no sale del rectángulo. Pendiente S-018: que sea diagonal e ilumine el elemento, no el fondo.
