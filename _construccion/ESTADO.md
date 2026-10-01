@@ -90,4 +90,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-034 | `master_voz.py`: subir la voz con limitador, sin modo dinámico (B11) | verde | ver `git log` |
 | S-031 | `sfx_kit.py`: el kit de efectos del estilo, generado (B11) | verde | ver `git log` |
 | S-035 | `mezclar.py`: voz + efectos a la sonoridad del estilo (B11) | verde | ver `git log` |
-| S-036 | `qa_final.py`: control técnico, audio, sincronía y legibilidad (B12-B13) | en curso | — |
+| S-036 | `qa_final.py`: control técnico, audio, sincronía y legibilidad (B12-B13) | verde | ver `git log` |

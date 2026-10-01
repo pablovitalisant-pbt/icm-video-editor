@@ -26,6 +26,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `master_voz.py` | S-030 | la voz del corte a la sonoridad del estilo (paso alto, compresor solo si hace falta, ganancia fija con limitador de picos) sin tocar el video, y verifica el objetivo (B11) | `...\.venv\Scripts\python.exe _sistema\herramientas\master_voz.py <entrada> <salida> --lufs -16.7 --lra 4 --tp -1.0` |
 | `sfx_kit.py` | S-031 | genera por síntesis (semilla fija) el kit de efectos de un estilo: golpe grave, drop, ping, click, tics, whoosh, cierre, + `kit.json` (B11) | `...\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py estilos\<slug>\sonidos --semilla 7` |
 | `mezclar.py` | S-035 | la pista final: voz masterizada + efectos del kit en su segundo, con el nivel del estilo respecto de la voz; estéreo 48 kHz y verificación de sonoridad y pico (B11) | `...\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py <voz> <efectos.json> <kit_carpeta> <style-system.json> <salida.wav>` |
+| `qa_final.py` | S-036 | control del video final: técnico del formato (tamaño sin rotación, fps, códecs, estéreo, faststart, duración), sonoridad y pico, primer cuadro, sincronía de las frases clave con la voz y legibilidad de cada texto del plan (B12-B13) | `...\.venv\Scripts\python.exe _sistema\herramientas\qa_final.py <final.mp4> <style-system.json> reel <salida.json> [--plan <plan.json> --cortes <cortes.json>]` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -98,6 +99,10 @@ numpy + soundfile. WAV 48 kHz 24 bits mono con pico en −3 dBFS, sin corriente 
 ## mezclar.py (S-035)
 
 numpy + soundfile + FFmpeg; usa el medidor y el limitador de `master_voz.py`. `efectos.json`: {`efectos`: [{`tipo` (archivo del kit sin `.wav`), `t` (s del montaje), `nivel_db`?}]}. Ganancia de cada efecto = sonoridad de la voz + `audio.sfx.niveles_db[tipo]` − sonoridad del efecto (máximo de ventanas de 400 ms, ponderación K propia: `ebur128` no mide sonidos de menos de 400 ms). Cada efecto entra en su muestra exacta (`adelay`); el que pasa el final se corta con fundido; limitador solo si el pico pasa `audio.voz.tp_max`. Escribe `<salida>.json` (cada efecto con su ganancia; voz y mezcla con integrado, LRA y pico).
+
+## qa_final.py (S-036)
+
+Biblioteca estándar + FFmpeg; usa `tecnico.py` y el medidor de `master_voz.py`. Escribe `<salida.json>` con un control por punto (`nombre`, `ok`, `medido`, `esperado`, `detalle`) y `ok` total; código 1 si algo falla (el JSON se escribe igual). Con `--plan` y `--cortes` (los dos): cada palabra de cada `FraseClave` tiene que decirse a ±0,15 s de su entrada (una palabra en pantalla que no se dice es error), y cada texto del plan tiene que estar en pantalla al menos palabras ÷ velocidad del hablante (palabras de `cortes.palabras` ÷ suma de sus duraciones): si se puede decir en voz alta en ese tiempo, se puede leer (v2 §40).
 
 ## eventos.py (S-003, S-004)
 
