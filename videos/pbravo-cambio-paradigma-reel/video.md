@@ -30,3 +30,11 @@
 - 46,5 s: agrega el objetivo del bloque ("El objetivo aquí es que entiendas inmediatamente qué cambió con la IA y cuál es tu nuevo rol…") y sigue con la línea 2.
 - Líneas 2-12 del guion: 56,9-131,8 s, en orden (`transcripcion/ubicacion-tramo.json`). Dice "La inteligencia artificial" donde el guion dice "la IA" (100,4 s) y agrega "Yo no lo soy" (116,5 s).
 - Una sola toma: sin repeticiones ni falsos arranques. 49 pausas de más de 0,3 s (34 s en total, la mayor 2,3 s). Hablado: ~80 s.
+
+## Visual (B03)
+
+- Un plano fijo de celular, vertical: Pablo de frente, plano medio corto (cara de ~605 px de alto, 31 % del cuadro), biblioteca detrás, techo claro y algo quemado arriba. Luz pareja, sin sombras duras.
+- Ojos a pantalla completa en y 769 (p10-p90: 737-805), x 483: un poco más abajo que lo que pide el perfil reel (y 560-760) y algo corridos a la izquierda (el centro del cuadro es 540). Para dejarlos en ~660 hay que subir la imagen ~110 px, con una escala mínima que no deje borde abajo.
+- Se mueve de costado (desviación de 57 px en x, 28 px en y): en los jump cuts al 120 % el centro de la escala tiene que estar en sus ojos de ese momento, no en el centro del cuadro.
+- Gestos con la mano derecha en varios momentos (entra y sale del cuadro): sirven para cortar.
+- Material de apoyo: la lámina `Slides PNG/2.png` es la del Bloque 1 ("El cambio de paradigma": ANTES tú → programador → software; AHORA tú, dueño del producto → Director Técnico IA → Programador IA → producto; "La IA no elimina la necesidad de dirección. La cambia."). Mejor rehacerla como gráfico del estilo (`DosColumnas` con `Flujo`, S-026) que mostrarla como captura 16:9. Las láminas 1 y 21 (portada "MÉTODO pBRAVO / De idea a producto con IA / TÚ DECIDES → LA IA CONSTRUYE") sirven para una tarjeta de título o el cierre. Las demás son de otros bloques.
