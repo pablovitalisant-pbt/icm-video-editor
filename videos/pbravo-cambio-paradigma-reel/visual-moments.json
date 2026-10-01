@@ -195,16 +195,35 @@
        {
         "componente": "MaquinaEscribir",
         "props": {
-         "texto": "EL CAMBIO DE PARADIGMA",
+         "texto": "EL CAMBIO DE",
          "familia": "titulos",
-         "tamano_px": 110,
+         "tamano_px": 130,
          "color": "texto_sobre_claro"
         },
         "caja": {
          "x": 65,
-         "y": 760,
+         "y": 700,
          "ancho": 950,
-         "alto": 400
+         "alto": 160
+        }
+       },
+       {
+        "componente": "MaquinaEscribir",
+        "desde": {
+         "palabra": "paradigma",
+         "desde_s": 6.0
+        },
+        "props": {
+         "texto": "PARADIGMA",
+         "familia": "titulos",
+         "tamano_px": 150,
+         "color": "texto_sobre_claro"
+        },
+        "caja": {
+         "x": 65,
+         "y": 870,
+         "ancho": 950,
+         "alto": 180
         }
        }
       ]
@@ -297,8 +316,8 @@
        "componente": "Lista",
        "props": {
         "x0": 40,
-        "y0": 260,
-        "tamano_px": 72,
+        "y0": 230,
+        "tamano_px": 64,
         "items": [
          {
           "texto": "Aprender a *programar*",
@@ -498,7 +517,7 @@
        {
         "componente": "DosColumnas",
         "props": {
-         "y0": 420,
+         "y0": 480,
          "izquierda": {
           "titulo": "ANTES",
           "titulo_aparece": {
@@ -628,8 +647,8 @@
      "props": {
       "tipo": "x",
       "x": 540,
-      "y": 1150,
-      "tamano_px": 320
+      "y": 1185,
+      "tamano_px": 240
      }
     }
    ],

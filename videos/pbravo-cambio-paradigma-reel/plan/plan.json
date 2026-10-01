@@ -337,8 +337,8 @@
           "hasta_s": 18.298,
           "props": {
             "x0": 40,
-            "y0": 260,
-            "tamano_px": 72,
+            "y0": 230,
+            "tamano_px": 64,
             "items": [
               {
                 "texto": "Aprender a *programar*",
@@ -485,17 +485,35 @@
             "desde_s": 6.378,
             "hasta_s": 7.778,
             "props": {
-              "texto": "EL CAMBIO DE PARADIGMA",
+              "texto": "EL CAMBIO DE",
               "familia": "titulos",
-              "tamano_px": 110,
+              "tamano_px": 130,
               "color": "texto_sobre_claro",
               "inicio_s": 6.378
             },
             "caja": {
               "x": 65,
-              "y": 760,
+              "y": 700,
               "ancho": 950,
-              "alto": 400
+              "alto": 160
+            }
+          },
+          {
+            "componente": "MaquinaEscribir",
+            "desde_s": 7.119,
+            "hasta_s": 7.778,
+            "props": {
+              "texto": "PARADIGMA",
+              "familia": "titulos",
+              "tamano_px": 150,
+              "color": "texto_sobre_claro",
+              "inicio_s": 7.119
+            },
+            "caja": {
+              "x": 65,
+              "y": 870,
+              "ancho": 950,
+              "alto": 180
             }
           }
         ],
@@ -602,7 +620,7 @@
             "desde_s": 34.603,
             "hasta_s": 41.884,
             "props": {
-              "y0": 420,
+              "y0": 480,
               "izquierda": {
                 "titulo": "ANTES",
                 "forma": "flujo",
@@ -692,8 +710,8 @@
       "props": {
         "tipo": "x",
         "x": 540,
-        "y": 1150,
-        "tamano_px": 320,
+        "y": 1185,
+        "tamano_px": 240,
         "inicio_s": 44.946
       }
     },
