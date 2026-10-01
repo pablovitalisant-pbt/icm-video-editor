@@ -11,7 +11,9 @@ Actualizado: 2026-10-01 · cuenta A
 - Candidato ronda 2: `render/candidato.mp4` (59,9 s, render 125 s), `qa_final.py` 76/76; después, a pedido de Pablo, x bajo el ANTES y check con campanita bajo el AHORA (el lienzo sigue hasta 43,8 s; render 123 s, QA 76/76); el corte no cambió (QA narrativo 8/8 de la ronda 1 sigue valiendo). Vista previa 720p mandada a Pablo.
 - B11 ronda 2 aprobada por Pablo (2026-10-01). B12 hecha y documentada: `final/FINAL.mp4` (copia exacta del candidato), `final/qa-final.json` 76/76, `final/REPORTE.md`. El piloto está ENTREGADO.
 - A-019: Google Stitch conectado a claude-deep para la carpeta del ICM (verificado: claude-deep corrió la conexión y usó las herramientas de Stitch solo).
-- A-018: el ICM lo ejecuta un solo agente, claude-deep. Siguiente acción: prueba de punta a punta con claude-deep solo (siguiente tramo del raw), mirando y anotando lo que falle; y decidir con Pablo la herramienta de diseño gratuita para las propuestas (B11 paso 5).
+- A-018: el ICM lo ejecuta un solo agente, claude-deep.
+- Auditoría de punta a punta (2026-10-01, Director): bloque A con una referencia local de 90 s (`referencias/referencia-prueba-nandu-d674161b`, estilo `estilos/prueba-e2e`) y bloque B con el raw del piloto bajo otro id (`videos/pbravo-prueba-e2e-reel`), corriendo los comandos de cada CONTEXT.md. B01-B10 reproducen el candidato del piloto idéntico en bytes; QA 76/76. Encontrado y arreglado: no había forma probada de correr lo largo en segundo plano (S-045, `_sistema\herramientas\fondo.ps1`, y todas las etapas la usan; claude-deep la usó bien solo); B08 transcribía un archivo de B09 (`corte-voz.json` → `corte.json`); FFmpeg, Chrome, `Invoke-WebRequest -OutFile` y `Copy-Item` no crean carpetas (A04, A05, A07, A08, B11, B12 y regla en CLAUDE.md); fontTools solo en el Python del entorno (A08); avisos de B01 solo en el JSON; idioma en `video.md` (B01→B02); comandos de PowerShell, no Bash (CLAUDE.md). Las carpetas de la prueba se borran con permiso de Pablo.
+- Siguiente acción: prueba de punta a punta con claude-deep solo (Bloque 2 del raw), mirando y anotando lo que falle.
 - Limpieza pendiente (borrar necesita permiso de Pablo): `_construccion/borradores/A08_CONTEXT.md`, `B05_CONTEXT.md`, `B06_CONTEXT.md`, `B07-B13_CONTEXT.md` (ya pasados a `etapas/`), `videos/pbravo-cambio-paradigma-reel/analisis/silencios-tramo.txt` y `_sistema/remotion/out/` (pruebas, fuera de git).
 
 ## Caso piloto (A-012)
@@ -101,6 +103,7 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-039 | `sfx_kit.py`: sonidos tomados de un archivo real (`sonidos/fuentes.json`) (B09) | verde | ver `git log` |
 | S-040 | Tratamiento "tarjetas": base (`logica/tarjetas.ts`), pesos desde los tokens, panel claro, rótulo de enlace (B11) | verde | ver `git log` |
 | S-044 | Tests de la fábrica con estilos fijos de prueba (`tests/estilos/`, `props_fijos`) | verde | ver `git log` |
+| S-045 | `fondo.ps1`: lanzar en segundo plano con log y `FIN`, y esperarlo (todas las etapas) | verde | ver `git log` |
 | S-041 | FraseClave en tarjetas y por golpes (B11) | verde | ver `git log` |
 | S-042 | Lista en tarjetas con número, ícono y acento que sigue a la voz (B11) | verde | ver `git log` |
 | S-043 | DosColumnas y Flujo en tarjetas, columna apagada; contorno de Marca (B11) | verde | ver `git log` |

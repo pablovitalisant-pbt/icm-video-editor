@@ -27,3 +27,4 @@ Sin parada de Pablo. El agente comprueba que cada oración del tramo está en el
 ## Medido
 
 - 2026-09-30, `pbravo-cambio-paradigma-reel`: 21 oraciones (94 s hablados en 114 s de tramo), 7 ideas; falta CTA y no hay cifras (PRUEBA).
+- 2026-10-01, prueba de punta a punta (auditoría): unidades.py da las mismas 21 oraciones que el piloto.

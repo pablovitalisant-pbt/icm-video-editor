@@ -30,3 +30,4 @@ Sin parada de Pablo.
 ## Medido
 
 - 2026-09-30, `pbravo-cambio-paradigma-reel`, 18-132 s: cara cada 0,5 s en 9,6 s, cara en las 228 muestras; hoja del tramo en 5,7 s; hoja de las 21 láminas con Pillow (FFmpeg con `%d.png` leyó solo la primera: usar Pillow).
+- 2026-10-01, prueba de punta a punta (auditoría): rostro.py 10 s, mismo resultado que el piloto; hoja del tramo, bien.

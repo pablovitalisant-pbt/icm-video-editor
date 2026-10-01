@@ -11,7 +11,7 @@ Un solo trabajo: saber qué función cumple cada tramo de la referencia, en qué
 
 ## Proceso
 
-Desde la raíz del ICM, en PowerShell. `R` = `referencias\<id>\analisis`. `PY` = `_sistema\herramientas\.venv\Scripts\python.exe`.
+Desde la raíz del ICM, en PowerShell. `R` = `referencias\<id>\analisis` y `PY` = `_sistema\herramientas\.venv\Scripts\python.exe` (marcadores: en cada comando va la ruta real).
 
 1. Leer la transcripción por segmentos: `(Get-Content R\reference-transcript.json -Raw | ConvertFrom-Json).segments | ForEach-Object { "[{0:N1}] {1}" -f $_.start, $_.text.Trim() }` (10 min ≈ 3.500 tokens).
 2. Dividir en secciones seguidas, sin huecos ni solapes, y darle a cada una su función. Vocabulario: HOOK, CONTEXTO, PROBLEMA, PRUEBA (autoridad, credenciales), PROMESA (qué se va a ver, loop abierto), PUNTO (punto numerado del desarrollo), HISTORIA, DEMOSTRACION (experimento, datos en pantalla), CONTRASTE, REVELACION (principio que lo explica todo), MATIZ (responde una objeción), DESAFIO, PASOS (acciones concretas), PAYOFF (remate), CTA, EXTRA. Solo las que existen: no se asume que un video las tiene todas. Los cortes entre secciones caen en el inicio de un segmento de la transcripción. Escribir `R\narrativa\secciones.json`: `[{"nombre", "funcion", "inicio_s", "fin_s"}]` (modelo: `referencias/alex-hormozi-21flGkcZO3A/analisis/narrativa/secciones.json`).
@@ -35,3 +35,4 @@ Sin parada de Pablo (A-008). Chequeo: las secciones cubren el video entero sin s
 - Densidad: arranque con un cambio cada 0,9-2,5 s y 4-11 palabras por plano (11 de los 15 efectos); desarrollo con un cambio cada 4-16 s y 15-60 palabras por plano; el CTA vuelve a ser denso (1,9 s). 62 % de los cambios caen dentro de una oración; 29 % en una palabra enfatizada (el 20 % de las palabras lo es).
 - 16 dispositivos de retención, uno cada 30-60 s.
 - Leer la transcripción de 10 min: ~3.500 tokens; narrativa.py: ~5 s.
+- 2026-10-01, prueba de punta a punta (auditoría), 90 s: narrativa.py 1 s (4 secciones). El modelo armar_narrativa.py copiado sin cambiar sus textos falla con `KeyError` (el diccionario de "qué hace" es del referente): es un modelo, se cambian los textos antes de correrlo.

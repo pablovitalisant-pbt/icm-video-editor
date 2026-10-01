@@ -27,3 +27,4 @@ Sin parada de Pablo (la verá en el render de B12).
 ## Medido
 
 - 2026-10-01, `pbravo-cambio-paradigma-reel`: `cortes.json` de 59,91 s en 8 tramos → 15 segmentos (7 cortes entre tramos y 7 de pausa, 3,36 s de silencio quitado; piso −68,3 dB, umbral −58,3 dB), al instante; un aviso de corte en habla continua (tramo 3, "hasta hace muy poco"). `visual-moments.json`: 11 momentos, 13 cortes de encuadre (1,08 ↔ 1,25 anclado abajo, 1,0 en los paneles), un zoom de énfasis, una transición de luz, 14 efectos.
+- 2026-10-01, prueba de punta a punta (auditoría): cortes.py da lo mismo que el piloto (59,91 s, 15 segmentos).

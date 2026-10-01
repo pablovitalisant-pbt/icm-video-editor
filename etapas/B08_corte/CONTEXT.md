@@ -8,10 +8,10 @@ Un solo trabajo: armar `corte.mp4` con los segmentos de `cortes.json` (orientaci
 
 ## Proceso
 
-Desde la raíz del ICM, en segundo plano (`Invoke-CimMethod Win32_Process Create`, RELEVO.md): ~64 s por minuto de reel con un raw de 4,4 GB.
+Desde la raíz del ICM. Los pasos 1 y 2 pueden pasar del tiempo máximo de una llamada: en segundo plano con `_sistema\herramientas\fondo.ps1` (`_sistema/herramientas/CONTEXT.md`; logs `videos\<id>\montaje\montar.log` y `videos\<id>\montaje\qa-narrativo.log`). ~64 s por minuto de reel con un raw de 4,4 GB.
 
 1. `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\montar.py "<raw>" videos\<id>\montaje\cortes.json videos\<id>\montaje\corte.mp4`. Sale con código 1 si video y audio no calzan (mirar `corte.mp4.json`).
-2. QA narrativo: escribir `videos\<id>\montaje\guion-corte.txt` con el `texto` de cada tramo de `script-lock.json` (uno por renglón); transcribir el corte (`_sistema\herramientas\.venv\Scripts\whisperx.exe` con los mismos parámetros de B02, salida en `videos\<id>\montaje\qa-narrativo`) y ubicar el texto: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\ubicar.py videos\<id>\montaje\qa-narrativo\corte-voz.json videos\<id>\montaje\guion-corte.txt videos\<id>\montaje\qa-narrativo\ubicacion.json`. Todas las líneas tienen que aparecer, en orden, con similitud ≥ 0,9; si una baja de eso, mirar sus palabras en la transcripción del corte (puede ser una palabra cortada o solo una variante de la transcripción).
+2. QA narrativo: escribir `videos\<id>\montaje\guion-corte.txt` con el `texto` de cada tramo de `script-lock.json` (uno por renglón); transcribir `videos\<id>\montaje\corte.mp4` (`_sistema\herramientas\.venv\Scripts\whisperx.exe` con los mismos parámetros de B02 y `--output_dir videos\<id>\montaje\qa-narrativo`: sale `corte.json`, con el nombre del video) y ubicar el texto: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\ubicar.py videos\<id>\montaje\qa-narrativo\corte.json videos\<id>\montaje\guion-corte.txt videos\<id>\montaje\qa-narrativo\ubicacion.json`. Todas las líneas tienen que aparecer, en orden, con similitud ≥ 0,9; si una baja de eso, mirar sus palabras en la transcripción del corte (puede ser una palabra cortada o solo una variante de la transcripción).
 
 ## Salidas
 
@@ -25,3 +25,4 @@ Sin parada de Pablo.
 ## Medido
 
 - 2026-10-01, `pbravo-cambio-paradigma-reel`: `corte.mp4` de 59,9 s (1.797 cuadros, 30 fps, 1080 × 1920) en ~53 s desde el raw de 4,4 GB. QA narrativo: 8/8 tramos ubicados en orden, similitud 0,909-1,0 (el 0,909 es "esperara" por "esperar a", variante de la transcripción); transcripción del corte ~35 s.
+- 2026-10-01, prueba de punta a punta (auditoría): montar.py con `_sistema\herramientas\fondo.ps1` en 64 s. El paso 2 nombraba `corte-voz.json` (el piloto transcribió `corte-voz.mp4`, que es de B09): corregido a transcribir `corte.mp4` → `corte.json`. WhisperX crea la carpeta de salida; transcripción del corte 33 s; 8/8 líneas con similitud 1,0.

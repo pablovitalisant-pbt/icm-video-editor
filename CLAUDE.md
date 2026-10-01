@@ -6,6 +6,11 @@ Edita videos profesionales, en formato Reel o largo (A-013), con un estilo del r
 
 Quién lo ejecuta: un solo agente, `claude-deep` (Claude Code + DeepSeek, en PowerShell en la PC de Pablo; A-018). Todo lo que piden las etapas se hace con sus herramientas: consola PowerShell o Bash, Read (también imágenes), WebSearch y WebFetch. Las paradas de Pablo son en la misma conversación: se le dice qué mirar y en qué ruta.
 
+Cómo se corren los comandos de las etapas (comprobado de punta a punta el 2026-10-01):
+- Son de PowerShell: con la herramienta PowerShell, no con Bash (en Bash se pierden las `\` de las rutas), desde la raíz del ICM salvo que la etapa diga otra carpeta. `<id>`, `<slug>`, `<raw>` y los marcadores como `R` se reemplazan por la ruta real en cada comando.
+- Lo que la etapa manda "en segundo plano" (puede pasar del tiempo máximo de una llamada): `_sistema\herramientas\fondo.ps1`, como dice `_sistema/herramientas/CONTEXT.md`.
+- FFmpeg, el Chrome sin pantalla, `Invoke-WebRequest -OutFile` y `Copy-Item` no crean carpetas: antes de escribir en una carpeta nueva, `New-Item -ItemType Directory -Force <carpeta>`. Las herramientas de Python del ICM crean las suyas.
+
 ## ¿A qué vienes?
 
 | Si vienes a... | Lee | 

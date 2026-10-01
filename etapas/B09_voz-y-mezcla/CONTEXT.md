@@ -11,7 +11,7 @@ Un solo trabajo: dejar la voz del corte en el objetivo del estilo y armar la pis
 
 1. Voz: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\master_voz.py videos\<id>\montaje\corte.mp4 videos\<id>\montaje\corte-voz.mp4 --lufs <audio.voz.lufs> --lra <audio.voz.lra_max> --lra_min <audio.voz.lra_min> --tp <audio.voz.tp_max>`. Tiene que decir que cumple; si no, mirar `corte-voz.mp4.json`.
 2. Mezcla: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py videos\<id>\montaje\corte-voz.mp4 videos\<id>\plan\efectos.json estilos\<slug>\sonidos estilos\<slug>\style-system.json videos\<id>\montaje\mezcla.wav`.
-3. Este estilo no lleva música (EDITING_STYLE §10). Un estilo con música necesita su paso aquí (slice nuevo).
+3. Música: si el estilo no la lleva (`audio.musica` en `null` en `style-system.json`; EDITING_STYLE §10), no hay paso. Un estilo con música necesita su paso aquí (slice nuevo).
 
 ## Salidas
 
@@ -25,3 +25,4 @@ Sin parada de Pablo. Oído: la revisión de B11 incluye escuchar las oclusivas (
 ## Medido
 
 - 2026-10-01, `pbravo-cambio-paradigma-reel`: voz −30,4 → −16,9 LUFS, LRA 2,8, −1,5 dBTP (+14,3 dB con limitador, ~5 s); mezcla con 14 efectos −16,8 LUFS, −2,3 dBTP, estéreo, ~2 s.
+- 2026-10-01, prueba de punta a punta (auditoría): mismos valores que el piloto (voz −16,9 LUFS, mezcla −16,8 LUFS) en 5 s + 2 s.

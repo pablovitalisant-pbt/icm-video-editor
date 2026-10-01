@@ -12,6 +12,8 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | PySceneDetect | 0.7.1 | cortes de plano (A04) | `_sistema\herramientas\.venv\Scripts\scenedetect.exe` |
 | OpenCV | 5.0.0 | medir cuadros: movimiento, encuadre (A04) | `import cv2` con el Python del entorno |
 | praat-parselmouth, soundfile | 0.4.7, 0.14.0 | medir la voz: tono, ritmo, pausas (A05) | `import parselmouth, soundfile` |
+| Pillow | 12.3.0 | hojas de miniaturas, medir píxeles y anchos de texto con las fuentes reales (A04, A07, A08, B03, B11) | `from PIL import Image, ImageFont` con el Python del entorno |
+| fontTools | 4.66.1 | fijar el ancho de una fuente variable (A08) | `_sistema\herramientas\.venv\Scripts\python.exe -m fontTools.varLib.instancer ...` (el `python` del sistema no la tiene) |
 | FFmpeg / ffprobe | 8.1.1 | medir, extraer, convertir | `ffmpeg`, `ffprobe` (ya estaban en el PC: `C:\ffmpeg\bin`) |
 | Node | 22.20.0 | runtime de JavaScript para yt-dlp; más adelante Remotion y HyperFrames | `node` (ya estaba en el PC) |
 | uv | 0.11.0 | crear el entorno e instalar paquetes | `uv` (ya estaba en el PC) |
@@ -28,6 +30,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `mezclar.py` | S-035 | la pista final: voz masterizada + efectos del kit en su segundo, con el nivel del estilo respecto de la voz; estéreo 48 kHz y verificación de sonoridad y pico (B11) | `...\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py <voz> <efectos.json> <kit_carpeta> <style-system.json> <salida.wav>` |
 | `qa_final.py` | S-036 | control del video final: técnico del formato (tamaño sin rotación, fps, códecs, estéreo, faststart, duración), sonoridad y pico, primer cuadro, sincronía de las frases clave con la voz y legibilidad de cada texto del plan (B12-B13) | `...\.venv\Scripts\python.exe _sistema\herramientas\qa_final.py <final.mp4> <style-system.json> reel <salida.json> [--plan <plan.json> --cortes <cortes.json>]` |
 | `armar_plan.py` | S-037 | de `visual-moments.json` (anclas a palabras dichas) al plan de la composición `Montaje`, la lista de efectos para `mezclar.py` y `EDIT_PLAN.md`, con los tiempos reales de `cortes.json` (B06-B07) | `...\.venv\Scripts\python.exe _sistema\herramientas\armar_plan.py <visual-moments.json> <cortes.json> <style-system.json> <carpeta_salida>` |
+| `fondo.ps1` | S-045 | lanzar en segundo plano un comando que puede pasar del tiempo máximo de una llamada a la consola, con toda su salida a un log que termina en `FIN <código> <s> s`, y esperarlo (todas las etapas que dicen "en segundo plano") | `pwsh -NoProfile -ExecutionPolicy Bypass -File _sistema\herramientas\fondo.ps1 -Log <ruta.log> -Comando '<comando>'` y `... -Log <ruta.log> -Esperar 100` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -112,6 +115,20 @@ Biblioteca estándar + FFmpeg; usa `tecnico.py` y el medidor de `master_voz.py`.
 Biblioteca estándar. Ancla = {`palabra`, `desde_s`?} → la palabra dicha más temprana con ese texto normalizado cuyo `montaje_inicio` ≥ `desde_s` − 0,2, más el `adelanto` (−0,1 s por defecto, nunca menos que 0). Las palabras de una `FraseClave` escrita como texto se buscan en orden y entran exactas (sin adelanto). `fundido: true` → `{fin_s: duración}`. Si algo no cierra (ancla no encontrada, `hasta` ≤ `desde`, capa fuera del video, momentos que se pisan), código 1 con todos los errores y no escribe nada. Forma de `visual-moments.json`: contrato S-037 y el modelo del piloto.
 - El resumen de `EDIT_PLAN.md` cuenta como cambios solo capas y paneles (falta sumar cortes de encuadre, renglones y pasos): la densidad se revisa a mano.
 
+## fondo.ps1 (S-045)
+
+Para todo comando que pueda pasar del tiempo máximo de una llamada a la consola (10 min en Claude Code, 2 min si no se le pide más; ~60 s en el puente de PowerShell de Cowork). Lo lanza desprendido de la consola (sigue aunque la llamada termine), con toda su salida (stdout y stderr) a un log, y vuelve enseguida. Se llama desde la carpeta donde tiene que correr el comando (la raíz del ICM, salvo que la etapa diga otra):
+
+```
+pwsh -NoProfile -ExecutionPolicy Bypass -File _sistema\herramientas\fondo.ps1 -Log <ruta.log> -Comando '<el comando de la etapa, tal cual>'
+pwsh -NoProfile -ExecutionPolicy Bypass -File _sistema\herramientas\fondo.ps1 -Log <ruta.log> -Esperar 100
+```
+
+- `-Comando` entre comillas simples; las comillas dobles de adentro (rutas con espacios) quedan como están; una comilla simple de adentro se escribe doble (`''`); si el programa va entre comillas, el comando empieza con `&`. Dentro de `-Comando` no sirven las variables de la consola (`$Y`, `$R`, `$raw`): el proceso desprendido no las conoce, van las rutas escritas. Varios comandos seguidos: separados con `;` (el `FIN` trae el código del último).
+- Lanzar imprime `EN MARCHA pid <pid> log <ruta>`. El log empieza con `INICIO <fecha> <comando>` (lanzar lo reescribe: un `FIN` viejo no se confunde) y termina con `FIN <código> <segundos> s`.
+- `-Esperar <s>` mira el log hasta `<s>` segundos, imprime sus últimas 5 líneas y sale con 0 (`FIN 0`), 1 (terminó con error: leer el log), 2 (`SIGUE`: volver a llamar) o 3 (`NO HAY LOG`: no se lanzó). `-Esperar 100` cabe en el tiempo por defecto de una llamada de Claude Code; desde el puente de Cowork, `-Esperar 50`.
+- La salida de Python, FFmpeg y Node queda en UTF-8 en el log (tildes y ñ bien).
+
 ## eventos.py (S-003, S-004)
 
 Biblioteca estándar + Pillow + FFmpeg; corre con el Python del entorno. Tests: `_sistema\herramientas\.venv\Scripts\python.exe -m unittest discover -s _sistema/herramientas/tests` (18 en total con tecnico.py).
@@ -184,3 +201,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30 (S-027/S-028): con el raw del piloto, `cortes.py` (8 tramos) al instante y `montar.py` de 60 s de reel en 64 s.
 - 2026-09-30 (S-030): `master_voz.py` sobre 59,5 s de corte: 4,4 s.
 - 2026-10-01 (S-035): `mezclar.py` con 59,5 s de voz y 6 efectos: al instante; mezcla −16,7 LUFS / −2,6 dBTP.
+- 2026-10-01 (S-045, prueba de punta a punta): `_sistema\herramientas\fondo.ps1` corrió WhisperX del raw entero (548 s), `montar.py` (64 s), la transcripción del corte (33 s) y el render de Montaje (149 s, con `Set-Location _sistema\remotion; npx ...` dentro de `-Comando`); claude-deep lo usó solo leyendo esta sección (lanzar + `-Esperar 100`, 72 s en total). Con `Invoke-Expression` el stderr de los programas se perdía; arreglado en la segunda vuelta del slice.

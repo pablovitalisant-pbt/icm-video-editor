@@ -24,3 +24,4 @@ Sin parada de Pablo.
 ## Medido
 
 - 2026-10-01, `pbravo-cambio-paradigma-reel`: 11 momentos → 11 capas, 2 paneles, 14 efectos, en menos de un segundo.
+- 2026-10-01, prueba de punta a punta (auditoría): con el `visual-moments.json` del piloto, el mismo plan (11 capas, 2 paneles, 15 efectos; archivos del mismo tamaño).
