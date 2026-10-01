@@ -2,6 +2,7 @@ import {Composition} from 'remotion';
 import demoComposicion from '../props/demo-composicion.json';
 import demoContador from '../props/demo-contador.json';
 import demoFrase from '../props/demo-frase.json';
+import demoFuncionales from '../props/demo-funcionales.json';
 import demoGraficos from '../props/demo-graficos.json';
 import demoPersona from '../props/demo-persona.json';
 import demoTransiciones from '../props/demo-transiciones.json';
@@ -9,6 +10,7 @@ import prueba from '../props/prueba.json';
 import {DemoComposicion, type PropsComposicion} from './composiciones/DemoComposicion';
 import {DemoContador, type PropsContador} from './composiciones/DemoContador';
 import {DemoFrase, type PropsFraseClave} from './composiciones/DemoFrase';
+import {DemoFuncionales, type PropsFuncionales} from './composiciones/DemoFuncionales';
 import {DemoGraficos, type PropsGraficos} from './composiciones/DemoGraficos';
 import {DemoPersona, type PropsPersona} from './composiciones/DemoPersona';
 import {Prueba, type PropsPrueba} from './composiciones/Prueba';
@@ -18,6 +20,7 @@ const PROPS = prueba as PropsPrueba;
 const PROPS_FRASE = demoFrase as unknown as PropsFraseClave;
 const PROPS_CONTADOR = demoContador as unknown as PropsContador;
 const PROPS_GRAFICOS = demoGraficos as unknown as PropsGraficos;
+const PROPS_FUNCIONALES = demoFuncionales as unknown as PropsFuncionales;
 const PROPS_COMPOSICION = demoComposicion as unknown as PropsComposicion;
 const PROPS_TRANSICIONES = demoTransiciones as unknown as PropsTransiciones;
 const PROPS_PERSONA = demoPersona as unknown as PropsPersona;
@@ -62,6 +65,15 @@ export const RemotionRoot = () => {
         width={reel.ancho}
         height={reel.alto}
         defaultProps={PROPS_GRAFICOS}
+      />
+      <Composition
+        id="DemoFuncionales"
+        component={DemoFuncionales}
+        durationInFrames={150}
+        fps={reel.fps}
+        width={reel.ancho}
+        height={reel.alto}
+        defaultProps={PROPS_FUNCIONALES}
       />
       <Composition
         id="DemoComposicion"

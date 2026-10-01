@@ -50,3 +50,10 @@ Archivos en `src/componentes/persona/`. Demo: `DemoPersona` (`props/demo-persona
 
 - `Encuadre` — props `cortes` [{`desde_s`, `escala`}], `origen_y` (fracción del alto donde se ancla la escala; por defecto 0,35, los ojos en reel). En cada `desde_s` la escala cambia seca (jump cut). Antes del primer corte, escala 1. Una escala fuera de `animacion.jump_cut.escala_min`-`escala_max` hace FALLAR el render con un mensaje. Con `origen_y` 1 (anclado abajo) y escala > 1 sirve también para subir a la persona en el cuadro (encuadre base).
 - `ZoomEnfasis` — props `inicio_s`, `origen_y`. Escala 1 → `animacion.zoom_enfasis.escala_final` en `zoom_enfasis.s` con freno, y se queda. Dentro de `Encuadre`, las escalas se multiplican. Como máximo uno por reel.
+
+## Marca y Lista (S-016)
+
+Archivos en `src/componentes/graficos/`. Demo: `DemoFuncionales` (`props/demo-funcionales.json`). Tests: `tests/test_funcionales.py`.
+
+- `Marca` — props `tipo` ("x" | "check" | "flecha_arriba" | "flecha_abajo"), `x`, `y` (centro), `tamano_px` (por defecto 160), `inicio_s`. SVG de trazo (0,12 × tamaño, puntas redondeadas): "x" y "flecha_abajo" en `negativo`, "check" y "flecha_arriba" en `positivo`. Entra con `Pop`. Para tachar, `tamano_px` ≈ el ancho de lo que tacha.
+- `Lista` — props `items` [{`texto`, `aparece_s`}], `x0`, `y0`, `ancho` (950), `tamano_px` (56), `interlineado` (1,5). Viñeta cuadrada `acento_principal` + texto `texto` 400 blanco; `*palabra*` sale en `acento_principal` 700. Cada renglón entra en su `aparece_s` (opacidad y 20 px hacia arriba, `escalonado.item_s`) y se queda; un texto largo salta de línea con sangría.
