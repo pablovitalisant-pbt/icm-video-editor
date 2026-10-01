@@ -17,19 +17,29 @@ export type PropsTarjetaTitulo = {
 };
 
 // ponytail: los tokens que este componente usa, declarados aca (mismo criterio que Contador/Lienzo).
-type Tokens = {zona_segura: {y0: number}};
+type Tokens = {
+  zona_segura: {x0: number; x1: number};
+  tarjeta: {
+    centro_y: number;
+    foto_px: number;
+    borde_px: number;
+    titulo_px: number;
+    subtitulo_px: number;
+    separacion_px: number;
+  };
+};
 type TokensAnim = {salida_frase: {cuadros: number; desenfoque_px: number}};
 
-// ponytail: el style-system todavia no tiene un bloque `tarjeta` (el contrato de S-014 no
-// lo autoriza); estos numeros son los del contrato (EDITING_STYLE.md §6) y se mudan a los
-// tokens cuando el estilo los declare (S-018).
-const FOTO_PX = 220;
-const BORDE_PX = 6;
-const TITULO_PX = 96;
-const SUBTITULO_PX = 44;
-const SEPARACION_PX = 24;
+/** Piso del achique cuando los textos no entran en la zona segura. */
+const PISO_TEXTO = 0.7;
 
-/** Tarjeta de titulo (EDITING_STYLE.md §6): foto en circulo, titulo grande y subtitulo chico. */
+const medir = (texto: string, familia: string, peso: number, tamano: number): number => {
+  const ctx = document.createElement('canvas').getContext('2d')!;
+  ctx.font = `${peso} ${tamano}px ${familia}`;
+  return ctx.measureText(texto).width;
+};
+
+/** Tarjeta de titulo (EDITING_STYLE.md §6): foto a la izquierda, titulo y subtitulo a la derecha. */
 export const TarjetaTitulo = ({
   estilo,
   formato,
@@ -43,6 +53,7 @@ export const TarjetaTitulo = ({
   const {fps} = useVideoConfig();
   const tokens = estilo.formatos[formato] as unknown as Tokens;
   const anim = estilo.animacion as unknown as TokensAnim;
+  const t = tokens.tarjeta;
 
   const salidaFrame = salida_s * fps;
   const visible = interpolate(frame, [salidaFrame, salidaFrame + anim.salida_frase.cuadros], [1, 0], {
@@ -50,14 +61,23 @@ export const TarjetaTitulo = ({
     extrapolateRight: 'clamp',
   });
 
+  // Riesgo: textos largos. Si el grupo no entra en la zona segura, se achican los textos (piso 70 %).
+  const ancho_textos = Math.max(
+    medir(titulo.toUpperCase(), estilo.tipografias.titulos.familia, 700, t.titulo_px),
+    subtitulo ? medir(subtitulo.toUpperCase(), estilo.tipografias.texto.familia, 400, t.subtitulo_px) : 0
+  );
+  const disponible =
+    tokens.zona_segura.x1 - tokens.zona_segura.x0 - (foto ? t.foto_px + t.separacion_px : 0);
+  const factor = ancho_textos > disponible ? Math.max(PISO_TEXTO, disponible / ancho_textos) : 1;
+
   return (
-    // En reel va arriba al centro (zona segura, §16).
     <div
       style={{
         position: 'absolute',
         left: 0,
-        top: tokens.zona_segura.y0,
+        top: t.centro_y,
         width: '100%',
+        transform: 'translateY(-50%)',
         textAlign: 'center',
         opacity: visible,
         filter: visible < 1 ? `blur(${(1 - visible) * anim.salida_frase.desenfoque_px}px)` : undefined,
@@ -67,48 +87,61 @@ export const TarjetaTitulo = ({
         estilo={estilo}
         inicio_s={inicio_s}
         hijos={
-          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-          {foto ? (
+          <div style={{display: 'inline-flex', flexDirection: 'row', alignItems: 'center'}}>
+            {foto ? (
+              <div
+                style={{
+                  width: t.foto_px,
+                  height: t.foto_px,
+                  boxSizing: 'border-box',
+                  border: `${t.borde_px}px solid ${estilo.colores.acento_principal}`,
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  flexShrink: 0,
+                }}
+              >
+                <Img
+                  src={staticFile(foto)}
+                  style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}}
+                />
+              </div>
+            ) : null}
             <div
               style={{
-                width: FOTO_PX,
-                height: FOTO_PX,
-                boxSizing: 'border-box',
-                border: `${BORDE_PX}px solid ${estilo.colores.acento_principal}`,
-                borderRadius: '50%',
-                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: foto ? 'flex-start' : 'center',
+                textAlign: foto ? 'left' : 'center',
+                marginLeft: foto ? t.separacion_px : 0,
               }}
             >
-              <Img src={staticFile(foto)} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
+              <div
+                style={{
+                  fontFamily: estilo.tipografias.titulos.familia,
+                  fontWeight: 700,
+                  fontSize: t.titulo_px * factor,
+                  lineHeight: 1,
+                  color: estilo.colores.texto_sobre_oscuro,
+                  textTransform: 'uppercase',
+                }}
+              >
+                {titulo}
+              </div>
+              {subtitulo ? (
+                <div
+                  style={{
+                    marginTop: t.separacion_px,
+                    fontFamily: estilo.tipografias.texto.familia,
+                    fontWeight: 400,
+                    fontSize: t.subtitulo_px * factor,
+                    lineHeight: 1,
+                    color: estilo.colores.acento_secundario,
+                  }}
+                >
+                  {subtitulo}
+                </div>
+              ) : null}
             </div>
-          ) : null}
-          <div
-            style={{
-              marginTop: SEPARACION_PX,
-              fontFamily: estilo.tipografias.titulos.familia,
-              fontWeight: 700,
-              fontSize: TITULO_PX,
-              lineHeight: 1,
-              color: estilo.colores.texto_sobre_oscuro,
-              textTransform: 'uppercase',
-            }}
-          >
-            {titulo}
-          </div>
-          {subtitulo ? (
-            <div
-              style={{
-                marginTop: SEPARACION_PX,
-                fontFamily: estilo.tipografias.texto.familia,
-                fontWeight: 400,
-                fontSize: SUBTITULO_PX,
-                lineHeight: 1,
-                color: estilo.colores.acento_secundario,
-              }}
-            >
-              {subtitulo}
-            </div>
-          ) : null}
           </div>
         }
       />

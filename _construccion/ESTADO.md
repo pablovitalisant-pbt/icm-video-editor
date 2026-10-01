@@ -79,7 +79,8 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-016 | Marca y Lista (A08) | verde | ver `git log` |
 | S-026 | Flujo y DosColumnas (A08) | verde | ver `git log` |
 | S-017 | Fuentes como archivos del estilo (A08) | verde | ver `git log` |
-| S-018 | Ajustes de DisenoPanel, TarjetaTitulo y RotuloEnlace (A08) | en curso | — |
+| S-018 | Ajustes de DisenoPanel, TarjetaTitulo y RotuloEnlace (A08) | verde (fondo del panel en S-023) | ver `git log` |
+| S-023 | Ajustes de Contador, MaquinaEscribir, Brillo, EntradaDesenfoque, fuentes y DisenoPanel (A08) | en curso | — |
 | S-025 | `unidades.py`: el tramo en oraciones con sus tiempos (B04) | verde | ver `git log` |
 | S-027 | `cortes.py`: lista de cortes con el audio real y tiempos raw → montaje (B08) | verde | ver `git log` |
 | S-028 | `montar.py`: el corte del raw según la lista de cortes (B08) | verde | ver `git log` |

@@ -1,10 +1,11 @@
-"""Tests de S-014: DisenoPanel, RotuloEnlace y TarjetaTitulo (A08).
+"""Tests de S-018: DisenoPanel, TarjetaTitulo y RotuloEnlace (A08).
 
 Todo es visual: `npx remotion still` sobre la composicion `DemoComposicion` + Pillow.
 Los archivos de marca (logo, foto) se sirven con `--public-dir ../../estilos/servicios-digitales-pbt/marca`
 (corriendo desde `_sistema/remotion`), asi `staticFile` los encuentra sin copiar nada.
 """
 
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -15,6 +16,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 PROPS = "props/demo-composicion.json"
 PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
 SALIDA = RAIZ / "out"
+COMPONENTES = RAIZ / "src" / "componentes"
 
 # Del style-system.json de servicios-digitales-pbt (A07/A-016).
 FONDO_OSCURO = "#111111"
@@ -22,28 +24,23 @@ ACENTO_PRINCIPAL = "#F26522"
 ACENTO_SECUNDARIO = "#E1BFB3"
 TEXTO_SOBRE_OSCURO = "#FFFFFF"
 
-# Reparto de la demo (1080 x 1920, 30 fps): 0-1 s persona a pantalla completa;
-# desde 1 s el panel ocupa y 270-960 y la persona y 960-1920, centrada en x
-# (escala 0,5 de una fuente de 1080 x 1920 -> x 270-810).
-CENTRO_X = 540
-Y_PANEL = 300
-Y_PERSONA = 1500
+# Composicion: 1080 x 1920, 30 fps.
+CUADRO_PERSONA = 15        # 0,5 s: persona a pantalla completa, sin desplazar.
+CUADRO_PANEL = 45          # 1,5 s: panel arriba, persona bajada (ojos en 1125).
+CUADRO_TARJETA = 115       # 3,83 s: tarjeta asentada.
+CUADRO_ROTULO_ANTES = 100  # 3,33 s: todavia sin rotulo.
+CUADRO_ROTULO_FIN = 130    # 4,33 s: rotulo completo con logo.
 
-# Rotulo de enlace: centro_y 1150, caja de 44 px de texto + 22 de relleno vertical.
-BANDA_ROTULO = (0, 1050, 1080, 1250)
-Y_ROTULO = 1150
+# Cuadrado blanco de los "ojos" de la persona sustituta: 100 px en x 540.
+LADO_OJOS = 100
+OJOS_SIN_PANEL = 660
+OJOS_CON_PANEL = 1125
 
-# Tarjeta de titulo en reel: arriba al centro, dentro de y 270-600 (el anillo de la foto).
 BANDA_TARJETA = (0, 270, 1080, 600)
-
-# Cuadros: 15 = 0,5 s (persona entera); 45 = 1,5 s (panel arriba, persona abajo);
-# 115 = 3,83 s (tarjeta de titulo ya asentada); 122 = 4,07 s (rotulo al ~22 % de
-# su entrada de 0,3 s desde 4 s) y 130 = 4,33 s (rotulo completo).
-CUADRO_PERSONA = 15
-CUADRO_PANEL = 45
-CUADRO_TARJETA = 115
-CUADRO_ROTULO_MITAD = 122
-CUADRO_ROTULO_FIN = 130
+BANDA_ROTULO = (0, 950, 1080, 1120)
+# Con el panel puesto el cuadrado de los ojos cae dentro de la banda del rotulo;
+# se enmascara para medir solo el logo (es persona, no rotulo).
+OJOS_EN_BANDA = (480, 120, 600, 170)  # coords locales de BANDA_ROTULO
 
 
 def rgb(hexadecimal):
@@ -101,65 +98,76 @@ class TestComposicion(unittest.TestCase):
     def setUpClass(cls):
         SALIDA.mkdir(exist_ok=True)
 
-    def test_1_la_persona_cubre_la_pantalla_antes_del_panel(self):
-        im = still("comp-15.png", CUADRO_PERSONA)
-        self.assertEqual(im.size, (1080, 1920))
-        self.assertTrue(
-            cerca(im, (CENTRO_X, Y_PANEL), rgb(ACENTO_SECUNDARIO), 12),
-            "el cuadro 15 (0,5 s) no es persona a pantalla completa: %s" % (im.getpixel((CENTRO_X, Y_PANEL)),),
-        )
-
-    def test_2_desde_el_panel_arriba_y_la_persona_abajo(self):
+    def test_1_con_panel_los_ojos_caen_en_el_centro_de_cara_y(self):
         im = still("comp-45.png", CUADRO_PANEL)
-        self.assertFalse(
-            cerca(im, (CENTRO_X, Y_PANEL), rgb(ACENTO_SECUNDARIO), 12),
-            "el cuadro 45 (1,5 s) sigue mostrando la persona arriba: %s" % (im.getpixel((CENTRO_X, Y_PANEL)),),
-        )
-        self.assertTrue(
-            cerca(im, (CENTRO_X, Y_PERSONA), rgb(ACENTO_SECUNDARIO), 12),
-            "el cuadro 45 no muestra la persona abajo: %s" % (im.getpixel((CENTRO_X, Y_PERSONA)),),
-        )
+        self.assertEqual(im.size, (1080, 1920))
 
-    def test_3_el_rotulo_completo_es_una_caja_de_acento_con_texto_blanco(self):
-        im = still("comp-130.png", CUADRO_ROTULO_FIN)
-        banda = im.crop(BANDA_ROTULO)
-        caja_acento = caja(banda, rgb(ACENTO_PRINCIPAL), 12)
-        self.assertIsNotNone(caja_acento, "el cuadro 130 no tiene rotulo (acento_principal)")
-        x0, y0, x1, y1 = caja_acento
-        self.assertGreaterEqual(x0, 65, "el rotulo se sale de la zona segura por la izquierda: %s" % x0)
-        self.assertLessEqual(x1, 1015, "el rotulo se sale de la zona segura por la derecha: %s" % x1)
-        self.assertLess(
-            abs((BANDA_ROTULO[1] + (y0 + y1) / 2) - Y_ROTULO),
-            60,
-            "el rotulo no esta centrado en y %d: %s" % (Y_ROTULO, caja_acento),
-        )
+        region = im.crop((300, 1000, 780, 1300))
+        ojos = caja(region, rgb(TEXTO_SOBRE_OSCURO), 30)
+        self.assertIsNotNone(ojos, "el cuadro 45 no muestra el cuadrado de los ojos")
+        x0, y0, x1, y1 = ojos
+        self.assertLess(abs(y0 + 1000 + (y1 - y0) / 2 - OJOS_CON_PANEL), 6, "ojos fuera de 1125: %s" % (ojos,))
+        self.assertLess(abs((x1 - x0) - LADO_OJOS), 3, "los ojos no miden 100 px de ancho: %s" % (x1 - x0,))
+        self.assertLess(abs((y1 - y0) - LADO_OJOS), 3, "los ojos no miden 100 px de alto: %s" % (y1 - y0,))
 
-        texto = im.crop((x0, BANDA_ROTULO[1] + y0, x1, BANDA_ROTULO[1] + y1))
-        self.assertGreater(cuenta(texto, rgb(TEXTO_SOBRE_OSCURO), 40), 0, "el rotulo no tiene texto blanco adentro")
+        for x in (100, 980):
+            self.assertTrue(
+                cerca(im, (x, 1500), rgb(ACENTO_SECUNDARIO), 12),
+                "la persona no cubre el ancho en x %d: %s" % (x, im.getpixel((x, 1500))),
+            )
 
-    def test_4_el_rotulo_crece_de_izquierda_a_derecha(self):
-        im = still("comp-122.png", CUADRO_ROTULO_MITAD)
-        c122 = caja(im.crop(BANDA_ROTULO), rgb(ACENTO_PRINCIPAL), 12)
-        self.assertIsNotNone(c122, "el cuadro 122 no tiene rotulo todavia")
-        c130 = caja(still("comp-130.png", CUADRO_ROTULO_FIN).crop(BANDA_ROTULO), rgb(ACENTO_PRINCIPAL), 12)
+    def test_2_antes_del_panel_los_ojos_estan_arriba(self):
+        im = still("comp-15.png", CUADRO_PERSONA)
+        region = im.crop((300, 400, 780, 900))
+        ojos = caja(region, rgb(TEXTO_SOBRE_OSCURO), 30)
+        self.assertIsNotNone(ojos, "el cuadro 15 no muestra el cuadrado de los ojos")
+        x0, y0, x1, y1 = ojos
+        self.assertLess(abs(y0 + 400 + (y1 - y0) / 2 - OJOS_SIN_PANEL), 4, "ojos fuera de 660: %s" % (ojos,))
 
-        ancho122, ancho130 = c122[2] - c122[0], c130[2] - c130[0]
-        self.assertLess(ancho122, ancho130, "el rotulo no crece: %s vs %s" % (ancho122, ancho130))
-        self.assertLessEqual(
-            abs(c122[0] - c130[0]), 4, "el rotulo se corre al crecer: %s vs %s" % (c122[0], c130[0])
-        )
-
-    def test_5_la_tarjeta_tiene_el_anillo_de_la_foto(self):
+    def test_3_la_tarjeta_pone_el_titulo_a_la_derecha_del_anillo_y_no_baja_de_560(self):
         im = still("comp-115.png", CUADRO_TARJETA)
         banda = im.crop(BANDA_TARJETA)
+
         anillo = caja(banda, rgb(ACENTO_PRINCIPAL), 12)
         self.assertIsNotNone(anillo, "el cuadro 115 no tiene el anillo de la foto (acento_principal)")
-        x0, y0, x1, y1 = anillo
-        self.assertLessEqual(y1, BANDA_TARJETA[3] - BANDA_TARJETA[1], "el anillo se sale de y 270-600: %s" % (anillo,))
 
-        area = (x1 - x0) * (y1 - y0)
-        pintados = cuenta(banda, rgb(ACENTO_PRINCIPAL), 12)
-        self.assertLess(pintados, 0.3 * area, "no es un anillo sino una mancha llena: %s de %s" % (pintados, area))
+        # El titulo, a la derecha del anillo.
+        titulo = caja(banda.crop((anillo[2], 0, banda.width, banda.height)), rgb(TEXTO_SOBRE_OSCURO), 40)
+        self.assertIsNotNone(titulo, "no hay titulo blanco a la derecha del anillo")
+
+        centro_anillo = (anillo[1] + anillo[3]) / 2
+        centro_titulo = titulo[1] + (titulo[3] - titulo[1]) / 2
+        self.assertLess(abs(centro_anillo - centro_titulo), 60, "anillo y titulo no estan a la misma altura")
+
+        # Nada de la tarjeta por debajo de y 560 (270 + 290).
+        self.assertLessEqual(max(anillo[3], titulo[3]), 560 - BANDA_TARJETA[1], "la tarjeta baja de y 560")
+
+    def test_4_el_logo_entra_con_el_rotulo(self):
+        antes = still("comp-100.png", CUADRO_ROTULO_ANTES).crop(BANDA_ROTULO)
+        antes.paste(rgb(FONDO_OSCURO), OJOS_EN_BANDA)
+        self.assertEqual(
+            cuenta(antes, rgb(TEXTO_SOBRE_OSCURO), 30), 0, "el cuadro 100 ya muestra el logo"
+        )
+
+        fin = still("comp-130.png", CUADRO_ROTULO_FIN).crop(BANDA_ROTULO)
+        fin.paste(rgb(FONDO_OSCURO), OJOS_EN_BANDA)
+        self.assertGreater(cuenta(fin, rgb(TEXTO_SOBRE_OSCURO), 30), 0, "el cuadro 130 no muestra el logo")
+
+    def test_5_ningun_tamano_en_px_escrito_en_los_componentes(self):
+        permitidos = {"0", "1", "2", "50", "100"}
+        propiedades = (
+            "fontSize|width|height|borderRadius|marginTop|marginBottom|marginLeft|marginRight|"
+            "padding|paddingTop|paddingBottom|paddingLeft|paddingRight|gap|top|left|right|bottom"
+        )
+        en_propiedad = re.compile(r"(?:%s)\s*:\s*[\"'`]?(-?\d+(?:\.\d+)?)" % propiedades)
+        suelto = re.compile(r"(?<![\w$])(\d+(?:\.\d+)?)px")
+        constante = re.compile(r"_PX\s*=\s*(-?\d+(?:\.\d+)?)")
+
+        for nombre in ("DisenoPanel.tsx", "TarjetaTitulo.tsx", "RotuloEnlace.tsx"):
+            texto = (COMPONENTES / nombre).read_text(encoding="utf-8")
+            for numero in en_propiedad.findall(texto) + suelto.findall(texto) + constante.findall(texto):
+                if numero.lstrip("-") not in permitidos:
+                    self.fail("%s tiene un tamano en px escrito: %s" % (nombre, numero))
 
 
 if __name__ == "__main__":

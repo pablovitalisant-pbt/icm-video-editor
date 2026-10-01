@@ -7,40 +7,45 @@ export type PropsDisenoPanel = {
   formato: 'reel';
   /** Segundo en que el panel reemplaza a la persona a pantalla completa (corte seco, §8). */
   inicio_s: number;
-  /** Capa de video de la persona; el nodo se dibuja a tamano de pantalla completa. */
+  /** Capa de video de la persona; se dibuja a tamano de pantalla completa y se baja. */
   persona: ReactNode;
   /** Contenido del panel, con sus propias animaciones (ej. un Escalonado de S-013). */
   panel: ReactNode;
+  /** Altura de los ojos en la capa de la persona (la mide el bloque B en el raw). */
+  persona_ojos_y?: number;
 };
 
 // ponytail: los tokens que este componente usa, declarados aca (mismo criterio que Contador/Lienzo).
-type Tokens = {panel: {y: number[]; margen_x: number}};
+type Tokens = {
+  panel: {y: number[]; margen_x: number; cara_y: number[]};
+  persona: {ojos_y: number[]};
+};
 
 /** Persona + panel del estilo (EDITING_STYLE.md §12, perfil reel): el panel va arriba y la persona debajo. */
-export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel}: PropsDisenoPanel) => {
+export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel, persona_ojos_y}: PropsDisenoPanel) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
-  const tokens = (estilo.formatos[formato] as unknown as Tokens).panel;
-  const [y0, y1] = tokens.y;
+  const tokens = estilo.formatos[formato] as unknown as Tokens;
+  const [y0, y1] = tokens.panel.y;
   const conPanel = frame >= inicio_s * fps;
 
-  // La persona es un marco a pantalla completa; con panel se escala para llenar y1-alto
-  // sin deformar (centrada en x, recortando a los lados) y se ancla arriba.
-  const marco = conPanel ? {top: y1, height: height - y1} : {top: 0, height};
-  const escala = conPanel ? `scale(${(height - y1) / height})` : 'none';
+  // La persona no se achica: se baja entera para que sus ojos caigan en el medio de `cara_y`.
+  // Lo que queda debajo del cuadro se recorta con el `overflow` del marco.
+  const ojos_y = persona_ojos_y ?? (tokens.persona.ojos_y[0] + tokens.persona.ojos_y[1]) / 2;
+  const desplazamiento = conPanel ? (tokens.panel.cara_y[0] + tokens.panel.cara_y[1]) / 2 - ojos_y : 0;
 
   return (
     <AbsoluteFill style={{backgroundColor: estilo.colores.fondo_oscuro}}>
-      <div style={{position: 'absolute', left: 0, width, overflow: 'hidden', ...marco}}>
-        <div style={{width, height, transform: escala, transformOrigin: 'center top'}}>{persona}</div>
+      <div style={{position: 'absolute', left: 0, top: 0, width, height, overflow: 'hidden'}}>
+        <div style={{width, height, transform: `translateY(${desplazamiento}px)`}}>{persona}</div>
       </div>
       {conPanel ? (
         <div
           style={{
             position: 'absolute',
-            left: tokens.margen_x,
+            left: tokens.panel.margen_x,
             top: y0,
-            width: width - 2 * tokens.margen_x,
+            width: width - 2 * tokens.panel.margen_x,
             height: y1 - y0,
             backgroundColor: estilo.colores.fondo_oscuro,
           }}

@@ -29,8 +29,22 @@ export const DemoComposicion = ({estilo, formato}: PropsComposicion) => {
         estilo={estilo}
         formato={formato}
         inicio_s={1}
-        // Sustituto de la capa de video: un rectangulo de color a tamano de pantalla.
-        persona={<div style={{width: '100%', height: '100%', backgroundColor: estilo.colores.acento_secundario}} />}
+        // Sustituto de la capa de video: un rectangulo de color a tamano de pantalla, con un
+        // cuadrado blanco de 100 px en x 540, y 660 que hace de ojos para medir el desplazamiento.
+        persona={
+          <div style={{position: 'relative', width: '100%', height: '100%', backgroundColor: estilo.colores.acento_secundario}}>
+            <div
+              style={{
+                position: 'absolute',
+                left: 490,
+                top: 610,
+                width: 100,
+                height: 100,
+                backgroundColor: estilo.colores.texto_sobre_oscuro,
+              }}
+            />
+          </div>
+        }
         panel={
           // El panel (y la persona) quedan; los renglones viven 1-3 s, que es el lugar
           // que despues ocupa la tarjeta de titulo.

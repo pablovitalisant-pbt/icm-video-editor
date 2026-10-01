@@ -1,5 +1,6 @@
 import {Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {type Estilo} from '../estilo';
+import {Pop} from './graficos/Pop';
 
 export type PropsRotuloEnlace = {
   estilo: Estilo;
@@ -17,7 +18,15 @@ export type PropsRotuloEnlace = {
 
 // ponytail: los tokens que este componente usa, declarados aca (mismo criterio que Contador/Lienzo).
 type Tokens = {
-  rotulo_enlace: {texto_px: number; relleno_px: number[]; radio_px: number; espaciado_em: number; centro_y: number};
+  rotulo_enlace: {
+    texto_px: number;
+    relleno_px: number[];
+    radio_px: number;
+    espaciado_em: number;
+    centro_y: number;
+    logo_ancho_px: number;
+    logo_separacion_px: number;
+  };
   zona_segura: {x0: number; x1: number};
 };
 
@@ -25,8 +34,6 @@ type TokensAnim = {salida_frase: {cuadros: number; desenfoque_px: number}};
 
 /** Cuanto tarda la caja en crecer de izquierda a derecha (EDITING_STYLE.md §6). */
 const ENTRADA_S = 0.3;
-const ANCHO_LOGO_PX = 360;
-const SEPARACION_LOGO_PX = 24;
 
 const medir = (texto: string, familia: string, peso: number, tamano: number): number => {
   const ctx = document.createElement('canvas').getContext('2d')!;
@@ -84,32 +91,45 @@ export const RotuloEnlace = ({
         filter: seVe < 1 ? `blur(${(1 - seVe) * anim.salida_frase.desenfoque_px}px)` : undefined,
       }}
     >
-      <div style={{position: 'relative', display: 'inline-block', width: ancho(texto_px) + 2 * rotulo.relleno_px[1]}}>
-        {con_logo && logo ? (
-          <Img
-            src={staticFile(logo)}
-            style={{position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: SEPARACION_LOGO_PX, width: ANCHO_LOGO_PX}}
-          />
-        ) : null}
-        <div
-          style={{
-            clipPath: `inset(0 ${(1 - descubre) * 100}% 0 0)`,
-            backgroundColor: estilo.colores.acento_principal,
-            borderRadius: rotulo.radio_px,
-            padding: `${rotulo.relleno_px[0]}px ${rotulo.relleno_px[1]}px`,
-            fontFamily: familia,
-            fontWeight: 700,
-            fontSize: texto_px,
-            lineHeight: 1,
-            letterSpacing: `${rotulo.espaciado_em}em`,
-            color: estilo.colores.texto_sobre_oscuro,
-            textTransform: 'uppercase',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {visible}
-        </div>
-      </div>
+      <Pop
+        estilo={estilo}
+        inicio_s={inicio_s}
+        hijos={
+          <div style={{position: 'relative', display: 'inline-block', width: ancho(texto_px) + 2 * rotulo.relleno_px[1]}}>
+            {con_logo && logo ? (
+              <Img
+                src={staticFile(logo)}
+                style={{
+                  position: 'absolute',
+                  bottom: '100%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  marginBottom: rotulo.logo_separacion_px,
+                  width: rotulo.logo_ancho_px,
+                }}
+              />
+            ) : null}
+            <div
+              style={{
+                clipPath: `inset(0 ${(1 - descubre) * 100}% 0 0)`,
+                backgroundColor: estilo.colores.acento_principal,
+                borderRadius: rotulo.radio_px,
+                padding: `${rotulo.relleno_px[0]}px ${rotulo.relleno_px[1]}px`,
+                fontFamily: familia,
+                fontWeight: 700,
+                fontSize: texto_px,
+                lineHeight: 1,
+                letterSpacing: `${rotulo.espaciado_em}em`,
+                color: estilo.colores.texto_sobre_oscuro,
+                textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {visible}
+            </div>
+          </div>
+        }
+      />
     </div>
   );
 };
