@@ -67,6 +67,8 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 
 **A-016** (2026-09-30, Pablo) — Estilo "Servicios Digitales PBT" aprobado tal como quedó en A07: `estilos/servicios-digitales-pbt/EDITING_STYLE.md` y `marca/marca.json` (colores por rol, Archivo Narrow + Hanken Grotesk, rótulo de enlace = botón de la web, reglas de la sección 20 para reel).
 
+**A-017** (2026-10-01, Claude) — Orden real del bloque B después de B05 (precisa A-010): las herramientas resuelven cada aparición en pantalla contra los tiempos del corte real, así que el corte con el audio va al principio de los momentos visuales. B06 momentos visuales (`cortes.py` + `visual-moments.json` anclado a palabras dichas); B07 plan y `EDIT_PLAN.md` (`armar_plan.py`); B08 corte + QA narrativo (`montar.py`, transcripción del corte); B09 voz y mezcla (`master_voz.py`, `sfx_kit.py`, `mezclar.py`); B10 render del candidato con la composición `Montaje` (frases clave, encuadres, gráficos y efectos vienen en el plan: lo que v2 reparte en §18-§20); B11 revisión del candidato y parada de Pablo; B12 entrega (render final, QA técnico, reporte); B13 portada y paquete de publicación (opcional). En A-003, donde dice B13 léase B12 y donde dice B14 léase B13.
+
 ### Método de construcción
 
 **A-004** (2026-09-30, Claude; Pablo sugirió PBT-IA) — Construcción híbrida:
@@ -109,3 +111,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-09-30 — A-013 un ICM para Reel y largo. A-014 transcripción de la referencia antes del análisis visual.
 - 2026-09-30 — A-015 la estructura de copy se decide por video (B05), no en el estilo.
 - 2026-09-30 — A-016 estilo Servicios Digitales PBT aprobado.
+- 2026-10-01 — A-017 orden real del bloque B (B06-B13).

@@ -27,3 +27,5 @@ _construccion/slices/*.log.json
 videos/**/*.frames.csv
 # Modelos (se bajan con el comando de _sistema/herramientas/CONTEXT.md)
 _sistema/herramientas/modelos/*.onnx
+# Carpeta publica de render de cada video (copias de la marca y del corte; se rearma con B10)
+videos/*/render/publico/

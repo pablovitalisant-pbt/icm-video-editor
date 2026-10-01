@@ -41,16 +41,15 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | B02 | Transcripción del raw | §11 (27-28); C-7 | documentada |
 | B03 | Análisis visual del raw | §12 (29-30) | documentada |
 | B04 | `content-map.json` | §13 (31) | documentada |
-| B05 | Estructura de copy desde el raw (A-015), guion, cold read, `SCRIPT_LOCK.md`; parada de Pablo | §14 (32-34), §37; C-9 | plan |
-| B06 | Visual moments (`visual-moments.json`) | §33, §34, §39; C-7 | plan |
-| B07 | `EDIT_PLAN.md` | §15 | plan |
-| B08 | Rough cut + QA narrativo | §16, §17 (35-40) | plan |
-| B09 | Captions, reencuadres, B-roll y visuales adicionales | §18 (41-44) | plan |
-| B10 | Motion graphics y efectos | §19, §20 (45-47) | plan |
-| B11 | SFX, música y mezcla | §21 (48-51) | plan |
-| B12 | Render candidato, revisión por cuadros, legibilidad, QA por función, comparación e iteración | §22-§25 (52-59), §40-§42 | plan |
-| B13 | QA técnico, render final y reporte | §26, §27 (60-62); C-6 | plan |
-| B14 | Portada y paquete de publicación (opcional) | §44, §45; C-8 | plan |
+| B05 | Estructura de copy desde el raw (A-015), guion, cold read, `SCRIPT_LOCK.md`; parada de Pablo | §14 (32-34), §37; C-9 | documentada |
+| B06 | Momentos visuales: cortes con el audio real + `visual-moments.json` anclado a palabras (A-017) | §33, §34, §39; C-7 | plan |
+| B07 | Plan de montaje y `EDIT_PLAN.md` (`armar_plan.py`) | §15 | plan |
+| B08 | Corte (`corte.mp4`) + QA narrativo | §16, §17 (35-40) | plan |
+| B09 | Voz y mezcla: sonoridad del estilo y efectos del kit | §21 (48-51) | plan |
+| B10 | Render del candidato con `Montaje` | §18, §19, §20 (41-47) | plan |
+| B11 | Revisión del candidato: cuadros, legibilidad, sincronía, QA por función, iteración; parada de Pablo | §22-§25 (52-59), §40-§42 | plan |
+| B12 | Entrega: render final, QA técnico (9:16, metadata, captions, sincronía, volumen) y reporte | §26, §27 (60-62); C-6 | plan |
+| B13 | Portada y paquete de publicación (opcional) | §44, §45; C-8 | plan |
 
 Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, `estilos/` y `videos/`): §3, §28-§31, §47, §50, §51.
 
