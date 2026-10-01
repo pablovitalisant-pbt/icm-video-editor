@@ -110,6 +110,10 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - Verificado el 2026-10-01 con `_construccion\probar-agente.ps1` (claude-deep, modelo `deepseek-v4-flash`, headless): ve imágenes con Read (leyó bien el texto de una tarjeta y el color de fondo), busca con WebSearch, lee páginas con WebFetch (también las de Pixabay, con sus descargas), y tiene dos consolas: `PowerShell` (pwsh 7.6.3) y `Bash` (Git Bash).
 - Lo que no tiene y cómo se reemplaza: diseño de propuestas → maquetas HTML locales fotografiadas con el Chrome Headless Shell de Remotion (B11); colores y fuentes de una web → HTML/CSS con `Invoke-WebRequest` + captura con el mismo Chrome (A07); bajar un archivo de Pixabay → lo baja Pablo con el botón de la página (Pixabay corta las descargas por script con Cloudflare; B11).
 
+**A-019** (2026-10-01, Pablo; detalle: Claude) — Las propuestas de diseño de gráficos (B11 paso 5, y al crear un estilo) las genera Google Stitch, gratis, por su servidor MCP oficial (`https://stitch.googleapis.com/mcp`). La clave es de Stitch (Stitch → Settings → API Keys), va en `.env` de la raíz del ICM (fuera de git) y nunca se imprime. Una clave de AI Studio / Gemini no sirve para Stitch.
+- Verificado el 2026-10-01 con `_construccion\probar-stitch.ps1`: la clave responde, el servidor tiene 15 herramientas (`create_project`, `generate_screen_from_text`, `edit_screens`, `generate_variants`, `get_screen`, `list_screens`, sistemas de diseño...). Una pantalla tarda 34-46 s y trae `htmlCode.downloadUrl` (HTML con Tailwind y Google Fonts por CDN) y `screenshot.downloadUrl` (imagen chica, 341 × 512). El HTML se fotografía bien a 1080 × 1920 con el Chrome de Remotion.
+- Calidad medida (ANTES/AHORA del piloto): el primer intento siguió el pedido (columnas, colores, tarjetas, x y check) pero con letra chica y media pantalla vacía; con un segundo pedido con tamaños en px (`edit_screens`) salió grande y gruesa, con dos textos que tocan el borde de su tarjeta. Sirve como punto de partida; el agente revisa la foto y corrige con `edit_screens` antes de mostrarla.
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -119,3 +123,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-09-30 — A-016 estilo Servicios Digitales PBT aprobado.
 - 2026-10-01 — A-017 orden real del bloque B (B06-B13).
 - 2026-10-01 — A-018 el ICM lo ejecuta un solo agente, claude-deep.
+- 2026-10-01 — A-019 propuestas de diseño con Google Stitch.
