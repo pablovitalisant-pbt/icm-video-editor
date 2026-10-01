@@ -85,3 +85,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30 (S-004): FFmpeg no da cuadro si se le pide un instante después del último cuadro de la pista de video, aunque el contenedor dure más (la pista de audio puede ser más larga). `eventos.py` limita al último instante medido.
 - 2026-09-30: Demucs 4.1.0 se instaló sin cambiar torch (3 paquetes). `htdemucs` con 2 pistas (voz / resto) sobre 10:26 de audio estéreo 44,1 kHz: 276 s en CPU, incluye bajar el modelo la primera vez.
 - 2026-09-30 (S-010): render de prueba de 60 cuadros 1080 × 1920 + 3 cuadros sueltos: 28,8 s en total; la primera vez +30 s por bajar el navegador de Remotion.
+- 2026-09-30 (S-011): la suite de Remotion (11 tests con renders) tarda ~86 s: se corre en segundo plano.
