@@ -1,0 +1,76 @@
+{
+  "semilla": 7,
+  "sample_rate": 48000,
+  "archivos": {
+    "golpe_grave": {
+      "tipo": "golpe_grave",
+      "duracion_s": 0.3,
+      "pico_dbfs": -3.0,
+      "banda_hz": [
+        66,
+        96
+      ],
+      "descripcion": "Golpe grave: impacto de ~0,3 s (20-150 Hz); abre cortes a otro tipo de imagen y entradas de gráfico."
+    },
+    "drop": {
+      "tipo": "drop",
+      "duracion_s": 2.7,
+      "pico_dbfs": -3.0,
+      "banda_hz": [
+        43,
+        46
+      ],
+      "descripcion": "Drop con retumbo: barrido de agudo a grave (0,6 s) que queda como retumbo de 45 Hz (~2,1 s); una vez, en la frase más fuerte del gancho."
+    },
+    "ping": {
+      "tipo": "ping",
+      "duracion_s": 0.25,
+      "pico_dbfs": -3.0,
+      "banda_hz": [
+        1596,
+        3200
+      ],
+      "descripcion": "Ping: tono corto y limpio (1.600 Hz con su armónico), ~0,25 s; al aparecer una frase clave o una cifra."
+    },
+    "click": {
+      "tipo": "click",
+      "duracion_s": 0.003,
+      "pico_dbfs": -3.0,
+      "banda_hz": [
+        4333,
+        22666
+      ],
+      "descripcion": "Click: tic agudo muy corto (3 ms, ruido sobre 4 kHz); al aparecer una frase clave o una cifra."
+    },
+    "tics": {
+      "tipo": "tics",
+      "duracion_s": 1.0,
+      "pico_dbfs": -3.0,
+      "banda_hz": [
+        4580,
+        22798
+      ],
+      "descripcion": "Tics de contador: 12 tics agudos seguidos en ~1 s; mientras corre un contador."
+    },
+    "whoosh": {
+      "tipo": "whoosh",
+      "duracion_s": 0.35,
+      "pico_dbfs": -3.0,
+      "banda_hz": [
+        1431,
+        20940
+      ],
+      "descripcion": "Whoosh: ráfaga corta de ruido agudo (paso de banda que barre de ~800 Hz a ~5 kHz), 0,35 s; al volver de gráficos o b-roll a la persona."
+    },
+    "cierre": {
+      "tipo": "cierre",
+      "duracion_s": 0.25,
+      "pico_dbfs": -3.0,
+      "banda_hz": [
+        2976,
+        3024
+      ],
+      "descripcion": "Cierre: aleteo agudo corto (3 pulsos de ~3 kHz), ~0,25 s; con el fundido final."
+    }
+  }
+}
