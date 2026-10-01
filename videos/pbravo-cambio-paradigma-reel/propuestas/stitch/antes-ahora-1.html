@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reel Overlay - Antes vs Ahora</title>
+  <!-- Google Fonts: Archivo (Black / Extra-Bold) & Hanken Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Hanken+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            archivo: ['"Archivo"', 'sans-serif'],
+            hanken: ['"Hanken Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            pbtBg: '#F9F9F9',
+            pbtDark: '#111111',
+            pbtOrange: '#F26522',
+            pbtMutedBorder: '#C4C4C4',
+            pbtMutedBg: '#EDEDED',
+            pbtMutedText: '#777777',
+            pbtRed: '#E53E3E',
+            pbtGreen: '#16A34A',
+          },
+          boxShadow: {
+            'brutal': '6px 6px 0px #111111',
+            'brutal-lg': '8px 8px 0px #111111',
+            'brutal-hero': '9px 9px 0px #111111',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Forzar ratio 9:16 y dimensiones precisas de 1080x1920 */
+    .reel-container {
+      width: 1080px;
+      height: 1920px;
+      background-color: #F9F9F9;
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    /* Safe area requerida: x: 65px-1015px (ancho 950px), y: 270px-1250px (alto 980px) */
+    .safe-area {
+      position: absolute;
+      left: 65px;
+      top: 270px;
+      width: 950px;
+      height: 980px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* Muted card styling */
+    .card-muted {
+      border: 3.5px dashed #A3A3A3;
+      background-color: #EFEFEF;
+      color: #666666;
+    }
+
+    /* Pop sticker styling */
+    .card-bold {
+      border: 4.5px solid #111111;
+      box-shadow: 7px 7px 0px #111111;
+      background-color: #FFFFFF;
+      color: #111111;
+    }
+
+    .card-hero {
+      border: 5px solid #111111;
+      box-shadow: 9px 9px 0px #111111;
+      background-color: #F26522;
+      color: #111111;
+    }
+  </style>
+</head>
+<body class="bg-neutral-900 m-0 p-0 flex justify-center items-center min-h-screen">
+
+  <!-- REEL FRAME 1080 x 1920 -->
+  <div class="reel-container select-none">
+    
+    <!-- SAFE AREA (x: 65-1015, y: 270-1250) -->
+    <div class="safe-area">
+
+      <!-- TWO COLUMNS COMPARISON -->
+      <div class="grid grid-cols-2 gap-7 w-full h-full items-start">
+        
+        <!-- ================= LEFT COLUMN: ANTES ================= -->
+        <div class="flex flex-col items-center h-full justify-between pt-2 pb-4">
+          
+          <!-- Column Header: Pill "ANTES" -->
+          <div class="w-full flex justify-center mb-6">
+            <div class="px-8 py-3.5 rounded-full bg-[#E2E2E2] border-2 border-[#BDBDBD] text-pbtMutedText font-archivo font-black text-3xl tracking-widest uppercase">
+              ANTES
+            </div>
+          </div>
+
+          <!-- Flow of 3 Muted Cards -->
+          <div class="flex flex-col items-center w-full gap-3.5 my-auto">
+            
+            <!-- Card 1: TÚ -->
+            <div class="w-full card-muted rounded-2xl py-6 px-4 text-center transform -rotate-1 transition-transform">
+              <span class="font-archivo font-extrabold text-3xl tracking-wide uppercase">
+                TÚ
+              </span>
+            </div>
+
+            <!-- Down Arrow -->
+            <div class="text-[#888888] my-0.5">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <polyline points="18 14 12 20 6 14"></polyline>
+              </svg>
+            </div>
+
+            <!-- Card 2: PROGRAMADOR -->
+            <div class="w-full card-muted rounded-2xl py-6 px-4 text-center transform rotate-1 transition-transform">
+              <span class="font-archivo font-extrabold text-[27px] leading-tight tracking-wide uppercase">
+                PROGRAMADOR
+              </span>
+            </div>
+
+            <!-- Down Arrow -->
+            <div class="text-[#888888] my-0.5">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <polyline points="18 14 12 20 6 14"></polyline>
+              </svg>
+            </div>
+
+            <!-- Card 3: SOFTWARE -->
+            <div class="w-full card-muted rounded-2xl py-6 px-4 text-center transform -rotate-0.5 transition-transform">
+              <span class="font-archivo font-extrabold text-3xl tracking-wide uppercase">
+                SOFTWARE
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Large Red X Mark below column -->
+          <div class="mt-4 flex items-center justify-center">
+            <div class="w-24 h-24 rounded-full bg-red-100/90 border-[4.5px] border-pbtRed flex items-center justify-center shadow-md">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#E53E3E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT COLUMN: AHORA ================= -->
+        <div class="flex flex-col items-center h-full justify-between pt-2 pb-4">
+          
+          <!-- Column Header: Pill "AHORA" -->
+          <div class="w-full flex justify-center mb-6">
+            <div class="px-9 py-3.5 rounded-full bg-pbtDark border-[3.5px] border-pbtDark shadow-brutal text-white font-archivo font-black text-3xl tracking-widest uppercase">
+              AHORA
+            </div>
+          </div>
+
+          <!-- Flow of 4 Cards -->
+          <div class="flex flex-col items-center w-full gap-3 my-auto">
+            
+            <!-- Card 1: TÚ, DUEÑO DEL PRODUCTO -->
+            <div class="w-full card-bold rounded-2xl py-4 px-3 text-center transform -rotate-1.5 transition-transform">
+              <span class="font-archivo font-extrabold text-[23px] leading-tight tracking-tight uppercase block">
+                TÚ, DUEÑO DEL PRODUCTO
+              </span>
+            </div>
+
+            <!-- Down Arrow -->
+            <div class="text-pbtDark my-0">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <polyline points="18 14 12 20 6 14"></polyline>
+              </svg>
+            </div>
+
+            <!-- Card 2 (HERO): DIRECTOR TÉCNICO IA -->
+            <div class="w-full card-hero rounded-2xl py-5 px-3 text-center transform rotate-2 z-10 transition-transform scale-[1.03]">
+              <span class="font-archivo font-black text-[27px] leading-tight tracking-tight uppercase block text-pbtDark">
+                DIRECTOR TÉCNICO IA
+              </span>
+            </div>
+
+            <!-- Down Arrow -->
+            <div class="text-pbtDark my-0">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <polyline points="18 14 12 20 6 14"></polyline>
+              </svg>
+            </div>
+
+            <!-- Card 3: PROGRAMADOR IA -->
+            <div class="w-full card-bold rounded-2xl py-4 px-3 text-center transform -rotate-1 transition-transform">
+              <span class="font-archivo font-extrabold text-[25px] leading-tight tracking-wide uppercase block">
+                PROGRAMADOR IA
+              </span>
+            </div>
+
+            <!-- Down Arrow -->
+            <div class="text-pbtDark my-0">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <polyline points="18 14 12 20 6 14"></polyline>
+              </svg>
+            </div>
+
+            <!-- Card 4: PRODUCTO -->
+            <div class="w-full card-bold rounded-2xl py-4 px-3 text-center transform rotate-1 transition-transform">
+              <span class="font-archivo font-extrabold text-[27px] leading-tight tracking-wider uppercase block">
+                PRODUCTO
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Large Green Check Mark below column -->
+          <div class="mt-4 flex items-center justify-center">
+            <div class="w-24 h-24 rounded-full bg-emerald-100/90 border-[4.5px] border-pbtGreen flex items-center justify-center shadow-brutal">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
