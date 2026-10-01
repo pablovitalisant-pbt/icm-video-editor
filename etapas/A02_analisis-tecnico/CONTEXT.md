@@ -24,7 +24,7 @@ Desde la raíz del ICM, en PowerShell:
 
 ## Revisión
 
-Sin parada de Pablo. Chequeo automático: el script termina con `OK <ruta>` y `video` y `audio` no son `null` (una referencia sin audio no sirve para extraer un estilo completo: se avisa a Pablo).
+Sin parada de Pablo. Chequeo automático: el script termina con `OK <ruta>` y `video` y `audio` no son `null` (una referencia sin audio no sirve para extraer un estilo completo: es un bloqueo (modo de ejecución de CLAUDE.md, A-020)).
 
 ## Medido
 

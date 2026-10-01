@@ -4,7 +4,7 @@ Un solo trabajo: dejar armada la carpeta de un video nuevo con su identificador,
 
 ## Entradas
 
-- Lo que pide Pablo: carpeta (o archivos) del material, nombre del estilo, formato (`reel` o `largo`) y qué parte se edita (todo, un tramo descrito o un tramo del guion).
+- Lo que pide Pablo: carpeta (o archivos) del material y, si los dice, estilo, formato (`reel` o `largo`) y qué parte se edita (todo, un tramo descrito o un tramo del guion). Lo que no diga: valores por defecto (modo de ejecución de CLAUDE.md, A-020).
 - El estilo: `estilos/<slug>/` con `style-system.json` y `GRAPHICS_GUIDE.md` (A08 hecho). Si no existe o le falta A08, no se puede editar con él: se crea o se termina primero (bloque A).
 - El perfil del formato: `_sistema/formatos/<formato>.md`. Si no existe, se escribe antes (como en A07 paso 4).
 
@@ -12,9 +12,9 @@ Un solo trabajo: dejar armada la carpeta de un video nuevo con su identificador,
 
 1. Identificador (C-2): `<proyecto>-<tema corto>-<formato>`, minúsculas sin tildes y con guiones (ej. `pbravo-cambio-paradigma-reel`). Si `videos/<id>/` ya existe, agregar `-2`, `-3`...
 2. Inventario, desde la raíz del ICM: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\inventario.py "<carpeta del material>" videos\<id>\ingesta\inventario.json`. Imprime solo el resumen; los avisos se leen aparte, sin volcar el JSON entero: `(Get-Content videos\<id>\ingesta\inventario.json -Raw | ConvertFrom-Json).avisos`.
-3. Elegir el video principal (el raw): el que nombró Pablo; si no lo nombró y hay más de uno, una sola pregunta a Pablo. Los demás videos, imágenes y documentos quedan anotados como material de apoyo (b-roll, láminas, guion).
+3. Elegir el video principal (el raw): el que nombró Pablo; si no lo nombró y hay más de uno, sin preguntar: el que se llama `raw` (o empieza así); si ninguno, el más largo con audio que no sea otra edición del mismo contenido (mirar duración y orientación en el inventario). Anotar la elección en `ejecucion.md` y en el "Decidí yo" de la parada de B05. Los demás videos, imágenes y documentos quedan anotados como material de apoyo (b-roll, láminas, guion).
 4. Ficha del video principal con tabla de cuadros: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\tecnico.py "<raw>" videos\<id>\ingesta\raw-tecnico.json` (escribe además `raw-tecnico.frames.csv` si es VFR; ese CSV no va a git).
-5. Varias cámaras o audio grabado aparte (avisos del inventario, C-5): se sincronizan antes de transcribir. Todavía no hay herramienta: la primera vez que haga falta, slice PBT-IA (correlación del audio) y su línea aquí.
+5. Varias cámaras o audio grabado aparte (avisos del inventario, C-5): se sincronizan antes de transcribir. Todavía no hay herramienta: dentro de un pedido de edición es un bloqueo (modo de ejecución de CLAUDE.md, A-020); construyendo el ICM, slice PBT-IA (correlación del audio) y su línea aquí.
 6. Escribir `videos/<id>/video.md`: id, fecha, idioma (lo usa B02), estilo (slug), formato, carpeta del material (ruta absoluta), video principal, material de apoyo con su uso posible, qué parte se edita, y lo que los avisos obligan a tener en cuenta (VFR, rotación, sonoridad baja).
 
 ## Salidas

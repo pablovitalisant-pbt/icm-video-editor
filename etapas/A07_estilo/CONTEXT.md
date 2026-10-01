@@ -12,7 +12,7 @@ Un solo trabajo: convertir el análisis de la referencia (A04-A06) en reglas gen
 
 ## Proceso
 
-1. Marca, desde la web del dueño (sin navegador integrado: A-018):
+1. Marca. Si el dueño ya tiene un estilo en el repositorio (por defecto Pablo, Servicios Digitales PBT; A-020), se copia la carpeta `marca/` de ese estilo (marca.json, logos, foto, fuentes) a `estilos/<slug>/marca/`, se revisa que cada rol de color que usa la referencia nueva tenga su color, y se sigue en el paso 4. Si no, desde la web del dueño (sin navegador integrado: A-018):
    - Captura con el Chrome de Remotion (antes, `New-Item -ItemType Directory -Force estilos\<slug>\marca`: el Chrome no crea la carpeta y no guarda nada): `_sistema\remotion\node_modules\.remotion\chrome-headless-shell\win64\chrome-headless-shell-win64\chrome-headless-shell.exe --headless --disable-gpu --hide-scrollbars --window-size=1280,2400 --virtual-time-budget=8000 --screenshot=estilos\<slug>\marca\web.png <URL>`. Mirarla a media escala (tono visual, botón, logo) y medir con Pillow el color exacto de los píxeles del botón, del fondo y de los títulos.
    - HTML y CSS con `Invoke-WebRequest -UseBasicParsing -UserAgent <navegador> -Uri <URL>` (y cada `.css` enlazado): familias de Google Fonts (`family=` en los enlaces), colores con nombre (`"<nombre>": "#rrggbb"` de la configuración de Tailwind, o variables CSS `--<nombre>: #rrggbb`) y cuántas veces usa cada clase de color (`text-<nombre>`, `bg-<nombre>`, `border-<nombre>`): el color con nombre más usado en botones y títulos es el acento.
    - Lo que la captura y el CSS no confirman, se pregunta a Pablo en su parada.
@@ -31,7 +31,7 @@ Un solo trabajo: convertir el análisis de la referencia (A04-A06) en reglas gen
 
 ## Revisión
 
-Parada de Pablo: lee `EDITING_STYLE.md` y `marca/marca.json` y aprueba o corrige (el estilo va a mandar en todos los videos de ese dueño). El agente le manda: la tabla de la sección 20 y los colores y tipografías elegidos.
+Parada de Pablo: lee `EDITING_STYLE.md` y `marca/marca.json` y aprueba o corrige (el estilo va a mandar en todos los videos de ese dueño). Mensaje de parada con el formato de CLAUDE.md (modo de ejecución de CLAUDE.md, A-020): en "Mirar", `EDITING_STYLE.md` (la tabla de la sección 20) y `marca/marca.json`; en "Decidí yo", el nombre del estilo y la marca si salieron por defecto.
 
 ## Medido
 

@@ -4,7 +4,7 @@ Un solo trabajo: dejar una copia de trabajo del video de referencia en `referenc
 
 ## Entradas
 
-- Del pedido de Pablo: nombre del estilo, dueño y su marca (URL o archivos), y la referencia (URL o ruta de un archivo local).
+- Del pedido de Pablo: la referencia (URL o ruta de un archivo local) y, si los dice, nombre del estilo, dueño y su marca (URL o archivos). Lo que no diga: valores por defecto (modo de ejecución de CLAUDE.md, A-020).
 - Referencia: `_sistema/herramientas/CONTEXT.md` (yt-dlp y FFmpeg).
 - No cargar: nada más. Esta etapa no mira el contenido del video.
 
