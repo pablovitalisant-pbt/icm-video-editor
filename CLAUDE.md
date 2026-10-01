@@ -4,6 +4,8 @@ Edita videos profesionales, en formato Reel o largo (A-013), con un estilo del r
 
 `ACUERDOS.md` manda: si otro archivo lo contradice, vale ACUERDOS.md.
 
+Quién lo ejecuta: un solo agente, `claude-deep` (Claude Code + DeepSeek, en PowerShell en la PC de Pablo; A-018). Todo lo que piden las etapas se hace con sus herramientas: consola PowerShell o Bash, Read (también imágenes), WebSearch y WebFetch. Las paradas de Pablo son en la misma conversación: se le dice qué mirar y en qué ruta.
+
 ## ¿A qué vienes?
 
 | Si vienes a... | Lee | 
