@@ -19,6 +19,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `inventario.py` | S-019 | inventario de la carpeta del material de un video: tipo de cada archivo, ficha técnica de videos y audios (la de `tecnico.py`), tamaño de imágenes, avisos (VFR, rotación, sin audio, varias cámaras o tomas, audio aparte) (B01) | `...\.venv\Scripts\python.exe _sistema\herramientas\inventario.py <carpeta> <salida.json>` |
 | `segmentos.py` | S-020 | en una transcripción de WhisperX: pausas, repeticiones (tomas repetidas), falsos arranques y palabras dudosas, con tiempos; no corta nada (B02) | `...\.venv\Scripts\python.exe _sistema\herramientas\segmentos.py <whisperx.json> <salida.json> [--desde S] [--hasta S] [--pausa 0.3] [--confianza 0.5] [--ventana 30]` |
 | `ubicar.py` | S-021 | dónde se dice cada línea de un texto (guion) en una transcripción de WhisperX: todas las tomas, la cadena en orden y el tramo que cubre (B02-B05) | `...\.venv\Scripts\python.exe _sistema\herramientas\ubicar.py <whisperx.json> <texto.txt> <salida.json> [--umbral 0.6] [--ventana 120]` |
+| `rostro.py` | S-024 | dónde está la cara de la persona en un video (caja, ojos, nariz, boca) cada N s, y su mediana y movimiento, en coordenadas del video como se ve (B03) | `...\.venv\Scripts\python.exe _sistema\herramientas\rostro.py <video> <salida.json> [--desde S] [--hasta S] [--cada 0.5] [--ancho 540]` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -56,6 +57,11 @@ Solo biblioteca estándar. Escribe `<salida.json>`: `archivo`; `palabras` [{`i`,
 Solo biblioteca estándar (`difflib`). `texto.txt`: una línea dicha por renglón (el agente la arma desde el guion). Escribe `<salida.json>`: `lineas` [{`numero`, `texto`, `tomas` [{`desde`, `hasta`, `desde_i`, `hasta_i`, `similitud`, `dicho`}]}]; `cadena` (una toma por línea o `null`, en el orden del texto, con no más de `--ventana` s entre tomas; a igual similitud, la última toma); `tramo` {`desde`, `hasta`, `duracion_s`, `lineas_cubiertas`, `lineas_total`, `sin_ubicar`}.
 - Compara palabras normalizadas (minúsculas, sin tildes ni puntuación). Ventanas de largo de la línea ± 4 palabras.
 - Las líneas de 1-2 palabras dan muchas tomas falsas: leer la `cadena`, no todas las tomas. Una toma puede empezar después del comienzo real de la oración (si se dijo distinto): los cortes se ajustan con las palabras de la transcripción.
+
+## rostro.py (S-024)
+
+OpenCV (`cv2.FaceDetectorYN` con el modelo YuNet de `modelos/`, ver "Instalar desde cero") + FFmpeg en una sola pasada por tramo. Escribe `<salida.json>`: `video` {`ancho`, `alto`} como se ve; `muestras` [{`t`, `cara`: null o {`x`, `y`, `ancho`, `alto`, `ojo_izq`, `ojo_der`, `nariz`, `boca_izq`, `boca_der`, `confianza`, `caras_extra`}}] a tamaño completo (si hay varias caras, la más grande); `resumen` {`muestras`, `con_cara`, `sin_cara`, `ojos_y_mediana`, `ojos_x_mediana`, `ojos_y_p10_p90`, `alto_cara_mediana`, `movimiento_px` {`x`, `y`} (desviación estándar)}.
+- OpenCV 5 imprime un aviso `Targets are not supported by the new graph engine` en cada corrida: no afecta.
 
 ## eventos.py (S-003, S-004)
 
@@ -122,3 +128,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30 (S-019): `inventario.py` sobre la carpeta del piloto (2 videos de 29 y 28 min, 21 imágenes, 4 documentos): ~35 s, casi todo la sonoridad de los dos videos.
 - 2026-09-30 (S-020): `segmentos.py` sobre 2.970 palabras (29 min de raw): 0,2 s.
 - 2026-09-30 (S-021): `ubicar.py` con 2.970 palabras y 12 líneas: 0,5 s.
+- 2026-09-30 (S-024): `rostro.py` sobre 114 s del raw del piloto (4,4 GB, 1080 × 1920) cada 0,5 s: 228 muestras en 9,6 s.

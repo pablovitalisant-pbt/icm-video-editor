@@ -3,18 +3,21 @@ import demoComposicion from '../props/demo-composicion.json';
 import demoContador from '../props/demo-contador.json';
 import demoFrase from '../props/demo-frase.json';
 import demoGraficos from '../props/demo-graficos.json';
+import demoTransiciones from '../props/demo-transiciones.json';
 import prueba from '../props/prueba.json';
 import {DemoComposicion, type PropsComposicion} from './composiciones/DemoComposicion';
 import {DemoContador, type PropsContador} from './composiciones/DemoContador';
 import {DemoFrase, type PropsFraseClave} from './composiciones/DemoFrase';
 import {DemoGraficos, type PropsGraficos} from './composiciones/DemoGraficos';
 import {Prueba, type PropsPrueba} from './composiciones/Prueba';
+import {DemoTransiciones, type PropsTransiciones} from './composiciones/DemoTransiciones';
 
 const PROPS = prueba as PropsPrueba;
 const PROPS_FRASE = demoFrase as unknown as PropsFraseClave;
 const PROPS_CONTADOR = demoContador as unknown as PropsContador;
 const PROPS_GRAFICOS = demoGraficos as unknown as PropsGraficos;
 const PROPS_COMPOSICION = demoComposicion as unknown as PropsComposicion;
+const PROPS_TRANSICIONES = demoTransiciones as unknown as PropsTransiciones;
 
 export const RemotionRoot = () => {
   const reel = PROPS.estilo.formatos.reel;
@@ -65,6 +68,15 @@ export const RemotionRoot = () => {
         width={reel.ancho}
         height={reel.alto}
         defaultProps={PROPS_COMPOSICION}
+      />
+      <Composition
+        id="DemoTransiciones"
+        component={DemoTransiciones}
+        durationInFrames={180}
+        fps={reel.fps}
+        width={reel.ancho}
+        height={reel.alto}
+        defaultProps={PROPS_TRANSICIONES}
       />
     </>
   );
