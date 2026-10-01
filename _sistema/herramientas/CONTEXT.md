@@ -16,6 +16,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | Node | 22.20.0 | runtime de JavaScript para yt-dlp; más adelante Remotion y HyperFrames | `node` (ya estaba en el PC) |
 | uv | 0.11.0 | crear el entorno e instalar paquetes | `uv` (ya estaba en el PC) |
 | `tecnico.py` | S-002 | ficha técnica de un video: pistas, dimensiones con rotación, fps, CFR/VFR, cuadros, sonoridad (A02, B01) | `...\.venv\Scripts\python.exe _sistema\herramientas\tecnico.py <video> <salida.json> [--frames]` |
+| `inventario.py` | S-019 | inventario de la carpeta del material de un video: tipo de cada archivo, ficha técnica de videos y audios (la de `tecnico.py`), tamaño de imágenes, avisos (VFR, rotación, sin audio, varias cámaras o tomas, audio aparte) (B01) | `...\.venv\Scripts\python.exe _sistema\herramientas\inventario.py <carpeta> <salida.json>` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -32,6 +33,14 @@ Escribe `<salida.json>`: `archivo`, `ruta`, `tamano_bytes`, `contenedor` {`forma
 - `video`/`audio` = la primera pista de cada tipo, esté en el índice que esté. `cfr` = true solo si r_frame_rate y avg_frame_rate son la misma fracción.
 - Si es VFR (o con `--frames`) escribe además `<salida>.frames.csv` (`cuadro,t_s`, en orden de presentación).
 - Error (archivo inexistente, sin pistas, falta ffprobe): mensaje a stderr, código 1, no escribe el JSON. Éxito: imprime `OK <salida.json>`.
+
+## inventario.py (S-019)
+
+Biblioteca estándar + Pillow + `tecnico.py`; corre con el Python del entorno. No toca la carpeta (ni se inventaría a sí mismo si la salida cae adentro).
+- Escribe `<salida.json>`: `carpeta`, `archivos` [{`ruta` relativa con `/`, `tipo` (video, audio, imagen, documento, otro, por extensión), `tamano_bytes`, y `ficha` (= `tecnico.describir`) en videos y audios, `ancho`/`alto` en imágenes, `error` si no se pudo leer}], orden alfabético; `resumen` (cantidad por tipo, `duracion_video_s`); `avisos` (textos en español que nombran el archivo).
+- La ficha de un VFR no trae la tabla de cuadros: para eso, `tecnico.py` sobre ese video.
+- Carpeta inexistente o vacía: código 1, sin JSON. Éxito: `OK <salida.json>` y el resumen.
+- `tecnico.py` expone `describir(ruta) -> dict` (la ficha sin escribir nada); `ficha()` la usa.
 
 ## eventos.py (S-003, S-004)
 
@@ -87,3 +96,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30: Demucs 4.1.0 se instaló sin cambiar torch (3 paquetes). `htdemucs` con 2 pistas (voz / resto) sobre 10:26 de audio estéreo 44,1 kHz: 276 s en CPU, incluye bajar el modelo la primera vez.
 - 2026-09-30 (S-010): render de prueba de 60 cuadros 1080 × 1920 + 3 cuadros sueltos: 28,8 s en total; la primera vez +30 s por bajar el navegador de Remotion.
 - 2026-09-30 (S-011): la suite de Remotion (11 tests con renders) tarda ~86 s: se corre en segundo plano.
+- 2026-09-30 (S-019): `inventario.py` sobre la carpeta del piloto (2 videos de 29 y 28 min, 21 imágenes, 4 documentos): ~35 s, casi todo la sonoridad de los dos videos.

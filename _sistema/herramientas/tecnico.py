@@ -130,7 +130,8 @@ def _ruta_frames(salida):
     return salida.parent / (base + ".frames.csv")
 
 
-def ficha(ruta, salida, forzar_frames):
+def describir(ruta):
+    """Ficha de un medio como dict. No escribe nada: la usan `ficha` e inventario.py."""
     if not ruta.is_file():
         raise ErrorTecnico(f"no existe el archivo: {ruta}")
     datos = _ffprobe(ruta)
@@ -148,8 +149,6 @@ def ficha(ruta, salida, forzar_frames):
     if audios:
         ficha_audio = _ficha_audio(audios[0], ruta, audios[0].get("index"))
 
-    # Sin pista de video no hay cuadros que numerar: el CSV no aplica.
-    con_frames = bool(videos) and (forzar_frames or not cfr)
     resultado = {
         "archivo": ruta.name,
         "ruta": str(ruta.resolve()),
@@ -164,13 +163,20 @@ def ficha(ruta, salida, forzar_frames):
         "video": ficha_video,
         "audio": ficha_audio,
         "tiempo": {"base": "cfr" if cfr else "vfr", "fps": fps,
-                   "regla": ("cuadro = el de t_s más cercano sin pasarse, en archivo_frames"
-                             if con_frames else "cuadro = floor(t * fps)"),
-                   "archivo_frames": _ruta_frames(salida).name if con_frames else None},
+                   "regla": "cuadro = floor(t * fps)", "archivo_frames": None},
     }
+    return resultado
 
+
+def ficha(ruta, salida, forzar_frames):
+    resultado = describir(ruta)
+    video = resultado["video"]
+    con_frames = bool(video) and (forzar_frames or not video["cfr"])
     salida.parent.mkdir(parents=True, exist_ok=True)
     if con_frames:
+        resultado["tiempo"]["regla"] = ("cuadro = el de t_s más cercano sin pasarse, "
+                                        "en archivo_frames")
+        resultado["tiempo"]["archivo_frames"] = _ruta_frames(salida).name
         filas = ["cuadro,t_s"] + [f"{i},{t:.6f}"
                                   for i, t in enumerate(_tiempos_cuadros(ruta))]
         _ruta_frames(salida).write_text("\n".join(filas) + "\n", encoding="utf-8")

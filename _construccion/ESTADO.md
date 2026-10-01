@@ -70,3 +70,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-012 | Componente Contador (A08) | verde | ver `git log` |
 | S-013 | Primitivas de gráfico: Lienzo, Pop, Escalonado, MaquinaEscribir, Brillo (A08) | verde | ver `git log` |
 | S-014 | DisenoPanel, RotuloEnlace, TarjetaTitulo (A08) | en curso | — |
+| S-019 | `inventario.py`: inventario de la carpeta del raw (B01; corre en paralelo con los de Remotion) | verde | ver `git log` |
