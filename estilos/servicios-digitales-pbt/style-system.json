@@ -168,5 +168,27 @@
   "separador_miles": ".",
   "separador_decimal": ",",
   "nota": "formato chileno (A-008: publico hispanohablante de Pablo)"
+ },
+ "audio": {
+  "voz": {
+   "lufs": -16.7,
+   "lra_max": 4.0,
+   "tp_max": -1.0,
+   "nota": "EDITING_STYLE §11 (referente: -16,7 LUFS, 3,5 LU, -0,1 dBTP; aqui pico <= -1 dBTP para no saturar al convertir)"
+  },
+  "musica": null,
+  "sfx": {
+   "niveles_db": {
+    "golpe_grave": -8,
+    "drop": 2,
+    "ping": -14,
+    "click": -16,
+    "tics": -20,
+    "whoosh": -12,
+    "cierre": -12
+   },
+   "nota": "dB respecto de la sonoridad de la voz (EDITING_STYLE §9: por debajo de la voz, salvo el drop del gancho). Valores iniciales: ajustar al oir el primer render.",
+   "sincronia_s": 0.0
+  }
  }
 }
