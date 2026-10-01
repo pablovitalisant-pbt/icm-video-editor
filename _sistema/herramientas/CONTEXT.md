@@ -76,6 +76,7 @@ Solo biblioteca estándar; importa `segmentos.py` (misma regla para palabras sin
 Biblioteca estándar + numpy + FFmpeg (una pasada por tramo, mono 16 kHz, ventanas de 10 ms); importa `segmentos.py`. Piso de ruido = percentil 10 de todas las ventanas; habla = piso + `--margen_db`. Escribe `<salida.json>`: `segmentos` [{`raw_desde`, `raw_hasta`, `montaje_desde`, `montaje_hasta`, `tramo`, `corte_antes` ("inicio" | "entre_tramos" | "pausa_interna")}] contiguos; `palabras` [{`texto`, `raw_inicio`, `raw_fin`, `montaje_inicio`, `montaje_fin`, `tramo`}] (una palabra estirada sobre un silencio se recorta a su segmento); `resumen`; `avisos` (tramo sin habla en el borde pedido: usa los tiempos pedidos).
 - De cada pausa interna mayor que `--pausa_max` quedan `--pausa_deja` s (la mitad pegada a cada lado del habla): cada quite es un corte (jump cut) que el plan de montaje tiene que cubrir.
 - WhisperX a veces estira una palabra sobre un silencio (en el piloto, "usar" dura 8,4 s): por eso los bordes salen del audio, no de la transcripción.
+- Pendiente S-033: hoy toma como silencio el hueco de una consonante (/t/ de "hasta", ~60 ms) y puede cortar adentro de una palabra cuando el borde cae en habla continua. Hasta que esté, revisar a oído los bordes de tramos que empiezan a mitad de frase.
 
 ## montar.py (S-028)
 

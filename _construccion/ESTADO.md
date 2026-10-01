@@ -84,3 +84,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-028 | `montar.py`: el corte del raw según la lista de cortes (B08) | verde | ver `git log` |
 | S-030 | `master_voz.py`: la voz a la sonoridad del estilo (B11) | verde (rango dinámico en S-032) | ver `git log` |
 | S-032 | `master_voz.py`: rango dinámico dentro del objetivo (B11) | en curso | — |
+| S-033 | `cortes.py`: no cortar adentro de una palabra (B08) | contrato | — |
