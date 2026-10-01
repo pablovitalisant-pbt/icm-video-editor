@@ -24,6 +24,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `sfx.py` | S-006 | efectos en la pista "resto": candidatos por banda, relación con cambios de imagen y palabras, hojas de espectrogramas (A05) | `...\.venv\Scripts\python.exe _sistema\herramientas\sfx.py <resto.wav> <carpeta> [--eventos <carpeta_eventos>] [--transcript <json>] [--umbral 18]` |
 | `narrativa.py` | S-008, S-009 | densidad por sección narrativa: palabras/s, cambios de imagen y efectos por sección, cambios entre/dentro de oraciones y en palabras enfatizadas (A06, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\narrativa.py <secciones.json> <whisperx.json> <salida.json> [--eventos <carpeta>] [--suaves-tsv <tsv>] [--sfx <sfx.json>] [--sfx-tsv <tsv>] [--voz <voz.wav>]` |
 | Remotion (+ @remotion/cli, @remotion/google-fonts; React 19.2.3, TypeScript 5.9.3) | 4.0.531 | composición y render de los videos (A08, B08-B13) | proyecto en `_sistema/remotion/`; desde ahí: `npx remotion render <Composicion> out/<archivo>.mp4 --props=<props.json>` o `npx remotion still <Composicion> out/<archivo>.png --frame=<n> --props=<props.json>` |
+| YuNet (modelo de detección de caras para `cv2.FaceDetectorYN`) | `face_detection_yunet_2026may.onnx` | encuadre de la persona en el raw (B03) | `_sistema\herramientas\modelos\face_detection_yunet_2026may.onnx` (no va a git; se baja con el comando de "Instalar desde cero") |
 | Demucs | 4.1.0 | separar la voz del resto (música, efectos) (A05, B11) | `_sistema\herramientas\.venv\Scripts\demucs.exe --two-stems=vocals -n htdemucs -o <carpeta> <audio.wav>` |
 | Python del sistema | 3.14.5 | solo `_construccion/verificar.py` (biblioteca estándar) | `python` |
 
@@ -90,6 +91,14 @@ uv pip install --python _sistema\herramientas\.venv\Scripts\python.exe "whisperx
 uv pip install --python _sistema\herramientas\.venv\Scripts\python.exe demucs
 ```
 La segunda línea tarda ~2 min (baja torch): lanzarla en segundo plano.
+
+Modelo de caras (OpenCV 5 ya no trae los clasificadores Haar; YuNet sí funciona con `cv2.FaceDetectorYN`). Es la versión 2026may, de entrada de tamaño libre, la que pide OpenCV 5; la de 2023mar es de tamaño fijo. Detecta caras de ~10 a ~300 px: achicar el cuadro antes.
+
+```powershell
+$m = '_sistema\herramientas\modelos'; New-Item -ItemType Directory -Force $m | Out-Null
+Invoke-WebRequest 'https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2026may.onnx' -OutFile "$m\face_detection_yunet_2026may.onnx" -UseBasicParsing
+```
+Tiene que pesar 229.738 bytes (si pesa 131, se bajó el puntero de Git LFS: usar la URL de media.githubusercontent.com, no la de raw.githubusercontent.com). Licencia: `modelos/LICENSE-yunet.txt`.
 
 Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-caseros).
 
