@@ -403,10 +403,17 @@
       "detalle": ""
     },
     {
-      "nombre": "legibilidad \"EL CAMBIO DE PARADIGMA\"",
+      "nombre": "legibilidad \"EL CAMBIO DE\"",
       "ok": true,
       "medido": 1.4,
-      "esperado": 1.21,
+      "esperado": 0.91,
+      "detalle": ""
+    },
+    {
+      "nombre": "legibilidad \"PARADIGMA\"",
+      "ok": true,
+      "medido": 0.66,
+      "esperado": 0.3,
       "detalle": ""
     },
     {
