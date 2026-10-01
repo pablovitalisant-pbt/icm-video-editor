@@ -84,6 +84,12 @@ class Base(unittest.TestCase):
         # c: solo ruido, sin habla.
         cls.c = cls.dir / "c.wav"
         audio_habla(cls.c, [], 3.0)
+        # d: habla continua 1,0-3,0 con un hueco de 60 ms en 1,95-2,01 (una oclusiva).
+        cls.d = cls.dir / "d.wav"
+        audio_habla(cls.d, [(1.0, 1.95), (2.01, 3.0)], 4.0)
+        # e: habla 1,0-1,8, hueco de 0,10 s, habla 1,9-2,8.
+        cls.e = cls.dir / "e.wav"
+        audio_habla(cls.e, [(1.0, 1.8), (1.9, 2.8)], 3.5)
 
     def correr(self, video, tramos, palabras, nombre, *opts):
         entrada = self.dir / (nombre + ".script.json")
@@ -265,6 +271,45 @@ class TestCortes(Base):
         for s_video, s_audio in zip(j["segmentos"], del_audio["segmentos"]):
             self.assertAlmostEqual(s_video["raw_desde"], s_audio["raw_desde"], delta=0.03)
             self.assertAlmostEqual(s_video["raw_hasta"], s_audio["raw_hasta"], delta=0.03)
+
+
+class TestCortesHablaContinua(Base):
+    """S-033: el corte no puede caer adentro de una palabra."""
+
+    def test_9_corte_en_habla_continua(self):
+        """Habla de 1,0 a 3,0 con un hueco de 60 ms en 1,95-2,01 (el cierre de una
+        oclusiva, no una pausa): pedir el inicio en 1,90 lo deja en la palabra
+        (1,90 ± 0,05), no en el hueco (2,01 − --pre = 1,96), y lo avisa."""
+        r, j, _ = self.correr(self.d, [(1, 1.9, 2.8)], [("hasta", 1.9, 2.1)], "continua")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        segs = j["segmentos"]
+        self.assertEqual(len(segs), 1, segs)
+        self.assertAlmostEqual(segs[0]["raw_desde"], 1.90, delta=0.05)
+        self.assertTrue(any("corte en habla continua" in a for a in j["avisos"]), j["avisos"])
+
+    def test_10_hueco_corto_no_es_pausa(self):
+        """Un hueco de 0,10 s entre dos palabras (menor que --silencio_min 0,12) no es
+        una pausa: ni con --pausa_max 0,05 se recorta."""
+        r, j, _ = self.correr(self.e, [(1, 0.9, 2.9)],
+                              [("uno", 1.1, 1.6), ("dos", 2.0, 2.5)], "hueco",
+                              "--pausa_max", "0.05")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        segs = j["segmentos"]
+        self.assertEqual(len(segs), 1, segs)
+        self.assertEqual(j["resumen"]["cortes_pausa"], 0)
+        self.assertAlmostEqual(j["resumen"]["silencio_quitado_s"], 0.0, delta=0.001)
+
+    def test_11_palabra_que_empieza_antes_del_segmento(self):
+        """Una palabra que empieza 30 ms antes del inicio del segmento y dura 200 ms está
+        en `palabras` (más de la mitad de su audio cae adentro), recortada al segmento."""
+        r, j, _ = self.correr(self.d, [(1, 1.0, 3.0)], [("antes", 0.97, 1.17)],
+                              "a-caballo", "--pre", "0", "--post", "0")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        palabras = j["palabras"]
+        self.assertEqual([p["texto"] for p in palabras], ["antes"], palabras)
+        self.assertAlmostEqual(palabras[0]["raw_inicio"], 1.0, delta=0.001)
+        self.assertAlmostEqual(palabras[0]["raw_fin"], 1.17, delta=0.001)
+        self.assertAlmostEqual(palabras[0]["montaje_inicio"], 0.0, delta=0.001)
 
 
 if __name__ == "__main__":

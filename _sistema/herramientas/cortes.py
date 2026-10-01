@@ -4,7 +4,8 @@ las pausas dentro de la oración hay que recortarlas. Acá cada borde del tramo 
 al habla real, cada pausa larga se acorta y cada palabra sale con su tiempo en el raw y
 en el montaje (lo usan las frases clave y los gráficos). NO renderiza (eso es S-028).
 Uso: python cortes.py <video_o_audio> <script-lock.json> <whisperx.json> <salida.json>
-     [--pausa_max 0.3] [--pausa_deja 0.15] [--margen_db 10] [--pre 0.05] [--post 0.08]"""
+     [--pausa_max 0.3] [--pausa_deja 0.15] [--margen_db 10] [--pre 0.05] [--post 0.08]
+     [--silencio_min 0.12]"""
 
 import argparse
 import json
@@ -62,13 +63,45 @@ def _mas_cerca(tiempos, t, atras, adelante):
     return min(cerca, key=lambda x: abs(x - t)) if cerca else None
 
 
-def _tramo(db, w0, tramo, umbral, opciones):
+def _hay_silencio(silencios, t, radio):
+    """¿Hay un silencio (de los largos) a ±radio del tiempo `t`?"""
+    return any(a <= t + radio and b >= t - radio for a, b in silencios)
+
+
+def _limite_palabra(palabras, t, adelante):
+    """El límite de palabra más cercano a `t`: el inicio de la primera que empieza en
+    t − 0,1 o después, o el fin de la última que termina en t + 0,1 o antes."""
+    margen = 0.1
+    if adelante:
+        fines = [p["fin"] for p in palabras if p["fin"] <= t + margen]
+        return max(fines) if fines else None
+    inicios = [p["inicio"] for p in palabras if p["inicio"] >= t - margen]
+    return min(inicios) if inicios else None
+
+
+def _min_energia(db, w0, t, radio=0.04):
+    """El tiempo de la ventana de mínima energía a ±radio del límite de palabra: ahí es
+    donde menos se oye, así que el corte no se nota."""
+    i, n = int(round((t - w0) / VENTANA)), int(round(radio / VENTANA))
+    a, b = max(0, i - n), min(db.size, i + n + 1)
+    return w0 + (a + int(np.argmin(db[a:b]))) * VENTANA if a < b else t
+
+
+def _tramo(db, w0, tramo, umbral, opciones, palabras):
     """Los segmentos del tramo (en tiempo del raw) y el silencio que se quitó."""
     n, desde, hasta = tramo["n"], float(tramo["desde"]), float(tramo["hasta"])
     pausa_final = tramo.get("pausa_final")
     avisos = []
 
-    habla = _corridas(db > umbral)
+    # Silencio es solo el hueco largo: uno más corto que `--silencio_min` es una consonante
+    # (el cierre de una p/t/k) o el paso entre dos palabras dichas de corrido.
+    largo_min = int(round(opciones.silencio_min / VENTANA))
+    mascara, silencios = np.ones(db.size, dtype=bool), []
+    for i, j in _corridas(db <= umbral):
+        if j - i >= largo_min:
+            mascara[i:j] = False
+            silencios.append((w0 + i * VENTANA, w0 + j * VENTANA))
+    habla = _corridas(mascara)
     inicios = [w0 + i * VENTANA for i, _ in habla]
     fines = [w0 + j * VENTANA for _, j in habla]
     if not habla:
@@ -76,33 +109,56 @@ def _tramo(db, w0, tramo, umbral, opciones):
                       "se usan los tiempos pedidos")
         return [(desde, hasta)], 0.0, avisos
 
-    inicio_habla = _mas_cerca(inicios, desde, HABLA_ATRAS_S, HABLA_ATRAS_S)
-    if inicio_habla is None:
-        avisos.append(f"tramo {n}: no hay habla cerca de {desde} s; "
-                      "el inicio queda en el tiempo pedido")
-        raw_desde = desde
+    # Bordes: si el borde pedido tiene un silencio al lado, va al habla real (como
+    # siempre). Si cae en habla corrida, va al límite de palabra más cercano.
+    if _hay_silencio(silencios, desde, HABLA_ATRAS_S):
+        inicio_habla = _mas_cerca(inicios, desde, HABLA_ATRAS_S, HABLA_ATRAS_S)
+        if inicio_habla is None:
+            avisos.append(f"tramo {n}: no hay habla cerca de {desde} s; "
+                          "el inicio queda en el tiempo pedido")
+            raw_desde = desde
+        else:
+            raw_desde = inicio_habla - opciones.pre
     else:
-        raw_desde = inicio_habla - opciones.pre
+        limite = _limite_palabra(palabras, desde, adelante=False)
+        if limite is None:
+            avisos.append(f"tramo {n}: habla continua en {desde} s y sin palabras cerca; "
+                          "el inicio queda en el tiempo pedido")
+            raw_desde = desde
+        else:
+            avisos.append(f"tramo {n}: corte en habla continua en el inicio "
+                          f"({desde} → {round(limite, 3)} s)")
+            raw_desde = _min_energia(db, w0, limite)
 
-    fin_habla = _mas_cerca(fines, hasta, HABLA_ATRAS_S, HABLA_ADELANTE_S)
     quitado = 0.0
-    if fin_habla is None:
-        avisos.append(f"tramo {n}: no hay habla cerca de {hasta} s; "
-                      "el final queda en el tiempo pedido")
-        raw_hasta = hasta
+    if _hay_silencio(silencios, hasta, HABLA_ATRAS_S):
+        fin_habla = _mas_cerca(fines, hasta, HABLA_ATRAS_S, HABLA_ADELANTE_S)
+        if fin_habla is None:
+            avisos.append(f"tramo {n}: no hay habla cerca de {hasta} s; "
+                          "el final queda en el tiempo pedido")
+            raw_hasta = hasta
+        else:
+            # `pausa_final` (optativo, para el remate) es el silencio que se deja después
+            # de la última palabra; sin él, el margen --post. Va contra el audio del margen
+            # del tramo, así que puede pasar el `hasta` pedido.
+            cola = max(opciones.post, float(pausa_final)) if pausa_final is not None \
+                else opciones.post
+            raw_hasta = fin_habla + cola
     else:
-        # `pausa_final` (optativo, para el remate) es el silencio que se deja después de
-        # la última palabra; sin él, el margen --post. Va contra el audio del margen del
-        # tramo, así que puede pasar el `hasta` pedido.
-        cola = max(opciones.post, float(pausa_final)) if pausa_final is not None \
-            else opciones.post
-        raw_hasta = fin_habla + cola
+        limite = _limite_palabra(palabras, hasta, adelante=True)
+        if limite is None:
+            avisos.append(f"tramo {n}: habla continua en {hasta} s y sin palabras cerca; "
+                          "el final queda en el tiempo pedido")
+            raw_hasta = hasta
+        else:
+            avisos.append(f"tramo {n}: corte en habla continua en el final "
+                          f"({hasta} → {round(limite, 3)} s)")
+            raw_hasta = _min_energia(db, w0, limite)
 
     # Pausas internas: silencios enteros adentro del tramo, más largos que `pausa_max`.
     deja_medio = opciones.pausa_deja / 2.0
     tramos_seg, cursor = [], raw_desde
-    for i, j in _corridas(~(db > umbral)):
-        a, b = w0 + i * VENTANA, w0 + j * VENTANA
+    for a, b in silencios:
         if a <= raw_desde or b >= raw_hasta or (b - a) <= opciones.pausa_max:
             continue
         tramos_seg.append((cursor, a + deja_medio))
@@ -112,29 +168,34 @@ def _tramo(db, w0, tramo, umbral, opciones):
     return tramos_seg, quitado, avisos
 
 
-def _palabras(crudas, segmentos):
-    """Las palabras que caen en algún segmento, con su tiempo en el montaje. Una palabra
-    que se estira sobre una pausa se recorta al segmento donde empieza."""
+def _palabras(planas, segmentos):
+    """Las palabras que caen en algún segmento, con su tiempo en el montaje. Entran las
+    que empiezan adentro y también las que tienen la mitad o más de su audio adentro (el
+    motor arranca una palabra antes del corte): las dos se recortan al segmento."""
     palabras = []
-    for palabra in palabras_planas(crudas):
-        inicio = palabra["inicio"]
-        segmento = next((s for s in segmentos if s["raw_desde"] <= inicio < s["raw_hasta"]),
-                        None)
-        if segmento is None:
-            continue
-        fin = min(palabra["fin"], segmento["raw_hasta"])
-        palabras.append({
-            "texto": palabra["texto"],
-            "raw_inicio": round(inicio, 3), "raw_fin": round(fin, 3),
-            "montaje_inicio": round(segmento["montaje_desde"] + inicio
-                                    - segmento["raw_desde"], 3),
-            "montaje_fin": round(segmento["montaje_desde"] + fin
-                                 - segmento["raw_desde"], 3),
-            "tramo": segmento["tramo"]})
+    for palabra in planas:
+        inicio, fin = palabra["inicio"], palabra["fin"]
+        for segmento in segmentos:
+            a = max(inicio, segmento["raw_desde"])
+            b = min(fin, segmento["raw_hasta"])
+            mitad = (b - a) * 2 >= fin - inicio if fin > inicio \
+                else segmento["raw_desde"] <= inicio <= segmento["raw_hasta"]
+            if not (mitad or segmento["raw_desde"] <= inicio < segmento["raw_hasta"]):
+                continue
+            palabras.append({
+                "texto": palabra["texto"],
+                "raw_inicio": round(a, 3), "raw_fin": round(b, 3),
+                "montaje_inicio": round(segmento["montaje_desde"] + a
+                                        - segmento["raw_desde"], 3),
+                "montaje_fin": round(segmento["montaje_desde"] + b
+                                     - segmento["raw_desde"], 3),
+                "tramo": segmento["tramo"]})
+            break
     return palabras
 
 
 def analizar(video, tramos, crudas, opciones):
+    planas = palabras_planas(crudas)
     ventanas = []
     for tramo in tramos:
         w0 = max(0.0, float(tramo["desde"]) - MARGEN_S)
@@ -153,7 +214,7 @@ def analizar(video, tramos, crudas, opciones):
     quitado = 0.0
     montaje = 0.0
     for tramo, (db, w0) in zip(tramos, ventanas):
-        trozos, quita_tramo, avisos_tramo = _tramo(db, w0, tramo, umbral, opciones)
+        trozos, quita_tramo, avisos_tramo = _tramo(db, w0, tramo, umbral, opciones, planas)
         avisos += avisos_tramo
         quitado += quita_tramo
         for k, (a, b) in enumerate(trozos):
@@ -172,7 +233,7 @@ def analizar(video, tramos, crudas, opciones):
         "cortes_pausa": sum(1 for s in segmentos if s["corte_antes"] == "pausa_interna"),
         "silencio_quitado_s": round(quitado, 3),
         "piso_db": round(piso, 1), "umbral_db": round(umbral, 1)}
-    return {"segmentos": segmentos, "palabras": _palabras(crudas, segmentos),
+    return {"segmentos": segmentos, "palabras": _palabras(planas, segmentos),
             "resumen": resumen, "avisos": avisos}
 
 
@@ -218,6 +279,7 @@ def main(argv=None):
     parser.add_argument("--margen_db", type=float, default=10.0)
     parser.add_argument("--pre", type=float, default=0.05)
     parser.add_argument("--post", type=float, default=0.08)
+    parser.add_argument("--silencio_min", type=float, default=0.12)
     args = parser.parse_args(argv)
 
     video, salida = Path(args.video), Path(args.salida)
