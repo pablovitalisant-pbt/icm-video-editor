@@ -5,6 +5,7 @@ se usa audio real de Pablo.
 """
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,10 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
+
+FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
+FUENTE = {"titulo": "Whoosh pop", "autor": "Alguien", "pagina": "https://ej/p",
+          "url": "https://ej/sonido.mp3", "licencia": "CC0"}
 
 RAIZ = Path(__file__).resolve().parents[1]
 SCRIPT = RAIZ / "sfx_kit.py"
@@ -156,6 +161,139 @@ class TestSfxKit(Base):
                 self.assertAlmostEqual(e["pico_dbfs"], dbfs(np.abs(x).max()), delta=0.1)
                 self.assertEqual(len(e["banda_hz"]), 2)
                 self.assertTrue(e["descripcion"].strip())
+
+
+_SALIDA = {".mp3": ["-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k"],
+           ".wav": ["-ac", "2", "-c:a", "pcm_s16le"]}
+
+
+def ffmpeg_crea(ruta, filtro, silencio_s=0.0):
+    """Genera un audio sintético con FFmpeg (nunca audio real de Pablo)."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    args = [FFMPEG, "-y", "-loglevel", "error", "-f", "lavfi", "-i", filtro]
+    if silencio_s:
+        args += ["-af", f"adelay=delays={int(silencio_s * 1000)}:all=1"]
+    args += [str(x) for x in _SALIDA.get(ruta.suffix, [])] + [str(ruta)]
+    r = subprocess.run(args, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    assert r.returncode == 0, r.stderr
+
+
+class TestFuentesDeArchivo(unittest.TestCase):
+    """El kit toma sonidos de un archivo real (fuentes.json) en vez de sintetizarlos."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp(prefix="fuentes ~ ñ "))
+
+    def kit(self, entradas, originales=None):
+        carpeta = self.dir / "kit de ñ"
+        (carpeta / "originales").mkdir(parents=True, exist_ok=True)
+        if originales:
+            originales(carpeta)
+        (carpeta / "fuentes.json").write_text(
+            json.dumps(entradas, ensure_ascii=False), encoding="utf-8")
+        return carpeta
+
+    def test_f1_whoosh_de_archivo(self):
+        carpeta = self.dir / "kit ñ"
+        carpeta.mkdir()
+        ffmpeg_crea(carpeta / "originales" / "w.mp3",
+                    "sine=frequency=1000:duration=0.5:sample_rate=44100",
+                    silencio_s=0.2)
+        (carpeta / "fuentes.json").write_text(json.dumps({"whoosh": {
+            "archivo": "originales/w.mp3", "descripcion": "Whoosh de archivo",
+            "fuente": FUENTE}}, ensure_ascii=False), encoding="utf-8")
+        r = corre(carpeta)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        x, info = onda(carpeta, "whoosh")
+        self.assertEqual(info.samplerate, SR)
+        self.assertEqual(info.channels, 1)
+        self.assertEqual(info.subtype, "PCM_24")
+        self.assertAlmostEqual(dbfs(np.abs(x).max()), -3.0, delta=0.1)
+        self.assertAlmostEqual(info.duration, 0.5, delta=0.03)
+        self.assertGreaterEqual(float(np.abs(x[: int(0.01 * SR)]).max()),
+                                0.1 * float(np.abs(x).max()), "arranca con sonido")
+        kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+        self.assertEqual(kit["archivos"]["whoosh"]["fuente"], FUENTE)
+        self.assertEqual(kit["archivos"]["whoosh"]["descripcion"], "Whoosh de archivo")
+        self.assertIn("1 de archivo", r.stdout)
+
+    def test_f2_max_s(self):
+        carpeta = self.dir / "kit ñ max"
+        carpeta.mkdir()
+        ffmpeg_crea(carpeta / "originales" / "tono.wav",
+                    "sine=frequency=500:duration=1:sample_rate=48000")
+        (carpeta / "fuentes.json").write_text(json.dumps({"ping": {
+            "archivo": "originales/tono.wav", "max_s": 0.3, "descripcion": "corto",
+            "fuente": FUENTE}}, ensure_ascii=False), encoding="utf-8")
+        r = corre(carpeta)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        x, info = onda(carpeta, "ping")
+        self.assertAlmostEqual(info.duration, 0.3, delta=0.01)
+        self.assertLess(abs(float(x[-1])), 0.01)
+
+    def test_f3_sintetizados_iguales_a_sin_fuentes(self):
+        base = self.dir / "sin"
+        self.assertEqual(corre(base).returncode, 0)
+        carpeta = self.kit({"whoosh": {"archivo": "originales/w.mp3",
+                                       "descripcion": "d", "fuente": FUENTE}},
+                           lambda c: ffmpeg_crea(c / "originales" / "w.mp3",
+                                                 "sine=frequency=1000:duration=0.5:sample_rate=44100"))
+        self.assertEqual(corre(carpeta).returncode, 0)
+        for nombre in NOMBRES:
+            if nombre == "whoosh":
+                continue
+            self.assertEqual((base / f"{nombre}.wav").read_bytes(),
+                             (carpeta / f"{nombre}.wav").read_bytes(), nombre)
+
+    def test_f4_archivo_que_no_existe(self):
+        carpeta = self.kit({"drop": {"archivo": "originales/no-esta.mp3",
+                                     "descripcion": "d", "fuente": FUENTE}})
+        (carpeta / "kit.json").write_text('{"previo": true}', encoding="utf-8")
+        antes = (carpeta / "kit.json").read_bytes()
+        r = corre(carpeta)
+        self.assertEqual(r.returncode, 1)
+        msg = r.stdout + r.stderr
+        self.assertIn("no-esta.mp3", msg)
+        self.assertIn(FUENTE["url"], msg)
+        self.assertEqual((carpeta / "kit.json").read_bytes(), antes, "pisó kit.json")
+        self.assertEqual(list(carpeta.glob("*.wav")), [], "escribió WAV")
+
+    def test_f5_errores(self):
+        c = self.kit({"explosion": {"archivo": "originales/x.mp3", "descripcion": "d",
+                                    "fuente": FUENTE}})
+        self.assertEqual(corre(c).returncode, 1, "nombre fuera del kit")
+        self.assertEqual(list(c.glob("*.wav")), [])
+
+        c = self.kit({"click": {"archivo": "originales/v.mp3", "descripcion": "d",
+                                "fuente": FUENTE}},
+                     lambda x: (x / "originales" / "v.mp3").write_bytes(b""))
+        self.assertEqual(corre(c).returncode, 1, "archivo vacío")
+        self.assertEqual(list(c.glob("*.wav")), [])
+
+        c = self.kit({"click": {"archivo": "originales/s.wav", "descripcion": "d",
+                                "fuente": FUENTE}},
+                     lambda x: ffmpeg_crea(x / "originales" / "s.wav",
+                                           "anullsrc=r=48000:cl=mono:d=0.5"))
+        self.assertEqual(corre(c).returncode, 1, "todo silencio")
+        self.assertEqual(list(c.glob("*.wav")), [])
+
+        (c / "fuentes.json").write_text("{ no es json", encoding="utf-8")
+        self.assertEqual(corre(c).returncode, 1, "fuentes.json mal formado")
+
+    def test_f6_idempotente(self):
+        carpeta = self.kit({"whoosh": {"archivo": "originales/w.mp3", "max_s": 0.4,
+                                       "descripcion": "d", "fuente": FUENTE}},
+                           lambda c: ffmpeg_crea(c / "originales" / "w.mp3",
+                                                 "sine=frequency=800:duration=0.9:sample_rate=44100"))
+        self.assertEqual(corre(carpeta).returncode, 0)
+        primera = {n: (carpeta / f"{n}.wav").read_bytes() for n in NOMBRES}
+        kit1 = (carpeta / "kit.json").read_bytes()
+        self.assertEqual(corre(carpeta).returncode, 0)
+        for nombre in NOMBRES:
+            self.assertEqual(primera[nombre], (carpeta / f"{nombre}.wav").read_bytes(), nombre)
+        self.assertEqual(kit1, (carpeta / "kit.json").read_bytes(), "kit.json")
 
 
 if __name__ == "__main__":

@@ -24,13 +24,21 @@
     },
     "ping": {
       "tipo": "ping",
-      "duracion_s": 0.25,
+      "duracion_s": 1.2,
       "pico_dbfs": -3.0,
       "banda_hz": [
-        1596,
-        3200
+        2640,
+        2643
       ],
-      "descripcion": "Ping: tono corto y limpio (1.600 Hz con su armónico), ~0,25 s; al aparecer una frase clave o una cifra."
+      "descripcion": "Ping: campanita \"ding\" de Daronoxus (Freesound, vía Pixabay), ~2,6 kHz, cortada a 1,2 s; al aparecer una frase clave o una cifra. Elegida por Pablo (B11, 2026-10-01).",
+      "fuente": {
+        "titulo": "ding",
+        "autor": "Daronoxus (Freesound), publicado por freesound_community",
+        "pagina": "https://pixabay.com/sound-effects/film-special-effects-ding-101492/",
+        "url": "https://cdn.pixabay.com/download/audio/2022/03/24/audio_4ff823c44c.mp3?filename=freesound_community-ding-101492.mp3",
+        "licencia": "Pixabay Content License: uso comercial sin atribución; no se redistribuye el archivo suelto (por eso no va a git)",
+        "descargas_2026_10_01": 295318
+      }
     },
     "click": {
       "tipo": "click",
@@ -54,13 +62,21 @@
     },
     "whoosh": {
       "tipo": "whoosh",
-      "duracion_s": 0.35,
+      "duracion_s": 0.51,
       "pico_dbfs": -3.0,
       "banda_hz": [
-        1431,
-        20940
+        274,
+        492
       ],
-      "descripcion": "Whoosh: ráfaga corta de ruido agudo (paso de banda que barre de ~800 Hz a ~5 kHz), 0,35 s; al volver de gráficos o b-roll a la persona."
+      "descripcion": "Whoosh: \"Simple Whoosh\" de DRAGON-STUDIO (Pixabay), ~0,3 s de aire rápido; al volver de gráficos o b-roll a la persona. Elegido por Pablo (B11, 2026-10-01).",
+      "fuente": {
+        "titulo": "Simple Whoosh",
+        "autor": "DRAGON-STUDIO",
+        "pagina": "https://pixabay.com/sound-effects/film-special-effects-simple-whoosh-382724/",
+        "url": "https://cdn.pixabay.com/download/audio/2025/07/30/audio_b3087a581e.mp3?filename=dragon-studio-simple-whoosh-382724.mp3",
+        "licencia": "Pixabay Content License: uso comercial sin atribución; no se redistribuye el archivo suelto (por eso no va a git)",
+        "descargas_2026_10_01": 432100
+      }
     },
     "cierre": {
       "tipo": "cierre",

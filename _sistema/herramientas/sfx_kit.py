@@ -1,7 +1,10 @@
-"""sfx_kit.py (S-031) — genera el kit de efectos de sonido del estilo (B11, EDITING_STYLE §9).
+"""sfx_kit.py (S-031, S-039) — genera el kit de efectos de sonido del estilo (B11, EDITING_STYLE §9).
 
-Los sonidos del referente no se pueden usar (son de otro): acá se sintetizan con numpy y
-soundfile, con semilla fija. Son del estilo, sin licencias, y se regeneran iguales.
+Los sonidos del referente no se pueden usar (son de otro): por defecto se sintetizan con
+numpy y soundfile, con semilla fija (son del estilo, sin licencias, y se regeneran
+iguales). Si en la carpeta hay un `fuentes.json`, cada sonido que aparezca ahí se toma de
+un archivo real (MP3/WAV) en vez de sintetizarse, con su fuente y licencia anotadas en
+kit.json; los demás siguen sintetizados y salen byte a byte iguales que con la misma semilla.
 
 Uso:
     python _sistema/herramientas/sfx_kit.py <carpeta_salida> [--semilla 7]
@@ -13,6 +16,7 @@ pico, banda y descripción de cada uno).
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -21,6 +25,12 @@ import soundfile as sf
 
 SR = 48000
 PICO = 10 ** (-3 / 20)                     # -3 dBFS
+
+NOMBRES = ("golpe_grave", "drop", "ping", "click", "tics", "whoosh", "cierre")
+
+
+class ErrorSfx(Exception):
+    """Entrada inválida: no se escribe nada (ni WAV ni kit.json)."""
 
 
 def _barrido(n, f_ini, f_fin):
@@ -136,29 +146,96 @@ def cierre(rng, dur=0.25):
     return x, "Cierre: aleteo agudo corto (3 pulsos de ~3 kHz), ~0,25 s; con el fundido final."
 
 
+def _leer_fuentes(carpeta):
+    """Las entradas de fuentes.json (vacío si no hay), validando nombres y forma."""
+    ruta = carpeta / "fuentes.json"
+    if not ruta.exists():
+        return {}
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as e:
+        raise ErrorSfx(f"fuentes.json mal formado ({ruta}): {e}")
+    if not isinstance(datos, dict):
+        raise ErrorSfx(f"fuentes.json mal formado ({ruta}): se esperaba un objeto")
+    for nombre, entrada in datos.items():
+        if nombre not in NOMBRES:
+            raise ErrorSfx(f"fuentes.json: '{nombre}' no es un sonido del kit")
+        if not isinstance(entrada, dict) or not entrada.get("archivo"):
+            raise ErrorSfx(f"fuentes.json: '{nombre}' sin 'archivo'")
+    return datos
+
+
+def _decodificar(ruta):
+    """Decodifica un archivo a mono 48 kHz float con FFmpeg."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ruta), "-ac", "1",
+                        "-ar", str(SR), "-f", "f32le", "-"], capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        raise ErrorSfx(f"FFmpeg no lee el archivo: {ruta}")
+    return np.frombuffer(r.stdout, dtype="<f4").astype(float)
+
+
+def _de_archivo(carpeta, entrada):
+    """Señal 48 kHz mono lista (sin silencio inicial, sin CC, con tope y fundidos)."""
+    ruta = carpeta / entrada["archivo"]
+    if not ruta.exists():
+        url = (entrada.get("fuente") or {}).get("url")
+        raise ErrorSfx(f"no existe el archivo {ruta}" + (f" (fuente: {url})" if url else ""))
+    x = _decodificar(ruta)
+    pico = np.abs(x).max() if len(x) else 0.0
+    if pico <= 0:
+        raise ErrorSfx(f"el archivo es todo silencio (o está vacío): {ruta}")
+    x = x[np.argmax(np.abs(x) >= pico * 10 ** (-40 / 20)):]   # quita el silencio del principio
+    x = x - x.mean()
+    max_s = entrada.get("max_s")
+    if max_s and len(x) > max_s * SR:
+        n = int(round(max_s * SR))
+        f = min(int(0.3 * SR), int(max_s / 4 * SR))
+        x = x[:n].copy()
+        x[-f:] *= np.linspace(1.0, 0.0, f)
+    x = _fundido(x, 5)
+    return x / np.abs(x).max() * PICO
+
+
 def generar(carpeta, semilla=7):
-    """Escribe los 7 WAV y kit.json en la carpeta. Devuelve el diccionario del kit.json."""
+    """Escribe los 7 WAV y kit.json en la carpeta. Devuelve (archivos, cuántos de archivo)."""
     carpeta = Path(carpeta)
-    carpeta.mkdir(parents=True, exist_ok=True)
+    fuentes = _leer_fuentes(carpeta)
     rng = np.random.default_rng(semilla)
     piezas = [("golpe_grave", golpe_grave), ("drop", drop), ("ping", ping),
               ("click", click), ("tics", tics), ("whoosh", whoosh), ("cierre", cierre)]
-    archivos = {}
+    senales, meta = {}, {}
+    # Primero todo en memoria: si algo falla, no se escribe nada.
     for nombre, sintetizar in piezas:
-        x, descripcion = sintetizar(rng)
-        x = _cierra(x, fundido=nombre not in ("click", "tics"))
+        x, descripcion = sintetizar(rng)          # el rng se consume siempre, en el mismo orden
+        fuente = None
+        if nombre in fuentes:
+            x = _de_archivo(carpeta, fuentes[nombre])
+            descripcion = fuentes[nombre].get("descripcion", descripcion)
+            fuente = fuentes[nombre].get("fuente")
+        else:
+            x = _cierra(x, fundido=nombre not in ("click", "tics"))
+        senales[nombre], meta[nombre] = x, (descripcion, fuente)
+
+    carpeta.mkdir(parents=True, exist_ok=True)
+    archivos = {}
+    for nombre, _ in piezas:
+        x = senales[nombre]
+        descripcion, fuente = meta[nombre]
         sf.write(str(carpeta / f"{nombre}.wav"), x, SR, subtype="PCM_24")
-        archivos[nombre] = {
+        entrada = {
             "tipo": nombre,
             "duracion_s": round(len(x) / SR, 3),
             "pico_dbfs": round(float(20 * np.log10(np.abs(x).max())), 2),
             "banda_hz": _banda(x),
             "descripcion": descripcion,
         }
+        if fuente:
+            entrada["fuente"] = fuente
+        archivos[nombre] = entrada
     (carpeta / "kit.json").write_text(
         json.dumps({"semilla": semilla, "sample_rate": SR, "archivos": archivos},
                    ensure_ascii=False, indent=2), encoding="utf-8")
-    return archivos
+    return archivos, len(fuentes)
 
 
 def main():
@@ -167,9 +244,14 @@ def main():
     p.add_argument("carpeta")
     p.add_argument("--semilla", type=int, default=7, help="semilla de la síntesis (7 por defecto)")
     a = p.parse_args()
-    archivos = generar(a.carpeta, a.semilla)
-    print(f"OK {len(archivos)} sonidos -> {Path(a.carpeta) / 'kit.json'}")
+    try:
+        archivos, de_archivo = generar(a.carpeta, a.semilla)
+    except ErrorSfx as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    print(f"OK {len(archivos)} sonidos ({de_archivo} de archivo) -> {Path(a.carpeta) / 'kit.json'}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
