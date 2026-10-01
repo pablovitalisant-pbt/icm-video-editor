@@ -57,3 +57,10 @@ Archivos en `src/componentes/graficos/`. Demo: `DemoFuncionales` (`props/demo-fu
 
 - `Marca` — props `tipo` ("x" | "check" | "flecha_arriba" | "flecha_abajo"), `x`, `y` (centro), `tamano_px` (por defecto 160), `inicio_s`. SVG de trazo (0,12 × tamaño, puntas redondeadas): "x" y "flecha_abajo" en `negativo`, "check" y "flecha_arriba" en `positivo`. Entra con `Pop`. Para tachar, `tamano_px` ≈ el ancho de lo que tacha.
 - `Lista` — props `items` [{`texto`, `aparece_s`}], `x0`, `y0`, `ancho` (950), `tamano_px` (56), `interlineado` (1,5). Viñeta cuadrada `acento_principal` + texto `texto` 400 blanco; `*palabra*` sale en `acento_principal` 700. Cada renglón entra en su `aparece_s` (opacidad y 20 px hacia arriba, `escalonado.item_s`) y se queda; un texto largo salta de línea con sangría.
+
+## Flujo y DosColumnas (S-026)
+
+Archivos en `src/componentes/graficos/`. Demo: `DemoComparacion` (`props/demo-comparacion.json`: la lámina ANTES / AHORA del piloto). Tests: `tests/test_comparacion.py`.
+
+- `Flujo` — props `pasos` [{`texto`, `aparece_s`, `destacado`?}], `x_centro`, `y0`, `ancho`, `tamano_px` (44). Cajas con borde `acento_secundario` de 3 px y radio de `rotulo_enlace.radio_px`, texto `texto` 700 MAYÚSCULAS blanco (salta de línea si no cabe); el `destacado` va lleno de `acento_principal`. Flecha hacia abajo entre pasos, que aparece con el de abajo. Cada paso entra con `Pop`.
+- `DosColumnas` — props `izquierda`, `derecha` ({`titulo`, `titulo_aparece_s`, `forma` "lista" | "flujo", `items`}), `y0` (300). Dos columnas en x 65-1015 con 40 px entre ellas y una línea `linea` al medio (hasta el pie de la zona segura) que aparece con el primer título; títulos `titulos` 700 MAYÚSCULAS `acento_principal` de 72 px con `MaquinaEscribir`; debajo, `Lista` (48 px) o `Flujo`. Lee la zona segura de `formatos.reel` (hoy el único perfil).
