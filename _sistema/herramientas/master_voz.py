@@ -1,8 +1,8 @@
 """La voz del corte a la sonoridad del estilo (B11): paso alto, compresor (solo si hace
-falta) y `loudnorm` en dos pasadas, sin tocar el video (`-c:v copy`). Al terminar mide la
-salida y escribe <salida>.json con lo que entró, lo que salió, el objetivo, la rama usada y
-si cumple. NO arma el montaje (eso es S-028) ni mezcla música o efectos: solo deja la voz en
-el punto del estilo.
+falta) y ganancia fija con limitador de picos, sin tocar el video (`-c:v copy`). Al terminar
+mide la salida y escribe <salida>.json con lo que entró, lo que salió, el objetivo, la rama
+usada y si cumple. NO arma el montaje (eso es S-028) ni mezcla música o efectos: solo deja la
+voz en el punto del estilo.
 Uso: python master_voz.py <entrada> <salida> [--lufs -16.7] [--lra 4] [--lra_min 3]
      [--tp -1.0]"""
 
@@ -15,6 +15,8 @@ from pathlib import Path
 
 SR = 48000
 MIN_HZ = 70.0            # paso alto: fuera el ruido de sala por debajo de la voz
+FS_LIM = 192000          # el limitador corre 4x por encima para ver el pico inter-muestras
+#                          (a 48 kHz recorta la muestra y el pico verdadero se le va ~1,5 dB)
 MARGENES_DB = (6.0, 12.0, 18.0, 24.0)   # umbral del compresor por debajo de la sonoridad
 #                          medida: cuanto más chico, menos empareja. Se prueban en orden y
 #                          se para en el primero que deje el LRA en el rango; el último es el
@@ -25,6 +27,11 @@ RELAX_MS = 150.0
 CON_VIDEO = {".mp4", ".mov", ".mkv"}
 TOL_LUFS = 0.5           # el contrato: integrado a ±0,5 LU del objetivo
 TOL_LRA = 0.5            # el contrato: LRA entre el piso − 0,5 y el objetivo + 0,5
+MARGEN_PICO_DB = 0.5     # el techo se deja 0,5 dB abajo: el AAC sube el pico al codificar
+LIM_ATAQUE_MS = 1.0      # el limitador corta la oclusiva (unos 2 ms), no la voz
+LIM_RELAX_MS = 50.0
+LIM_MIN, LIM_MAX = 0.0625, 1.0   # alimiter solo acepta el límite en esta escala
+TOL_CORRECCION = 0.3     # si el limitador corre el integrado más que esto, se corrige
 COLA = 400               # caracteres de stderr que se guardan en el mensaje de error
 SIN_COMPRESOR = "sin_compresor"      # la entrada ya viene en el rango
 CON_COMPRESOR = "compresor"          # la entrada viene con más rango: se empareja
@@ -60,13 +67,14 @@ def _pistas(ruta):
             duracion)
 
 
-def _medir(ruta):
-    """El bloque Summary de ebur128: integrado (LUFS), LRA (LU) y pico verdadero (dBTP)."""
+def _medir(ruta, filtro="ebur128=peak=true"):
+    """El bloque Summary de ebur128: integrado (LUFS), LRA (LU), su piso y el pico (dBTP)."""
     proceso = _correr(["ffmpeg", "-nostats", "-i", str(ruta), "-map", "0:a:0",
-                       "-af", "ebur128=peak=true", "-f", "null", "-"])
+                       "-af", filtro, "-f", "null", "-"])
     resumen = _texto(proceso.stderr).rsplit("Summary:", 1)[-1] if proceso.returncode == 0 else ""
     patrones = {"integrado_lufs": r"I:\s*(-?[\d.]+)\s*LUFS",
                 "rango_lra": r"LRA:\s*(-?[\d.]+)\s*LU",
+                "piso_lufs": r"LRA low:\s*(-?[\d.]+)\s*LUFS",
                 "pico_verdadero_dbtp": r"Peak:\s*(-?[\d.]+)\s*dBFS"}
     hallados = {clave: re.search(patron, resumen) for clave, patron in patrones.items()}
     if not all(hallados.values()):
@@ -77,7 +85,7 @@ def _medir(ruta):
 def _cadena(medido_lufs, margen_db=None):
     """Paso alto y, si `margen_db` no es None, compresor. El umbral va en amplitud y relativo
     a la sonoridad medida de la entrada (acompressor solo lo acepta entre 0,0009766 y 1, o
-    sea −60 a 0 dB), y el `loudnorm` que sigue pone la ganancia: aquí no hace falta `makeup`."""
+    sea −60 a 0 dB); la ganancia la pone el limitador que sigue: aquí no hace falta `makeup`."""
     paso_alto = "highpass=f=%.0f" % MIN_HZ
     if margen_db is None:
         return paso_alto
@@ -86,15 +94,19 @@ def _cadena(medido_lufs, margen_db=None):
             ":makeup=1" % (umbral, RATIO, ATAQUE_MS, RELAX_MS))
 
 
-def _loudnorm_medido(entrada, filtro):
-    """Primera pasada: lo que mide `loudnorm` de la señal ya pasada por la cadena."""
-    proceso = _correr(["ffmpeg", "-nostats", "-i", str(entrada), "-map", "0:a:0",
-                       "-af", filtro, "-f", "null", "-"])
-    texto = _texto(proceso.stderr)
-    bloque = re.search(r"\{[^{}]*\}", texto.rsplit("Parsed_loudnorm", 1)[-1])
-    if proceso.returncode != 0 or bloque is None:
-        raise ErrorMaster("loudnorm no pudo medir la entrada: " + texto.strip()[-COLA:])
-    return json.loads(bloque.group(0))
+def _con_ganancia(cadena, ganancia_db, techo_db, cola):
+    """El limitador delante de la ganancia: `techo_db` es el techo en la escala de la entrada,
+    para que después de subir quede donde toca. Corre a FS_LIM para recortar el pico
+    inter-muestras — `alimiter` solo ve la muestra, y sobre material denso el pico verdadero se
+    le va ~1,5 dB por encima. `level=disabled` porque `alimiter` si no normaliza la salida a
+    0 dB por su cuenta, y aquí la ganancia la pone `volume`, una sola."""
+    limite_db = min(0.0, techo_db - ganancia_db)
+    # ponytail: `alimiter` no acepta un límite por debajo de −24 dB (0,0625); con entradas tan
+    # bajas el techo no se puede sostener y `cumple` sale falso, que es lo que hay que saber.
+    limite = max(LIM_MIN, min(LIM_MAX, 10.0 ** (limite_db / 20.0)))
+    return ("%s,aresample=%d,alimiter=limit=%.8f:attack=%.1f:release=%.1f:level=disabled"
+            ",aresample=%d,volume=%.4fdB%s[outa]"
+            % (cadena, FS_LIM, limite, LIM_ATAQUE_MS, LIM_RELAX_MS, SR, ganancia_db, cola))
 
 
 def _render(entrada, salida, filtro, video):
@@ -105,7 +117,7 @@ def _render(entrada, salida, filtro, video):
         orden += ["-map", "0:v:0", "-map", "[outa]", "-c:v", "copy", "-c:a", "aac",
                   "-ar", str(SR), "-b:a", "256k", "-movflags", "+faststart"]
     else:
-        orden += ["-map", "[outa]", "-c:a", "pcm_s16le"]
+        orden += ["-map", "[outa]", "-c:a", "pcm_s16le", "-ar", str(SR)]
     orden.append(str(salida))
     proceso = _correr(orden)
     if proceso.returncode != 0:
@@ -113,26 +125,41 @@ def _render(entrada, salida, filtro, video):
 
 
 def _masterizar(entrada, salida, cadena, args, duracion_audio, video):
-    """`loudnorm` en dos pasadas (mide y luego aplica) y devuelve lo que quedó en la salida.
-    La segunda pasada con los valores medidos y `linear=true` es una sola ganancia, sin tocar
-    la dinámica otra vez; si `loudnorm` no puede —el pico se le iría del objetivo— avisa por
-    stderr y sigue en modo dinámico, que sí empareja (y por eso se mide la salida: el LRA que
-    entrega el modo dinámico es el que decide si el margen del compresor sirvió).
-    `loudnorm` deja el último paquete del AAC con un salto de reloj de ~90 ms: la señal
-    decodificada es la misma y no hay desfase, pero el contenedor dice que el audio dura
-    0,1 s más y eso descuadra el video (montar.py avisa a partir de un cuadro). El `atrim`
-    recorta el audio a lo que duraba el de la entrada; el video no se toca."""
-    pedido = "I=%.1f:LRA=%.1f:TP=%.1f" % (args.lufs, args.lra, args.tp)
-    p1 = _loudnorm_medido(entrada, f"{cadena},loudnorm={pedido}:print_format=json")
+    """Ganancia fija (objetivo − lo medido) con el limitador delante, y devuelve lo que quedó
+    en la salida, la ganancia puesta y lo que bajó el limitador en el peor pico. `loudnorm` no
+    sirve para subir esto: con el piloto (+13,7 dB) los picos de la entrada se irían a
+    +5,6 dBTP, `linear` no puede y cae a modo dinámico, que comprime (S-032 midió LRA 2,4).
+    `alimiter` mide por ventanas de milisegundos: recorta la oclusiva y deja el rango quieto.
+    El AAC deja el último paquete con un salto de reloj de ~90 ms: la señal decodificada es la
+    misma, pero el contenedor dice que el audio dura 0,1 s más y eso descuadra el video
+    (montar.py avisa a partir de un cuadro). El `atrim` recorta a lo que duraba la entrada.
+    Si el limitador corrió el integrado más de TOL_CORRECCION LU —o si el pico verdadero de la
+    salida se pasó del techo—, se corrige una vez y se vuelve a pasar.
+    `alimiter` recorta la muestra, no el pico verdadero: sobre material denso el inter-muestras
+    queda ~1,5 dB por encima y el margen de 0,5 dB no alcanza, así que el limitador se aprieta
+    exactamente lo que se pasó (medido sobre el archivo final, que es el que manda)."""
+    medido = _medir(entrada, f"{cadena},ebur128=peak=true")
+    ganancia_db = args.lufs - medido["integrado_lufs"]
+    margen_db = MARGEN_PICO_DB
     cola = "" if duracion_audio is None else ",atrim=duration=%.6f" % duracion_audio
-    filtro = ("%s,loudnorm=%s:measured_I=%s:measured_LRA=%s:measured_TP=%s"
-              ":measured_thresh=%s:offset=%s:linear=true%s[outa]"
-              % (cadena, pedido, p1["input_i"], p1["input_lra"], p1["input_tp"],
-                 p1["input_thresh"], p1["target_offset"], cola))
     salida.parent.mkdir(parents=True, exist_ok=True)
-    _render(entrada, salida, filtro, video)
-    # El pico se mide sobre el archivo final: el AAC lo puede subir al codificar.
-    return _medir(salida)
+    _render(entrada, salida, _con_ganancia(cadena, ganancia_db, args.tp - margen_db, cola),
+            video)
+    # El pico se mide sobre el archivo final: el AAC lo sube al codificar y `alimiter` no ve
+    # los inter-muestras.
+    medida = _medir(salida)
+    exceso_db = medida["pico_verdadero_dbtp"] - args.tp
+    if exceso_db > 0:
+        margen_db += exceso_db + 0.1
+    if exceso_db > 0 or abs(medida["integrado_lufs"] - args.lufs) > TOL_CORRECCION:
+        ganancia_db += args.lufs - medida["integrado_lufs"]
+        _render(entrada, salida, _con_ganancia(cadena, ganancia_db, args.tp - margen_db, cola),
+                video)
+        medida = _medir(salida)
+    # Lo que bajó el limitador: del pico que entra a la cadena al techo que se le puso.
+    bajada_db = max(0.0, medido["pico_verdadero_dbtp"]
+                    - min(0.0, args.tp - margen_db - ganancia_db))
+    return medida, ganancia_db, bajada_db
 
 
 def _en_rango(lra, args):
@@ -176,22 +203,25 @@ def main(argv=None):
             rama = BAJO_PISO
             aviso = ("la entrada ya viene por debajo del piso (LRA %.2f < %.1f LU): no se "
                      "expande" % (medido["rango_lra"], args.lra_min))
-            salida_medida = pasar(None)
+            salida_medida, ganancia_db, bajada_db = pasar(None)
         elif medido["rango_lra"] <= args.lra:
             rama = SIN_COMPRESOR
-            salida_medida = pasar(None)
+            salida_medida, ganancia_db, bajada_db = pasar(None)
         else:
             rama = CON_COMPRESOR
-            for margen in MARGENES_DB:
-                medida = pasar(margen)
-                if margen_db is None or (abs(medida["rango_lra"] - args.lra)
-                                         < abs(salida_medida["rango_lra"] - args.lra)):
+            margen_db = MARGENES_DB[0]
+            salida_medida, ganancia_db, bajada_db = pasar(margen_db)
+            for margen in MARGENES_DB[1:]:
+                medida, ganancia, bajada = pasar(margen)
+                if (abs(medida["rango_lra"] - args.lra)
+                        < abs(salida_medida["rango_lra"] - args.lra)):
                     margen_db, salida_medida = margen, medida
+                    ganancia_db, bajada_db = ganancia, bajada
                 if _en_rango(medida["rango_lra"], args):
                     break
             if not _en_rango(salida_medida["rango_lra"], args):
                 # Ninguno entró: queda el que más se acerque, que no es el último escrito.
-                salida_medida = pasar(margen_db)
+                salida_medida, ganancia_db, bajada_db = pasar(margen_db)
     except ErrorMaster as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -204,7 +234,8 @@ def main(argv=None):
               and salida_medida["pico_verdadero_dbtp"] <= args.tp)
     datos = {"archivo_entrada": str(entrada), "archivo_salida": str(salida),
              "objetivo": objetivo, "entrada": medido, "salida": salida_medida,
-             "rama": rama, "margen_db": margen_db, "aviso": aviso, "cumple": cumple}
+             "rama": rama, "margen_db": margen_db, "ganancia_db": round(ganancia_db, 2),
+             "bajada_limitador_db": round(bajada_db, 2), "aviso": aviso, "cumple": cumple}
     Path(str(salida) + ".json").write_text(
         json.dumps(datos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

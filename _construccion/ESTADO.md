@@ -85,4 +85,5 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-030 | `master_voz.py`: la voz a la sonoridad del estilo (B11) | verde (rango dinámico en S-032) | ver `git log` |
 | S-032 | `master_voz.py`: rango dinámico dentro del objetivo (B11) | verde (el caso real sigue en S-034) | ver `git log` |
 | S-033 | `cortes.py`: no cortar adentro de una palabra (B08) | verde | ver `git log` |
-| S-034 | `master_voz.py`: subir la voz con limitador, sin modo dinámico (B11) | en curso | — |
+| S-034 | `master_voz.py`: subir la voz con limitador, sin modo dinámico (B11) | verde | ver `git log` |
+| S-031 | `sfx_kit.py`: el kit de efectos del estilo, generado (B11) | en curso | — |

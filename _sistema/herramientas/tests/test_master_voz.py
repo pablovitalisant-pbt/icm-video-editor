@@ -1,4 +1,4 @@
-"""Tests de master_voz.py (S-030 + S-032): la voz del corte a la sonoridad del estilo (B11).
+"""Tests de master_voz.py (S-030 + S-032 + S-034): la voz del corte a la sonoridad del estilo.
 
 Señales sintéticas: "habla" de ruido rosa con envolvente de sílabas (ráfagas de 150-300 ms
 con pausas, armadas con numpy) y un suave recorte (tanh) que le baja el factor de cresta a
@@ -10,6 +10,9 @@ Carpeta temporal con tildes, ñ y espacios.
 S-032 (rango dinámico): el caso 1 entra con LRA 3,5 (dentro del objetivo 3-4) y no se toca
 con compresor; el caso 2 entra con LRA ~12 (dos mitades a -24 y -13 LUFS) y solo se empareja
 hasta el rango; el caso 3 entra por debajo del piso y avisa en vez de expandir.
+S-034 (subir sin modo dinámico): el caso 5 es el del piloto, voz a -30 LUFS con clics de
+2 ms cada 0,5 s (cresta > 20 dB): con ganancia fija los picos se irían a +13,7 dBTP, así que
+el limitador los recorta y el LRA no se toca.
 """
 
 import json
@@ -66,6 +69,20 @@ def habla(segundos, seed):
     x = x * env
     x = np.tanh(2.0 * x / np.std(x))                            # cresta ~10 dB
     return x / (np.abs(x).max() + 1e-12)
+
+
+def leer_wav(ruta):
+    with wave.open(str(ruta), "rb") as w:
+        return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768.0
+
+
+def clics(x, cada_s=0.5, ms=2.0, hz=2000.0, amp=0.35):
+    """Clics de 2 ms cada 0,5 s, el pico corto (cresta > 20 dB) que trae el piloto."""
+    golpe = amp * np.sin(2 * np.pi * hz * np.arange(int(ms / 1000.0 * SR)) / SR)
+    golpe *= np.hanning(len(golpe))
+    for i in range(0, len(x) - len(golpe), int(cada_s * SR)):
+        x[i:i + len(golpe)] += golpe
+    return np.clip(x, -1.0, 1.0)
 
 
 def escribir_wav(ruta, x):
@@ -127,6 +144,19 @@ class Base(unittest.TestCase):
         ffmpeg(["-i", str(a), "-i", str(b), "-filter_complex",
                 "[0:a][1:a]concat=n=2:v=0:a=1[o]", "-map", "[o]", str(entrada)])
         return entrada
+
+    def piloto(self, lufs=-30.4):
+        """El caso del piloto: −30,4 LUFS, LRA ~3,5 (dos mitades) y los clics encima."""
+        escribir_wav(self.dir / "pa.wav", habla(10.0, 21))
+        escribir_wav(self.dir / "pb.wav", habla(10.0, 22))
+        a = wav_a(self.dir / "pa.wav", self.dir / "pa2.wav", -32.0)
+        b = wav_a(self.dir / "pb.wav", self.dir / "pb2.wav", -29.0)
+        dos = self.dir / "piloto liso.wav"
+        ffmpeg(["-i", str(a), "-i", str(b), "-filter_complex",
+                "[0:a][1:a]concat=n=2:v=0:a=1[o]", "-map", "[o]", str(dos)])
+        crudo = self.dir / "piloto crudo.wav"
+        escribir_wav(crudo, clics(leer_wav(dos)))
+        return wav_a(crudo, self.dir / "piloto ñ.wav", lufs)
 
     def invocar(self, entrada, salida, *opts):
         if salida.exists():
@@ -209,6 +239,28 @@ class TestMasterVoz(Base):
         # La entrada ya viene por debajo del piso (LRA ~0,8): no se expande y se avisa.
         self.assertEqual(j["rama"], "entrada_bajo_lra", j)
         self.assertTrue(j["aviso"], j)
+        self.assertTrue(j["cumple"], j)
+
+    def test_5_piloto_sube_con_limitador_sin_tocar_el_lra(self):
+        """El corte del piloto (−30,4 LUFS, LRA 3,5, cresta > 20 dB): +13,7 dB de ganancia fija
+        con los clics recortados por el limitador -> −16,7 ± 0,5 LUFS, pico <= −1,0 dBTP y
+        LRA a ±0,5 del de la entrada; el .json dice la ganancia y lo que bajó el limitador."""
+        entrada = self.piloto()
+        integrado, lra, pico = medicion(entrada)
+        self.assertAlmostEqual(integrado, -30.4, delta=TOL_LUFS, msg="el sintético no entra a −30,4")
+        self.assertGreater(pico - integrado, 20.0, "el sintético no tiene picos cortos altos")
+        self.assertGreaterEqual(lra, 2.5, "el sintético no entra por el rango")
+        self.assertLessEqual(lra, 4.0, "el sintético no entra por el rango")
+
+        r, j, salida = self.invocar(entrada, self.dir / "salida 5.wav")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        sal_integrado, sal_lra, sal_pico = medicion(salida)
+        self.assertAlmostEqual(sal_integrado, -16.7, delta=TOL_LUFS)
+        self.assertLessEqual(sal_pico, -1.0 + 1e-9, "los clics se fueron del techo")
+        self.assertAlmostEqual(sal_lra, lra, delta=0.5, msg="el limitador cambió el rango")
+        self.assertEqual(j["rama"], "sin_compresor", j)
+        self.assertAlmostEqual(j["ganancia_db"], 13.7, delta=1.0, msg=j)
+        self.assertGreater(j["bajada_limitador_db"], 5.0, msg=j)
         self.assertTrue(j["cumple"], j)
 
     def test_4_errores(self):
