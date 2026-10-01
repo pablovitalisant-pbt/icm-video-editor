@@ -88,4 +88,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-033 | `cortes.py`: no cortar adentro de una palabra (B08) | verde | ver `git log` |
 | S-034 | `master_voz.py`: subir la voz con limitador, sin modo dinámico (B11) | verde | ver `git log` |
 | S-031 | `sfx_kit.py`: el kit de efectos del estilo, generado (B11) | verde | ver `git log` |
-| S-035 | `mezclar.py`: voz + efectos a la sonoridad del estilo (B11) | en curso | — |
+| S-035 | `mezclar.py`: voz + efectos a la sonoridad del estilo (B11) | verde | ver `git log` |
