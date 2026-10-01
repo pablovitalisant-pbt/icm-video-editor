@@ -1,13 +1,14 @@
 # ESTADO de la construcción
 
-Actualizado: 2026-09-30 · cuenta A
+Actualizado: 2026-10-01 · cuenta A
 
 ## Ahora
 
-- En curso: bloque A del piloto. Hechas: S00, A01, A02, A03, A04, A05, A06, A07; del bloque B, B01 a B04 (`videos/pbravo-cambio-paradigma-reel/`). Siguiente del bloque B: B05, parada de Pablo. B02 en curso: raw transcrito entero (WhisperX small, 447 s; `videos/pbravo-cambio-paradigma-reel/transcripcion/raw-transcript.json`) y segmentado (`raw-segmentos.json`); el Bloque 1 se dice entre 18,0 y 131,8 s de una sola toma (`ubicacion-tramo.json`: líneas 2-12 del guion entre 56,9 y 131,8 s; la línea 1 dicha con otras palabras en 18,0-44,8 s). B02 documentada.
-- A medio hacer: A08. Hecho: tokens del estilo en `estilos/servicios-digitales-pbt/style-system.json` (colores, tipografías, tamaños reel, tiempos de animación, sacados de EDITING_STYLE.md). S-010 verde (proyecto Remotion base en `_sistema/remotion/`, remotion 4.0.531). S-011 FraseClave verde. S-012 Contador verde. S-013 primitivas de gráfico verde. S-014 composición verde (ajustes en S-018). S-015 transiciones verde. Catálogo de componentes en `_sistema/remotion/COMPONENTES.md`. Cola de slices de Remotion, en serie (todos tocan Root.tsx): S-015 transiciones (verde), S-022 Encuadre + ZoomEnfasis (verde), S-016 Marca + Lista (verde), S-026 Flujo + DosColumnas (verde: el gráfico ANTES/AHORA del piloto), S-017 fuentes como archivos del estilo (verde), S-018 ajustes de DisenoPanel/TarjetaTitulo/RotuloEnlace, S-023 ajustes de Contador/MaquinaEscribir/Brillo. En paralelo (herramientas Python del bloque B): S-020 segmentos.py (verde), S-021 ubicar.py (verde), S-024 rostro.py (verde), S-025 unidades.py (verde), S-027 cortes.py (verde), S-028 montar.py (verde), S-030 master_voz.py y S-031 sfx_kit.py (B11). Probado con el raw: corte de 59,5 s de la opción 1 en `_sistema/remotion/out/prueba-piloto/`. Contrato listo: S-029 composición Montaje (va después de S-026, S-017, S-018, S-023). Contratos escritos en `_construccion/slices/`. Borradores: `estilos/servicios-digitales-pbt/GRAPHICS_GUIDE.md` y `_construccion/borradores/A08_CONTEXT.md` (pasa a `etapas/A08_sistema-de-estilo/` al cerrar A08). Después: catálogo para mirar contra las secuencias de A04.
-- Siguiente acción:
-  1. A08 Style System (tokens de marca + componentes Remotion de frase clave, contador, gráfico, panel, rótulo de enlace) y `GRAPHICS_GUIDE.md`. Instalar Remotion (S00). Estilo aprobado (A-016).
+- Bloque A TERMINADO: S00, A01-A08 documentadas. El estilo `servicios-digitales-pbt` está listo para editar (tokens, fuentes, kit de efectos, GRAPHICS_GUIDE, 13 componentes en `_sistema/remotion/COMPONENTES.md`).
+- Bloque B: B01-B04 documentadas para el piloto (`videos/pbravo-cambio-paradigma-reel/`). B05 (estructura) ESPERA A PABLO: propuesta en `videos/pbravo-cambio-paradigma-reel/ESTRUCTURA.md` (opción 1 recomendada, ~57-60 s, más un CTA solo visual); se le preguntó dos veces. Borrador del CONTEXT en `_construccion/borradores/B05_CONTEXT.md`.
+- Herramientas del resto del bloque B ya verdes: `cortes.py`, `montar.py`, `master_voz.py`, `sfx_kit.py`, `mezclar.py`, `armar_plan.py`, `qa_final.py` (ver `_sistema/herramientas/CONTEXT.md`). En curso: S-029 (composición `Montaje`, arma el video desde `plan.json`).
+- Prueba de punta a punta con la opción 1 PROVISORIA (no bloqueada) en `_sistema/remotion/out/prueba-piloto/` (fuera de git): `script-lock.json`, `cortes.json` (59,91 s), `corte.mp4`, `corte-voz.mp4`, `mezcla.wav`, `visual-moments.json`, `plan/` (plan.json, efectos.json, EDIT_PLAN.md). Borrador de B06 en `_construccion/borradores/B06_CONTEXT.md`.
+- Siguiente acción: 1) verificar S-029 y renderizar el reel provisorio con el plan; 2) con la respuesta de Pablo a B05, escribir `SCRIPT_LOCK.md` + `script-lock.json` en `videos/<id>/`, rehacer cortes/plan si cambió algo, y documentar B05-B13 a medida que cada paso queda verificado en el piloto.
 
 ## Caso piloto (A-012)
 
@@ -34,7 +35,7 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | A05 | Reverse engineering del audio | §7 (17-20) | documentada |
 | A06 | Análisis narrativo | §8 (22-23); C-3 | documentada |
 | A07 | `EDITING_STYLE.md` + marca del dueño → `estilos/<slug>/`; perfil `_sistema/formatos/reel.md` (A-013) | §9 (24), §32; C-4; ejemplo 1 y 5 | documentada |
-| A08 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | plan |
+| A08 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | documentada |
 | B01 | Ingesta del raw + elegir estilo y formato → `videos/<id>/` (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | documentada |
 | B02 | Transcripción del raw | §11 (27-28); C-7 | documentada |
 | B03 | Análisis visual del raw | §12 (29-30) | documentada |
