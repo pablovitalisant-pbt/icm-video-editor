@@ -72,4 +72,5 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-014 | DisenoPanel, RotuloEnlace, TarjetaTitulo (A08) | verde (con ajustes en S-018) | ver `git log` |
 | S-019 | `inventario.py`: inventario de la carpeta del raw (B01; corre en paralelo con los de Remotion) | verde | ver `git log` |
 | S-015 | Transiciones: EntradaDesenfoque, TransicionLuz, FundidoNegro (A08) | en curso | — |
-| S-020 | `segmentos.py`: pausas, repeticiones y palabras dudosas del raw (B02) | en curso | — |
+| S-020 | `segmentos.py`: pausas, repeticiones y palabras dudosas del raw (B02) | verde | ver `git log` |
+| S-021 | `ubicar.py`: dónde se dice cada línea del guion en el raw (B02-B04) | en curso | — |

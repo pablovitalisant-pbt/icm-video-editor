@@ -17,6 +17,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | uv | 0.11.0 | crear el entorno e instalar paquetes | `uv` (ya estaba en el PC) |
 | `tecnico.py` | S-002 | ficha técnica de un video: pistas, dimensiones con rotación, fps, CFR/VFR, cuadros, sonoridad (A02, B01) | `...\.venv\Scripts\python.exe _sistema\herramientas\tecnico.py <video> <salida.json> [--frames]` |
 | `inventario.py` | S-019 | inventario de la carpeta del material de un video: tipo de cada archivo, ficha técnica de videos y audios (la de `tecnico.py`), tamaño de imágenes, avisos (VFR, rotación, sin audio, varias cámaras o tomas, audio aparte) (B01) | `...\.venv\Scripts\python.exe _sistema\herramientas\inventario.py <carpeta> <salida.json>` |
+| `segmentos.py` | S-020 | en una transcripción de WhisperX: pausas, repeticiones (tomas repetidas), falsos arranques y palabras dudosas, con tiempos; no corta nada (B02) | `...\.venv\Scripts\python.exe _sistema\herramientas\segmentos.py <whisperx.json> <salida.json> [--desde S] [--hasta S] [--pausa 0.3] [--confianza 0.5] [--ventana 30]` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -41,6 +42,12 @@ Biblioteca estándar + Pillow + `tecnico.py`; corre con el Python del entorno. N
 - La ficha de un VFR no trae la tabla de cuadros: para eso, `tecnico.py` sobre ese video.
 - Carpeta inexistente o vacía: código 1, sin JSON. Éxito: `OK <salida.json>` y el resumen.
 - `tecnico.py` expone `describir(ruta) -> dict` (la ficha sin escribir nada); `ficha()` la usa.
+
+## segmentos.py (S-020)
+
+Solo biblioteca estándar. Escribe `<salida.json>`: `archivo`; `palabras` [{`i`, `texto`, `inicio`, `fin`, `score`, `sin_tiempo`?}] (sin tiempo: toma el `fin` de la anterior); `pausas` [{`desde`, `hasta`, `duracion_s`, `antes`}] mayores que `--pausa`; `dudosas` (score < `--confianza`); `repeticiones` [{`primera`, `segunda` ({`desde_i`, `hasta_i` inclusive, `desde`, `hasta`, `texto` normalizado}), `palabras`, `separacion_s` (hueco entre las dos)}] de 3 o más palabras dentro de `--ventana` s, solo la más larga; `falsos_arranques` [{`desde`, `hasta`, ...}]; `resumen`.
+- Índices sobre la lista ya filtrada por `--desde`/`--hasta`; una repetición con una parte fuera del tramo no sale.
+- Las repeticiones cortas también marcan frases repetidas a propósito: son candidatas, las decide B05.
 
 ## eventos.py (S-003, S-004)
 
@@ -97,3 +104,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30 (S-010): render de prueba de 60 cuadros 1080 × 1920 + 3 cuadros sueltos: 28,8 s en total; la primera vez +30 s por bajar el navegador de Remotion.
 - 2026-09-30 (S-011): la suite de Remotion (11 tests con renders) tarda ~86 s: se corre en segundo plano.
 - 2026-09-30 (S-019): `inventario.py` sobre la carpeta del piloto (2 videos de 29 y 28 min, 21 imágenes, 4 documentos): ~35 s, casi todo la sonoridad de los dos videos.
+- 2026-09-30 (S-020): `segmentos.py` sobre 2.970 palabras (29 min de raw): 0,2 s.
