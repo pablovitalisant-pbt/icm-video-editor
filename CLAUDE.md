@@ -33,4 +33,4 @@ Se llena a medida que cada etapa queda documentada (A-005, A-007). Una etapa que
 |---|---|
 | crear un estilo nuevo (nombre + referencia + marca) | `etapas/A01_ingesta-referencia/CONTEXT.md`; después, en orden: `etapas/A02_analisis-tecnico/CONTEXT.md`, `etapas/A03_transcripcion-referencia/CONTEXT.md`, `etapas/A04_visual/CONTEXT.md`, `etapas/A05_audio/CONTEXT.md`, `etapas/A06_narrativa/CONTEXT.md`, `etapas/A07_estilo/CONTEXT.md` |
 | seguir un estilo a medias | ver qué salidas ya existen en `referencias/<id>/` y `estilos/<slug>/` (cada CONTEXT.md dice las suyas) y seguir con la primera etapa sin salida |
-| editar un video (estilo + formato + material) | `etapas/B01_ingesta-video/CONTEXT.md`. Lo que sigue (B02 en adelante) todavía no está construido: después de B01, parar y avisar a Pablo |
+| editar un video (estilo + formato + material) | `etapas/B01_ingesta-video/CONTEXT.md`; después `etapas/B02_transcripcion-raw/CONTEXT.md`. Lo que sigue (B03 en adelante) todavía no está construido: después de B02, parar y avisar a Pablo |

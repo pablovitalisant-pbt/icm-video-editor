@@ -5,7 +5,7 @@
 - Formato: `reel` (`_sistema/formatos/reel.md`).
 - Carpeta del material: `C:\Users\pablo\Videos\Servicios Digitales PBT\Cómo construir\Método pBRAVO` (no se modifica).
 - Video principal: `raw.mp4` (lo nombró Pablo). 1741 s, se ve 1080 × 1920 (rotación 90 en metadata), VFR (~30 fps), audio AAC mono 48 kHz a −29,1 LUFS: hay que subirlo y comprimirlo a lo del estilo (EDITING_STYLE §11).
-- Qué se edita: solo el tramo "BLOQUE 1 — EL CAMBIO DE PARADIGMA" del guion (`Guion Introducción  al Método pBRAVO.md`, líneas 12-69: el texto dicho son las líneas que empiezan con `>` bajo "### Guion"; la sección "### Pantalla" trae el gráfico ANTES / AHORA). Dónde cae en el raw: B02.
+- Qué se edita: solo el tramo "BLOQUE 1 — EL CAMBIO DE PARADIGMA" del guion (`Guion Introducción  al Método pBRAVO.md`, líneas 12-69: el texto dicho son las líneas que empiezan con `>` bajo "### Guion"; la sección "### Pantalla" trae el gráfico ANTES / AHORA). Dónde cae en el raw: ver "Tramo (B02)".
 
 ## Material de apoyo
 
@@ -22,3 +22,11 @@
 - VFR: los tiempos de cuadro están en `ingesta/raw-tecnico.frames.csv`; para editar, el tramo se pasa a 30 fps constantes.
 - Rotación 90: las dimensiones de la ficha ya están corregidas.
 - Más de un video: el segundo es otra edición, no otra cámara. No hay audio aparte (C-5 no aplica).
+
+## Tramo (B02)
+
+- Habla desde 18,0 s (antes, silencio de arranque) hasta 131,8 s; en 134,1 s empieza el Bloque 2 ("Los tres roles").
+- 18,0-44,8 s: la línea 1 del guion dicha con otras palabras: "te voy a mostrar cómo usar cualquier inteligencia artificial para que sin saber programar puedas construir lo que sea que estás deseando construir…". Candidata a gancho (lo decide B05).
+- 46,5 s: agrega el objetivo del bloque ("El objetivo aquí es que entiendas inmediatamente qué cambió con la IA y cuál es tu nuevo rol…") y sigue con la línea 2.
+- Líneas 2-12 del guion: 56,9-131,8 s, en orden (`transcripcion/ubicacion-tramo.json`). Dice "La inteligencia artificial" donde el guion dice "la IA" (100,4 s) y agrega "Yo no lo soy" (116,5 s).
+- Una sola toma: sin repeticiones ni falsos arranques. 49 pausas de más de 0,3 s (34 s en total, la mayor 2,3 s). Hablado: ~80 s.
