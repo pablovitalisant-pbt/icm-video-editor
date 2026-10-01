@@ -27,6 +27,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `sfx_kit.py` | S-031 | genera por síntesis (semilla fija) el kit de efectos de un estilo: golpe grave, drop, ping, click, tics, whoosh, cierre, + `kit.json` (B11) | `...\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py estilos\<slug>\sonidos --semilla 7` |
 | `mezclar.py` | S-035 | la pista final: voz masterizada + efectos del kit en su segundo, con el nivel del estilo respecto de la voz; estéreo 48 kHz y verificación de sonoridad y pico (B11) | `...\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py <voz> <efectos.json> <kit_carpeta> <style-system.json> <salida.wav>` |
 | `qa_final.py` | S-036 | control del video final: técnico del formato (tamaño sin rotación, fps, códecs, estéreo, faststart, duración), sonoridad y pico, primer cuadro, sincronía de las frases clave con la voz y legibilidad de cada texto del plan (B12-B13) | `...\.venv\Scripts\python.exe _sistema\herramientas\qa_final.py <final.mp4> <style-system.json> reel <salida.json> [--plan <plan.json> --cortes <cortes.json>]` |
+| `armar_plan.py` | S-037 | de `visual-moments.json` (anclas a palabras dichas) al plan de la composición `Montaje`, la lista de efectos para `mezclar.py` y `EDIT_PLAN.md`, con los tiempos reales de `cortes.json` (B06-B07) | `...\.venv\Scripts\python.exe _sistema\herramientas\armar_plan.py <visual-moments.json> <cortes.json> <style-system.json> <carpeta_salida>` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -103,6 +104,11 @@ numpy + soundfile + FFmpeg; usa el medidor y el limitador de `master_voz.py`. `e
 ## qa_final.py (S-036)
 
 Biblioteca estándar + FFmpeg; usa `tecnico.py` y el medidor de `master_voz.py`. Escribe `<salida.json>` con un control por punto (`nombre`, `ok`, `medido`, `esperado`, `detalle`) y `ok` total; código 1 si algo falla (el JSON se escribe igual). Con `--plan` y `--cortes` (los dos): cada palabra de cada `FraseClave` tiene que decirse a ±0,15 s de su entrada (una palabra en pantalla que no se dice es error), y cada texto del plan tiene que estar en pantalla al menos palabras ÷ velocidad del hablante (palabras de `cortes.palabras` ÷ suma de sus duraciones): si se puede decir en voz alta en ese tiempo, se puede leer (v2 §40).
+
+## armar_plan.py (S-037)
+
+Biblioteca estándar. Ancla = {`palabra`, `desde_s`?} → la palabra dicha más temprana con ese texto normalizado cuyo `montaje_inicio` ≥ `desde_s` − 0,2, más el `adelanto` (−0,1 s por defecto, nunca menos que 0). Las palabras de una `FraseClave` escrita como texto se buscan en orden y entran exactas (sin adelanto). `fundido: true` → `{fin_s: duración}`. Si algo no cierra (ancla no encontrada, `hasta` ≤ `desde`, capa fuera del video, momentos que se pisan), código 1 con todos los errores y no escribe nada. Forma de `visual-moments.json`: contrato S-037 y el modelo del piloto.
+- El resumen de `EDIT_PLAN.md` cuenta como cambios solo capas y paneles (falta sumar cortes de encuadre, renglones y pasos): la densidad se revisa a mano.
 
 ## eventos.py (S-003, S-004)
 

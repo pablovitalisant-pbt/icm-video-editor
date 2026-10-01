@@ -1,0 +1,251 @@
+"""Tests de armar_plan.py (S-037): de los momentos visuales al plan de `Montaje` (B06-B07).
+
+`cortes.json` sintético: las palabras con sus tiempos de montaje, sin audio ni video (el
+ancla se resuelve contra `montaje_inicio`, no se mide nada). El `style-system.json` es el
+real del estilo (se copia entero al plan). Carpetas temporales con espacios, tildes y ñ.
+Nunca medios reales de Pablo.
+"""
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+ARMAR = RAIZ / "armar_plan.py"
+ESTILO = RAIZ.parents[1] / "estilos" / "servicios-digitales-pbt" / "style-system.json"
+
+DURACION = 10.0
+PALABRAS = [
+    ("pues", 0.05, 0.30),
+    ("La", 0.40, 0.60),
+    ("inteligencia", 0.60, 1.10),
+    ("artificial", 1.10, 1.50),
+    ("NO", 1.60, 1.80),
+    ("ELIMINA", 1.80, 2.20),
+    ("necesidad", 2.50, 3.00),
+    ("equipo", 3.10, 3.60),
+    ("de", 3.70, 3.90),
+    ("direccion", 3.90, 4.40),
+    ("sino", 4.60, 4.90),
+    ("que", 5.00, 5.20),
+    ("cambia", 5.40, 5.90),
+    ("equipo", 8.00, 8.50),
+    ("hoy", 9.00, 9.30),
+]
+
+
+def cortes_json():
+    return {"palabras": [{"texto": t, "raw_inicio": i, "raw_fin": f,
+                          "montaje_inicio": i, "montaje_fin": f, "tramo": 1}
+                         for t, i, f in PALABRAS],
+            "segmentos": [], "resumen": {"duracion_s": DURACION}}
+
+
+def base(**extra):
+    vm = {"video": "demo", "estilo": "servicios-digitales-pbt", "formato": "reel",
+          "video_archivo": "corte.mp4", "audio_archivo": "mezcla.wav",
+          "encuadre": {"origen_y": 1.0, "cortes": [{"en": 0, "escala": 1.0}]},
+          "fundido": True, "entrada_desenfoque": True, "momentos": []}
+    vm.update(extra)
+    return vm
+
+
+class ArmarPlan(unittest.TestCase):
+    def setUp(self):
+        # Carpeta con espacios, tildes y ñ: la ruta de Windows que rompe todo.
+        self.tmp = Path(tempfile.mkdtemp(prefix="plan ñ á "))
+        self.cortes = self.tmp / "cortes.json"
+        self.cortes.write_text(json.dumps(cortes_json(), ensure_ascii=False),
+                               encoding="utf-8")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def correr(self, vm, palabras=None):
+        vm_path = self.tmp / "visual-moments.json"
+        vm_path.write_text(json.dumps(vm, ensure_ascii=False, indent=2), encoding="utf-8")
+        cortes = self.cortes
+        if palabras is not None:
+            cortes = self.tmp / "cortes-2.json"
+            cortes.write_text(json.dumps({"palabras": palabras, "segmentos": [],
+                                          "resumen": {"duracion_s": DURACION}},
+                                         ensure_ascii=False), encoding="utf-8")
+        salida = self.tmp / "salida"
+        r = subprocess.run([sys.executable, str(ARMAR), str(vm_path), str(cortes),
+                            str(ESTILO), str(salida)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return r, salida
+
+    def test_1_frase_clave_con_las_palabras_dichas(self):
+        capa = {"componente": "FraseClave",
+                "desde": {"palabra": "La", "desde_s": 0.3},
+                "hasta": {"palabra": "sino", "desde_s": 4.0},
+                "props": {"chica": "La inteligencia artificial", "fuerte": "NO ELIMINA"}}
+        vm = base(momentos=[{"n": 1, "desde": {"palabra": "La", "desde_s": 0.3},
+                             "hasta": {"palabra": "sino", "desde_s": 4.0},
+                             "texto_hablado": "La inteligencia artificial no elimina",
+                             "funcion": "HOOK", "motivo": "abre", "capas": [capa]}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        c = plan["capas"][0]
+        self.assertEqual(c["desde_s"], 0.3)
+        self.assertEqual(c["hasta_s"], 4.5)
+        self.assertEqual(c["props"]["chica"],
+                         [{"texto": "La", "inicio_s": 0.4},
+                          {"texto": "inteligencia", "inicio_s": 0.6},
+                          {"texto": "artificial", "inicio_s": 1.1}])
+        self.assertEqual(c["props"]["fuerte"],
+                         [{"texto": "NO", "inicio_s": 1.6},
+                          {"texto": "ELIMINA", "inicio_s": 1.8}])
+        self.assertEqual(c["props"]["salida_s"], 4.5)
+        self.assertEqual(plan["video"]["duracion_s"], DURACION)
+        self.assertEqual(plan["estilo"]["estilo"], "servicios-digitales-pbt")
+        self.assertEqual(plan["audio"], {"archivo": "mezcla.wav"})
+        self.assertEqual(plan["fundido"], {"fin_s": DURACION})
+
+    def test_2_adelanto_nunca_negativo(self):
+        capas = [{"componente": "MaquinaEscribir", "desde": {"palabra": "pues"},
+                  "props": {"texto": "HOLA"}},
+                 {"componente": "MaquinaEscribir", "desde": {"palabra": "hoy"},
+                  "props": {"texto": "CHAU"}}]
+        vm = base(momentos=[{"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                             "texto_hablado": "-", "motivo": "-", "capas": capas}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["capas"][0]["desde_s"], 0.0)     # 0,05 − 0,1 → 0
+        self.assertEqual(plan["capas"][1]["desde_s"], 8.9)     # 9,00 − 0,1
+        self.assertEqual(plan["capas"][0]["props"]["inicio_s"], 0.0)
+        self.assertEqual(plan["capas"][1]["props"]["inicio_s"], 8.9)
+
+    def test_3_palabra_repetida_toma_la_de_despues_del_ancla(self):
+        capa = {"componente": "MaquinaEscribir",
+                "desde": {"palabra": "equipo", "desde_s": 5.0}, "props": {"texto": "X"}}
+        vm = base(momentos=[{"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                             "texto_hablado": "-", "motivo": "-", "capas": [capa]}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["capas"][0]["desde_s"], 7.9)     # el "equipo" de 8,0 s
+
+    def test_4_lista_y_dos_columnas_con_anclas(self):
+        panel = {"persona_ojos_y": 769, "capas": [
+            {"componente": "Lista", "props": {"x0": 65, "y0": 520,
+             "items": [{"texto": "Uno", "aparece": {"palabra": "hoy"}}]}}]}
+        dos = {"componente": "DosColumnas", "props": {
+            "izquierda": {"titulo": "ANTES", "titulo_aparece": {"palabra": "que",
+                                                                "desde_s": 5.0},
+                          "forma": "lista",
+                          "items": [{"texto": "U", "aparece": {"palabra": "equipo",
+                                                               "desde_s": 7.5}}]},
+            "derecha": {"titulo": "AHORA", "titulo_aparece": {"palabra": "cambia",
+                                                              "desde_s": 5.0},
+                        "forma": "lista", "items": []}}}
+        vm = base(momentos=[{"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                             "texto_hablado": "-", "motivo": "-",
+                             "capas": [dos], "paneles": [panel]}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["paneles"][0]["desde_s"], 0)
+        self.assertEqual(plan["paneles"][0]["hasta_s"], DURACION)
+        self.assertEqual(plan["paneles"][0]["persona_ojos_y"], 769)
+        item = plan["paneles"][0]["capas"][0]["props"]["items"][0]
+        self.assertNotIn("aparece", item)
+        self.assertEqual(item["aparece_s"], 8.9)               # 9,00 − 0,1
+        izq = plan["capas"][0]["props"]["izquierda"]
+        self.assertNotIn("titulo_aparece", izq)
+        self.assertEqual(izq["titulo_aparece_s"], 4.9)         # 5,00 − 0,1
+        self.assertEqual(izq["items"][0]["aparece_s"], 7.9)    # 8,00 − 0,1
+        self.assertEqual(plan["capas"][0]["props"]["derecha"]["titulo_aparece_s"], 5.3)
+
+    def test_5_efecto_y_capa_comparten_tiempo(self):
+        capa = {"componente": "MaquinaEscribir",
+                "desde": {"palabra": "cambia", "desde_s": 5.0}, "props": {"texto": "X"}}
+        vm = base(momentos=[{"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                             "texto_hablado": "-", "motivo": "-", "capas": [capa],
+                             "efectos": [{"tipo": "ping",
+                                          "en": {"palabra": "cambia", "desde_s": 5.0}}]}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        efectos = json.loads((salida / "efectos.json").read_text(encoding="utf-8"))
+        self.assertEqual(efectos["efectos"], [{"tipo": "ping", "t": 5.3}])
+        self.assertEqual(plan["capas"][0]["desde_s"], efectos["efectos"][0]["t"])
+
+    def test_6_errores_juntos_y_nada_escrito(self):
+        capas = [{"componente": "MaquinaEscribir", "desde": {"palabra": "inexistente"},
+                  "props": {"texto": "X"}},
+                 {"componente": "RotuloEnlace", "desde": 2.0, "hasta": 1.0,
+                  "props": {"texto": "WEB"}}]
+        vm = base(momentos=[{"n": 1, "desde": 0, "hasta": 3, "funcion": "HOOK",
+                             "texto_hablado": "-", "motivo": "-", "capas": capas}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("inexistente", r.stderr)
+        self.assertIn("momento 1", r.stderr)
+        self.assertIn("hasta", r.stderr)
+        self.assertFalse((salida / "plan.json").exists())
+        self.assertFalse((salida / "efectos.json").exists())
+        self.assertFalse((salida / "EDIT_PLAN.md").exists())
+
+    def test_7_edit_plan_una_fila_por_momento(self):
+        vm = base(encuadre={"origen_y": 1.0,
+                            "cortes": [{"en": 0, "escala": 1.0},
+                                       {"en": {"palabra": "hoy"}, "escala": 1.25}]},
+                  momentos=[
+                      {"n": 1, "desde": 0, "hasta": 3, "funcion": "HOOK",
+                       "texto_hablado": "uno", "motivo": "a",
+                       "capas": [{"componente": "MaquinaEscribir", "props":
+                                  {"texto": "X"}}]},
+                      {"n": 2, "desde": 3, "hasta": 7, "funcion": "CONTEXTO",
+                       "texto_hablado": "dos", "motivo": "b",
+                       "efectos": [{"tipo": "ping", "en": {"palabra": "que",
+                                                           "desde_s": 5.0}}]},
+                      {"n": 3, "desde": 7, "hasta": 9.5, "funcion": "CTA",
+                       "texto_hablado": "tres", "motivo": "c"}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        md = (salida / "EDIT_PLAN.md").read_text(encoding="utf-8")
+        filas = [ln for ln in md.splitlines() if ln.startswith("|") and ln[2:3].isdigit()]
+        self.assertEqual(len(filas), 3)
+        self.assertIn("10,00", md)
+        self.assertIn("2", md)                 # dos cambios de imagen
+        self.assertIn("ping", md)
+        self.assertEqual(plan_efectos(salida), [{"tipo": "ping", "t": 4.9}])
+
+
+    def test_8_palabras_desordenadas_toma_la_primera_dicha(self):
+        """`cortes.palabras` no viene ordenado por tiempo de montaje: el hook es el tramo 1
+        aunque en el raw esté al final (así sale del piloto real). El ancla tiene que tomar
+        la palabra más temprana del montaje, no la primera de la lista."""
+        desordenadas = [{"texto": t, "raw_inicio": i, "raw_fin": f, "montaje_inicio": i,
+                         "montaje_fin": f, "tramo": 99}
+                        for t, i, f in [("hoy", 9.0, 9.3),      # el de más tarde, primero
+                                        ("La", 0.4, 0.6),
+                                        ("hoy", 2.0, 2.3),      # el de más temprano, después
+                                        ("equipo", 8.0, 8.5)]]
+        capas = [{"componente": "MaquinaEscribir", "desde": {"palabra": "La"},
+                  "props": {"texto": "X"}},
+                 {"componente": "MaquinaEscribir", "desde": {"palabra": "hoy"},
+                  "props": {"texto": "Y"}}]
+        vm = base(momentos=[{"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                             "texto_hablado": "-", "motivo": "-", "capas": capas}])
+        r, salida = self.correr(vm, palabras=desordenadas)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["capas"][0]["desde_s"], 0.3)     # "La" de 0,40 s
+        self.assertEqual(plan["capas"][1]["desde_s"], 1.9)     # "hoy" de 2,00 s, no la de 9,0
+
+
+def plan_efectos(salida):
+    return json.loads((salida / "efectos.json").read_text(encoding="utf-8"))["efectos"]
+
+
+if __name__ == "__main__":
+    unittest.main()

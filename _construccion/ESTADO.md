@@ -92,4 +92,4 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-031 | `sfx_kit.py`: el kit de efectos del estilo, generado (B11) | verde | ver `git log` |
 | S-035 | `mezclar.py`: voz + efectos a la sonoridad del estilo (B11) | verde | ver `git log` |
 | S-036 | `qa_final.py`: control técnico, audio, sincronía y legibilidad (B12-B13) | verde | ver `git log` |
-| S-037 | `armar_plan.py`: de los momentos visuales al plan de Montaje (B06-B07) | en curso | — |
+| S-037 | `armar_plan.py`: de los momentos visuales al plan de Montaje (B06-B07) | verde | ver `git log` |
