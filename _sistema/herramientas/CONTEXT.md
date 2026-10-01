@@ -21,6 +21,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | `ubicar.py` | S-021 | dónde se dice cada línea de un texto (guion) en una transcripción de WhisperX: todas las tomas, la cadena en orden y el tramo que cubre (B02-B05) | `...\.venv\Scripts\python.exe _sistema\herramientas\ubicar.py <whisperx.json> <texto.txt> <salida.json> [--umbral 0.6] [--ventana 120]` |
 | `rostro.py` | S-024 | dónde está la cara de la persona en un video (caja, ojos, nariz, boca) cada N s, y su mediana y movimiento, en coordenadas del video como se ve (B03) | `...\.venv\Scripts\python.exe _sistema\herramientas\rostro.py <video> <salida.json> [--desde S] [--hasta S] [--cada 0.5] [--ancho 540]` |
 | `unidades.py` | S-025 | un tramo de una transcripción de WhisperX partido en oraciones, con el tiempo de su primera y última palabra, pausas y velocidad (B04) | `...\.venv\Scripts\python.exe _sistema\herramientas\unidades.py <whisperx.json> <salida.json> [--desde S] [--hasta S] [--pausa_corte 0.7]` |
+| `cortes.py` | S-027 | lista de cortes del montaje: ajusta cada tramo del script al habla real (energía del audio, umbral relativo al piso de ruido), recorta las pausas internas y da los tiempos raw → montaje de cada palabra (B08) | `...\.venv\Scripts\python.exe _sistema\herramientas\cortes.py <video_o_audio> <script-lock.json> <whisperx.json> <salida.json> [--pausa_max 0.3] [--pausa_deja 0.15] [--margen_db 10] [--pre 0.05] [--post 0.08]` |
 | `eventos.py` | S-003, S-004 | eventos visuales (cortes, animaciones), tramos quietos y hojas antes/después para clasificar mirando (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\eventos.py <video> <carpeta> [--transcript <json>] [--umbral 4.0] [--desde S] [--hasta S]` |
 | `suaves.py` | S-005 | cambios visuales bajo el umbral de eventos.py (jump cuts, frases, paneles, brillos) + hojas (A04) | `...\.venv\Scripts\python.exe _sistema\herramientas\suaves.py <video> <carpeta_eventos> [--transcript <json>]` |
 | `voz.py` | S-007 | voz y fondo: sonoridad de cada pista, voz sobre fondo, palabras/s, pausas, tono (A05, B) | `...\.venv\Scripts\python.exe _sistema\herramientas\voz.py <voz.wav> <resto.wav> <whisperx.json> <salida.json>` |
@@ -67,6 +68,12 @@ OpenCV (`cv2.FaceDetectorYN` con el modelo YuNet de `modelos/`, ver "Instalar de
 ## unidades.py (S-025)
 
 Solo biblioteca estándar; importa `segmentos.py` (misma regla para palabras sin tiempo y tramos). Una oración termina en `.`, `?`, `!` o `…` o en una pausa mayor que `--pausa_corte`. Escribe `<salida.json>`: `unidades` [{`n`, `texto`, `desde`, `hasta`, `duracion_s`, `palabras`, `desde_i`, `hasta_i`, `pausa_antes_s`, `pausa_despues_s`, `palabras_por_s`, `pausas_internas`}]; `resumen` {`unidades`, `duracion_tramo_s`, `duracion_hablada_s`, `pausas_entre_s`}.
+
+## cortes.py (S-027)
+
+Biblioteca estándar + numpy + FFmpeg (una pasada por tramo, mono 16 kHz, ventanas de 10 ms); importa `segmentos.py`. Piso de ruido = percentil 10 de todas las ventanas; habla = piso + `--margen_db`. Escribe `<salida.json>`: `segmentos` [{`raw_desde`, `raw_hasta`, `montaje_desde`, `montaje_hasta`, `tramo`, `corte_antes` ("inicio" | "entre_tramos" | "pausa_interna")}] contiguos; `palabras` [{`texto`, `raw_inicio`, `raw_fin`, `montaje_inicio`, `montaje_fin`, `tramo`}] (una palabra estirada sobre un silencio se recorta a su segmento); `resumen`; `avisos` (tramo sin habla en el borde pedido: usa los tiempos pedidos).
+- De cada pausa interna mayor que `--pausa_max` quedan `--pausa_deja` s (la mitad pegada a cada lado del habla): cada quite es un corte (jump cut) que el plan de montaje tiene que cubrir.
+- WhisperX a veces estira una palabra sobre un silencio (en el piloto, "usar" dura 8,4 s): por eso los bordes salen del audio, no de la transcripción.
 
 ## eventos.py (S-003, S-004)
 
