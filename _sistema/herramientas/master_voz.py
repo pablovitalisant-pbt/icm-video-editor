@@ -1,8 +1,10 @@
-"""La voz del corte a la sonoridad del estilo (B11): paso alto, compresor y `loudnorm` en
-dos pasadas, sin tocar el video (`-c:v copy`). Al terminar mide la salida y escribe
-<salida>.json con lo que entró, lo que salió, el objetivo y si cumple. NO arma el montaje
-(eso es S-028) ni mezcla música o efectos: solo deja la voz en el punto del estilo.
-Uso: python master_voz.py <entrada> <salida> [--lufs -16.7] [--lra 4] [--tp -1.0]"""
+"""La voz del corte a la sonoridad del estilo (B11): paso alto, compresor (solo si hace
+falta) y `loudnorm` en dos pasadas, sin tocar el video (`-c:v copy`). Al terminar mide la
+salida y escribe <salida>.json con lo que entró, lo que salió, el objetivo, la rama usada y
+si cumple. NO arma el montaje (eso es S-028) ni mezcla música o efectos: solo deja la voz en
+el punto del estilo.
+Uso: python master_voz.py <entrada> <salida> [--lufs -16.7] [--lra 4] [--lra_min 3]
+     [--tp -1.0]"""
 
 import argparse
 import json
@@ -13,16 +15,20 @@ from pathlib import Path
 
 SR = 48000
 MIN_HZ = 70.0            # paso alto: fuera el ruido de sala por debajo de la voz
-MARGEN_DB = 20.0         # el umbral del compresor, por debajo de la sonoridad medida: más
-#                          arriba comprimiría solo lo fuerte y el LRA no bajaría (medido con
-#                          dos mitades a −36 y −24 LUFS: con 20 dB el LRA sale 2,5 y cumple)
+MARGENES_DB = (6.0, 12.0, 18.0, 24.0)   # umbral del compresor por debajo de la sonoridad
+#                          medida: cuanto más chico, menos empareja. Se prueban en orden y
+#                          se para en el primero que deje el LRA en el rango; el último es el
+#                          que aplastaba la voz del piloto (S-030 midió LRA 1,3 con 20 dB)
 RATIO = 3.0
 ATAQUE_MS = 10.0
 RELAX_MS = 150.0
 CON_VIDEO = {".mp4", ".mov", ".mkv"}
 TOL_LUFS = 0.5           # el contrato: integrado a ±0,5 LU del objetivo
-TOL_LRA = 0.5            # el contrato: LRA ≤ objetivo + 0,5
+TOL_LRA = 0.5            # el contrato: LRA entre el piso − 0,5 y el objetivo + 0,5
 COLA = 400               # caracteres de stderr que se guardan en el mensaje de error
+SIN_COMPRESOR = "sin_compresor"      # la entrada ya viene en el rango
+CON_COMPRESOR = "compresor"          # la entrada viene con más rango: se empareja
+BAJO_PISO = "entrada_bajo_lra"       # la entrada ya viene por debajo del piso: no se expande
 
 
 class ErrorMaster(Exception):
@@ -68,13 +74,16 @@ def _medir(ruta):
     return {clave: float(h.group(1)) for clave, h in hallados.items()}
 
 
-def _cadena(medido_lufs):
-    """Paso alto y compresor. El umbral va en amplitud y relativo a la sonoridad medida de
-    la entrada (acompressor solo lo acepta entre 0,0009766 y 1, o sea −60 a 0 dB), y el
-    `loudnorm` que sigue pone la ganancia: aquí no hace falta `makeup`."""
-    umbral = 10.0 ** (max(-60.0, min(0.0, medido_lufs - MARGEN_DB)) / 20.0)
-    return ("highpass=f=%.0f,acompressor=threshold=%.8f:ratio=%.1f:attack=%.1f:release=%.1f"
-            ":makeup=1" % (MIN_HZ, umbral, RATIO, ATAQUE_MS, RELAX_MS))
+def _cadena(medido_lufs, margen_db=None):
+    """Paso alto y, si `margen_db` no es None, compresor. El umbral va en amplitud y relativo
+    a la sonoridad medida de la entrada (acompressor solo lo acepta entre 0,0009766 y 1, o
+    sea −60 a 0 dB), y el `loudnorm` que sigue pone la ganancia: aquí no hace falta `makeup`."""
+    paso_alto = "highpass=f=%.0f" % MIN_HZ
+    if margen_db is None:
+        return paso_alto
+    umbral = 10.0 ** (max(-60.0, min(0.0, medido_lufs - margen_db)) / 20.0)
+    return (paso_alto + ",acompressor=threshold=%.8f:ratio=%.1f:attack=%.1f:release=%.1f"
+            ":makeup=1" % (umbral, RATIO, ATAQUE_MS, RELAX_MS))
 
 
 def _loudnorm_medido(entrada, filtro):
@@ -103,6 +112,34 @@ def _render(entrada, salida, filtro, video):
         raise ErrorMaster("ffmpeg no pudo masterizar: " + _texto(proceso.stderr).strip()[:COLA])
 
 
+def _masterizar(entrada, salida, cadena, args, duracion_audio, video):
+    """`loudnorm` en dos pasadas (mide y luego aplica) y devuelve lo que quedó en la salida.
+    La segunda pasada con los valores medidos y `linear=true` es una sola ganancia, sin tocar
+    la dinámica otra vez; si `loudnorm` no puede —el pico se le iría del objetivo— avisa por
+    stderr y sigue en modo dinámico, que sí empareja (y por eso se mide la salida: el LRA que
+    entrega el modo dinámico es el que decide si el margen del compresor sirvió).
+    `loudnorm` deja el último paquete del AAC con un salto de reloj de ~90 ms: la señal
+    decodificada es la misma y no hay desfase, pero el contenedor dice que el audio dura
+    0,1 s más y eso descuadra el video (montar.py avisa a partir de un cuadro). El `atrim`
+    recorta el audio a lo que duraba el de la entrada; el video no se toca."""
+    pedido = "I=%.1f:LRA=%.1f:TP=%.1f" % (args.lufs, args.lra, args.tp)
+    p1 = _loudnorm_medido(entrada, f"{cadena},loudnorm={pedido}:print_format=json")
+    cola = "" if duracion_audio is None else ",atrim=duration=%.6f" % duracion_audio
+    filtro = ("%s,loudnorm=%s:measured_I=%s:measured_LRA=%s:measured_TP=%s"
+              ":measured_thresh=%s:offset=%s:linear=true%s[outa]"
+              % (cadena, pedido, p1["input_i"], p1["input_lra"], p1["input_tp"],
+                 p1["input_thresh"], p1["target_offset"], cola))
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    _render(entrada, salida, filtro, video)
+    # El pico se mide sobre el archivo final: el AAC lo puede subir al codificar.
+    return _medir(salida)
+
+
+def _en_rango(lra, args):
+    """El LRA que el contrato considera dentro del objetivo."""
+    return args.lra_min - TOL_LRA <= lra <= args.lra + TOL_LRA
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="La voz a la sonoridad del estilo (B11).")
@@ -110,6 +147,7 @@ def main(argv=None):
     parser.add_argument("salida")
     parser.add_argument("--lufs", type=float, default=-16.7)
     parser.add_argument("--lra", type=float, default=4.0)
+    parser.add_argument("--lra_min", type=float, default=3.0)
     parser.add_argument("--tp", type=float, default=-1.0)
     args = parser.parse_args(argv)
 
@@ -122,36 +160,51 @@ def main(argv=None):
         if not tiene_audio:
             raise ErrorMaster(f"la entrada no tiene audio: {entrada}")
         medido = _medir(entrada)
-        cadena = _cadena(medido["integrado_lufs"])
-        pedido = "I=%.1f:LRA=%.1f:TP=%.1f" % (args.lufs, args.lra, args.tp)
-        p1 = _loudnorm_medido(entrada, f"{cadena},loudnorm={pedido}:print_format=json")
-        # Segunda pasada con los valores medidos y `linear=true` (una ganancia, sin tocar la
-        # dinámica otra vez); si el loudnorm no puede —el offset se le va de rango— avisa por
-        # stderr y sigue en modo dinámico.
-        # `loudnorm` deja el último paquete del AAC con un salto de reloj de ~90 ms: la señal
-        # decodificada es la misma y no hay desfase, pero el contenedor dice que el audio dura
-        # 0,1 s más y eso descuadra el video (montar.py avisa a partir de un cuadro). El
-        # `atrim` recorta el audio a lo que duraba el de la entrada; el video no se toca.
-        cola = "" if duracion_audio is None else ",atrim=duration=%.6f" % duracion_audio
-        filtro = ("%s,loudnorm=%s:measured_I=%s:measured_LRA=%s:measured_TP=%s"
-                  ":measured_thresh=%s:offset=%s:linear=true%s[outa]"
-                  % (cadena, pedido, p1["input_i"], p1["input_lra"], p1["input_tp"],
-                     p1["input_thresh"], p1["target_offset"], cola))
-        salida.parent.mkdir(parents=True, exist_ok=True)
-        _render(entrada, salida, filtro,
-                tiene_video and salida.suffix.lower() in CON_VIDEO)
-        # El pico se mide sobre el archivo final: el AAC lo puede subir al codificar.
-        salida_medida = _medir(salida)
+        video = tiene_video and salida.suffix.lower() in CON_VIDEO
+
+        def pasar(margen_db):
+            return _masterizar(entrada, salida, _cadena(medido["integrado_lufs"], margen_db),
+                               args, duracion_audio, video)
+
+        # La compresión es la necesaria para entrar en el rango, nada más: si la entrada ya
+        # está dentro no se toca la dinámica, y si está por debajo no se expande (sería
+        # inventar señal). Por encima del techo se busca el margen de umbral más chico que
+        # deje la salida en el rango.
+        aviso = None
+        margen_db = None
+        if medido["rango_lra"] < args.lra_min:
+            rama = BAJO_PISO
+            aviso = ("la entrada ya viene por debajo del piso (LRA %.2f < %.1f LU): no se "
+                     "expande" % (medido["rango_lra"], args.lra_min))
+            salida_medida = pasar(None)
+        elif medido["rango_lra"] <= args.lra:
+            rama = SIN_COMPRESOR
+            salida_medida = pasar(None)
+        else:
+            rama = CON_COMPRESOR
+            for margen in MARGENES_DB:
+                medida = pasar(margen)
+                if margen_db is None or (abs(medida["rango_lra"] - args.lra)
+                                         < abs(salida_medida["rango_lra"] - args.lra)):
+                    margen_db, salida_medida = margen, medida
+                if _en_rango(medida["rango_lra"], args):
+                    break
+            if not _en_rango(salida_medida["rango_lra"], args):
+                # Ninguno entró: queda el que más se acerque, que no es el último escrito.
+                salida_medida = pasar(margen_db)
     except ErrorMaster as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
     cumple = (abs(salida_medida["integrado_lufs"] - args.lufs) <= TOL_LUFS
               and salida_medida["rango_lra"] <= args.lra + TOL_LRA
+              # Por debajo del piso solo si la entrada ya venía así.
+              and (salida_medida["rango_lra"] >= args.lra_min - TOL_LRA
+                   or medido["rango_lra"] < args.lra_min)
               and salida_medida["pico_verdadero_dbtp"] <= args.tp)
     datos = {"archivo_entrada": str(entrada), "archivo_salida": str(salida),
              "objetivo": objetivo, "entrada": medido, "salida": salida_medida,
-             "cumple": cumple}
+             "rama": rama, "margen_db": margen_db, "aviso": aviso, "cumple": cumple}
     Path(str(salida) + ".json").write_text(
         json.dumps(datos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

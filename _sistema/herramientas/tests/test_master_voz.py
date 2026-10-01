@@ -1,11 +1,15 @@
-"""Tests de master_voz.py (S-030): la voz del corte a la sonoridad del estilo (B11).
+"""Tests de master_voz.py (S-030 + S-032): la voz del corte a la sonoridad del estilo (B11).
 
 Señales sintéticas: "habla" de ruido rosa con envolvente de sílabas (ráfagas de 150-300 ms
-con pausas, armadas con numpy), normalizada a la sonoridad pedida con FFmpeg. Nunca un video
-real de Pablo. Carpeta temporal con tildes, ñ y espacios.
+con pausas, armadas con numpy) y un suave recorte (tanh) que le baja el factor de cresta a
+~10 dB, como el de una voz. Sin ese recorte (cresta ~20 dB) el pico obliga a `loudnorm` a
+trabajar en modo dinámico y aplasta el LRA de la salida él solo, que es justo lo que el
+slice mide. Normalizada a la sonoridad pedida con FFmpeg. Nunca un video real de Pablo.
+Carpeta temporal con tildes, ñ y espacios.
 
-El caso 2 es el que rompe un `loudnorm` a secas: dos mitades a -36 y -24 LUFS (LRA 12,3).
-Sin compresor la salida se queda en LRA ~12 y no cumple; con el compresor baja a ~2,5.
+S-032 (rango dinámico): el caso 1 entra con LRA 3,5 (dentro del objetivo 3-4) y no se toca
+con compresor; el caso 2 entra con LRA ~12 (dos mitades a -24 y -13 LUFS) y solo se empareja
+hasta el rango; el caso 3 entra por debajo del piso y avisa en vez de expandir.
 """
 
 import json
@@ -24,6 +28,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 MASTER = RAIZ / "master_voz.py"
 
 SR = 48000
+LRA_MIN = 3.0           # el contrato: el piso del rango dinámico
 TOL_LUFS = 0.5          # el contrato: integrado a ±0,5 LU del objetivo
 TOL_LRA = 0.5           # el contrato: LRA <= objetivo + 0,5
 TOL_VIDEO_S = 1.0 / 30  # un cuadro a 30 fps
@@ -43,7 +48,8 @@ def ffmpeg(args):
 
 
 def habla(segundos, seed):
-    """Ruido rosa con envolvente de sílabas: la señal que el compresor tiene que parejar."""
+    """Ruido rosa con envolvente de sílabas, recortado con tanh: la señal que el compresor
+    tiene que parejar, con un factor de cresta parecido al de una voz."""
     n = int(segundos * SR)
     rng = np.random.default_rng(seed)
     espectro = np.fft.rfft(rng.standard_normal(n))
@@ -58,6 +64,7 @@ def habla(segundos, seed):
         env[t:fin] = np.maximum(env[t:fin], np.hanning(fin - t))
         t = fin + int(rng.uniform(0.04, 0.12) * SR)             # pausa entre sílabas
     x = x * env
+    x = np.tanh(2.0 * x / np.std(x))                            # cresta ~10 dB
     return x / (np.abs(x).max() + 1e-12)
 
 
@@ -110,6 +117,17 @@ class Base(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.dir, ignore_errors=True)
 
+    def mitades(self, l1, l2, nombre="dos mitades.wav", semilla=12):
+        """Dos mitades de 20 s a las sonoridades pedidas, una detrás de otra."""
+        a = wav_a(self.habla, self.dir / "a.wav", l1)
+        cruda = self.dir / "cruda b.wav"
+        escribir_wav(cruda, habla(20.0, semilla))
+        b = wav_a(cruda, self.dir / "b.wav", l2)
+        entrada = self.dir / nombre
+        ffmpeg(["-i", str(a), "-i", str(b), "-filter_complex",
+                "[0:a][1:a]concat=n=2:v=0:a=1[o]", "-map", "[o]", str(entrada)])
+        return entrada
+
     def invocar(self, entrada, salida, *opts):
         if salida.exists():
             salida.unlink()
@@ -124,41 +142,47 @@ class Base(unittest.TestCase):
 
 class TestMasterVoz(Base):
 
-    def test_1_habla_a_menos_treinta_lufs(self):
-        """Habla sintética 20 s a -30 LUFS -> -16,7 ± 0,5 LUFS, pico <= -1,0 dBTP, y el .json
-        dice que cumple."""
-        entrada = wav_a(self.habla, self.dir / "entrada 30.wav", -30.0)
+    def test_1_entrada_dentro_del_rango_no_se_toca(self):
+        """Entrada 20 s con LRA 3,5 (dentro del objetivo 3-4) a -18,6 LUFS -> -16,7 ± 0,5 LUFS,
+        pico <= -1,0 dBTP, LRA >= 2,5 (no aplastado) y el .json dice "sin compresor"."""
+        entrada = self.mitades(-20.0, -17.5, "entrada 1.wav")
+        lra_entrada = medicion(entrada)[1]
+        self.assertGreaterEqual(lra_entrada, LRA_MIN, "el sintético no entra por el rango")
+        self.assertLessEqual(lra_entrada, 4.0, "el sintético no entra por el rango")
         r, j, salida = self.invocar(entrada, self.dir / "salida 1.wav")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertTrue(salida.is_file(), r.stdout + r.stderr)
         integrado, lra, pico = medicion(salida)
         self.assertAlmostEqual(integrado, -16.7, delta=TOL_LUFS)
-        self.assertLessEqual(pico, -1.0 + 1e-9)
+        self.assertGreaterEqual(lra, 2.5, "la salida salió aplastada")
         self.assertLessEqual(lra, 4.0 + TOL_LRA)
+        self.assertLessEqual(pico, -1.0 + 1e-9)
         # Lo que dice el .json de al lado tiene que ser eso mismo.
         self.assertEqual(j["objetivo"], {"lufs": -16.7, "lra": 4.0, "tp": -1.0})
+        self.assertEqual(j["rama"], "sin_compresor", j)
+        self.assertIsNone(j["margen_db"], j)
         self.assertTrue(j["cumple"], j)
         self.assertAlmostEqual(j["salida"]["integrado_lufs"], integrado, delta=0.15)
-        self.assertAlmostEqual(j["entrada"]["integrado_lufs"], -30.0, delta=TOL_LUFS)
+        self.assertAlmostEqual(j["entrada"]["integrado_lufs"], -18.6, delta=TOL_LUFS)
         # Éxito por stdout: "OK <salida>" y los tres números en una línea.
         self.assertEqual(r.stdout.splitlines()[0], "OK " + str(salida))
         self.assertEqual(len(r.stdout.strip().splitlines()), 2)
 
-    def test_2_lra_alto_se_empareja(self):
-        """Dos mitades a -36 y -24 LUFS (LRA de entrada 12,3): la salida tiene LRA <= 4,5."""
-        a = wav_a(self.habla, self.dir / "a.wav", -36.0)
-        escribir_wav(self.dir / "cruda b.wav", habla(20.0, 12))
-        b = wav_a(self.dir / "cruda b.wav", self.dir / "b.wav", -24.0)
-        entrada = self.dir / "dos mitades.wav"
-        ffmpeg(["-i", str(a), "-i", str(b), "-filter_complex",
-                "[0:a][1:a]concat=n=2:v=0:a=1[o]", "-map", "[o]", str(entrada)])
+    def test_2_lra_alto_se_empareja_lo_justo(self):
+        """Dos mitades a -24 y -13 LUFS (LRA de entrada ~12): la salida queda en 2,5-4,5 LU y
+        el .json dice con qué margen lo logró."""
+        entrada = self.mitades(-24.0, -13.0)
         self.assertGreaterEqual(medicion(entrada)[1], 10.0, "el sintético no tiene LRA alto")
         r, j, salida = self.invocar(entrada, self.dir / "salida 2.wav")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         integrado, lra, pico = medicion(salida)
+        self.assertGreaterEqual(lra, LRA_MIN - TOL_LRA, "la salida pasó por el piso")
         self.assertLessEqual(lra, 4.0 + TOL_LRA, "la salida sigue con el LRA de la entrada")
         self.assertAlmostEqual(integrado, -16.7, delta=TOL_LUFS)
         self.assertLessEqual(pico, -1.0 + 1e-9)
+        self.assertEqual(j["rama"], "compresor", j)
+        self.assertGreaterEqual(j["margen_db"], 6.0, j)
+        self.assertLessEqual(j["margen_db"], 24.0, j)
         self.assertTrue(j["cumple"], j)
 
     def test_3_mp4_el_video_no_se_toca(self):
@@ -182,6 +206,9 @@ class TestMasterVoz(Base):
         self.assertAlmostEqual(float(a1["duration"]), float(a0["duration"]), delta=TOL_AUDIO_S)
         self.assertEqual((a1["codec_name"], a1["sample_rate"]), ("aac", "48000"))
         self.assertAlmostEqual(medicion(salida)[0], -16.7, delta=TOL_LUFS)
+        # La entrada ya viene por debajo del piso (LRA ~0,8): no se expande y se avisa.
+        self.assertEqual(j["rama"], "entrada_bajo_lra", j)
+        self.assertTrue(j["aviso"], j)
         self.assertTrue(j["cumple"], j)
 
     def test_4_errores(self):

@@ -86,7 +86,8 @@ Biblioteca estándar + FFmpeg (una corrida; con más de ~150 segmentos, el filtr
 ## master_voz.py (S-030)
 
 Biblioteca estándar + FFmpeg. mp4 (video copiado) o wav. Escribe `<salida>.json` (entrada, salida, objetivo, `cumple`); código 1 si no cumple (la salida queda para mirar). `atrim` a la duración de entrada: `loudnorm` corre el último paquete de AAC ~90 ms y descuadraba el video.
-- Pendiente S-032: hoy comprime con un margen fijo de 20 dB y deja la voz en LRA ~1,3 (el estilo pide 3-4).
+- `--lra_min`/`--lra`: tres ramas según el LRA de la entrada (sin compresor, compresor con el margen más chico que entra en el rango, o entrada ya bajo el piso); el `.json` dice `rama` y `margen_db` (S-032).
+- Pendiente S-034: para subir mucho (el piloto, +13,7 dB) `loudnorm` cae a modo dinámico y deja LRA 2,4; se va a subir con ganancia fija y limitador de picos.
 
 ## eventos.py (S-003, S-004)
 
