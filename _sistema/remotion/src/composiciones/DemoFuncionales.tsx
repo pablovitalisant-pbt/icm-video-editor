@@ -4,7 +4,15 @@ import {Lienzo} from '../componentes/graficos/Lienzo';
 import {Lista, type ItemLista} from '../componentes/graficos/Lista';
 import {Marca} from '../componentes/graficos/Marca';
 
-export type PropsFuncionales = {estilo: Estilo; formato: 'reel'};
+export type PropsFuncionales = {
+  estilo: Estilo;
+  formato: 'reel';
+  /** La lista de PASOS a dibujar; sin ella, la de S-016 (la que mide test_funcionales). */
+  items?: ItemLista[];
+  x0?: number;
+  y0?: number;
+  tamano_px?: number;
+};
 
 const CENTRO_X = 540;
 const Y_TEXTO = 500;
@@ -19,7 +27,7 @@ const ITEMS: ItemLista[] = [
 ];
 
 /** Composición de prueba de Marca y Lista (S-016): CONTRASTE (0-2,4 s) y PASOS (2,5-5 s). */
-export const DemoFuncionales = ({estilo}: PropsFuncionales) => {
+export const DemoFuncionales = ({estilo, items = ITEMS, x0 = 65, y0 = 700, tamano_px}: PropsFuncionales) => {
   usarFuentes(estilo);
   const t = useCurrentFrame() / useVideoConfig().fps;
   const centrado = {position: 'absolute' as const, left: 0, width: '100%', textAlign: 'center' as const};
@@ -51,7 +59,7 @@ export const DemoFuncionales = ({estilo}: PropsFuncionales) => {
             <Marca estilo={estilo} tipo="flecha_arriba" x={CENTRO_X} y={Y_FLECHA} tamano_px={160} inicio_s={1.5} />
           </div>
 
-          <Lista estilo={estilo} items={ITEMS} x0={65} y0={700} />
+          <Lista estilo={estilo} items={items} x0={x0} y0={y0} tamano_px={tamano_px} />
         </>
       }
     />
