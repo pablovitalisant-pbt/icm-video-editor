@@ -24,6 +24,8 @@ export type Estilo = {
     [clave: string]: unknown;
   };
   animacion: Record<string, unknown>;
+  /** Separadores de la cifra (A-008: formato chileno). No viene en los props viejos (S-010/S-011). */
+  numeros?: {separador_miles: string; separador_decimal: string};
 };
 
 /** Familia CSS de cada tipografía, ya cargada desde Google Fonts. */
