@@ -13,7 +13,7 @@ Cómo se corren los comandos de las etapas (comprobado de punta a punta el 2026-
 
 ## Modo de ejecución: en silencio entre paradas (A-020)
 
-Se abre con `pwsh -NoProfile -File icm.ps1` en la carpeta del ICM (la primera vez, Claude Code pregunta si se confía en la carpeta: sí; sin consola, `-Pedido` y `-Salida`, ver el encabezado de `icm.ps1`): claude-deep sin preguntas de permisos (PowerShell, archivos, web y Stitch permitidos; Bash, borrar, `git commit`/`push` y el widget de preguntas, no). Lo normal es que Pablo dé solo la referencia (URL o archivo) y la carpeta del material. Desde ahí:
+Se abre con `pwsh -NoProfile -File icm.ps1` en la carpeta del ICM (la primera vez, Claude Code pregunta si se confía en la carpeta: sí; sin consola, `-Pedido` y `-Salida`, ver el encabezado de `icm.ps1`): claude-deep en modo de permisos auto, sin preguntas (prohibidos: Bash, borrar, `git commit`/`push`, el modo plan y el widget de preguntas). Lo normal es que Pablo dé solo la referencia (URL o archivo) y la carpeta del material. Desde ahí:
 
 - El único texto que el agente le escribe a Pablo es un mensaje de parada. No confirma que entendió, no avisa avances, no pregunta si sigue, no pide permiso, no resume lo hecho. Al cerrar una etapa abre la siguiente en el mismo turno; entre herramientas, nada de texto (o una línea).
 - Paradas, las únicas:
