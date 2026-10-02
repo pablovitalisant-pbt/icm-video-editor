@@ -9,6 +9,7 @@ Quién lo ejecuta: un solo agente, `claude-deep` (Claude Code + DeepSeek, en Pow
 Cómo se corren los comandos de las etapas (comprobado de punta a punta el 2026-10-01):
 - Son de PowerShell: con la herramienta PowerShell, no con Bash (en Bash se pierden las `\` de las rutas), desde la raíz del ICM salvo que la etapa diga otra carpeta. `<id>`, `<slug>`, `<raw>` y los marcadores como `R` se reemplazan por la ruta real en cada comando.
 - Lo que la etapa manda "en segundo plano" (puede pasar del tiempo máximo de una llamada): `_sistema\herramientas\fondo.ps1`, como dice `_sistema/herramientas/CONTEXT.md`.
+- Borrar no se puede (A-020): para rehacer una salida se sobrescribe; lo que sobra se deja y se anota en `ejecucion.md`.
 - FFmpeg, el Chrome sin pantalla, `Invoke-WebRequest -OutFile` y `Copy-Item` no crean carpetas: antes de escribir en una carpeta nueva, `New-Item -ItemType Directory -Force <carpeta>`. Las herramientas de Python del ICM crean las suyas.
 
 ## Modo de ejecución: en silencio entre paradas (A-020)
@@ -23,7 +24,7 @@ Se abre con `pwsh -NoProfile -File icm.ps1` en la carpeta del ICM (la primera ve
   - Fin: B12 entregado.
   - Bloqueo: solo cuando no se puede seguir sin Pablo (un archivo o dato que solo él tiene, la referencia sin audio, varias cámaras sin herramienta para sincronizarlas, una descarga que falla siempre, algo que el ICM no sabe hacer). Lo que se puede resolver se resuelve en silencio: reintentar, crear la carpeta, leer el log, otro camino de la misma etapa.
 - Lo que el pedido no dice se decide con la tabla de abajo, sin preguntar. Cada decisión por defecto y cada problema resuelto se anota, con su etapa, en `ejecucion.md` del estilo (`estilos/<slug>/`, bloque A) o del video (`videos/<id>/`, bloque B); no en el chat.
-- Mensaje de parada, corto y siempre igual:
+- Mensaje de parada, corto, siempre igual y en español neutro con tú (elige, quieres; nunca vos: elegí, querés):
   ```
   PARADA <etapa>: <qué decide Pablo, en una línea>
   Mirar: <rutas>

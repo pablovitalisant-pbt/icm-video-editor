@@ -54,6 +54,8 @@ export type Plan = {
   luz: {centro_s: number} | null;
   fundido: {fin_s: number} | null;
   entrada_desenfoque: boolean;
+  /** S-046: render de control sin ningun grafico (solo la persona), para medir si la tapan. */
+  solo_persona?: boolean;
 };
 
 /** Los componentes que el Montaje sabe dibujar (registro explicito, EDITING_STYLE.md). */

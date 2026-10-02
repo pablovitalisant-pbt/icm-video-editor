@@ -78,6 +78,7 @@ Archivos en `src/componentes/graficos/`. Demo: `DemoComparacion` (`props/demo-co
 
 Archivo: `src/composiciones/Montaje.tsx` (tipos y validación del plan en `src/logica/plan.ts`). Demo: `props/demo-montaje.json`. Tests: `tests/test_montaje.py`. Ningún video tiene código propio: el plan (`plan.json`, lo arma `armar_plan.py`) dice todo.
 
+- `solo_persona: true` (S-046, lo usa `qa_cara.py`): la persona igual (encuadre, zoom, desenfoque, el desplazamiento del panel, luz y fundido) sin ninguna capa ni el fondo ni el contenido de los paneles. Ausente o `false`: el render de siempre.
 - Plan: `estilo`, `formato`, `video` {`archivo`, `duracion_s`} (el `corte-voz.mp4`), `audio` (null o {`archivo`}: la mezcla; con ella el video va muteado), `encuadre` {`origen_y`, `cortes` [{`desde_s`, `escala`}]}, `zoom` (null o {`inicio_s`, `hasta_s`, `origen_y`}), `paneles` [{`desde_s`, `hasta_s`, `capas`, `persona_ojos_y`?}], `capas` [{`componente`, `desde_s`, `hasta_s`, `props`}], `luz` (null o {`centro_s`}), `fundido` (null o {`fin_s`}), `entrada_desenfoque`.
 - Pila: persona (`OffthreadVideo` en `Encuadre`, `ZoomEnfasis` hasta `hasta_s`, `EntradaDesenfoque`), paneles (`DisenoPanel`), capas en orden (cada una solo entre `desde_s` y `hasta_s`), luz, fundido. Tiempos absolutos (nada reinicia el reloj).
 - La validación hace fallar el render nombrando la capa: componente desconocido, tiempos al revés o fuera del video, paneles que se pisan, más de un zoom o una luz.

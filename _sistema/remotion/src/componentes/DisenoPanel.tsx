@@ -13,6 +13,8 @@ export type PropsDisenoPanel = {
   panel: ReactNode;
   /** Altura de los ojos en la capa de la persona (la mide el bloque B en el raw). */
   persona_ojos_y?: number;
+  /** S-046: baja a la persona igual que un panel, pero no dibuja el panel (control sin graficos). */
+  solo_persona?: boolean;
 };
 
 // ponytail: los tokens que este componente usa, declarados aca (mismo criterio que Contador/Lienzo).
@@ -22,12 +24,21 @@ type Tokens = {
 };
 
 /** Persona + panel del estilo (EDITING_STYLE.md §12, perfil reel): el panel va arriba y la persona debajo. */
-export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel, persona_ojos_y}: PropsDisenoPanel) => {
+export const DisenoPanel = ({
+  estilo,
+  formato,
+  inicio_s,
+  persona,
+  panel,
+  persona_ojos_y,
+  solo_persona,
+}: PropsDisenoPanel) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const tokens = estilo.formatos[formato] as unknown as Tokens;
   const [y0, y1] = tokens.panel.y;
-  const conPanel = frame >= inicio_s * fps;
+  const enPanel = frame >= inicio_s * fps;      // la persona se baja igual (S-046)
+  const conPanel = enPanel && !solo_persona;    // pero sin `solo_persona` tambien se dibuja el panel
   // El fondo del panel puede nombrar otro color del estilo (S-040: `panel.fondo`); si no, fondo_oscuro.
   const nombreFondo = tokens.panel.fondo;
   const fondo = (nombreFondo ? estilo.colores[nombreFondo] : undefined) ?? estilo.colores.fondo_oscuro;
@@ -35,7 +46,7 @@ export const DisenoPanel = ({estilo, formato, inicio_s, persona, panel, persona_
   // La persona no se achica: se baja entera para que sus ojos caigan en el medio de `cara_y`.
   // Lo que queda debajo del cuadro se recorta con el `overflow` del marco.
   const ojos_y = persona_ojos_y ?? (tokens.persona.ojos_y[0] + tokens.persona.ojos_y[1]) / 2;
-  const desplazamiento = conPanel ? (tokens.panel.cara_y[0] + tokens.panel.cara_y[1]) / 2 - ojos_y : 0;
+  const desplazamiento = enPanel ? (tokens.panel.cara_y[0] + tokens.panel.cara_y[1]) / 2 - ojos_y : 0;
 
   return (
     <AbsoluteFill style={{backgroundColor: fondo}}>

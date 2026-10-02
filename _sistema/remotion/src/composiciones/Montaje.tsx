@@ -150,6 +150,9 @@ export const Montaje = (plan: Plan) => {
   const t = frame / fps;
   const ctx: Ctx = {estilo: plan.estilo, formato: plan.formato};
   const panel = plan.paneles.find((p) => t >= p.desde_s && t < p.hasta_s);
+  // S-046: control sin graficos. La persona (encuadre, zoom, desenfoque, luz, fundido) es
+  // la misma; solo se saltan las capas del plan y las del panel.
+  const solo = !!plan.solo_persona;
 
   return (
     <AbsoluteFill style={{backgroundColor: plan.estilo.colores.fondo_oscuro}}>
@@ -159,13 +162,14 @@ export const Montaje = (plan: Plan) => {
           formato={plan.formato}
           inicio_s={panel.desde_s}
           persona={<Persona plan={plan} ctx={ctx} />}
-          panel={dibujarCapas(panel.capas, ctx)}
+          panel={solo ? null : dibujarCapas(panel.capas, ctx)}
           persona_ojos_y={panel.persona_ojos_y}
+          solo_persona={solo}
         />
       ) : (
         <Persona plan={plan} ctx={ctx} />
       )}
-      {dibujarCapas(plan.capas, ctx)}
+      {solo ? null : dibujarCapas(plan.capas, ctx)}
       {plan.luz ? (
         // Solo la luz: sin `antes`/`despues` (la pila del plan no corta imagen, la pone el montaje).
         <TransicionLuz estilo={plan.estilo} centro_s={plan.luz.centro_s} antes={null} despues={null} />

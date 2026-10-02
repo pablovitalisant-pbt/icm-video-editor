@@ -359,6 +359,65 @@ class TestMontaje(unittest.TestCase):
         self.assertIn("caja", salida.lower(), "el error no nombra la caja:\n%s" % salida[-2000:])
         self.assertIn("ancho", salida, "el error no dice que 'ancho' es el problema:\n%s" % salida[-2000:])
 
+    def test_14_solo_persona_false_no_cambia_el_cuadro(self):
+        """S-046: `solo_persona: false` deja el render igual al de hoy (sin la clave)."""
+        props = props_variante("montaje-solo-false", {"solo_persona": False})
+        destino = SALIDA / "montaje-solo-false.png"
+        if destino.exists():
+            destino.unlink()
+        remotion("still", "Montaje", "out/" + destino.name, "--frame=%d" % CUADRO_FRASE, "--props=" + props)
+        im = Image.open(destino).convert("RGB")
+        self.assertTrue(
+            np.array_equal(np.asarray(im, dtype="int16"), np.asarray(still(CUADRO_FRASE), dtype="int16")),
+            "solo_persona false cambio el cuadro",
+        )
+
+    def test_15_solo_persona_true_no_dibuja_las_capas(self):
+        """S-046: con `solo_persona: true` no queda nada de `plan.capas` (la FraseClave del
+        cuadro 30) y el cuadro es identico al de un plan sin capas."""
+        destino = SALIDA / "montaje-solo-true.png"
+        if destino.exists():
+            destino.unlink()
+        remotion("still", "Montaje", "out/" + destino.name, "--frame=%d" % CUADRO_FRASE,
+                 "--props=" + props_variante("montaje-solo-true", {"solo_persona": True}))
+        im = Image.open(destino).convert("RGB")
+        banda = (0, BANDA_FRASE[0], 1080, BANDA_FRASE[1])
+        self.assertLess(
+            cuenta(im, rgb(ACENTO_PRINCIPAL), 40, banda), 100,
+            "solo_persona true sigue dibujando la FraseClave en la banda",
+        )
+        destino2 = SALIDA / "montaje-sin-capas.png"
+        if destino2.exists():
+            destino2.unlink()
+        remotion("still", "Montaje", "out/" + destino2.name, "--frame=%d" % CUADRO_FRASE,
+                 "--props=" + props_variante("montaje-sin-capas", {"solo_persona": True, "capas": []}))
+        im2 = Image.open(destino2).convert("RGB")
+        self.assertTrue(
+            np.array_equal(np.asarray(im, dtype="int16"), np.asarray(im2, dtype="int16")),
+            "solo_persona true no es identico al plan sin capas",
+        )
+
+    def test_16_solo_persona_true_no_dibuja_el_panel(self):
+        """S-046: con `solo_persona: true`, en el cuadro del panel no queda la Lista ni el
+        relleno del panel; la persona se ve donde sin `solo_persona` estaba el panel."""
+        destino = SALIDA / "montaje-solo-panel.png"
+        if destino.exists():
+            destino.unlink()
+        remotion("still", "Montaje", "out/" + destino.name, "--frame=%d" % CUADRO_PANEL,
+                 "--props=" + props_variante("montaje-solo-panel", {"solo_persona": True}))
+        im = Image.open(destino).convert("RGB")
+        self.assertLess(
+            cuenta(im, rgb(TEXTO_SOBRE_OSCURO), 30, (65, 270, 1015, 960)), 100,
+            "solo_persona true sigue mostrando la lista del panel",
+        )
+        # En el medio del panel (y 615) se ve la persona, no el fondo del panel.
+        self.assertFalse(
+            cerca(im.getpixel((540, 615)), rgb(FONDO_OSCURO), 6),
+            "el medio del panel sigue siendo el fondo del panel: %s" % (im.getpixel((540, 615)),),
+        )
+        cambios = np.abs(np.asarray(im, dtype="int16") - np.asarray(still(CUADRO_PANEL), dtype="int16")).max(axis=2) > 40
+        self.assertGreater(int(cambios.sum()), 20000, "el panel se sigue viendo igual que sin solo_persona")
+
     def _render_roto(self, nombre, plan):
         SALIDA.mkdir(exist_ok=True)
         destino = SALIDA / (nombre + ".json")
