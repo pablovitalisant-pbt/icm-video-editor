@@ -1,0 +1,9 @@
+{
+  "name": "icm-video-editor-hyperframes",
+  "private": true,
+  "description": "Motor de las piezas de los estilos de graficos (A-022). Uso: _sistema/hyperframes/CONTEXT.md",
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.8.114"
+  }
+}

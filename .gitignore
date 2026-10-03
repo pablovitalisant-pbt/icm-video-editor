@@ -33,3 +33,6 @@ videos/*/render/publico/
 # Claves (Stitch, etc.): nunca a git
 .env
 .env.*
+
+# Renders de prueba de HyperFrames
+_sistema/hyperframes/medicion/renders/
