@@ -117,7 +117,7 @@ Por cada momento con gráfico, la clave `grafico`:
   - `banda`: el gráfico convive con la persona en una de esas franjas, sin taparle ojos ni boca. Solo para gráficos de uno o dos elementos: una frase, un número con su unidad, un rótulo, un dibujo solo.
   - `banda` + panel: tres o más elementos dibujados (una bifurcación, un proceso, una lista, una relación) y la persona tiene que seguir a la vista. El momento lleva `"paneles": [{"capas": [], "persona_ojos_y": ...}]`: `Montaje` baja a la persona y el gráfico usa el panel (en un reel, unos 690 px de alto).
   - `pantalla`: el gráfico ocupa todo el lienzo y la persona no se ve mientras dura. Para la idea que necesita todo el espacio (una comparación de dos columnas, un sistema con varios actores) o que cierra una sección.
-- `golpes`: cada parte que aparece, anclada a la palabra que la nombra (nunca a un segundo escrito a mano).
-- `desde` y `hasta` (opcionales): si el gráfico no dura todo el momento.
+- `golpes`: cada parte que aparece, anclada a la palabra que la nombra (nunca a un segundo escrito a mano). El primer golpe cae en el primer medio segundo de la ventana: un gráfico no aparece vacío. Si la idea empieza a decirse más tarde, la ventana (el `desde` del momento, o el del gráfico) empieza en la palabra de ese primer golpe.
+- `desde` y `hasta` (opcionales): si el gráfico no dura todo el momento. Con panel no se usan: la persona baja y sube con el momento, así que la ventana del gráfico es la del momento, y es el momento el que empieza en la palabra del primer golpe.
 
 El ejemplo muestra la forma del dato. No se copia su contenido en ningún video.

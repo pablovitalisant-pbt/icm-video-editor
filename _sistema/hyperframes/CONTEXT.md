@@ -86,7 +86,7 @@ Reglas (cada una evita una falla comprobada o documentada por el motor):
 10. Medidas en px del lienzo (reel: 1080 × 1920). El gráfico se queda dentro del rectángulo `libre` que eligió (zona `banda`) o de `zona_segura` (zona `pantalla`), y nunca encima de `rasgos`.
 11. Los dibujos son SVG escrito en el archivo; los textos son texto HTML (no texto dentro del SVG ni imágenes de texto): así `check` mide si se salen o si no contrastan.
 12. Colores, tipografías, radios y sombras salen de las variables y clases de `estilo/base.css`, también en los dibujos SVG (`fill="var(--color-acento-1)"`, `stroke="var(--color-borde)"`) y en lo que anima GSAP (`{ fill: "var(--color-fondo-sol)" }`). En el gráfico no se escribe ningún color a mano (`#FB4903`, `rgb(...)`, `white`): así, cuando el estilo cambia un color, el gráfico cambia solo. Un color que no está en el kit no es del estilo. Lo controla `revisar_kit.py`.
-13. El gráfico termina de salir antes de que termine su ventana: la salida empieza a más tardar 0,35 s antes de `duracion_s`.
+13. El gráfico termina de salir antes de que termine su ventana: la salida empieza a más tardar 0,35 s antes de `duracion_s`. Excepción: el fondo de un gráfico con panel no entra ni sale; está entero del primer cuadro al último (sin `fromTo` de opacidad ni de posición) y lo que entra y sale es lo que va encima.
 
 Recetas comprobadas (2026-10-03, `_sistema/hyperframes/medicion/compositions/m03.html`):
 

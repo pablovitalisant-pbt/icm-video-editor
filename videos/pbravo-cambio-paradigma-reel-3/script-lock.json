@@ -1,0 +1,69 @@
+{
+ "video": "pbravo-cambio-paradigma-reel",
+ "version": 1,
+ "aprobado": "2026-10-01, Pablo (opción 1 de ESTRUCTURA.md + CTA visual del sitio)",
+ "tramos": [
+  {
+   "n": 1,
+   "funcion": "HOOK",
+   "desde": 100.37,
+   "hasta": 106.39,
+   "texto": "La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia."
+  },
+  {
+   "n": 2,
+   "funcion": "REVELACION",
+   "desde": 43.65,
+   "hasta": 44.85,
+   "texto": "el cambio de paradigma"
+  },
+  {
+   "n": 3,
+   "funcion": "CONTEXTO",
+   "desde": 56.92,
+   "hasta": 69.06,
+   "texto": "hasta hace muy poco si tenías una idea para un software tenías básicamente dos alternativas O aprendías a programar o buscabas a alguien que supiera programar."
+  },
+  {
+   "n": 4,
+   "funcion": "PROBLEMA",
+   "desde": 69.64,
+   "hasta": 75.66,
+   "texto": "Y ese segundo camino normalmente significaba explicarle tu idea a un programador,"
+  },
+  {
+   "n": 5,
+   "funcion": "PROBLEMA",
+   "desde": 78.98,
+   "hasta": 84.69,
+   "texto": "esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas."
+  },
+  {
+   "n": 6,
+   "funcion": "CONTRASTE",
+   "desde": 85.43,
+   "hasta": 97.03,
+   "texto": "Hoy tienes una posibilidad completamente diferente. La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software."
+  },
+  {
+   "n": 7,
+   "funcion": "CONTRASTE",
+   "desde": 112.09,
+   "hasta": 117.1,
+   "texto": "Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy."
+  },
+  {
+   "n": 8,
+   "funcion": "PAYOFF",
+   "desde": 118.11,
+   "hasta": 131.78,
+   "texto": "pero te voy a enseñar a dirigir un equipo de inteligencias artificiales que van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior."
+  }
+ ],
+ "sin_voz": [
+  {
+   "que": "CTA: rótulo de enlace SERVICIOSDIGITALESPBT.SITE con el logo",
+   "donde": "últimos ~4 s, sobre el tramo 8"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+<template id="g02-template">
+  <div id="root" data-composition-id="g02" data-width="1080" data-height="1920" data-duration="1.4">
+    <!-- g02: Lo que cambió tiene nombre: el cambio de paradigma. | forma: frase | zona: pantalla -->
+    <div id="g02-fondo"></div>
+
+    <div id="g02-g1" class="k-titulo">El cambio de</div>
+
+    <div id="g02-g2">
+      <div id="g02-palabra" class="k-titulo">Paradigma</div>
+    </div>
+
+    <style>
+      [data-composition-id="g02"] #g02-fondo {
+        position: absolute; inset: 0; background: var(--color-fondo-cielo);
+      }
+      [data-composition-id="g02"] #g02-g1 {
+        position: absolute; left: 65px; top: 520px; width: 950px; height: 170px;
+        font-size: 96px; line-height: 1; text-align: center;
+      }
+      [data-composition-id="g02"] #g02-g2 {
+        position: absolute; left: 115px; top: 740px; width: 850px; height: 340px;
+        box-sizing: border-box;
+        background: var(--color-fondo); border: var(--borde-grueso) solid var(--color-borde);
+        border-radius: var(--radio-bloque);
+        display: flex; align-items: center; justify-content: center;
+      }
+      [data-composition-id="g02"] #g02-palabra {
+        font-size: 104px; line-height: 1; color: var(--color-acento-1);
+      }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g02"] ';
+        var tl = gsap.timeline({ paused: true });
+        var fin = 1.4;
+
+        tl.fromTo(S + "#g02-fondo", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power1.out" }, 0);
+
+        tl.fromTo(S + "#g02-g1", { opacity: 0, y: 40, scale: 0.9, rotation: -8 },
+          { opacity: 1, y: 0, scale: 1, rotation: -2, duration: 0.30, ease: "back.out(2.2)" }, 0.18);
+
+        tl.fromTo(S + "#g02-g2", { opacity: 0, scale: 0.7, rotation: -18, y: 50 },
+          { opacity: 1, scale: 1, rotation: -4, y: 0, duration: 0.28, ease: "back.out(2.6)" }, 0.741);
+        tl.fromTo(S + "#g02-palabra", { opacity: 0, y: 40 },
+          { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.83);
+
+        tl.to(S + "#g02-g1, " + S + "#g02-g2", { opacity: 0, y: -70, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+        tl.to(S + "#g02-fondo", { opacity: 0, duration: 0.25, ease: "power2.in" }, fin - 0.25);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g02"] = tl;
+      })();
+    </script>
+  </div>
+</template>

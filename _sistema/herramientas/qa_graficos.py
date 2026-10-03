@@ -129,6 +129,25 @@ def ventana_cara(g, cada):
     return ts
 
 
+def tiempos_panel(g, cada):
+    """Los segundos en que se vigila el fondo del panel (S-054): el arranque de la ventana
+    (`desde + 0,05`), uno cada `cada` desde `desde + cada`, y el último (`hasta − 0,1`).
+    Ordenados, sin repetir y ninguno después de `hasta − 0,1`."""
+    desde, fin = float(g["desde_s"]), float(g["hasta_s"]) - 0.1
+    ts = [round(desde + 0.05, 3)]
+    t = desde + cada
+    while t <= fin + 1e-9:
+        ts.append(round(t, 3))
+        t += cada
+    ts.append(round(fin, 3))
+    vistos, unicos = set(), []
+    for x in sorted(ts):
+        if x <= fin + 1e-9 and x not in vistos:
+            vistos.add(x)
+            unicos.append(x)
+    return unicos
+
+
 def leer_cuadro(capa, t, ancho, alto):
     """Un cuadro RGBA a media escala, por tubería. El `-c:v libvpx-vp9` ANTES de `-i` es
     obligatorio: el decodificador vp9 por defecto pierde la transparencia."""
@@ -209,10 +228,17 @@ def medir_grafico(leer, g, zona_segura, lienzo, cada, escala=ESCALA):
             f"solo {lleno * 100:.0f} % del lienzo es opaco (mínimo 98 %): falta el fondo a pantalla"))
 
     if g.get("panel"):
-        lleno = fraccion_en(opaco(rgba), g["panel"], escala)
-        controles.append(_control("fondo_panel", lleno >= MIN_FONDO_PANEL, round(lleno, 4),
-            MIN_FONDO_PANEL, f"solo {lleno * 100:.0f} % del panel es opaco (mínimo 95 %): "
-            "falta el fondo del panel"))
+        # El fondo va entero de punta a punta: se mide en toda la ventana, no en un cuadro.
+        peor, t_peor = 1.0, None
+        for tt in tiempos_panel(g, cada):
+            f = fraccion_en(opaco(leer(tt)), g["panel"], escala)
+            if f < peor or t_peor is None:
+                peor, t_peor = f, tt
+        en = f"a los {t_peor:.1f} s" if t_peor is not None else "en toda la ventana"
+        controles.append(_control("fondo_panel", peor >= MIN_FONDO_PANEL,
+            {"min": round(peor, 4), "t": t_peor}, MIN_FONDO_PANEL,
+            f"{en} el panel tiene {peor * 100:.0f} % cubierto (mínimo 95 %): el fondo del panel "
+            "va entero desde el primer cuadro hasta el último de la ventana, sin animarlo"))
         ok, medido, detalle = _provecho(caja, g["panel"], PANEL, "del panel")
     else:
         if caja is None:

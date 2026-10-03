@@ -43,9 +43,11 @@ def cortes_json():
 
 
 def g_03(**cambios):
+    # El primer golpe cae en la primera palabra de la ventana (regla S-054): la ventana
+    # empieza en "tenías" (11.5 s) y el golpe es el suyo, así que su `t` relativo es 0,0.
     g = {"id": "g03", "idea": "antes solo había dos caminos", "forma": "bifurcacion",
          "contenido": ["una idea", "camino 1", "camino 2"],
-         "golpes": [{"en": {"palabra": "dos", "desde_s": 13.0}, "que": "se abre"},
+         "golpes": [{"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece"},
                     {"en": {"palabra": "aprendías", "desde_s": 14.0}, "que": "camino 1"}]}
     g.update(cambios)
     return g
@@ -153,7 +155,7 @@ class ArmarGraficos(unittest.TestCase):
         motion = self.leer(salida, "index.motion.json")
         self.assertEqual(motion["duration"], DURACION)
         self.assertEqual(motion["assertions"],
-                         [{"kind": "appearsBy", "selector": "#g03-g1", "bySec": 13.4},
+                         [{"kind": "appearsBy", "selector": "#g03-g1", "bySec": 11.9},
                           {"kind": "appearsBy", "selector": "#g03-g2", "bySec": 14.4},
                           {"kind": "appearsBy", "selector": "#g04-g1", "bySec": 18.9}])
 
@@ -168,9 +170,9 @@ class ArmarGraficos(unittest.TestCase):
         res = Resolutor([{"texto": t, "montaje_inicio": i, "montaje_fin": f}
                          for t, i, f in PALABRAS], ADELANTO)
         self.assertEqual(res.tiempo({"palabra": "dos", "desde_s": 13.0}, "x", 11.5, "en"), 13.0)
-        self.assertEqual([go["t"] for go in g["golpes"]], [1.5, 2.5])   # relativos al inicio
+        self.assertEqual([go["t"] for go in g["golpes"]], [0.0, 2.5])   # relativos al inicio
         self.assertEqual([go["selector"] for go in g["golpes"]], ["#g03-g1", "#g03-g2"])
-        self.assertEqual([go["palabra"] for go in g["golpes"]], ["dos", "aprendías"])
+        self.assertEqual([go["palabra"] for go in g["golpes"]], ["tenías", "aprendías"])
         self.assertEqual(g["palabras"],
                          [{"texto": "tenías", "t": 0.1, "fin": 0.5},
                           {"texto": "dos", "t": 1.6, "fin": 2.0},
@@ -327,6 +329,47 @@ class ArmarGraficos(unittest.TestCase):
                            text=True, encoding="utf-8", errors="replace")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("carpeta del kit", r.stdout)
+
+    # 11 — un gráfico no aparece vacío (S-054) -------------------------------
+    def test_11_primer_golpe_en_el_primer_medio_segundo(self):
+        """La ventana empieza en su primer golpe: a 0,4 s pasa, a 0,9 s no."""
+        r, _ = self.correr(vm([m1(grafico=g_03(golpes=[{"en": 11.9, "que": "aparece"}])),
+                               m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        salida = self.tmp / "salida-golpe-tarde"
+        r2, _ = self.correr(vm([m1(grafico=g_03(golpes=[{"en": 12.4, "que": "aparece"}])),
+                                m2(), m3()]), salida=salida)
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn("momento 1 (g03)", r2.stderr)
+        self.assertIn("el primer golpe llega 0.9 s después de que empieza la ventana", r2.stderr)
+        self.assertIn("máximo 0.5 s", r2.stderr)
+        self.assertFalse(salida.exists())
+
+    # 12 — con panel la ventana es la del momento (S-054) --------------------
+    def test_12_con_panel_la_ventana_es_la_del_momento(self):
+        def con_paneles(grafico):
+            m = m1(grafico=grafico)
+            m["paneles"] = [{"capas": []}]
+            return m
+
+        r, _ = self.correr(vm([con_paneles(g_03()), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        r, _ = self.correr(vm([con_paneles(g_03(hasta=17.97)), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        salida = self.tmp / "salida-panel"
+        r, _ = self.correr(vm([con_paneles(g_03(hasta=17.6)), m2(), m3()]), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g03)", r.stderr)
+        self.assertIn("con panel la ventana del gráfico es la del momento (11.5-18 s)", r.stderr)
+        self.assertIn("quitar 'desde' y 'hasta' del gráfico", r.stderr)
+        self.assertFalse(salida.exists())
+
+        # el mismo recorte sin panel se permite (como hoy)
+        r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6)), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
 
 
 if __name__ == "__main__":

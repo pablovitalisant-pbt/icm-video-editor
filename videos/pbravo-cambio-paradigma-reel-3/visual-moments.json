@@ -1,0 +1,343 @@
+{
+  "video": "pbravo-cambio-paradigma-reel-3",
+  "estilo": "Servicios Digitales PBT",
+  "formato": "reel",
+  "video_archivo": "corte-voz.mp4",
+  "audio_archivo": "mezcla.wav",
+  "adelanto": -0.1,
+  "solo_persona": true,
+  "encuadre": {
+    "origen_y": 1.0,
+    "cortes": [
+      {"en": {"palabra": "la", "desde_s": 0.0}, "escala": 1.08},
+      {"en": {"palabra": "el", "desde_s": 6.3}, "escala": 1.25},
+      {"en": {"palabra": "hasta", "desde_s": 7.8}, "escala": 1.08},
+      {"en": {"palabra": "si", "desde_s": 9.5}, "escala": 1.25},
+      {"en": {"palabra": "tenías", "desde_s": 12.0}, "escala": 1.08},
+      {"en": {"palabra": "dos", "desde_s": 13.4}, "escala": 1.0},
+      {"en": {"palabra": "Y", "desde_s": 18.2}, "escala": 1.25},
+      {"en": {"palabra": "camino", "desde_s": 19.3}, "escala": 1.08},
+      {"en": {"palabra": "significaba", "desde_s": 21.0}, "escala": 1.25},
+      {"en": {"palabra": "idea", "desde_s": 23.0}, "escala": 1.08},
+      {"en": {"palabra": "esperar", "desde_s": 24.6}, "escala": 1.0},
+      {"en": {"palabra": "Hoy", "desde_s": 30.5}, "escala": 1.08},
+      {"en": {"palabra": "La", "desde_s": 34.6}, "escala": 1.25},
+      {"en": {"palabra": "construir", "desde_s": 40.2}, "escala": 1.08},
+      {"en": {"palabra": "Yo", "desde_s": 41.8}, "escala": 1.25},
+      {"en": {"palabra": "seas", "desde_s": 43.0}, "escala": 1.08},
+      {"en": {"palabra": "conviertas", "desde_s": 44.1}, "escala": 1.25},
+      {"en": {"palabra": "Yo", "desde_s": 46.1}, "escala": 1.08},
+      {"en": {"palabra": "pero", "desde_s": 46.8}, "escala": 1.0},
+      {"en": {"palabra": "van", "desde_s": 52.1}, "escala": 1.08},
+      {"en": {"palabra": "producto", "desde_s": 53.4}, "escala": 1.25},
+      {"en": {"palabra": "profesional", "desde_s": 55.1}, "escala": 1.08},
+      {"en": {"palabra": "tal", "desde_s": 56.0}, "escala": 1.25}
+    ]
+  },
+  "zoom": {
+    "en": {"palabra": "dirección", "desde_s": 3.6},
+    "hasta": {"palabra": "cambia", "desde_s": 5.5},
+    "origen_y": 0.4
+  },
+  "luz": {"en": {"palabra": "hasta", "desde_s": 7.8}},
+  "fundido": true,
+  "entrada_desenfoque": true,
+  "momentos": [
+    {
+      "n": 1,
+      "desde": {"palabra": "la", "desde_s": 0.0},
+      "hasta": {"palabra": "el", "desde_s": 6.3},
+      "funcion": "HOOK",
+      "texto_hablado": "La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia.",
+      "motivo": "La idea central del bloque dicha de una vez: la dirección no desaparece, se transforma. El gráfico la muestra transformándose mientras se dice.",
+      "capas": [],
+      "efectos": [
+        {"tipo": "ping", "en": {"palabra": "inteligencia", "desde_s": 0.0}},
+        {"tipo": "drop", "en": {"palabra": "cambia", "desde_s": 5.5}}
+      ],
+      "grafico": {
+        "id": "g01",
+        "idea": "La IA no borra la dirección: la transforma en otra cosa.",
+        "forma": "transformacion",
+        "contenido": [
+          "Una silueta de dirección de antes: una persona con batuta señalando a su equipo",
+          "La misma silueta transformada en una consola: la persona maneja un tablero de piezas que se arman solas",
+          "El rótulo ELIMINAR con un signo de prohibido que aparece y se va"
+        ],
+        "zona": "banda",
+        "desde": {"palabra": "la", "desde_s": 0.0},
+        "hasta": {"palabra": "cambia", "desde_s": 5.5},
+        "golpes": [
+          {"en": {"palabra": "inteligencia", "desde_s": 0.0}, "que": "entra la silueta de dirección con su batuta"},
+          {"en": {"palabra": "elimina", "desde_s": 1.9}, "que": "cae el signo de prohibido sobre ELIMINAR y se va"},
+          {"en": {"palabra": "dirección", "desde_s": 3.6}, "que": "la batuta se transforma en el tablero y las piezas se arman solas"}
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "desde": {"palabra": "el", "desde_s": 6.3},
+      "hasta": {"palabra": "hasta", "desde_s": 7.8},
+      "funcion": "REVELACION",
+      "texto_hablado": "el cambio de paradigma",
+      "motivo": "El nombre del bloque, a pantalla completa, para marcar que empieza la explicación.",
+      "capas": [],
+      "efectos": [
+        {"tipo": "golpe_grave", "en": {"palabra": "cambio", "desde_s": 6.5}}
+      ],
+      "grafico": {
+        "id": "g02",
+        "idea": "Lo que cambió tiene nombre: el cambio de paradigma.",
+        "forma": "frase",
+        "contenido": [
+          "EL CAMBIO DE PARADIGMA en grande, con PARADIGMA en el acento"
+        ],
+        "zona": "pantalla",
+        "desde": {"palabra": "el", "desde_s": 6.3},
+        "hasta": {"palabra": "hasta", "desde_s": 7.8},
+        "golpes": [
+          {"en": {"palabra": "cambio", "desde_s": 6.5}, "que": "entra EL CAMBIO DE"},
+          {"en": {"palabra": "paradigma", "desde_s": 7.0}, "que": "entra PARADIGMA en el acento y se cierra la frase"}
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "desde": {"palabra": "hasta", "desde_s": 7.8},
+      "hasta": {"palabra": "dos", "desde_s": 13.4},
+      "funcion": "CONTEXTO",
+      "texto_hablado": "hasta hace muy poco si tenías una idea para un software tenías básicamente dos alternativas",
+      "motivo": "La persona sola construye la situación de antes; los jump cuts marcan el avance hacia el punto de giro (las dos alternativas).",
+      "capas": [],
+      "efectos": []
+    },
+    {
+      "n": 4,
+      "desde": {"palabra": "dos", "desde_s": 13.4},
+      "hasta": {"palabra": "programar", "desde_s": 17.0},
+      "funcion": "CONTEXTO",
+      "texto_hablado": "tenías básicamente dos alternativas: o aprendías a programar o buscabas a alguien que supiera programar.",
+      "motivo": "La bifurcación es la idea: un solo camino de entrada y dos salidas. Lleva panel para que la persona siga a la vista.",
+      "capas": [],
+      "paneles": [{"capas": [], "persona_ojos_y": 769}],
+      "efectos": [
+        {"tipo": "whoosh", "en": {"palabra": "dos", "desde_s": 13.4}},
+        {"tipo": "click", "en": {"palabra": "aprendías", "desde_s": 14.6}},
+        {"tipo": "click", "en": {"palabra": "buscabas", "desde_s": 16.1}}
+      ],
+      "grafico": {
+        "id": "g03",
+        "idea": "Antes, una idea de software solo tenía dos caminos y ninguno era tuyo.",
+        "forma": "bifurcacion",
+        "contenido": [
+          "La idea: una ampolleta encendida",
+          "El camino que sale de ella y se abre en dos",
+          "Rama 1: una persona escribiendo código frente a una pantalla",
+          "Rama 2: una persona con la ampolleta en la mano buscando a otra"
+        ],
+        "zona": "banda",
+        "desde": {"palabra": "dos", "desde_s": 13.4},
+        "hasta": 17.2,
+        "golpes": [
+          {"en": {"palabra": "alternativas", "desde_s": 13.6}, "que": "la ampolleta se enciende y el camino se abre en dos"},
+          {"en": {"palabra": "aprendías", "desde_s": 14.6}, "que": "se llena la rama 1 con la persona que escribe código"},
+          {"en": {"palabra": "buscabas", "desde_s": 16.1}, "que": "se llena la rama 2 con la persona que va a buscar a otra"}
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "desde": {"palabra": "programar", "desde_s": 17.0},
+      "hasta": {"palabra": "esperar", "desde_s": 24.6},
+      "funcion": "PROBLEMA",
+      "texto_hablado": "Y ese segundo camino normalmente significaba explicarle tu idea a un programador,",
+      "motivo": "El problema se cuenta en la cara y en los gestos; los jump cuts sostienen el ritmo y la mano que entra y sale del cuadro da los cortes.",
+      "capas": [],
+      "efectos": []
+    },
+    {
+      "n": 6,
+      "desde": {"palabra": "esperar", "desde_s": 24.6},
+      "hasta": {"palabra": "cosas", "desde_s": 29.9},
+      "funcion": "PROBLEMA",
+      "texto_hablado": "esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas.",
+      "motivo": "Los tres costos del camino viejo son pasos en orden: uno detrás del otro hasta que el proyecto se te va del control. Lleva panel.",
+      "capas": [],
+      "paneles": [{"capas": [], "persona_ojos_y": 769}],
+      "efectos": [
+        {"tipo": "whoosh", "en": {"palabra": "esperar", "desde_s": 24.6}},
+        {"tipo": "click", "en": {"palabra": "pagarle", "desde_s": 26.8}},
+        {"tipo": "click", "en": {"palabra": "empezar", "desde_s": 28.8}}
+      ],
+      "grafico": {
+        "id": "g04",
+        "idea": "Depender de un programador costaba tres esperas encadenadas.",
+        "forma": "proceso",
+        "contenido": [
+          "Paso 1: una ampolleta en una mano y un reloj al lado",
+          "Paso 2: la mano entrega un fajo de billetes",
+          "Paso 3: una lista de correcciones que se tacha y se vuelve a escribir",
+          "Una barra que se llena debajo de los tres pasos"
+        ],
+        "zona": "banda",
+        "desde": {"palabra": "esperar", "desde_s": 24.6},
+        "hasta": {"palabra": "cosas", "desde_s": 29.9},
+        "golpes": [
+          {"en": {"palabra": "esperar", "desde_s": 24.6}, "que": "entra el paso 1 con su reloj"},
+          {"en": {"palabra": "pagarle", "desde_s": 26.8}, "que": "entra el paso 2 con los billetes"},
+          {"en": {"palabra": "empezar", "desde_s": 28.8}, "que": "entra el paso 3 con las correcciones y la barra avanza"}
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "desde": {"palabra": "cosas", "desde_s": 29.9},
+      "hasta": {"palabra": "La", "desde_s": 34.6},
+      "funcion": "CONTRASTE",
+      "texto_hablado": "Hoy tienes una posibilidad completamente diferente.",
+      "motivo": "El giro de la página: la frase que abre el ahora, dicha con los jump cuts y el rótulo en la franja.",
+      "capas": [],
+      "efectos": [
+        {"tipo": "ping", "en": {"palabra": "Hoy", "desde_s": 30.5}}
+      ],
+      "grafico": {
+        "id": "g05",
+        "idea": "El hoy no se parece al antes: es otra cosa.",
+        "forma": "frase",
+        "contenido": [
+          "HOY en la línea de arriba",
+          "COMPLETAMENTE DIFERENTE en la línea de abajo, con DIFERENTE en el acento"
+        ],
+        "zona": "banda",
+        "desde": {"palabra": "Hoy", "desde_s": 30.5},
+        "hasta": {"palabra": "diferente", "desde_s": 33.4},
+        "golpes": [
+          {"en": {"palabra": "Hoy", "desde_s": 30.5}, "que": "entra HOY"},
+          {"en": {"palabra": "completamente", "desde_s": 32.4}, "que": "entra COMPLETAMENTE DIFERENTE y DIFERENTE queda en el acento"}
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "desde": {"palabra": "La", "desde_s": 34.6},
+      "hasta": {"palabra": "Yo", "desde_s": 41.8},
+      "funcion": "CONTRASTE",
+      "texto_hablado": "La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software.",
+      "motivo": "El antes y el ahora puestos uno al lado del otro, para que se vea qué pieza cambió de manos; a pantalla completa porque son dos cadenas largas.",
+      "capas": [],
+      "efectos": [
+        {"tipo": "golpe_grave", "en": {"palabra": "La", "desde_s": 34.6}},
+        {"tipo": "click", "en": {"palabra": "puede", "desde_s": 36.0}},
+        {"tipo": "ping", "en": {"palabra": "trabajo", "desde_s": 38.0}}
+      ],
+      "grafico": {
+        "id": "g06",
+        "idea": "La misma cadena de antes y de ahora: lo que cambió es quién hace el trabajo técnico.",
+        "forma": "comparacion",
+        "contenido": [
+          "Columna ANTES: tú das la idea, un programador escribe, sale el software",
+          "Columna AHORA: tú das la idea, la IA escribe, sales con el software",
+          "La pieza que se mueve: el bloque del trabajo técnico pasa de la columna de la izquierda a la de la derecha"
+        ],
+        "zona": "pantalla",
+        "desde": {"palabra": "La", "desde_s": 34.6},
+        "hasta": {"palabra": "necesario", "desde_s": 39.2},
+        "golpes": [
+          {"en": {"palabra": "inteligencia", "desde_s": 34.7}, "que": "entra la columna ANTES completa"},
+          {"en": {"palabra": "puede", "desde_s": 36.0}, "que": "entra la columna AHORA al lado"},
+          {"en": {"palabra": "trabajo", "desde_s": 38.0}, "que": "el bloque del trabajo técnico se despega de ANTES y se pega en AHORA"}
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "desde": {"palabra": "Yo", "desde_s": 41.8},
+      "hasta": {"palabra": "pero", "desde_s": 46.8},
+      "funcion": "CONTRASTE",
+      "texto_hablado": "Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy.",
+      "motivo": "Lo que el espectador teme, negado en la cara: el rótulo lo saca de encima y deja lugar al payoff.",
+      "capas": [],
+      "efectos": [
+        {"tipo": "golpe_grave", "en": {"palabra": "programador", "desde_s": 44.9}}
+      ],
+      "grafico": {
+        "id": "g07",
+        "idea": "Esto no va de que seas programador.",
+        "forma": "negacion",
+        "contenido": [
+          "El rótulo PROGRAMADOR con un signo de prohibido encima",
+          "Debajo, más chico y sin tachar: DIRECTOR"
+        ],
+        "zona": "banda",
+        "desde": {"palabra": "conviertas", "desde_s": 44.1},
+        "hasta": {"palabra": "soy", "desde_s": 46.4},
+        "golpes": [
+          {"en": {"palabra": "programador", "desde_s": 44.9}, "que": "entra PROGRAMADOR y cae el signo de prohibido encima"},
+          {"en": {"palabra": "Yo", "desde_s": 46.1}, "que": "entra DIRECTOR debajo, sin tachar"}
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "desde": {"palabra": "pero", "desde_s": 46.8},
+      "hasta": {"palabra": "que", "desde_s": 51.6},
+      "funcion": "PAYOFF",
+      "texto_hablado": "pero te voy a enseñar a dirigir un equipo de inteligencias artificiales",
+      "motivo": "El nuevo rol: uno arriba decidiendo y varios abajo construyendo. Lleva panel para que el equipo tenga lugar y la persona siga mirando.",
+      "capas": [],
+      "paneles": [{"capas": [], "persona_ojos_y": 769}],
+      "efectos": [
+        {"tipo": "whoosh", "en": {"palabra": "pero", "desde_s": 46.8}},
+        {"tipo": "click", "en": {"palabra": "dirigir", "desde_s": 48.4}},
+        {"tipo": "click", "en": {"palabra": "artificiales", "desde_s": 50.8}}
+      ],
+      "grafico": {
+        "id": "g08",
+        "idea": "Tu lugar es arriba: uno decide y varios construyen.",
+        "forma": "jerarquia",
+        "contenido": [
+          "Arriba, una figura con la batuta y el rótulo TÚ DECIDES",
+          "Abajo, cinco figuras alineadas esperando su tarea",
+          "Líneas de la figura de arriba a cada una de abajo, que se van encendiendo"
+        ],
+        "zona": "banda",
+        "desde": {"palabra": "pero", "desde_s": 46.8},
+        "hasta": 51.4,
+        "golpes": [
+          {"en": {"palabra": "dirigir", "desde_s": 48.4}, "que": "entra la figura de arriba con la batuta"},
+          {"en": {"palabra": "equipo", "desde_s": 49.2}, "que": "entran las cinco figuras alineadas abajo"},
+          {"en": {"palabra": "inteligencias", "desde_s": 50.1}, "que": "se encienden las líneas de arriba a cada figura"}
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "desde": {"palabra": "que", "desde_s": 51.6},
+      "hasta": null,
+      "funcion": "PAYOFF",
+      "texto_hablado": "que van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior.",
+      "motivo": "Cierre: el producto terminado y, encima, el rótulo con el enlace, sin tapar la cara en la última frase.",
+      "capas": [],
+      "efectos": [
+        {"tipo": "ping", "en": {"palabra": "tal", "desde_s": 56.0}},
+        {"tipo": "cierre", "en": {"palabra": "senior", "desde_s": 59.2}}
+      ],
+      "grafico": {
+        "id": "g09",
+        "idea": "Dónde seguir: el enlace, con la marca.",
+        "forma": "cta",
+        "contenido": [
+          "El rótulo SERVICIOSDIGITALESPBT.SITE",
+          "El logo de la marca al lado"
+        ],
+        "zona": "banda",
+        "desde": {"palabra": "tal", "desde_s": 56.0},
+        "hasta": 59.9,
+        "golpes": [
+          {"en": {"palabra": "tal", "desde_s": 56.0}, "que": "entra el rótulo con el enlace"},
+          {"en": {"palabra": "desarrolladores", "desde_s": 57.9}, "que": "entra el logo de la marca al lado"}
+        ]
+      }
+    }
+  ]
+}

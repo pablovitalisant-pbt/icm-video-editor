@@ -26,6 +26,8 @@ ADELANTO_S = -0.1        # el cambio va ~0,1 s antes de la palabra, igual que ar
 DURACION_MIN_S = 0.8     # un gráfico más corto no se lee
 MARGEN_PX = 40           # aire entre los rasgos y la zona libre
 ALTO_MIN_PX = 120        # una banda más baja que esto no sirve
+MAX_PRIMER_GOLPE_S = 0.5  # más tarde, el gráfico aparece vacío (S-054)
+TOL_VENTANA_PANEL_S = 0.05  # con panel, la ventana del gráfico es la del momento (S-054)
 ZONAS = ("banda", "pantalla")
 ID_OK = re.compile(r"[a-z0-9-]+")
 
@@ -110,6 +112,7 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
     zona = g.get("zona", "banda")
     if zona not in ZONAS:
         errores.append(f"{ctx}: zona desconocida: {zona!r}")
+    desde_momento, hasta_momento = desde, hasta
     desde = res.tiempo(g["desde"], ctx, desde, "desde") if g.get("desde") is not None else desde
     hasta = res.tiempo(g["hasta"], ctx, desde, "hasta") if g.get("hasta") is not None else hasta
     dur = _num(hasta - desde)
@@ -131,6 +134,11 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
     crudos.sort(key=lambda x: x[0])
     golpes = [{"n": j, "t": t, "palabra": palabra, "que": que, "selector": f"#{gid}-g{j}"}
               for j, (t, palabra, que) in enumerate(crudos, start=1)]
+    if golpes and golpes[0]["t"] > MAX_PRIMER_GOLPE_S:
+        errores.append(f"momento {n} ({gid}): el primer golpe llega {golpes[0]['t']:g} s "
+                       f"después de que empieza la ventana (máximo {MAX_PRIMER_GOLPE_S:g} s): "
+                       "empezar la ventana en la palabra de ese golpe o agregar un golpe "
+                       "al inicio")
 
     dichas = sorted((p for p in palabras if desde <= p.get("montaje_inicio", -1e9) <= hasta),
                     key=lambda p: p["montaje_inicio"])
@@ -149,6 +157,11 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
 
     panel = None
     if m.get("paneles"):
+        if (abs(desde - desde_momento) > TOL_VENTANA_PANEL_S
+                or abs(hasta - hasta_momento) > TOL_VENTANA_PANEL_S):
+            errores.append(f"momento {n} ({gid}): con panel la ventana del gráfico es la del "
+                           f"momento ({desde_momento:g}-{hasta_momento:g} s): quitar 'desde' y "
+                           "'hasta' del gráfico y mover el momento si hace falta")
         p_fmt = fmt.get("panel") or {}
         if "y" in p_fmt and "margen_x" in p_fmt:
             panel = {"x0": p_fmt["margen_x"], "y0": p_fmt["y"][0],

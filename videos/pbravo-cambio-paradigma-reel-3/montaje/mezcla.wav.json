@@ -1,0 +1,136 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravo-cambio-paradigma-reel-3\\montaje\\corte-voz.mp4",
+    "duracion_s": 59.9,
+    "integrado_lufs": -16.9,
+    "rango_lra": 2.8,
+    "piso_lufs": -18.5,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "efectos": [
+    {
+      "tipo": "ping",
+      "t": 0.098,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "drop",
+      "t": 5.621,
+      "ganancia_db": 0.29,
+      "sonoridad_lufs": -15.19
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 6.558,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "whoosh",
+      "t": 13.422,
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
+    },
+    {
+      "tipo": "click",
+      "t": 14.615,
+      "ganancia_db": -20.16,
+      "sonoridad_lufs": -12.74
+    },
+    {
+      "tipo": "click",
+      "t": 16.156,
+      "ganancia_db": -20.16,
+      "sonoridad_lufs": -12.74
+    },
+    {
+      "tipo": "whoosh",
+      "t": 24.604,
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
+    },
+    {
+      "tipo": "click",
+      "t": 26.806,
+      "ganancia_db": -20.16,
+      "sonoridad_lufs": -12.74
+    },
+    {
+      "tipo": "click",
+      "t": 28.887,
+      "ganancia_db": -20.16,
+      "sonoridad_lufs": -12.74
+    },
+    {
+      "tipo": "ping",
+      "t": 30.568,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 34.603,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "click",
+      "t": 36.084,
+      "ganancia_db": -20.16,
+      "sonoridad_lufs": -12.74
+    },
+    {
+      "tipo": "ping",
+      "t": 38.065,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 44.946,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "whoosh",
+      "t": 46.87,
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
+    },
+    {
+      "tipo": "click",
+      "t": 48.491,
+      "ganancia_db": -20.16,
+      "sonoridad_lufs": -12.74
+    },
+    {
+      "tipo": "click",
+      "t": 50.892,
+      "ganancia_db": -20.16,
+      "sonoridad_lufs": -12.74
+    },
+    {
+      "tipo": "ping",
+      "t": 56.056,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "cierre",
+      "t": 59.258,
+      "ganancia_db": -18.56,
+      "sonoridad_lufs": -10.34
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -16.8,
+    "rango_lra": 2.7,
+    "piso_lufs": -18.3,
+    "pico_verdadero_dbtp": -2.0
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  }
+}

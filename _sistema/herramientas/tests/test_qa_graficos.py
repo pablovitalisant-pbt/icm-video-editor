@@ -190,6 +190,53 @@ class TestPanel(unittest.TestCase):
         self.assertFalse(control(r, "tamano")["ok"])
 
 
+class TestFondoPanelEnTodaLaVentana(unittest.TestCase):
+    """8. El fondo del panel se mide en toda la ventana (S-054), no en un solo cuadro.
+
+    La ventana va de 10,0 a 14,0 s con `--cada 0.5`: los cuadros son 10,05, 10,5, 11,0,
+    11,5, 12,0, 12,5, 13,0, 13,5 y 13,9 (el primero y el último son los de los bordes).
+    """
+
+    PANEL = {"x0": 100, "y0": 1000, "x1": 980, "y1": 1240}   # 880 × 240
+
+    def leer(self, descubiertos):
+        """El panel cubierto con su contenido, salvo en los segundos de `descubiertos`."""
+        def _leer(t):
+            im = lienzo()
+            bloque(im, (100, 1000, 980, 1240), (30, 30, 30))                  # fondo del panel
+            bloque(im, (140, 1040, 844, 1184), (240, 240, 240))               # contenido
+            if round(t, 3) in descubiertos:
+                bloque(im, (100, 1000, 980, 1240), (0, 0, 0), alpha=0)        # panel descubierto
+            return im
+        return _leer
+
+    def medir(self, descubiertos, cada=0.5):
+        g = grafico(id="g08", desde=10.0, hasta=14.0, panel=self.PANEL)
+        return qa_graficos.medir_grafico(self.leer(descubiertos), g, ZONA, LIENZO, cada, ESCALA)
+
+    def test_tiempos_de_la_ventana_sin_repetir(self):
+        g = grafico(id="g08", desde=13.4, hasta=17.6)
+        self.assertEqual(qa_graficos.tiempos_panel(g, 0.5),
+                         [13.45, 13.9, 14.4, 14.9, 15.4, 15.9, 16.4, 16.9, 17.4, 17.5])
+
+    def test_cubierto_en_todos_los_cuadros_pasa(self):
+        c = control(self.medir(set()), "fondo_panel")
+        self.assertTrue(c["ok"])
+        self.assertEqual(c["medido"], {"min": 1.0, "t": 10.05})
+
+    def test_descubierto_solo_en_el_primer_cuadro_falla(self):
+        c = control(self.medir({10.05}), "fondo_panel")
+        self.assertFalse(c["ok"])
+        self.assertEqual(c["medido"], {"min": 0.0, "t": 10.05})
+        self.assertIn("a los 10.1 s el panel tiene 0 % cubierto", c["detalle"])
+
+    def test_descubierto_solo_en_el_ultimo_cuadro_falla(self):
+        c = control(self.medir({13.9}), "fondo_panel")
+        self.assertFalse(c["ok"])
+        self.assertEqual(c["medido"], {"min": 0.0, "t": 13.9})
+        self.assertIn("a los 13.9 s el panel tiene 0 % cubierto", c["detalle"])
+
+
 class TestHumo(unittest.TestCase):
     """7. Capa sintética con transparencia + `paquetes.json` chico, y un no-video."""
 
