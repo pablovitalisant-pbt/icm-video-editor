@@ -1,0 +1,3 @@
+@font-face { font-family: "TitulosKit"; src: url("fuentes/ArchivoSemiCondensed-wght.ttf"); font-weight: 100 900; }
+:root { --acento: #F26522; --tinta: #111111; --papel: #F9F9F9; }
+.px-tarjeta { background: var(--papel); color: var(--tinta); border: 8px solid var(--tinta); border-radius: 28px; font-family: "TitulosKit", serif; font-weight: 900; }

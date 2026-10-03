@@ -5,7 +5,7 @@ Un solo trabajo: decidir con el material del raw qué frases van y en qué orden
 ## Entradas
 
 - `videos/<id>/content-map.json` (B04) y `video.md`.
-- `estilos/<slug>/EDITING_STYLE.md` §2-§3 (ritmo y tratamiento por función) y el perfil del formato (duración recomendada).
+- `estilos/edicion/<edicion>/EDITING_STYLE.md` §2-§3 (ritmo y tratamiento por función) y el perfil del formato (duración recomendada).
 
 ## Proceso
 

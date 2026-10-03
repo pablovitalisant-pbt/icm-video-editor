@@ -1,0 +1,27 @@
+{
+  "duration": 27,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#e1-izq", "bySec": 0.4 },
+    { "kind": "appearsBy", "selector": "#e1-der", "bySec": 0.85 },
+    { "kind": "appearsBy", "selector": "#e1-vs", "bySec": 1.25 },
+    { "kind": "appearsBy", "selector": "#e1-pie-izq", "bySec": 1.45 },
+    { "kind": "appearsBy", "selector": "#e1-pie-der", "bySec": 1.65 },
+
+    { "kind": "appearsBy", "selector": "#e2-g1", "bySec": 5.9 },
+    { "kind": "appearsBy", "selector": "#e2-g2", "bySec": 6.45 },
+    { "kind": "appearsBy", "selector": "#e2-g3", "bySec": 7.0 },
+
+    { "kind": "appearsBy", "selector": "#e3-arriba", "bySec": 11.4 },
+    { "kind": "appearsBy", "selector": "#e3-bloque", "bySec": 11.95 },
+    { "kind": "appearsBy", "selector": "#e3-moneda", "bySec": 12.15 },
+    { "kind": "appearsBy", "selector": "#e3-texto", "bySec": 12.45 },
+
+    { "kind": "appearsBy", "selector": "#e4-g1", "bySec": 16.9 },
+    { "kind": "appearsBy", "selector": "#e4-g2", "bySec": 17.4 },
+    { "kind": "appearsBy", "selector": "#e4-g3", "bySec": 17.9 },
+
+    { "kind": "appearsBy", "selector": "#e5-frase", "bySec": 22.4 },
+    { "kind": "appearsBy", "selector": "#e5-accion", "bySec": 22.85 },
+    { "kind": "appearsBy", "selector": "#e5-cta", "bySec": 24.15 }
+  ]
+}

@@ -1,7 +1,7 @@
 """Tests de S-018: DisenoPanel, TarjetaTitulo y RotuloEnlace (A08).
 
 Todo es visual: `npx remotion still` sobre la composicion `DemoComposicion` + Pillow.
-Los archivos de marca (logo, foto) se sirven con `--public-dir ../../estilos/servicios-digitales-pbt/marca`
+Los archivos de marca (logo, foto) se sirven con `--public-dir ../../marcas/servicios-digitales-pbt`
 (corriendo desde `_sistema/remotion`), asi `staticFile` los encuentra sin copiar nada.
 """
 
@@ -16,7 +16,7 @@ from estilo_fijo import props_fijos
 
 RAIZ = Path(__file__).resolve().parents[1]
 PROPS = props_fijos("demo-composicion.json", "texto")  # S-044: estilo fijo, no el real
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 SALIDA = RAIZ / "out"
 COMPONENTES = RAIZ / "src" / "componentes"
 

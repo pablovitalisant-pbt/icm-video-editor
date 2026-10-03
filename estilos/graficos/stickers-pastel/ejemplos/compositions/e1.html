@@ -1,0 +1,72 @@
+<template id="e1-template">
+  <div id="root" data-composition-id="e1" data-width="1080" data-height="1920" data-duration="5">
+    <div id="e1-izq" class="k-sticker">
+      <svg width="250" height="250" viewBox="0 0 100 100">
+        <rect x="14" y="8" width="72" height="84" rx="8" fill="#FFFFFF" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
+        <rect x="24" y="18" width="52" height="74" rx="6" fill="#FB4903" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
+        <circle cx="66" cy="56" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="4" />
+      </svg>
+    </div>
+
+    <div id="e1-der" class="k-sticker">
+      <svg width="250" height="250" viewBox="0 0 100 100">
+        <circle cx="32" cy="30" r="16" fill="#FB4903" stroke="#000000" stroke-width="6" />
+        <path d="M6 90 a26 26 0 0 1 52 0 z" fill="#FB4903" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
+        <circle cx="70" cy="24" r="13" fill="#FB4903" stroke="#000000" stroke-width="6" />
+        <path d="M48 90 a24 24 0 0 1 46 0 z" fill="#FB4903" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div id="e1-vs" class="k-pildora">VS</div>
+
+    <div id="e1-pie-izq" class="k-pildora">En frío</div>
+    <div id="e1-pie-der" class="k-pildora">Referidos</div>
+
+    <style>
+      [data-composition-id="e1"] #e1-izq,
+      [data-composition-id="e1"] #e1-der {
+        position: absolute; top: 880px; width: 340px; height: 340px; padding: 0;
+        background: var(--color-fondo); border-radius: var(--radio-bloque);
+        display: flex; align-items: center; justify-content: center;
+      }
+      [data-composition-id="e1"] #e1-izq { left: 65px; }
+      [data-composition-id="e1"] #e1-der { left: 570px; }
+      [data-composition-id="e1"] #e1-vs {
+        position: absolute; left: 345px; top: 980px; width: 240px; height: 140px;
+        padding: 0; background: var(--color-fondo-menta); font-size: 56px; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+      }
+      [data-composition-id="e1"] #e1-pie-izq,
+      [data-composition-id="e1"] #e1-pie-der {
+        position: absolute; top: 1140px; padding: 18px 48px;
+        background: var(--color-fondo); font-size: 48px; line-height: 1;
+      }
+      [data-composition-id="e1"] #e1-pie-izq { left: 85px; }
+      [data-composition-id="e1"] #e1-pie-der { left: 575px; }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 5;
+
+        tl.fromTo("#e1-izq", { opacity: 0, scale: 0.8, rotation: -22, y: 60 },
+          { opacity: 1, scale: 1, rotation: -8, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0);
+        tl.fromTo("#e1-der", { opacity: 0, scale: 0.8, rotation: 21, y: 60 },
+          { opacity: 1, scale: 1, rotation: 7, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0.45);
+        tl.fromTo("#e1-vs", { opacity: 0, scale: 0, rotation: -26, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, rotation: -12, duration: 0.30, ease: "back.out(3)" }, 0.85);
+        tl.fromTo("#e1-pie-izq", { opacity: 0, scale: 0.5, rotation: -20, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, rotation: -5, duration: 0.25, ease: "back.out(3)" }, 1.05);
+        tl.fromTo("#e1-pie-der", { opacity: 0, scale: 0.5, rotation: 18, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, rotation: 4, duration: 0.25, ease: "back.out(3)" }, 1.25);
+
+        tl.to("#e1-izq, #e1-der, #e1-vs, #e1-pie-izq, #e1-pie-der", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["e1"] = tl;
+      })();
+    </script>
+  </div>
+</template>

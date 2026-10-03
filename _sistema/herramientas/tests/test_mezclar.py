@@ -24,7 +24,7 @@ import soundfile as sf
 RAIZ = Path(__file__).resolve().parents[1]
 MEZCLAR = RAIZ / "mezclar.py"
 SFX_KIT = RAIZ / "sfx_kit.py"
-ESTILO = RAIZ.parents[1] / "estilos" / "servicios-digitales-pbt" / "style-system.json"
+ESTILO = RAIZ.parents[1] / "estilos" / "edicion" / "servicios-digitales-pbt" / "style-system.json"
 
 SR = 48000
 DUR_VOZ = 10.0

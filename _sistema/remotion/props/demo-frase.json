@@ -1,7 +1,7 @@
 {
  "estilo": {
   "estilo": "servicios-digitales-pbt",
-  "fuente": "EDITING_STYLE.md y marca/marca.json de este estilo (A07, aprobado A-016). Los valores marcados en EDITING_STYLE como 'ajustar en el primer render' se corrigen aqui.",
+  "fuente": "EDITING_STYLE.md y marcas/servicios-digitales-pbt/marca.json de este estilo (A07, aprobado A-016). Los valores marcados en EDITING_STYLE como 'ajustar en el primer render' se corrigen aqui.",
   "tratamiento_graficos": "tarjetas",
   "colores": {
    "acento_principal": "#F26522",

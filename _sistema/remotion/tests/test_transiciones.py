@@ -19,7 +19,7 @@ if hasattr(sys.stdout, "reconfigure"):
 RAIZ = Path(__file__).resolve().parents[1]
 PROPS = props_fijos("demo-transiciones.json", "texto")  # S-044: estilo fijo, no el real
 SALIDA = RAIZ / "out"
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 
 # Del style-system.json de servicios-digitales-pbt (A07/A-016).
 FONDO_OSCURO = "#111111"

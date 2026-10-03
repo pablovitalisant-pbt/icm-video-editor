@@ -1,0 +1,48 @@
+# G02_kit-y-catalogo — el look puesto en código: kit, ejemplos y catálogo
+
+Un solo trabajo: volver usable el `DESIGN.md` de G01. Salen el kit del estilo (variables, fuentes, GSAP), unos ejemplos del look aplicado a gráficos distintos y el catálogo que Pablo mira para aprobar el estilo.
+
+## Entradas
+
+- `estilos/graficos/<slug>/DESIGN.md` y `estilo.md` (G01).
+- `_sistema/hyperframes/CONTEXT.md`: comandos del motor y reglas para escribir un gráfico. Leerlo entero antes del paso 3.
+- `_sistema/graficos/REVISAR.md`: cuándo un gráfico está bien hecho.
+- `_sistema/hyperframes/TECNICAS.md` y las demos de `_sistema/hyperframes/tecnicas/compositions/` que use cada ejemplo: cómo se arma y se anima un dibujo grande (se toma la técnica, no el dibujo ni el look).
+- Modelo de proyecto: `_sistema/hyperframes/medicion/` (`index.html`, `index.motion.json`, `compositions/m03.html`).
+- NO cargar: videos, estilos de edición.
+
+## Proceso
+
+1. Kit, en `estilos/graficos/<slug>/kit/` (crear las carpetas antes: `New-Item -ItemType Directory -Force estilos\graficos\<slug>\kit\fuentes, estilos\graficos\<slug>\kit\vendor`):
+   - `Copy-Item _sistema\hyperframes\node_modules\gsap\dist\gsap.min.js estilos\graficos\<slug>\kit\vendor\`.
+   - Fuentes: el archivo de cada tipografía de `DESIGN.md` §3 y su licencia. De Google Fonts: listado `https://api.github.com/repos/google/fonts/contents/ofl/<familia>` y archivo `https://raw.githubusercontent.com/google/fonts/main/ofl/<familia>/<Archivo>` con `Invoke-WebRequest -UseBasicParsing -Uri <url> -OutFile <ruta>`. Guardarlas sin corchetes en el nombre (`<Familia>-wght.ttf` si es variable; si la familia tiene un solo peso, su nombre tal cual, por ejemplo `<Familia>-Regular.ttf`).
+   - `base.css`: `@font-face` de cada fuente (`url("fuentes/<archivo>")`, sin `../`), las variables del estilo en `:root` (un `--color-<rol>` por color de §2, familias, radios, bordes y, si el look las usa, sombras) y las clases de las formas base de §4 (bloque, píldora, etiqueta...) con el prefijo `k-`. Nada de animaciones aquí.
+2. Proyecto de ejemplos, en `estilos/graficos/<slug>/ejemplos/`: `Copy-Item estilos\graficos\<slug>\kit estilos\graficos\<slug>\ejemplos\estilo -Recurse -Force`; `index.html` como el del modelo (lienzo 1080 × 1920, fondo transparente, `estilo/base.css` y el GSAP de `estilo/vendor/` enlazados, un elemento por ejemplo con su `data-start` y `data-duration`, uno después del otro con 0,5 s entre ellos) e `index.motion.json` con un `appearsBy` por golpe.
+3. Cinco ejemplos, cada uno un gráfico de 4 a 6 s en `ejemplos/compositions/e<n>.html`, de formas y técnicas distintas, para ver el look en situaciones distintas: `e1` una comparación (transformar), `e2` un proceso de tres pasos (conectar), `e3` una cantidad (medir), `e4` una lista de tres cosas, cada una con su dibujo (pegar), `e5` una frase con cierre (CTA). Contenido inventado y neutro, pero concreto (cosas con nombre y dibujo propio, no "ítem 1"). Cada uno:
+   - cumple las reglas de `_sistema/hyperframes/CONTEXT.md` y el `DESIGN.md` (colores y formas solo por las variables y clases del kit);
+   - se arma por golpes (3 o más elementos que entran en momentos distintos, con ids `e1-g1`, `e1-g2`...) y sale antes de terminar;
+   - lleva dibujos en SVG hechos según `DESIGN.md` §5, grandes (sus tamaños mínimos): cada cosa que se nombra es una figura dibujada con sus pocas palabras al lado o debajo, no un renglón de texto con un ícono; sin rótulos que nombren el tipo de gráfico;
+   - muestra la personalidad del look (lo que su `DESIGN.md` §1 dice que lo distingue), no solo sus colores;
+   - tamaños como los de un video: todo dentro de la zona segura del formato (reel: x de 65 a 1015, y de 270 a 1250); `e1`, `e3` y `e5` chicos (caben en una franja de 240 a 420 px de alto) y `e2` y `e4` grandes (hasta 690 de alto). Si llevan fondo o no, lo dice el `DESIGN.md` §6.
+   Se escribe uno, se controla y se mira antes de escribir el siguiente: `pwsh -NoProfile -File _sistema\hyperframes\hf.ps1 lint estilos\graficos\<slug>\ejemplos` y `pwsh -NoProfile -File _sistema\hyperframes\hf.ps1 snapshot estilos\graficos\<slug>\ejemplos --at <3 tiempos dentro del ejemplo> --no-end --output estilos\graficos\<slug>\catalogo\cuadros-e<n>`; mirar `contact-sheet.jpg` contra `REVISAR.md` (puntos 3, 4, 5, 7, 8 y 9) y corregir.
+4. Control de todo el proyecto: `pwsh -NoProfile -File _sistema\hyperframes\hf.ps1 check estilos\graficos\<slug>\ejemplos --json` tiene que dar `"ok": true` (cada golpe a tiempo, nada que se sale o se pisa, contraste). Cada hallazgo se mira antes de corregir (`_sistema/hyperframes/CONTEXT.md`, "Leer los hallazgos de check").
+5. Catálogo: crear `estilos\graficos\<slug>\catalogo` y renderizar en segundo plano con `_sistema\herramientas\fondo.ps1` (log `estilos\graficos\<slug>\catalogo\render.log`): `pwsh -NoProfile -File _sistema\hyperframes\hf.ps1 render estilos\graficos\<slug>\ejemplos --format webm --output estilos\graficos\<slug>\catalogo\capa.webm`. Después, ponerlo sobre un fondo liso gris oscuro, con la duración del proyecto de ejemplos: `ffmpeg -v error -y -f lavfi -t <segundos> -i color=c=0x2b2b2b:s=1080x1920:r=30 -c:v libvpx-vp9 -i estilos\graficos\<slug>\catalogo\capa.webm -filter_complex "[0:v][1:v]overlay=0:0:format=auto:shortest=1[v]" -map "[v]" -c:v libx264 -crf 18 -pix_fmt yuv420p -an estilos\graficos\<slug>\catalogo\catalogo.mp4`. El catálogo muestra el look; no se pone sobre una persona porque los ejemplos van en zonas fijas y le taparían la cara (en un video cada gráfico se ubica según dónde está la cara: B10b).
+6. Hoja del catálogo: 3 cuadros por ejemplo, del `catalogo.mp4` (por cada t, `ffmpeg -v error -y -ss <t> -i estilos\graficos\<slug>\catalogo\catalogo.mp4 -frames:v 1 -vf scale=360:-2 estilos\graficos\<slug>\catalogo\cNN.png`, de 01 a 15, y `ffmpeg -v error -y -i estilos\graficos\<slug>\catalogo\c%02d.png -vf tile=5x3 -frames:v 1 estilos\graficos\<slug>\catalogo\hoja.jpg`). Mirarla: lo que no pasa `REVISAR.md` o no parece el `DESIGN.md` se corrige y se repiten los pasos 4 a 6.
+
+## Salidas
+
+- `estilos/graficos/<slug>/kit/` (`base.css`, `fuentes/`, `vendor/`).
+- `estilos/graficos/<slug>/ejemplos/` (proyecto con los cinco ejemplos). Los ejemplos muestran el look; no son plantillas: en un video no se copia su composición.
+- `estilos/graficos/<slug>/catalogo/catalogo.mp4` y `hoja.jpg` (no van a git).
+- `estilos/graficos/<slug>/CAMBIOS.md` con su encabezado y, si hubo rondas con Pablo, una línea por cambio (fecha, qué pidió, qué se cambió, por qué).
+- El estilo queda listo para usarse en un video.
+
+## Revisión
+
+Parada de Pablo: mira `catalogo/catalogo.mp4` y `catalogo/hoja.jpg` y aprueba el look o pide cambios. Mensaje de parada con el formato de CLAUDE.md; en "Decidí yo": el nombre del estilo, las tipografías reemplazadas y el movimiento si la fuente no lo traía. Lo que pida se aplica como en `etapas/U02_actualizar-graficos/CONTEXT.md` (primero `DESIGN.md`, después kit y ejemplos) y se vuelve a mostrar. Al aprobar: la fecha en `aprobado` de `estilo.md`.
+
+## Medido
+
+- 2026-10-03, `stickers-pastel` (claude-deep solo, G01 + G02 en 15 min, 105 turnos): kit con Bowlby One e Inter bajadas de google/fonts, `base.css` de 3,7 KB; cinco ejemplos de 3,7 a 6,3 KB cada uno; mirar cada uno con `snapshot` antes del siguiente lo hizo (dos vueltas en `e4` y `e5`); `lint` sin errores; capa de 27 s (1,9 MB) y catálogo.
+- 2026-10-03: el primer catálogo se puso sobre un video de una persona y los ejemplos, que van en zonas fijas, le taparon la boca y los ojos. Por eso el catálogo va sobre fondo liso (paso 5).
+- 2026-10-03: los primeros ejemplos salieron como láminas de presentación: renglones de texto con íconos de ~90 px y rótulos como "COMPARACIÓN" y "TRES PASOS". De ahí los tamaños mínimos de dibujo de `DESIGN.md` §5 y los puntos 3 y 11 de `_sistema/graficos/REVISAR.md`.

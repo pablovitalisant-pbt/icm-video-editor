@@ -128,8 +128,16 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - (Pablo) ChatCut: descartado.
 - (Claude) Carpetas: `estilos/edicion/<slug>/`, `estilos/graficos/<slug>/` y `marcas/<dueño>/` (la marca deja de copiarse dentro de cada estilo). Lo que une las ramas es un vocabulario único de funciones en `_sistema/`: el estilo de edición dice cuándo va cada función; el de gráficos, cómo se ve. Un estilo de gráficos = sistema de diseño (`DESIGN.md`) + piezas en código, una por función + catálogo renderizado. Cada estilo lleva `CAMBIOS.md` (fecha, qué, por qué). El trabajo creativo se hace al crear o actualizar el estilo; al editar un video el agente usa las piezas.
 - (Claude) Detalle, rutas, migración de los dos estilos que hay y orden de trabajo: `_construccion/borradores/PROPUESTA_estilos-dos-ramas.md` (aprobada por Pablo el 2026-10-03, sin la comparación de modelos de su sección 6.2).
-- (Claude, 2026-10-03) Motor de las piezas: HyperFrames (HTML + GSAP, Apache-2.0), instalado en `_sistema/hyperframes/`. Los gráficos se renderizan como capa transparente (WebM con alfa) y FFmpeg la pone sobre el video; Remotion (`Montaje`) queda para la edición: persona, encuadre, zoom, luz, fundido. Medido en la PC de Pablo: transparencia real, exacto al cuadro, contenido por variables, sin red al renderizar (`_sistema/hyperframes/CONTEXT.md`). El look `tarjetas` de los dos videos hechos sigue con sus componentes de Remotion; no se rehace sin que Pablo lo pida.
+- (Claude, 2026-10-03) Motor de las piezas: HyperFrames (HTML + GSAP, Apache-2.0), instalado en `_sistema/hyperframes/`. Los gráficos se renderizan como capa transparente (WebM con alfa) y FFmpeg la pone sobre el video; Remotion (`Montaje`) queda para la edición: persona, encuadre, zoom, luz, fundido. Medido en la PC de Pablo: transparencia real, exacto al cuadro, contenido por variables, sin red al renderizar (`_sistema/hyperframes/CONTEXT.md`). *Los componentes de Remotion salen de las rutas del editor: A-023.*
 - Vigencia: hasta que `_construccion/ESTADO.md` diga que la reestructura está hecha, las etapas siguen funcionando con `estilos/<slug>/` (A-011).
+
+**A-023** (2026-10-03, Pablo; detalle: Claude) — Cada gráfico se hace para la idea que apoya; no hay plantillas. Cambia el detalle de A-022 ("al editar un video el agente usa las piezas").
+- (Pablo) En los dos videos hechos el agente usó los mismos gráficos, como una plantilla, cambiando solo el texto. Eso no puede ser: el gráfico de cada parte del video se hace específicamente para graficar la idea que la persona está diciendo y ayudar a entenderla rápido.
+- (Pablo) Refero Styles (`https://styles.refero.design/`) se usa como fuente de estilos de gráficos. El primer estilo de prueba lo elige Claude.
+- (Claude) El estilo de gráficos define solo el look: sistema de diseño (`DESIGN.md`), kit (`kit/base.css`, fuentes, GSAP) y ejemplos que muestran el look aplicado. Los ejemplos no son plantillas: no se copia su composición.
+- (Claude) Qué gráfico necesita cada idea se decide con `_sistema/graficos/DECIDIR.md` (de la estructura de la idea a la forma visual, con lo concreto que se dice como contenido, y la prueba del cambio de texto). Cuándo está bien hecho: `_sistema/graficos/REVISAR.md`.
+- (Claude) Cada gráfico de un video es un archivo HTML + GSAP escrito para esa idea (`videos/<id>/graficos/compositions/<id>.html`), con sus apariciones ancladas a las palabras; HyperFrames los renderiza juntos como una capa transparente y FFmpeg la pone sobre el video de la persona (`Montaje` con `solo_persona`). Reglas del motor: `_sistema/hyperframes/CONTEXT.md`.
+- (Claude) Los 13 componentes de gráficos de Remotion (el look "tarjetas" de los dos primeros videos) salen de las rutas del agente editor. Quedan en `_sistema/remotion/` para reproducir esos dos videos; no se borran.
 
 ## Historial de cambios
 
@@ -144,3 +152,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-10-01 — A-020 el ICM corre en silencio entre paradas (`icm.ps1`).
 - 2026-10-01 — A-021 estilo "Servicios Digitales PBT Ali Abdaal" aprobado (tratamiento `tarjetas`).
 - 2026-10-03 — A-022 estilos en dos ramas (edición y gráficos), biblioteca combinable y ruta para actualizar estilos (cambia A-011).
+- 2026-10-03 — A-023 cada gráfico se hace para su idea (HyperFrames, sin plantillas); Refero Styles como fuente de estilos de gráficos.

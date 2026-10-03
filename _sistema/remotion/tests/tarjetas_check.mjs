@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {estiloApagado, estiloPildora, estiloTarjeta, tratamiento} from '../src/logica/tarjetas.ts';
 
 const estilo = JSON.parse(
-  readFileSync(new URL('../../../estilos/servicios-digitales-pbt/style-system.json', import.meta.url), 'utf8')
+  readFileSync(new URL('../../../estilos/edicion/servicios-digitales-pbt/style-system.json', import.meta.url), 'utf8')
 );
 
 const clon = () => JSON.parse(JSON.stringify(estilo));

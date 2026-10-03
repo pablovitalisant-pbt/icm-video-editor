@@ -1,0 +1,43 @@
+<template id="t6-template">
+  <div id="root" data-composition-id="t6" data-width="1080" data-height="1920" data-duration="4">
+    <!-- t6 · DEMOSTRAR: una pantalla simple donde se ve la accion (se escribe, se hace clic, sale el resultado) -->
+    <div id="t6-panel" class="t-panel">
+      <div id="t6-caja"><span id="t6-texto"></span><span id="t6-cursor"></span></div>
+      <div id="t6-boton">CREAR</div>
+      <div id="t6-resultado"><div class="t6-fila t6-a"></div><div class="t6-fila"></div><div class="t6-fila t6-c"></div></div>
+      <svg id="t6-mano" width="90" height="110" viewBox="0 0 90 110"><path d="M10 6 L10 86 L32 66 L48 102 L62 96 L46 60 L76 60 z" fill="#ffffff" stroke="#111111" stroke-width="8" stroke-linejoin="round" /></svg>
+      <div class="t-rotulo">t6 · demostrar en una pantalla</div>
+    </div>
+    <style>
+      [data-composition-id="t6"] #t6-caja { position: absolute; left: 60px; top: 60px; width: 600px; height: 110px; border: 8px solid #111111; border-radius: 28px; background: #ffffff; font: 700 48px Arial, Helvetica, sans-serif; line-height: 94px; padding-left: 28px; box-sizing: border-box; white-space: nowrap; overflow: hidden; }
+      [data-composition-id="t6"] #t6-cursor { display: inline-block; width: 6px; height: 54px; margin-left: 6px; background: #ff5a36; vertical-align: middle; }
+      [data-composition-id="t6"] #t6-boton { position: absolute; left: 690px; top: 60px; width: 200px; height: 110px; border-radius: 28px; background: #ff5a36; border: 8px solid #111111; box-sizing: border-box; font: 800 44px Arial, Helvetica, sans-serif; line-height: 94px; text-align: center; color: #111111; }
+      [data-composition-id="t6"] #t6-resultado { position: absolute; left: 60px; top: 230px; width: 830px; height: 330px; border: 8px solid #111111; border-radius: 28px; background: #ffffff; box-sizing: border-box; padding: 40px; }
+      [data-composition-id="t6"] .t6-fila { height: 56px; border-radius: 16px; background: #c9c9c9; margin-bottom: 30px; width: 80%; }
+      [data-composition-id="t6"] .t6-a { background: #ff5a36; width: 55%; }
+      [data-composition-id="t6"] .t6-c { width: 65%; }
+      [data-composition-id="t6"] #t6-mano { position: absolute; left: 520px; top: 420px; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="t6"] ';
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(S + "#t6-panel", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0);
+        var frase = "una app de reservas", salida = document.querySelector(S + "#t6-texto"), letras = { n: 0 };
+        /* se escribe letra por letra */
+        tl.to(letras, { n: frase.length, duration: 1.1, ease: "none", onUpdate: function () { salida.textContent = frase.slice(0, Math.round(letras.n)); } }, 0.4);
+        /* la mano va al boton y hace clic */
+        tl.fromTo(S + "#t6-mano", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 250, y: -300, duration: 0.5, ease: "power2.inOut" }, 1.6);
+        tl.to(S + "#t6-boton", { scale: 0.9, duration: 0.08, ease: "power1.in" }, 2.12);
+        tl.to(S + "#t6-boton", { scale: 1, duration: 0.2, ease: "back.out(3)" }, 2.2);
+        /* y aparece el resultado, fila por fila */
+        tl.fromTo(S + "#t6-resultado", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.3);
+        tl.fromTo(S + ".t6-fila", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.25, stagger: 0.12, ease: "power2.out" }, 2.4);
+        tl.to(S + "#t6-panel", { opacity: 0, y: 60, duration: 0.25, ease: "power2.in" }, 3.65);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["t6"] = tl;
+      })();
+    </script>
+  </div>
+</template>

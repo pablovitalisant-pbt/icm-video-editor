@@ -14,7 +14,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]  # _sistema/remotion
 ICM = RAIZ.parents[1]
 PROPS = RAIZ / "props"
-ESTILOS = ICM / "estilos"
+ESTILOS = ICM / "estilos" / "edicion"
 
 
 def main(argv):

@@ -1,6 +1,6 @@
 # PROPUESTA — estilos en dos ramas y taller de estilos
 
-Estado: aprobada por Pablo el 2026-10-03 (A-022), con los cambios de la sección 10. Todavía no implementada: las etapas siguen como dice A-011 hasta que ESTADO.md diga que la reestructura está hecha.
+Estado: aprobada por Pablo el 2026-10-03 (A-022), con los cambios de la sección 10. Superada en dos puntos por A-023 (mismo día): un estilo de gráficos no trae "piezas" que se rellenan (secciones 5.1 y 5.2): cada gráfico se escribe para su idea; y los componentes de Remotion no pasan a ser un estilo de gráficos (sección 5.4): quedan como historia. Lo construido está en CLAUDE.md y en las etapas; este archivo queda como registro de la propuesta. Todavía no implementada: las etapas siguen como dice A-011 hasta que ESTADO.md diga que la reestructura está hecha.
 
 ## 1. El pedido de Pablo (2026-10-03)
 

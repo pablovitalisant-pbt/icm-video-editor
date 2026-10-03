@@ -21,7 +21,7 @@ PROPS = RAIZ / PROPS_REL
 CHECK = RAIZ / "tests" / "contador_check.mjs"
 MODULO_CABER = RAIZ / "src" / "logica" / "caber.ts"
 SALIDA = RAIZ / "out"
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 
 # `caber.ts` es lógica pura sin React: se corre con node (type stripping) y el
 # guion va embebido acá (como test_graficos) para no agregar un archivo puente.

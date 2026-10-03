@@ -4,21 +4,16 @@ Actualizado: 2026-10-01 · cuenta A
 
 ## Ahora
 
-- Bloque A TERMINADO (A01-A08). Bloque B: B01-B11 documentadas con el piloto (orden real en A-017). B12 documentada. Falta B13 (opcional, solo si Pablo lo pide).
-- Piloto `videos/pbravo-cambio-paradigma-reel/`: Pablo aprobó la estructura (opción 1 + CTA visual, `SCRIPT_LOCK.md` v1).
-- B11, ronda 1 (Pablo vio el primer candidato, ahora `render/candidato-ronda1.mp4`): voz, volumen y oclusivas bien. Pidió textos grandes, bold y legibles de un vistazo, gráficos menos aburridos (diseñados con Claude Design y animados con Remotion) y otros whoosh y ping, populares (sin quitarlos).
-- Hecho: lienzo de Claude Design "Gráficos PBT — propuestas" (https://claude.ai/artifact/CPjeDX3QERb3rt974n2Z69) con 3 direcciones; Pablo eligió la B (Tarjetas) y aprobó el whoosh "Simple Whoosh" (DRAGON-STUDIO) y la campanita "ding" (Daronoxus), de Pixabay (fuente y licencia en `estilos/servicios-digitales-pbt/sonidos/fuentes.json`). Slices S-039 a S-044 verdes: kit con sonidos de archivo, tratamiento "tarjetas" (frase clave por golpes, lista con números e íconos, ANTES/AHORA, rótulo), títulos en Archivo SemiCondensed 900, tests de la fábrica con estilos fijos. `visual-moments.json` del piloto en opción B; plan, mezcla y render rehechos.
-- Candidato ronda 2: `render/candidato.mp4` (59,9 s, render 125 s), `qa_final.py` 76/76; después, a pedido de Pablo, x bajo el ANTES y check con campanita bajo el AHORA (el lienzo sigue hasta 43,8 s; render 123 s, QA 76/76); el corte no cambió (QA narrativo 8/8 de la ronda 1 sigue valiendo). Vista previa 720p mandada a Pablo.
-- B11 ronda 2 aprobada por Pablo (2026-10-01). B12 hecha y documentada: `final/FINAL.mp4` (copia exacta del candidato), `final/qa-final.json` 76/76, `final/REPORTE.md`. El piloto está ENTREGADO.
-- A-019: Google Stitch conectado a claude-deep para la carpeta del ICM (verificado: claude-deep corrió la conexión y usó las herramientas de Stitch solo).
-- A-018: el ICM lo ejecuta un solo agente, claude-deep.
-- Auditoría de punta a punta (2026-10-01, Director): bloque A con una referencia local de 90 s (`referencias/referencia-prueba-nandu-d674161b`, estilo `estilos/prueba-e2e`) y bloque B con el raw del piloto bajo otro id (`videos/pbravo-prueba-e2e-reel`), corriendo los comandos de cada CONTEXT.md. B01-B10 reproducen el candidato del piloto idéntico en bytes; QA 76/76. Encontrado y arreglado: no había forma probada de correr lo largo en segundo plano (S-045, `_sistema\herramientas\fondo.ps1`, y todas las etapas la usan; claude-deep la usó bien solo); B08 transcribía un archivo de B09 (`corte-voz.json` → `corte.json`); FFmpeg, Chrome, `Invoke-WebRequest -OutFile` y `Copy-Item` no crean carpetas (A04, A05, A07, A08, B11, B12 y regla en CLAUDE.md); fontTools solo en el Python del entorno (A08); avisos de B01 solo en el JSON; idioma en `video.md` (B01→B02); comandos de PowerShell, no Bash (CLAUDE.md). Las carpetas de la prueba ya se borraron (con permiso de Pablo).
-- A-020 (Pablo): el ICM corre en silencio entre paradas. `icm.ps1` abre claude-deep en modo de permisos auto (el que Pablo usa; verificado con DeepSeek), sin Bash, sin widget de preguntas, sin modo plan, sin borrar ni tocar git, y con la regla de silencio; CLAUDE.md trae las paradas, el mensaje de parada y los valores por defecto; las etapas que preguntaban ya no preguntan. Verificado en `claude -p`: PowerShell corre, `Remove-Item` se rechaza al instante, Stitch responde después de WaitForMcpServers, `-Sesion` retoma la conversación.
-- Prueba de punta a punta con claude-deep solo (2026-10-01, Director haciendo de Pablo en las paradas): pedido de solo referencia nueva (Ali Abdaal, `gtRqbbiWU30`, 636 s) + carpeta del material. Bloque A completo, estilo nuevo `servicios-digitales-pbt-ali-abdaal`, Bloque 2 del guion (`videos/pbravo-tres-roles-reel`, 50,9 s). 75 min de reloj: 61 min de agente (A01-A07 17,7; A08-B05 7,5; B06-B11 16,6; tres rondas de cambios en B11 19,1; B12 0,5) y 14 min de respuestas. Silencio: un solo mensaje por tramo, siempre el de parada. Cero permisos pedidos. Lo que costó tres rondas: los gráficos tapaban boca, cabeza y ojos y el agente no lo vio en su revisión → S-046 (`qa_cara.py`) y la regla de B06 paso 5. Los resultados de la prueba (estilo, referencia, video, A-021) los aprobó el Director en el lugar de Pablo: Pablo decide si se quedan.
-- A-022 (Pablo, 2026-10-03): estilos en dos ramas (edición, de un video de referencia; gráficos, diseñados aparte), biblioteca combinable por video, marca aparte y ruta para actualizar estilos sin correr el ICM completo (lo más importante para Pablo). Todo lo ejecuta claude-deep; el ICM se escribe para que cualquier IA lo pueda ejecutar; no se comparan modelos; ChatCut descartado. Diseño aprobado: `_construccion/borradores/PROPUESTA_estilos-dos-ramas.md`. TODAVÍA NO implementado: las etapas siguen con `estilos/<slug>/` (A-011).
-- Motor de las piezas de gráficos: HyperFrames 0.8.114, instalado y medido en `_sistema/hyperframes/` (capa transparente exacta al cuadro, contenido por variables, FFmpeg la pone sobre el corte; `_sistema/hyperframes/CONTEXT.md`). Ninguna etapa lo usa todavía.
-- Siguiente acción: reestructura de A-022 (carpetas `estilos/edicion`, `estilos/graficos`, `marcas`; vocabulario de funciones en `_sistema/`; A07 y A08 partidas; entradas de B01, B06 y B07; CLAUDE.md; `verificar.py`; migración de los dos estilos). Después: ruta "crear estilo de gráficos" con un estilo nuevo en HyperFrames dirigido por Pablo (falta que Pablo diga qué look quiere para el primero), ruta "actualizar un estilo" y cambio de B11. La prueba de punta a punta de Pablo con `icm.ps1` queda para después de la reestructura.
-- Limpieza pendiente (borrar necesita permiso de Pablo): `_construccion/borradores/A08_CONTEXT.md`, `B05_CONTEXT.md`, `B06_CONTEXT.md`, `B07-B13_CONTEXT.md` (ya pasados a `etapas/`), `videos/pbravo-cambio-paradigma-reel/analisis/silencios-tramo.txt` y `_sistema/remotion/out/` (pruebas, fuera de git).
+- Bloques A y B construidos con el piloto `videos/pbravo-cambio-paradigma-reel/` (entregado el 2026-10-01) y una prueba de punta a punta de claude-deep solo (`videos/pbravo-tres-roles-reel`, estilo de edición `servicios-digitales-pbt-ali-abdaal`, A-021: los aprobó el Director en lugar de Pablo; Pablo decide si se quedan). Detalle de esa etapa de la construcción: `git log` y BITACORA.
+- 2026-10-03, A-022 y A-023 (Pablo): estilos en dos ramas y cada gráfico hecho para su idea. Construido ese día:
+  - Biblioteca: `estilos/edicion/` (los dos estilos que había, movidos con `git mv`), `estilos/graficos/` (el primero: `stickers-pastel`, hecho por claude-deep desde Refero Styles) y `marcas/servicios-digitales-pbt/`. Tests de la fábrica con las rutas nuevas (S-047): herramientas 0 fallas en 196 s, Remotion 0 fallas en 758 s (corridas por el Director).
+  - Motor de gráficos: HyperFrames 0.8.114 en `_sistema/hyperframes/` (`CONTEXT.md`: comandos y reglas; `TECNICAS.md` + `tecnicas/`: siete demos de cómo animar un dibujo; `medicion/`: la prueba de transparencia y de exactitud al cuadro).
+  - Qué gráfico necesita cada idea y cuándo está bien hecho: `_sistema/graficos/DECIDIR.md` y `REVISAR.md`.
+  - Herramientas: `armar_graficos.py` (S-048) y `solo_persona` en `armar_plan.py` (S-049).
+  - Etapas nuevas, cada una probada con claude-deep solo entrando por CLAUDE.md: G01 + G02 (crear estilo de gráficos, 15 min), U02 (actualizar estilo de gráficos, 12,6 min, sin ejecutar nada más), U01 (actualizar estilo de edición, 3,5 min), A07 + A08 sin marca ni gráficos (2,3 min), M01 (la marca, con lo medido cuando vivía en A07). Etapas cambiadas: B01, B06, B07, B10, B11, B12.
+- EN CURSO: B10b (gráficos de un video) con el piloto rehecho en `videos/pbravo-cambio-paradigma-reel-2/` (mismo material y script; B01 a B05 copiados; claude-deep corre B06 a B11 con `icm.ps1`, salida en `_sistema/remotion/out/piloto2.jsonl`).
+- Pendiente de Pablo: ver el catálogo de `stickers-pastel` (`estilos/graficos/stickers-pastel/catalogo/`; lo aprobó el Director solo para la prueba) y el candidato del piloto rehecho; decidir si se quedan los resultados de la prueba del 2026-10-01; su propia prueba de punta a punta con `icm.ps1`.
+- Limpieza pendiente (borrar necesita permiso de Pablo): `_construccion/_para-borrar/` (copia de la marca que traía el estilo ali-abdaal y los estilos de prueba `prueba-u01` y `prueba-a0708`), `_construccion/borradores/A08_CONTEXT.md`, `B05_CONTEXT.md`, `B06_CONTEXT.md`, `B07-B13_CONTEXT.md`, `B12_CONTEXT.md` (ya pasados a `etapas/`), `videos/pbravo-cambio-paradigma-reel/analisis/silencios-tramo.txt` y `_sistema/remotion/out/` (pruebas, fuera de git).
 
 ## Caso piloto (A-012)
 
@@ -32,7 +27,7 @@ Actualizado: 2026-10-01 · cuenta A
 
 ## Etapas
 
-Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez por estilo). Bloque B = editar un video (formato reel o largo, A-013) con un estilo elegido por nombre. Piloto: formato reel. Estados: `plan` → `en curso` → `documentada`. Solo `documentada` cuenta como terminada (A-007).
+Plan (A-010, A-011, A-022, A-023); se ajusta al construir. Bloque A = crear un estilo de edición (una vez por video de referencia). M = la marca de un dueño. G = crear un estilo de gráficos (el look). U = actualizar un estilo sin editar ningún video. B = editar un video (formato reel o largo, A-013) con un estilo de edición y un estilo de gráficos. Piloto: formato reel. Estados: `plan` → `en curso` → `documentada`. Solo `documentada` cuenta como terminada (A-007).
 "Fuentes": secciones (§) y pasos de `fuentes/flujo_agente_IA_edicion_reels_v2.md`; C-n = complementos de A-003; "ejemplo" = `fuentes/ejemplo de REVERSE ENGINEER PROMPT...md` (solo referencia).
 
 | ID | Etapa | Fuentes | Estado |
@@ -44,18 +39,24 @@ Plan (A-010, A-011); se ajusta al construir. Bloque A = crear un estilo (una vez
 | A04 | Reverse engineering visual | §6 (5-16); ejemplo 1 y 3 | documentada |
 | A05 | Reverse engineering del audio | §7 (17-20) | documentada |
 | A06 | Análisis narrativo | §8 (22-23); C-3 | documentada |
-| A07 | `EDITING_STYLE.md` + marca del dueño → `estilos/<slug>/`; perfil `_sistema/formatos/reel.md` (A-013) | §9 (24), §32; C-4; ejemplo 1 y 5 | documentada |
-| A08 | Style System, biblioteca de gráficos, `GRAPHICS_GUIDE.md` (+ hook library opcional) | §35, §36, §38, §39, §43; ejemplo 5 | documentada |
-| B01 | Ingesta del raw + elegir estilo y formato → `videos/<id>/` (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | documentada |
+| A07 | `EDITING_STYLE.md` del estilo de edición → `estilos/edicion/<slug>/`; perfil `_sistema/formatos/reel.md` (A-013) | §9 (24), §32; C-4; ejemplo 1 y 5 | documentada |
+| A08 | Valores de edición (`style-system.json`) y kit de sonidos del estilo de edición | §35, §43 | documentada |
+| M01 | Marca de un dueño → `marcas/<dueño>/` (A-022) | §32; C-4 | documentada |
+| G01 | Estilo de gráficos: de una fuente (Refero Styles, video, descripción) a `DESIGN.md` → `estilos/graficos/<slug>/` (A-022, A-023) | guía de Jay; Refero Styles | documentada |
+| G02 | Estilo de gráficos: kit, ejemplos y catálogo; parada de Pablo | `_sistema/hyperframes/CONTEXT.md` | documentada |
+| U01 | Actualizar un estilo de edición sin editar ningún video; parada de Pablo (A-022) | — | documentada |
+| U02 | Actualizar un estilo de gráficos sin editar ningún video; parada de Pablo (A-022) | — | documentada |
+| B01 | Ingesta del raw + elegir estilo de edición, estilo de gráficos y formato → `videos/<id>/` (sincronizar cámaras y audio externo) | §10 (25-26); C-2, C-5 | documentada |
 | B02 | Transcripción del raw | §11 (27-28); C-7 | documentada |
 | B03 | Análisis visual del raw | §12 (29-30) | documentada |
 | B04 | `content-map.json` | §13 (31) | documentada |
 | B05 | Estructura de copy desde el raw (A-015), guion, cold read, `SCRIPT_LOCK.md`; parada de Pablo | §14 (32-34), §37; C-9 | documentada |
-| B06 | Momentos visuales: cortes con el audio real + `visual-moments.json` anclado a palabras (A-017) | §33, §34, §39; C-7 | documentada |
+| B06 | Momentos visuales: cortes con el audio real + `visual-moments.json` anclado a palabras (A-017); qué gráfico necesita cada idea (`_sistema/graficos/DECIDIR.md`, A-023) | §33, §34, §39; C-7 | documentada |
 | B07 | Plan de montaje y `EDIT_PLAN.md` (`armar_plan.py`) | §15 | documentada |
 | B08 | Corte (`corte.mp4`) + QA narrativo | §16, §17 (35-40) | documentada |
 | B09 | Voz y mezcla: sonoridad del estilo y efectos del kit | §21 (48-51) | documentada |
-| B10 | Render del candidato con `Montaje` | §18, §19, §20 (41-47) | documentada |
+| B10 | Render del video de la persona con `Montaje` (`solo_persona`) | §18, §19, §20 (41-47) | documentada |
+| B10b | Gráficos: uno por idea, escritos en HTML + GSAP, capa transparente de HyperFrames sobre el video → candidato (A-023) | `_sistema/hyperframes/CONTEXT.md`, `_sistema/graficos/REVISAR.md` | documentada |
 | B11 | Revisión del candidato: cuadros, legibilidad, sincronía, QA por función, iteración; parada de Pablo | §22-§25 (52-59), §40-§42 | documentada |
 | B12 | Entrega: render final, QA técnico (9:16, metadata, captions, sincronía, volumen) y reporte | §26, §27 (60-62); C-6 | documentada |
 | B13 | Portada y paquete de publicación (opcional) | §44, §45; C-8 | plan |
@@ -112,3 +113,6 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-041 | FraseClave en tarjetas y por golpes (B11) | verde | ver `git log` |
 | S-042 | Lista en tarjetas con número, ícono y acento que sigue a la voz (B11) | verde | ver `git log` |
 | S-043 | DosColumnas y Flujo en tarjetas, columna apagada; contorno de Marca (B11) | verde | ver `git log` |
+| S-047 | Rutas nuevas de estilos y marcas en tests y `sincronizar.py` (A-022) | verde | sin commit |
+| S-048 | `armar_graficos.py`: de `visual-moments.json` al proyecto HyperFrames de los gráficos (B10b) | verde | sin commit |
+| S-049 | `armar_plan.py` pasa `solo_persona` de `visual-moments.json` al plan (B07, B10) | verde | sin commit |

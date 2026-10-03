@@ -5,7 +5,7 @@ Un solo trabajo: armar `videos/<id>/content-map.json`, que relaciona idea → or
 ## Entradas
 
 - `videos/<id>/video.md` (tramo, visual, material de apoyo) y `videos/<id>/transcripcion/` (B02).
-- `estilos/<slug>/EDITING_STYLE.md` §3: la lista de funciones narrativas del estilo y cómo se edita cada una.
+- `estilos/edicion/<edicion>/EDITING_STYLE.md` §3: la lista de funciones narrativas del estilo y cómo se edita cada una.
 
 ## Proceso
 

@@ -1,0 +1,42 @@
+<template id="t5-template">
+  <div id="root" data-composition-id="t5" data-width="1080" data-height="1920" data-duration="4">
+    <!-- t5 · PEGAR: las cosas caen como calcomanias, torcidas y unas sobre otras, con aplaste al tocar -->
+    <div id="t5-panel" class="t-panel">
+      <svg width="950" height="690" viewBox="0 0 950 690">
+        <g id="t5-g1">
+          <rect x="170" y="150" width="360" height="300" rx="46" fill="#ffffff" stroke="#111111" stroke-width="10" />
+          <circle cx="350" cy="270" r="70" fill="#ffd84d" stroke="#111111" stroke-width="10" />
+          <rect x="250" y="370" width="200" height="34" rx="17" fill="#111111" />
+        </g>
+        <g id="t5-g2">
+          <path d="M610 150 l44 92 l100 12 l-74 70 l20 100 l-90 -50 l-90 50 l20 -100 l-74 -70 l100 -12 z" fill="#ff5a36" stroke="#111111" stroke-width="10" stroke-linejoin="round" />
+        </g>
+        <g id="t5-g3">
+          <rect x="430" y="380" width="300" height="110" rx="55" fill="#111111" />
+          <circle cx="490" cy="435" r="26" fill="#ffffff" />
+        </g>
+      </svg>
+      <div class="t-rotulo">t5 · pegar como calcomania</div>
+    </div>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="t5"] ';
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(S + "#t5-panel", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0);
+        function pegar(sel, giro, t) {
+          /* cae grande y girada, toca, se aplasta un instante y se asienta */
+          tl.fromTo(S + sel, { scale: 1.9, rotation: giro - 22, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, rotation: giro, opacity: 1, duration: 0.2, ease: "power3.in" }, t);
+          tl.to(S + sel, { scaleX: 1.1, scaleY: 0.9, duration: 0.07, ease: "power1.out" }, t + 0.2);
+          tl.to(S + sel, { scaleX: 1, scaleY: 1, duration: 0.3, ease: "elastic.out(1, 0.45)" }, t + 0.27);
+        }
+        pegar("#t5-g1", -6, 0.35);
+        pegar("#t5-g2", 9, 0.95);
+        pegar("#t5-g3", -3, 1.55);
+        tl.to(S + "#t5-panel", { opacity: 0, y: 60, duration: 0.25, ease: "power2.in" }, 3.65);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["t5"] = tl;
+      })();
+    </script>
+  </div>
+</template>

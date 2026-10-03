@@ -22,7 +22,7 @@ from estilo_fijo import props_fijos
 RAIZ = Path(__file__).resolve().parents[1]
 CHECK = RAIZ / "tests" / "golpes_check.mjs"
 SALIDA = RAIZ / "out"
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 
 # S-044: estilo fijo de prueba, no el real.
 PROPS = props_fijos("demo-frase-tarjetas.json", "tarjetas")

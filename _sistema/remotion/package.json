@@ -5,7 +5,7 @@
   "description": "Proyecto Remotion del ICM (A08): arma los videos a partir de un estilo del repositorio.",
   "scripts": {
     "studio": "remotion studio",
-    "render:prueba": "remotion render Prueba out/prueba.mp4 --props=props/prueba.json --public-dir ../../estilos/servicios-digitales-pbt/marca"
+    "render:prueba": "remotion render Prueba out/prueba.mp4 --props=props/prueba.json --public-dir ../../marcas/servicios-digitales-pbt"
   },
   "dependencies": {
     "@remotion/fonts": "4.0.531",

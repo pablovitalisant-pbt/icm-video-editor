@@ -21,7 +21,7 @@ PROPS_REL = props_fijos("demo-graficos.json", "texto")  # S-044: estilo fijo, no
 PROPS = RAIZ / PROPS_REL
 MODULO = RAIZ / "src" / "logica" / "animacion.ts"
 SALIDA = RAIZ / "out"
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 
 # Del style-system.json de servicios-digitales-pbt (A07/A-016).
 FONDO_OSCURO = "#111111"

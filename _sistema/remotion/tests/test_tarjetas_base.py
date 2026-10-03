@@ -20,7 +20,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 CHECK = RAIZ / "tests" / "tarjetas_check.mjs"
 COMPONENTES = RAIZ / "src" / "componentes"
 SALIDA = RAIZ / "out"
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 
 # S-044: el tratamiento tarjetas se prueba con el estilo fijo "tarjetas"; la comparación
 # sin tratamiento (panel sin `fondo`) usa el estilo fijo "texto".

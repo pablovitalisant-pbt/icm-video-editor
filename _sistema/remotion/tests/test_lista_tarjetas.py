@@ -33,7 +33,7 @@ def _sin_asteriscos(props):
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "out"
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 
 # S-044: estilo fijo de prueba, no el real.
 PROPS = props_fijos("demo-funcionales-tarjetas.json", "tarjetas")

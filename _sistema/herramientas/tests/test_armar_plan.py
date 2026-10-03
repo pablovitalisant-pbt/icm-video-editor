@@ -16,7 +16,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 ARMAR = RAIZ / "armar_plan.py"
-ESTILO = RAIZ.parents[1] / "estilos" / "servicios-digitales-pbt" / "style-system.json"
+ESTILO = RAIZ.parents[1] / "estilos" / "edicion" / "servicios-digitales-pbt" / "style-system.json"
 
 DURACION = 10.0
 PALABRAS = [
@@ -65,7 +65,7 @@ class ArmarPlan(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def correr(self, vm, palabras=None):
+    def correr(self, vm, palabras=None, salida=None):
         vm_path = self.tmp / "visual-moments.json"
         vm_path.write_text(json.dumps(vm, ensure_ascii=False, indent=2), encoding="utf-8")
         cortes = self.cortes
@@ -74,7 +74,7 @@ class ArmarPlan(unittest.TestCase):
             cortes.write_text(json.dumps({"palabras": palabras, "segmentos": [],
                                           "resumen": {"duracion_s": DURACION}},
                                          ensure_ascii=False), encoding="utf-8")
-        salida = self.tmp / "salida"
+        salida = salida or (self.tmp / "salida")
         r = subprocess.run([sys.executable, str(ARMAR), str(vm_path), str(cortes),
                             str(ESTILO), str(salida)],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -263,6 +263,53 @@ class ArmarPlan(unittest.TestCase):
         plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
         self.assertEqual(plan["capas"][0]["caja"], caja)
         self.assertEqual(plan["capas"][1]["props"]["hijos"][0]["caja"], anidada)
+
+
+    def test_10_solo_persona_true_llega_al_plan(self):
+        """S-049: `"solo_persona": true` arriba de `visual-moments.json` sale en el plan
+        (desde A-023 `Montaje` renderiza solo a la persona y los gráficos van aparte)."""
+        vm = base(solo_persona=True, momentos=[
+            {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+             "texto_hablado": "-", "motivo": "-",
+             "capas": [{"componente": "MaquinaEscribir", "props": {"texto": "X"}}]}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertIs(plan["solo_persona"], True)
+        self.assertEqual(plan_efectos(salida), [])
+
+    def test_11_sin_la_clave_o_false_el_plan_no_cambia(self):
+        """S-049: sin la clave (o en `false`) el plan no la lleva y es idéntico byte a byte
+        al de hoy: los videos ya hechos no cambian."""
+        momento = {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                   "texto_hablado": "-", "motivo": "-",
+                   "capas": [{"componente": "MaquinaEscribir", "props": {"texto": "X"}}]}
+        sin_clave, salida_a = self.correr(base(momentos=[momento]),
+                                          salida=self.tmp / "salida-sin")
+        self.assertEqual(sin_clave.returncode, 0, sin_clave.stderr)
+        con_false, salida_b = self.correr(base(solo_persona=False, momentos=[momento]),
+                                          salida=self.tmp / "salida-false")
+        self.assertEqual(con_false.returncode, 0, con_false.stderr)
+        plan_a = json.loads((salida_a / "plan.json").read_text(encoding="utf-8"))
+        plan_b = json.loads((salida_b / "plan.json").read_text(encoding="utf-8"))
+        self.assertNotIn("solo_persona", plan_a)
+        self.assertNotIn("solo_persona", plan_b)
+        for nombre in ("plan.json", "efectos.json", "EDIT_PLAN.md"):
+            self.assertEqual((salida_a / nombre).read_bytes(), (salida_b / nombre).read_bytes(),
+                             nombre)
+
+    def test_12_solo_persona_que_no_es_booleano_es_problema(self):
+        """S-049: `"si"` y `1` no son booleanos: error, con los demás, y no escribe nada."""
+        for valor in ("si", 1):
+            with self.subTest(valor=valor):
+                vm = base(solo_persona=valor, momentos=[
+                    {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                     "texto_hablado": "-", "motivo": "-"}])
+                salida = self.tmp / f"salida-malo-{valor}"
+                r, _ = self.correr(vm, salida=salida)
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn("solo_persona", r.stderr)
+                self.assertFalse(salida.exists())
 
 
 def plan_efectos(salida):

@@ -1,0 +1,129 @@
+/* Stickers Pastel — kit base (A-022, A-023)
+   Colores, tipografías, formas y clases base del estilo.
+   Nada de animaciones acá: el movimiento va en cada gráfico (GSAP). */
+
+@font-face { font-family: "Bowlby One"; src: url("fuentes/BowlbyOne-Regular.ttf"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Inter"; src: url("fuentes/Inter-wght.ttf"); font-weight: 100 900; font-display: block; }
+
+:root {
+  /* --- Colores por rol (DESIGN.md §2) --- */
+  --color-fondo: #FFFFFF;          /* Paper White: fondo por defecto de todo bloque */
+  --color-fondo-cielo: #DCEEFF;    /* Sky Wash: panel, banda */
+  --color-fondo-lavanda: #E9CCFF;  /* Lavender: etiquetas, tags */
+  --color-fondo-menta: #55DB9C;    /* Mint Pop: destacado, banda */
+  --color-fondo-sol: #FFD731;      /* Sunburst: relleno de monedas; nunca detrás de texto */
+  --color-tinta: #000000;          /* Carbon: todo texto */
+  --color-borde: #000000;          /* Carbon: contorno de bloques y dibujos */
+  --color-acento-1: #FB4903;       /* Ember */
+  --color-acento-2: #4DA2FF;       /* Electric Blue: solo decoración */
+  --color-acento-3: #5C4ADE;       /* Voltage Violet */
+  --color-neutro: #CCCCCC;         /* Concrete Gray */
+  --color-neutro-suave: #E9E9E9;   /* Soft Mist */
+
+  /* --- Tipografías (§3) --- */
+  --fuente-titulos: "Bowlby One", "Antonio", sans-serif;
+  --fuente-texto: "Inter", "Arial", sans-serif;
+  --titulo-min: 96px;
+  --texto-min: 56px;
+  --etiqueta-min: 44px;
+
+  /* --- Formas (§4) --- */
+  --radio-pildora: 999px;
+  --radio-tarjeta: 44px;
+  --radio-bloque: 64px;
+  --radio-icono: 32px;
+  --borde-base: 5px;
+  --borde-grueso: 8px;
+  --borde-fino: 3px;
+  --rotacion-min: -12deg;   /* §4: el sticker queda torcido, nunca en 0 */
+  --rotacion-max: 12deg;
+  --superposicion-min: 20px; /* §4: los stickers se pisan entre 20 y 60 px */
+  --superposicion-max: 60px;
+  --dibujo-min: 200px;       /* §5: ningún dibujo mide menos */
+  --dibujo-principal-min: 300px;
+  --aire-bloque: 40px;
+}
+
+/* --- Formas base --- */
+
+.k-bloque {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: var(--aire-bloque);
+  font-family: var(--fuente-texto);
+}
+
+.k-panel {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-bloque);
+  padding: var(--aire-bloque);
+  font-family: var(--fuente-texto);
+}
+
+.k-pildora {
+  display: inline-block;
+  background: var(--color-fondo-lavanda);
+  color: var(--color-tinta);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  padding: 20px 48px;
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.032em;
+}
+
+.k-etiqueta {
+  display: inline-block;
+  background: var(--color-fondo-sol);
+  color: var(--color-tinta);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  padding: 14px 36px;
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  font-size: var(--etiqueta-min);
+  text-transform: uppercase;
+  letter-spacing: 0.032em;
+}
+
+.k-sticker {
+  background: var(--color-fondo-menta);
+  border: var(--borde-grueso) solid var(--color-borde);
+  border-radius: var(--radio-icono);
+  padding: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k-titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: var(--titulo-min);
+  line-height: 0.82;
+  text-transform: uppercase;
+  color: var(--color-tinta);
+}
+
+.k-texto {
+  font-family: var(--fuente-texto);
+  font-weight: 500;
+  font-size: var(--texto-min);
+  line-height: 1.2;
+  letter-spacing: -0.010em;
+  color: var(--color-tinta);
+}
+
+.k-numero {
+  font-family: var(--fuente-texto);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: 140px;
+  line-height: 1;
+  color: var(--color-tinta);
+}

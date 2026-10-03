@@ -16,7 +16,7 @@ Todo desde la raíz del ICM, en PowerShell. `$Y` = `_sistema\herramientas\.venv\
    - Estilo: `<slug>` = nombre en minúsculas, sin tildes, espacios → `-` (ej. "Servicios Digitales PBT" → `servicios-digitales-pbt`).
    - Referencia por URL: `<id>` = `<slug-del-canal>-<id-del-video>` (ej. `alex-hormozi-21flGkcZO3A`). Archivo local: `<slug-del-nombre-del-archivo>-<primeros 8 caracteres del sha256>`.
    - Si `referencias/<id>/ingesta.json` ya existe, la referencia ya está: no se baja de nuevo (un estilo nuevo puede reutilizar una referencia, A-011).
-2. Abrir el estilo: `estilos/<slug>/estilo.md` con frontmatter `nombre`, `slug`, `dueño`, `marca`, `referencia` (= `referencias/<id>`), `creado`, y una línea que diga de dónde sale la gramática y de dónde la marca. Modelo: `estilos/servicios-digitales-pbt/estilo.md`.
+2. Abrir el estilo: `estilos/edicion/<slug>/estilo.md` con frontmatter `nombre`, `slug`, `dueño`, `marca`, `referencia` (= `referencias/<id>`), `creado`, y una línea que diga de dónde sale la gramática y de dónde la marca. Modelo: `estilos/edicion/servicios-digitales-pbt/estilo.md`.
 3. Referencia por URL:
    - Datos: `& $Y --js-runtimes node --skip-download --print "%(id)s|%(title)s|%(channel)s|%(upload_date)s|%(duration)s|%(width)sx%(height)s|%(view_count)s" <URL>`
    - Descarga, en segundo plano con `_sistema\herramientas\fondo.ps1` (`_sistema/herramientas/CONTEXT.md`) y log `referencias\<id>\descarga.log`, con este comando dentro de `-Comando` (la ruta de yt-dlp escrita: el proceso desprendido no conoce `$Y`): `_sistema\herramientas\.venv\Scripts\yt-dlp.exe --js-runtimes node -f "bv*[height<=1080][vcodec^=avc1]+ba[ext=m4a]/b[height<=1080][vcodec^=avc1]" --merge-output-format mp4 -o "referencias\<id>\reference.%(ext)s" <URL>`. Terminó cuando `-Esperar` sale con 0 y el log trae `[Merger] Merging formats`.
@@ -29,7 +29,7 @@ Todo desde la raíz del ICM, en PowerShell. `$Y` = `_sistema\herramientas\.venv\
 
 - `referencias/<id>/reference.mp4` (H.264 + AAC; no va a git).
 - `referencias/<id>/ingesta.json`: `id`, `origen` {`tipo` url|archivo, `url` o `ruta`, `titulo`, `canal`, `fecha_publicacion`, `vistas_al_ingresar`, `duracion_informada_s`}, `fecha_ingesta`, `archivo`, `formato_descargado`, `tamano_bytes`, `sha256`, `duracion_medida_s`, `video` {`codec`, `ancho`, `alto`, `fps`}, `audio` {`codec`, `sample_rate`, `canales`}, `validacion`. Ejemplo: `referencias/alex-hormozi-21flGkcZO3A/ingesta.json`.
-- `estilos/<slug>/estilo.md`.
+- `estilos/edicion/<slug>/estilo.md`.
 - Sigue A02.
 
 ## Revisión

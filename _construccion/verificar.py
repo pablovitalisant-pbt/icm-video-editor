@@ -18,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 SECCIONES = ("Entradas", "Proceso", "Salidas", "Revisión", "Medido")
 EXTENSIONES = (".py", ".ps1", ".js", ".mjs", ".ts", ".tsx")
 ESTADOS = {"plan", "en curso", "documentada"}
-RE_ID = re.compile(r"^(S00|[AB][0-9]{2})$")
+RE_ID = re.compile(r"^(S00|[ABGMU][0-9]{2}b?)$")
 
 
 def celdas_etapas(texto_estado):
@@ -107,7 +107,7 @@ def revisar(raiz):
         if f"etapas/{id_}_" not in claude:
             errores.append(f"ERROR {id_}: documentada pero no enrutada en CLAUDE.md")
 
-    for id_ in re.findall(r"etapas/(S00|[AB][0-9]{2})_", claude):
+    for id_ in re.findall(r"etapas/(S00|[ABGMU][0-9]{2}b?)_", claude):
         if documentadas.get(id_) != "documentada":
             errores.append(f"ERROR {id_}: enrutada en CLAUDE.md antes de estar documentada")
 

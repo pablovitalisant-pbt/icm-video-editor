@@ -21,7 +21,7 @@ from estilo_fijo import props_fijos
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "out"
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 PROPS = props_fijos("demo-comparacion.json", "texto")  # S-044: estilo fijo, no el real
 COMPOSICION = "DemoComparacion"
 

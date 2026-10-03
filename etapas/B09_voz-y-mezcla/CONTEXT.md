@@ -5,12 +5,12 @@ Un solo trabajo: dejar la voz del corte en el objetivo del estilo y armar la pis
 ## Entradas
 
 - `videos/<id>/montaje/corte.mp4` (B08), `videos/<id>/plan/efectos.json` (B07).
-- `estilos/<slug>/style-system.json` (`audio`) y el kit `estilos/<slug>/sonidos/` (si faltan los WAV: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py estilos\<slug>\sonidos --semilla 7`).
+- `estilos/edicion/<edicion>/style-system.json` (`audio`) y el kit `estilos/edicion/<edicion>/sonidos/` (si faltan los WAV: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py estilos\edicion\<edicion>\sonidos --semilla 7`).
 
 ## Proceso
 
 1. Voz: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\master_voz.py videos\<id>\montaje\corte.mp4 videos\<id>\montaje\corte-voz.mp4 --lufs <audio.voz.lufs> --lra <audio.voz.lra_max> --lra_min <audio.voz.lra_min> --tp <audio.voz.tp_max>`. Tiene que decir que cumple; si no, mirar `corte-voz.mp4.json`.
-2. Mezcla: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py videos\<id>\montaje\corte-voz.mp4 videos\<id>\plan\efectos.json estilos\<slug>\sonidos estilos\<slug>\style-system.json videos\<id>\montaje\mezcla.wav`.
+2. Mezcla: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py videos\<id>\montaje\corte-voz.mp4 videos\<id>\plan\efectos.json estilos\edicion\<edicion>\sonidos estilos\edicion\<edicion>\style-system.json videos\<id>\montaje\mezcla.wav`.
 3. Música: si el estilo no la lleva (`audio.musica` en `null` en `style-system.json`; EDITING_STYLE §10), no hay paso. Un estilo con música necesita su paso aquí (slice nuevo).
 
 ## Salidas

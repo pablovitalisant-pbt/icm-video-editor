@@ -1,0 +1,5 @@
+/* Look neutro de las demos de tecnicas. No es un estilo: en un video se usan las variables del kit del estilo de graficos. */
+:root { --tinta: #111111; --papel: #f4f1ea; --acento: #ff5a36; --apagado: #c9c9c9; --claro: #ffffff; }
+.t-panel { position: absolute; left: 65px; top: 270px; width: 950px; height: 690px; background: var(--papel); border: 6px solid var(--tinta); border-radius: 36px; overflow: hidden; }
+.t-rotulo { position: absolute; left: 40px; bottom: 24px; font: 700 36px Arial, Helvetica, sans-serif; color: var(--tinta); }
+.t-texto { position: absolute; font: 800 64px Arial, Helvetica, sans-serif; color: var(--tinta); }

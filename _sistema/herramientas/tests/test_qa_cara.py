@@ -134,7 +134,7 @@ class TestHumo(unittest.TestCase):
              "-c:v", "libx264", "-pix_fmt", "yuv420p", str(pub / "corte.mp4")],
             check=True,
         )
-        shutil.copytree(ICM / "estilos" / "servicios-digitales-pbt" / "marca", pub, dirs_exist_ok=True)
+        shutil.copytree(ICM / "marcas" / "servicios-digitales-pbt", pub, dirs_exist_ok=True)
         cls.pub = pub
         plan = json.loads((REMOTION / "props" / "demo-montaje.json").read_text(encoding="utf-8"))
         plan["estilo"] = json.loads((REMOTION / "tests" / "estilos" / "texto.json").read_text(encoding="utf-8"))

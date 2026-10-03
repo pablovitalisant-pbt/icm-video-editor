@@ -21,7 +21,7 @@ __pycache__/
 _construccion/slices/*.log.json
 *.log
 # Excepcion: los archivos de marca de cada estilo si van a git
-!estilos/*/marca/*.png
+!marcas/*/*.png
 
 # Tablas de cuadros de videos VFR (se regeneran con tecnico.py)
 videos/**/*.frames.csv
@@ -36,3 +36,14 @@ videos/*/render/publico/
 
 # Renders de prueba de HyperFrames
 _sistema/hyperframes/medicion/renders/
+
+# Copias del kit de un estilo de graficos dentro de un proyecto HyperFrames (se regeneran)
+estilos/graficos/*/ejemplos/estilo/
+videos/*/graficos/estilo/
+# Salidas de control de los graficos (cuadros, snapshots)
+estilos/graficos/*/catalogo/
+videos/*/graficos/cuadros/
+videos/*/graficos/sobre-video/
+**/snapshots/
+# Cosas a borrar cuando Pablo de permiso
+_construccion/_para-borrar/

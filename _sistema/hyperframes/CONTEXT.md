@@ -1,18 +1,118 @@
-# HyperFrames — motor de las piezas de los estilos de gráficos (A-022)
+# HyperFrames — motor de los gráficos (A-022, A-023)
 
-Convierte una página HTML (con animación GSAP) en video, cuadro a cuadro, con Chrome sin pantalla y FFmpeg. Aquí se usa para renderizar los gráficos como una capa transparente que después se pone sobre el video.
+Convierte páginas HTML animadas con GSAP en video, cuadro a cuadro, con Chrome sin pantalla y FFmpeg. En este ICM renderiza los gráficos de un video como UNA capa transparente que después se pone sobre el video de la persona. Los gráficos de las demos de un estilo de gráficos se renderizan igual.
 
-Por ahora este archivo solo tiene lo medido. El contrato completo (entradas, proceso, salidas) se escribe con la reestructura de A-022; hasta entonces ninguna etapa lo usa.
+Quién lo usa: las etapas que escriben gráficos (el catálogo de un estilo y los gráficos de un video). Este archivo es la referencia común: cómo es un proyecto, cómo se escribe un gráfico y con qué comandos se controla y se renderiza.
 
-Documentación en disco, sin red: `_sistema/hyperframes/node_modules/hyperframes/dist/docs/` (composiciones, atributos, GSAP, render) y `dist/skills/` (guías de trabajo; se leen como texto, no hace falta instalarlas como skills).
+Documentación del motor en disco, sin red: `_sistema/hyperframes/node_modules/hyperframes/dist/docs/` (se lee como texto si hace falta algo que aquí no está).
+
+## Comandos
+
+Todos desde la raíz del ICM, con el lanzador (usa la versión instalada aquí, sin actualizarse y sin telemetría):
+
+`pwsh -NoProfile -File _sistema\hyperframes\hf.ps1 <comando> <carpeta del proyecto> [opciones]`
+
+(Sin PowerShell: `node _sistema/hyperframes/node_modules/hyperframes/bin/hyperframes.mjs <comando> ...` con las variables `HYPERFRAMES_NO_UPDATE_CHECK=1` y `HYPERFRAMES_NO_TELEMETRY=1`.)
+
+| Comando | Para qué | Tiempo medido |
+|---|---|---|
+| `lint <proyecto>` | errores de estructura antes de abrir el navegador | 2 s |
+| `check <proyecto> --json` | abre la página y controla: errores de la página, texto que se sale o se pisa, contraste, y que cada golpe aparezca a tiempo (`index.motion.json`). Código 1 si algo falla | 12 s |
+| `snapshot <proyecto> --at 1.5,4.5 --no-end --output <carpeta>` | cuadros sueltos en PNG más `contact-sheet.jpg` (para mirar el gráfico). Los tiempos son del proyecto entero. Sin `--no-end` agrega además el último cuadro del proyecto | 7 s |
+| `render <proyecto> --format webm --output <archivo.webm>` | la capa transparente (VP9 con alfa). Largo: en segundo plano con `_sistema\herramientas\fondo.ps1` | 8 s de video en 31 s; un reel de 60 s en unos 4 min |
+
+Leer los hallazgos de `check` (cada uno trae el archivo, el elemento y el segundo):
+
+- `motion_appears_late`: el elemento de un golpe no se ve a tiempo. Se corrige el segundo de su `fromTo`.
+- `content_overlap`, `text_overflow` y parecidos: dos elementos se pisan o un texto se sale de su bloque. Es real: se mueve o se achica.
+- `contrast_aa_failure` con el mismo color de letra y de fondo (por ejemplo "1:1", `rgb(0,0,0)` sobre `rgb(0,0,0)`): el control mide el fondo en las esquinas del rectángulo del texto; en un texto angosto y girado esas esquinas caen fuera de su bloque, sobre lo transparente. No se cambia el color: se agranda el bloque que lleva el texto para que las esquinas caigan adentro, o el giro se pone en el bloque y no en el texto (medido el 2026-10-03).
+- Lo que se superpone a propósito (un sticker sobre otro) se marca en el elemento con `data-layout-allow-overlap`.
+
+Poner la capa sobre un video (FFmpeg):
+
+`ffmpeg -v error -y -i <video.mp4> -c:v libvpx-vp9 -i <capa.webm> -filter_complex "[0:v][1:v]overlay=0:0:format=auto:shortest=1[v]" -map "[v]" -map 0:a? -c:v libx264 -crf 16 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy <salida.mp4>`
+
+El `-c:v libvpx-vp9` delante de la capa es obligatorio: el decodificador `vp9` por defecto pierde la transparencia y la capa tapa todo el video.
+
+## Un proyecto
+
+```
+<proyecto>/
+  index.html            monta cada gráfico en su tiempo (fondo transparente)
+  index.motion.json     qué tiene que estar visible y cuándo (lo controla check)
+  estilo/               copia del kit del estilo de gráficos: base.css, fuentes/, vendor/gsap.min.js
+  compositions/<id>.html  un archivo por gráfico
+  assets/               imágenes que no se dibujan (logo, capturas), copiadas aquí
+```
+
+En el proyecto de gráficos de un video, `index.html`, `index.motion.json`, `estilo/` y el esqueleto de cada `compositions/<id>.html` los genera `_sistema\herramientas\armar_graficos.py`: no se escriben a mano. A mano se escribe solo el contenido de cada `compositions/<id>.html`.
+
+## Cómo se escribe un gráfico (`compositions/<id>.html`)
+
+Estructura (la del esqueleto; no se cambia):
+
+```html
+<template id="g03-template">
+  <div id="root" data-composition-id="g03" data-width="1080" data-height="1920" data-duration="5.64">
+    <!-- elementos del gráfico -->
+    <style> /* estilos de este gráfico */ </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        /* animación */
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g03"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+```
+
+Reglas (cada una evita una falla comprobada o documentada por el motor):
+
+1. Todo el archivo es un solo `<template>`. Los `<style>` y `<script>` van adentro del `<template>`: el motor solo copia lo que está adentro.
+2. Ids y clases propios llevan el prefijo del gráfico (`g03-...`); los selectores de CSS empiezan con `[data-composition-id="g03"]`. Así dos gráficos no se pisan.
+3. Una sola línea de tiempo: `gsap.timeline({ paused: true })`, armada de corrido (sin esperar nada) y registrada en `window.__timelines["<id>"]`. Los tiempos son segundos desde el inicio DEL GRÁFICO (los `t` de `paquetes.json`), como tercer argumento: `tl.fromTo(el, {...}, {...}, 1.79)`.
+4. Cada golpe tiene un elemento con el id de su `selector` (`g03-g1`, `g03-g2`...). Ese elemento tiene que verse (opacidad 0,5 o más) antes de 0,4 s después de su `t`: `check` lo controla.
+5. Las entradas se escriben con `fromTo` (estado inicial y final en la línea de tiempo). No dejar elementos ocultos por CSS para mostrarlos después con `to`.
+6. Prohibido, porque el render salta de cuadro en cuadro y no "reproduce": transiciones y animaciones de CSS (`transition`, `@keyframes`), `setTimeout`, `setInterval`, `requestAnimationFrame`, `Date`, `Math.random()`, repeticiones infinitas (`repeat: -1`).
+7. Sin red: nada de URLs externas (fuentes, imágenes, scripts). Solo archivos del proyecto, con ruta desde la carpeta del proyecto (`estilo/...`), nunca con `../`.
+8. No poner `transform` por CSS en un elemento al que GSAP le anima `x`, `y`, `scale` o `rotation` (GSAP pisa el transform entero y el elemento salta). Para centrar: `left`/`top` con medidas, márgenes, o `xPercent`/`yPercent` dentro del `fromTo`.
+9. El elemento raíz no lleva fondo ni clases. Un fondo a pantalla completa (zona `pantalla`) es un elemento propio, el primero adentro de la raíz: `<div id="g03-fondo">` con `position: absolute; inset: 0`.
+10. Medidas en px del lienzo (reel: 1080 × 1920). El gráfico se queda dentro del rectángulo `libre` que eligió (zona `banda`) o de `zona_segura` (zona `pantalla`), y nunca encima de `rasgos`.
+11. Los dibujos son SVG escrito en el archivo; los textos son texto HTML (no texto dentro del SVG ni imágenes de texto): así `check` mide si se salen o si no contrastan.
+12. Colores, tipografías, radios y sombras salen de las variables y clases de `estilo/base.css`. No se escriben colores sueltos en el gráfico.
+13. El gráfico termina de salir antes de que termine su ventana: la salida empieza a más tardar 0,35 s antes de `duracion_s`.
+
+Recetas comprobadas (2026-10-03, `_sistema/hyperframes/medicion/compositions/m03.html`):
+
+- Entrar: `tl.fromTo("#g03-g1", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, t)`.
+- Dibujar un trazo de SVG: `var largo = el.getTotalLength(); tl.fromTo(el, { opacity: 0, strokeDasharray: largo, strokeDashoffset: largo }, { opacity: 1, strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, t)`.
+- Contar un número: `var n = { v: 0 }; tl.to(n, { v: 87, duration: 0.9, ease: "power1.out", onUpdate: function () { el.textContent = Math.round(n.v) + "%"; } }, t)`.
+- Varios en fila: `tl.fromTo(".g03-item", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.15 }, t)`.
+- Aparecer desde el centro de un SVG: `{ scale: 0, transformOrigin: "50% 50%" }` → `{ scale: 1, ease: "back.out(3)" }`.
+- Salir: `tl.to("#g03-todo", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, duracion_s - 0.35)` o un barrido `{ clipPath: "inset(0 100% 0 0)" }`.
+
+Más que recetas sueltas: siete técnicas completas para animar un dibujo (construir, transformar, conectar, medir, pegar, demostrar, bifurcar), con su demo, en `_sistema/hyperframes/TECNICAS.md`.
+
+## El kit de un estilo de gráficos
+
+`estilos/graficos/<slug>/kit/`: `base.css` (las variables del estilo: colores, tipografías con `@font-face`, radios, sombras; y sus clases de formas), `fuentes/` (archivos de fuente con su licencia) y `vendor/gsap.min.js` (copia de `_sistema/hyperframes/node_modules/gsap/dist/gsap.min.js`). En `base.css` las fuentes se nombran con ruta relativa al propio archivo (`url("fuentes/X.ttf")`), sin `../`.
+
+## Instalar desde cero
+
+`Set-Location _sistema\hyperframes; npm install` (instala las versiones fijas de `package.json`: `hyperframes` 0.8.114, Apache-2.0, y `gsap` 3.15.0, licencia estándar sin costo de gsap.com). Control: `pwsh -NoProfile -File _sistema\hyperframes\hf.ps1 doctor` (tienen que estar bien Node, FFmpeg, FFprobe y Chrome; whisper, voz, música y Docker no se usan).
 
 ## Medido
 
-- 2026-10-03, instalación: `Set-Location _sistema\hyperframes; npm install` (deja `hyperframes` 0.8.114, licencia Apache-2.0, y `gsap` 3.15.0, licencia estándar sin costo de gsap.com; 8 s). `npx hyperframes doctor`: Node 22.20.0, FFmpeg 8.1.1 y Chrome sin pantalla, bien; fallan solo los opcionales que no se usan (whisper-cpp, voz, música, Docker). Antes de cada comando, `$env:HYPERFRAMES_NO_UPDATE_CHECK = "1"` para que no se actualice solo.
-- 2026-10-03, prueba `_sistema/hyperframes/medicion/` (1080 × 1920, 8 s, dos tarjetas): desde esa carpeta, `npx hyperframes lint` (0 errores), `npx hyperframes render --format webm --output renders\overlay.webm` → WebM VP9 con transparencia real (`ALPHA_MODE=1`), 240 cuadros, 234 KB, 30,6 s (preparar 7,6; capturar 12,8; codificar 8,9). Lanzado con `_sistema\herramientas\fondo.ps1`.
-- Exacto al cuadro: una pieza con `data-start="1"` y `data-duration="2.5"` aparece en el cuadro 30 (el 29 está vacío) y su último cuadro es el 104; otra con `data-start="4"`, en el 120.
-- Una pieza es un archivo `compositions/<id>.html`: todo dentro de `<template>`, raíz con `data-composition-id="<id>"`, una línea de tiempo GSAP en pausa registrada en `window.__timelines["<id>"]`. El contenido le llega por `data-variable-values` del elemento que la monta en `index.html` y lo lee con `window.__hyperframes.getVariables()`: probado (texto y colores).
-- Sin red al renderizar: GSAP copiado a `vendor/gsap.min.js` y la tipografía de la marca como archivo local con `@font-face`; las rutas dentro de una pieza se escriben respecto de `index.html`.
-- Poner la capa sobre el video: `ffmpeg -i <video.mp4> -c:v libvpx-vp9 -i <overlay.webm> -filter_complex "[0:v]fps=30[b];[b][1:v]overlay=0:0:format=auto:shortest=1[v]" -map "[v]" -map 0:a? -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac <salida.mp4>`. El `-c:v libvpx-vp9` antes de la capa es obligatorio: el decodificador `vp9` por defecto pierde la transparencia. 8 s en 5 s.
-- Controles: `npx hyperframes check --json` (errores de la página, texto que se sale o se pisa, contraste; 12 s) y `npx hyperframes snapshot . --at 1.5,4.5 --output renders\snapshots` (cuadros sueltos más `contact-sheet.jpg`; 7 s).
-- Sin medir todavía: un reel entero (por los tiempos de arriba, unos 3 min por 60 s), piezas con SVG, canvas o WebGL, y el control de la cara contra la transparencia de la capa.
+- 2026-10-03, instalación: 8 s. `doctor`: Node 22.20.0, FFmpeg 8.1.1 y Chrome sin pantalla, bien.
+- 2026-10-03, prueba `_sistema/hyperframes/medicion/` (1080 × 1920): `render --format webm` de 8 s → WebM VP9 con transparencia real (`ALPHA_MODE=1`), 240 cuadros, 234 KB, en 30,6 s (preparar 7,6; capturar 12,8; codificar 8,9).
+- Exacto al cuadro: un gráfico con `data-start="1"` y `data-duration="2.5"` aparece en el cuadro 30 (el 29 está vacío) y su último cuadro es el 104.
+- El contenido también puede llegar por `data-variable-values` del elemento que monta el gráfico y leerse con `window.__hyperframes.getVariables()` (probado con texto y colores). No se usa en los gráficos de un video: cada uno se escribe para su idea.
+- `base.css` enlazado en `index.html` vale dentro de los gráficos (clases y variables). Una fuente nombrada desde `base.css` con `../` hace fallar `lint` (`invalid_parent_traversal_in_asset_path`); con ruta relativa al archivo, bien.
+- `index.motion.json` usa segundos del video entero: `appearsBy` falla con "appears at 4.1s but should be visible by 3s" cuando el elemento llega tarde.
+- Funcionan bajo el salto de cuadros: trazo de SVG (`strokeDashoffset`), contador con `onUpdate`, `stagger`, `back.out`, barrido con `clipPath`. Un trazo con punta redonda deja un punto visible antes de empezar si no se le anima también la opacidad.
+- Poner la capa sobre 8 s de video con FFmpeg: 5 s.
+- 2026-10-03, piloto rehecho (60 s, 8 gráficos, 1.798 cuadros, 6 procesos de Chrome): un `render` lanzado con `fondo.ps1` se cortó dos veces a los 90 s con `render_cancelled_parent_exited`: HyperFrames vigila a los procesos que lo lanzaron y cancela si alguno termina. Con `HYPERFRAMES_RENDER_DETACHED=1` no los vigila: `hf.ps1` ya lo pone. Comprobado: la misma capa lanzada con `fondo.ps1` terminó en 239 s (capturar 116 s, codificar 115 s), con otros trabajos corriendo a la vez.
+- Sin medir todavía: gráficos con canvas o WebGL.

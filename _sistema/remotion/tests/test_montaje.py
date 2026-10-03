@@ -34,7 +34,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 PROPS_REL = props_fijos("demo-montaje.json", "texto")  # S-044: estilo fijo, no el real
 PROPS = RAIZ / PROPS_REL
 SALIDA = RAIZ / "out"
-MARCA = RAIZ.parents[1] / "estilos" / "servicios-digitales-pbt" / "marca"
+MARCA = RAIZ.parents[1] / "marcas" / "servicios-digitales-pbt"
 
 # Del style-system.json de servicios-digitales-pbt (A07/A-016).
 FONDO_OSCURO = "#111111"

@@ -1,0 +1,8 @@
+{
+  "duration": 11,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#m01-tarjeta", "bySec": 1.6 },
+    { "kind": "appearsBy", "selector": "#m02-tarjeta", "bySec": 4.5 },
+    { "kind": "staysInFrame", "selector": "#m02-tarjeta" }
+  ]
+}

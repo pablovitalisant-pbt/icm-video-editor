@@ -1,0 +1,45 @@
+<template id="t7-template">
+  <div id="root" data-composition-id="t7" data-width="1080" data-height="1920" data-duration="4">
+    <!-- t7 · BIFURCAR: de un punto salen caminos; cada destino aparece cuando su camino llega -->
+    <div id="t7-panel" class="t-panel">
+      <svg width="950" height="690" viewBox="0 0 950 690">
+        <g fill="none" stroke="#111111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+          <path id="t7-tronco" d="M130 330 H 380" />
+          <path id="t7-rama1" d="M380 330 C 470 330, 470 180, 600 180" />
+          <path id="t7-rama2" d="M380 330 C 470 330, 470 480, 600 480" />
+        </g>
+        <circle id="t7-g1" cx="130" cy="330" r="64" fill="#ffd84d" stroke="#111111" stroke-width="10" />
+        <g id="t7-g2">
+          <rect x="610" y="100" width="240" height="160" rx="30" fill="#ffffff" stroke="#111111" stroke-width="10" />
+          <path d="M660 150 h140 M660 190 h90" stroke="#111111" stroke-width="14" stroke-linecap="round" />
+        </g>
+        <g id="t7-g3">
+          <circle cx="730" cy="480" r="82" fill="#ff5a36" stroke="#111111" stroke-width="10" />
+          <path d="M700 480 l22 22 l40 -46" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </svg>
+      <div class="t-rotulo">t7 · bifurcar en caminos</div>
+    </div>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="t7"] ';
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(S + "#t7-panel", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0);
+        function trazar(sel, t, d) {
+          var p = document.querySelector(S + sel), largo = p.getTotalLength();
+          tl.fromTo(p, { opacity: 0, strokeDasharray: largo, strokeDashoffset: largo }, { opacity: 1, strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+        }
+        tl.fromTo(S + "#t7-g1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 0.3);
+        trazar("#t7-tronco", 0.7, 0.35);
+        trazar("#t7-rama1", 1.05, 0.45);
+        tl.fromTo(S + "#t7-g2", { scale: 0, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 1.45);
+        trazar("#t7-rama2", 1.9, 0.45);
+        tl.fromTo(S + "#t7-g3", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 2.3);
+        tl.to(S + "#t7-panel", { opacity: 0, y: 60, duration: 0.25, ease: "power2.in" }, 3.65);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["t7"] = tl;
+      })();
+    </script>
+  </div>
+</template>

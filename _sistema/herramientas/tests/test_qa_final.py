@@ -18,7 +18,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]          # _sistema/herramientas
 QA = RAIZ / "qa_final.py"
-ESTILO = RAIZ.parents[1] / "estilos" / "servicios-digitales-pbt" / "style-system.json"
+ESTILO = RAIZ.parents[1] / "estilos" / "edicion" / "servicios-digitales-pbt" / "style-system.json"
 
 LUFS_VOZ = -16.7
 VENTANA_CUADRO = 1.0 / 30                            # un cuadro a 30 fps

@@ -172,6 +172,11 @@ def armar(datos, cortes, estilo):
     duracion = float(cortes["resumen"]["duracion_s"])
     datos["_duracion"] = duracion
     res = Resolutor(cortes.get("palabras") or [], float(datos.get("adelanto", ADELANTO_S)))
+    # S-049: `solo_persona` (A-023) sale en el plan tal cual; sin la clave o en `false` el
+    # plan es el de siempre (no lleva la clave).
+    solo_persona = datos.get("solo_persona", False)
+    if not isinstance(solo_persona, bool):
+        res.errores.append("solo_persona tiene que ser true o false")
 
     # 1) los tiempos de cada momento; `hasta` por defecto es el `desde` del siguiente.
     for i, m in enumerate(momentos):
@@ -237,6 +242,8 @@ def armar(datos, cortes, estilo):
             # ponytail: el fundido es el cierre del reel (v2 §15); `true` = al final.
             "fundido": {"fin_s": duracion} if datos.get("fundido") else None,
             "entrada_desenfoque": bool(datos.get("entrada_desenfoque", False))}
+    if solo_persona:
+        plan["solo_persona"] = True
     return plan, {"efectos": efectos}, _edit_plan(datos, momentos, len(encuadre["cortes"]),
                                                   len(efectos))
 

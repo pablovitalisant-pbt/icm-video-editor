@@ -1,8 +1,8 @@
 """Tests de S-017: las fuentes salen del estilo, no de Google Fonts (A08).
 
 Todo visual: `npx remotion still` sobre `DemoFuentes` + Pillow. Los archivos de
-fuente viven en `estilos/<slug>/marca/fuentes/` y se sirven con
-`--public-dir ../../estilos/servicios-digitales-pbt/marca` (corriendo desde
+fuente viven en `marcas/<dueño>/fuentes/` y se sirven con
+`--public-dir ../../marcas/servicios-digitales-pbt` (corriendo desde
 `_sistema/remotion`), igual que el logo y la foto (S-014).
 
 El ancho del texto se mide por pixeles de tinta: el bounding box de los pixeles
@@ -26,10 +26,10 @@ ICM = RAIZ.parents[1]
 # S-044: los tests de fuentes renderizan con el estilo fijo "texto" (Archivo Narrow 700),
 # contra el que se escribieron; test_4 sí usa el estilo real (es su objeto).
 PROPS = props_fijos("demo-fuentes.json", "texto")
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
-ESTILO = ICM / "estilos" / "servicios-digitales-pbt"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
+ESTILO = ICM / "estilos" / "edicion" / "servicios-digitales-pbt"
 STYLE_SYSTEM = ESTILO / "style-system.json"
-FUENTES = ESTILO / "marca" / "fuentes"
+FUENTES = ICM / "marcas" / "servicios-digitales-pbt" / "fuentes"
 SINCRONIZAR = RAIZ / "props" / "sincronizar.py"
 SALIDA = RAIZ / "out"
 PROPS_DIR = RAIZ / "props"

@@ -13,7 +13,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 ICM = RAIZ.parents[1]
 ROSTRO = RAIZ / "rostro.py"
-YO = ICM / "estilos" / "servicios-digitales-pbt" / "marca" / "yo.png"
+YO = ICM / "marcas" / "servicios-digitales-pbt" / "yo.png"
 
 # Medido (2026-09-30) sobre yo.png escalada a 600 × 600: el punto entre los ojos queda a
 # 450,5 px del borde izquierdo de la imagen, o sea 690,5 px sobre el video si la imagen

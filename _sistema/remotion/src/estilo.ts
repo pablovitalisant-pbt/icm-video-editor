@@ -9,7 +9,7 @@ import {continueRender, delayRender, staticFile} from 'remotion';
 export type Tipografia = {familia: string; archivo: string; rango_peso?: string};
 
 /**
- * Forma de `estilos/<slug>/style-system.json` (A07/A08).
+ * Forma de `estilos/edicion/<slug>/style-system.json` (A07/A08).
  * Solo se nombran los campos que el video usa; el resto queda declarado por
  * el índice para no romper cuando el estilo traiga más.
  */

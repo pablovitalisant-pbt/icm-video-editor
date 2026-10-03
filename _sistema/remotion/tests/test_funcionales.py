@@ -17,7 +17,7 @@ from estilo_fijo import props_fijos
 RAIZ = Path(__file__).resolve().parents[1]
 PROPS_REL = props_fijos("demo-funcionales.json", "texto")  # S-044: estilo fijo, no el real
 SALIDA = RAIZ / "out"
-PUBLIC_DIR = "../../estilos/servicios-digitales-pbt/marca"
+PUBLIC_DIR = "../../marcas/servicios-digitales-pbt"
 
 # Cuadros de la demo (30 fps): 33 = 1,1 s (la X todavia no entra), 44 = 1,467 s
 # (la flecha todavia no entra), 45 = 1,5 s (X puesta sobre el texto),
