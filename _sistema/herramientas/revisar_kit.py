@@ -1,14 +1,19 @@
-"""revisar_kit.py (S-051, S-052) — un gráfico usa del kit solo lo que existe.
+"""revisar_kit.py (S-051, S-052, S-060) — un gráfico usa del kit solo lo que existe.
 
 Un `var(--nombre)` que no está en el kit no da error: lint y check pasan y el
 navegador usa el valor por defecto. Esto lo dice antes del render, en un
 proyecto HyperFrames del ICM (B10b, G02, U02).
 
-Tres controles sobre `index.html` y `compositions/*.html`:
-variable (S-051), clase (S-051) y color (S-052: ningún color escrito a mano).
+Controles sobre `index.html` y `compositions/*.html`:
+variable (S-051), clase (S-051), color (S-052: ningún color escrito a mano),
+marca (S-060: `data-layout-allow-overflow`/`-occlusion` no se permiten) e
+icono (S-060: cada pictograma usado existe en `iconos/iconos.svg`).
+Con `--check` se suman los hallazgos de `hyperframes check --json` (S-060):
+todos cuentan, de cualquier severidad.
 
-Uso: python revisar_kit.py <carpeta del proyecto> [--salida <archivo.json>]
-Sale 0 si no hay problemas, 1 si hay y 2 si la carpeta no es un proyecto.
+Uso: python revisar_kit.py <carpeta del proyecto> [--check <check.json>] [--salida <archivo.json>]
+Sale 0 si no hay problemas, 1 si hay y 2 si la carpeta no es un proyecto (o el
+`--check` no trae un JSON con `layout`).
 """
 
 import argparse
@@ -41,6 +46,20 @@ NOMBRE = re.compile(
     r"|fill|stroke|color|background)\s*[=:]\s*[\"']?\s*"
     r"(white|black|red|green|blue|yellow|orange|purple|pink|gray|grey)(?![A-Za-z0-9_-])")
 NOMBRES_HEX = {"white": "#FFFFFF", "black": "#000000"}   # los demás nombres: sin sugerencia
+
+# --- disposición, marcas y pictogramas (S-060) ---
+# Las marcas que tapan un hallazgo del check. `data-layout-allow-overlap` no
+# está: un sticker sobre otro es una decisión, no un problema escondido.
+MARCAS = {
+    "data-layout-allow-overflow":
+        "el texto tiene que entrar en su bloque; agrandar el bloque o achicar la letra",
+    "data-layout-allow-occlusion":
+        "el texto no se puede tapar con una marca; subirlo o correr lo que lo tapa",
+}
+MARCA = re.compile(r"\b(" + "|".join(MARCAS) + r")\b")
+USO_ICONO = re.compile(r"(?:xlink:)?href\s*=\s*(['\"])iconos/iconos\.svg#(i-[A-Za-z0-9_-]+)\1")
+ID_ICONO = re.compile(r"""id\s*=\s*["'](i-[A-Za-z0-9_-]+)["']""")
+CAMPOS_JSON = ("archivo", "tipo", "nombre", "sugerencia", "veces")
 
 
 class NoEsProyecto(Exception):
@@ -147,10 +166,83 @@ def revisar(archivo, variables_kit, clases_kit):
             "sugerencia": sugerencia,
             "veces": veces,
         })
-    return problemas, usadas_var & variables_kit.keys(), usadas_clase & clases_kit
+
+    # las marcas que tapan un hallazgo del check (S-060), una vez por atributo
+    marcas = {}
+    for m in MARCA.finditer(texto):
+        marcas[m.group(1)] = marcas.get(m.group(1), 0) + 1
+    for nombre, veces in marcas.items():
+        problemas.append({
+            "archivo": archivo.name,
+            "tipo": "marca",
+            "nombre": nombre,
+            "sugerencia": None,
+            "veces": veces,
+        })
+
+    iconos = [m.group(2) for m in USO_ICONO.finditer(texto)]
+    return (problemas, usadas_var & variables_kit.keys(),
+            usadas_clase & clases_kit, iconos)
+
+
+def leer_check(ruta):
+    """El JSON de `check --json`: puede traer líneas de log antes o después."""
+    try:
+        texto = Path(ruta).read_text(encoding="utf-8-sig")
+    except OSError as e:
+        raise NoEsProyecto(f"no se pudo leer {ruta}: {e}")
+    desde, hasta = texto.find("{"), texto.rfind("}")
+    if desde < 0 or hasta < desde:
+        raise NoEsProyecto(f"{ruta} no trae el JSON de check")
+    try:
+        datos = json.loads(texto[desde:hasta + 1])
+    except json.JSONDecodeError as e:
+        raise NoEsProyecto(f"{ruta} no trae el JSON de check: {e}")
+    if not isinstance(datos, dict) or "layout" not in datos:
+        raise NoEsProyecto(f"{ruta} no trae un JSON de check con 'layout'")
+    return datos
+
+
+def problemas_check(datos):
+    """Cada hallazgo de `layout` (de cualquier severidad) y de `runtime` es un problema."""
+    problemas, vistos = [], {}
+    for h in datos["layout"].get("findings") or []:
+        archivo = Path(str(h.get("sourceFile") or "")).name or "index.html"
+        texto, selector = h.get("text"), h.get("selector")
+        asunto = texto or selector or "?"
+        clave = (archivo, h.get("code"), asunto)
+        if clave in vistos:
+            vistos[clave]["veces"] += 1
+            continue
+        p = {"archivo": archivo, "tipo": "disposicion", "nombre": h.get("code"),
+             "sugerencia": h.get("fixHint"), "veces": 1,
+             "_asunto": asunto, "_segundo": h.get("time") or 0,
+             "_entrecomillado": texto is not None}
+        vistos[clave] = p
+        problemas.append(p)
+    for h in (datos.get("runtime") or {}).get("findings") or []:
+        problemas.append({
+            "archivo": Path(str(h.get("sourceFile") or "")).name or "index.html",
+            "tipo": "pagina", "nombre": h.get("code"), "sugerencia": None, "veces": 1,
+            "_mensaje": h.get("message") or ""})
+    return problemas
 
 
 def texto_problema(p):
+    if p["tipo"] == "disposicion":
+        asunto = f'"{p["_asunto"]}"' if p["_entrecomillado"] else p["_asunto"]
+        cola = f": {p['sugerencia']}" if p["sugerencia"] else ""
+        return f"{p['archivo']}: {p['nombre']} en {asunto} ({p['_segundo']:.2f} s){cola}"
+    if p["tipo"] == "pagina":
+        return f"{p['archivo']}: {p['nombre']}: {p['_mensaje']}"
+    if p["tipo"] == "marca":
+        cuanto = "1 vez" if p["veces"] == 1 else f"{p['veces']} veces"
+        return f"{p['archivo']}: {p['nombre']} no se permite ({cuanto}): {MARCAS[p['nombre']]}"
+    if p["tipo"] == "icono":
+        if p["archivo"] is None:
+            return f"falta {p['nombre']} en el proyecto"
+        cola = f" (¿{p['sugerencia']}?)" if p["sugerencia"] else ""
+        return f"{p['archivo']}: el pictograma {p['nombre']} no existe{cola}"
     if p["tipo"] == "color":
         cuanto = "1 vez" if p["veces"] == 1 else f"{p['veces']} veces"
         cola = f"usar {p['sugerencia']}" if p["sugerencia"] else "no es un color del kit"
@@ -163,6 +255,7 @@ def texto_problema(p):
 def principal(argv=None):
     parser = argparse.ArgumentParser(description="Revisa que un gráfico use solo lo que hay en el kit.")
     parser.add_argument("carpeta", help="carpeta del proyecto HyperFrames")
+    parser.add_argument("--check", help="salida JSON de `hyperframes check`")
     parser.add_argument("--salida", help="escribe el resultado en este JSON")
     args = parser.parse_args(argv)
 
@@ -176,20 +269,43 @@ def principal(argv=None):
     archivos += comps
 
     variables_kit, clases_kit = kit(carpeta)
+    svg_iconos = carpeta / "iconos" / "iconos.svg"
+    ids_iconos = set(ID_ICONO.findall(leer(svg_iconos))) if svg_iconos.is_file() else None
+
     problemas, usadas_var, usadas_clase = [], set(), set()
+    usos_iconos = {}                       # archivo → pictogramas usados, en orden
     for archivo in archivos:
-        propios, var, clase = revisar(archivo, variables_kit, clases_kit)
+        propios, var, clase, iconos = revisar(archivo, variables_kit, clases_kit)
         problemas += propios
         usadas_var |= var
         usadas_clase |= clase
+        if iconos:
+            usos_iconos[archivo.name] = list(dict.fromkeys(iconos))
+
+    if usos_iconos and ids_iconos is None:
+        problemas.append({"archivo": None, "tipo": "icono", "nombre": "iconos/iconos.svg",
+                          "sugerencia": None, "veces": 1})
+    elif usos_iconos:
+        for nombre_archivo, nombres in usos_iconos.items():
+            for icono in nombres:
+                if icono not in ids_iconos:
+                    cerca = difflib.get_close_matches(icono, sorted(ids_iconos),
+                                                      n=3, cutoff=CORTE)
+                    problemas.append({"archivo": nombre_archivo, "tipo": "icono",
+                                      "nombre": icono, "sugerencia": ", ".join(cerca) or None,
+                                      "veces": 1})
+
+    if args.check:
+        problemas += problemas_check(leer_check(args.check))
 
     for p in problemas:
         print(texto_problema(p))
     if problemas:
         print(f"FALLA {len(problemas)} problemas en {len({p['archivo'] for p in problemas})} archivos")
     else:
+        pictogramas = {i for nombres in usos_iconos.values() for i in nombres}
         print(f"OK {len(archivos)} archivos: usan {len(usadas_var)} variables "
-              f"y {len(usadas_clase)} clases del kit")
+              f"y {len(usadas_clase)} clases del kit, {len(pictogramas)} pictogramas")
 
     if args.salida:
         salida = Path(args.salida)
@@ -199,7 +315,7 @@ def principal(argv=None):
                 "proyecto": str(carpeta),
                 "ok": not problemas,
                 "archivos": len(archivos),
-                "problemas": problemas,
+                "problemas": [{k: p[k] for k in CAMPOS_JSON} for p in problemas],
             }, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
 

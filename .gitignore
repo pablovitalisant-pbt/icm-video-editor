@@ -47,3 +47,6 @@ videos/*/graficos/sobre-video/
 **/snapshots/
 # Cosas a borrar cuando Pablo de permiso
 _construccion/_para-borrar/
+estilos/graficos/*/ejemplos/iconos/
+videos/*/graficos/iconos/
+_sistema/hyperframes/iconos/iconos.svg

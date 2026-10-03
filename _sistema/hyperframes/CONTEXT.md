@@ -17,16 +17,16 @@ Todos desde la raíz del ICM, con el lanzador (usa la versión instalada aquí, 
 | Comando | Para qué | Tiempo medido |
 |---|---|---|
 | `lint <proyecto>` | errores de estructura antes de abrir el navegador | 2 s |
-| `check <proyecto> --json` | abre la página y controla: errores de la página, texto que se sale o se pisa, contraste, y que cada golpe aparezca a tiempo (`index.motion.json`). Código 1 si algo falla | 12 s |
+| `check <proyecto> --json --at <segundos>` | abre la página y controla, en esos segundos del video: errores de la página, texto que se sale o se pisa, contraste, y que cada golpe aparezca a tiempo (`index.motion.json`). `--at` lleva los segundos donde cada gráfico está completo (en un video, el `check_at` de `paquetes.json`): sin `--at` mira 9 instantes repartidos y casi ningún gráfico se revisa completo. Largo: en segundo plano con `_sistema\herramientas\fondo.ps1` (el log es el JSON) | 11 instantes en 74 s |
 | `snapshot <proyecto> --at 1.5,4.5 --no-end --output <carpeta>` | cuadros sueltos en PNG más `contact-sheet.jpg` (para mirar el gráfico). Los tiempos son del proyecto entero. Sin `--no-end` agrega además el último cuadro del proyecto | 7 s |
 | `render <proyecto> --format webm --output <archivo.webm>` | la capa transparente (VP9 con alfa). Largo: en segundo plano con `_sistema\herramientas\fondo.ps1` | 8 s de video en 31 s; un reel de 60 s en unos 4 min |
 
-Fuera del motor, antes de `check`: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\revisar_kit.py <carpeta del proyecto> [--salida <archivo.json>]` (al instante). Dice, por archivo, qué variable `var(--...)` o clase `k-...` no existe en `estilo/base.css` y qué colores están escritos a mano, con la variable del kit que vale lo mismo. `lint` y `check` no ven nada de eso: una variable que no existe no da error, el texto sale con otra letra o el borde no aparece.
+Fuera del motor: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\revisar_kit.py <carpeta del proyecto> [--check <salida de check>] [--salida <archivo.json>]` (al instante). Dice, por archivo, qué variable `var(--...)`, clase `k-...` o pictograma no existe, qué colores están escritos a mano (con la variable del kit que vale lo mismo) y, con `--check`, cada hallazgo de disposición de `check`. Es el que decide si el proyecto está bien: `check` informa un texto desbordado con severidad `info` y `"ok": true` (medido el 2026-10-03: así pasaron tres letreros con las letras fuera de su bloque), y una variable que no existe no da ningún error.
 
 Leer los hallazgos de `check` (cada uno trae el archivo, el elemento y el segundo):
 
 - `motion_appears_late`: el elemento de un golpe no se ve a tiempo. Se corrige el segundo de su `fromTo`.
-- `content_overlap`, `text_overflow` y parecidos: dos elementos se pisan o un texto se sale de su bloque. Es real: se mueve o se achica.
+- `text_box_overflow`, `container_overflow`, `text_occluded`, `content_overlap` y parecidos: un texto se sale de su bloque, un bloque se sale de su contenedor, algo tapa un texto o dos elementos se pisan. Son reales aunque digan `info`: se corrigen con lo que dice su `fixHint` (agrandar el bloque, achicar la letra, mover). No se tapan con `data-layout-allow-overflow` ni `data-layout-allow-occlusion` (`revisar_kit.py` los rechaza).
 - `contrast_aa_failure` con el mismo color de letra y de fondo (por ejemplo "1:1", `rgb(0,0,0)` sobre `rgb(0,0,0)`): el control mide el fondo en las esquinas del rectángulo del texto; en un texto angosto y girado esas esquinas caen fuera de su bloque, sobre lo transparente. No se cambia el color: se agranda el bloque que lleva el texto para que las esquinas caigan adentro, o el giro se pone en el bloque y no en el texto (medido el 2026-10-03).
 - Lo que se superpone a propósito (un sticker sobre otro) se marca en el elemento con `data-layout-allow-overlap`.
 - Aviso de `lint` `gsap_undefined_css_variable` con una variable que sí está en `estilo/base.css` (por ejemplo `tl.to(el, { fill: "var(--color-acento-1)" })`): es falso, `lint` no lee el kit. Se deja. Si la variable existe lo dice `revisar_kit.py`.
@@ -45,10 +45,11 @@ El `-c:v libvpx-vp9` delante de la capa es obligatorio: el decodificador `vp9` p
   index.motion.json     qué tiene que estar visible y cuándo (lo controla check)
   estilo/               copia del kit del estilo de gráficos: base.css, fuentes/, vendor/gsap.min.js
   compositions/<id>.html  un archivo por gráfico
+  iconos/iconos.svg     los pictogramas (copia de `_sistema/hyperframes/iconos/iconos.svg`)
   assets/               imágenes que no se dibujan (logo, capturas), copiadas aquí
 ```
 
-En el proyecto de gráficos de un video, `index.html`, `index.motion.json`, `estilo/` y el esqueleto de cada `compositions/<id>.html` los genera `_sistema\herramientas\armar_graficos.py`: no se escriben a mano. A mano se escribe solo el contenido de cada `compositions/<id>.html`.
+En el proyecto de gráficos de un video, `index.html`, `index.motion.json`, `estilo/`, `iconos/` y el esqueleto de cada `compositions/<id>.html` los genera `_sistema\herramientas\armar_graficos.py`: no se escriben a mano. A mano se escribe solo el contenido de cada `compositions/<id>.html`.
 
 ## Cómo se escribe un gráfico (`compositions/<id>.html`)
 
@@ -84,9 +85,10 @@ Reglas (cada una evita una falla comprobada o documentada por el motor):
 8. No poner `transform` por CSS en un elemento al que GSAP le anima `x`, `y`, `scale` o `rotation` (GSAP pisa el transform entero y el elemento salta). Para centrar: `left`/`top` con medidas, márgenes, o `xPercent`/`yPercent` dentro del `fromTo`.
 9. El elemento raíz no lleva fondo ni clases. Un fondo a pantalla completa (zona `pantalla`) es un elemento propio, el primero adentro de la raíz: `<div id="g03-fondo">` con `position: absolute; inset: 0`.
 10. Medidas en px del lienzo (reel: 1080 × 1920). El gráfico se queda dentro del rectángulo `libre` que eligió (zona `banda`) o de `zona_segura` (zona `pantalla`), y nunca encima de `rasgos`.
-11. Los dibujos son SVG escrito en el archivo; los textos son texto HTML (no texto dentro del SVG ni imágenes de texto): así `check` mide si se salen o si no contrastan.
+11. Los dibujos son SVG en el archivo: cada cosa que se nombra es su pictograma (sección "Pictogramas") y a mano se dibuja solo lo que los une o lo que no existe como pictograma (flechas, caminos, barras, marcos). Los textos son texto HTML (no texto dentro del SVG ni imágenes de texto): así `check` mide si se salen o si no contrastan.
 12. Colores, tipografías, radios y sombras salen de las variables y clases de `estilo/base.css`, también en los dibujos SVG (`fill="var(--color-acento-1)"`, `stroke="var(--color-borde)"`) y en lo que anima GSAP (`{ fill: "var(--color-fondo-sol)" }`). En el gráfico no se escribe ningún color a mano (`#FB4903`, `rgb(...)`, `white`): así, cuando el estilo cambia un color, el gráfico cambia solo. Un color que no está en el kit no es del estilo. Lo controla `revisar_kit.py`.
 13. El gráfico termina de salir antes de que termine su ventana: la salida empieza a más tardar 0,35 s antes de `duracion_s`. Excepción: el fondo de un gráfico con panel no entra ni sale; está entero del primer cuadro al último (sin `fromTo` de opacidad ni de posición) y lo que entra y sale es lo que va encima.
+14. Un bloque con texto (píldora, tarjeta, etiqueta) toma su tamaño del texto: lleva el relleno de su clase del kit y, si hace falta, `max-width`, pero no `width` ni `height` fijos. Si no entra en su lugar, se achica la letra (sin bajar del mínimo del estilo) o se parte en dos líneas; las letras nunca tocan ni pasan el borde del bloque.
 
 Recetas comprobadas (2026-10-03, `_sistema/hyperframes/medicion/compositions/m03.html`):
 
@@ -100,9 +102,22 @@ Recetas comprobadas (2026-10-03, `_sistema/hyperframes/medicion/compositions/m03
 
 Más que recetas sueltas: siete técnicas completas para animar un dibujo (construir, transformar, conectar, medir, pegar, demostrar, bifurcar), con su demo, en `_sistema/hyperframes/TECNICAS.md`.
 
+## Pictogramas
+
+`_sistema/hyperframes/iconos/`: 1.512 pictogramas (Phosphor Icons 2.1.1, licencia MIT, peso `duotone`) para dibujar las cosas que un gráfico nombra: una persona, un programador, un robot, una idea, dinero, un reloj, un documento. Se reconocen al instante y toman el look del estilo, porque su línea y su relleno salen de variables de CSS.
+
+- Buscar: `CATALOGO.txt`, una línea por pictograma (`nombre | categorías | tags`), en inglés. Se busca por lo que es la cosa, con varias palabras: programador → `code`, `laptop`, `terminal-window`; dinero → `money`, `coins`, `currency-dollar`; equipo → `users-three`; inteligencia artificial → `robot`, `brain`, `sparkle`. Con Grep sobre ese archivo (no leerlo entero: son 1.512 líneas).
+- Usar: `<svg id="g03-prog" width="300" height="300"><use href="iconos/iconos.svg#i-code"/></svg>`. No se copian sus trazos al gráfico.
+- Vestir: dos variables, que el kit del estilo ya trae con un valor por defecto y que cada pictograma puede cambiar en su CSS: `--icono-linea` (el trazo) e `--icono-relleno` (la zona de color; `none` deja solo el trazo). Ejemplo: `[data-composition-id="g03"] #g03-prog { --icono-relleno: var(--color-acento-1); }`. Cómo se visten en cada look lo dice la sección 5 de su `DESIGN.md`.
+- El trazo mide 1/16 del lado del pictograma (a 300 px, 19 px): el tamaño se elige con `width` y `height`, siempre cuadrado.
+- Animar: el `<svg>` entero se mueve, gira y escala como cualquier elemento; el color cambia animando la variable: `tl.to("#g03-prog", { "--icono-relleno": "var(--color-fondo-sol)", duration: 0.2 }, t)`. Un pictograma no se dibuja por trazo (`strokeDashoffset` no aplica: sus líneas son rellenos).
+- Componer: una idea casi nunca es un pictograma solo. Dos o tres, con lo que los une dibujado a mano (una flecha que va de uno a otro, un camino que se abre, un signo), cuentan la idea. Para una figura más precisa se superponen dos (una persona + `code` chico arriba a la derecha = programador).
+- Si la cosa no existe en el catálogo, se dibuja a mano con el mismo vestido (línea del grosor de los pictogramas vecinos y relleno plano).
+- Se regenera con `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\armar_iconos.py` (solo si cambia la versión del paquete en `package.json`).
+
 ## El kit de un estilo de gráficos
 
-`estilos/graficos/<slug>/kit/`: `base.css` (las variables del estilo: colores, tipografías con `@font-face`, radios, sombras; y sus clases de formas), `fuentes/` (archivos de fuente con su licencia) y `vendor/gsap.min.js` (copia de `_sistema/hyperframes/node_modules/gsap/dist/gsap.min.js`). En `base.css` las fuentes se nombran con ruta relativa al propio archivo (`url("fuentes/X.ttf")`), sin `../`.
+`estilos/graficos/<slug>/kit/`: `base.css` (las variables del estilo: colores, tipografías con `@font-face`, radios, sombras, el vestido de los pictogramas `--icono-linea` e `--icono-relleno`; y sus clases de formas), `fuentes/` (archivos de fuente con su licencia) y `vendor/gsap.min.js` (copia de `_sistema/hyperframes/node_modules/gsap/dist/gsap.min.js`). En `base.css` las fuentes se nombran con ruta relativa al propio archivo (`url("fuentes/X.ttf")`), sin `../`.
 
 ## Instalar desde cero
 

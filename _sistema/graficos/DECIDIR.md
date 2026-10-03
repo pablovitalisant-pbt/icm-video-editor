@@ -73,6 +73,7 @@ Si ninguna forma calza, describe el gráfico con tus palabras en `forma` (por ej
 ## 4. El contenido manda
 
 - Se dibuja lo que se dice. Si la persona dice "programador", hay una figura con un teclado o una pantalla con código; no una caja con la palabra PROGRAMADOR.
+- Cada cosa se tiene que reconocer al instante y sin su rótulo. En `contenido` se escribe con qué imagen se muestra, la más directa y conocida: un programador es una pantalla con código (`</>`), no una persona genérica; el dinero es un billete o monedas; una idea es una ampolleta. Si la imagen deja la duda "¿qué es eso?", es la imagen equivocada. Quien dibuja usa los pictogramas del motor (`_sistema/hyperframes/CONTEXT.md`, "Pictogramas").
 - Cada ítem de una lista, cada paso y cada lado de una comparación lleva su propia imagen (un ícono dibujado para eso), además de sus pocas palabras.
 - El dibujo va primero y va grande; el texto lo acompaña. Si al describir el gráfico lo primero que nombras es un título o una lista de renglones, todavía es una lámina de presentación: vuelve a la sección 3.
 - Poco texto: 1 a 5 palabras por elemento. El gráfico no es un subtítulo; lo que se lee tiene que caber en un vistazo.
@@ -99,13 +100,13 @@ Por cada momento con gráfico, la clave `grafico`:
 "grafico": {
   "idea": "antes solo había dos caminos para hacer un software",
   "forma": "bifurcacion",
-  "contenido": ["una ampolleta (la idea)", "camino 1: una persona estudiando código", "camino 2: pagarle a un programador (billetes)"],
+  "contenido": ["una ampolleta (la idea)", "camino 1: una pantalla con código (aprender a programar)", "camino 2: billetes (pagarle a un programador)"],
   "zona": "banda",
   "golpes": [
-    {"en": {"palabra": "idea", "desde_s": 9.0}, "que": "aparece la ampolleta"},
-    {"en": {"palabra": "dos", "desde_s": 13.0}, "que": "de la ampolleta salen dos caminos"},
-    {"en": {"palabra": "aprendías", "desde_s": 14.0}, "que": "se dibuja el camino 1 con su figura"},
-    {"en": {"palabra": "buscabas", "desde_s": 16.0}, "que": "se dibuja el camino 2 con su figura"}
+    {"en": {"palabra": "idea", "desde_s": 9.0}, "que": "aparece la ampolleta", "texto": ""},
+    {"en": {"palabra": "dos", "desde_s": 13.0}, "que": "de la ampolleta salen dos caminos", "texto": ""},
+    {"en": {"palabra": "aprendías", "desde_s": 14.0}, "que": "se dibuja el camino 1 con su pantalla de código", "texto": "APRENDER"},
+    {"en": {"palabra": "buscabas", "desde_s": 16.0}, "que": "se dibuja el camino 2 con sus billetes", "texto": "PAGAR"}
   ]
 }
 ```
@@ -117,7 +118,10 @@ Por cada momento con gráfico, la clave `grafico`:
   - `banda`: el gráfico convive con la persona en una de esas franjas, sin taparle ojos ni boca. Solo para gráficos de uno o dos elementos: una frase, un número con su unidad, un rótulo, un dibujo solo.
   - `banda` + panel: tres o más elementos dibujados (una bifurcación, un proceso, una lista, una relación) y la persona tiene que seguir a la vista. El momento lleva `"paneles": [{"capas": [], "persona_ojos_y": ...}]`: `Montaje` baja a la persona y el gráfico usa el panel (en un reel, unos 690 px de alto).
   - `pantalla`: el gráfico ocupa todo el lienzo y la persona no se ve mientras dura. Para la idea que necesita todo el espacio (una comparación de dos columnas, un sistema con varios actores) o que cierra una sección.
-- `golpes`: cada parte que aparece, anclada a la palabra que la nombra (nunca a un segundo escrito a mano). El primer golpe cae en el primer medio segundo de la ventana: un gráfico no aparece vacío. Si la idea empieza a decirse más tarde, la ventana (el `desde` del momento, o el del gráfico) empieza en la palabra de ese primer golpe. Y después del último golpe la ventana sigue al menos 1 s: lo último que aparece tiene que alcanzar a leerse. Cómo se cumple, en este orden: (1) alargar el `hasta` del gráfico: sin panel puede pasar el fin de su momento, hasta 0,3 s antes de que empiece el gráfico siguiente; (2) si no alcanza (o el gráfico tiene panel y el momento siguiente no se puede correr), anclar ese golpe a una palabra anterior de la misma frase. El segundo real de cada palabra está en `palabras` (`texto`, `montaje_inicio`) de `montaje/cortes.json`; el `desde_s` de un ancla es solo desde dónde se busca la palabra, y lo anclado entra 0,1 s antes de ella.
+- `golpes`: cada parte que aparece, anclada a la palabra que la nombra (nunca a un segundo escrito a mano), con tres claves: `en` (el ancla), `que` (qué aparece y cómo) y `texto` (las palabras que se leen en pantalla en ese golpe, tal como van escritas; `""` si no muestra palabras). Tres reglas de tiempo:
+  - Nada entra antes de nombrarse. El espectador que ve aparecer algo que la persona todavía no dijo se distrae: no sabe qué es. Si la oración tarda en llegar a la palabra, el gráfico empieza más tarde y mientras tanto se ve a la persona; no se ancla el primer elemento a la primera palabra de la oración para "tener algo en pantalla". Un título o un marco que solo anuncia lo que viene tampoco entra antes.
+  - El primer golpe cae en el primer medio segundo de la ventana: un gráfico no aparece vacío. La ventana (el `desde` del momento, o el del gráfico) empieza en la palabra de ese primer golpe.
+  - Después del último golpe la ventana sigue al menos 1,5 s: lo último que aparece tiene que alcanzar a leerse. Cómo se cumple la del último golpe, en este orden: (1) alargar el `hasta` del gráfico: sin panel puede pasar el fin de su momento, hasta 0,3 s antes de que empiece el gráfico siguiente; (2) si no alcanza (o el gráfico tiene panel y el momento siguiente no se puede correr), anclar ese golpe a una palabra anterior de la misma frase. El segundo real de cada palabra está en `palabras` (`texto`, `montaje_inicio`) de `montaje/cortes.json`; el `desde_s` de un ancla es solo desde dónde se busca la palabra, y lo anclado entra 0,1 s antes de ella.
 - `desde` y `hasta` (opcionales): si el gráfico no dura todo el momento. Con panel no se usan: la persona baja y sube con el momento, así que la ventana del gráfico es la del momento, y es el momento el que empieza en la palabra del primer golpe.
 
 El ejemplo muestra la forma del dato. No se copia su contenido en ningún video.

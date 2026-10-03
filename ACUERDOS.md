@@ -139,6 +139,13 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - (Claude) Cada gráfico de un video es un archivo HTML + GSAP escrito para esa idea (`videos/<id>/graficos/compositions/<id>.html`), con sus apariciones ancladas a las palabras; HyperFrames los renderiza juntos como una capa transparente y FFmpeg la pone sobre el video de la persona (`Montaje` con `solo_persona`). Reglas del motor: `_sistema/hyperframes/CONTEXT.md`.
 - (Claude) Los 13 componentes de gráficos de Remotion (el look "tarjetas" de los dos primeros videos) salen de las rutas del agente editor. Quedan en `_sistema/remotion/` para reproducir esos dos videos; no se borran.
 
+**A-024** (2026-10-03, Pablo: las nueve notas de la cuarta corrida; detalle: Claude) — Lo que un gráfico muestra se reconoce, se lee y llega a tiempo.
+- (Pablo) Notas sobre `videos/pbravo-cambio-paradigma-reel-4`: elementos que aparecen tan rápido que nadie alcanza a leerlos; letreros con las letras desbordadas; con la pantalla dividida, una franja blanca arriba sin usar ("ese espacio debe ser usado por completo respetando las guías de seguridad del lienzo"); gráficos que aparecen demasiado pronto, sin contexto todavía, y desconcentran; un dibujo de programador que "no transmite de manera inmediata e inequívoca la idea de un programador".
+- (Claude) Nada entra antes de nombrarse: cada golpe declara el `texto` que muestra y `_sistema\herramientas\armar_graficos.py` controla, ya en B06 (`--revisar`), que no entre antes de que se diga. Después del último golpe quedan al menos 1,5 s.
+- (Claude) Ninguna letra toca ni pasa el borde de su bloque: `check` se corre en los segundos donde cada gráfico está completo y `_sistema\herramientas\revisar_kit.py --check` trata todo hallazgo de disposición como falla.
+- (Claude) Con panel, el fondo del gráfico cubre desde el borde de arriba del lienzo y a todo el ancho; el contenido queda dentro de la zona segura.
+- (Claude) Las cosas se dibujan con pictogramas (Phosphor Icons, MIT, en `_sistema/hyperframes/iconos/`), vestidos con las variables de cada estilo; a mano se dibuja lo que los une. Sigue valiendo A-023: qué pictogramas, cómo se componen y cómo se mueven se decide para cada idea; un pictograma es vocabulario, no plantilla. Pablo lo confirma o lo cambia al ver el resultado.
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -153,3 +160,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-10-01 — A-021 estilo "Servicios Digitales PBT Ali Abdaal" aprobado (tratamiento `tarjetas`).
 - 2026-10-03 — A-022 estilos en dos ramas (edición y gráficos), biblioteca combinable y ruta para actualizar estilos (cambia A-011).
 - 2026-10-03 — A-023 cada gráfico se hace para su idea (HyperFrames, sin plantillas); Refero Styles como fuente de estilos de gráficos.
+- 2026-10-03 — A-024 lo que un gráfico muestra se reconoce, se lee y llega a tiempo (notas de Pablo sobre la cuarta corrida): pictogramas, texto dentro de su bloque, fondo de panel completo, nada entra antes de nombrarse.

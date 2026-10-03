@@ -47,10 +47,10 @@ def bloque(im, rect, color, alpha=255):
 
 
 def grafico(id="g01", zona="banda", desde=0.0, hasta=4.0, golpes=None, rasgos=None,
-            libre=None, panel=None):
+            libre=None, panel=None, panel_fondo=None):
     return {"id": id, "zona": zona, "desde_s": desde, "hasta_s": hasta,
             "golpes": golpes if golpes is not None else [{"t": 0.0}],
-            "rasgos": rasgos, "libre": libre, "panel": panel}
+            "rasgos": rasgos, "libre": libre, "panel": panel, "panel_fondo": panel_fondo}
 
 
 def medir(im, g, cada=0.5):
@@ -235,6 +235,54 @@ class TestFondoPanelEnTodaLaVentana(unittest.TestCase):
         self.assertFalse(c["ok"])
         self.assertEqual(c["medido"], {"min": 0.0, "t": 13.9})
         self.assertIn("a los 13.9 s el panel tiene 0 % cubierto", c["detalle"])
+
+
+class TestFondoPanelDelLienzo(unittest.TestCase):
+    """9. Con `panel_fondo` (S-059) el fondo del panel se mide de y 0 a `panel.y1`, a todo el
+    ancho del lienzo; sin la clave (paquetes viejos) se mide `panel` como antes."""
+
+    PANEL = {"x0": 100, "y0": 1000, "x1": 980, "y1": 1240}      # 880 × 240
+    FONDO = {"x0": 0, "y0": 0, "x1": 1080, "y1": 1240}          # 1080 × 1240
+
+    def im_fondo_solo_del_panel(self):
+        im = lienzo()
+        bloque(im, (100, 1000, 980, 1240), (30, 30, 30))                  # solo el panel
+        bloque(im, (140, 1040, 844, 1184), (240, 240, 240))               # contenido
+        return im
+
+    def test_fondo_solo_del_panel_falla_con_el_rectangulo_medido(self):
+        c = control(medir(self.im_fondo_solo_del_panel(),
+                          grafico(panel=self.PANEL, panel_fondo=self.FONDO)), "fondo_panel")
+        self.assertFalse(c["ok"])
+        self.assertIn("el fondo cubre", c["detalle"])
+        self.assertIn("de x 0-1080, y 0-1240", c["detalle"])
+        self.assertIn("el fondo del panel va desde el borde de arriba del lienzo, a todo el "
+                      "ancho, entero del primer cuadro al último", c["detalle"])
+
+    def test_fondo_hasta_arriba_pasa(self):
+        im = lienzo()
+        bloque(im, (0, 0, 1080, 1240), (30, 30, 30))                      # el fondo entero
+        bloque(im, (140, 1040, 844, 1184), (240, 240, 240))
+        r = medir(im, grafico(panel=self.PANEL, panel_fondo=self.FONDO))
+        self.assertTrue(control(r, "fondo_panel")["ok"])
+        self.assertEqual(control(r, "fondo_panel")["medido"]["min"], 1.0)
+
+    def test_paquete_sin_panel_fondo_mide_panel_como_antes(self):
+        im = lienzo()
+        bloque(im, (100, 1000, 980, 1240), (30, 30, 30))
+        bloque(im, (140, 1040, 844, 1184), (240, 240, 240))
+        c = control(medir(im, grafico(panel=self.PANEL)), "fondo_panel")
+        self.assertTrue(c["ok"])
+        self.assertIn("el panel tiene", c["detalle"])
+
+    def test_tamano_sigue_midiendose_contra_panel(self):
+        """El fondo llega hasta arriba, pero el contenido se mide contra `panel`."""
+        im = lienzo()
+        bloque(im, (0, 0, 1080, 1240), (30, 30, 30))
+        bloque(im, (120, 1040, 120 + 352, 1040 + 144), (240, 240, 240))   # 40 % del ancho
+        c = control(medir(im, grafico(panel=self.PANEL, panel_fondo=self.FONDO)), "tamano")
+        self.assertFalse(c["ok"])
+        self.assertLess(c["medido"]["ancho"], 0.5)
 
 
 class TestHumo(unittest.TestCase):

@@ -103,6 +103,12 @@ def rect_fondo(g, lienzo):
     return None
 
 
+def rect_fondo_panel(g):
+    """Lo que el fondo del panel tiene que cubrir (S-059): `panel_fondo` si el paquete lo trae
+    (del borde de arriba del lienzo, a todo el ancho); si no (paquetes viejos), `panel`."""
+    return g.get("panel_fondo") or g["panel"]
+
+
 def mascara_contenido(rgba, g, lienzo, escala):
     """Dibujados que son contenido: con fondo, los que se apartan de su color; sin fondo, todos."""
     dib = dibujado(rgba)
@@ -229,16 +235,24 @@ def medir_grafico(leer, g, zona_segura, lienzo, cada, escala=ESCALA):
 
     if g.get("panel"):
         # El fondo va entero de punta a punta: se mide en toda la ventana, no en un cuadro.
+        rect = rect_fondo_panel(g)
         peor, t_peor = 1.0, None
         for tt in tiempos_panel(g, cada):
-            f = fraccion_en(opaco(leer(tt)), g["panel"], escala)
+            f = fraccion_en(opaco(leer(tt)), rect, escala)
             if f < peor or t_peor is None:
                 peor, t_peor = f, tt
         en = f"a los {t_peor:.1f} s" if t_peor is not None else "en toda la ventana"
+        if g.get("panel_fondo"):
+            detalle = (f"a los {t_peor:.1f} s el fondo cubre {peor * 100:.0f} % de "
+                       f"x {rect['x0']:g}-{rect['x1']:g}, y {rect['y0']:g}-{rect['y1']:g} "
+                       "(mínimo 95 %): el fondo del panel va desde el borde de arriba del "
+                       "lienzo, a todo el ancho, entero del primer cuadro al último")
+        else:
+            detalle = (f"{en} el panel tiene {peor * 100:.0f} % cubierto (mínimo 95 %): el "
+                       "fondo del panel va entero desde el primer cuadro hasta el último de la "
+                       "ventana, sin animarlo")
         controles.append(_control("fondo_panel", peor >= MIN_FONDO_PANEL,
-            {"min": round(peor, 4), "t": t_peor}, MIN_FONDO_PANEL,
-            f"{en} el panel tiene {peor * 100:.0f} % cubierto (mínimo 95 %): el fondo del panel "
-            "va entero desde el primer cuadro hasta el último de la ventana, sin animarlo"))
+            {"min": round(peor, 4), "t": t_peor}, MIN_FONDO_PANEL, detalle))
         ok, medido, detalle = _provecho(caja, g["panel"], PANEL, "del panel")
     else:
         if caja is None:

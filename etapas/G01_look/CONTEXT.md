@@ -12,6 +12,7 @@ Un estilo de gráficos define solo el look: cómo se ven y cómo se mueven los g
   - (c) una descripción en palabras, o un `DESIGN.md` que entrega.
 - Si los colores tienen que ser los de una marca: `marcas/<dueño>/marca.json`. Si Pablo no lo pide, el estilo usa los colores de su fuente.
 - Perfil del formato: `_sistema/formatos/<formato>.md` (zonas seguras y tamaño del lienzo).
+- `_sistema/hyperframes/CONTEXT.md`, solo la sección "Pictogramas" (con qué se dibuja).
 - Modelo de la forma del resultado: `estilos/graficos/stickers-pastel/DESIGN.md` (solo su forma: las 9 secciones y el nivel de detalle; ningún valor se copia).
 - NO cargar: referencias de edición (`referencias/`), estilos de edición, videos.
 
@@ -28,7 +29,7 @@ Un estilo de gráficos define solo el look: cómo se ven y cómo se mueven los g
    2. Colores por rol: fondo de bloque, tinta, acentos (cuántos se usan por pantalla), color de borde, qué color nunca va como letra sobre el video. Cada uno con hex.
    3. Tipografías: familia, archivo, pesos y uso (títulos, texto, números), mayúsculas, interlineado. Tamaños MÍNIMOS en px del lienzo (reel 1080 × 1920): título ≥ 90, texto ≥ 52, etiqueta ≥ 40.
    4. Formas: radios, grosor de bordes, sombras (o que no hay), rotaciones, cómo es un bloque típico.
-   5. Dibujo: cómo son las ilustraciones (SVG): trazo o relleno, grosor del trazo, nivel de detalle, qué colores usan, cómo se dibuja una persona, un objeto, una flecha. Tamaños MÍNIMOS en px del lienzo: dibujo principal de un gráfico ≥ 280 de lado, dibujo secundario ≥ 160. En un gráfico los dibujos son los protagonistas; no son íconos al lado de un texto.
+   5. Dibujo: las cosas se dibujan con los pictogramas del motor (`_sistema/hyperframes/CONTEXT.md`, "Pictogramas": línea y relleno por variables). Esta sección dice cómo los viste este look: color de la línea, si llevan relleno y con qué colores (cuántos por gráfico), si van sueltos o dentro de un bloque, si se inclinan; y cómo es lo que se dibuja a mano para unirlos (flechas, caminos, barras): grosor y color del trazo, puntas. Tamaños MÍNIMOS en px del lienzo: dibujo principal de un gráfico ≥ 280 de lado, dibujo secundario ≥ 160. En un gráfico los dibujos son los protagonistas; no son íconos al lado de un texto.
    6. Composición: márgenes, alineación, cuánto ocupa un gráfico. Sobre el video todo texto va en un bloque con fondo propio (la letra suelta sobre la persona no se lee). Zonas: la segura del formato.
    7. Movimiento: cómo entra, cómo se destaca y cómo sale cada tipo de elemento (bloque, texto, trazo, número, ícono), con duración en segundos y curva de GSAP (`back.out(2)`, `power2.inOut`...), el escalonado entre elementos y lo que nunca se hace. Si la fuente es una web y no dice nada de movimiento, se diseña uno coherente con el look (un look de stickers rebota; uno sobrio se desliza).
    8. Qué sí y qué no: reglas cortas, cada una con su motivo.

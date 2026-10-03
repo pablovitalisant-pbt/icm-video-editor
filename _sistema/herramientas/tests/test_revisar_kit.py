@@ -57,6 +57,24 @@ def correr(p, *extra):
     )
 
 
+def escribir_check(base, hallazgos=(), runtime=(), nombre="check.json", antes="", despues=""):
+    """`check.json` como lo deja `hyperframes check --json` (con texto alrededor)."""
+    datos = {"ok": True, "layout": {"findings": list(hallazgos)},
+             "runtime": {"findings": list(runtime)}}
+    ruta = Path(base) / nombre
+    ruta.write_text(antes + json.dumps(datos, ensure_ascii=False) + despues, encoding="utf-8")
+    return ruta
+
+
+def poner_iconos(p, ids=("i-code", "i-laptop")):
+    (p / "iconos").mkdir(parents=True, exist_ok=True)
+    (p / "iconos" / "iconos.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg">'
+        + "".join(f'<symbol id="{i}" viewBox="0 0 256 256"><path d="M0 0"/></symbol>'
+                  for i in ids)
+        + "</svg>", encoding="utf-8")
+
+
 class RevisarKit(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="revisar kit ñ ")
@@ -162,7 +180,9 @@ class RevisarKit(unittest.TestCase):
                        "b.html": "<style>#b { color: var(--color-tinta); }</style>"})
         r = correr(p)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(r.stdout.strip(), "OK 3 archivos: usan 1 variables y 1 clases del kit")
+        self.assertEqual(
+            r.stdout.strip(),
+            "OK 3 archivos: usan 1 variables y 1 clases del kit, 0 pictogramas")
 
     # 7. CLI: carpeta con espacios y ñ, códigos 0/1/2, JSON de --salida, BOM.
     def test_cli_codigos_y_json(self):
@@ -305,6 +325,127 @@ class RevisarKit(unittest.TestCase):
                          ["variable", "color", "clase"])
         self.assertEqual([q["veces"] for q in datos["problemas"]], [1, 1, 1])
         self.assertEqual(datos["problemas"][1]["sugerencia"], None)
+
+
+    # --- disposición desde `hyperframes check` (S-060) ---
+
+    # 1. tres hallazgos `info`: uno con texto, uno sin texto, uno repetido → dos problemas.
+    def test_check_hallazgos_info(self):
+        p = self.caso({"g04.html": "<div></div>", "g08.html": "<div></div>"})
+        ruta = escribir_check(p, hallazgos=[
+            {"code": "text_box_overflow", "severity": "info", "time": 17.89,
+             "selector": "#g04-g1", "text": "DOS CAMINOS",
+             "fixHint": "Text is 782px x 178px inside 725px x 175px.",
+             "sourceFile": "compositions/g04.html"},
+            {"code": "container_overflow", "severity": "info", "time": 41.1,
+             "selector": "div.g08-barra", "fixHint": "Resize/reposition the child.",
+             "sourceFile": "compositions/g08.html"},
+            {"code": "text_box_overflow", "severity": "info", "time": 18.5,
+             "selector": "#g04-g1", "text": "DOS CAMINOS", "fixHint": "otra vez",
+             "sourceFile": "compositions/g04.html"},
+        ])
+        salida = self.base / "check-out.json"
+        r = correr(p, "--check", ruta, "--salida", salida)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('g04.html: text_box_overflow en "DOS CAMINOS" (17.89 s): '
+                      "Text is 782px x 178px inside 725px x 175px.", r.stdout)
+        self.assertIn("g08.html: container_overflow en div.g08-barra (41.10 s): "
+                      "Resize/reposition the child.", r.stdout)
+        self.assertEqual(r.stdout.count("DOS CAMINOS"), 1, r.stdout)
+        self.assertIn("FALLA 2 problemas en 2 archivos", r.stdout)
+
+        datos = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(datos["problemas"], [
+            {"tipo": "disposicion", "archivo": "g04.html", "nombre": "text_box_overflow",
+             "sugerencia": "Text is 782px x 178px inside 725px x 175px.", "veces": 2},
+            {"tipo": "disposicion", "archivo": "g08.html", "nombre": "container_overflow",
+             "sugerencia": "Resize/reposition the child.", "veces": 1},
+        ])
+
+    # 2. sin hallazgos de disposición no hay nada que informar.
+    def test_check_sin_hallazgos(self):
+        p = self.caso({"g01.html": "<div></div>"})
+        r = correr(p, "--check", escribir_check(p))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("disposicion", r.stdout)
+
+    # 3. texto antes y después del JSON; archivo que no existe.
+    def test_check_texto_alrededor_y_falta(self):
+        p = self.caso({"g01.html": "<div></div>"})
+        ruta = escribir_check(p, antes="[INFO] [Compiler] Fetched fonts\n",
+                              despues="\nFIN 0 74 s\n")
+        r = correr(p, "--check", ruta)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+        r = correr(p, "--check", self.base / "no-esta.json")
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("no-esta.json", r.stdout + r.stderr)
+
+    # 6. `runtime.findings` también son problemas, de tipo `pagina`.
+    def test_check_runtime(self):
+        p = self.caso({"g01.html": "<div></div>"})
+        ruta = escribir_check(p, runtime=[
+            {"code": "console_error", "message": "boom", "sourceFile": "compositions/g01.html"},
+            {"code": "timeout", "message": "sin archivo"},
+        ])
+        r = correr(p, "--check", ruta)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g01.html: console_error: boom", r.stdout)
+        self.assertIn("index.html: timeout: sin archivo", r.stdout)
+
+    # --- marcas que tapan el problema (S-060) ---
+
+    # 4. `data-layout-allow-overflow` no se permite; `-overlap` sí.
+    def test_marca_overflow(self):
+        comp = ('<div data-layout-allow-overflow><span></span></div>'
+                '<div data-layout-allow-overflow></div>'
+                '<div data-layout-allow-overlap></div>')
+        r = correr(self.caso({"g02.html": comp}))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g02.html: data-layout-allow-overflow no se permite (2 veces): "
+                      "el texto tiene que entrar en su bloque; agrandar el bloque o achicar la letra",
+                      r.stdout)
+        self.assertNotIn("data-layout-allow-overlap", r.stdout)
+        self.assertIn("FALLA 1 problemas en 1 archivos", r.stdout)
+
+        # un comentario no la esconde
+        r = correr(self.caso({"g03.html": "<!-- data-layout-allow-overflow --><div></div>"}))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # --- pictogramas (S-057) ---
+
+    # 5. un pictograma que existe pasa y se cuenta; el que no existe se informa con parecidos.
+    def test_iconos(self):
+        p = self.caso({"g05.html": '<svg><use href="iconos/iconos.svg#i-code"/></svg>'})
+        poner_iconos(p)
+        r = correr(p)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(
+            r.stdout.strip(),
+            "OK 2 archivos: usan 0 variables y 0 clases del kit, 1 pictogramas")
+
+        # el typo: se sugiere el parecido
+        p2 = self.caso({"g05.html": '<svg><use href="iconos/iconos.svg#i-cdoe"/></svg>'})
+        poner_iconos(p2)
+        r = correr(p2)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g05.html: el pictograma i-cdoe no existe (¿i-code?)", r.stdout)
+
+        # xlink:href y comilla simple se leen igual
+        p3 = self.caso({"g06.html": "<svg><use xlink:href='iconos/iconos.svg#i-laptop'/></svg>"})
+        poner_iconos(p3)
+        r = correr(p3)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("1 pictogramas", r.stdout)
+
+    # 5b. si algún archivo usa pictogramas y no hay iconos.svg: un solo problema.
+    def test_iconos_sin_archivo(self):
+        p = self.caso({"g05.html": '<svg><use href="iconos/iconos.svg#i-code"/></svg>',
+                       "g06.html": '<svg><use href="iconos/iconos.svg#i-code"/></svg>'})
+        r = correr(p)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.count("falta iconos/iconos.svg en el proyecto"), 1, r.stdout)
+        self.assertIn("FALLA 1 problemas en 1 archivos", r.stdout)
 
 
 if __name__ == "__main__":

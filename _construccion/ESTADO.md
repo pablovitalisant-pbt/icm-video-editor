@@ -130,3 +130,7 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-054 | Primer golpe al inicio y panel cubierto toda la ventana (`armar_graficos.py`, `qa_graficos.py`) | verde | ver `git log` |
 | S-055 | Lo último que aparece en un gráfico alcanza a leerse: último golpe a 1 s o más del fin (`armar_graficos.py`) | verde | ver `git log` |
 | S-056 | El error del último golpe dice la palabra, los segundos y hasta dónde se puede alargar (`armar_graficos.py`) | verde | ver `git log` |
+| S-057 | `armar_iconos.py`: los pictogramas del motor (Phosphor duotone con línea y relleno por variables) y su catálogo | verde | ver `git log` |
+| S-058 | `armar_graficos.py --revisar` para B06, `texto` por golpe, lo que se lee no entra antes de decirse, último golpe a 1,5 s | verde | ver `git log` |
+| S-059 | Fondo del panel hasta arriba (`panel_fondo`, esqueleto), `check_at` y copia de los pictogramas (`armar_graficos.py`, `qa_graficos.py`) | verde | ver `git log` |
+| S-060 | `revisar_kit.py --check`: todo hallazgo de disposición es falla; marcas que tapan y pictogramas que no existen | verde | ver `git log` |

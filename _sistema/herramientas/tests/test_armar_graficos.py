@@ -47,15 +47,17 @@ def g_03(**cambios):
     # empieza en "tenías" (11.5 s) y el golpe es el suyo, así que su `t` relativo es 0,0.
     g = {"id": "g03", "idea": "antes solo había dos caminos", "forma": "bifurcacion",
          "contenido": ["una idea", "camino 1", "camino 2"],
-         "golpes": [{"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece"},
-                    {"en": {"palabra": "aprendías", "desde_s": 14.0}, "que": "camino 1"}]}
+         "golpes": [{"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece",
+                     "texto": ""},
+                    {"en": {"palabra": "aprendías", "desde_s": 14.0}, "que": "camino 1",
+                     "texto": ""}]}
     g.update(cambios)
     return g
 
 
 def g_04(**cambios):
     g = {"id": "g04", "idea": "hoy se cambia", "forma": "lista",
-         "golpes": [{"en": 18.5, "que": "el cambio"}]}
+         "golpes": [{"en": 18.5, "que": "el cambio", "texto": ""}]}
     g.update(cambios)
     return g
 
@@ -104,18 +106,45 @@ class ArmarGraficos(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def correr(self, datos, rostro=None, kit=None, salida=None):
+    def correr(self, datos, rostro=None, kit=None, salida=None, iconos=None):
         vm_path = self.tmp / "visual-moments.json"
         vm_path.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
         rostro_path = self.tmp / "rostro.json"
         rostro_path.write_text(json.dumps(rostro if rostro is not None else {"muestras": []},
                                           ensure_ascii=False), encoding="utf-8")
         salida = salida or (self.tmp / "salida")
-        r = subprocess.run([sys.executable, str(ARMAR), str(vm_path), str(self.cortes),
-                            str(rostro_path), str(self.estilo), str(kit or self.kit),
-                            str(salida)],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        cmd = [sys.executable, str(ARMAR), str(vm_path), str(self.cortes),
+               str(rostro_path), str(self.estilo), str(kit or self.kit), str(salida)]
+        if iconos is not None:
+            cmd += ["--iconos", str(iconos)]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
         return r, salida
+
+    def correr_palabras(self, datos, palabras, salida=None):
+        """Como `correr`, con un `cortes.json` propio: `palabras` = (texto, inicio, fin)."""
+        original = self.cortes.read_text(encoding="utf-8")
+        self.cortes.write_text(json.dumps(
+            {"palabras": [{"texto": t, "montaje_inicio": i, "montaje_fin": f, "tramo": 1}
+                          for t, i, f in palabras],
+             "segmentos": [], "resumen": {"duracion_s": DURACION}}, ensure_ascii=False),
+            encoding="utf-8")
+        try:
+            return self.correr(datos, salida=salida)
+        finally:
+            self.cortes.write_text(original, encoding="utf-8")
+
+    def revisar(self, datos):
+        """`--revisar <momentos> <cortes> <estilo>`: sin rostro, sin kit y sin escribir."""
+        vm_path = self.tmp / "revisar.json"
+        vm_path.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+        antes = sorted(str(p.relative_to(self.tmp)) for p in self.tmp.rglob("*"))
+        r = subprocess.run([sys.executable, str(ARMAR), "--revisar", str(vm_path),
+                            str(self.cortes), str(self.estilo)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        despues = sorted(str(p.relative_to(self.tmp)) for p in self.tmp.rglob("*"))
+        self.assertEqual(antes, despues, "revisar no debe escribir nada")
+        return r
 
     def leer(self, salida, nombre):
         return json.loads((salida / nombre).read_text(encoding="utf-8"))
@@ -241,11 +270,12 @@ class ArmarGraficos(unittest.TestCase):
         casos = [
             ("sin idea", vm([m1(grafico=g_03(idea=None))]), None, "falta 'idea'"),
             ("ancla que no existe", vm([m1(grafico=g_03(
-                golpes=[{"en": {"palabra": "zzz", "desde_s": 12.0}, "que": "x"}]))]),
+                golpes=[{"en": {"palabra": "zzz", "desde_s": 12.0}, "que": "x",
+                         "texto": ""}]))]),
              None, "zzz"),
             ("se pisan", vm([m1(), m2(desde=17.0, hasta=20.0)]), None, "se pisa"),
             ("golpe fuera", vm([m1(grafico=g_03(
-                golpes=[{"en": 19.0, "que": "x"}]))]), None, "fuera de la ventana"),
+                golpes=[{"en": 19.0, "que": "x", "texto": ""}]))]), None, "fuera de la ventana"),
             ("id repetido", vm([m1(), m2(grafico=g_04(id="g03"))]), None, "repetido"),
             ("id inválido", vm([m1(grafico=g_03(id="g03!"))]), None, "id inválido"),
             ("zona desconocida", vm([m1(grafico=g_03(zona="diagonal"))]), None,
@@ -333,13 +363,14 @@ class ArmarGraficos(unittest.TestCase):
     # 11 — un gráfico no aparece vacío (S-054) -------------------------------
     def test_11_primer_golpe_en_el_primer_medio_segundo(self):
         """La ventana empieza en su primer golpe: a 0,4 s pasa, a 0,9 s no."""
-        r, _ = self.correr(vm([m1(grafico=g_03(golpes=[{"en": 11.9, "que": "aparece"}])),
-                               m2(), m3()]))
+        r, _ = self.correr(vm([m1(grafico=g_03(
+            golpes=[{"en": 11.9, "que": "aparece", "texto": ""}])), m2(), m3()]))
         self.assertEqual(r.returncode, 0, r.stderr)
 
         salida = self.tmp / "salida-golpe-tarde"
-        r2, _ = self.correr(vm([m1(grafico=g_03(golpes=[{"en": 12.4, "que": "aparece"}])),
-                                m2(), m3()]), salida=salida)
+        r2, _ = self.correr(vm([m1(grafico=g_03(
+            golpes=[{"en": 12.4, "que": "aparece", "texto": ""}])), m2(), m3()]),
+            salida=salida)
         self.assertEqual(r2.returncode, 1, r2.stdout)
         self.assertIn("momento 1 (g03)", r2.stderr)
         self.assertIn("el primer golpe llega 0.9 s después de que empieza la ventana", r2.stderr)
@@ -371,39 +402,36 @@ class ArmarGraficos(unittest.TestCase):
         r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6)), m2(), m3()]))
         self.assertEqual(r.returncode, 0, r.stderr)
 
-    # 13 — el último golpe alcanza a leerse (S-055) --------------------------
-    def test_13_ultimo_golpe_deja_un_segundo_de_ventana(self):
-        """Ventana 11.5-18.0 (6,5 s): el último golpe a 1,2 s del fin pasa, a 0,4 s no,
-        y a 1,0 s exacto pasa."""
+    # 13 — el último golpe alcanza a leerse (S-055, 1,5 s desde S-058) -------
+    def test_13_ultimo_golpe_deja_un_segundo_y_medio_de_ventana(self):
+        """Ventana 11.5-18.0 (6,5 s): el último golpe a 1,5 s del fin pasa, a 1,2 s no."""
         r, _ = self.correr(vm([m1(grafico=g_03(golpes=[
-            {"en": 11.5, "que": "aparece"}, {"en": 16.8, "que": "cierre"}])),
+            {"en": 11.5, "que": "aparece", "texto": ""},
+            {"en": 16.5, "que": "cierre", "texto": ""}])),
             m2(), m3()]))
         self.assertEqual(r.returncode, 0, r.stderr)
 
         salida = self.tmp / "salida-ultimo-golpe-tarde"
         r2, _ = self.correr(vm([m1(grafico=g_03(golpes=[
-            {"en": 11.5, "que": "aparece"}, {"en": 17.6, "que": "cierre"}])),
+            {"en": 11.5, "que": "aparece", "texto": ""},
+            {"en": 16.8, "que": "cierre", "texto": ""}])),
             m2(), m3()]), salida=salida)
         self.assertEqual(r2.returncode, 1, r2.stdout)
-        self.assertIn("momento 1 (g03): el último golpe (17.60 s) queda a 0.40 s del fin "
-                      "de la ventana (18.00 s; mínimo 1 s)", r2.stderr)
+        self.assertIn("momento 1 (g03): el último golpe (16.80 s) queda a 1.20 s del fin "
+                      "de la ventana (18.00 s; mínimo 1.5 s)", r2.stderr)
         self.assertIn("El gráfico siguiente empieza en 18.00 s", r2.stderr)
         self.assertFalse(salida.exists())
 
-        r3, _ = self.correr(vm([m1(grafico=g_03(golpes=[
-            {"en": 11.5, "que": "aparece"}, {"en": 17.0, "que": "cierre"}])),
-            m2(), m3()]))
-        self.assertEqual(r3.returncode, 0, r3.stderr)
-
     def test_14_un_solo_golpe_tambien_cuenta(self):
         """Un gráfico de 0,9 s con su único golpe en t = 0 dura más que el mínimo pero el
-        golpe queda a menos de 1 s del fin."""
+        golpe queda a menos de 1,5 s del fin."""
         salida = self.tmp / "salida-golpe-unico"
-        r, _ = self.correr(vm([m1(grafico=g_03(golpes=[{"en": 11.5, "que": "aparece"}]),
-                                   hasta=12.4), m2(), m3()]), salida=salida)
+        r, _ = self.correr(vm([m1(grafico=g_03(
+            golpes=[{"en": 11.5, "que": "aparece", "texto": ""}]),
+            hasta=12.4), m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("momento 1 (g03): el último golpe (11.50 s) queda a 0.90 s del fin "
-                      "de la ventana (12.40 s; mínimo 1 s)", r.stderr)
+                      "de la ventana (12.40 s; mínimo 1.5 s)", r.stderr)
         self.assertFalse(salida.exists())
 
     # 15 — el mensaje del último golpe dice todo lo que hace falta (S-056) ----
@@ -412,13 +440,13 @@ class ArmarGraficos(unittest.TestCase):
         inicio del siguiente y hasta dónde puede llegar su 'hasta' (inicio − 0,3)."""
         salida = self.tmp / "salida-s056-con-siguiente"
         r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
-            {"en": 11.5, "que": "aparece"},
-            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre"}])),
+            {"en": 11.5, "que": "aparece", "texto": ""},
+            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre", "texto": ""}])),
             m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn(
             'momento 1 (g03): el último golpe ("fin", 17.00 s) queda a 0.60 s del fin de '
-            "la ventana (17.60 s; mínimo 1 s): no alcanza a leerse. El gráfico siguiente "
+            "la ventana (17.60 s; mínimo 1.5 s): no alcanza a leerse. El gráfico siguiente "
             "empieza en 18.00 s: el 'hasta' de este puede llegar a 17.70 s; si con eso no "
             "alcanza, anclar el golpe a una palabra anterior", r.stderr)
         self.assertFalse(salida.exists())
@@ -429,12 +457,12 @@ class ArmarGraficos(unittest.TestCase):
         del sin["grafico"]                    # g03 queda como el último del video
         salida = self.tmp / "salida-s056-ultimo"
         r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
-            {"en": 11.5, "que": "aparece"},
-            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre"}])),
+            {"en": 11.5, "que": "aparece", "texto": ""},
+            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre", "texto": ""}])),
             sin, m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn(
-            "la ventana (17.60 s; mínimo 1 s): no alcanza a leerse. Alargar el 'hasta' del "
+            "la ventana (17.60 s; mínimo 1.5 s): no alcanza a leerse. Alargar el 'hasta' del "
             "gráfico (el video termina en 25.00 s) o anclar el golpe a una palabra anterior",
             r.stderr)
         self.assertNotIn("El gráfico siguiente", r.stderr)
@@ -442,14 +470,14 @@ class ArmarGraficos(unittest.TestCase):
 
     def test_17_con_panel_la_salida_manda_a_la_ventana_del_momento(self):
         """Con panel la ventana no es del gráfico: correr el momento o anclar antes."""
-        uno = m1(grafico=g_03(golpes=[{"en": 11.5, "que": "aparece"},
-                                      {"en": 17.5, "que": "cierre"}]))
+        uno = m1(grafico=g_03(golpes=[{"en": 11.5, "que": "aparece", "texto": ""},
+                                      {"en": 17.5, "que": "cierre", "texto": ""}]))
         uno["paneles"] = [{"capas": []}]
         salida = self.tmp / "salida-s056-panel"
         r, _ = self.correr(vm([uno, m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn(
-            "la ventana (18.00 s; mínimo 1 s): no alcanza a leerse. Con panel la ventana es "
+            "la ventana (18.00 s; mínimo 1.5 s): no alcanza a leerse. Con panel la ventana es "
             "la del momento: correr el fin del momento (y el inicio del siguiente) o anclar "
             "el golpe a una palabra anterior", r.stderr)
         self.assertNotIn("El gráfico siguiente", r.stderr)
@@ -460,14 +488,245 @@ class ArmarGraficos(unittest.TestCase):
         """Un golpe anclado a un número no tiene palabra que citar."""
         salida = self.tmp / "salida-s056-sin-palabra"
         r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
-            {"en": 11.5, "que": "aparece"},
-            {"en": 17.2, "que": "cierre"}])),
+            {"en": 11.5, "que": "aparece", "texto": ""},
+            {"en": 17.2, "que": "cierre", "texto": ""}])),
             m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("momento 1 (g03): el último golpe (17.20 s) queda a 0.40 s del fin de "
-                      "la ventana (17.60 s; mínimo 1 s): no alcanza a leerse.", r.stderr)
+                      "la ventana (17.60 s; mínimo 1.5 s): no alcanza a leerse.", r.stderr)
         self.assertNotIn('el último golpe ("', r.stderr)
         self.assertFalse(salida.exists())
+
+    # 19 — cada golpe dice qué palabras se leen (S-058) ----------------------
+    def test_19_golpe_sin_texto(self):
+        """Sin la clave `texto`, problema con el mensaje; con `""` pasa."""
+        salida = self.tmp / "salida-sin-texto"
+        r, _ = self.correr(vm([m1(grafico=g_03(golpes=[
+            {"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece"}])),
+            m2(), m3()]), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g03) golpe 1: falta 'texto' (las palabras que se leen en "
+                      'pantalla en ese golpe; "" si no muestra palabras)', r.stderr)
+        self.assertFalse(salida.exists())
+
+        r2, _ = self.correr(vm([m1(grafico=g_03(golpes=[
+            {"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece", "texto": ""}])),
+            m2(), m3()]))
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+
+    def test_20_lo_que_se_lee_no_entra_antes_de_decirse(self):
+        """"TU IDEA" a los 18,68 s con "idea" dicha a los 23,08 s: entra 4,40 s antes."""
+        palabras = [("ese", 18.68, 18.9), ("explicarle", 22.02, 22.5), ("idea", 23.08, 23.4)]
+        temprano = vm([
+            {"n": 1, "desde": 18.5, "hasta": 24.25, "funcion": "CONTEXTO",
+             "texto_hablado": "tu idea",
+             "grafico": {"id": "g05", "idea": "la idea", "forma": "globo",
+                         "golpes": [{"en": 18.68, "que": "tu idea entra como un globo",
+                                     "texto": "TU IDEA"}]}},
+            m3()])
+        salida = self.tmp / "salida-s058-temprano"
+        r, _ = self.correr_palabras(temprano, palabras, salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('momento 1 (g05) golpe 1: muestra "TU IDEA" a los 18.68 s y "idea" '
+                      "se dice a 23.08 s: entra 4.40 s antes de que se nombre. Anclar el "
+                      "golpe a esa palabra; si es el primer golpe, la ventana empieza ahí",
+                      r.stderr)
+        self.assertFalse(salida.exists())
+
+        anclado = vm([
+            {"n": 1, "desde": 18.5, "hasta": 24.6, "funcion": "CONTEXTO",
+             "texto_hablado": "tu idea",
+             "grafico": {"id": "g05", "idea": "la idea", "forma": "globo",
+                         "golpes": [{"en": 18.5, "que": "empieza", "texto": ""},
+                                    {"en": {"palabra": "idea", "desde_s": 22.98},
+                                     "que": "llega", "texto": "TU IDEA"}]}},
+            m3()])
+        r2, _ = self.correr_palabras(anclado, palabras)
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+
+    def test_21_prefijo_de_cinco_y_signos_pegados(self):
+        """"programador," pegado a la palabra dicha coincide; "programadores" por prefijo."""
+        ok = vm([
+            {"n": 1, "desde": 19.8, "hasta": 24.0, "funcion": "CONTEXTO",
+             "texto_hablado": "programador",
+             "grafico": {"id": "g06", "idea": "quién", "forma": "rotulo",
+                         "golpes": [{"en": 20.0, "que": "aparece",
+                                     "texto": "PROGRAMADOR"}]}},
+            m3()])
+        r, _ = self.correr_palabras(ok, [("programador,", 20.3, 20.8)])
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        mal = vm([
+            {"n": 1, "desde": 19.8, "hasta": 24.5, "funcion": "CONTEXTO",
+             "texto_hablado": "programadores",
+             "grafico": {"id": "g06", "idea": "quiénes", "forma": "rotulo",
+                         "golpes": [{"en": 20.0, "que": "aparece",
+                                     "texto": "PROGRAMADORES"}]}},
+            m3()])
+        r2, _ = self.correr_palabras(mal, [("programador", 22.0, 22.5)])
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn('muestra "PROGRAMADORES" a los 20.00 s y "programadores" se dice a '
+                      "22.00 s: entra 2.00 s antes", r2.stderr)
+
+    def test_22_no_se_controla_lo_que_no_corresponde(self):
+        """Palabra corta, palabra ya dicha antes del golpe, y palabra fuera de la ventana."""
+        corta = vm([
+            {"n": 1, "desde": 20.0, "hasta": 24.0, "funcion": "CONTEXTO",
+             "texto_hablado": "dos",
+             "grafico": {"id": "g06", "idea": "dos", "forma": "rotulo",
+                         "golpes": [{"en": 20.0, "que": "aparece", "texto": "DOS"}]}},
+            m3()])
+        r, _ = self.correr_palabras(corta, [("dos", 21.0, 21.4)])
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        antes = vm([
+            {"n": 1, "desde": 18.5, "hasta": 24.0, "funcion": "CONTEXTO",
+             "texto_hablado": "cambios",
+             "grafico": {"id": "g06", "idea": "cambios", "forma": "rotulo",
+                         "golpes": [{"en": 18.5, "que": "empieza", "texto": ""},
+                                    {"en": 21.0, "que": "aparece", "texto": "CAMBIOS"}]}},
+            m3()])
+        r2, _ = self.correr_palabras(antes, [("cambios", 19.5, 19.9)])
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+
+        fuera = vm([
+            {"n": 1, "desde": 19.8, "hasta": 22.0, "funcion": "CONTEXTO",
+             "texto_hablado": "cambios",
+             "grafico": {"id": "g06", "idea": "cambios", "forma": "rotulo",
+                         "golpes": [{"en": 20.0, "que": "aparece", "texto": "CAMBIOS"}]}},
+            m3()])
+        r3, _ = self.correr_palabras(fuera, [("cambios", 25.0, 25.4)])
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+
+    # 24 — `--revisar` en B06 (S-058) ----------------------------------------
+    def test_24_revisar_no_escribe_y_dice_los_golpes(self):
+        """Código 0 y los renglones de golpes con un plan bueno; con problemas, `FALLA`."""
+        r = self.revisar(vm([m1(), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("g03 11.500-18.000 s (6.500 s, 2 golpes)", r.stdout)
+        self.assertIn('    11.50 s  "tenías"       —            ← aparece', r.stdout)
+        self.assertIn("OK 2 gráficos", r.stdout)
+        self.assertFalse((self.tmp / "salida").exists())
+
+        malo = vm([m1(grafico=g_03(golpes=[
+            {"en": 11.5, "que": "aparece"},
+            {"en": 14.0, "que": "software", "texto": "SOFTWARE"}])), m2(), m3()])
+        r2 = self.revisar(malo)
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn("falta 'texto'", r2.stdout)
+        self.assertIn('muestra "SOFTWARE" a los 14.00 s y "software" se dice a 16.00 s: '
+                      "entra 2.00 s antes", r2.stdout)
+        self.assertIn("FALLA 2 problemas", r2.stdout)
+
+    def test_25_paquetes_trae_el_texto_de_cada_golpe(self):
+        r, salida = self.correr(vm([m1(grafico=g_03(golpes=[
+            {"en": 11.5, "que": "aparece", "texto": "DOS CAMINOS"},
+            {"en": 14.0, "que": "camino 1", "texto": ""}])), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        g = self.grafico(self.leer(salida, "paquetes.json"), "g03")
+        self.assertEqual([go["texto"] for go in g["golpes"]], ["DOS CAMINOS", ""])
+
+    # 26 — el fondo del panel llega hasta arriba (S-059) ---------------------
+    def test_26_panel_fondo(self):
+        """Con panel: de y 0 al `y1` del panel, a todo el ancho del lienzo. Sin panel: null."""
+        uno = m1()
+        uno["paneles"] = [{"capas": []}]
+        r, salida = self.correr(vm([uno, m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        paquetes = self.leer(salida, "paquetes.json")
+        g03 = self.grafico(paquetes, "g03")
+        self.assertEqual(g03["panel_fondo"], {"x0": 0, "y0": 0, "x1": 1080, "y1": 960})
+        self.assertEqual(g03["panel"], {"x0": 65, "y0": 270, "x1": 1015, "y1": 960})
+        g04 = self.grafico(paquetes, "g04")
+        self.assertIsNone(g04["panel_fondo"])
+        self.assertIsNone(g04["panel"])
+
+    # 27 — el esqueleto trae el fondo (S-059) --------------------------------
+    def test_27_esqueleto_con_fondo(self):
+        """Con panel, el primer elemento es `#<id>-fondo` con las medidas; zona `pantalla`,
+        `inset: 0`; banda sin panel, sin elemento de fondo."""
+        uno = m1()
+        uno["paneles"] = [{"capas": []}]
+        dos = m2(grafico=g_04(zona="pantalla"))
+        r, salida = self.correr(vm([uno, dos, m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        panel = (salida / "compositions" / "g03.html").read_text(encoding="utf-8")
+        self.assertIn("fondo del panel: darle el color de fondo del estilo; no se anima "
+                      "(está entero del primer cuadro al último); el contenido va dentro de "
+                      "panel", panel)
+        self.assertIn('<div id="g03-fondo"></div>', panel)
+        self.assertIn('[data-composition-id="g03"] #g03-fondo { position: absolute; '
+                      "left: 0; top: 0; width: 1080px; height: 960px; }", panel)
+        # el fondo es el primer elemento adentro de la raíz (después del comentario del id)
+        self.assertLess(panel.index('<div id="g03-fondo"></div>'), panel.index("<style>"))
+
+        pantalla = (salida / "compositions" / "g04.html").read_text(encoding="utf-8")
+        self.assertIn("fondo a pantalla completa: darle el color de fondo del estilo", pantalla)
+        self.assertIn('<div id="g04-fondo"></div>', pantalla)
+        self.assertIn('[data-composition-id="g04"] #g04-fondo { position: absolute; inset: 0; }',
+                      pantalla)
+
+        # una banda sin panel no lleva fondo (el índice 3 de `momentos` no tiene gráfico)
+        banda = m2(grafico=g_04())
+        r2, salida2 = self.correr(vm([banda, m3()]), salida=self.tmp / "salida-banda")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        texto = (salida2 / "compositions" / "g04.html").read_text(encoding="utf-8")
+        self.assertNotIn("-fondo", texto)
+
+    # 28 — `check_at` (S-059) ------------------------------------------------
+    def test_28_check_at(self):
+        """Los segundos donde cada gráfico está completo, ordenados, sin repetir, dos
+        decimales, arriba en `paquetes.json` y en una línea antes del `OK`."""
+        r, salida = self.correr(vm([m1(), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        paquetes = json.loads((salida / "paquetes.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(paquetes)[0], "check_at")
+        self.assertEqual(paquetes["check_at"], "11.95,14.45,17.55,18.95,21.55")
+        self.assertIn("check --at 11.95,14.45,17.55,18.95,21.55\n", r.stdout)
+        self.assertLess(r.stdout.index("check --at"), r.stdout.index("OK "))
+
+    def test_28b_check_at_del_ejemplo_y_lo_que_se_descarta(self):
+        """El ejemplo del contrato y un golpe tan tarde que pasa `hasta − 0,05`."""
+        import armar_graficos
+        g = {"desde_s": 10.0, "hasta_s": 14.0,
+             "golpes": [{"t": 0.0}, {"t": 1.5}, {"t": 2.0}]}
+        self.assertEqual(armar_graficos.check_at([g]), "10.45,11.95,12.45,13.55")
+        tarde = {"desde_s": 10.0, "hasta_s": 14.0, "golpes": [{"t": 0.0}, {"t": 3.7}]}
+        self.assertEqual(armar_graficos.check_at([tarde]), "10.45,13.55")
+
+    # 29 — los pictogramas (S-059) -------------------------------------------
+    def test_29_iconos(self):
+        """`--iconos <archivo>` queda en `iconos/iconos.svg`; sin el archivo, aviso y código 0;
+        sin argumento, el del proyecto (`_sistema/hyperframes/iconos/iconos.svg`)."""
+        import armar_graficos
+        mio = self.tmp / "mis iconos ñ" / "uno.svg"
+        mio.parent.mkdir()
+        mio.write_text("<svg>uno</svg>\n", encoding="utf-8")
+        r, salida = self.correr(vm([m1(), m2(), m3()]), iconos=mio)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        copiado = salida / "iconos" / "iconos.svg"
+        self.assertEqual(copiado.read_text(encoding="utf-8"), "<svg>uno</svg>\n")
+        mio.write_text("<svg>dos</svg>\n", encoding="utf-8")      # la corrida siguiente pisa
+        r, salida = self.correr(vm([m1(), m2(), m3()]), iconos=mio)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(copiado.read_text(encoding="utf-8"), "<svg>dos</svg>\n")
+
+        falta = self.tmp / "no está" / "iconos.svg"
+        r2, salida2 = self.correr(vm([m1(), m2(), m3()]), iconos=falta,
+                                  salida=self.tmp / "salida-sin-iconos")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        self.assertIn(f"AVISO sin pictogramas: falta {falta}", r2.stdout)
+        self.assertFalse((salida2 / "iconos" / "iconos.svg").exists())
+
+        # el argumento por defecto es el del proyecto
+        self.assertEqual(armar_graficos.ICONOS,
+                         Path(armar_graficos.__file__).resolve().parent.parent
+                         / "hyperframes" / "iconos" / "iconos.svg")
+        self.assertTrue(armar_graficos.ICONOS.is_file())
+        r3, salida3 = self.correr(vm([m1(), m2(), m3()]), salida=self.tmp / "salida-iconos-real")
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+        self.assertTrue((salida3 / "iconos" / "iconos.svg").is_file())
 
 
 if __name__ == "__main__":
