@@ -1,0 +1,276 @@
+"""qa_graficos.py (S-050) — control con números de la capa de gráficos (B10b).
+
+Mide `capa.webm` (con transparencia) contra lo que `paquetes.json` dice de cada gráfico:
+que se vea algo, que no tape los rasgos de la cara, que tenga fondo donde corresponde,
+que el contenido quede dentro de la zona segura y que aproveche el lugar que tiene.
+
+Uso: python qa_graficos.py <capa.webm> <paquetes.json> <salida.json> [--cada 0.5]
+Sale 0 si todo pasa, 1 si algo falla y 2 si la capa no se puede leer.
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ESCALA = 0.5                            # se mide a media escala del lienzo
+ALFA_DIBUJADO, ALFA_OPACO = 40, 250     # por encima de esto el píxel está dibujado / es opaco
+DIFERENCIA = 30                         # diferencia por canal que separa el contenido del fondo
+TOLERANCIA_PX = 12                      # px del lienzo que el contenido puede salirse
+LADO_ESQUINA = 24                       # px a media escala de los cuadrados de las esquinas
+MIN_VISIBLE, MIN_CARA = 0.005, 0.03     # algo dibujado en el lienzo / rasgos tapados
+MIN_FONDO, MIN_FONDO_PANEL = 0.98, 0.95
+PANTALLA = (0.70, 0.50)                 # ancho y alto mínimos del contenido (zona pantalla)
+PANEL = (0.70, 0.55)                    # ídem dentro del panel
+LIBRE = (0.50, 0.50)                    # ídem dentro de cada rectángulo libre
+
+
+class ErrorCapa(Exception):
+    """La capa no se puede leer: mensaje por stderr y código 2."""
+
+
+def _px(v, escala):
+    return int(round(v * escala))
+
+
+def _corte(forma, rect, escala):
+    """`rect` (px del lienzo) recortado al cuadro chico: (x0, y0, x1, y1) o None si no lo toca."""
+    x0, y0 = max(0, _px(rect["x0"], escala)), max(0, _px(rect["y0"], escala))
+    x1, y1 = min(forma[1], _px(rect["x1"], escala)), min(forma[0], _px(rect["y1"], escala))
+    return (x0, y0, x1, y1) if x1 > x0 and y1 > y0 else None
+
+
+def _caja(mask, escala, dx=0, dy=0):
+    """Caja de los píxeles marcados (más el desplazamiento de la máscara), en px del lienzo."""
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return None
+    f = 1.0 / escala
+    return {"x0": round(float(xs.min() + dx) * f), "y0": round(float(ys.min() + dy) * f),
+            "x1": round(float(xs.max() + 1 + dx) * f), "y1": round(float(ys.max() + 1 + dy) * f)}
+
+
+def dibujado(rgba):
+    return rgba[..., 3] > ALFA_DIBUJADO
+
+
+def opaco(rgba):
+    return rgba[..., 3] >= ALFA_OPACO
+
+
+def _en(mask, rect, escala):
+    """El trozo de `mask` dentro de `rect` (px del lienzo) y su esquina: (trozo, x, y) o None."""
+    c = _corte(mask.shape, rect, escala)
+    return None if c is None else (mask[c[1]:c[3], c[0]:c[2]], c[0], c[1])
+
+
+def fraccion_en(mask, rect, escala):
+    """Fracción de los píxeles de `rect` (px del lienzo) marcados en `mask`."""
+    t = _en(mask, rect, escala)
+    return 0.0 if t is None else float(t[0].mean())
+
+
+def caja_en(mask, rect, escala):
+    """Caja de lo marcado dentro de `rect`, en px del lienzo. None si no hay nada."""
+    t = _en(mask, rect, escala)
+    return None if t is None else _caja(t[0], escala, t[1], t[2])
+
+
+def color_fondo(rgba, rect, escala):
+    """Mediana de los opacos de las cuatro esquinas (de 24 px a media escala) de `rect`."""
+    c = _corte(rgba.shape[:2], rect, escala)
+    if c is None:
+        return np.zeros(3)
+    x0, y0, x1, y1 = c
+    op = opaco(rgba)
+    esq = [(x0, y0), (max(x0, x1 - LADO_ESQUINA), y0), (x0, max(y0, y1 - LADO_ESQUINA)),
+           (max(x0, x1 - LADO_ESQUINA), max(y0, y1 - LADO_ESQUINA))]
+    tr = [rgba[cy:cy + LADO_ESQUINA, cx:cx + LADO_ESQUINA, :3]
+          [op[cy:cy + LADO_ESQUINA, cx:cx + LADO_ESQUINA]] for cx, cy in esq]
+    tr = [t for t in tr if len(t)]
+    return np.median(np.concatenate(tr), axis=0) if tr else np.zeros(3)
+
+
+def rect_fondo(g, lienzo):
+    """Panel si hay, lienzo entero en zona pantalla, y None en banda sin panel (todo contenido)."""
+    if g.get("panel"):
+        return g["panel"]
+    if g["zona"] == "pantalla":
+        return {"x0": 0, "y0": 0, "x1": lienzo["ancho"], "y1": lienzo["alto"]}
+    return None
+
+
+def mascara_contenido(rgba, g, lienzo, escala):
+    """Dibujados que son contenido: con fondo, los que se apartan de su color; sin fondo, todos."""
+    dib = dibujado(rgba)
+    rect = rect_fondo(g, lienzo)
+    if rect is None:
+        return dib
+    color = color_fondo(rgba, rect, escala)
+    dif = np.abs(rgba[..., :3].astype(np.int16) - color.astype(np.int16)).max(axis=2)
+    return dib & (dif > DIFERENCIA)
+
+
+def t_lleno_de(g):
+    """El cuadro donde ya está todo a la vista: ni sin golpes, ni con la salida encima."""
+    ultimo = max((float(go["t"]) for go in g.get("golpes") or []), default=0.0)
+    return min(float(g["hasta_s"]) - 0.45, float(g["desde_s"]) + ultimo + 0.6)
+
+
+def ventana_cara(g, cada):
+    """Los segundos en que se vigila la cara: de `desde + 0,2` a `hasta − 0,45`, cada `cada`."""
+    t, fin, ts = float(g["desde_s"]) + 0.2, float(g["hasta_s"]) - 0.45, []
+    while t <= fin + 1e-9:
+        ts.append(round(t, 3))
+        t += cada
+    return ts
+
+
+def leer_cuadro(capa, t, ancho, alto):
+    """Un cuadro RGBA a media escala, por tubería. El `-c:v libvpx-vp9` ANTES de `-i` es
+    obligatorio: el decodificador vp9 por defecto pierde la transparencia."""
+    w, h = _px(ancho, ESCALA), _px(alto, ESCALA)
+    cmd = ["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-c:v", "libvpx-vp9", "-i", str(capa),
+           "-frames:v", "1", "-vf", f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgba", "-"]
+    r = subprocess.run(cmd, capture_output=True)
+    if r.returncode != 0 or len(r.stdout) < w * h * 4:
+        ultimas = "\n".join(r.stderr.decode("utf-8", "replace").strip().splitlines()[-5:])
+        raise ErrorCapa(f"no se pudo leer el cuadro {t:g} de la capa: {ultimas}")
+    return np.frombuffer(r.stdout[:w * h * 4], dtype=np.uint8).reshape(h, w, 4)
+
+
+def _control(nombre, ok, medido, esperado, detalle):
+    return {"nombre": nombre, "ok": bool(ok), "medido": medido, "esperado": esperado,
+            "detalle": detalle}
+
+
+def _mins(mins):
+    return {"ancho": mins[0], "alto": mins[1]}
+
+
+def _provecho(caja, rect, mins, quien):
+    """¿El contenido llena `rect`? (ok, medido, detalle)."""
+    if caja is None:
+        return False, {"ancho": 0.0, "alto": 0.0}, "no hay contenido que medir: revisar la pieza"
+    a = (caja["x1"] - caja["x0"]) / (rect["x1"] - rect["x0"])
+    h = (caja["y1"] - caja["y0"]) / (rect["y1"] - rect["y0"])
+    d = (f"ocupa {a * 100:.0f} % del ancho {quien} y {h * 100:.0f} % del alto (mínimo "
+         f"{mins[0] * 100:.0f} % y {mins[1] * 100:.0f} %): agrandar")
+    return a >= mins[0] and h >= mins[1], {"ancho": round(a, 3), "alto": round(h, 3)}, d
+
+
+def _libres(cont, libres, escala):
+    """El contenido tiene que llenar cada rectángulo libre donde tenga algo dibujado."""
+    medido, fallas = [], []
+    for libre in libres:
+        caja = caja_en(cont, libre, escala)
+        if caja is None:
+            continue
+        a = (caja["x1"] - caja["x0"]) / (libre["x1"] - libre["x0"])
+        h = (caja["y1"] - caja["y0"]) / (libre["y1"] - libre["y0"])
+        medido.append({"libre": libre["nombre"], "ancho": round(a, 3), "alto": round(h, 3)})
+        if a < LIBRE[0] or h < LIBRE[1]:
+            fallas.append(f'la zona libre "{libre["nombre"]}" ocupa {a * 100:.0f} % del ancho y '
+                          f"{h * 100:.0f} % del alto (mínimo 50 % y 50 %): agrandar")
+    if not medido:
+        return False, medido, "el gráfico no está en una zona libre: moverlo a una banda libre"
+    return not fallas, medido, "; ".join(fallas) or f"aprovecha {len(medido)} zona(s) libre(s)"
+
+
+def medir_grafico(leer, g, zona_segura, lienzo, cada, escala=ESCALA):
+    """Los controles de un gráfico. `leer(t)` devuelve su cuadro RGBA a media escala."""
+    t = t_lleno_de(g)
+    rgba = leer(t)
+    dib = dibujado(rgba)
+    cont = mascara_contenido(rgba, g, lienzo, escala)
+    caja = _caja(cont, escala)
+    controles = []
+
+    frac = float(dib.mean())
+    controles.append(_control("visible", frac > MIN_VISIBLE, round(frac, 4), MIN_VISIBLE,
+        f"no hay nada dibujado ({frac * 100:.1f} % del lienzo, mínimo 0,5 %): revisar la pieza"))
+
+    if g["zona"] == "banda" and g.get("rasgos"):
+        ventana = ventana_cara(g, cada)
+        peor, t_peor = 0.0, (ventana[0] if ventana else None)
+        for tt in ventana:
+            f = fraccion_en(dibujado(leer(tt)), g["rasgos"], escala)
+            peor, t_peor = (f, tt) if f > peor else (peor, t_peor)
+        en = f" en {t_peor:.1f} s" if t_peor is not None else ""
+        controles.append(_control("cara", peor <= MIN_CARA, {"max": round(peor, 4), "t": t_peor},
+            MIN_CARA, f"tapa {peor * 100:.0f} % de los rasgos{en} (máximo 3 %): correr el gráfico"))
+
+    if g["zona"] == "pantalla":
+        lleno = float(opaco(rgba).mean())
+        controles.append(_control("fondo", lleno >= MIN_FONDO, round(lleno, 4), MIN_FONDO,
+            f"solo {lleno * 100:.0f} % del lienzo es opaco (mínimo 98 %): falta el fondo a pantalla"))
+
+    if g.get("panel"):
+        lleno = fraccion_en(opaco(rgba), g["panel"], escala)
+        controles.append(_control("fondo_panel", lleno >= MIN_FONDO_PANEL, round(lleno, 4),
+            MIN_FONDO_PANEL, f"solo {lleno * 100:.0f} % del panel es opaco (mínimo 95 %): "
+            "falta el fondo del panel"))
+        ok, medido, detalle = _provecho(caja, g["panel"], PANEL, "del panel")
+    else:
+        if caja is None:
+            controles.append(_control("zona_segura", False, None, TOLERANCIA_PX,
+                "no hay contenido que medir: revisar la pieza"))
+        else:
+            fuera = max(zona_segura["x0"] - caja["x0"], caja["x1"] - zona_segura["x1"],
+                        zona_segura["y0"] - caja["y0"], caja["y1"] - zona_segura["y1"], 0)
+            controles.append(_control("zona_segura", fuera <= TOLERANCIA_PX, round(fuera),
+                TOLERANCIA_PX, f"se sale de la zona segura por {fuera:.0f} px (tolerancia "
+                f"{TOLERANCIA_PX} px): moverlo adentro"))
+        ok, medido, detalle = (_provecho(caja, zona_segura, PANTALLA, "de la zona segura")
+                               if g["zona"] == "pantalla"
+                               else _libres(cont, g.get("libre") or [], escala))
+
+    mins = PANEL if g.get("panel") else (PANTALLA if g["zona"] == "pantalla" else LIBRE)
+    controles.append(_control("tamano", ok, medido, _mins(mins), detalle))
+    return {"id": g["id"], "zona": g["zona"], "t_lleno": round(t, 3),
+            "ok": all(c["ok"] for c in controles), "controles": controles}
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(
+        description="¿La capa de gráficos dice lo que paquetes.json promete? (B10b, S-050).")
+    p.add_argument("capa")
+    p.add_argument("paquetes")
+    p.add_argument("salida")
+    p.add_argument("--cada", type=float, default=0.5)
+    args = p.parse_args(argv)
+    capa, pq, salida = Path(args.capa), Path(args.paquetes), Path(args.salida)
+
+    try:
+        if not capa.is_file():
+            raise ErrorCapa(f"no existe la capa: {capa}")
+        datos = json.loads(pq.read_text(encoding="utf-8"))
+        li = datos["lienzo"]
+        zs = datos.get("zona_segura") or {"x0": 0, "y0": 0, "x1": li["ancho"], "y1": li["alto"]}
+        leer = lambda t: leer_cuadro(capa, t, li["ancho"], li["alto"])
+        graf = [medir_grafico(leer, g, zs, li, args.cada) for g in datos.get("graficos") or []]
+    except (ErrorCapa, OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    res = {"capa": str(capa), "paquetes": str(pq), "ok": all(g["ok"] for g in graf),
+           "graficos": graf}
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    salida.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if res["ok"]:
+        print(f'OK {len(graf)} gráficos')
+        return 0
+    for g in graf:
+        for c in g["controles"]:
+            if not c["ok"]:
+                print(f'{g["id"]} {c["nombre"]}: {c["detalle"]}')
+    return 1
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    sys.exit(main())

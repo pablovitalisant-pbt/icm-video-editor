@@ -13,7 +13,7 @@ Sale `videos/<id>/visual-moments.json`.
 - `estilos/edicion/<edicion>/EDITING_STYLE.md`: §2 (ritmo y densidad), §3 (qué funciones llevan apoyo visual), §4, §8, §9 y §17 (cortes, transiciones, efectos, zoom).
 - `_sistema/graficos/DECIDIR.md` (entero).
 - Forma de `visual-moments.json`: la sección "armar_plan.py" de `_sistema/herramientas/CONTEXT.md` (solo esa sección) y, para la clave `grafico`, `_sistema/graficos/DECIDIR.md` §7.
-- Modelo de las claves de montaje (`encuadre`, `zoom`, `luz`, `efectos`, anclas `{palabra, desde_s}`): `videos/pbravo-cambio-paradigma-reel/visual-moments.json`. Es un video anterior al 2026-10-03: sus `capas` con componentes ya no se usan (ahora `capas: []` y `grafico`).
+- Modelo de la forma del archivo (claves de montaje, anclas `{palabra, desde_s}`, `grafico`, `paneles`): `videos/pbravo-cambio-paradigma-reel-2/visual-moments.json`. Se mira la forma; sus gráficos son de otro video y no se copian.
 - NO cargar: el estilo de gráficos (el look no cambia qué gráfico hace falta), `_sistema/remotion/COMPONENTES.md` (esos componentes ya no se usan en los videos).
 
 ## Proceso

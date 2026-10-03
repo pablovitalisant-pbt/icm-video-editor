@@ -4,7 +4,7 @@ Edita videos profesionales, en formato Reel o largo (A-013), combinando dos esti
 
 `ACUERDOS.md` manda: si otro archivo lo contradice, vale ACUERDOS.md.
 
-Quién lo ejecuta: un solo agente, `claude-deep` (Claude Code + DeepSeek, en PowerShell en la PC de Pablo; A-018). El ICM está escrito para que lo pueda ejecutar cualquier agente que tenga consola, lectura de archivos y de imágenes, y acceso a la web: lo que una etapa necesita está en los archivos y comandos que nombra su `CONTEXT.md`, no en skills ni plugins. Las paradas de Pablo son en la misma conversación: se le dice qué mirar y en qué ruta.
+Quién lo ejecuta: un solo agente, `claude-deep` (Claude Code + DeepSeek, en PowerShell en la PC de Pablo; A-018). El ICM está escrito para que lo pueda ejecutar cualquier agente que tenga consola, lectura de archivos y de imágenes, y acceso a la web: lo que una etapa necesita está en los archivos y comandos que nombra su `CONTEXT.md`, no en skills ni plugins. (`AGENTS.md` apunta a este archivo para los agentes que buscan ese nombre.) Las paradas de Pablo son en la misma conversación: se le dice qué mirar y en qué ruta.
 
 Cómo se corren los comandos de las etapas (comprobado de punta a punta el 2026-10-01):
 - Son de PowerShell: con la herramienta PowerShell, no con Bash (en Bash se pierden las `\` de las rutas), desde la raíz del ICM salvo que la etapa diga otra carpeta. La consola recuerda la carpeta de la llamada anterior: si un comando entró a otra carpeta (`Set-Location`), la llamada siguiente empieza con `Set-Location <raíz del ICM>` (medido el 2026-10-03: sin eso las rutas relativas de la etapa fallan con "Cannot find path"). `<id>`, `<slug>`, `<edicion>`, `<graficos>`, `<dueño>`, `<raw>` y los marcadores como `R` se reemplazan por el valor real en cada comando (los del video están en `videos/<id>/video.md`).
@@ -39,9 +39,9 @@ Se abre con `pwsh -NoProfile -File icm.ps1` en la carpeta del ICM (la primera ve
 
 | Si el pedido no dice... | Se hace |
 |---|---|
-| qué estilo de edición | el que ya se hizo con esa referencia (un `estilos/edicion/*/estilo.md` cuyo `referencia` es `referencias/<id>`; el `<id>` sale como en A01 paso 1) y se salta el bloque A; si no hay, uno nuevo (bloque A). Si el pedido no trae referencia: el último estilo de edición aprobado |
+| qué estilo de edición | el que ya se hizo con esa referencia (un `estilos/edicion/*/estilo.md` cuyo `referencia` es `referencias/<id>`; el `<id>` sale como en A01 paso 1) y se salta el bloque A; si no hay, uno nuevo (bloque A). Si el pedido no trae referencia: el estilo de edición con la fecha más reciente en el campo `aprobado` de su `estilo.md` (un estilo sin esa fecha no está aprobado) |
 | nombre del estilo de edición nuevo | `<marca> <canal de la referencia>` (slug: por ejemplo `servicios-digitales-pbt-alex-hormozi`) |
-| qué estilo de gráficos | el de `aprobado` más reciente entre los `estilos/graficos/*/estilo.md`. Si no hay ninguno aprobado: bloqueo; se le pide a Pablo la fuente del look (un enlace de Refero Styles, un video o una descripción) |
+| qué estilo de gráficos | el de fecha más reciente en el campo `aprobado` entre los `estilos/graficos/*/estilo.md`. Si no hay ninguno aprobado: bloqueo; se le pide a Pablo la fuente del look (un enlace de Refero Styles, un video o una descripción) |
 | dueño y marca | Pablo, Servicios Digitales PBT: `marcas/servicios-digitales-pbt/` |
 | formato | `reel` |
 | idioma del raw | español (`es`), salvo que el guion o los nombres del material digan otro |

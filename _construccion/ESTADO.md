@@ -9,11 +9,12 @@ Actualizado: 2026-10-01 · cuenta A
   - Biblioteca: `estilos/edicion/` (los dos estilos que había, movidos con `git mv`), `estilos/graficos/` (el primero: `stickers-pastel`, hecho por claude-deep desde Refero Styles) y `marcas/servicios-digitales-pbt/`. Tests de la fábrica con las rutas nuevas (S-047): herramientas 0 fallas en 196 s, Remotion 0 fallas en 758 s (corridas por el Director).
   - Motor de gráficos: HyperFrames 0.8.114 en `_sistema/hyperframes/` (`CONTEXT.md`: comandos y reglas; `TECNICAS.md` + `tecnicas/`: siete demos de cómo animar un dibujo; `medicion/`: la prueba de transparencia y de exactitud al cuadro).
   - Qué gráfico necesita cada idea y cuándo está bien hecho: `_sistema/graficos/DECIDIR.md` y `REVISAR.md`.
-  - Herramientas: `armar_graficos.py` (S-048) y `solo_persona` en `armar_plan.py` (S-049).
+  - Herramientas: `armar_graficos.py` (S-048), `solo_persona` en `armar_plan.py` (S-049) y `qa_graficos.py` (S-050).
   - Etapas nuevas, cada una probada con claude-deep solo entrando por CLAUDE.md: G01 + G02 (crear estilo de gráficos, 15 min), U02 (actualizar estilo de gráficos, 12,6 min, sin ejecutar nada más), U01 (actualizar estilo de edición, 3,5 min), A07 + A08 sin marca ni gráficos (2,3 min), M01 (la marca, con lo medido cuando vivía en A07). Etapas cambiadas: B01, B06, B07, B10, B11, B12.
-- EN CURSO: B10b (gráficos de un video) con el piloto rehecho en `videos/pbravo-cambio-paradigma-reel-2/` (mismo material y script; B01 a B05 copiados; claude-deep corre B06 a B11 con `icm.ps1`, salida en `_sistema/remotion/out/piloto2.jsonl`).
-- Pendiente de Pablo: ver el catálogo de `stickers-pastel` (`estilos/graficos/stickers-pastel/catalogo/`; lo aprobó el Director solo para la prueba) y el candidato del piloto rehecho; decidir si se quedan los resultados de la prueba del 2026-10-01; su propia prueba de punta a punta con `icm.ps1`.
-- Limpieza pendiente (borrar necesita permiso de Pablo): `_construccion/_para-borrar/` (copia de la marca que traía el estilo ali-abdaal y los estilos de prueba `prueba-u01` y `prueba-a0708`), `_construccion/borradores/A08_CONTEXT.md`, `B05_CONTEXT.md`, `B06_CONTEXT.md`, `B07-B13_CONTEXT.md`, `B12_CONTEXT.md` (ya pasados a `etapas/`), `videos/pbravo-cambio-paradigma-reel/analisis/silencios-tramo.txt` y `_sistema/remotion/out/` (pruebas, fuera de git).
+- Piloto rehecho con el proceso nuevo, `videos/pbravo-cambio-paradigma-reel-2/` (mismo material y script que el piloto; B01 a B05 copiados), todo por claude-deep solo con `icm.ps1`: B06 a la parada de B11 en 54 min, sin preguntas (8 gráficos, cada uno para su idea; `check`, `qa_final.py` y `qa_cara.py` en verde); y una segunda vuelta con cinco notas por tiempo (escritas por el Director en lugar de Pablo) en 44 min, que agrandó esos cinco gráficos y pasó `qa_graficos.py`. Candidato: `videos/pbravo-cambio-paradigma-reel-2/render/candidato.mp4` (vista previa: `render/vista-previa.mp4`).
+- Tercera corrida, desde B06 y con las etapas ya corregidas (regla de zonas de DECIDIR §7, `qa_graficos.py`, TECNICAS): `videos/pbravo-cambio-paradigma-reel-3/`, salida en `_sistema/remotion/out/piloto3.jsonl`. Ver su resultado con `python _construccion\ver-pedido.py _sistema\remotion\out\piloto3.jsonl 3`.
+- Pendiente de Pablo: ver el catálogo de `stickers-pastel` (`estilos/graficos/stickers-pastel/catalogo/`; lo aprobó el Director solo para la prueba) y los candidatos del piloto rehecho (`-2` y `-3`); decidir si se quedan los resultados de la prueba del 2026-10-01; su propia prueba de punta a punta con `icm.ps1`.
+- Limpieza pendiente (borrar necesita permiso de Pablo): `_construccion/_para-borrar/` (copia de la marca que traía el estilo ali-abdaal y los estilos de prueba `prueba-u01` y `prueba-a0708` y el video de prueba de B01), `_construccion/borradores/A08_CONTEXT.md`, `B05_CONTEXT.md`, `B06_CONTEXT.md`, `B07-B13_CONTEXT.md`, `B12_CONTEXT.md` (ya pasados a `etapas/`), `videos/pbravo-cambio-paradigma-reel/analisis/silencios-tramo.txt` y `_sistema/remotion/out/` (pruebas, fuera de git).
 
 ## Caso piloto (A-012)
 
@@ -113,6 +114,7 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-041 | FraseClave en tarjetas y por golpes (B11) | verde | ver `git log` |
 | S-042 | Lista en tarjetas con número, ícono y acento que sigue a la voz (B11) | verde | ver `git log` |
 | S-043 | DosColumnas y Flujo en tarjetas, columna apagada; contorno de Marca (B11) | verde | ver `git log` |
-| S-047 | Rutas nuevas de estilos y marcas en tests y `sincronizar.py` (A-022) | verde | sin commit |
-| S-048 | `armar_graficos.py`: de `visual-moments.json` al proyecto HyperFrames de los gráficos (B10b) | verde | sin commit |
-| S-049 | `armar_plan.py` pasa `solo_persona` de `visual-moments.json` al plan (B07, B10) | verde | sin commit |
+| S-047 | Rutas nuevas de estilos y marcas en tests y `sincronizar.py` (A-022) | verde | ver `git log` |
+| S-048 | `armar_graficos.py`: de `visual-moments.json` al proyecto HyperFrames de los gráficos (B10b) | verde | ver `git log` |
+| S-049 | `armar_plan.py` pasa `solo_persona` de `visual-moments.json` al plan (B07, B10) | verde | ver `git log` |
+| S-050 | `qa_graficos.py`: control con números de la capa de gráficos (B10b) | verde | ver `git log` |

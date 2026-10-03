@@ -1,0 +1,74 @@
+silence_start: 0
+silence_end: 1.063312 | silence_duration: 1.063312
+silence_start: 1.929104
+silence_end: 2.396 | silence_duration: 0.466896
+silence_start: 4.596687
+silence_end: 5.700583 | silence_duration: 1.103896
+silence_start: 5.743896
+silence_end: 6.598292 | silence_duration: 0.854396
+silence_start: 6.612312
+silence_end: 8.340667 | silence_duration: 1.728354
+silence_start: 8.395604
+silence_end: 10.719396 | silence_duration: 2.323792
+silence_start: 16.123437
+silence_end: 16.643625 | silence_duration: 0.520188
+silence_start: 17.595708
+silence_end: 18.025708 | silence_duration: 0.43
+silence_start: 20.565042
+silence_end: 21.350792 | silence_duration: 0.78575
+silence_start: 21.927979
+silence_end: 22.354812 | silence_duration: 0.426833
+silence_start: 23.441292
+silence_end: 23.975021 | silence_duration: 0.533729
+silence_start: 24.960917
+silence_end: 26.584312 | silence_duration: 1.623396
+silence_start: 27.860875
+silence_end: 29.445458 | silence_duration: 1.584583
+silence_start: 33.22625
+silence_end: 34.225958 | silence_duration: 0.999708
+silence_start: 35.654667
+silence_end: 36.195625 | silence_duration: 0.540958
+silence_start: 37.677979
+silence_end: 38.591542 | silence_duration: 0.913562
+silence_start: 41.164187
+silence_end: 42.147312 | silence_duration: 0.983125
+silence_start: 44.197708
+silence_end: 44.77375 | silence_duration: 0.576042
+silence_start: 46.97925
+silence_end: 48.485625 | silence_duration: 1.506375
+silence_start: 49.712396
+silence_end: 50.060437 | silence_duration: 0.348042
+silence_start: 52.089562
+silence_end: 52.632646 | silence_duration: 0.543083
+silence_start: 58.731667
+silence_end: 59.367125 | silence_duration: 0.635458
+silence_start: 61.270875
+silence_end: 61.937917 | silence_duration: 0.667042
+silence_start: 63.698896
+silence_end: 64.179292 | silence_duration: 0.480396
+silence_start: 67.489479
+silence_end: 68.408708 | silence_duration: 0.919229
+silence_start: 71.829708
+silence_end: 72.888937 | silence_duration: 1.059229
+silence_start: 79.968125
+silence_end: 80.496813 | silence_duration: 0.528687
+silence_start: 82.405312
+silence_end: 83.36475 | silence_duration: 0.959437
+silence_start: 87.635042
+silence_end: 87.968167 | silence_duration: 0.333125
+silence_start: 89.404604
+silence_end: 90.466062 | silence_duration: 1.061458
+silence_start: 94.185083
+silence_end: 95.126354 | silence_duration: 0.941271
+silence_start: 98.804875
+silence_end: 99.235021 | silence_duration: 0.430146
+silence_start: 100.062187
+silence_end: 101.043896 | silence_duration: 0.981708
+silence_start: 101.303604
+silence_end: 101.609354 | silence_duration: 0.30575
+silence_start: 105.999354
+silence_end: 106.712167 | silence_duration: 0.712812
+silence_start: 110.6775
+silence_end: 111.171896 | silence_duration: 0.494396
+silence_start: 114.692188
+silence_end: 116 | silence_duration: 1.307813

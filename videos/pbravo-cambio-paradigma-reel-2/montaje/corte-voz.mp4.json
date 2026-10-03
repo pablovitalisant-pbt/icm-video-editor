@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\pbravo-cambio-paradigma-reel-2\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\pbravo-cambio-paradigma-reel-2\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -16.7,
+    "lra": 4.0,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -30.3,
+    "rango_lra": 3.7,
+    "piso_lufs": -32.4,
+    "pico_verdadero_dbtp": -8.1
+  },
+  "salida": {
+    "integrado_lufs": -16.9,
+    "rango_lra": 2.8,
+    "piso_lufs": -18.5,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "rama": "sin_compresor",
+  "margen_db": null,
+  "ganancia_db": 14.2,
+  "bajada_limitador_db": 7.4,
+  "aviso": null,
+  "cumple": true
+}

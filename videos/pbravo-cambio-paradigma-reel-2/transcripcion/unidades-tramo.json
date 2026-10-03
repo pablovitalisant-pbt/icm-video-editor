@@ -1,0 +1,460 @@
+{
+  "archivo": "videos\\pbravo-cambio-paradigma-reel\\transcripcion\\raw-transcript.json",
+  "unidades": [
+    {
+      "n": 1,
+      "texto": "te voy a mostrar cómo usar cualquier inteligencia artificial para que sin saber programar puedas construir lo que sea que estás deseando construir",
+      "desde": 18.046,
+      "hasta": 37.543,
+      "duracion_s": 19.497,
+      "palabras": 23,
+      "desde_i": 0,
+      "hasta_i": 22,
+      "pausa_antes_s": null,
+      "pausa_despues_s": 0.96,
+      "palabras_por_s": 1.18,
+      "pausas_internas": [
+        {
+          "desde": 18.867,
+          "hasta": 19.387,
+          "duracion_s": 0.52
+        },
+        {
+          "desde": 20.368,
+          "hasta": 20.708,
+          "duracion_s": 0.34
+        },
+        {
+          "desde": 31.698,
+          "hasta": 32.098,
+          "duracion_s": 0.4
+        },
+        {
+          "desde": 33.119,
+          "hasta": 33.619,
+          "duracion_s": 0.5
+        },
+        {
+          "desde": 34.52,
+          "hasta": 35.081,
+          "duracion_s": 0.561
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "texto": "rápido y sin retroceder",
+      "desde": 38.503,
+      "hasta": 40.385,
+      "duracion_s": 1.882,
+      "palabras": 4,
+      "desde_i": 23,
+      "hasta_i": 26,
+      "pausa_antes_s": 0.96,
+      "pausa_despues_s": 0.741,
+      "palabras_por_s": 2.125,
+      "pausas_internas": [
+        {
+          "desde": 38.904,
+          "hasta": 39.504,
+          "duracion_s": 0.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "texto": "ni estancarte",
+      "desde": 41.126,
+      "hasta": 42.006,
+      "duracion_s": 0.88,
+      "palabras": 2,
+      "desde_i": 27,
+      "hasta_i": 28,
+      "pausa_antes_s": 0.741,
+      "pausa_despues_s": 1.642,
+      "palabras_por_s": 2.273,
+      "pausas_internas": []
+    },
+    {
+      "n": 4,
+      "texto": "el cambio de paradigma",
+      "desde": 43.648,
+      "hasta": 44.849,
+      "duracion_s": 1.201,
+      "palabras": 4,
+      "desde_i": 29,
+      "hasta_i": 32,
+      "pausa_antes_s": 1.642,
+      "pausa_despues_s": 1.661,
+      "palabras_por_s": 3.331,
+      "pausas_internas": []
+    },
+    {
+      "n": 5,
+      "texto": "El objetivo aquí es que entiendas inmediatamente",
+      "desde": 46.51,
+      "hasta": 50.153,
+      "duracion_s": 3.643,
+      "palabras": 7,
+      "desde_i": 33,
+      "hasta_i": 39,
+      "pausa_antes_s": 1.661,
+      "pausa_despues_s": 1.02,
+      "palabras_por_s": 1.921,
+      "pausas_internas": [
+        {
+          "desde": 47.371,
+          "hasta": 47.991,
+          "duracion_s": 0.62
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "texto": "que cambió con la IA y cuál es tu nuevo rol",
+      "desde": 51.173,
+      "hasta": 54.716,
+      "duracion_s": 3.543,
+      "palabras": 11,
+      "desde_i": 40,
+      "hasta_i": 50,
+      "pausa_antes_s": 1.02,
+      "pausa_despues_s": 0.861,
+      "palabras_por_s": 3.105,
+      "pausas_internas": [
+        {
+          "desde": 52.615,
+          "hasta": 53.195,
+          "duracion_s": 0.58
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "texto": "porque ocurre que hasta hace muy poco",
+      "desde": 55.577,
+      "hasta": 58.139,
+      "duracion_s": 2.562,
+      "palabras": 7,
+      "desde_i": 51,
+      "hasta_i": 57,
+      "pausa_antes_s": 0.861,
+      "pausa_despues_s": 1.02,
+      "palabras_por_s": 2.732,
+      "pausas_internas": []
+    },
+    {
+      "n": 8,
+      "texto": "si tenías una idea para un software tenías básicamente dos alternativas",
+      "desde": 59.159,
+      "hasta": 63.983,
+      "duracion_s": 4.824,
+      "palabras": 11,
+      "desde_i": 58,
+      "hasta_i": 68,
+      "pausa_antes_s": 1.02,
+      "pausa_despues_s": 1.532,
+      "palabras_por_s": 2.28,
+      "pausas_internas": [
+        {
+          "desde": 61.221,
+          "hasta": 61.741,
+          "duracion_s": 0.52
+        },
+        {
+          "desde": 62.822,
+          "hasta": 63.222,
+          "duracion_s": 0.4
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "texto": "O aprendías a programar o buscabas a alguien que supiera programar.",
+      "desde": 65.515,
+      "hasta": 69.057,
+      "duracion_s": 3.542,
+      "palabras": 11,
+      "desde_i": 69,
+      "hasta_i": 79,
+      "pausa_antes_s": 1.532,
+      "pausa_despues_s": 0.581,
+      "palabras_por_s": 3.106,
+      "pausas_internas": [
+        {
+          "desde": 66.636,
+          "hasta": 67.056,
+          "duracion_s": 0.42
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "texto": "Y ese segundo camino normalmente significaba explicarle tu idea a un programador,",
+      "desde": 69.638,
+      "hasta": 75.662,
+      "duracion_s": 6.024,
+      "palabras": 12,
+      "desde_i": 80,
+      "hasta_i": 91,
+      "pausa_antes_s": 0.581,
+      "pausa_despues_s": 0.76,
+      "palabras_por_s": 1.992,
+      "pausas_internas": [
+        {
+          "desde": 71.039,
+          "hasta": 71.419,
+          "duracion_s": 0.38
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "texto": "esperar que entendiera lo que querías,",
+      "desde": 76.422,
+      "hasta": 78.204,
+      "duracion_s": 1.782,
+      "palabras": 6,
+      "desde_i": 92,
+      "hasta_i": 97,
+      "pausa_antes_s": 0.76,
+      "pausa_despues_s": 0.78,
+      "palabras_por_s": 3.367,
+      "pausas_internas": []
+    },
+    {
+      "n": 12,
+      "texto": "esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas.",
+      "desde": 78.984,
+      "hasta": 84.688,
+      "duracion_s": 5.704,
+      "palabras": 12,
+      "desde_i": 98,
+      "hasta_i": 109,
+      "pausa_antes_s": 0.78,
+      "pausa_despues_s": 0.74,
+      "palabras_por_s": 2.104,
+      "pausas_internas": [
+        {
+          "desde": 80.625,
+          "hasta": 81.186,
+          "duracion_s": 0.561
+        },
+        {
+          "desde": 81.806,
+          "hasta": 82.166,
+          "duracion_s": 0.36
+        },
+        {
+          "desde": 82.907,
+          "hasta": 83.267,
+          "duracion_s": 0.36
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "texto": "Hoy tienes una posibilidad completamente diferente.",
+      "desde": 85.428,
+      "hasta": 88.771,
+      "duracion_s": 3.343,
+      "palabras": 6,
+      "desde_i": 110,
+      "hasta_i": 115,
+      "pausa_antes_s": 0.74,
+      "pausa_despues_s": 1.132,
+      "palabras_por_s": 1.795,
+      "pausas_internas": []
+    },
+    {
+      "n": 14,
+      "texto": "La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software.",
+      "desde": 89.903,
+      "hasta": 97.027,
+      "duracion_s": 7.124,
+      "palabras": 14,
+      "desde_i": 116,
+      "hasta_i": 129,
+      "pausa_antes_s": 1.132,
+      "pausa_despues_s": 0.44,
+      "palabras_por_s": 1.965,
+      "pausas_internas": [
+        {
+          "desde": 92.084,
+          "hasta": 92.404,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "texto": "Pero aquí hay algo muy importante.",
+      "desde": 97.467,
+      "hasta": 99.388,
+      "duracion_s": 1.921,
+      "palabras": 6,
+      "desde_i": 130,
+      "hasta_i": 135,
+      "pausa_antes_s": 0.44,
+      "pausa_despues_s": 0.98,
+      "palabras_por_s": 3.123,
+      "pausas_internas": [
+        {
+          "desde": 98.227,
+          "hasta": 98.607,
+          "duracion_s": 0.38
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "texto": "La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia.",
+      "desde": 100.368,
+      "hasta": 106.391,
+      "duracion_s": 6.023,
+      "palabras": 13,
+      "desde_i": 136,
+      "hasta_i": 148,
+      "pausa_antes_s": 0.98,
+      "pausa_despues_s": 1.081,
+      "palabras_por_s": 2.158,
+      "pausas_internas": [
+        {
+          "desde": 101.809,
+          "hasta": 102.229,
+          "duracion_s": 0.42
+        },
+        {
+          "desde": 104.57,
+          "hasta": 105.031,
+          "duracion_s": 0.461
+        },
+        {
+          "desde": 105.271,
+          "hasta": 105.731,
+          "duracion_s": 0.46
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "texto": "Y ese es el punto de partida de mi método.",
+      "desde": 107.472,
+      "hasta": 111.194,
+      "duracion_s": 3.722,
+      "palabras": 10,
+      "desde_i": 149,
+      "hasta_i": 158,
+      "pausa_antes_s": 1.081,
+      "pausa_despues_s": 0.9,
+      "palabras_por_s": 2.687,
+      "pausas_internas": [
+        {
+          "desde": 109.973,
+          "hasta": 110.293,
+          "duracion_s": 0.32
+        },
+        {
+          "desde": 110.473,
+          "hasta": 110.774,
+          "duracion_s": 0.301
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "texto": "Yo no pretendo que seas ni que te conviertas en programador.",
+      "desde": 112.094,
+      "hasta": 115.816,
+      "duracion_s": 3.722,
+      "palabras": 11,
+      "desde_i": 159,
+      "hasta_i": 169,
+      "pausa_antes_s": 0.9,
+      "pausa_despues_s": 0.701,
+      "palabras_por_s": 2.955,
+      "pausas_internas": [
+        {
+          "desde": 113.455,
+          "hasta": 113.775,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "texto": "Yo no lo soy.",
+      "desde": 116.517,
+      "hasta": 117.097,
+      "duracion_s": 0.58,
+      "palabras": 4,
+      "desde_i": 170,
+      "hasta_i": 173,
+      "pausa_antes_s": 0.701,
+      "pausa_despues_s": 1.013,
+      "palabras_por_s": 6.897,
+      "pausas_internas": []
+    },
+    {
+      "n": 20,
+      "texto": "pero te voy a enseñar a dirigir un equipo de inteligencias artificiales que",
+      "desde": 118.11,
+      "hasta": 122.953,
+      "duracion_s": 4.843,
+      "palabras": 13,
+      "desde_i": 174,
+      "hasta_i": 186,
+      "pausa_antes_s": 1.013,
+      "pausa_despues_s": 0.98,
+      "palabras_por_s": 2.684,
+      "pausas_internas": [
+        {
+          "desde": 118.25,
+          "hasta": 118.59,
+          "duracion_s": 0.34
+        },
+        {
+          "desde": 119.271,
+          "hasta": 119.591,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "texto": "van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior.",
+      "desde": 123.933,
+      "hasta": 131.778,
+      "duracion_s": 7.845,
+      "palabras": 17,
+      "desde_i": 187,
+      "hasta_i": 203,
+      "pausa_antes_s": 0.98,
+      "pausa_despues_s": null,
+      "palabras_por_s": 2.167,
+      "pausas_internas": [
+        {
+          "desde": 126.555,
+          "hasta": 126.915,
+          "duracion_s": 0.36
+        },
+        {
+          "desde": 127.655,
+          "hasta": 128.136,
+          "duracion_s": 0.481
+        },
+        {
+          "desde": 130.857,
+          "hasta": 131.338,
+          "duracion_s": 0.481
+        }
+      ]
+    }
+  ],
+  "resumen": {
+    "unidades": 21,
+    "duracion_tramo_s": 113.732,
+    "duracion_hablada_s": 94.207,
+    "pausas_entre_s": 19.525
+  }
+}

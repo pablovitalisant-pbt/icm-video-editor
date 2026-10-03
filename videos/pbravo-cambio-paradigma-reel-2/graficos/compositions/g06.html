@@ -1,0 +1,62 @@
+<template id="g06-template">
+  <div id="root" data-composition-id="g06" data-width="1080" data-height="1920" data-duration="4.343">
+    <!-- g06: no te vas a convertir en programador | forma: negacion -->
+
+    <div id="g06-g1">
+      <svg id="g06-d1" width="300" height="336" viewBox="0 0 300 336">
+        <rect x="20" y="20" width="260" height="190" rx="16" fill="#FFFFFF" stroke="#000000" stroke-width="7" />
+        <path d="M96 70 L70 115 L96 160 M204 70 L230 115 L204 160" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="150" cy="252" r="34" fill="#5C4ADE" stroke="#000000" stroke-width="7" />
+        <path d="M84 334 L100 288 Q150 268 200 288 L216 334 Z" fill="#5C4ADE" stroke="#000000" stroke-width="7" stroke-linejoin="round" />
+      </svg>
+
+      <div id="g06-b1" class="k-bloque">
+        <div id="g06-t1">NO PROGRAMADOR</div>
+      </div>
+    </div>
+
+    <div id="g06-g2">
+      <svg id="g06-equis" width="220" height="220" viewBox="0 0 220 220">
+        <path d="M28 28 L192 192" fill="none" stroke="#000000" stroke-width="54" stroke-linecap="round" />
+        <path d="M192 28 L28 192" fill="none" stroke="#000000" stroke-width="54" stroke-linecap="round" />
+        <path d="M28 28 L192 192" fill="none" stroke="#FB4903" stroke-width="36" stroke-linecap="round" />
+        <path d="M192 28 L28 192" fill="none" stroke="#FB4903" stroke-width="36" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <style>
+      [data-composition-id="g06"] #g06-g1,
+      [data-composition-id="g06"] #g06-g2 { position: absolute; inset: 0; }
+
+      [data-composition-id="g06"] #g06-d1 { position: absolute; left: 65px; top: 890px; }
+
+      [data-composition-id="g06"] #g06-b1 {
+        position: absolute; left: 392px; top: 980px; width: 620px; height: 160px; padding: 0;
+        display: flex; align-items: center; justify-content: center;
+      }
+      [data-composition-id="g06"] #g06-t1 {
+        font-family: var(--fuente-texto); font-weight: 700; font-size: 56px; line-height: 1;
+        text-transform: uppercase; letter-spacing: 0.032em; color: var(--color-tinta); white-space: nowrap;
+      }
+
+      [data-composition-id="g06"] #g06-equis { position: absolute; left: 105px; top: 950px; }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 4.343;
+
+        tl.fromTo("#g06-g1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 0.3);
+        tl.fromTo("#g06-equis", { opacity: 0, scale: 0, rotation: -26, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, rotation: -6, duration: 0.35, ease: "back.out(2.6)" }, 2.261);
+
+        tl.to("#g06-g1, #g06-g2", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g06"] = tl;
+      })();
+    </script>
+  </div>
+</template>

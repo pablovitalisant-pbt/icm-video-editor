@@ -1,0 +1,251 @@
+"""Tests de qa_graficos.py (S-050): control con números de la capa de gráficos (B10b).
+
+La medición es pura (cuadros RGBA de numpy) y no necesita medios: `medir_grafico` recibe
+un lector `t -> cuadro`. El humo arma una capa sintética con transparencia con FFmpeg.
+El filtro del contrato (`color=black@0.0` + `drawbox`) NO deja alfa (sale yuv420p, alfa 0
+en todo el cuadro): se reemplaza `drawbox` por `geq` sobre `format=rgba`, y lo mismo da
+transparencia real. Carpeta temporal con tildes, ñ y espacios.
+"""
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+RAIZ = Path(__file__).resolve().parents[1]          # _sistema/herramientas
+ICM = RAIZ.parents[1]                                # raíz del ICM
+QA = RAIZ / "qa_graficos.py"
+sys.path.insert(0, str(RAIZ))
+
+import qa_graficos  # noqa: E402
+
+ESCALA = 0.5
+ANCHO, ALTO = 1080, 1920
+W, H = int(ANCHO * ESCALA), int(ALTO * ESCALA)        # 540 × 960
+ZONA = {"x0": 65, "x1": 1015, "y0": 270, "y1": 1250}  # 950 × 980
+LIENZO = {"ancho": ANCHO, "alto": ALTO, "fps": 30}
+LIBRE = [{"nombre": "abajo", "x0": 65, "y0": 1070, "x1": 1015, "y1": 1250}]  # 950 × 180
+
+
+def lienzo(alpha=0, color=(0, 0, 0)):
+    im = np.zeros((H, W, 4), dtype=np.uint8)
+    im[..., :3] = color
+    im[..., 3] = alpha
+    return im
+
+
+def bloque(im, rect, color, alpha=255):
+    """Pinta un rectángulo en px del LIENZO (1080 × 1920) sobre el cuadro chico."""
+    x0, y0, x1, y1 = (int(round(v * ESCALA)) for v in rect)
+    im[y0:y1, x0:x1, :3] = color
+    im[y0:y1, x0:x1, 3] = alpha
+
+
+def grafico(id="g01", zona="banda", desde=0.0, hasta=4.0, golpes=None, rasgos=None,
+            libre=None, panel=None):
+    return {"id": id, "zona": zona, "desde_s": desde, "hasta_s": hasta,
+            "golpes": golpes if golpes is not None else [{"t": 0.0}],
+            "rasgos": rasgos, "libre": libre, "panel": panel}
+
+
+def medir(im, g, cada=0.5):
+    return qa_graficos.medir_grafico(lambda t: im, g, ZONA, LIENZO, cada, ESCALA)
+
+
+def control(resultado, nombre):
+    for c in resultado["controles"]:
+        if c["nombre"] == nombre:
+            return c
+    raise AssertionError(f"no hay control {nombre!r}: {[c['nombre'] for c in resultado['controles']]}")
+
+
+class TestCara(unittest.TestCase):
+    """1. Un bloque sobre los rasgos falla; el mismo bloque debajo pasa."""
+
+    RASGOS = {"x0": 200, "y0": 400, "x1": 800, "y1": 900}
+
+    def test_bloque_sobre_los_rasgos_falla(self):
+        im = lienzo()
+        bloque(im, (100, 600, 900, 700), (255, 0, 0))     # 600 × 100 de 600 × 500 = 20 %
+        c = control(medir(im, grafico(rasgos=self.RASGOS, libre=LIBRE)), "cara")
+        self.assertFalse(c["ok"])
+        self.assertAlmostEqual(c["medido"]["max"], 0.20, delta=0.02)
+        self.assertIsInstance(c["medido"]["t"], float)    # el segundo donde peor tapa
+
+    def test_bloque_debajo_de_los_rasgos_pasa(self):
+        im = lienzo()
+        bloque(im, (100, 1000, 900, 1100), (255, 0, 0))   # los rasgos terminan en y 900
+        c = control(medir(im, grafico(rasgos=self.RASGOS, libre=LIBRE)), "cara")
+        self.assertTrue(c["ok"])
+        self.assertEqual(c["medido"]["max"], 0.0)
+
+
+class TestSinCara(unittest.TestCase):
+    """Con `rasgos` null (o zona pantalla) el control no existe."""
+
+    def test_no_se_mide(self):
+        r = medir(lienzo(alpha=255), grafico(zona="pantalla", rasgos=None, libre=LIBRE))
+        nombres = [c["nombre"] for c in r["controles"]]
+        self.assertNotIn("cara", nombres)
+        r2 = medir(lienzo(), grafico(rasgos=None, libre=LIBRE))
+        self.assertNotIn("cara", [c["nombre"] for c in r2["controles"]])
+
+
+class TestFondo(unittest.TestCase):
+    """2. Lienzo opaco entero pasa; lienzo transparente con dos figuras falla."""
+
+    def test_opaco_pasa(self):
+        im = lienzo(alpha=255, color=(20, 20, 20))
+        bloque(im, (300, 600, 800, 1000), (200, 40, 40))
+        c = control(medir(im, grafico(zona="pantalla", libre=LIBRE)), "fondo")
+        self.assertTrue(c["ok"])
+        self.assertAlmostEqual(c["medido"], 1.0, delta=0.01)
+
+    def test_transparente_con_figuras_falla(self):
+        im = lienzo(alpha=0)
+        bloque(im, (100, 200, 300, 400), (255, 0, 0))
+        bloque(im, (700, 1200, 900, 1400), (0, 255, 0))
+        c = control(medir(im, grafico(zona="pantalla", libre=LIBRE)), "fondo")
+        self.assertFalse(c["ok"])
+        self.assertLess(c["medido"], 0.10)
+
+
+class TestTamanoPantalla(unittest.TestCase):
+    """3. El contenido tiene que aprovechar la zona segura; el fondo no cuenta."""
+
+    def test_30_por_ciento_del_ancho_falla(self):
+        im = lienzo(alpha=255, color=(30, 30, 30))
+        bloque(im, (400, 600, 400 + 285, 1000), (240, 240, 240))    # 285/950 = 30 %
+        c = control(medir(im, grafico(zona="pantalla", libre=LIBRE)), "tamano")
+        self.assertFalse(c["ok"])
+        self.assertLess(c["medido"]["ancho"], 0.5)
+
+    def test_80_por_60_pasa(self):
+        im = lienzo(alpha=255, color=(30, 30, 30))
+        bloque(im, (160, 300, 160 + 760, 300 + 588), (240, 240, 240))   # 760/950, 588/980
+        c = control(medir(im, grafico(zona="pantalla", libre=LIBRE)), "tamano")
+        self.assertTrue(c["ok"])
+
+
+class TestTamanoBanda(unittest.TestCase):
+    """4. Cada rectángulo libre con algo dibujado adentro tiene que estar aprovechado."""
+
+    def test_60_por_60_pasa(self):
+        im = lienzo()
+        bloque(im, (200, 1080, 200 + 570, 1080 + 108), (255, 0, 0))     # 570/950, 108/180
+        self.assertTrue(control(medir(im, grafico(libre=LIBRE)), "tamano")["ok"])
+
+    def test_20_por_60_falla(self):
+        im = lienzo()
+        bloque(im, (200, 1080, 200 + 190, 1080 + 108), (255, 0, 0))     # 190/950 = 20 %
+        self.assertFalse(control(medir(im, grafico(libre=LIBRE)), "tamano")["ok"])
+
+    def test_nada_en_ningun_libre_falla(self):
+        c = control(medir(lienzo(), grafico(libre=LIBRE)), "tamano")
+        self.assertFalse(c["ok"])
+        self.assertIn("zona libre", c["detalle"])
+
+
+class TestZonaSegura(unittest.TestCase):
+    """5. 40 px afuera falla; 8 px (dentro de la tolerancia de 12) pasa."""
+
+    def test_40_px_afuera_falla(self):
+        im = lienzo()
+        bloque(im, (25, 1080, 600, 1188), (255, 0, 0))      # zona segura empieza en x 65
+        c = control(medir(im, grafico(libre=LIBRE)), "zona_segura")
+        self.assertFalse(c["ok"])
+        self.assertAlmostEqual(c["medido"], 40, delta=1)
+
+    def test_8_px_afuera_pasa(self):
+        im = lienzo()
+        bloque(im, (57, 1080, 600, 1188), (255, 0, 0))
+        self.assertTrue(control(medir(im, grafico(libre=LIBRE)), "zona_segura")["ok"])
+
+
+class TestPanel(unittest.TestCase):
+    """6. Con panel mandan el panel: su fondo y su tamaño."""
+
+    PANEL = {"x0": 100, "y0": 1000, "x1": 980, "y1": 1240}   # 880 × 240
+
+    def test_panel_lleno_y_contenido_grande_pasa(self):
+        im = lienzo()
+        bloque(im, (100, 1000, 980, 1240), (30, 30, 30))                    # fondo del panel
+        bloque(im, (140, 1040, 140 + 704, 1040 + 144), (240, 240, 240))     # 80 % × 60 %
+        r = medir(im, grafico(panel=self.PANEL))
+        self.assertTrue(control(r, "fondo_panel")["ok"])
+        self.assertTrue(control(r, "tamano")["ok"])
+        self.assertNotIn("zona_segura", [c["nombre"] for c in r["controles"]])
+
+    def test_panel_a_medias_y_contenido_chico_falla(self):
+        im = lienzo()
+        bloque(im, (100, 1000, 540, 1240), (30, 30, 30))                    # mitad del panel
+        bloque(im, (120, 1040, 120 + 352, 1040 + 144), (240, 240, 240))     # 40 % del ancho
+        r = medir(im, grafico(panel=self.PANEL))
+        self.assertFalse(control(r, "fondo_panel")["ok"])
+        self.assertFalse(control(r, "tamano")["ok"])
+
+
+class TestHumo(unittest.TestCase):
+    """7. Capa sintética con transparencia + `paquetes.json` chico, y un no-video."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = Path(tempfile.mkdtemp(prefix="qa-graficos ~ ñ "))
+        cls.capa = cls.dir / "capa ñ.webm"
+        # Caja de 460 × 200 a media escala = 920 × 400 px del lienzo, en y 1200-1598.
+        filtro = ("color=c=red:s=540x960:r=30:d=3,format=rgba,"
+                  "geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':"
+                  "a='if(between(X,40,499)*between(Y,600,799),255,0)',format=yuva420p")
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", filtro,
+             "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0", str(cls.capa)],
+            check=True, timeout=300,
+        )
+        cls.paquetes = cls.dir / "paquetes.json"
+        cls.paquetes.write_text(json.dumps({
+            "lienzo": LIENZO,
+            "zona_segura": {"x0": 65, "x1": 1015, "y0": 270, "y1": 1700},
+            "graficos": [{
+                "id": "g01", "zona": "banda", "desde_s": 0.0, "hasta_s": 3.0,
+                "golpes": [{"t": 0.5}], "rasgos": None,
+                "libre": [{"nombre": "abajo", "x0": 80, "y0": 1200, "x1": 998, "y1": 1598}],
+                "panel": None,
+            }],
+        }, ensure_ascii=False), encoding="utf-8")
+
+    def test_humo_de_punta_a_punta(self):
+        salida = self.dir / "qa-graficos.json"
+        r = subprocess.run(
+            [sys.executable, str(QA), str(self.capa), str(self.paquetes), str(salida),
+             "--cada", "1"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
+        )
+        self.assertIn(r.returncode, (0, 1), r.stdout + r.stderr)
+        j = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(j["capa"], str(self.capa))
+        self.assertEqual(len(j["graficos"]), 1)
+        self.assertEqual(j["graficos"][0]["id"], "g01")
+        self.assertEqual(j["ok"], r.returncode == 0)
+        self.assertEqual(j["ok"], all(c["ok"] for c in j["graficos"][0]["controles"]))
+        self.assertTrue(j["ok"], r.stdout + r.stderr)
+        self.assertIn("OK 1 gráficos", r.stdout)
+
+    def test_archivo_que_no_es_video(self):
+        falso = self.dir / "no-es-video.webm"
+        shutil.copyfile(self.paquetes, falso)
+        r = subprocess.run(
+            [sys.executable, str(QA), str(falso), str(self.paquetes),
+             str(self.dir / "x.json"), "--cada", "1"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300,
+        )
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("ERROR", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
