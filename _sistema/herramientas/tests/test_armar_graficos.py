@@ -293,5 +293,41 @@ class ArmarGraficos(unittest.TestCase):
         self.assertIsNone(self.grafico(self.leer(salida, "paquetes.json"), "g04")["panel"])
 
 
+    # 8 — la ventana de la cara (S-053) --------------------------------------
+    def test_8_cara_de_desde_a_hasta_sin_hasta(self):
+        """Una muestra justo en `hasta` ya es del momento siguiente (`Montaje` corta en <);
+        la que cae justo en `desde` sí entra."""
+        muestra = cara(340, 500, 400, 400, 600, 800)
+        muestras = [
+            {"t": 11.5, "cara": muestra},                             # = desde: entra
+            {"t": 12.0, "cara": muestra},
+            {"t": 18.0, "cara": cara(0, 0, 1080, 1920, 400, 1600)},   # = hasta: no entra
+        ]
+        r, salida = self.correr(vm([m1(), m2(), m3()]), rostro={"muestras": muestras})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        g = self.grafico(self.leer(salida, "paquetes.json"), "g03")
+        self.assertEqual(g["cara"], {"x0": 340, "y0": 500, "x1": 740, "y1": 900})
+        self.assertEqual(g["rasgos"], {"x0": 380, "y0": 552, "x1": 700, "y1": 824})
+
+    # 9 — el quinto argumento (S-053) ----------------------------------------
+    def test_9_el_quinto_argumento_es_la_carpeta_del_kit(self):
+        """Pasar la carpeta del estilo (que tiene `kit/base.css` adentro) lo dice."""
+        salida = self.tmp / "salida-estilo"
+        r, _ = self.correr(vm([m1(), m2(), m3()]), kit=self.estilo_g, salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertFalse(salida.exists())
+        self.assertIn(str(self.kit), r.stderr)
+        self.assertIn("carpeta del kit", r.stderr)
+
+    def test_10_el_uso_nombra_el_kit(self):
+        """El docstring y `--help` dicen que el quinto argumento es la carpeta del kit."""
+        import armar_graficos
+        self.assertIn("kit", armar_graficos.__doc__)
+        r = subprocess.run([sys.executable, str(ARMAR), "--help"], capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("carpeta del kit", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

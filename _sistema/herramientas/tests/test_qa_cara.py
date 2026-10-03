@@ -122,6 +122,26 @@ class TestRasgos(unittest.TestCase):
         self.assertFalse(qa_cara.pantalla_completa(cuadro(0, (0, 980, 1080, 1020, 255)), sin))
 
 
+class TestCuadrosRgb(unittest.TestCase):
+    """S-053: `cuadros_rgb` mide el cuadro que el video muestra en cada `t`, igual que
+    `rostro.cuadros` (video de 30 fps: negro, y blanco desde 1,1 s)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = Path(tempfile.mkdtemp(prefix="cuadros rgb ~ ñ "))
+        cls.video = cls.dir / "negro y blanco.mp4"
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+             "color=c=black:s=64x64:r=30:d=3,"
+             "drawbox=enable='gte(t,1.1)':x=0:y=0:w=64:h=64:color=white:t=fill",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", str(cls.video)], check=True)
+
+    def test_4_cada_0_5(self):
+        valores = [float(cuadro.mean()) > 128
+                   for cuadro in qa_cara.cuadros_rgb(self.video, 0.5, 8, 8)]
+        self.assertEqual(valores, [False, False, False, True, True, True])
+
+
 class TestHumo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -14,6 +14,9 @@ RAIZ = Path(__file__).resolve().parents[1]
 ICM = RAIZ.parents[1]
 ROSTRO = RAIZ / "rostro.py"
 YO = ICM / "marcas" / "servicios-digitales-pbt" / "yo.png"
+sys.path.insert(0, str(RAIZ))
+
+import rostro  # noqa: E402
 
 # Medido (2026-09-30) sobre yo.png escalada a 600 × 600: el punto entre los ojos queda a
 # 450,5 px del borde izquierdo de la imagen, o sea 690,5 px sobre el video si la imagen
@@ -190,6 +193,42 @@ class TestRostro(Base):
                             "--modelo", str(self.dir / "no-existe.onnx")],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         self.assertIn("opencv_zoo", r.stderr)
+
+
+class TestCuadros(unittest.TestCase):
+    """S-053: la muestra con `t = T` mide el cuadro que el video muestra en T (el último
+    cuyo tiempo es ≤ T), no el que FFmpeg elige por defecto al redondear.
+
+    Video sintético de 30 fps: negro, y blanco desde 1,1 s. Con `fps=1/<cada>` a secas la
+    muestra "1,0 s" ya salía blanca (el cuadro de ~0,23 s después).
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = Path(tempfile.mkdtemp(prefix="cuadros ~ ñ "))
+        cls.video = cls.dir / "negro y blanco.mp4"
+        ffmpeg(["-f", "lavfi", "-i",
+                "color=c=black:s=64x64:r=30:d=3,"
+                "drawbox=enable='gte(t,1.1)':x=0:y=0:w=64:h=64:color=white:t=fill",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", str(cls.video)])
+
+    def medir(self, cada, desde=None):
+        """Un booleano por muestra: True si el cuadro medido es blanco."""
+        return [float(cuadro.mean()) > 128
+                for cuadro in rostro.cuadros(self.video, desde, None, cada, 8, 8)]
+
+    def test_1_cada_0_5(self):
+        self.assertEqual(self.medir(0.5), [False, False, False, True, True, True])
+
+    def test_2_cada_0_25_y_1(self):
+        # 0, 0,25 … 1,0 negros; 1,25 … 2,75 blancos.
+        self.assertEqual(self.medir(0.25), [False] * 5 + [True] * 7)
+        self.assertEqual(self.medir(1), [False, False, True])
+
+    def test_3_desde_0_4(self):
+        # El tramo corre 0,4 s: 0,4 y 0,9 negros; 1,4 en adelante blancos.
+        self.assertEqual(self.medir(0.5, desde=0.4),
+                         [False, False, True, True, True, True])
 
 
 if __name__ == "__main__":

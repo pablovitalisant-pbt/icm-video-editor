@@ -40,9 +40,11 @@ def tamano_de(escala):
 
 
 def cuadros_rgb(video, cada, ancho, alto):
-    """Cuadros del video cada `cada` s, achicados a `ancho` x `alto`, de a uno (rgb24)."""
+    """Cuadros del video cada `cada` s, achicados a `ancho` x `alto`, de a uno (rgb24).
+    La muestra `i` es el cuadro que el video muestra en `i × cada` (mismo `round=up`
+    y `start_time=0` que `rostro.cuadros`: ver S-053)."""
     cmd = ["ffmpeg", "-v", "error", "-i", str(video),
-           "-vf", f"fps=1/{cada},scale={ancho}:{alto}",
+           "-vf", f"fps=1/{cada}:round=up:start_time=0,scale={ancho}:{alto}",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     tam = ancho * alto * 3
     with tempfile.TemporaryFile() as errores:

@@ -7,7 +7,9 @@ cara y qué zona queda libre) y arma el proyecto HyperFrames: `index.html`, `paq
 No diseña nada.
 
 Uso: python armar_graficos.py <visual-moments.json> <cortes.json> <rostro-persona.json>
-     <style-system.json> <carpeta del estilo de graficos> <carpeta de salida>
+     <style-system.json> <carpeta del kit del estilo de graficos> <carpeta de salida>
+El quinto argumento es el kit del estilo de graficos (estilos/graficos/<slug>/kit: ahi
+estan base.css y vendor/gsap.min.js), no la carpeta del estilo.
 Sale 1, sin escribir nada, si el plan no cierra (y los dice todos juntos).
 """
 
@@ -136,8 +138,10 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
                "fin": _num(p.get("montaje_fin", p["montaje_inicio"]) - desde)}
               for p in dichas]
 
+    # La ventana es [desde, hasta): una muestra justo en `hasta` ya es del momento
+    # siguiente (`Montaje` corta la persona en `t < hasta_s`, S-053).
     cajas = [mu["cara"] for mu in muestras
-             if mu.get("cara") and desde <= mu.get("t", -1) <= hasta]
+             if mu.get("cara") and desde <= mu.get("t", -1) < hasta]
     cara = _union(cajas) if cajas else None
     rasgos = _rasgos(cajas) if cajas else None
     zs = fmt.get("zona_segura") or {}
@@ -315,7 +319,8 @@ def main(argv=None):
     p.add_argument("cortes")
     p.add_argument("rostro")
     p.add_argument("estilo")
-    p.add_argument("kit")
+    p.add_argument("kit", help="carpeta del kit del estilo de gráficos "
+                               "(estilos/graficos/<slug>/kit), no la del estilo")
     p.add_argument("salida")
     args = p.parse_args(argv)
     try:
@@ -325,6 +330,11 @@ def main(argv=None):
         estilo = _leer(args.estilo, "el estilo")
         for falta in ("base.css", "vendor/gsap.min.js"):
             if not (Path(args.kit) / falta).is_file():
+                # Si pasaron la carpeta del estilo (con `kit/` adentro), decirlo.
+                if falta == "base.css" and (Path(args.kit) / "kit" / falta).is_file():
+                    raise ErrorGraficos(
+                        f"falta {Path(args.kit) / falta}: el quinto argumento es la carpeta "
+                        f"del kit ({Path(args.kit) / 'kit'})")
                 raise ErrorGraficos(f"falta {Path(args.kit) / falta}")
         res = armar(datos, cortes, rostro, estilo)
     except (ErrorGraficos, KeyError, TypeError, ValueError) as exc:

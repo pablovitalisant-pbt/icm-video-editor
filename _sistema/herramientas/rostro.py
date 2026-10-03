@@ -52,13 +52,18 @@ def visible(video):
 
 def cuadros(video, desde, hasta, cada, ancho, alto_escalado):
     """Cuadros del tramo, ya rotados y achicados, de a uno (nunca el video entero en RAM).
-    Una sola pasada de FFmpeg: `fps` elige cada cuánto y `scale` achica a `ancho` px."""
+    Una sola pasada de FFmpeg: `fps` elige cada cuánto y `scale` achica a `ancho` px.
+    La muestra `i` es el cuadro que el video muestra en `desde + i × cada`: `round=up`
+    toma el último cuadro con tiempo ≤ ese momento (con el redondeo por defecto, la
+    muestra de 1,0 s caía en el cuadro de ~0,23 s después) y `start_time=0` evita que
+    se pierda la primera muestra cuando el primer cuadro no cae justo en 0 (S-053)."""
     cmd = ["ffmpeg", "-v", "error"]
     if desde is not None:
         cmd += ["-ss", str(desde)]
     if hasta is not None:
         cmd += ["-to", str(hasta)]
-    cmd += ["-i", str(video), "-vf", f"fps=1/{cada},scale={ancho}:{alto_escalado}",
+    cmd += ["-i", str(video),
+            "-vf", f"fps=1/{cada}:round=up:start_time=0,scale={ancho}:{alto_escalado}",
             "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
     tam = ancho * alto_escalado * 3
     # El stderr de FFmpeg va a un archivo temporal: leerlo después de stdout se traba si
