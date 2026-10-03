@@ -1,0 +1,424 @@
+{
+ "video": "pbravo-cambio-paradigma-reel",
+ "fecha": "2026-09-30",
+ "etapa": "B04",
+ "fuentes": {
+  "unidades": "transcripcion/unidades-tramo.json",
+  "transcripcion": "transcripcion/raw-transcript.json",
+  "ubicacion_guion": "transcripcion/ubicacion-tramo.json",
+  "visual": "analisis/rostro.json y video.md (Visual B03)"
+ },
+ "tramo": {
+  "desde": 18.046,
+  "hasta": 131.778
+ },
+ "funciones": "las de EDITING_STYLE.md §3 del estilo; 'posibles': B05 decide cuáles se usan y en qué orden (A-015)",
+ "ideas": [
+  {
+   "id": "I1",
+   "idea": "Promesa del método: construir con IA sin saber programar, rápido y sin estancarse",
+   "unidades": [
+    1,
+    2,
+    3
+   ],
+   "desde": 18.046,
+   "hasta": 42.006
+  },
+  {
+   "id": "I2",
+   "idea": "Nombre del bloque: el cambio de paradigma",
+   "unidades": [
+    4
+   ],
+   "desde": 43.648,
+   "hasta": 44.849
+  },
+  {
+   "id": "I3",
+   "idea": "Objetivo del bloque: entender qué cambió con la IA y cuál es tu nuevo rol",
+   "unidades": [
+    5,
+    6
+   ],
+   "desde": 46.51,
+   "hasta": 54.716
+  },
+  {
+   "id": "I4",
+   "idea": "Antes: o aprendías a programar o dependías de un programador, con todo lo que eso costaba",
+   "unidades": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "desde": 55.577,
+   "hasta": 84.688
+  },
+  {
+   "id": "I5",
+   "idea": "Ahora: la IA puede hacer buena parte del trabajo técnico",
+   "unidades": [
+    13,
+    14
+   ],
+   "desde": 85.428,
+   "hasta": 97.027
+  },
+  {
+   "id": "I6",
+   "idea": "La IA no elimina la necesidad de dirección: la cambia (punto de partida del método)",
+   "unidades": [
+    15,
+    16,
+    17
+   ],
+   "desde": 97.467,
+   "hasta": 111.194
+  },
+  {
+   "id": "I7",
+   "idea": "No te vas a volver programador: vas a dirigir un equipo de IAs como uno de desarrolladores senior",
+   "unidades": [
+    18,
+    19,
+    20,
+    21
+   ],
+   "desde": 112.094,
+   "hasta": 131.778
+  }
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "texto": "te voy a mostrar cómo usar cualquier inteligencia artificial para que sin saber programar puedas construir lo que sea que estás deseando construir",
+   "desde": 18.046,
+   "hasta": 37.543,
+   "duracion_s": 19.497,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "PROMESA"
+   ],
+   "notas": "Candidata a gancho: promesa amplia. Larga (19,5 s, 23 palabras): para gancho hay que recortarla a la parte fuerte ('sin saber programar puedas construir lo que sea').",
+   "material_apoyo": null
+  },
+  {
+   "n": 2,
+   "texto": "rápido y sin retroceder",
+   "desde": 38.503,
+   "hasta": 40.385,
+   "duracion_s": 1.882,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "PROMESA"
+   ],
+   "notas": "Remate de la promesa.",
+   "material_apoyo": null
+  },
+  {
+   "n": 3,
+   "texto": "ni estancarte",
+   "desde": 41.126,
+   "hasta": 42.006,
+   "duracion_s": 0.88,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "PROMESA"
+   ],
+   "notas": "Remate de la promesa.",
+   "material_apoyo": null
+  },
+  {
+   "n": 4,
+   "texto": "el cambio de paradigma",
+   "desde": 43.648,
+   "hasta": 44.849,
+   "duracion_s": 1.201,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I2",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "Dice el nombre del bloque: título en pantalla (TarjetaTitulo o FraseClave fuerte).",
+   "material_apoyo": null
+  },
+  {
+   "n": 5,
+   "texto": "El objetivo aquí es que entiendas inmediatamente",
+   "desde": 46.51,
+   "hasta": 50.153,
+   "duracion_s": 3.643,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PROMESA"
+   ],
+   "notas": "Abre el loop del bloque.",
+   "material_apoyo": null
+  },
+  {
+   "n": 6,
+   "texto": "que cambió con la IA y cuál es tu nuevo rol",
+   "desde": 51.173,
+   "hasta": 54.716,
+   "duracion_s": 3.543,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PROMESA"
+   ],
+   "notas": "Abre el loop: 'qué cambió' y 'tu nuevo rol' se responden en I5-I7.",
+   "material_apoyo": null
+  },
+  {
+   "n": 7,
+   "texto": "porque ocurre que hasta hace muy poco",
+   "desde": 55.577,
+   "hasta": 58.139,
+   "duracion_s": 2.562,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "CONTEXTO"
+   ],
+   "notas": "Entrada al ANTES.",
+   "material_apoyo": "Slides PNG/2.png (ANTES)"
+  },
+  {
+   "n": 8,
+   "texto": "si tenías una idea para un software tenías básicamente dos alternativas",
+   "desde": 59.159,
+   "hasta": 63.983,
+   "duracion_s": 4.824,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "CONTEXTO",
+    "PROBLEMA"
+   ],
+   "notas": "Dos alternativas: se puede dibujar.",
+   "material_apoyo": "Slides PNG/2.png (ANTES)"
+  },
+  {
+   "n": 9,
+   "texto": "O aprendías a programar o buscabas a alguien que supiera programar.",
+   "desde": 65.515,
+   "hasta": 69.057,
+   "duracion_s": 3.542,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "CONTEXTO",
+    "CONTRASTE"
+   ],
+   "notas": "Las dos alternativas (aprender a programar / buscar programador): columna ANTES.",
+   "material_apoyo": "Slides PNG/2.png (ANTES)"
+  },
+  {
+   "n": 10,
+   "texto": "Y ese segundo camino normalmente significaba explicarle tu idea a un programador,",
+   "desde": 69.638,
+   "hasta": 75.662,
+   "duracion_s": 6.024,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "PROBLEMA"
+   ],
+   "notas": "Costo de depender de un programador: enumeración.",
+   "material_apoyo": null
+  },
+  {
+   "n": 11,
+   "texto": "esperar que entendiera lo que querías,",
+   "desde": 76.422,
+   "hasta": 78.204,
+   "duracion_s": 1.782,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "PROBLEMA",
+    "PASOS"
+   ],
+   "notas": "Enumeración (esperar...).",
+   "material_apoyo": null
+  },
+  {
+   "n": 12,
+   "texto": "esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas.",
+   "desde": 78.984,
+   "hasta": 84.688,
+   "duracion_s": 5.704,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "PROBLEMA",
+    "PASOS"
+   ],
+   "notas": "Enumeración (esperar, pagar, corregir): lista que se arma con la voz.",
+   "material_apoyo": null
+  },
+  {
+   "n": 13,
+   "texto": "Hoy tienes una posibilidad completamente diferente.",
+   "desde": 85.428,
+   "hasta": 88.771,
+   "duracion_s": 3.343,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "CONTRASTE",
+    "REVELACION"
+   ],
+   "notas": "Giro: 'Hoy'. Entrada al AHORA.",
+   "material_apoyo": "Slides PNG/2.png (AHORA)"
+  },
+  {
+   "n": 14,
+   "texto": "La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software.",
+   "desde": 89.903,
+   "hasta": 97.027,
+   "duracion_s": 7.124,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "La IA asume el trabajo técnico: columna AHORA.",
+   "material_apoyo": "Slides PNG/2.png (AHORA)"
+  },
+  {
+   "n": 15,
+   "texto": "Pero aquí hay algo muy importante.",
+   "desde": 97.467,
+   "hasta": 99.388,
+   "duracion_s": 1.921,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PROMESA"
+   ],
+   "notas": "Abre un loop corto: 'algo muy importante'.",
+   "material_apoyo": null
+  },
+  {
+   "n": 16,
+   "texto": "La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia.",
+   "desde": 100.368,
+   "hasta": 106.391,
+   "duracion_s": 6.023,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PAYOFF",
+    "REVELACION"
+   ],
+   "notas": "La frase clave del bloque: 'no elimina la necesidad de dirección / la cambia'.",
+   "material_apoyo": "Slides PNG/2.png (frase final de la lámina)"
+  },
+  {
+   "n": 17,
+   "texto": "Y ese es el punto de partida de mi método.",
+   "desde": 107.472,
+   "hasta": 111.194,
+   "duracion_s": 3.722,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO"
+   ],
+   "notas": "Une la idea con el método.",
+   "material_apoyo": null
+  },
+  {
+   "n": 18,
+   "texto": "Yo no pretendo que seas ni que te conviertas en programador.",
+   "desde": 112.094,
+   "hasta": 115.816,
+   "duracion_s": 3.722,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "Negación: no te vas a volver programador (Marca X).",
+   "material_apoyo": null
+  },
+  {
+   "n": 19,
+   "texto": "Yo no lo soy.",
+   "desde": 116.517,
+   "hasta": 117.097,
+   "duracion_s": 0.58,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "'Yo no lo soy': autoridad por identificación, corta.",
+   "material_apoyo": null
+  },
+  {
+   "n": 20,
+   "texto": "pero te voy a enseñar a dirigir un equipo de inteligencias artificiales que",
+   "desde": 118.11,
+   "hasta": 122.953,
+   "duracion_s": 4.843,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PROMESA",
+    "PAYOFF"
+   ],
+   "notas": "Lo que sí va a pasar: dirigir un equipo de IAs.",
+   "material_apoyo": "Slides PNG/2.png (AHORA: Director Técnico IA, Programador IA)"
+  },
+  {
+   "n": 21,
+   "texto": "van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior.",
+   "desde": 123.933,
+   "hasta": 131.778,
+   "duracion_s": 7.845,
+   "clip": "raw.mp4",
+   "visual": "Pablo a cámara, plano medio corto, biblioteca detrás (único plano del raw)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": "Cierra con la comparación 'como un equipo de desarrolladores senior'.",
+   "material_apoyo": "Slides PNG/2.png (AHORA)"
+  }
+ ],
+ "faltan": [
+  "CTA: el tramo no tiene ninguna frase de llamado a la acción (B05 decide si va un CTA solo visual o ninguno; no se inventan frases, v2 paso 33)",
+  "PRUEBA: no hay cifras ni datos de autoridad en el tramo"
+ ]
+}

@@ -1,0 +1,81 @@
+<template id="g06-esperar-pagar-corregir-template">
+  <div id="root" data-composition-id="g06-esperar-pagar-corregir" data-width="1080" data-height="1920" data-duration="5.99">
+    <!-- g06-esperar-pagar-corregir: Depender de otro cuesta tiempo, dinero y correcciones | forma: proceso -->
+    <div id="g06-esperar-pagar-corregir-panel"></div>
+
+    <div id="g06-esperar-pagar-corregir-g1" class="g06-fila">
+      <svg class="g06-dibujo" width="200" height="200" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="var(--color-acento-2)" stroke="var(--color-borde)" stroke-width="7" />
+        <path d="M50 50 L50 24 M50 50 L70 60" fill="none" stroke="var(--color-fondo)" stroke-width="8" stroke-linecap="round" />
+      </svg>
+      <div class="g06-textos">
+        <div class="g06-linea">ESPERAR</div>
+        <div id="g06-esperar-pagar-corregir-g2" class="g06-linea">QUE TENGA TIEMPO</div>
+      </div>
+    </div>
+
+    <div id="g06-esperar-pagar-corregir-g3" class="g06-fila g06-f2">
+      <svg class="g06-dibujo" width="200" height="200" viewBox="0 0 100 100">
+        <rect x="6" y="26" width="88" height="48" rx="10" fill="var(--color-fondo-sol)" stroke="var(--color-borde)" stroke-width="7" />
+        <circle cx="50" cy="50" r="14" fill="var(--color-fondo)" stroke="var(--color-borde)" stroke-width="7" />
+      </svg>
+      <div class="g06-textos"><div class="g06-linea">PAGARLE</div></div>
+    </div>
+
+    <div id="g06-esperar-pagar-corregir-g4" class="g06-fila g06-f3">
+      <svg class="g06-dibujo" width="200" height="200" viewBox="0 0 100 100">
+        <path d="M30 96 L16 68 L64 20 L84 40 L36 88 Z" fill="var(--color-acento-3)" stroke="var(--color-borde)" stroke-width="7" stroke-linejoin="round" />
+        <path d="M16 68 L36 88" fill="none" stroke="var(--color-borde)" stroke-width="7" />
+        <path d="M58 26 L78 46" fill="none" stroke="var(--color-borde)" stroke-width="7" />
+      </svg>
+      <div class="g06-textos"><div class="g06-linea">CORREGIR</div></div>
+    </div>
+
+    <style>
+      [data-composition-id="g06-esperar-pagar-corregir"] #g06-esperar-pagar-corregir-panel {
+        position: absolute; left: 0; top: 270px; width: 1080px; height: 690px;
+        background: var(--color-fondo-lavanda);
+      }
+      [data-composition-id="g06-esperar-pagar-corregir"] .g06-fila {
+        position: absolute; left: 65px; top: 275px; width: 950px; height: 215px;
+        display: flex; flex-direction: row; align-items: center; gap: 35px;
+        padding-left: 30px; box-sizing: border-box;
+        background: var(--color-fondo); border: var(--borde-base) solid var(--color-borde);
+        border-radius: var(--radio-tarjeta);
+      }
+      [data-composition-id="g06-esperar-pagar-corregir"] .g06-f2 { top: 502px; }
+      [data-composition-id="g06-esperar-pagar-corregir"] .g06-f3 { top: 729px; }
+      [data-composition-id="g06-esperar-pagar-corregir"] .g06-dibujo { display: block; }
+      [data-composition-id="g06-esperar-pagar-corregir"] .g06-textos {
+        display: flex; flex-direction: column; gap: 4px;
+      }
+      [data-composition-id="g06-esperar-pagar-corregir"] .g06-linea {
+        font-family: var(--fuente-texto); font-weight: 700; font-size: 56px; line-height: 1;
+        letter-spacing: 0; text-transform: uppercase; white-space: nowrap; color: var(--color-tinta);
+      }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 5.99;
+
+        tl.fromTo("#g06-esperar-pagar-corregir-g1", { opacity: 0, x: -80 },
+          { opacity: 1, x: 0, duration: 0.30, ease: "back.out(1.8)" }, 0.004);
+        tl.fromTo("#g06-esperar-pagar-corregir-g2", { opacity: 0, x: -40 },
+          { opacity: 1, x: 0, duration: 0.24, ease: "back.out(2)" }, 0.645);
+        tl.fromTo("#g06-esperar-pagar-corregir-g3", { opacity: 0, x: -80 },
+          { opacity: 1, x: 0, duration: 0.30, ease: "back.out(1.8)" }, 2.206);
+        tl.fromTo("#g06-esperar-pagar-corregir-g4", { opacity: 0, x: -80 },
+          { opacity: 1, x: 0, duration: 0.30, ease: "back.out(1.8)" }, 4.827);
+
+        tl.to("#g06-esperar-pagar-corregir-g1, #g06-esperar-pagar-corregir-g3, #g06-esperar-pagar-corregir-g4",
+          { opacity: 0, x: 70, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g06-esperar-pagar-corregir"] = tl;
+      })();
+    </script>
+  </div>
+</template>

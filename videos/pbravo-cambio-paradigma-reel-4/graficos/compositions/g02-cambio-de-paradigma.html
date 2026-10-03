@@ -1,0 +1,136 @@
+<template id="g02-cambio-de-paradigma-template">
+  <div id="root" data-composition-id="g02-cambio-de-paradigma" data-width="1080" data-height="1920" data-duration="1.282">
+    <!-- g02-cambio-de-paradigma: El bloque tiene nombre: el cambio de paradigma | forma: transformacion -->
+    <div id="g02-cambio-de-paradigma-fondo"></div>
+
+    <div id="g02-cambio-de-paradigma-g1" class="g02-tarjeta">
+      <div class="g02-titulo k-titulo">EL CAMBIO<br />DE PARADIGMA</div>
+    </div>
+
+    <div id="g02-cambio-de-paradigma-tu" class="g02-item">
+      <svg class="g02-dibujo" width="220" height="220" viewBox="0 0 100 100">
+        <circle cx="50" cy="26" r="20" fill="var(--color-acento-3)" stroke="var(--color-borde)" stroke-width="7" />
+        <path d="M18 96 L18 66 Q18 52 32 52 L68 52 Q82 52 82 66 L82 96 Z" fill="var(--color-acento-3)" stroke="var(--color-borde)" stroke-width="7" stroke-linejoin="round" />
+      </svg>
+      <div class="g02-rotulo">TÚ</div>
+    </div>
+
+    <div id="g02-cambio-de-paradigma-medio" class="g02-item">
+      <div id="g02-cambio-de-paradigma-antes" class="g02-capa" data-layout-allow-overlap>
+        <svg class="g02-dibujo" width="220" height="220" viewBox="0 0 100 100">
+          <circle cx="36" cy="22" r="17" fill="var(--color-acento-3)" stroke="var(--color-borde)" stroke-width="7" />
+          <path d="M10 92 L10 62 Q10 46 26 46 L46 46 Q60 46 62 60 L62 92 Z" fill="var(--color-acento-3)" stroke="var(--color-borde)" stroke-width="7" stroke-linejoin="round" />
+          <path d="M52 92 L52 68 L94 68 L94 92 Z" fill="var(--color-acento-2)" stroke="var(--color-borde)" stroke-width="7" stroke-linejoin="round" />
+        </svg>
+        <div class="g02-rotulo">PROGRAMADOR</div>
+      </div>
+      <div id="g02-cambio-de-paradigma-g2" class="g02-capa" data-layout-allow-overlap>
+        <svg class="g02-dibujo" width="220" height="220" viewBox="0 0 100 100">
+          <rect x="16" y="20" width="68" height="62" rx="14" fill="var(--color-fondo-menta)" stroke="var(--color-borde)" stroke-width="7" />
+          <rect x="32" y="38" width="14" height="14" rx="4" fill="var(--color-tinta)" />
+          <rect x="54" y="38" width="14" height="14" rx="4" fill="var(--color-tinta)" />
+          <path d="M36 64 L64 64" fill="none" stroke="var(--color-tinta)" stroke-width="7" stroke-linecap="round" />
+          <path d="M50 20 L50 6" fill="none" stroke="var(--color-borde)" stroke-width="7" stroke-linecap="round" />
+          <circle cx="50" cy="4" r="6" fill="var(--color-acento-1)" />
+        </svg>
+        <div class="g02-rotulo">IA</div>
+      </div>
+      <svg class="g02-rayos" viewBox="0 0 100 100">
+        <path id="g02-cambio-de-paradigma-rayo" d="M12 50 L30 50 M70 50 L88 50 M50 10 L50 26 M50 74 L50 90 M24 24 L36 36 M64 64 L76 76 M76 24 L64 36 M36 64 L24 76" fill="none" stroke="var(--color-fondo-sol)" stroke-width="8" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div id="g02-cambio-de-paradigma-software" class="g02-item">
+      <svg class="g02-dibujo" width="220" height="220" viewBox="0 0 100 100">
+        <rect x="10" y="16" width="80" height="72" rx="10" fill="var(--color-acento-2)" stroke="var(--color-borde)" stroke-width="7" />
+        <path d="M10 36 L90 36" fill="none" stroke="var(--color-borde)" stroke-width="7" />
+        <rect x="22" y="46" width="40" height="9" rx="4.5" fill="var(--color-fondo)" />
+        <rect x="22" y="62" width="56" height="9" rx="4.5" fill="var(--color-fondo)" />
+      </svg>
+      <div class="g02-rotulo">SOFTWARE</div>
+    </div>
+
+    <svg id="g02-cambio-de-paradigma-flecha-a" class="g02-flecha" viewBox="0 0 100 40">
+      <path d="M4 20 L76 20" fill="none" stroke="var(--color-borde)" stroke-width="12" stroke-linecap="round" />
+      <path d="M62 6 L92 20 L62 34 Z" fill="var(--color-borde)" />
+    </svg>
+    <svg id="g02-cambio-de-paradigma-flecha-b" class="g02-flecha" viewBox="0 0 100 40">
+      <path d="M4 20 L76 20" fill="none" stroke="var(--color-borde)" stroke-width="12" stroke-linecap="round" />
+      <path d="M62 6 L92 20 L62 34 Z" fill="var(--color-borde)" />
+    </svg>
+
+    <style>
+      [data-composition-id="g02-cambio-de-paradigma"] #g02-cambio-de-paradigma-fondo {
+        position: absolute; inset: 0; background: var(--color-fondo-cielo);
+      }
+      [data-composition-id="g02-cambio-de-paradigma"] .g02-tarjeta {
+        position: absolute; left: 65px; top: 320px; width: 830px; height: 200px;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--color-fondo); border: var(--borde-grueso) solid var(--color-borde);
+        border-radius: var(--radio-bloque); box-sizing: border-box;
+      }
+      [data-composition-id="g02-cambio-de-paradigma"] .g02-titulo {
+        font-size: 96px; line-height: 0.82; text-align: center; white-space: nowrap;
+      }
+      [data-composition-id="g02-cambio-de-paradigma"] .g02-item {
+        position: absolute; top: 700px; width: 250px; height: 280px;
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+      }
+      [data-composition-id="g02-cambio-de-paradigma"] #g02-cambio-de-paradigma-tu { left: 65px; }
+      [data-composition-id="g02-cambio-de-paradigma"] #g02-cambio-de-paradigma-medio { left: 415px; }
+      [data-composition-id="g02-cambio-de-paradigma"] #g02-cambio-de-paradigma-software { left: 765px; }
+      [data-composition-id="g02-cambio-de-paradigma"] .g02-capa {
+        position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+      }
+      [data-composition-id="g02-cambio-de-paradigma"] .g02-dibujo { display: block; }
+      [data-composition-id="g02-cambio-de-paradigma"] .g02-rotulo {
+        font-family: var(--fuente-texto); font-weight: 700; font-size: 44px; line-height: 1;
+        letter-spacing: 0.032em; text-transform: uppercase; color: var(--color-tinta);
+      }
+      [data-composition-id="g02-cambio-de-paradigma"] .g02-rayos {
+        position: absolute; left: -60px; top: -30px; width: 370px; height: 370px;
+      }
+      [data-composition-id="g02-cambio-de-paradigma"] .g02-flecha {
+        position: absolute; top: 790px; width: 90px; height: 36px;
+      }
+      [data-composition-id="g02-cambio-de-paradigma"] #g02-cambio-de-paradigma-flecha-a { left: 322px; }
+      [data-composition-id="g02-cambio-de-paradigma"] #g02-cambio-de-paradigma-flecha-b { left: 672px; }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 1.282;
+
+        tl.fromTo("#g02-cambio-de-paradigma-g1", { opacity: 0, y: -60, scale: 0.9, rotation: -8 },
+          { opacity: 1, y: 0, scale: 1, rotation: -2, duration: 0.30, ease: "back.out(2.2)" }, 0);
+
+        tl.fromTo("#g02-cambio-de-paradigma-tu", { opacity: 0, x: -70 },
+          { opacity: 1, x: 0, duration: 0.26, ease: "back.out(2)" }, 0.04);
+        tl.fromTo("#g02-cambio-de-paradigma-antes", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2.5)" }, 0.08);
+        tl.fromTo("#g02-cambio-de-paradigma-software", { opacity: 0, x: 70 },
+          { opacity: 1, x: 0, duration: 0.26, ease: "back.out(2)" }, 0.12);
+
+        tl.fromTo(".g02-flecha", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" },
+          { opacity: 1, scaleX: 1, duration: 0.22, ease: "power2.out", stagger: 0.06 }, 0.16);
+
+        tl.to("#g02-cambio-de-paradigma-antes", { opacity: 0, scale: 0.45, rotation: 22, duration: 0.18, ease: "power2.in" }, 0.561);
+        tl.fromTo(".g02-rayos", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out" }, 0.60);
+        tl.to(".g02-rayos", { opacity: 0, duration: 0.18, ease: "power2.in" }, 0.76);
+        tl.fromTo("#g02-cambio-de-paradigma-g2", { opacity: 0, scale: 0.5, rotation: -14, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, rotation: 0, duration: 0.22, ease: "back.out(3)" }, 0.62);
+
+        tl.to("#g02-cambio-de-paradigma-tu, #g02-cambio-de-paradigma-medio, #g02-cambio-de-paradigma-software, .g02-flecha, #g02-cambio-de-paradigma-fondo",
+          { opacity: 0, y: 60, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+        tl.to("#g02-cambio-de-paradigma-g1", { opacity: 0, y: -60, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g02-cambio-de-paradigma"] = tl;
+      })();
+    </script>
+  </div>
+</template>

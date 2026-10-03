@@ -1,0 +1,47 @@
+<template id="g12-cta-sitio-template">
+  <div id="root" data-composition-id="g12-cta-sitio" data-width="1080" data-height="1920" data-duration="3.844">
+    <!-- g12-cta-sitio: El sitio de Servicios Digitales PBT | forma: cierre -->
+    <div id="g12-cta-sitio-g2" class="g12-logo">
+      <img class="g12-imagen" src="assets/logo-pbt.png" alt="Servicios Digitales PBT" />
+    </div>
+
+    <div id="g12-cta-sitio-g1" class="g12-sitio">SERVICIOSDIGITALESPBT.SITE</div>
+
+    <style>
+      [data-composition-id="g12-cta-sitio"] .g12-logo {
+        position: absolute; left: 365px; top: 1055px; width: 350px; height: 100px;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--color-fondo); border: var(--borde-base) solid var(--color-borde);
+        border-radius: var(--radio-icono); box-sizing: border-box;
+      }
+      [data-composition-id="g12-cta-sitio"] .g12-imagen { display: block; height: 74px; width: auto; }
+      [data-composition-id="g12-cta-sitio"] .g12-sitio {
+        position: absolute; left: 65px; top: 1163px; width: 950px; height: 80px;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--color-fondo); border: var(--borde-base) solid var(--color-borde);
+        border-radius: var(--radio-pildora); box-sizing: border-box;
+        font-family: var(--fuente-texto); font-weight: 700; font-size: 56px; line-height: 1;
+        letter-spacing: 0; text-transform: uppercase; white-space: nowrap; color: var(--color-tinta);
+      }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 3.844;
+
+        tl.fromTo("#g12-cta-sitio-g1", { opacity: 0, y: 70, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 0);
+        tl.fromTo("#g12-cta-sitio-g2", { opacity: 0, y: -80, scale: 0.8, rotation: -8 },
+          { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.30, ease: "back.out(2.6)" }, 1.901);
+
+        tl.to("#g12-cta-sitio-g1, #g12-cta-sitio-g2",
+          { opacity: 0, y: 50, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g12-cta-sitio"] = tl;
+      })();
+    </script>
+  </div>
+</template>

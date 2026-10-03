@@ -10,7 +10,7 @@ Un gráfico pasa si cumple TODO:
 4. Look: colores, tipografías, formas y movimiento son los del `DESIGN.md` del estilo, sin nada inventado afuera de él.
 5. Legible en un teléfono: ningún texto por debajo del tamaño mínimo del `DESIGN.md`; contraste alto contra lo que tiene detrás (si va sobre el video, lleva fondo propio, borde o sombra); nada cortado ni fuera de la zona segura.
 6. La cara: no tapa ojos ni boca de la persona (zona `rasgos` del paquete), salvo que la zona sea `pantalla`.
-7. Ritmo: cada golpe aparece cuando se dice su palabra; el gráfico se arma por partes y ninguna parte queda quieta más de lo que dura su frase; sale limpio antes de que termine su ventana.
+7. Ritmo: cada golpe aparece cuando se dice su palabra; el gráfico se arma por partes y ninguna parte queda quieta más de lo que dura su frase; lo último que aparece queda a la vista al menos medio segundo antes de que el gráfico empiece a salir; sale limpio antes de que termine su ventana.
 8. Movimiento con intención: lo que entra lo hace desde un lugar que tiene sentido (una flecha se dibuja en su dirección, un número cuenta, una lista se apila); nada parpadea ni se mueve porque sí.
 9. Terminación: alineaciones exactas, márgenes parejos, sin elementos que se pisan, sin texto que toca un borde, sin un renglón que pisa al de arriba.
 10. Variedad: no repite la composición del gráfico anterior del mismo video.

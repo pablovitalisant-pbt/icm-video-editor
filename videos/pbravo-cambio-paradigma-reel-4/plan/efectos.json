@@ -1,0 +1,96 @@
+{
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 0.098
+    },
+    {
+      "tipo": "click",
+      "t": 2.039
+    },
+    {
+      "tipo": "drop",
+      "t": 4.641
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 6.558
+    },
+    {
+      "tipo": "ping",
+      "t": 7.119
+    },
+    {
+      "tipo": "whoosh",
+      "t": 7.84
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 14.515
+    },
+    {
+      "tipo": "click",
+      "t": 16.156
+    },
+    {
+      "tipo": "whoosh",
+      "t": 18.34
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 24.604
+    },
+    {
+      "tipo": "ping",
+      "t": 29.427
+    },
+    {
+      "tipo": "whoosh",
+      "t": 30.59
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 34.603
+    },
+    {
+      "tipo": "ping",
+      "t": 36.384
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 42.184
+    },
+    {
+      "tipo": "ping",
+      "t": 44.946
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 46.87
+    },
+    {
+      "tipo": "ping",
+      "t": 48.491
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 52.153
+    },
+    {
+      "tipo": "whoosh",
+      "t": 55.7
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 56.056
+    },
+    {
+      "tipo": "ping",
+      "t": 57.957
+    },
+    {
+      "tipo": "cierre",
+      "t": 59.258
+    }
+  ]
+}

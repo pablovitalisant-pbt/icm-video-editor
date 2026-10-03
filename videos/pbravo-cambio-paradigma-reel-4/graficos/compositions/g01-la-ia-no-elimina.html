@@ -1,0 +1,71 @@
+<template id="g01-la-ia-no-elimina-template">
+  <div id="root" data-composition-id="g01-la-ia-no-elimina" data-width="1080" data-height="1920" data-duration="5.852">
+    <!-- g01-la-ia-no-elimina: La IA no saca la dirección de la escena: le cambia el papel | forma: frase -->
+    <div id="g01-la-ia-no-elimina-g1" class="g01-bloque" data-layout-allow-overlap><span>LA IA</span></div>
+
+    <div id="g01-la-ia-no-elimina-g2" class="g01-bloque" data-layout-allow-overlap>
+      <span>NO ELIMINA</span>
+      <svg class="g01-tacho" viewBox="0 0 410 94" preserveAspectRatio="none">
+        <path id="g01-la-ia-no-elimina-tacho" d="M16 60 L398 34" fill="none" stroke="var(--color-acento-1)" stroke-width="14" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div id="g01-la-ia-no-elimina-g3" class="g01-bloque" data-layout-allow-overlap><span>LA NECESIDAD DE DIRECCIÓN</span></div>
+
+    <div id="g01-la-ia-no-elimina-g4" class="g01-bloque g01-acento" data-layout-allow-overlap>
+      <span>LA</span>
+      <span>CAMBIA</span>
+    </div>
+
+    <style>
+      [data-composition-id="g01-la-ia-no-elimina"] .g01-bloque {
+        position: absolute; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 4px;
+        background: var(--color-fondo); color: var(--color-tinta);
+        border: var(--borde-base) solid var(--color-borde);
+        border-radius: var(--radio-tarjeta);
+        font-family: var(--fuente-texto); font-weight: 700; font-size: 56px;
+        line-height: 1; text-transform: uppercase; letter-spacing: 0;
+        box-sizing: border-box; white-space: nowrap;
+      }
+      [data-composition-id="g01-la-ia-no-elimina"] .g01-acento { background: var(--color-acento-1); }
+      [data-composition-id="g01-la-ia-no-elimina"] #g01-la-ia-no-elimina-g1 { left: 65px; top: 1052px; width: 210px; height: 94px; }
+      [data-composition-id="g01-la-ia-no-elimina"] #g01-la-ia-no-elimina-g2 { left: 285px; top: 1044px; width: 410px; height: 94px; }
+      [data-composition-id="g01-la-ia-no-elimina"] #g01-la-ia-no-elimina-g3 { left: 65px; top: 1146px; width: 940px; height: 94px; }
+      [data-composition-id="g01-la-ia-no-elimina"] #g01-la-ia-no-elimina-g4 { left: 715px; top: 990px; width: 290px; height: 146px; }
+      [data-composition-id="g01-la-ia-no-elimina"] .g01-tacho {
+        position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 5.852;
+
+        function pegar(id, giro, t) {
+          tl.fromTo(id, { opacity: 0, scale: 0.8, rotation: giro - 12, y: 60 },
+            { opacity: 1, scale: 1, rotation: giro, y: 0, duration: 0.30, ease: "back.out(2.2)" }, t);
+        }
+
+        pegar("#g01-la-ia-no-elimina-g1", -5, 0);
+        pegar("#g01-la-ia-no-elimina-g2", 4, 1.941);
+        pegar("#g01-la-ia-no-elimina-g3", -1.5, 2.822);
+        pegar("#g01-la-ia-no-elimina-g4", 6, 5.523);
+
+        var tacho = document.getElementById("g01-la-ia-no-elimina-tacho");
+        var largo = tacho.getTotalLength();
+        tl.fromTo(tacho, { opacity: 0, strokeDasharray: largo, strokeDashoffset: largo },
+          { opacity: 1, strokeDashoffset: 0, duration: 0.40, ease: "power2.inOut" }, 2.121);
+
+        tl.to("#g01-la-ia-no-elimina-g1, #g01-la-ia-no-elimina-g2, #g01-la-ia-no-elimina-g3",
+          { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+        tl.to("#g01-la-ia-no-elimina-g4", { opacity: 0, y: 60, duration: 0.15, ease: "power2.in" }, 5.702);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g01-la-ia-no-elimina"] = tl;
+      })();
+    </script>
+  </div>
+</template>

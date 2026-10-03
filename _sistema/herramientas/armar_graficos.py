@@ -140,12 +140,6 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
                        f"después de que empieza la ventana (máximo {MAX_PRIMER_GOLPE_S:g} s): "
                        "empezar la ventana en la palabra de ese golpe o agregar un golpe "
                        "al inicio")
-    if golpes and dur - golpes[-1]["t"] < MIN_ULTIMO_GOLPE_S - 1e-6:
-        errores.append(f"momento {n} ({gid}): el último golpe llega "
-                       f"{_num(dur - golpes[-1]['t']):g} s antes de que termine la ventana "
-                       f"(mínimo {MIN_ULTIMO_GOLPE_S:g} s): lo que aparece no alcanza a "
-                       "leerse; alargar la ventana (el 'hasta' del momento o del gráfico) "
-                       "o anclar el golpe a una palabra anterior")
 
     dichas = sorted((p for p in palabras if desde <= p.get("montaje_inicio", -1e9) <= hasta),
                     key=lambda p: p["montaje_inicio"])
@@ -185,6 +179,34 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
             "cara": cara, "rasgos": rasgos, "libre": libre, "panel": panel}
 
 
+def _mensaje_ultimo_golpe(g, con_panel, graficos, duracion):
+    """El problema del último golpe tarde (S-055) con lo que hace falta para corregirlo
+    (S-056): la palabra, el segundo, el fin de la ventana y hasta dónde puede llegar el
+    'hasta'. `None` si el golpe alcanza a leerse."""
+    if not g["golpes"]:
+        return None
+    ultimo = g["golpes"][-1]
+    falta = _num(g["duracion_s"] - ultimo["t"])
+    if falta >= MIN_ULTIMO_GOLPE_S - 1e-6:
+        return None
+    palabra = f'"{ultimo["palabra"]}", ' if ultimo.get("palabra") else ""
+    t = _num(g["desde_s"] + ultimo["t"])
+    texto = (f'momento {g["momento"]} ({g["id"]}): el último golpe ({palabra}{t:.2f} s) '
+             f'queda a {falta:.2f} s del fin de la ventana ({g["hasta_s"]:.2f} s; '
+             f'mínimo {MIN_ULTIMO_GOLPE_S:g} s): no alcanza a leerse.')
+    if con_panel:
+        return texto + (" Con panel la ventana es la del momento: correr el fin del momento "
+                        "(y el inicio del siguiente) o anclar el golpe a una palabra anterior")
+    siguiente = min((x["desde_s"] for x in graficos if x["desde_s"] >= g["hasta_s"] - 1e-9),
+                    default=None)
+    if siguiente is None:
+        return texto + (f" Alargar el 'hasta' del gráfico (el video termina en "
+                        f"{duracion:.2f} s) o anclar el golpe a una palabra anterior")
+    return texto + (f" El gráfico siguiente empieza en {siguiente:.2f} s: el 'hasta' de este "
+                    f"puede llegar a {siguiente - 0.3:.2f} s; si con eso no alcanza, anclar "
+                    "el golpe a una palabra anterior")
+
+
 def armar(datos, cortes, rostro, estilo):
     errores = []
     formato = datos.get("formato")
@@ -198,7 +220,7 @@ def armar(datos, cortes, rostro, estilo):
     res = Resolutor(palabras, float(datos.get("adelanto", ADELANTO_S)))
     desde_m, hasta_m = _tiempos_momentos(res, momentos, duracion)
 
-    vistos, graficos = set(), []
+    vistos, graficos, ultimos = set(), [], []
     for i, m in enumerate(momentos):
         g = m.get("grafico")
         if not g:
@@ -214,12 +236,19 @@ def armar(datos, cortes, rostro, estilo):
             errores.append(f"gráfico {grafico['id']}: pasa el final del video "
                            f"({grafico['hasta_s']:g} > {duracion:g})")
         graficos.append(grafico)
+        ultimos.append((grafico, bool(m.get("paneles"))))
 
     graficos.sort(key=lambda g: g["desde_s"])
     for a, b in zip(graficos, graficos[1:]):
         if b["desde_s"] < a["hasta_s"]:
             errores.append(f"gráfico {b['id']}: se pisa con el {a['id']} "
                            f"({b['desde_s']:g} < {a['hasta_s']:g})")
+    # El mensaje del último golpe necesita los gráficos resueltos y ordenados (para saber
+    # cuál viene después), así que va acá y no en `_un_grafico` (S-056).
+    for grafico, panel in ultimos:
+        mensaje = _mensaje_ultimo_golpe(grafico, panel, graficos, duracion)
+        if mensaje:
+            errores.append(mensaje)
     errores += res.errores
     if errores:
         raise ErrorGraficos("\n".join(errores))

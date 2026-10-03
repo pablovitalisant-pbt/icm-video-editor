@@ -385,9 +385,9 @@ class ArmarGraficos(unittest.TestCase):
             {"en": 11.5, "que": "aparece"}, {"en": 17.6, "que": "cierre"}])),
             m2(), m3()]), salida=salida)
         self.assertEqual(r2.returncode, 1, r2.stdout)
-        self.assertIn("momento 1 (g03): el último golpe llega 0.4 s antes de que termine "
-                      "la ventana (mínimo 1 s)", r2.stderr)
-        self.assertIn("alargar la ventana", r2.stderr)
+        self.assertIn("momento 1 (g03): el último golpe (17.60 s) queda a 0.40 s del fin "
+                      "de la ventana (18.00 s; mínimo 1 s)", r2.stderr)
+        self.assertIn("El gráfico siguiente empieza en 18.00 s", r2.stderr)
         self.assertFalse(salida.exists())
 
         r3, _ = self.correr(vm([m1(grafico=g_03(golpes=[
@@ -402,8 +402,71 @@ class ArmarGraficos(unittest.TestCase):
         r, _ = self.correr(vm([m1(grafico=g_03(golpes=[{"en": 11.5, "que": "aparece"}]),
                                    hasta=12.4), m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
-        self.assertIn("momento 1 (g03): el último golpe llega 0.9 s antes de que termine "
-                      "la ventana (mínimo 1 s)", r.stderr)
+        self.assertIn("momento 1 (g03): el último golpe (11.50 s) queda a 0.90 s del fin "
+                      "de la ventana (12.40 s; mínimo 1 s)", r.stderr)
+        self.assertFalse(salida.exists())
+
+    # 15 — el mensaje del último golpe dice todo lo que hace falta (S-056) ----
+    def test_15_dice_la_palabra_los_segundos_y_el_grafico_siguiente(self):
+        """Con un gráfico después: palabra del ancla, segundo del golpe, fin de la ventana,
+        inicio del siguiente y hasta dónde puede llegar su 'hasta' (inicio − 0,3)."""
+        salida = self.tmp / "salida-s056-con-siguiente"
+        r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
+            {"en": 11.5, "que": "aparece"},
+            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre"}])),
+            m2(), m3()]), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn(
+            'momento 1 (g03): el último golpe ("fin", 17.00 s) queda a 0.60 s del fin de '
+            "la ventana (17.60 s; mínimo 1 s): no alcanza a leerse. El gráfico siguiente "
+            "empieza en 18.00 s: el 'hasta' de este puede llegar a 17.70 s; si con eso no "
+            "alcanza, anclar el golpe a una palabra anterior", r.stderr)
+        self.assertFalse(salida.exists())
+
+    def test_16_el_ultimo_grafico_del_video_dice_donde_termina(self):
+        """Sin gráfico después: el fin del video, no un 'siguiente'."""
+        sin = m2()
+        del sin["grafico"]                    # g03 queda como el último del video
+        salida = self.tmp / "salida-s056-ultimo"
+        r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
+            {"en": 11.5, "que": "aparece"},
+            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre"}])),
+            sin, m3()]), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn(
+            "la ventana (17.60 s; mínimo 1 s): no alcanza a leerse. Alargar el 'hasta' del "
+            "gráfico (el video termina en 25.00 s) o anclar el golpe a una palabra anterior",
+            r.stderr)
+        self.assertNotIn("El gráfico siguiente", r.stderr)
+        self.assertFalse(salida.exists())
+
+    def test_17_con_panel_la_salida_manda_a_la_ventana_del_momento(self):
+        """Con panel la ventana no es del gráfico: correr el momento o anclar antes."""
+        uno = m1(grafico=g_03(golpes=[{"en": 11.5, "que": "aparece"},
+                                      {"en": 17.5, "que": "cierre"}]))
+        uno["paneles"] = [{"capas": []}]
+        salida = self.tmp / "salida-s056-panel"
+        r, _ = self.correr(vm([uno, m2(), m3()]), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn(
+            "la ventana (18.00 s; mínimo 1 s): no alcanza a leerse. Con panel la ventana es "
+            "la del momento: correr el fin del momento (y el inicio del siguiente) o anclar "
+            "el golpe a una palabra anterior", r.stderr)
+        self.assertNotIn("El gráfico siguiente", r.stderr)
+        self.assertNotIn("el video termina", r.stderr)
+        self.assertFalse(salida.exists())
+
+    def test_18_golpe_anclado_a_segundos_no_dice_palabra(self):
+        """Un golpe anclado a un número no tiene palabra que citar."""
+        salida = self.tmp / "salida-s056-sin-palabra"
+        r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
+            {"en": 11.5, "que": "aparece"},
+            {"en": 17.2, "que": "cierre"}])),
+            m2(), m3()]), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g03): el último golpe (17.20 s) queda a 0.40 s del fin de "
+                      "la ventana (17.60 s; mínimo 1 s): no alcanza a leerse.", r.stderr)
+        self.assertNotIn('el último golpe ("', r.stderr)
         self.assertFalse(salida.exists())
 
 
