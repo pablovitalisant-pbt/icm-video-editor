@@ -40,7 +40,7 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - Bloque B "editar un video": una vez por video, usando un estilo; trabaja en `videos/<id>/` (A-013).
 - Motor: Remotion como núcleo de composición, FFmpeg para operaciones de bajo nivel, HyperFrames como complemento de motion graphics (v2 §2, §49). Licencia de Remotion: gratis para individuos, también en uso comercial, y para equipos de hasta 3 personas (remotion.dev/docs/license/faq, verificado 2026-09-30).
 
-**A-011** (2026-09-30, Pablo; detalle de carpetas: Claude) — Repositorio de estilos. Cambia el flujo de v2, que analizaba una referencia por cada Reel:
+**A-011** (2026-09-30, Pablo; detalle de carpetas: Claude) — Repositorio de estilos. *Un estilo = una carpeta con todo: cambiado por A-022 (dos ramas y marca aparte), vigente cuando ESTADO.md diga que la reestructura está hecha.* Cambia el flujo de v2, que analizaba una referencia por cada Reel:
 - Un estilo se extrae UNA vez desde un video de referencia (edición, gráficos, sonido, todo) y queda guardado como plantilla. Para editar un Reel se elige un estilo por su nombre; no se analiza ninguna referencia por Reel.
 - Cada estilo tiene un nombre personalizado. Con clientes, cada cliente tiene su estilo identificable.
 - Un estilo = gramática de edición (sale de la referencia) + identidad de marca (colores, tipografías, logo: salen de la marca del dueño del estilo, no de la referencia).
@@ -120,6 +120,16 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - (Claude) Gramática medida en `referencias/ali-abdaal-gtRqbbiWU30/analisis/`: edición muy calmada y sin recursos de montaje — 38 eventos en 636 s (5,38 cambios/min, 10,96 s por cambio, 45 palabras por plano), sin cámara B, sin zoom, sin reencuadre, sin paneles, sin recorte de fondo. El texto es el único recurso: una lista de pasos que se acumula, un rótulo de una línea y una tarjeta a pantalla completa. No hay frases clave ni subtítulos en el referente y no se agregan. No hay música sostenida ni efectos de sonido (0 candidatos por encima del umbral en 630 s).
 - (Claude) Id `referencias/ali-abdaal-gtRqbbiWU30`, estilo `estilos/servicios-digitales-pbt-ali-abdaal` (marca copiada de `estilos/servicios-digitales-pbt/marca/`, A-020). `EDITING_STYLE.md` completo en `estilos/servicios-digitales-pbt-ali-abdaal/`.
 
+**A-022** (2026-10-03, Pablo; detalle: Claude) — Estilos en dos ramas, biblioteca combinable y actualización de estilos sin correr el ICM. Cambia A-011: un estilo ya no es una sola carpeta con edición, gráficos y marca.
+- (Pablo) Dos ramas. Estilo de edición: cortes, jump cuts, transiciones, efectos de sonido y lo demás del montaje; sale de un video de referencia. Estilo de gráficos: cómo se ven y se mueven los gráficos que el agente genera; se diseña aparte.
+- (Pablo) Biblioteca que crece y mejora: para cada video se elige un estilo de edición y un estilo de gráficos, y se combinan libremente.
+- (Pablo) Lo más importante: cualquier estilo de las dos ramas se actualiza cuando Pablo quiera (agregar, cambiar, quitar) por una ruta propia, sin ejecutar el ICM completo.
+- (Pablo) Todo el ICM lo ejecuta claude-deep (A-018 sigue) y tiene que dar resultado profesional de punta a punta. Además se construye para que cualquier IA lo pueda ejecutar: lo que una etapa necesita está en sus archivos y en comandos, no en skills, plugins ni capacidades propias de un modelo. No se comparan modelos.
+- (Pablo) ChatCut: descartado.
+- (Claude) Carpetas: `estilos/edicion/<slug>/`, `estilos/graficos/<slug>/` y `marcas/<dueño>/` (la marca deja de copiarse dentro de cada estilo). Lo que une las ramas es un vocabulario único de funciones en `_sistema/`: el estilo de edición dice cuándo va cada función; el de gráficos, cómo se ve. Un estilo de gráficos = sistema de diseño (`DESIGN.md`) + piezas en código, una por función + catálogo renderizado. Cada estilo lleva `CAMBIOS.md` (fecha, qué, por qué). El trabajo creativo se hace al crear o actualizar el estilo; al editar un video el agente usa las piezas.
+- (Claude) Detalle, rutas, migración de los dos estilos que hay y orden de trabajo: `_construccion/borradores/PROPUESTA_estilos-dos-ramas.md` (aprobada por Pablo el 2026-10-03, sin la comparación de modelos de su sección 6.2).
+- Vigencia: hasta que `_construccion/ESTADO.md` diga que la reestructura está hecha, las etapas siguen funcionando con `estilos/<slug>/` (A-011).
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -132,3 +142,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-10-01 — A-019 propuestas de diseño con Google Stitch.
 - 2026-10-01 — A-020 el ICM corre en silencio entre paradas (`icm.ps1`).
 - 2026-10-01 — A-021 estilo "Servicios Digitales PBT Ali Abdaal" aprobado (tratamiento `tarjetas`).
+- 2026-10-03 — A-022 estilos en dos ramas (edición y gráficos), biblioteca combinable y ruta para actualizar estilos (cambia A-011).
