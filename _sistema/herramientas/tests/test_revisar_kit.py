@@ -25,6 +25,19 @@ KIT = """/* kit de prueba (un comentario no define nada) */
 .k-etiqueta { color: var(--color-tinta); }
 """
 
+# Kit con colores, para el control `color` (S-052): --color-tinta y --color-borde
+# valen lo mismo a propósito (dos variables para el mismo color, en ese orden).
+KIT_COLORES = """/* kit de colores */
+:root {
+  --color-acento-1: #FB4903;
+  --color-tinta: #000000;
+  --color-borde: #000000;
+  --color-fondo: #FFFFFF;
+  --radio-tarjeta: 44px;
+}
+.k-titulo { color: var(--color-tinta); }
+"""
+
 
 def proyecto(raiz, comps, kit=KIT, index="<html></html>"):
     p = Path(raiz)
@@ -177,7 +190,7 @@ class RevisarKit(unittest.TestCase):
         self.assertEqual(datos["ok"], False)
         self.assertEqual(datos["problemas"], [{
             "archivo": "g04.html", "tipo": "variable",
-            "nombre": "--fuente-titulo", "sugerencia": "--fuente-titulos",
+            "nombre": "--fuente-titulo", "sugerencia": "--fuente-titulos", "veces": 1,
         }])
 
         # 2: no es un proyecto
@@ -193,6 +206,105 @@ class RevisarKit(unittest.TestCase):
         r = correr(sin_comps)
         self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
         self.assertIn("compositions", r.stdout + r.stderr)
+
+    # --- control `color` (S-052): ningún color escrito a mano ---
+
+    # 1. el mismo color escrito distinto es un solo problema, con las veces contadas.
+    def test_color_hex_una_vez_por_color(self):
+        comp = ('<svg><path fill="#FB4903" stroke="#fb4903" />'
+                '<path fill="#FB4903" /><path stroke="#FB4903" /></svg>')
+        r = correr(self.caso({"g08.html": comp}, kit=KIT_COLORES))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.count("color escrito a mano"), 1, r.stdout)
+        self.assertIn(
+            "g08.html: color escrito a mano #FB4903 (4 veces): usar var(--color-acento-1)",
+            r.stdout)
+
+    # 2. #000 y #000000 son el mismo color; con dos variables iguales, las dos en orden del kit.
+    def test_color_hex_corto_y_dos_variables(self):
+        comp = "<style>#a { color: #000; border: 4px solid #000000; }</style>"
+        r = correr(self.caso({"g03.html": comp}, kit=KIT_COLORES))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g03.html: color escrito a mano #000000 (2 veces): "
+                      "usar var(--color-tinta) o var(--color-borde)", r.stdout)
+
+    # 3. un color que no está en el kit: sin sugerencia.
+    def test_color_fuera_del_kit(self):
+        comp = '<path fill="#123456" /><path fill="#123456" />'
+        r = correr(self.caso({"g01.html": comp}, kit=KIT_COLORES))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g01.html: color escrito a mano #123456 (2 veces): no es un color del kit",
+                      r.stdout)
+
+    # 4. rgb()/rgba()/hsl()/hsla(): un problema cada uno, sin sugerencia.
+    def test_color_funciones(self):
+        comp = ("<style>#a { background: rgba(0,0,0,0.2); }"
+                "#b { color: hsl(10 80% 50%); }</style>")
+        r = correr(self.caso({"g03.html": comp}, kit=KIT_COLORES))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g03.html: color escrito a mano rgba( (1 vez): no es un color del kit",
+                      r.stdout)
+        self.assertIn("g03.html: color escrito a mano hsl( (1 vez): no es un color del kit",
+                      r.stdout)
+
+    # 5. nombres de color: solo como valor de una propiedad, nunca en un texto.
+    def test_color_nombres(self):
+        comp = ("<div>Black Friday, red</div>"
+                "<style>#a { color: black; }</style>"
+                '<svg><rect fill="white" /></svg>'
+                '<script>gsap.to("#a", { fill: "red" });</script>')
+        r = correr(self.caso({"g05.html": comp}, kit=KIT_COLORES))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g05.html: color escrito a mano white (1 vez): usar var(--color-fondo)",
+                      r.stdout)
+        self.assertIn("g05.html: color escrito a mano black (1 vez): "
+                      "usar var(--color-tinta) o var(--color-borde)", r.stdout)
+        self.assertIn("g05.html: color escrito a mano red (1 vez): no es un color del kit",
+                      r.stdout)
+        self.assertEqual(r.stdout.count("color escrito a mano"), 3, r.stdout)
+
+        # la palabra suelta en un texto no es un color
+        r = correr(self.caso({"g06.html": "<div>Black Friday, red</div>"}, kit=KIT_COLORES))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 6. lo que no es un color no cuenta.
+    def test_color_falsos_positivos(self):
+        comp = ("<style>#g08-l1, #bad-g1 { top: 0 } #a { fill: url(#abc-grad); }</style>"
+                "<div>&#8226; &#x1F4A1;</div>"
+                '<svg stroke="currentColor"><rect fill="none" /></svg>'
+                "<style>#b { background: transparent; }</style>"
+                '<!-- fill="#123456" -->'
+                "<script>var x = xrgb(1,2,3);</script>")
+        r = correr(self.caso({"g06.html": comp}, kit=KIT_COLORES))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 7. la reserva de un var() sí es un color escrito a mano; el var() del kit no.
+    def test_color_reserva_de_var(self):
+        comp = ("<style>#a { background: var(--color-fondo, #fff); }"
+                " #b { fill: var(--color-acento-1); }</style>")
+        r = correr(self.caso({"g07.html": comp}, kit=KIT_COLORES))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.count("color escrito a mano"), 1, r.stdout)
+        self.assertIn("g07.html: color escrito a mano #FFFFFF (1 vez): usar var(--color-fondo)",
+                      r.stdout)
+
+    # 8. CLI: los tres tipos juntos, en orden de aparición, y `veces` en el JSON.
+    def test_color_cli_tres_tipos(self):
+        comp = ('<style>#a { color: var(--no-existe); background: #123456; }</style>'
+                '<div class="k-no-existe"></div>')
+        p = self.caso({"g02.html": comp}, kit=KIT_COLORES)
+        salida = self.base / "colores.json"
+        r = correr(p, "--salida", salida)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        lineas = [l for l in r.stdout.splitlines() if l.startswith("g02.html:")]
+        self.assertEqual(len(lineas), 3, r.stdout)
+        self.assertIn("FALLA 3 problemas en 1 archivos", r.stdout)
+
+        datos = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual([q["tipo"] for q in datos["problemas"]],
+                         ["variable", "color", "clase"])
+        self.assertEqual([q["veces"] for q in datos["problemas"]], [1, 1, 1])
+        self.assertEqual(datos["problemas"][1]["sugerencia"], None)
 
 
 if __name__ == "__main__":

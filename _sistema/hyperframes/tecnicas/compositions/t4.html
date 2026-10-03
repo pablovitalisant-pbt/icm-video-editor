@@ -5,25 +5,25 @@
       <div id="t4-num" class="t-texto">0</div>
       <div id="t4-unidad" class="t-texto">de cada 10</div>
       <svg width="950" height="690" viewBox="0 0 950 690">
-        <rect x="60" y="250" width="830" height="46" rx="23" fill="#ffffff" stroke="#111111" stroke-width="8" />
-        <rect id="t4-barra" x="64" y="254" width="660" height="38" rx="19" fill="#ff5a36" />
-        <g id="t4-figs" stroke="#111111" stroke-width="8" stroke-linejoin="round">
-          <g class="t4-fig t4-off" fill="#ff5a36"><circle cx="100" cy="390" r="26" /><path d="M64 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig t4-off" fill="#ff5a36"><circle cx="183" cy="390" r="26" /><path d="M147 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig t4-off" fill="#ff5a36"><circle cx="266" cy="390" r="26" /><path d="M230 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig t4-off" fill="#ff5a36"><circle cx="349" cy="390" r="26" /><path d="M313 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig t4-off" fill="#ff5a36"><circle cx="432" cy="390" r="26" /><path d="M396 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig t4-off" fill="#ff5a36"><circle cx="515" cy="390" r="26" /><path d="M479 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig t4-off" fill="#ff5a36"><circle cx="598" cy="390" r="26" /><path d="M562 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig t4-off" fill="#ff5a36"><circle cx="681" cy="390" r="26" /><path d="M645 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig" fill="#ff5a36"><circle cx="764" cy="390" r="26" /><path d="M728 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
-          <g class="t4-fig" fill="#ff5a36"><circle cx="847" cy="390" r="26" /><path d="M811 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+        <rect x="60" y="250" width="830" height="46" rx="23" fill="var(--claro)" stroke="var(--tinta)" stroke-width="8" />
+        <rect id="t4-barra" x="64" y="254" width="660" height="38" rx="19" fill="var(--acento)" />
+        <g id="t4-figs" stroke="var(--tinta)" stroke-width="8" stroke-linejoin="round">
+          <g class="t4-fig t4-off" fill="var(--acento)"><circle cx="100" cy="390" r="26" /><path d="M64 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig t4-off" fill="var(--acento)"><circle cx="183" cy="390" r="26" /><path d="M147 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig t4-off" fill="var(--acento)"><circle cx="266" cy="390" r="26" /><path d="M230 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig t4-off" fill="var(--acento)"><circle cx="349" cy="390" r="26" /><path d="M313 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig t4-off" fill="var(--acento)"><circle cx="432" cy="390" r="26" /><path d="M396 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig t4-off" fill="var(--acento)"><circle cx="515" cy="390" r="26" /><path d="M479 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig t4-off" fill="var(--acento)"><circle cx="598" cy="390" r="26" /><path d="M562 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig t4-off" fill="var(--acento)"><circle cx="681" cy="390" r="26" /><path d="M645 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig" fill="var(--acento)"><circle cx="764" cy="390" r="26" /><path d="M728 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
+          <g class="t4-fig" fill="var(--acento)"><circle cx="847" cy="390" r="26" /><path d="M811 490 q0 -62 36 -62 q36 0 36 62 z" /></g>
         </g>
       </svg>
       <div class="t-rotulo">t4 · contar, medir, parte de un todo</div>
     </div>
     <style>
-      [data-composition-id="t4"] #t4-num { left: 60px; top: 40px; font-size: 190px; line-height: 1; color: #ff5a36; }
+      [data-composition-id="t4"] #t4-num { left: 60px; top: 40px; font-size: 190px; line-height: 1; color: var(--acento); }
       [data-composition-id="t4"] #t4-unidad { left: 240px; top: 130px; }
     </style>
     <script src="estilo/vendor/gsap.min.js"></script>
@@ -40,7 +40,7 @@
         tl.fromTo(S + "#t4-barra", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "power1.out" }, 0.35);
         /* el todo aparece en fila y despues se apaga la parte */
         tl.fromTo(S + ".t4-fig", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.05, ease: "power2.out" }, 1.3);
-        tl.to(S + ".t4-off", { fill: "#c9c9c9", duration: 0.15, stagger: 0.08 }, 2.0);
+        tl.to(S + ".t4-off", { fill: "var(--apagado)", duration: 0.15, stagger: 0.08 }, 2.0);
         tl.to(S + "#t4-panel", { opacity: 0, y: 60, duration: 0.25, ease: "power2.in" }, 3.65);
         window.__timelines = window.__timelines || {};
         window.__timelines["t4"] = tl;

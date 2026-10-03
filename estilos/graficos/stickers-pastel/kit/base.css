@@ -44,6 +44,9 @@
   --aire-bloque: 40px;
 }
 
+/* --- Por defecto: un texto sin familia propia usa la de texto del estilo, no la del navegador --- */
+body { font-family: var(--fuente-texto); color: var(--color-tinta); }
+
 /* --- Formas base --- */
 
 .k-bloque {

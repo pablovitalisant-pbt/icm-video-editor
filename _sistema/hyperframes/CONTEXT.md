@@ -21,12 +21,15 @@ Todos desde la raíz del ICM, con el lanzador (usa la versión instalada aquí, 
 | `snapshot <proyecto> --at 1.5,4.5 --no-end --output <carpeta>` | cuadros sueltos en PNG más `contact-sheet.jpg` (para mirar el gráfico). Los tiempos son del proyecto entero. Sin `--no-end` agrega además el último cuadro del proyecto | 7 s |
 | `render <proyecto> --format webm --output <archivo.webm>` | la capa transparente (VP9 con alfa). Largo: en segundo plano con `_sistema\herramientas\fondo.ps1` | 8 s de video en 31 s; un reel de 60 s en unos 4 min |
 
+Fuera del motor, antes de `check`: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\revisar_kit.py <carpeta del proyecto> [--salida <archivo.json>]` (al instante). Dice, por archivo, qué variable `var(--...)` o clase `k-...` no existe en `estilo/base.css` y qué colores están escritos a mano, con la variable del kit que vale lo mismo. `lint` y `check` no ven nada de eso: una variable que no existe no da error, el texto sale con otra letra o el borde no aparece.
+
 Leer los hallazgos de `check` (cada uno trae el archivo, el elemento y el segundo):
 
 - `motion_appears_late`: el elemento de un golpe no se ve a tiempo. Se corrige el segundo de su `fromTo`.
 - `content_overlap`, `text_overflow` y parecidos: dos elementos se pisan o un texto se sale de su bloque. Es real: se mueve o se achica.
 - `contrast_aa_failure` con el mismo color de letra y de fondo (por ejemplo "1:1", `rgb(0,0,0)` sobre `rgb(0,0,0)`): el control mide el fondo en las esquinas del rectángulo del texto; en un texto angosto y girado esas esquinas caen fuera de su bloque, sobre lo transparente. No se cambia el color: se agranda el bloque que lleva el texto para que las esquinas caigan adentro, o el giro se pone en el bloque y no en el texto (medido el 2026-10-03).
 - Lo que se superpone a propósito (un sticker sobre otro) se marca en el elemento con `data-layout-allow-overlap`.
+- Aviso de `lint` `gsap_undefined_css_variable` con una variable que sí está en `estilo/base.css` (por ejemplo `tl.to(el, { fill: "var(--color-acento-1)" })`): es falso, `lint` no lee el kit. Se deja. Si la variable existe lo dice `revisar_kit.py`.
 
 Poner la capa sobre un video (FFmpeg):
 
@@ -82,7 +85,7 @@ Reglas (cada una evita una falla comprobada o documentada por el motor):
 9. El elemento raíz no lleva fondo ni clases. Un fondo a pantalla completa (zona `pantalla`) es un elemento propio, el primero adentro de la raíz: `<div id="g03-fondo">` con `position: absolute; inset: 0`.
 10. Medidas en px del lienzo (reel: 1080 × 1920). El gráfico se queda dentro del rectángulo `libre` que eligió (zona `banda`) o de `zona_segura` (zona `pantalla`), y nunca encima de `rasgos`.
 11. Los dibujos son SVG escrito en el archivo; los textos son texto HTML (no texto dentro del SVG ni imágenes de texto): así `check` mide si se salen o si no contrastan.
-12. Colores, tipografías, radios y sombras salen de las variables y clases de `estilo/base.css`. No se escriben colores sueltos en el gráfico.
+12. Colores, tipografías, radios y sombras salen de las variables y clases de `estilo/base.css`, también en los dibujos SVG (`fill="var(--color-acento-1)"`, `stroke="var(--color-borde)"`) y en lo que anima GSAP (`{ fill: "var(--color-fondo-sol)" }`). En el gráfico no se escribe ningún color a mano (`#FB4903`, `rgb(...)`, `white`): así, cuando el estilo cambia un color, el gráfico cambia solo. Un color que no está en el kit no es del estilo. Lo controla `revisar_kit.py`.
 13. El gráfico termina de salir antes de que termine su ventana: la salida empieza a más tardar 0,35 s antes de `duracion_s`.
 
 Recetas comprobadas (2026-10-03, `_sistema/hyperframes/medicion/compositions/m03.html`):
@@ -92,6 +95,7 @@ Recetas comprobadas (2026-10-03, `_sistema/hyperframes/medicion/compositions/m03
 - Contar un número: `var n = { v: 0 }; tl.to(n, { v: 87, duration: 0.9, ease: "power1.out", onUpdate: function () { el.textContent = Math.round(n.v) + "%"; } }, t)`.
 - Varios en fila: `tl.fromTo(".g03-item", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.15 }, t)`.
 - Aparecer desde el centro de un SVG: `{ scale: 0, transformOrigin: "50% 50%" }` → `{ scale: 1, ease: "back.out(3)" }`.
+- Cambiar de color: `tl.to(".g03-apagar", { fill: "var(--color-neutro)", duration: 0.15, stagger: 0.08 }, t)`.
 - Salir: `tl.to("#g03-todo", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, duracion_s - 0.35)` o un barrido `{ clipPath: "inset(0 100% 0 0)" }`.
 
 Más que recetas sueltas: siete técnicas completas para animar un dibujo (construir, transformar, conectar, medir, pegar, demostrar, bifurcar), con su demo, en `_sistema/hyperframes/TECNICAS.md`.
@@ -115,4 +119,6 @@ Más que recetas sueltas: siete técnicas completas para animar un dibujo (const
 - Funcionan bajo el salto de cuadros: trazo de SVG (`strokeDashoffset`), contador con `onUpdate`, `stagger`, `back.out`, barrido con `clipPath`. Un trazo con punta redonda deja un punto visible antes de empezar si no se le anima también la opacidad.
 - Poner la capa sobre 8 s de video con FFmpeg: 5 s.
 - 2026-10-03, piloto rehecho (60 s, 8 gráficos, 1.798 cuadros, 6 procesos de Chrome): un `render` lanzado con `fondo.ps1` se cortó dos veces a los 90 s con `render_cancelled_parent_exited`: HyperFrames vigila a los procesos que lo lanzaron y cancela si alguno termina. Con `HYPERFRAMES_RENDER_DETACHED=1` no los vigila: `hf.ps1` ya lo pone. Comprobado: la misma capa lanzada con `fondo.ps1` terminó en 239 s (capturar 116 s, codificar 115 s), con otros trabajos corriendo a la vez.
+- 2026-10-03, tercera corrida del piloto: una variable que no existe (`var(--fuente-titulo)` por `--fuente-titulos`) no da error en `lint` ni en `check`: el texto sale con la fuente por defecto del navegador (Times) y el borde o el color no se aplican. Lo mismo un texto sin `font-family`. Probado con el mismo cuadro antes y después: con `body { font-family: ...; color: ... }` en `base.css` (lo pone G02), el texto sin familia sale con la del estilo. Los nombres que no existen los encuentra `_sistema\herramientas\revisar_kit.py` (S-051).
+- 2026-10-03: `var(--...)` funciona como valor de un atributo de SVG (`fill`, `stroke`), en `style` y animado con GSAP; al cambiar la variable en `estilo/base.css` el dibujo cambia sin tocar el gráfico (probado con un cuadro antes y después). Los gráficos de las tres corridas del piloto y los ejemplos de `stickers-pastel` tenían los colores de los dibujos escritos a mano (de 15 a 56 por archivo): un cambio de color del estilo no les llegaba. Los ejemplos de `stickers-pastel` y las siete demos de `tecnicas/` se pasaron a variables: 24 cuadros comparados antes y después, idénticos. Desde S-052 `revisar_kit.py` lo controla.
 - Sin medir todavía: gráficos con canvas o WebGL.
