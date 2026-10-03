@@ -42,7 +42,7 @@ Las dos de la fuente son de pago (Lateral, Aeonik Pro). Se reemplazan por las al
 | Texto | **Inter** | `Inter-wght.ttf` (variable) | 500 y 700 | cuerpo, ítems de lista, descripciones, etiquetas |
 | Números | **Inter** | `Inter-wght.ttf` | 800 | contadores y cifras chicas (Inter tiene `tnum`, la fuente lo pide: los dígitos no bailan al contar) |
 
-- Títulos: Bowlby One, mayúsculas, interlineado **0.82** (aplastado, como pide la fuente), tracking 0.
+- Títulos: Bowlby One, mayúsculas, interlineado **0.95** (aplastado, como pide la fuente, pero sin que las dos líneas se toquen), tracking 0.
 - Texto y etiquetas: Inter 500/700; las **etiquetas en mayúsculas** con tracking **0.032em** (lo pide la fuente para nav y botones); el cuerpo con tracking **−0.010em**.
 - Tamaños **mínimos en px del lienzo 1080 × 1920**:
   - **título: 96 px** (rango 96–200; nunca menos de 96)
@@ -50,6 +50,12 @@ Las dos de la fuente son de pago (Lateral, Aeonik Pro). Se reemplazan por las al
   - **etiqueta: 44 px** (rango 44–52)
   - número grande: 140–220 px
 - Mayúsculas: títulos y etiquetas sí; el texto corrido no.
+
+Ninguna letra toca ni pasa el borde de su bloque (REVISAR §9). Para eso:
+
+- **Un título nunca se fuerza a una línea:** `white-space: nowrap` está prohibido. Si no entra, se parte en dos líneas (el interlineado de 0.95 es el que las separa sin que se toquen); si una palabra sola no entra, se achica la letra hasta el mínimo de 96 px, nunca menos.
+- **El bloque toma su tamaño del texto:** sin `width` ni `height` fijos (`max-width` sí). Con el interlineado aplastado, la letra de un título se sale un poco de su línea: el relleno del bloque (`--aire-bloque`, 40 px) es lo que le deja aire a los cuatro lados.
+- **Un texto que se sale de su bloque no es un detalle de `check`:** se corrige agrandando el bloque (si hay lugar) o achicando la letra hasta el mínimo. Nunca con `data-layout-allow-overflow`.
 
 ## 4. Formas
 
@@ -65,20 +71,22 @@ Las dos de la fuente son de pago (Lateral, Aeonik Pro). Se reemplazan por las al
 
 Los íconos y las ilustraciones son **stickers planos** (SVG), calcados de la fuente. **El dibujo es el protagonista**: es lo primero que se ve, ocupa más superficie que el texto y cada cosa que el gráfico nombra está dibujada (el texto solo acompaña).
 
-- **Tamaño mínimo:** el dibujo que carga la idea de un gráfico (uno solo) mide **300 px** de lado mayor como mínimo; cada dibujo de una serie (tres pasos, tres ítems, una comparación) mide **200 px** como mínimo. Ningún dibujo mide menos de 200 px: un ícono chico al lado de un renglón de texto es una lámina de presentación, no un gráfico.
-- **Relleno plano, no trazo de línea.** Cada figura es una forma cerrada rellena de un color de sticker, con **contorno negro de 6–8 px** (`stroke-linejoin: round`). Nunca un ícono de línea fina ni un ícono de librería.
-- **Detalle bajo:** 2 a 4 formas por dibujo. Un cohete son tres formas (cuerpo, punta, aleta), no veinte.
-- **Colores:** uno o dos de los seis acentos; el relleno nunca es `#000000` (el negro es solo contorno) ni un degradado.
-- **Persona:** cabeza circular + cuerpo trapezoidal, una sola pieza de color, contorno negro; los ojos son dos puntos negros y la boca una línea corta o una sonrisa. Sin nariz, sin pelo detallado, sin ropa dibujada.
-- **Objeto:** silueta simple y reconocible de frente (moneda = círculo + marca, billetera = rectángulo redondeado + solapa, cohete = gota + aletas). Se apoya en una píldora de color suave.
+- **Las cosas se dibujan con los pictogramas del motor** (`_sistema/hyperframes/CONTEXT.md`, "Pictogramas"): 1.512 dibujos que se reconocen al instante, con la línea y el relleno del estilo. `<svg width="300" height="300"><use href="iconos/iconos.svg#i-user"/></svg>`. Una figura dibujada a mano con círculos y rectángulos (una persona al lado de un rectángulo azul "programador") no se reconoce: no se usa. El pictograma se elige por lo que la cosa **es** (`programador` → una persona + `i-code` chico encima; `dinero` → `i-coins`; `idea` → `i-lightbulb`), no por lo que se le parece.
+- **A mano se dibuja solo lo que los une o lo que no existe:** flechas, caminos, barras, marcos, un signo. Con el mismo vestido que los pictogramas (trazo negro grueso y relleno plano de un acento).
+- **Vestido de sticker: línea negra y relleno plano de un color del estilo.** Las dos variables del pictograma salen del kit: `--icono-linea: var(--color-borde)` (línea negra) y `--icono-relleno: var(--color-acento-1)` (o el `-2`/`-3`, `var(--color-fondo-sol)`...). El relleno nunca es `#000000` (el negro es la línea) ni un degradado. La línea del pictograma **es** su contorno (mide 1/16 de su lado): no se le agrega otro `stroke` ni se lo mete en un segundo borde.
+- **Tamaño mínimo:** el dibujo que carga la idea de un gráfico (uno solo) mide **300 px** de lado como mínimo; cada dibujo de una serie (tres pasos, tres ítems, una comparación) mide **200 px** como mínimo. Ningún dibujo mide menos de 200 px: un ícono chico al lado de un renglón de texto es una lámina de presentación, no un gráfico. El pictograma es cuadrado y se le da el mismo `width` y `height`.
+- **Una idea casi nunca es un pictograma solo:** se componen dos o tres con lo que los une dibujado a mano, o se superponen para una figura más precisa (una persona + `i-code` chico arriba a la derecha = programador).
+- **Colores:** uno o dos rellenos de los seis del §2 por dibujo.
 - **Flecha:** trazo grueso (14–18 px) con punta triangular rellena, curva suave, `stroke-linecap: round`. Se dibuja en la dirección del movimiento (ver §7).
-- **Trazo que se dibuja:** cuando la flecha o un subrayado se animan, llevan `stroke-dasharray`/`stroke-dashoffset` y también opacidad (una punta redonda deja un punto visible antes de empezar).
+- **Trazo que se dibuja:** cuando la flecha o un subrayado se animan, llevan `stroke-dasharray`/`stroke-dashoffset` y también opacidad (una punta redonda deja un punto visible antes de empezar). Un pictograma no se dibuja por trazo (`strokeDashoffset` no aplica: sus líneas son rellenos): entra entero, escalando.
 - Los dibujos son SVG escrito en el archivo; los textos son texto HTML, nunca texto dentro del SVG.
 
 ## 6. Composición
 
 - **Lienzo:** 1080 × 1920. Zona segura del reel: **x 65–1015**, **y 270–1250** (`_sistema/formatos/reel.md`).
-- **Márgenes:** 65 px a los costados; aire interno de bloque 40 px; separación entre bloques 32–48 px; nada toca el borde de un bloque.
+- **Márgenes:** 65 px a los costados; aire interno de bloque 40 px (`--aire-bloque`); separación entre bloques 32–48 px; nada toca el borde de un bloque. **Un bloque con texto no tiene `width` ni `height` fijos**: toma su tamaño del texto (`max-width` sí), y el relleno de 40 px es el aire que la letra tiene a los cuatro lados.
+- **Tarjeta con dibujo y rótulo** (una serie de pasos o de ítems): la regla anterior vale igual para su rótulo. La tarjeta se dimensiona con `min-width`/`min-height` (nunca un `width` fijo) y lleva 40 px de relleno a los costados: si la palabra más larga no entra, **la tarjeta crece**; la letra no se pega al borde ni se sale.
+- **Serie de tres tarjetas con rótulo en una fila:** tres tarjetas de 330 px con su relleno y su pisada miden 950 px justos, o sea la zona segura entera. Entran solo si las de los extremos giran poco (±3°): un giro de ±7° agranda la caja de cada tarjeta unos 25 px por lado y la fila se sale de 65–1015. La del medio no toca los bordes: puede girar más (hasta 7°). Si hace falta más inclinación, va una fila de dos, no de tres.
 - **Sobre el video, todo texto va en un bloque con fondo propio** (blanco o pastel) con su contorno negro. Nunca letra suelta sobre la persona: no se lee.
 - **Banda de abajo** (comparación, cifra, CTA): y **1010–1250**, x **65–1015**. El dibujo puede subir por encima de la banda (hasta y 900): el sticker se pega encima, no entra en una caja.
 - **Banda de arriba** (etiqueta, título corto): y **270–480**.
@@ -118,7 +126,9 @@ La fuente es una web y no describe movimiento ("printed collage, not a kinetic e
 - Todo bloque y todo dibujo lleva contorno negro: es lo que hace el efecto sticker.
 - Usar pastel de fondo + un acento caliente (`#FB4903` o `#5C4ADE`) para lo que importa.
 - Radios generosos (píldora 999, tarjeta 44) y rotaciones leves en los stickers.
-- Título en Bowlby One en mayúsculas e interlineado aplastado (0.82) — motivo: es la firma del look.
+- Título en Bowlby One en mayúsculas e interlineado aplastado (0.95) — motivo: es la firma del look.
+- **Dibujar cada cosa con el pictograma del motor que la representa** (§5), vestido de sticker (línea negra + relleno de un color del estilo) — motivo: se reconoce al instante, sin leer el rótulo (REVISAR §3).
+- **Componer la idea con dos o tres pictogramas** (o superponerlos) y dibujar a mano solo lo que los une (flechas, caminos, barras) — motivo: una idea concreta ("programador", "vender") casi nunca es un pictograma solo.
 - Máximo 3 colores de sticker por pantalla — motivo: en un teléfono, más satura y no se entiende.
 - Todo texto sobre un bloque con fondo propio — motivo: sobre el video, la letra suelta no se lee.
 - Que el dibujo sea lo primero que se ve: grande (§5), torcido (§4) y pisando a su vecino — motivo: es lo que hace que se sienta una calcomanía pegada y no una lámina de texto.
@@ -136,6 +146,10 @@ La fuente es una web y no describe movimiento ("printed collage, not a kinetic e
 - Rótulos que nombran el tipo de gráfico ("COMPARACIÓN", "TRES PASOS", "QUÉ INCLUYE", "LISTA") — motivo: el gráfico no se presenta a sí mismo (REVISAR §11).
 - Dejar un sticker derecho (`0°`) o sin pisar a su vecino — motivo: así se pierde el efecto de calcomanía pegada.
 - Un dibujo de menos de 200 px al lado de un renglón de texto — motivo: vuelve la lámina de presentación.
+- **Dibujar a mano una figura que existe como pictograma** (una persona con círculos, un rectángulo por una pantalla) — motivo: no se reconoce (REVISAR §3); el pictograma correcto se busca en `iconos/CATALOGO.txt`.
+- **Forzar un título a una línea con `white-space: nowrap`** — motivo: la letra se sale o toca el borde de su bloque (REVISAR §9); se parte en dos líneas o se achica hasta el mínimo.
+- **Un bloque con `width`/`height` fijos para el texto** — motivo: la letra no entra; el bloque toma su tamaño del texto. Vale también para el rótulo de una tarjeta: una tarjeta de ancho fijo sin relleno lateral deja que "ESTUDIO" cruce su borde (§6).
+- **Tapar un texto que se sale con `data-layout-allow-overflow`** — motivo: la herramienta lo rechaza, y el problema se corrige agrandando el bloque o achicando la letra.
 
 ## 9. Origen
 

@@ -42,6 +42,10 @@
   --dibujo-min: 200px;       /* §5: ningún dibujo mide menos */
   --dibujo-principal-min: 300px;
   --aire-bloque: 40px;
+
+  /* --- Pictogramas (§5): el vestido de sticker --- */
+  --icono-linea: var(--color-borde);      /* la línea del pictograma es negra */
+  --icono-relleno: var(--color-acento-1); /* el relleno plano, un color del estilo */
 }
 
 /* --- Por defecto: un texto sin familia propia usa la de texto del estilo, no la del navegador --- */
@@ -108,7 +112,7 @@ body { font-family: var(--fuente-texto); color: var(--color-tinta); }
   font-family: var(--fuente-titulos);
   font-weight: 400;
   font-size: var(--titulo-min);
-  line-height: 0.82;
+  line-height: 0.95;   /* §3: aplastado, pero las dos líneas no se tocan */
   text-transform: uppercase;
   color: var(--color-tinta);
 }

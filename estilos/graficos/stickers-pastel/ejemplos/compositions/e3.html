@@ -6,9 +6,8 @@
     </div>
 
     <div id="e3-moneda" class="k-sticker">
-      <svg width="240" height="240" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="44" fill="var(--color-fondo-sol)" stroke="var(--color-borde)" stroke-width="7" />
-        <path d="M50 20 L68 50 L50 80 L32 50 Z" fill="var(--color-acento-1)" stroke="var(--color-borde)" stroke-width="6" stroke-linejoin="round" />
+      <svg width="300" height="300" viewBox="0 0 256 256">
+        <use href="iconos/iconos.svg#i-coins" />
       </svg>
     </div>
 
@@ -16,17 +15,18 @@
 
     <style>
       [data-composition-id="e3"] #e3-bloque {
-        position: absolute; left: 340px; top: 1010px; width: 675px; height: 240px;
-        display: flex; align-items: center; gap: 30px; padding: 0 40px;
+        position: absolute; right: 65px; bottom: 670px;
+        display: flex; align-items: center; gap: 30px;
       }
       [data-composition-id="e3"] #e3-num { font-size: 160px; }
       [data-composition-id="e3"] #e3-texto { font-size: 56px; font-weight: 700; text-transform: uppercase; line-height: 1; }
+      [data-composition-id="e3"] #e3-moneda svg { --icono-relleno: var(--color-fondo-sol); }
       [data-composition-id="e3"] #e3-moneda {
-        position: absolute; left: 65px; top: 930px; width: 300px; height: 300px; padding: 0;
+        position: absolute; left: 65px; bottom: 670px; width: 340px; height: 340px; padding: 0;
         background: var(--color-fondo); border-radius: var(--radio-bloque);
       }
       [data-composition-id="e3"] #e3-arriba {
-        position: absolute; left: 200px; top: 900px; font-size: 44px;
+        position: absolute; left: 240px; top: 870px; font-size: 44px;
         background: var(--color-fondo-menta); padding: 10px 32px;
       }
     </style>
@@ -45,8 +45,10 @@
         tl.fromTo("#e3-bloque", { opacity: 0, scale: 0.85, rotation: -11, y: 60 },
           { opacity: 1, scale: 1, rotation: -3, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0.55);
 
-        tl.fromTo("#e3-moneda", { opacity: 0, scale: 0, rotation: -29, transformOrigin: "50% 50%" },
-          { opacity: 1, scale: 1, rotation: -9, duration: 0.30, ease: "back.out(3)" }, 0.75);
+        tl.fromTo("#e3-moneda", { opacity: 0, scale: 0.8, rotation: -18, y: 60 },
+          { opacity: 1, scale: 1, rotation: -9, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0.75);
+        tl.fromTo("#e3-moneda svg", { scale: 0, rotation: -28, transformOrigin: "50% 50%" },
+          { scale: 1, rotation: 0, duration: 0.30, ease: "back.out(3)" }, 0.87);
 
         tl.to(conteo, {
           v: 12, duration: 0.90, ease: "power1.out", onUpdate: function () { num.textContent = Math.round(conteo.v); }

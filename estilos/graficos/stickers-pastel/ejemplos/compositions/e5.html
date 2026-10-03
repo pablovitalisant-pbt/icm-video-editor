@@ -14,19 +14,22 @@
     </svg>
 
     <div id="e5-accion" class="k-bloque">
+      <svg id="e5-mano" width="200" height="200" viewBox="0 0 256 256">
+        <use href="iconos/iconos.svg#i-hand-waving" />
+      </svg>
       <div id="e5-cta" class="k-pildora">Escríbeme hoy</div>
     </div>
 
     <style>
       [data-composition-id="e5"] #e5-frase {
-        position: absolute; left: 65px; top: 300px; width: 900px; height: 190px;
-        padding: 0 40px; display: flex; align-items: center;
+        position: absolute; left: 65px; top: 300px; max-width: 900px;
+        display: flex; align-items: center;
       }
-      [data-composition-id="e5"] #e5-titulo { font-size: 96px; white-space: nowrap; }
+      [data-composition-id="e5"] #e5-titulo { font-size: 96px; }
       [data-composition-id="e5"] #e5-flecha { position: absolute; left: 630px; top: 470px; }
       [data-composition-id="e5"] #e5-accion {
-        position: absolute; left: 190px; top: 985px; width: 760px; height: 230px;
-        padding: 0 40px; display: flex; align-items: center; justify-content: center;
+        position: absolute; left: 0; right: 0; bottom: 670px; margin: 0 auto; width: fit-content;
+        display: flex; align-items: center; gap: 30px;
       }
       [data-composition-id="e5"] #e5-cta {
         background: var(--color-fondo-menta); font-size: 64px; line-height: 1; padding: 24px 48px;
@@ -52,6 +55,8 @@
 
         tl.fromTo("#e5-accion", { opacity: 0, scale: 0.85, rotation: 16, y: 60 },
           { opacity: 1, scale: 1, rotation: 5, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0.45);
+        tl.fromTo("#e5-mano", { scale: 0, rotation: 30, transformOrigin: "50% 50%" },
+          { scale: 1, rotation: 0, duration: 0.30, ease: "back.out(3)" }, 0.60);
 
         trazo("#e5-flecha-negra", 0.90);
         trazo("#e5-flecha-color", 0.90);

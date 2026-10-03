@@ -1,19 +1,14 @@
 <template id="e1-template">
   <div id="root" data-composition-id="e1" data-width="1080" data-height="1920" data-duration="5">
     <div id="e1-izq" class="k-sticker">
-      <svg width="250" height="250" viewBox="0 0 100 100">
-        <rect x="14" y="8" width="72" height="84" rx="8" fill="var(--color-fondo)" stroke="var(--color-borde)" stroke-width="6" stroke-linejoin="round" />
-        <rect x="24" y="18" width="52" height="74" rx="6" fill="var(--color-acento-1)" stroke="var(--color-borde)" stroke-width="6" stroke-linejoin="round" />
-        <circle cx="66" cy="56" r="5" fill="var(--color-fondo)" stroke="var(--color-borde)" stroke-width="4" />
+      <svg width="250" height="250" viewBox="0 0 256 256">
+        <use href="iconos/iconos.svg#i-phone" />
       </svg>
     </div>
 
     <div id="e1-der" class="k-sticker">
-      <svg width="250" height="250" viewBox="0 0 100 100">
-        <circle cx="32" cy="30" r="16" fill="var(--color-acento-1)" stroke="var(--color-borde)" stroke-width="6" />
-        <path d="M6 90 a26 26 0 0 1 52 0 z" fill="var(--color-acento-1)" stroke="var(--color-borde)" stroke-width="6" stroke-linejoin="round" />
-        <circle cx="70" cy="24" r="13" fill="var(--color-acento-1)" stroke="var(--color-borde)" stroke-width="6" />
-        <path d="M48 90 a24 24 0 0 1 46 0 z" fill="var(--color-acento-1)" stroke="var(--color-borde)" stroke-width="6" stroke-linejoin="round" />
+      <svg width="250" height="250" viewBox="0 0 256 256">
+        <use href="iconos/iconos.svg#i-users-three" />
       </svg>
     </div>
 
@@ -29,12 +24,13 @@
         background: var(--color-fondo); border-radius: var(--radio-bloque);
         display: flex; align-items: center; justify-content: center;
       }
+      [data-composition-id="e1"] #e1-izq svg { --icono-relleno: var(--color-acento-2); }
+      [data-composition-id="e1"] #e1-der svg { --icono-relleno: var(--color-acento-1); }
       [data-composition-id="e1"] #e1-izq { left: 65px; }
       [data-composition-id="e1"] #e1-der { left: 570px; }
       [data-composition-id="e1"] #e1-vs {
-        position: absolute; left: 345px; top: 980px; width: 240px; height: 140px;
-        padding: 0; background: var(--color-fondo-menta); font-size: 56px; line-height: 1;
-        display: flex; align-items: center; justify-content: center;
+        position: absolute; left: 345px; top: 980px; padding: 24px 56px;
+        background: var(--color-fondo-menta); font-size: 56px; line-height: 1;
       }
       [data-composition-id="e1"] #e1-pie-izq,
       [data-composition-id="e1"] #e1-pie-der {
@@ -53,8 +49,12 @@
 
         tl.fromTo("#e1-izq", { opacity: 0, scale: 0.8, rotation: -22, y: 60 },
           { opacity: 1, scale: 1, rotation: -8, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0);
+        tl.fromTo("#e1-izq svg", { scale: 0, rotation: -28, transformOrigin: "50% 50%" },
+          { scale: 1, rotation: 0, duration: 0.30, ease: "back.out(3)" }, 0.12);
         tl.fromTo("#e1-der", { opacity: 0, scale: 0.8, rotation: 21, y: 60 },
           { opacity: 1, scale: 1, rotation: 7, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0.45);
+        tl.fromTo("#e1-der svg", { scale: 0, rotation: 30, transformOrigin: "50% 50%" },
+          { scale: 1, rotation: 0, duration: 0.30, ease: "back.out(3)" }, 0.57);
         tl.fromTo("#e1-vs", { opacity: 0, scale: 0, rotation: -26, transformOrigin: "50% 50%" },
           { opacity: 1, scale: 1, rotation: -12, duration: 0.30, ease: "back.out(3)" }, 0.85);
         tl.fromTo("#e1-pie-izq", { opacity: 0, scale: 0.5, rotation: -20, transformOrigin: "50% 50%" },

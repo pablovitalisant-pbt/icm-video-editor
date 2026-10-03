@@ -7,7 +7,7 @@ Registro de lo que el agente decidió por defecto y de los problemas que resolvi
 - Fuente del look: https://styles.refero.design/style/8b6b547f-a357-4f1b-9842-4579c62dd42b (Refero Styles, sistema "Slush").
 - Nombre: Stickers Pastel (lo dio Pablo). Slug: `stickers-pastel`.
 - Colores: los de la fuente (`colores: propios`). Formato: `reel`.
-- Etapas corridas: G01 completa, G02 completa (pasos 1 a 6) y U02 (ronda de corrección del catálogo, 03/10/2026).
+- Etapas corridas: G01 completa, G02 completa (pasos 1 a 6) y U02 (dos rondas de corrección del catálogo, 03/10/2026).
 
 ## Decidí yo (valores por defecto de CLAUDE.md)
 
@@ -44,7 +44,9 @@ Registro de lo que el agente decidió por defecto y de los problemas que resolvi
 - `catalogo/.capa.hf-transaction-4Qixdu`: carpeta temporal que dejó el render que se cortó.
 - `catalogo/render.log`: el log del render (lo pide G02).
 - `catalogo/c01.png` … `c15.png`: los cuadros sueltos que arman `hoja.jpg`.
-- `catalogo/cuadros-nuevos/` y `catalogo/cuadros-nuevos2/`: las hojas de control de las rondas de corrección de U02.
+- `catalogo/cuadros-nuevos/` y `catalogo/cuadros-nuevos2/`: las hojas de control de la primera ronda de corrección de U02.
+- `catalogo/cuadros-fix/`, `cuadros-fix2/`, `cuadros-fix3/`, `cuadros-fix4/`, `cuadros-fix5/`, `cuadros-fix6/`, `cuadros-fix7/`: los cuadros de las vueltas de la segunda ronda de U02 (el borde de la tarjeta y la zona segura de la fila).
+- `catalogo/zoom-*.png` y `catalogo/m-*.png`: los recortes ampliados con los que se midieron los bordes.
 - `catalogo/antes.jpg`: la hoja del catálogo anterior a U02, copiada antes de sobrescribir `hoja.jpg`.
 - `catalogo/.capa.hf-transaction-*`: carpetas temporales que deja cada render de HyperFrames.
 
@@ -89,4 +91,39 @@ Vio el catálogo y pidió el cambio que abre U02 (los dibujos más grandes, sin 
 
 ## Respuesta de Pablo en la parada de U02
 
-Pendiente.
+Vio el catálogo y pidió dos cosas más (abren la segunda ronda de U02): los dibujos hechos a mano con círculos y rectángulos no se reconocen —el icono de "programador" no se entiende sin leer el rótulo— y los títulos de dos líneas y las palabras largas se salen de su bloque o tocan el borde. Tampoco aprobó el estilo: la aprobación sigue pendiente.
+
+---
+
+# U02 — ronda del 03/10/2026 (segunda): los dibujos a mano no se reconocen y las letras se salen de su bloque
+
+## Pedido
+
+1. "El icono de programador está muy mal elegido porque no transmite de manera inmediata e inequívoca la idea de un programador. Genera dudas de qué es ese dibujito." Los dibujos hechos a mano con círculos y rectángulos no se reconocen: de ahora en adelante las cosas se dibujan con los pictogramas del motor, vestidos como stickers (línea negra y relleno de un color del estilo); a mano queda solo lo que los une (flechas, caminos, barras). Los cinco ejemplos se rehacen con pictogramas.
+2. "El letrero tiene las letras desbordadas." Los títulos en dos líneas y las palabras largas se salen de su bloque o tocan el borde. Ninguna letra puede tocar ni pasar el borde de su bloque.
+
+## Decidí yo
+
+- **Vestido del pictograma en el kit.** `DESIGN.md` §5 no decía con qué variables se viste el pictograma. Se agregaron `--icono-linea: var(--color-borde)` y `--icono-relleno: var(--color-acento-1)` a `:root`, y los ejemplos las pisan por pictograma cuando el relleno tiene que ser otro (`e3` usa `--color-fondo-sol` para las monedas).
+- **`ejemplos/iconos/` no existía.** G02 paso 2 lo pide, pero el proyecto no lo tenía (los dibujos eran SVG escritos a mano). Se copió `_sistema/hyperframes/iconos/` con `Copy-Item -Recurse -Force`.
+- **La tarjeta de `e2` y `e4` crece con su rótulo.** `DESIGN.md` §6: la tarjeta se dimensiona con `min-width`/`min-height` y 40 px de relleno a los costados; si la palabra más larga no entra, la tarjeta crece. Antes tenía `width: 330px` fijo y sin relleno lateral.
+- **El rótulo de la tarjeta es una etiqueta, no texto corrido.** Estaba en `k-texto` (56 px, cuerpo). §3 da a la etiqueta 44–52 px en mayúsculas: quedó en 44 px con `letter-spacing: 0.032em`. A 56 px "ENTREGA" no entra en una fila de tres.
+- **Giros más suaves en `e2` y `e4`.** Ver el problema de la fila, abajo: quedaron −3° / +7° / −3° (los extremos suaves, el del medio no toca los bordes y puede torcerse más).
+- **En `e4` cambió una palabra: "Edición" → "Entrega".** El pictograma que la representa (`i-package`) dice entrega, no edición; la palabra acompaña al dibujo (§5).
+- **Se conservaron a mano** la flecha de `e5` y el check de `e4`: §5 deja a mano lo que une o lo que no existe (un signo).
+
+## Problemas y cómo se resolvieron
+
+- **Las letras se salían de la tarjeta (`e2` y `e4`).** Causa: `.eN-sticker` tenía `width: 330px` fijo y ningún relleno lateral, y el rótulo iba en 56 px. "GRABAR", "ESTUDIO" y "ENTREGA" llenaban la caja de contenido (314 px) y quedaban a 20–32 px del borde: se lee como si lo tocaran. Se pasó a `min-width`/`min-height` + `padding: 30px var(--aire-bloque) var(--aire-bloque)` y el rótulo a 44 px. Se corrigió también en `DESIGN.md` §8 ("No": un bloque con `width`/`height` fijos para el texto) para que no vuelva a pasar.
+- **El rótulo tocaba el borde de abajo.** El relleno era `30px 40px 0` (sin abajo): quedaban 28 px de aire abajo contra 40 px a los costados. Ahora el relleno de 40 px va a los cuatro lados.
+- **La fila de tres tarjetas no entra en la zona segura.** Medido con recortes ampliados al 300 %: con giros de −7°/+5°/−9° cada tarjeta agranda su caja ~23 px por lado y la fila visual iba de x = 46 a x = 1037 (la zona segura es 65–1015). Tres tarjetas de 330 px con su relleno y su pisada miden 950 px justos: no sobra nada para el giro. Se bajó el giro de los extremos a ±3° y la fila quedó de 71 a 1013. La regla derivada quedó escrita en `DESIGN.md` §6 (con giros de ±7° en las tres, la fila se sale; si hace falta más inclinación, va una fila de dos).
+- **`hf.ps1 snapshot --at` no acepta los tiempos separados por espacios.** Con `--at 0.5 1.5 4.0` responde *"Unexpected extra arguments"*. Van separados por comas: `--at 0.5,1.5,4.0`.
+
+## Medido en la segunda ronda de U02
+
+- 5 ejemplos rehechos con pictogramas del motor: 10 pictogramas (`i-phone`, `i-users-three`, `i-video-camera`, `i-scissors`, `i-cloud-arrow-up`, `i-coins`, `i-film-script`, `i-microphone`, `i-package`, `i-hand-waving`).
+- `lint`: 0 errores, 0 avisos. `revisar_kit.py --check`: `OK 6 archivos: usan 11 variables y 6 clases del kit, 10 pictogramas`.
+- `check --json`: `"ok": true`, 300 muestras de movimiento, 17/17 en contraste, 0 hallazgos en `lint`, `runtime`, `layout` y `motion`.
+- Render: `capa.webm` 2,3 MB, 27,0 s, 1 m 17,1 s (captura 40,6 s + encode 32,7 s).
+- Catálogo: `catalogo.mp4` (x264 crf 18 sobre `0x2b2b2b`, sin audio), `hoja.jpg` 145.435 B (15 cuadros, 5 × 3), `antes-despues.jpg` (la hoja de la ronda anterior arriba, la nueva abajo). `antes.jpg` es la hoja anterior, copiada antes de sobrescribir.
+- Zona segura de la fila de `e2` y `e4`, medida sobre el cuadro: de x = 71 a x = 1013.
