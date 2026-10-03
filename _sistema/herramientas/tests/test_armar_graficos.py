@@ -371,6 +371,41 @@ class ArmarGraficos(unittest.TestCase):
         r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6)), m2(), m3()]))
         self.assertEqual(r.returncode, 0, r.stderr)
 
+    # 13 — el último golpe alcanza a leerse (S-055) --------------------------
+    def test_13_ultimo_golpe_deja_un_segundo_de_ventana(self):
+        """Ventana 11.5-18.0 (6,5 s): el último golpe a 1,2 s del fin pasa, a 0,4 s no,
+        y a 1,0 s exacto pasa."""
+        r, _ = self.correr(vm([m1(grafico=g_03(golpes=[
+            {"en": 11.5, "que": "aparece"}, {"en": 16.8, "que": "cierre"}])),
+            m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        salida = self.tmp / "salida-ultimo-golpe-tarde"
+        r2, _ = self.correr(vm([m1(grafico=g_03(golpes=[
+            {"en": 11.5, "que": "aparece"}, {"en": 17.6, "que": "cierre"}])),
+            m2(), m3()]), salida=salida)
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn("momento 1 (g03): el último golpe llega 0.4 s antes de que termine "
+                      "la ventana (mínimo 1 s)", r2.stderr)
+        self.assertIn("alargar la ventana", r2.stderr)
+        self.assertFalse(salida.exists())
+
+        r3, _ = self.correr(vm([m1(grafico=g_03(golpes=[
+            {"en": 11.5, "que": "aparece"}, {"en": 17.0, "que": "cierre"}])),
+            m2(), m3()]))
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+
+    def test_14_un_solo_golpe_tambien_cuenta(self):
+        """Un gráfico de 0,9 s con su único golpe en t = 0 dura más que el mínimo pero el
+        golpe queda a menos de 1 s del fin."""
+        salida = self.tmp / "salida-golpe-unico"
+        r, _ = self.correr(vm([m1(grafico=g_03(golpes=[{"en": 11.5, "que": "aparece"}]),
+                                   hasta=12.4), m2(), m3()]), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g03): el último golpe llega 0.9 s antes de que termine "
+                      "la ventana (mínimo 1 s)", r.stderr)
+        self.assertFalse(salida.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

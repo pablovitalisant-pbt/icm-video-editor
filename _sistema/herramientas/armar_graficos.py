@@ -27,6 +27,7 @@ DURACION_MIN_S = 0.8     # un gráfico más corto no se lee
 MARGEN_PX = 40           # aire entre los rasgos y la zona libre
 ALTO_MIN_PX = 120        # una banda más baja que esto no sirve
 MAX_PRIMER_GOLPE_S = 0.5  # más tarde, el gráfico aparece vacío (S-054)
+MIN_ULTIMO_GOLPE_S = 1.0  # después del último golpe la ventana sigue al menos esto (S-055)
 TOL_VENTANA_PANEL_S = 0.05  # con panel, la ventana del gráfico es la del momento (S-054)
 ZONAS = ("banda", "pantalla")
 ID_OK = re.compile(r"[a-z0-9-]+")
@@ -139,6 +140,12 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
                        f"después de que empieza la ventana (máximo {MAX_PRIMER_GOLPE_S:g} s): "
                        "empezar la ventana en la palabra de ese golpe o agregar un golpe "
                        "al inicio")
+    if golpes and dur - golpes[-1]["t"] < MIN_ULTIMO_GOLPE_S - 1e-6:
+        errores.append(f"momento {n} ({gid}): el último golpe llega "
+                       f"{_num(dur - golpes[-1]['t']):g} s antes de que termine la ventana "
+                       f"(mínimo {MIN_ULTIMO_GOLPE_S:g} s): lo que aparece no alcanza a "
+                       "leerse; alargar la ventana (el 'hasta' del momento o del gráfico) "
+                       "o anclar el golpe a una palabra anterior")
 
     dichas = sorted((p for p in palabras if desde <= p.get("montaje_inicio", -1e9) <= hasta),
                     key=lambda p: p["montaje_inicio"])
