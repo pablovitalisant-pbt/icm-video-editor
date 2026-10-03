@@ -42,22 +42,34 @@ def cortes_json():
             "segmentos": [], "resumen": {"duracion_s": DURACION}}
 
 
+SIN_PICTOGRAMA = object()   # para probar el golpe al que le falta la clave (S-061)
+
+
+def golpe(t, texto="", pictograma=SIN_PICTOGRAMA, que="aparece"):
+    """Un golpe suelto para los tests de pictogramas (S-061)."""
+    g = {"en": t, "que": que, "texto": texto}
+    if pictograma is not SIN_PICTOGRAMA:
+        g["pictograma"] = pictograma
+    return g
+
+
 def g_03(**cambios):
     # El primer golpe cae en la primera palabra de la ventana (regla S-054): la ventana
     # empieza en "tenías" (11.5 s) y el golpe es el suyo, así que su `t` relativo es 0,0.
+    # `pictograma` es obligatorio desde S-061: uno de los dos golpes lo lleva.
     g = {"id": "g03", "idea": "antes solo había dos caminos", "forma": "bifurcacion",
          "contenido": ["una idea", "camino 1", "camino 2"],
          "golpes": [{"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece",
-                     "texto": ""},
+                     "texto": "", "pictograma": "clock"},
                     {"en": {"palabra": "aprendías", "desde_s": 14.0}, "que": "camino 1",
-                     "texto": ""}]}
+                     "texto": "", "pictograma": ""}]}
     g.update(cambios)
     return g
 
 
 def g_04(**cambios):
     g = {"id": "g04", "idea": "hoy se cambia", "forma": "lista",
-         "golpes": [{"en": 18.5, "que": "el cambio", "texto": ""}]}
+         "golpes": [{"en": 18.5, "que": "el cambio", "texto": "", "pictograma": "clock"}]}
     g.update(cambios)
     return g
 
@@ -83,6 +95,17 @@ def vm(momentos):
     return {"video": "demo", "formato": "reel", "adelanto": ADELANTO, "momentos": momentos}
 
 
+def plan(golpes, forma="rotulo", zona="banda", paneles=False, gid="g07"):
+    """Un video de un solo gráfico (19,5-24,9 s) para los tests de pictogramas (S-061).
+    La ventana deja el primer golpe a 0,2 s del inicio y sitio de sobra para el último."""
+    g = {"id": gid, "idea": "una idea", "forma": forma, "zona": zona, "golpes": golpes}
+    m = {"n": 1, "desde": 19.5, "hasta": 24.9, "funcion": "CONTEXTO",
+         "texto_hablado": "una idea", "grafico": g}
+    if paneles:
+        m["paneles"] = [{"capas": []}]
+    return vm([m, m3()])
+
+
 def cara(cx, cy, ancho, alto, ojos_y, boca_y, dx=0):
     """Una caja de cara con ojos y comisuras; `dx` corre la boca en x."""
     return {"x": cx, "y": cy, "ancho": ancho, "alto": alto,
@@ -102,11 +125,22 @@ class ArmarGraficos(unittest.TestCase):
         (self.kit / "vendor").mkdir(parents=True)
         (self.kit / "base.css").write_text("/* base */\n", encoding="utf-8")
         (self.kit / "vendor" / "gsap.min.js").write_text("// gsap\n", encoding="utf-8")
+        # El catálogo de pictogramas de prueba (S-061), con BOM, un comentario y una línea
+        # vacía, como el real. Se pasa con `--catalogo` para no depender del del proyecto.
+        self.catalogo = self.tmp / "CATALOGO ñ.txt"
+        self.catalogo.write_text(
+            "# catálogo de prueba\n"
+            "clock | system | times,timer\n"
+            "\n"
+            "clock-countdown | system | countdown\n"
+            "code | technology | snippets\n"
+            "user | people | person\n",
+            encoding="utf-8-sig")
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def correr(self, datos, rostro=None, kit=None, salida=None, iconos=None):
+    def correr(self, datos, rostro=None, kit=None, salida=None, iconos=None, catalogo=True):
         vm_path = self.tmp / "visual-moments.json"
         vm_path.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
         rostro_path = self.tmp / "rostro.json"
@@ -117,6 +151,8 @@ class ArmarGraficos(unittest.TestCase):
                str(rostro_path), str(self.estilo), str(kit or self.kit), str(salida)]
         if iconos is not None:
             cmd += ["--iconos", str(iconos)]
+        if catalogo is not None:
+            cmd += ["--catalogo", str(self.catalogo if catalogo is True else catalogo)]
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                            errors="replace")
         return r, salida
@@ -134,14 +170,17 @@ class ArmarGraficos(unittest.TestCase):
         finally:
             self.cortes.write_text(original, encoding="utf-8")
 
-    def revisar(self, datos):
+    def revisar(self, datos, catalogo=True):
         """`--revisar <momentos> <cortes> <estilo>`: sin rostro, sin kit y sin escribir."""
         vm_path = self.tmp / "revisar.json"
         vm_path.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+        cmd = [sys.executable, str(ARMAR), "--revisar", str(vm_path),
+               str(self.cortes), str(self.estilo)]
+        if catalogo is not None:
+            cmd += ["--catalogo", str(self.catalogo if catalogo is True else catalogo)]
         antes = sorted(str(p.relative_to(self.tmp)) for p in self.tmp.rglob("*"))
-        r = subprocess.run([sys.executable, str(ARMAR), "--revisar", str(vm_path),
-                            str(self.cortes), str(self.estilo)],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
         despues = sorted(str(p.relative_to(self.tmp)) for p in self.tmp.rglob("*"))
         self.assertEqual(antes, despues, "revisar no debe escribir nada")
         return r
@@ -271,11 +310,12 @@ class ArmarGraficos(unittest.TestCase):
             ("sin idea", vm([m1(grafico=g_03(idea=None))]), None, "falta 'idea'"),
             ("ancla que no existe", vm([m1(grafico=g_03(
                 golpes=[{"en": {"palabra": "zzz", "desde_s": 12.0}, "que": "x",
-                         "texto": ""}]))]),
+                         "texto": "", "pictograma": "clock"}]))]),
              None, "zzz"),
             ("se pisan", vm([m1(), m2(desde=17.0, hasta=20.0)]), None, "se pisa"),
             ("golpe fuera", vm([m1(grafico=g_03(
-                golpes=[{"en": 19.0, "que": "x", "texto": ""}]))]), None, "fuera de la ventana"),
+                golpes=[{"en": 19.0, "que": "x", "texto": "",
+                         "pictograma": "clock"}]))]), None, "fuera de la ventana"),
             ("id repetido", vm([m1(), m2(grafico=g_04(id="g03"))]), None, "repetido"),
             ("id inválido", vm([m1(grafico=g_03(id="g03!"))]), None, "id inválido"),
             ("zona desconocida", vm([m1(grafico=g_03(zona="diagonal"))]), None,
@@ -364,12 +404,14 @@ class ArmarGraficos(unittest.TestCase):
     def test_11_primer_golpe_en_el_primer_medio_segundo(self):
         """La ventana empieza en su primer golpe: a 0,4 s pasa, a 0,9 s no."""
         r, _ = self.correr(vm([m1(grafico=g_03(
-            golpes=[{"en": 11.9, "que": "aparece", "texto": ""}])), m2(), m3()]))
+            golpes=[{"en": 11.9, "que": "aparece", "texto": "",
+                     "pictograma": "clock"}])), m2(), m3()]))
         self.assertEqual(r.returncode, 0, r.stderr)
 
         salida = self.tmp / "salida-golpe-tarde"
         r2, _ = self.correr(vm([m1(grafico=g_03(
-            golpes=[{"en": 12.4, "que": "aparece", "texto": ""}])), m2(), m3()]),
+            golpes=[{"en": 12.4, "que": "aparece", "texto": "",
+                     "pictograma": "clock"}])), m2(), m3()]),
             salida=salida)
         self.assertEqual(r2.returncode, 1, r2.stdout)
         self.assertIn("momento 1 (g03)", r2.stderr)
@@ -406,15 +448,15 @@ class ArmarGraficos(unittest.TestCase):
     def test_13_ultimo_golpe_deja_un_segundo_y_medio_de_ventana(self):
         """Ventana 11.5-18.0 (6,5 s): el último golpe a 1,5 s del fin pasa, a 1,2 s no."""
         r, _ = self.correr(vm([m1(grafico=g_03(golpes=[
-            {"en": 11.5, "que": "aparece", "texto": ""},
-            {"en": 16.5, "que": "cierre", "texto": ""}])),
+            {"en": 11.5, "que": "aparece", "texto": "", "pictograma": "clock"},
+            {"en": 16.5, "que": "cierre", "texto": "", "pictograma": ""}])),
             m2(), m3()]))
         self.assertEqual(r.returncode, 0, r.stderr)
 
         salida = self.tmp / "salida-ultimo-golpe-tarde"
         r2, _ = self.correr(vm([m1(grafico=g_03(golpes=[
-            {"en": 11.5, "que": "aparece", "texto": ""},
-            {"en": 16.8, "que": "cierre", "texto": ""}])),
+            {"en": 11.5, "que": "aparece", "texto": "", "pictograma": "clock"},
+            {"en": 16.8, "que": "cierre", "texto": "", "pictograma": ""}])),
             m2(), m3()]), salida=salida)
         self.assertEqual(r2.returncode, 1, r2.stdout)
         self.assertIn("momento 1 (g03): el último golpe (16.80 s) queda a 1.20 s del fin "
@@ -427,7 +469,8 @@ class ArmarGraficos(unittest.TestCase):
         golpe queda a menos de 1,5 s del fin."""
         salida = self.tmp / "salida-golpe-unico"
         r, _ = self.correr(vm([m1(grafico=g_03(
-            golpes=[{"en": 11.5, "que": "aparece", "texto": ""}]),
+            golpes=[{"en": 11.5, "que": "aparece", "texto": "",
+                     "pictograma": "clock"}]),
             hasta=12.4), m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("momento 1 (g03): el último golpe (11.50 s) queda a 0.90 s del fin "
@@ -440,8 +483,9 @@ class ArmarGraficos(unittest.TestCase):
         inicio del siguiente y hasta dónde puede llegar su 'hasta' (inicio − 0,3)."""
         salida = self.tmp / "salida-s056-con-siguiente"
         r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
-            {"en": 11.5, "que": "aparece", "texto": ""},
-            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre", "texto": ""}])),
+            {"en": 11.5, "que": "aparece", "texto": "", "pictograma": "clock"},
+            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre", "texto": "",
+             "pictograma": ""}])),
             m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn(
@@ -457,8 +501,9 @@ class ArmarGraficos(unittest.TestCase):
         del sin["grafico"]                    # g03 queda como el último del video
         salida = self.tmp / "salida-s056-ultimo"
         r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
-            {"en": 11.5, "que": "aparece", "texto": ""},
-            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre", "texto": ""}])),
+            {"en": 11.5, "que": "aparece", "texto": "", "pictograma": "clock"},
+            {"en": {"palabra": "fin", "desde_s": 17.0}, "que": "cierre", "texto": "",
+             "pictograma": ""}])),
             sin, m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn(
@@ -470,8 +515,9 @@ class ArmarGraficos(unittest.TestCase):
 
     def test_17_con_panel_la_salida_manda_a_la_ventana_del_momento(self):
         """Con panel la ventana no es del gráfico: correr el momento o anclar antes."""
-        uno = m1(grafico=g_03(golpes=[{"en": 11.5, "que": "aparece", "texto": ""},
-                                      {"en": 17.5, "que": "cierre", "texto": ""}]))
+        uno = m1(grafico=g_03(golpes=[
+            {"en": 11.5, "que": "aparece", "texto": "", "pictograma": "clock"},
+            {"en": 17.5, "que": "cierre", "texto": "", "pictograma": ""}]))
         uno["paneles"] = [{"capas": []}]
         salida = self.tmp / "salida-s056-panel"
         r, _ = self.correr(vm([uno, m2(), m3()]), salida=salida)
@@ -488,8 +534,8 @@ class ArmarGraficos(unittest.TestCase):
         """Un golpe anclado a un número no tiene palabra que citar."""
         salida = self.tmp / "salida-s056-sin-palabra"
         r, _ = self.correr(vm([m1(grafico=g_03(hasta=17.6, golpes=[
-            {"en": 11.5, "que": "aparece", "texto": ""},
-            {"en": 17.2, "que": "cierre", "texto": ""}])),
+            {"en": 11.5, "que": "aparece", "texto": "", "pictograma": "clock"},
+            {"en": 17.2, "que": "cierre", "texto": "", "pictograma": ""}])),
             m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("momento 1 (g03): el último golpe (17.20 s) queda a 0.40 s del fin de "
@@ -502,7 +548,8 @@ class ArmarGraficos(unittest.TestCase):
         """Sin la clave `texto`, problema con el mensaje; con `""` pasa."""
         salida = self.tmp / "salida-sin-texto"
         r, _ = self.correr(vm([m1(grafico=g_03(golpes=[
-            {"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece"}])),
+            {"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece",
+             "pictograma": "clock"}])),
             m2(), m3()]), salida=salida)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("momento 1 (g03) golpe 1: falta 'texto' (las palabras que se leen en "
@@ -510,7 +557,8 @@ class ArmarGraficos(unittest.TestCase):
         self.assertFalse(salida.exists())
 
         r2, _ = self.correr(vm([m1(grafico=g_03(golpes=[
-            {"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece", "texto": ""}])),
+            {"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece", "texto": "",
+             "pictograma": "clock"}])),
             m2(), m3()]))
         self.assertEqual(r2.returncode, 0, r2.stderr)
 
@@ -522,7 +570,7 @@ class ArmarGraficos(unittest.TestCase):
              "texto_hablado": "tu idea",
              "grafico": {"id": "g05", "idea": "la idea", "forma": "globo",
                          "golpes": [{"en": 18.68, "que": "tu idea entra como un globo",
-                                     "texto": "TU IDEA"}]}},
+                                     "texto": "TU IDEA", "pictograma": "clock"}]}},
             m3()])
         salida = self.tmp / "salida-s058-temprano"
         r, _ = self.correr_palabras(temprano, palabras, salida=salida)
@@ -537,9 +585,9 @@ class ArmarGraficos(unittest.TestCase):
             {"n": 1, "desde": 18.5, "hasta": 24.6, "funcion": "CONTEXTO",
              "texto_hablado": "tu idea",
              "grafico": {"id": "g05", "idea": "la idea", "forma": "globo",
-                         "golpes": [{"en": 18.5, "que": "empieza", "texto": ""},
+                         "golpes": [{"en": 18.5, "que": "empieza", "texto": "", "pictograma": "clock"},
                                     {"en": {"palabra": "idea", "desde_s": 22.98},
-                                     "que": "llega", "texto": "TU IDEA"}]}},
+                                     "que": "llega", "texto": "TU IDEA", "pictograma": ""}]}},
             m3()])
         r2, _ = self.correr_palabras(anclado, palabras)
         self.assertEqual(r2.returncode, 0, r2.stderr)
@@ -551,7 +599,7 @@ class ArmarGraficos(unittest.TestCase):
              "texto_hablado": "programador",
              "grafico": {"id": "g06", "idea": "quién", "forma": "rotulo",
                          "golpes": [{"en": 20.0, "que": "aparece",
-                                     "texto": "PROGRAMADOR"}]}},
+                                     "texto": "PROGRAMADOR", "pictograma": "clock"}]}},
             m3()])
         r, _ = self.correr_palabras(ok, [("programador,", 20.3, 20.8)])
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -561,7 +609,7 @@ class ArmarGraficos(unittest.TestCase):
              "texto_hablado": "programadores",
              "grafico": {"id": "g06", "idea": "quiénes", "forma": "rotulo",
                          "golpes": [{"en": 20.0, "que": "aparece",
-                                     "texto": "PROGRAMADORES"}]}},
+                                     "texto": "PROGRAMADORES", "pictograma": "clock"}]}},
             m3()])
         r2, _ = self.correr_palabras(mal, [("programador", 22.0, 22.5)])
         self.assertEqual(r2.returncode, 1, r2.stdout)
@@ -574,7 +622,7 @@ class ArmarGraficos(unittest.TestCase):
             {"n": 1, "desde": 20.0, "hasta": 24.0, "funcion": "CONTEXTO",
              "texto_hablado": "dos",
              "grafico": {"id": "g06", "idea": "dos", "forma": "rotulo",
-                         "golpes": [{"en": 20.0, "que": "aparece", "texto": "DOS"}]}},
+                         "golpes": [{"en": 20.0, "que": "aparece", "texto": "DOS", "pictograma": "clock"}]}},
             m3()])
         r, _ = self.correr_palabras(corta, [("dos", 21.0, 21.4)])
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -583,8 +631,8 @@ class ArmarGraficos(unittest.TestCase):
             {"n": 1, "desde": 18.5, "hasta": 24.0, "funcion": "CONTEXTO",
              "texto_hablado": "cambios",
              "grafico": {"id": "g06", "idea": "cambios", "forma": "rotulo",
-                         "golpes": [{"en": 18.5, "que": "empieza", "texto": ""},
-                                    {"en": 21.0, "que": "aparece", "texto": "CAMBIOS"}]}},
+                         "golpes": [{"en": 18.5, "que": "empieza", "texto": "", "pictograma": "clock"},
+                                    {"en": 21.0, "que": "aparece", "texto": "CAMBIOS", "pictograma": ""}]}},
             m3()])
         r2, _ = self.correr_palabras(antes, [("cambios", 19.5, 19.9)])
         self.assertEqual(r2.returncode, 0, r2.stderr)
@@ -593,7 +641,7 @@ class ArmarGraficos(unittest.TestCase):
             {"n": 1, "desde": 19.8, "hasta": 22.0, "funcion": "CONTEXTO",
              "texto_hablado": "cambios",
              "grafico": {"id": "g06", "idea": "cambios", "forma": "rotulo",
-                         "golpes": [{"en": 20.0, "que": "aparece", "texto": "CAMBIOS"}]}},
+                         "golpes": [{"en": 20.0, "que": "aparece", "texto": "CAMBIOS", "pictograma": "clock"}]}},
             m3()])
         r3, _ = self.correr_palabras(fuera, [("cambios", 25.0, 25.4)])
         self.assertEqual(r3.returncode, 0, r3.stderr)
@@ -604,13 +652,14 @@ class ArmarGraficos(unittest.TestCase):
         r = self.revisar(vm([m1(), m2(), m3()]))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("g03 11.500-18.000 s (6.500 s, 2 golpes)", r.stdout)
-        self.assertIn('    11.50 s  "tenías"       —            ← aparece', r.stdout)
+        self.assertIn('    11.50 s  "tenías"       —            [clock]            ← aparece',
+                      r.stdout)
         self.assertIn("OK 2 gráficos", r.stdout)
         self.assertFalse((self.tmp / "salida").exists())
 
         malo = vm([m1(grafico=g_03(golpes=[
-            {"en": 11.5, "que": "aparece"},
-            {"en": 14.0, "que": "software", "texto": "SOFTWARE"}])), m2(), m3()])
+            {"en": 11.5, "que": "aparece", "pictograma": "clock"},
+            {"en": 14.0, "que": "software", "texto": "SOFTWARE", "pictograma": ""}])), m2(), m3()])
         r2 = self.revisar(malo)
         self.assertEqual(r2.returncode, 1, r2.stdout)
         self.assertIn("falta 'texto'", r2.stdout)
@@ -620,8 +669,8 @@ class ArmarGraficos(unittest.TestCase):
 
     def test_25_paquetes_trae_el_texto_de_cada_golpe(self):
         r, salida = self.correr(vm([m1(grafico=g_03(golpes=[
-            {"en": 11.5, "que": "aparece", "texto": "DOS CAMINOS"},
-            {"en": 14.0, "que": "camino 1", "texto": ""}])), m2(), m3()]))
+            {"en": 11.5, "que": "aparece", "texto": "DOS CAMINOS", "pictograma": "clock"},
+            {"en": 14.0, "que": "camino 1", "texto": "", "pictograma": ""}])), m2(), m3()]))
         self.assertEqual(r.returncode, 0, r.stderr)
         g = self.grafico(self.leer(salida, "paquetes.json"), "g03")
         self.assertEqual([go["texto"] for go in g["golpes"]], ["DOS CAMINOS", ""])
@@ -727,6 +776,232 @@ class ArmarGraficos(unittest.TestCase):
         r3, salida3 = self.correr(vm([m1(), m2(), m3()]), salida=self.tmp / "salida-iconos-real")
         self.assertEqual(r3.returncode, 0, r3.stderr)
         self.assertTrue((salida3 / "iconos" / "iconos.svg").is_file())
+
+    # 30 — el pictograma de cada golpe es obligatorio (S-061) -------------------
+    def test_30_pictograma_obligatorio(self):
+        """Sin la clave, problema; con "", con uno y con varios, pasa."""
+        salida = self.tmp / "salida-sin-pictograma"
+        r, _ = self.correr(plan([golpe(19.7)], forma="frase"), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g07) golpe 1: falta 'pictograma' (el nombre del pictograma "
+                      'que aparece en ese golpe, una lista, o "" si no aparece ninguno)',
+                      r.stderr)
+        self.assertFalse(salida.exists())
+
+        for i, picto in enumerate(["", "clock", ["user", "code"]]):
+            with self.subTest(picto=picto):
+                r2, _ = self.correr(plan([golpe(19.7, pictograma=picto)], forma="frase"),
+                                    salida=self.tmp / f"salida-picto-{i}")
+                self.assertEqual(r2.returncode, 0, r2.stderr)
+
+    # 31 — nombres del catálogo y normalización (S-061) ------------------------
+    def test_31_nombres_que_no_existen_y_normalizacion(self):
+        """Un nombre mal escrito dice los parecidos; mayúsculas y `i-` se aceptan."""
+        r, _ = self.correr(plan([golpe(19.7, pictograma="clok")], forma="frase"))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('momento 1 (g07) golpe 1: el pictograma "clok" no existe (¿clock?)',
+                      r.stderr)
+        self.assertIn("por lo que la cosa es, en inglés", r.stderr)
+
+        r2, _ = self.correr(plan([golpe(19.7, pictograma="zzzzzz")], forma="frase"),
+                            salida=self.tmp / "salida-zzz")
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn('el pictograma "zzzzzz" no existe:', r2.stderr)
+        self.assertNotIn("(¿", r2.stderr)
+
+        for i, picto in enumerate(["i-clock", "Clock", ["I-CODE", "User"]]):
+            with self.subTest(picto=picto):
+                r3, _ = self.correr(plan([golpe(19.7, pictograma=picto)], forma="frase"),
+                                    salida=self.tmp / f"salida-norm-{i}")
+                self.assertEqual(r3.returncode, 0, r3.stderr)
+
+    # 32 — hacen falta dibujos (S-061) -----------------------------------------
+    def test_32_hacen_falta_dibujos(self):
+        """Forma `lista`: con 1 de 4 no alcanza (mínimo 2), con 2 pasa; `frase` no exige."""
+        cuatro = [golpe(19.7, pictograma="clock")] + [golpe(t, pictograma="")
+                                                      for t in (20.4, 21.0, 21.6)]
+        r, _ = self.correr(plan(cuatro, forma="lista"))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g07): 1 de 4 golpes lleva pictograma (mínimo 2): cada cosa "
+                      "que se nombra se muestra con su dibujo; un gráfico de solo rótulos es "
+                      "una lista de texto", r.stderr)
+
+        cuatro[1]["pictograma"] = "user"
+        r2, _ = self.correr(plan(cuatro, forma="lista"), salida=self.tmp / "salida-lista-ok")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+
+        r3, _ = self.correr(plan([golpe(t, pictograma="") for t in (19.7, 20.4, 21.0)],
+                                 forma="frase"), salida=self.tmp / "salida-frase")
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+
+    # 33 — no más golpes de los que entran (S-061) --------------------------------
+    def test_33_no_mas_golpes_de_los_que_entran(self):
+        """5 en franja y 5 en panel no entran; 5 a pantalla completa sí; 6 no."""
+        cinco = [golpe(19.7 + 0.7 * i, pictograma="clock") for i in range(5)]
+        r, _ = self.correr(plan(cinco, forma="frase"))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g07): 5 golpes en una franja (máximo 4): partir la idea en "
+                      "dos gráficos o quitar elementos", r.stderr)
+
+        r2, _ = self.correr(plan(cinco, forma="frase", paneles=True),
+                            salida=self.tmp / "salida-panel-5")
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn("5 golpes en un panel (máximo 4)", r2.stderr)
+
+        r3, _ = self.correr(plan(cinco, forma="frase", zona="pantalla"),
+                            salida=self.tmp / "salida-pantalla-5")
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+
+        seis = [golpe(19.7 + 0.65 * i, pictograma="clock") for i in range(6)]
+        r4, _ = self.correr(plan(seis, forma="frase", zona="pantalla"),
+                            salida=self.tmp / "salida-pantalla-6")
+        self.assertEqual(r4.returncode, 1, r4.stdout)
+        self.assertIn("6 golpes a pantalla completa (máximo 5)", r4.stderr)
+
+    # 34 — `--revisar` y `paquetes.json` con los pictogramas (S-061) --------------
+    def test_34_revisar_y_paquetes(self):
+        """`--revisar` agrega la columna; `paquetes.json` trae `pictogramas` normalizado."""
+        golpes = [golpe(19.7, pictograma="Clock", texto="UNO"),
+                  golpe(20.4, pictograma=["I-USER", "Code"], texto="DOS"),
+                  golpe(21.1, pictograma="", texto="TRES")]
+        r = self.revisar(plan(golpes))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("[clock]", r.stdout)
+        self.assertIn("[user, code]", r.stdout)
+        self.assertIn("[—]", r.stdout)
+
+        r2, salida = self.correr(plan(golpes))
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        g = self.grafico(self.leer(salida, "paquetes.json"), "g07")
+        self.assertEqual([go["pictogramas"] for go in g["golpes"]],
+                         [["clock"], ["user", "code"], []])
+
+    # 35 — el catálogo que no existe (S-061) -------------------------------------
+    def test_35_catalogo_que_no_existe(self):
+        """Un solo problema, sin `no existe`, en los dos modos."""
+        falta = self.tmp / "no está" / "CATALOGO.txt"
+        golpes = [golpe(19.7, pictograma="clock"), golpe(20.4, pictograma="user")]
+        r = self.revisar(plan(golpes, forma="frase"), catalogo=falta)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertEqual(r.stdout.count("falta el catálogo de pictogramas:"), 1)
+        self.assertIn(f"falta el catálogo de pictogramas: {falta}", r.stdout)
+        self.assertIn("FALLA 1 problemas", r.stdout)
+        self.assertNotIn("no existe", r.stdout)
+
+        r2, salida = self.correr(plan(golpes, forma="frase"), catalogo=falta)
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn(f"falta el catálogo de pictogramas: {falta}", r2.stderr)
+        self.assertFalse(salida.exists())
+
+        import armar_graficos
+        self.assertEqual(armar_graficos.CATALOGO,
+                         Path(armar_graficos.__file__).resolve().parents[2]
+                         / "_sistema" / "hyperframes" / "iconos" / "CATALOGO.txt")
+        self.assertTrue(armar_graficos.CATALOGO.is_file())
+
+
+    # 36 — el esqueleto trae cada golpe armado (S-063) -------------------------
+    def kit_css(self, css, nombre="kit-var"):
+        """Un kit con el `base.css` que se le pase (S-063)."""
+        kit = self.tmp / nombre
+        (kit / "vendor").mkdir(parents=True, exist_ok=True)
+        (kit / "base.css").write_text(css, encoding="utf-8")
+        (kit / "vendor" / "gsap.min.js").write_text("// gsap\n", encoding="utf-8")
+        return kit
+
+    def test_36_esqueleto_con_panel_y_dos_golpes(self):
+        """Cada golpe con su contenedor de caja, pictograma, texto, entrada y salida."""
+        golpes = [golpe(19.7, texto="ESPERAR", pictograma="clock", que="entra el reloj"),
+                  {"en": {"palabra": "y", "desde_s": 21.7},
+                   "que": "una flecha baja al paso siguiente", "texto": "", "pictograma": ""}]
+        # la palabra "y" se dice a 21.8 s de montaje: el golpe queda en 21.7 (adelanto −0,1)
+        r, salida = self.correr_palabras(plan(golpes, forma="frase", paneles=True),
+                                         [("y", 21.8, 22.1)])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        html = (salida / "compositions" / "g07.html").read_text(encoding="utf-8")
+        self.assertIn("<!-- golpe 1 (t 0.200 s): entra el reloj -->", html)
+        self.assertIn('<!-- golpe 2 (t 2.200 s, "y"): una flecha baja al paso siguiente -->', html)
+        self.assertIn('<div id="g07-g1" class="g07-golpe">', html)
+        self.assertIn('<div id="g07-g2" class="g07-golpe">', html)
+        self.assertLess(html.index('id="g07-g1"'), html.index('id="g07-g2"'))
+        self.assertIn('<svg class="g07-pic" width="200" height="200">'
+                      '<use href="iconos/iconos.svg#i-clock"/></svg>', html)
+        self.assertIn('<div class="g07-texto">ESPERAR</div>', html)
+        self.assertIn("<!-- sin pictograma ni texto: lo que aparece se dibuja a mano aquí -->",
+                      html)
+        self.assertIn('[data-composition-id="g07"] .g07-golpe { position: absolute; '
+                      "left: 0; top: 0; width: 1080px; height: 1920px; }", html)
+        self.assertIn("var S = '[data-composition-id=\"g07\"] ';", html)
+        self.assertIn('tl.fromTo(S + "#g07-g1", { opacity: 0 }, '
+                      "{ opacity: 1, duration: 0.25 }, 0.2);", html)
+        self.assertIn('tl.fromTo(S + "#g07-g2", { opacity: 0 }, '
+                      "{ opacity: 1, duration: 0.25 }, 2.2);", html)
+        self.assertIn('tl.to(S + ".g07-golpe", { opacity: 0, duration: 0.25 }, 5.05);', html)
+        self.assertIn('window.__timelines["g07"] = tl;', html)
+
+    def test_37_dos_pictogramas_texto_escapado_y_guiones(self):
+        """Dos `<svg>`; `<`, `&` y comillas escapados; `--` fuera de los comentarios."""
+        golpes = [golpe(19.7, texto='A < B & "C"', pictograma=["user", "code"],
+                        que="doble--guion")]
+        r, salida = self.correr(plan(golpes, forma="frase"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        html = (salida / "compositions" / "g07.html").read_text(encoding="utf-8")
+        self.assertIn('<use href="iconos/iconos.svg#i-user"/>', html)
+        self.assertIn('<use href="iconos/iconos.svg#i-code"/>', html)
+        self.assertEqual(html.count('class="g07-pic"'), 2)
+        self.assertIn('<div class="g07-texto">A &lt; B &amp; &quot;C&quot;</div>', html)
+        linea = html.split("<!-- golpe 1")[1].split("-->")[0]
+        self.assertNotIn("--", linea)
+        self.assertIn("doble–guion", linea)
+        self.assertNotIn("sin pictograma ni texto", html)
+
+    def test_38_dibujo_min_y_fondos_del_kit(self):
+        """`--dibujo-min` manda el tamaño; `--fondo-panel`/`--fondo-pantalla`, el fondo."""
+        kit = self.kit_css(":root { --dibujo-min: 320px; }\n")
+        r, salida = self.correr(plan([golpe(19.7, pictograma="clock")], forma="frase"),
+                                kit=kit, salida=self.tmp / "sal-320")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        html = (salida / "compositions" / "g07.html").read_text(encoding="utf-8")
+        self.assertIn('<svg class="g07-pic" width="320" height="320">', html)
+
+        uno = m1()
+        uno["paneles"] = [{"capas": []}]
+        kit2 = self.kit_css(":root { --fondo-panel: #fff; }\n", "kit-panel")
+        r2, salida2 = self.correr(vm([uno, m2(), m3()]), kit=kit2,
+                                  salida=self.tmp / "sal-panel")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        panel = (salida2 / "compositions" / "g03.html").read_text(encoding="utf-8")
+        self.assertIn('[data-composition-id="g03"] #g03-fondo { position: absolute; '
+                      "left: 0; top: 0; width: 1080px; height: 960px; "
+                      "background: var(--fondo-panel); }", panel)
+
+        r3, salida3 = self.correr(vm([uno, m2(), m3()]), salida=self.tmp / "sal-sin-fondo")
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+        sin = (salida3 / "compositions" / "g03.html").read_text(encoding="utf-8")
+        self.assertIn('[data-composition-id="g03"] #g03-fondo { position: absolute; '
+                      "left: 0; top: 0; width: 1080px; height: 960px; }", sin)
+        self.assertNotIn("background", sin)
+
+        dos = m2(grafico=g_04(zona="pantalla"))
+        kit3 = self.kit_css(":root { --fondo-pantalla: #000; }\n", "kit-pantalla")
+        r4, salida4 = self.correr(vm([dos, m3()]), kit=kit3, salida=self.tmp / "sal-pant")
+        self.assertEqual(r4.returncode, 0, r4.stderr)
+        pant = (salida4 / "compositions" / "g04.html").read_text(encoding="utf-8")
+        self.assertIn('[data-composition-id="g04"] #g04-fondo { position: absolute; '
+                      "inset: 0; background: var(--fondo-pantalla); }", pant)
+
+    def test_39_esqueleto_existente_no_se_toca(self):
+        """Un `compositions/<id>.html` que ya existe queda igual si la duración no cambia."""
+        datos = plan([golpe(19.7, pictograma="clock")], forma="frase")
+        r, salida = self.correr(datos)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        ruta = salida / "compositions" / "g07.html"
+        mio = ('<template id="g07-template">\n  <div id="root" data-composition-id="g07" '
+               'data-duration="5.400"></div>\n</template>\n')
+        ruta.write_text(mio, encoding="utf-8")
+        r2, _ = self.correr(datos)
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        self.assertEqual(ruta.read_text(encoding="utf-8"), mio)
 
 
 if __name__ == "__main__":

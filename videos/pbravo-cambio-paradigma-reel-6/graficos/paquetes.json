@@ -1,0 +1,1078 @@
+{
+  "check_at": "1.15,2.49,4.13,5.77,7.57,8.95,10.82,12.39,13.87,15.06,17.17,17.89,22.47,24.19,25.05,27.26,28.40,29.88,30.55,36.83,38.02,39.10,40.66,41.47,45.40,46.40,48.94,50.48,52.60,53.92,55.59,56.40,58.41,59.46",
+  "video": "pbravo-cambio-paradigma-reel-6",
+  "formato": "reel",
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "duracion_s": 59.91,
+  "zona_segura": {
+    "x0": 65,
+    "x1": 1015,
+    "y0": 270,
+    "y1": 1250
+  },
+  "estilo_graficos": "estilos\\graficos\\stickers-pastel\\kit",
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 1,
+      "funcion": "HOOK",
+      "texto_hablado": "La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia.",
+      "idea": "el espectador tiene que entender que la IA no borra la dirección: la mueve de lugar",
+      "forma": "frase",
+      "contenido": [
+        "la oración clave en la franja, palabra por palabra",
+        "\"NO ELIMINA\" subrayado en acento, y \"DIRECCIÓN\" en negativo (lo que se descarta)",
+        "al final, una flecha que tuerce: lo que cambia es el lugar de la dirección"
+      ],
+      "zona": "banda",
+      "desde_s": 0.699,
+      "hasta_s": 6.22,
+      "duracion_s": 5.521,
+      "archivo": "compositions/g01.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "artificial",
+          "que": "entra la línea de contexto con la primera palabra dicha",
+          "texto": "LA INTELIGENCIA ARTIFICIAL",
+          "selector": "#g01-g1"
+        },
+        {
+          "n": 2,
+          "t": 1.34,
+          "palabra": "elimina",
+          "que": "aparece la línea fuerte en acento, con el subrayado",
+          "texto": "NO ELIMINA",
+          "selector": "#g01-g2"
+        },
+        {
+          "n": 3,
+          "t": 2.981,
+          "palabra": "direccion",
+          "que": "se completa la oración y se dibuja la flecha que tuerce",
+          "texto": "LA NECESIDAD DE DIRECCIÓN",
+          "selector": "#g01-g3"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "artificial",
+          "t": 0.1,
+          "fin": 0.82
+        },
+        {
+          "texto": "no",
+          "t": 1.24,
+          "fin": 1.36
+        },
+        {
+          "texto": "elimina",
+          "t": 1.44,
+          "fin": 2.061
+        },
+        {
+          "texto": "la",
+          "t": 2.181,
+          "fin": 2.261
+        },
+        {
+          "texto": "necesidad",
+          "t": 2.321,
+          "fin": 2.861
+        },
+        {
+          "texto": "de",
+          "t": 2.901,
+          "fin": 3.001
+        },
+        {
+          "texto": "dirección,",
+          "t": 3.081,
+          "fin": 3.581
+        },
+        {
+          "texto": "sino",
+          "t": 4.042,
+          "fin": 4.202
+        },
+        {
+          "texto": "que",
+          "t": 4.222,
+          "fin": 4.282
+        },
+        {
+          "texto": "la",
+          "t": 4.742,
+          "fin": 4.822
+        },
+        {
+          "texto": "cambia.",
+          "t": 5.022,
+          "fin": 5.402
+        }
+      ],
+      "cara": {
+        "x0": 141,
+        "y0": 154,
+        "x1": 874,
+        "y1": 1114
+      },
+      "rasgos": {
+        "x0": 205,
+        "y0": 321,
+        "x1": 820,
+        "y1": 1004
+      },
+      "libre": [
+        {
+          "nombre": "abajo",
+          "x0": 65,
+          "y0": 1044,
+          "x1": 1015,
+          "y1": 1250,
+          "alto": 206
+        }
+      ],
+      "panel": null,
+      "panel_fondo": null
+    },
+    {
+      "id": "g02",
+      "momento": 2,
+      "funcion": "REVELACION",
+      "texto_hablado": "el cambio de paradigma",
+      "idea": "el espectador tiene que quedarse con el nombre del bloque: el cambio de paradigma",
+      "forma": "definicion",
+      "contenido": [
+        "el nombre del concepto, en grande, al centro",
+        "debajo, la bisagra: una flecha que gira de un lado al otro (eso es lo que cambió)"
+      ],
+      "zona": "pantalla",
+      "desde_s": 7.119,
+      "hasta_s": 9.4,
+      "duracion_s": 2.281,
+      "archivo": "compositions/g02.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "paradigma",
+          "que": "entra la tarjeta con el nombre y, debajo, la flecha que gira",
+          "texto": "EL CAMBIO DE PARADIGMA",
+          "selector": "#g02-g1"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "paradigma",
+          "t": 0.1,
+          "fin": 0.56
+        },
+        {
+          "texto": "hasta",
+          "t": 0.759,
+          "fin": 0.959
+        },
+        {
+          "texto": "hace",
+          "t": 0.999,
+          "fin": 1.239
+        },
+        {
+          "texto": "muy",
+          "t": 1.459,
+          "fin": 1.599
+        },
+        {
+          "texto": "poco",
+          "t": 1.719,
+          "fin": 1.98
+        }
+      ],
+      "cara": {
+        "x0": 175,
+        "y0": 425,
+        "x1": 738,
+        "y1": 1191
+      },
+      "rasgos": {
+        "x0": 212,
+        "y0": 605,
+        "x1": 665,
+        "y1": 1059
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 565,
+          "alto": 295
+        },
+        {
+          "nombre": "abajo",
+          "x0": 65,
+          "y0": 1099,
+          "x1": 1015,
+          "y1": 1250,
+          "alto": 151
+        }
+      ],
+      "panel": null,
+      "panel_fondo": null
+    },
+    {
+      "id": "g03",
+      "momento": 3,
+      "funcion": "CONTEXTO",
+      "texto_hablado": "hasta hace muy poco si tenías una idea para un software tenías básicamente dos alternativas O aprendías a programar o buscabas a alguien que supiera programar.",
+      "idea": "antes, una idea de software solo tenía dos caminos: aprender a programar o buscarse a alguien que supiera",
+      "forma": "bifurcacion",
+      "contenido": [
+        "una ampolleta (tu idea), arriba",
+        "el camino que sale de la ampolleta y se abre en dos ramas",
+        "rama 1: una pantalla con código (aprender a programar)",
+        "rama 2: un billete (pagarle a alguien que sepa)"
+      ],
+      "zona": "pantalla",
+      "desde_s": 10.37,
+      "hasta_s": 18.34,
+      "duracion_s": 7.97,
+      "archivo": "compositions/g03.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "idea",
+          "que": "aparece la ampolleta arriba, sola",
+          "texto": "TU IDEA",
+          "selector": "#g03-g1"
+        },
+        {
+          "n": 2,
+          "t": 1.571,
+          "palabra": "tenias",
+          "que": "baja el camino desde la ampolleta",
+          "texto": "",
+          "selector": "#g03-g2"
+        },
+        {
+          "n": 3,
+          "t": 3.052,
+          "palabra": "dos",
+          "que": "el camino se abre en dos ramas",
+          "texto": "DOS CAMINOS",
+          "selector": "#g03-g3"
+        },
+        {
+          "n": 4,
+          "t": 4.245,
+          "palabra": "aprendias",
+          "que": "la rama 1 llega a su pantalla con código",
+          "texto": "APRENDER",
+          "selector": "#g03-g4"
+        },
+        {
+          "n": 5,
+          "t": 6.347,
+          "palabra": "alguien",
+          "que": "la rama 2 llega a su billete",
+          "texto": "PAGARLE A ALGUIEN",
+          "selector": "#g03-g5"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "idea",
+          "t": 0.1,
+          "fin": 0.28
+        },
+        {
+          "texto": "para",
+          "t": 0.38,
+          "fin": 0.54
+        },
+        {
+          "texto": "un",
+          "t": 0.6,
+          "fin": 0.68
+        },
+        {
+          "texto": "software",
+          "t": 0.84,
+          "fin": 1.361
+        },
+        {
+          "texto": "tenías",
+          "t": 1.671,
+          "fin": 1.991
+        },
+        {
+          "texto": "básicamente",
+          "t": 2.071,
+          "fin": 2.752
+        },
+        {
+          "texto": "dos",
+          "t": 3.152,
+          "fin": 3.292
+        },
+        {
+          "texto": "alternativas",
+          "t": 3.372,
+          "fin": 3.913
+        },
+        {
+          "texto": "O",
+          "t": 4.245,
+          "fin": 4.305
+        },
+        {
+          "texto": "aprendías",
+          "t": 4.345,
+          "fin": 4.745
+        },
+        {
+          "texto": "a",
+          "t": 4.785,
+          "fin": 4.825
+        },
+        {
+          "texto": "programar",
+          "t": 4.865,
+          "fin": 5.366
+        },
+        {
+          "texto": "o",
+          "t": 5.786,
+          "fin": 5.846
+        },
+        {
+          "texto": "buscabas",
+          "t": 5.886,
+          "fin": 6.286
+        },
+        {
+          "texto": "a",
+          "t": 6.306,
+          "fin": 6.326
+        },
+        {
+          "texto": "alguien",
+          "t": 6.447,
+          "fin": 6.727
+        },
+        {
+          "texto": "que",
+          "t": 6.787,
+          "fin": 6.887
+        },
+        {
+          "texto": "supiera",
+          "t": 6.927,
+          "fin": 7.247
+        },
+        {
+          "texto": "programar.",
+          "t": 7.307,
+          "fin": 7.787
+        }
+      ],
+      "cara": {
+        "x0": 219,
+        "y0": 527,
+        "x1": 788,
+        "y1": 1227
+      },
+      "rasgos": {
+        "x0": 221,
+        "y0": 659,
+        "x1": 735,
+        "y1": 1120
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 619,
+          "alto": 349
+        }
+      ],
+      "panel": null,
+      "panel_fondo": null
+    },
+    {
+      "id": "g05",
+      "momento": 5,
+      "funcion": "PROBLEMA",
+      "texto_hablado": "explicarle tu idea a un programador, esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas.",
+      "idea": "el segundo camino costaba una cadena de pasos que no dependían de ti",
+      "forma": "lista",
+      "contenido": [
+        "renglón 1: una figura con una ampolleta hablándole a otra con una pantalla de código (explicar)",
+        "renglón 2: un reloj (esperar)",
+        "renglón 3: un billete (pagar)",
+        "renglón 4: un documento con marcas rojas (corregir)"
+      ],
+      "zona": "banda",
+      "desde_s": 22.02,
+      "hasta_s": 31.0,
+      "duracion_s": 8.98,
+      "archivo": "compositions/g05.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "explicarle",
+          "que": "entra el renglón 1 con sus dos figuras",
+          "texto": "EXPLICAR",
+          "selector": "#g05-g1"
+        },
+        {
+          "n": 2,
+          "t": 1.722,
+          "palabra": "programador",
+          "que": "el renglón 1 marca la pantalla con código y se le pone el rótulo",
+          "texto": "PROGRAMADOR",
+          "selector": "#g05-g2"
+        },
+        {
+          "n": 3,
+          "t": 2.584,
+          "palabra": "esperar",
+          "que": "entra el renglón 2 con el reloj",
+          "texto": "ESPERAR",
+          "selector": "#g05-g3"
+        },
+        {
+          "n": 4,
+          "t": 4.786,
+          "palabra": "pagarle",
+          "que": "entra el renglón 3 con el billete",
+          "texto": "PAGAR",
+          "selector": "#g05-g4"
+        },
+        {
+          "n": 5,
+          "t": 5.926,
+          "palabra": "despues",
+          "que": "una flecha une el renglón 3 con el que viene",
+          "texto": "",
+          "selector": "#g05-g5"
+        },
+        {
+          "n": 6,
+          "t": 7.407,
+          "palabra": "corregir",
+          "que": "entra el renglón 4 con el documento marcado",
+          "texto": "CORREGIR",
+          "selector": "#g05-g6"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "explicarle",
+          "t": 0.1,
+          "fin": 0.741
+        },
+        {
+          "texto": "tu",
+          "t": 0.921,
+          "fin": 1.021
+        },
+        {
+          "texto": "idea",
+          "t": 1.061,
+          "fin": 1.381
+        },
+        {
+          "texto": "a",
+          "t": 1.561,
+          "fin": 1.641
+        },
+        {
+          "texto": "un",
+          "t": 1.681,
+          "fin": 1.761
+        },
+        {
+          "texto": "programador,",
+          "t": 1.822,
+          "fin": 2.402
+        },
+        {
+          "texto": "esperar",
+          "t": 2.684,
+          "fin": 3.044
+        },
+        {
+          "texto": "a",
+          "t": 3.084,
+          "fin": 3.124
+        },
+        {
+          "texto": "que",
+          "t": 3.184,
+          "fin": 3.265
+        },
+        {
+          "texto": "tuviera",
+          "t": 3.325,
+          "fin": 3.665
+        },
+        {
+          "texto": "tiempo,",
+          "t": 3.885,
+          "fin": 4.325
+        },
+        {
+          "texto": "pagarle",
+          "t": 4.886,
+          "fin": 5.506
+        },
+        {
+          "texto": "y",
+          "t": 5.866,
+          "fin": 5.926
+        },
+        {
+          "texto": "después",
+          "t": 6.026,
+          "fin": 6.607
+        },
+        {
+          "texto": "empezar",
+          "t": 6.967,
+          "fin": 7.367
+        },
+        {
+          "texto": "a",
+          "t": 7.387,
+          "fin": 7.447
+        },
+        {
+          "texto": "corregir",
+          "t": 7.507,
+          "fin": 7.888
+        },
+        {
+          "texto": "cosas.",
+          "t": 8.068,
+          "fin": 8.388
+        },
+        {
+          "texto": "Hoy",
+          "t": 8.648,
+          "fin": 8.789
+        }
+      ],
+      "cara": {
+        "x0": 63,
+        "y0": 879,
+        "x1": 843,
+        "y1": 1625
+      },
+      "rasgos": {
+        "x0": 92,
+        "y0": 1000,
+        "x1": 824,
+        "y1": 1505
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 960,
+          "alto": 690
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g06",
+      "momento": 6,
+      "funcion": "CONTRASTE",
+      "texto_hablado": "Hoy tienes una posibilidad completamente diferente. La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software.",
+      "idea": "hoy la IA se hace cargo de buena parte del trabajo técnico",
+      "forma": "proporcion",
+      "contenido": [
+        "una barra del trabajo técnico entero",
+        "la parte que toma la IA, encendida en acento",
+        "una pantalla con código marcando cuál es ese trabajo",
+        "el resto de la barra, apagado: lo que sigue siendo tuyo"
+      ],
+      "zona": "banda",
+      "desde_s": 36.384,
+      "hasta_s": 41.92,
+      "duracion_s": 5.536,
+      "archivo": "compositions/g06.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "asumir",
+          "que": "aparece la pantalla con código y el rótulo que la nombra",
+          "texto": "LA IA",
+          "selector": "#g06-g1"
+        },
+        {
+          "n": 2,
+          "t": 1.181,
+          "palabra": "parte",
+          "que": "se dibuja la barra y se va encendiendo la parte de la IA",
+          "texto": "BUENA PARTE",
+          "selector": "#g06-g2"
+        },
+        {
+          "n": 3,
+          "t": 2.261,
+          "palabra": "tecnico",
+          "que": "el rótulo de la barra completa y la marca de lo que toma",
+          "texto": "TRABAJO TÉCNICO",
+          "selector": "#g06-g3"
+        },
+        {
+          "n": 4,
+          "t": 3.822,
+          "palabra": "construir",
+          "que": "la parte apagada queda del lado de la persona, con su flecha",
+          "texto": "CONSTRUIR",
+          "selector": "#g06-g4"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "asumir",
+          "t": 0.1,
+          "fin": 0.5
+        },
+        {
+          "texto": "buena",
+          "t": 0.82,
+          "fin": 1.12
+        },
+        {
+          "texto": "parte",
+          "t": 1.281,
+          "fin": 1.561
+        },
+        {
+          "texto": "del",
+          "t": 1.601,
+          "fin": 1.721
+        },
+        {
+          "texto": "trabajo",
+          "t": 1.781,
+          "fin": 2.161
+        },
+        {
+          "texto": "técnico",
+          "t": 2.361,
+          "fin": 2.841
+        },
+        {
+          "texto": "necesario",
+          "t": 2.941,
+          "fin": 3.542
+        },
+        {
+          "texto": "para",
+          "t": 3.642,
+          "fin": 3.802
+        },
+        {
+          "texto": "construir",
+          "t": 3.922,
+          "fin": 4.482
+        },
+        {
+          "texto": "software.",
+          "t": 4.502,
+          "fin": 5.443
+        }
+      ],
+      "cara": {
+        "x0": 145,
+        "y0": 158,
+        "x1": 852,
+        "y1": 1001
+      },
+      "rasgos": {
+        "x0": 217,
+        "y0": 321,
+        "x1": 742,
+        "y1": 881
+      },
+      "libre": [
+        {
+          "nombre": "abajo",
+          "x0": 65,
+          "y0": 921,
+          "x1": 1015,
+          "y1": 1250,
+          "alto": 329
+        }
+      ],
+      "panel": null,
+      "panel_fondo": null
+    },
+    {
+      "id": "g07",
+      "momento": 7,
+      "funcion": "CONTRASTE",
+      "texto_hablado": "Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy.",
+      "idea": "no te vas a volver programador, y yo tampoco lo soy",
+      "forma": "negacion",
+      "contenido": [
+        "una pantalla con código (el programador)",
+        "una X roja encima, que la descarta"
+      ],
+      "zona": "banda",
+      "desde_s": 44.946,
+      "hasta_s": 46.85,
+      "duracion_s": 1.904,
+      "archivo": "compositions/g07.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "programador",
+          "que": "entra la pantalla con código con su rótulo y la X roja la tacha",
+          "texto": "PROGRAMADOR",
+          "selector": "#g07-g1"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "programador.",
+          "t": 0.1,
+          "fin": 0.76
+        },
+        {
+          "texto": "Yo",
+          "t": 1.241,
+          "fin": 1.341
+        },
+        {
+          "texto": "no",
+          "t": 1.381,
+          "fin": 1.441
+        },
+        {
+          "texto": "lo",
+          "t": 1.501,
+          "fin": 1.581
+        },
+        {
+          "texto": "soy.",
+          "t": 1.621,
+          "fin": 1.821
+        }
+      ],
+      "cara": {
+        "x0": 243,
+        "y0": 195,
+        "x1": 840,
+        "y1": 1160
+      },
+      "rasgos": {
+        "x0": 284,
+        "y0": 353,
+        "x1": 779,
+        "y1": 1039
+      },
+      "libre": [
+        {
+          "nombre": "abajo",
+          "x0": 65,
+          "y0": 1079,
+          "x1": 1015,
+          "y1": 1250,
+          "alto": 171
+        }
+      ],
+      "panel": null,
+      "panel_fondo": null
+    },
+    {
+      "id": "g09",
+      "momento": 9,
+      "funcion": "PAYOFF",
+      "texto_hablado": "dirigir un equipo de inteligencias artificiales que van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior.",
+      "idea": "vas a dirigir un equipo de IAs que construye tu producto como un equipo senior",
+      "forma": "relacion",
+      "contenido": [
+        "tú, arriba, señalando el trabajo",
+        "tres pantallas con código conectadas contigo por flechas (el equipo de IA)",
+        "abajo, el producto armado saliendo del equipo",
+        "una insignia junto al equipo (el nivel senior)"
+      ],
+      "zona": "banda",
+      "desde_s": 48.49,
+      "hasta_s": 56.85,
+      "duracion_s": 8.36,
+      "archivo": "compositions/g09.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.001,
+          "palabra": "dirigir",
+          "que": "aparece tu figura arriba, con la flecha que sale de ti",
+          "texto": "TÚ DIRIGES",
+          "selector": "#g09-g1"
+        },
+        {
+          "n": 2,
+          "t": 1.542,
+          "palabra": "inteligencias",
+          "que": "entran las tres pantallas con código, conectadas a tu flecha",
+          "texto": "EQUIPO DE IA",
+          "selector": "#g09-g2"
+        },
+        {
+          "n": 3,
+          "t": 3.663,
+          "palabra": "van",
+          "que": "las flechas bajan del equipo al producto y el bloque empieza a armarse",
+          "texto": "CONSTRUIR",
+          "selector": "#g09-g3"
+        },
+        {
+          "n": 4,
+          "t": 4.984,
+          "palabra": "producto",
+          "que": "el producto queda armado, con su rótulo",
+          "texto": "TU PRODUCTO",
+          "selector": "#g09-g4"
+        },
+        {
+          "n": 5,
+          "t": 6.645,
+          "palabra": "profesional",
+          "que": "aparece la insignia junto al equipo (como un equipo senior)",
+          "texto": "PROFESIONAL",
+          "selector": "#g09-g5"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "dirigir",
+          "t": 0.101,
+          "fin": 0.621
+        },
+        {
+          "texto": "un",
+          "t": 0.701,
+          "fin": 0.781
+        },
+        {
+          "texto": "equipo",
+          "t": 0.841,
+          "fin": 1.282
+        },
+        {
+          "texto": "de",
+          "t": 1.462,
+          "fin": 1.562
+        },
+        {
+          "texto": "inteligencias",
+          "t": 1.642,
+          "fin": 2.402
+        },
+        {
+          "texto": "artificiales",
+          "t": 2.502,
+          "fin": 3.243
+        },
+        {
+          "texto": "que",
+          "t": 3.263,
+          "fin": 3.323
+        },
+        {
+          "texto": "van",
+          "t": 3.763,
+          "fin": 4.024
+        },
+        {
+          "texto": "a",
+          "t": 4.044,
+          "fin": 4.064
+        },
+        {
+          "texto": "construir",
+          "t": 4.124,
+          "fin": 4.724
+        },
+        {
+          "texto": "tu",
+          "t": 4.904,
+          "fin": 5.004
+        },
+        {
+          "texto": "producto",
+          "t": 5.084,
+          "fin": 5.684
+        },
+        {
+          "texto": "de",
+          "t": 5.724,
+          "fin": 5.825
+        },
+        {
+          "texto": "manera",
+          "t": 5.925,
+          "fin": 6.385
+        },
+        {
+          "texto": "profesional,",
+          "t": 6.745,
+          "fin": 7.485
+        },
+        {
+          "texto": "tal",
+          "t": 7.666,
+          "fin": 7.886
+        },
+        {
+          "texto": "como",
+          "t": 8.126,
+          "fin": 8.266
+        },
+        {
+          "texto": "lo",
+          "t": 8.346,
+          "fin": 8.386
+        }
+      ],
+      "cara": {
+        "x0": 173,
+        "y0": 874,
+        "x1": 819,
+        "y1": 1587
+      },
+      "rasgos": {
+        "x0": 215,
+        "y0": 1013,
+        "x1": 786,
+        "y1": 1448
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 973,
+          "alto": 703
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g10",
+      "momento": 10,
+      "funcion": "CTA",
+      "texto_hablado": "",
+      "idea": "dónde seguir: la dirección del sitio",
+      "forma": "cta",
+      "contenido": [
+        "la caja del enlace en acento (como el botón del sitio), que crece de izquierda a derecha",
+        "el logo de la marca al lado"
+      ],
+      "zona": "banda",
+      "desde_s": 57.957,
+      "hasta_s": 59.91,
+      "duracion_s": 1.953,
+      "archivo": "compositions/g10.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "desarrolladores",
+          "que": "la caja del enlace crece de izquierda a derecha con el texto, y entra el logo al lado",
+          "texto": "SERVICIOSDIGITALESPBT.SITE",
+          "selector": "#g10-g1"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "desarrolladores",
+          "t": 0.1,
+          "fin": 0.92
+        },
+        {
+          "texto": "senior.",
+          "t": 1.401,
+          "fin": 1.841
+        }
+      ],
+      "cara": {
+        "x0": 237,
+        "y0": 437,
+        "x1": 751,
+        "y1": 1066
+      },
+      "rasgos": {
+        "x0": 288,
+        "y0": 573,
+        "x1": 724,
+        "y1": 939
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 533,
+          "alto": 263
+        },
+        {
+          "nombre": "abajo",
+          "x0": 65,
+          "y0": 979,
+          "x1": 1015,
+          "y1": 1250,
+          "alto": 271
+        }
+      ],
+      "panel": null,
+      "panel_fondo": null
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""revisar_kit.py (S-051, S-052, S-060) — un gráfico usa del kit solo lo que existe.
+"""revisar_kit.py (S-051, S-052, S-060, S-062) — un gráfico usa del kit solo lo que existe.
 
 Un `var(--nombre)` que no está en el kit no da error: lint y check pasan y el
 navegador usa el valor por defecto. Esto lo dice antes del render, en un
@@ -6,8 +6,10 @@ proyecto HyperFrames del ICM (B10b, G02, U02).
 
 Controles sobre `index.html` y `compositions/*.html`:
 variable (S-051), clase (S-051), color (S-052: ningún color escrito a mano),
-marca (S-060: `data-layout-allow-overflow`/`-occlusion` no se permiten) e
-icono (S-060: cada pictograma usado existe en `iconos/iconos.svg`).
+marca (S-060: `data-layout-allow-overflow`/`-occlusion` no se permiten),
+icono (S-060: cada pictograma usado existe en `iconos/iconos.svg`) y
+dibujo (S-062: cada pictograma que el plan pide está en su gráfico y mide lo
+que el kit exige, `--dibujo-min`).
 Con `--check` se suman los hallazgos de `hyperframes check --json` (S-060):
 todos cuentan, de cualquier severidad.
 
@@ -60,6 +62,15 @@ MARCA = re.compile(r"\b(" + "|".join(MARCAS) + r")\b")
 USO_ICONO = re.compile(r"(?:xlink:)?href\s*=\s*(['\"])iconos/iconos\.svg#(i-[A-Za-z0-9_-]+)\1")
 ID_ICONO = re.compile(r"""id\s*=\s*["'](i-[A-Za-z0-9_-]+)["']""")
 CAMPOS_JSON = ("archivo", "tipo", "nombre", "sugerencia", "veces")
+
+# --- los pictogramas que pide el plan (S-062) ---
+# Solo un `<use>` del proyecto: un `href` en otro elemento no dibuja el pictograma.
+USE_ICONO = re.compile(
+    r"<use\b[^>]*?(?:xlink:)?href\s*=\s*(['\"])iconos/iconos\.svg#(i-[A-Za-z0-9_-]+)\1", re.S)
+SVG_ABRE = re.compile(r"<svg\b[^>]*>", re.S)                 # atributos en varias líneas
+ANCHO = re.compile(r"(?<![A-Za-z0-9_-])width\s*=\s*['\"]?\s*([0-9.]+)(?:px)?")
+ALTO = re.compile(r"(?<![A-Za-z0-9_-])height\s*=\s*['\"]?\s*([0-9.]+)(?:px)?")
+NUMERO = re.compile(r"\s*([0-9.]+)")
 
 
 class NoEsProyecto(Exception):
@@ -185,6 +196,97 @@ def revisar(archivo, variables_kit, clases_kit):
             usadas_clase & clases_kit, iconos)
 
 
+def svg_que_contiene(texto, pos):
+    """La etiqueta `<svg ...>` de apertura más cercana antes de `pos` (o None)."""
+    etiqueta = None
+    for m in SVG_ABRE.finditer(texto):
+        if m.start() >= pos:
+            break
+        etiqueta = m.group(0)
+    return etiqueta
+
+
+def medida_dibujo(etiqueta):
+    """(ancho, alto) en px de una etiqueta `<svg>`, o None si le falta alguno."""
+    if not etiqueta:
+        return None
+    ancho, alto = ANCHO.search(etiqueta), ALTO.search(etiqueta)
+    return (float(ancho.group(1)), float(alto.group(1))) if ancho and alto else None
+
+
+def minimo_dibujo(variables_kit):
+    """`--dibujo-min` del kit en px, o None si el kit no lo declara."""
+    m = NUMERO.match(variables_kit.get("--dibujo-min") or "")
+    return float(m.group(1)) if m else None
+
+
+def numero_px(valor):
+    return f"{valor:g}"
+
+
+def problema_dibujo(archivo, icono, mensaje):
+    return {"archivo": archivo, "tipo": "dibujo", "nombre": icono,
+            "sugerencia": None, "veces": 1, "_mensaje": mensaje}
+
+
+def revisar_dibujo(archivo, texto, usos, icono, golpe, minimo):
+    """Un problema (o ninguno) por el pictograma que el plan pide en un golpe (S-062)."""
+    posiciones = [pos for pos, nombre in usos if nombre == icono]
+    if not posiciones:
+        return [problema_dibujo(
+            archivo, icono,
+            f"falta el pictograma {icono} que el plan pide en el golpe {golpe}")]
+    medidas = [medida_dibujo(svg_que_contiene(texto, pos)) for pos in posiciones]
+    medidas = [m for m in medidas if m]
+    if not medidas:
+        return [problema_dibujo(
+            archivo, icono, f"el pictograma {icono} no tiene width y height en su <svg>")]
+    if minimo is not None:
+        mayor = max(min(ancho, alto) for ancho, alto in medidas)   # alcanza con un uso grande
+        if mayor < minimo:
+            return [problema_dibujo(
+                archivo, icono,
+                f"el pictograma {icono} mide {numero_px(mayor)} px "
+                f"(mínimo {numero_px(minimo)} px: --dibujo-min del kit)")]
+    return []
+
+
+def problemas_dibujo(carpeta, variables_kit):
+    """Los pictogramas que pide el plan: están en su gráfico y no son miniaturas (S-062).
+
+    Solo corre si el proyecto trae `paquetes.json` con `pictogramas` en los golpes
+    (los paquetes anteriores a S-061 no los traen). Los usos que el plan no pide
+    no se miden.
+    """
+    paquetes = carpeta / "paquetes.json"
+    if not paquetes.is_file():
+        return []
+    try:
+        datos = json.loads(paquetes.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return []                       # sin paquete legible no hay plan que controlar
+    minimo = minimo_dibujo(variables_kit)
+
+    problemas = []
+    for grafico in datos.get("graficos") or []:
+        golpes = [(g.get("n"), g["pictogramas"]) for g in grafico.get("golpes") or []
+                  if "pictogramas" in g]
+        if not golpes:
+            continue
+        archivo = carpeta / "compositions" / Path(str(grafico.get("archivo") or "")).name
+        if not archivo.is_file():
+            continue
+        texto = leer(archivo)
+        usos = [(m.start(), m.group(2)) for m in USE_ICONO.finditer(texto)]
+        for n, nombres in golpes:
+            if isinstance(nombres, str):        # el plan escribe una lista; una cadena suelta se lee igual
+                nombres = [nombres] if nombres else []
+            for nombre in nombres:
+                problemas += revisar_dibujo(archivo.name, texto, usos,
+                                            "i-" + str(nombre), n, minimo)
+    return problemas
+
+
 def leer_check(ruta):
     """El JSON de `check --json`: puede traer líneas de log antes o después."""
     try:
@@ -238,6 +340,8 @@ def texto_problema(p):
     if p["tipo"] == "marca":
         cuanto = "1 vez" if p["veces"] == 1 else f"{p['veces']} veces"
         return f"{p['archivo']}: {p['nombre']} no se permite ({cuanto}): {MARCAS[p['nombre']]}"
+    if p["tipo"] == "dibujo":
+        return f"{p['archivo']}: {p['_mensaje']}"
     if p["tipo"] == "icono":
         if p["archivo"] is None:
             return f"falta {p['nombre']} en el proyecto"
@@ -294,6 +398,8 @@ def principal(argv=None):
                     problemas.append({"archivo": nombre_archivo, "tipo": "icono",
                                       "nombre": icono, "sugerencia": ", ".join(cerca) or None,
                                       "veces": 1})
+
+    problemas += problemas_dibujo(carpeta, variables_kit)
 
     if args.check:
         problemas += problemas_check(leer_check(args.check))

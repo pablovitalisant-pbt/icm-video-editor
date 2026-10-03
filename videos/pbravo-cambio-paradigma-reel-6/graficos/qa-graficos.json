@@ -1,0 +1,379 @@
+{
+  "capa": "videos\\pbravo-cambio-paradigma-reel-6\\graficos\\capa.webm",
+  "paquetes": "videos\\pbravo-cambio-paradigma-reel-6\\graficos\\paquetes.json",
+  "ok": true,
+  "graficos": [
+    {
+      "id": "g01",
+      "zona": "banda",
+      "t_lleno": 4.28,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.0902,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (9.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 0.899
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 0.9 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "zona_segura",
+          "ok": true,
+          "medido": 0,
+          "esperado": 12,
+          "detalle": "se sale de la zona segura por 0 px (tolerancia 12 px): moverlo adentro"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": [
+            {
+              "libre": "abajo",
+              "ancho": 0.964,
+              "alto": 1.0
+            }
+          ],
+          "esperado": {
+            "ancho": 0.5,
+            "alto": 0.5
+          },
+          "detalle": "aprovecha 1 zona(s) libre(s)"
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "zona": "pantalla",
+      "t_lleno": 7.719,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 1.0,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (100.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "fondo",
+          "ok": true,
+          "medido": 1.0,
+          "esperado": 0.98,
+          "detalle": "solo 100 % del lienzo es opaco (mínimo 98 %): falta el fondo a pantalla"
+        },
+        {
+          "nombre": "zona_segura",
+          "ok": true,
+          "medido": 1,
+          "esperado": 12,
+          "detalle": "se sale de la zona segura por 1 px (tolerancia 12 px): moverlo adentro"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 1.002,
+            "alto": 0.524
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.5
+          },
+          "detalle": "ocupa 100 % del ancho de la zona segura y 52 % del alto (mínimo 70 % y 50 %): agrandar"
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "zona": "pantalla",
+      "t_lleno": 17.317,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 1.0,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (100.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "fondo",
+          "ok": true,
+          "medido": 1.0,
+          "esperado": 0.98,
+          "detalle": "solo 100 % del lienzo es opaco (mínimo 98 %): falta el fondo a pantalla"
+        },
+        {
+          "nombre": "zona_segura",
+          "ok": true,
+          "medido": 0,
+          "esperado": 12,
+          "detalle": "se sale de la zona segura por 0 px (tolerancia 12 px): moverlo adentro"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 0.836,
+            "alto": 0.906
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.5
+          },
+          "detalle": "ocupa 84 % del ancho de la zona segura y 91 % del alto (mínimo 70 % y 50 %): agrandar"
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "zona": "banda",
+      "t_lleno": 30.027,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.5,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 22.22
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 22.2 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 0.9979,
+            "t": 22.07
+          },
+          "esperado": 0.95,
+          "detalle": "a los 22.1 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 1.137,
+            "alto": 0.957
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 114 % del ancho del panel y 96 % del alto (mínimo 70 % y 55 %): agrandar"
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "zona": "banda",
+      "t_lleno": 40.806,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.1179,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (11.8 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 36.584
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 36.6 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "zona_segura",
+          "ok": true,
+          "medido": 1,
+          "esperado": 12,
+          "detalle": "se sale de la zona segura por 1 px (tolerancia 12 px): moverlo adentro"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": [
+            {
+              "libre": "abajo",
+              "ancho": 1.002,
+              "alto": 0.973
+            }
+          ],
+          "esperado": {
+            "ancho": 0.5,
+            "alto": 0.5
+          },
+          "detalle": "aprovecha 1 zona(s) libre(s)"
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "zona": "banda",
+      "t_lleno": 45.546,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.0253,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (2.5 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 45.146
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 45.1 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "zona_segura",
+          "ok": true,
+          "medido": 8,
+          "esperado": 12,
+          "detalle": "se sale de la zona segura por 8 px (tolerancia 12 px): moverlo adentro"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": [
+            {
+              "libre": "abajo",
+              "ancho": 0.663,
+              "alto": 0.784
+            }
+          ],
+          "esperado": {
+            "ancho": 0.5,
+            "alto": 0.5
+          },
+          "detalle": "aprovecha 1 zona(s) libre(s)"
+        }
+      ]
+    },
+    {
+      "id": "g09",
+      "zona": "banda",
+      "t_lleno": 55.735,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.5,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 48.69
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 48.7 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 0.9979,
+            "t": 48.54
+          },
+          "esperado": 0.95,
+          "detalle": "a los 48.5 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 1.137,
+            "alto": 0.922
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 114 % del ancho del panel y 92 % del alto (mínimo 70 % y 55 %): agrandar"
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "zona": "banda",
+      "t_lleno": 58.557,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.0792,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (7.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 58.157
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 58.2 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "zona_segura",
+          "ok": true,
+          "medido": 2,
+          "esperado": 12,
+          "detalle": "se sale de la zona segura por 2 px (tolerancia 12 px): moverlo adentro"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": [
+            {
+              "libre": "abajo",
+              "ancho": 0.821,
+              "alto": 0.996
+            }
+          ],
+          "esperado": {
+            "ancho": 0.5,
+            "alto": 0.5
+          },
+          "detalle": "aprovecha 1 zona(s) libre(s)"
+        }
+      ]
+    }
+  ]
+}

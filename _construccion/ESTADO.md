@@ -134,3 +134,6 @@ Principios y estructura (leer una vez, al diseñar las carpetas `referencias/`, 
 | S-058 | `armar_graficos.py --revisar` para B06, `texto` por golpe, lo que se lee no entra antes de decirse, último golpe a 1,5 s | verde | ver `git log` |
 | S-059 | Fondo del panel hasta arriba (`panel_fondo`, esqueleto), `check_at` y copia de los pictogramas (`armar_graficos.py`, `qa_graficos.py`) | verde | ver `git log` |
 | S-060 | `revisar_kit.py --check`: todo hallazgo de disposición es falla; marcas que tapan y pictogramas que no existen | verde | ver `git log` |
+| S-061 | `armar_graficos.py`: `pictograma` por golpe (existe en el catálogo), mínimo de dibujos y máximo de golpes por zona | verde | ver `git log` |
+| S-062 | `revisar_kit.py`: los pictogramas del plan están en el gráfico y miden el mínimo del kit | verde | ver `git log` |
+| S-063 | `armar_graficos.py`: el esqueleto trae cada golpe con caja, pictogramas, texto, entrada de base y el color de fondo del kit | verde | ver `git log` |

@@ -14,6 +14,8 @@ Sale 1, sin escribir nada, si el plan no cierra (y los dice todos juntos).
 """
 
 import argparse
+import difflib
+import html
 import json
 import re
 import shutil
@@ -36,6 +38,14 @@ ZONAS = ("banda", "pantalla")
 ID_OK = re.compile(r"[a-z0-9-]+")
 # Los pictogramas del proyecto (S-057), calculados desde la ubicación de este script.
 ICONOS = Path(__file__).resolve().parent.parent / "hyperframes" / "iconos" / "iconos.svg"
+# El catálogo de pictogramas (S-061): qué nombres existen. La raíz del ICM, para poder
+# resolverlo igual desde cualquier carpeta.
+RAIZ = Path(__file__).resolve().parents[2]
+CATALOGO_REL = "_sistema/hyperframes/iconos/CATALOGO.txt"
+CATALOGO = RAIZ / CATALOGO_REL
+FORMAS_SIN_MINIMO = ("frase", "cta", "pregunta")  # no se les exige dibujo (S-061)
+MAX_GOLPES_PANEL = 4     # los que entran en la franja de un panel (S-061)
+MAX_GOLPES_PANTALLA = 5  # los que entran a pantalla completa (S-061)
 
 
 class ErrorGraficos(Exception):
@@ -116,6 +126,96 @@ def _se_dice(una, otra):
                            and una[:PREFIJO_MIN] == otra[:PREFIJO_MIN])
 
 
+def _ruta_catalogo(valor):
+    """El catálogo a leer: los relativos cuelgan de la raíz del ICM, no del cwd (S-061)."""
+    p = Path(valor)
+    return p if p.is_absolute() else RAIZ / p
+
+
+def _nombres_del_catalogo(ruta):
+    """La primera columna de CATALOGO.txt: sin comentarios, sin líneas vacías, sin BOM."""
+    nombres = set()
+    for linea in ruta.read_text(encoding="utf-8-sig").splitlines():
+        linea = linea.strip()
+        if linea and not linea.startswith("#"):
+            nombres.add(linea.split("|")[0].strip())
+    return nombres
+
+
+def _normalizar_pictograma(valor):
+    """Como se escribe el nombre de un pictograma: minúsculas y sin el prefijo `i-`."""
+    return str(valor).strip().lower().removeprefix("i-")
+
+
+def _pictogramas(go):
+    """Los nombres de un golpe: `None` si falta la clave (es un problema, S-061); la lista
+    normalizada si está (vacía cuando el golpe no lleva ningún pictograma)."""
+    if "pictograma" not in go:
+        return None
+    valor = go["pictograma"]
+    if isinstance(valor, str):
+        nombre = _normalizar_pictograma(valor)
+        return [nombre] if nombre else []
+    if isinstance(valor, list):
+        return [n for n in (_normalizar_pictograma(v) for v in valor) if n]
+    return None
+
+
+def _catalogo(cat, errores):
+    """Los nombres del catálogo, o `None` si el archivo no está: en ese caso deja un solo
+    problema, aunque varios golpes nombren pictogramas (S-061)."""
+    if cat["falta"]:
+        return None
+    if cat["nombres"] is None:
+        if not cat["ruta"].is_file():
+            cat["falta"] = True
+            errores.append(f"falta el catálogo de pictogramas: {cat['texto']}")
+            return None
+        cat["nombres"] = _nombres_del_catalogo(cat["ruta"])
+    return cat["nombres"]
+
+
+def _parecidos(nombre, nombres):
+    """Hasta 3 nombres del catálogo que se parecen al escrito (S-061)."""
+    return difflib.get_close_matches(nombre, sorted(nombres), n=3, cutoff=0.6)
+
+
+def _revisar_pictogramas(n, gid, golpes, forma, panel, zona, cat, errores):
+    """Los dibujos del plan (S-061): cada golpe dice cuál muestra, los nombres existen,
+    hay suficientes y no hay más golpes de los que entran en la zona."""
+    usados = [p for go in golpes for p in go["pictogramas"]]
+    nombres = _catalogo(cat, errores) if usados else None
+    if nombres is not None:
+        for go in golpes:
+            for nombre in go["pictogramas"]:
+                if nombre in nombres:
+                    continue
+                similares = _parecidos(nombre, nombres)
+                pista = f" (¿{', '.join(similares)}?)" if similares else ""
+                errores.append(
+                    f'momento {n} ({gid}) golpe {go["n"]}: el pictograma "{nombre}" no existe'
+                    f"{pista}: buscar en {cat['texto']} por lo que la cosa es, en inglés")
+
+    if golpes and forma not in FORMAS_SIN_MINIMO:
+        con_dibujo = sum(1 for go in golpes if go["pictogramas"])
+        minimo = (len(golpes) + 1) // 2
+        if con_dibujo < minimo:
+            errores.append(
+                f"momento {n} ({gid}): {con_dibujo} de {len(golpes)} golpes lleva pictograma "
+                f"(mínimo {minimo}): cada cosa que se nombra se muestra con su dibujo; un "
+                "gráfico de solo rótulos es una lista de texto")
+
+    if panel:
+        etiqueta, maximo = "en un panel", MAX_GOLPES_PANEL
+    elif zona == "pantalla":
+        etiqueta, maximo = "a pantalla completa", MAX_GOLPES_PANTALLA
+    else:
+        etiqueta, maximo = "en una franja", MAX_GOLPES_PANEL
+    if len(golpes) > maximo:
+        errores.append(f"momento {n} ({gid}): {len(golpes)} golpes {etiqueta} "
+                       f"(máximo {maximo}): partir la idea en dos gráficos o quitar elementos")
+
+
 def _revisar_texto(n, gid, golpes, desde, hasta, palabras, errores):
     """Lo que se lee no entra antes de decirse (S-058): el golpe no puede adelantarse a la
     palabra que nombra. Si ninguna palabra del `texto` se dice en la ventana, no se controla."""
@@ -138,7 +238,7 @@ def _revisar_texto(n, gid, golpes, desde, hasta, palabras, errores):
                 "palabra; si es el primer golpe, la ventana empieza ahí")
 
 
-def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
+def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, cat, errores):
     gid = str(g.get("id") or f"g{int(n):02d}")
     ctx = f"gráfico {gid}"
     if not ID_OK.fullmatch(gid):
@@ -171,14 +271,22 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, errores):
         if "texto" not in go:
             errores.append(f"momento {n} ({gid}) golpe {k + 1}: falta 'texto' (las palabras "
                            'que se leen en pantalla en ese golpe; "" si no muestra palabras)')
+        pictos = _pictogramas(go)
+        if pictos is None:
+            errores.append(
+                f"momento {n} ({gid}) golpe {k + 1}: falta 'pictograma' (el nombre del "
+                'pictograma que aparece en ese golpe, una lista, o "" si no aparece ninguno)')
+            pictos = []
         crudos.append((_num(t_glob - desde),
                        en.get("palabra") if isinstance(en, dict) else None,
-                       go.get("que", ""), go.get("texto") or ""))
+                       go.get("que", ""), go.get("texto") or "", pictos))
     crudos.sort(key=lambda x: x[0])
     golpes = [{"n": j, "t": t, "palabra": palabra, "que": que, "texto": texto,
-               "selector": f"#{gid}-g{j}"}
-              for j, (t, palabra, que, texto) in enumerate(crudos, start=1)]
+               "pictogramas": pictos, "selector": f"#{gid}-g{j}"}
+              for j, (t, palabra, que, texto, pictos) in enumerate(crudos, start=1)]
     _revisar_texto(n, gid, golpes, desde, hasta, palabras, errores)
+    _revisar_pictogramas(n, gid, golpes, g.get("forma"), bool(m.get("paneles")), zona, cat,
+                         errores)
     if golpes and golpes[0]["t"] > MAX_PRIMER_GOLPE_S:
         errores.append(f"momento {n} ({gid}): el primer golpe llega {golpes[0]['t']:g} s "
                        f"después de que empieza la ventana (máximo {MAX_PRIMER_GOLPE_S:g} s): "
@@ -255,9 +363,11 @@ def _mensaje_ultimo_golpe(g, con_panel, graficos, duracion):
                     "el golpe a una palabra anterior")
 
 
-def _armar_todo(datos, cortes, rostro, estilo):
+def _armar_todo(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL):
     """El plan resuelto y TODOS los problemas, sin lanzar: `--revisar` los informa (S-058)."""
     errores = []
+    cat = {"ruta": _ruta_catalogo(catalogo), "texto": str(catalogo),
+           "nombres": None, "falta": False}
     formato = datos.get("formato")
     fmt = (estilo.get("formatos") or {}).get(formato) or {}
     if not isinstance(fmt.get("zona_segura"), dict):
@@ -277,7 +387,7 @@ def _armar_todo(datos, cortes, rostro, estilo):
         n = m.get("n", i + 1)
         m["_formato"] = formato
         grafico = _un_grafico(res, g, n, desde_m[i], hasta_m[i], m, palabras, muestras, fmt,
-                              errores)
+                              cat, errores)
         if grafico["id"] in vistos:
             errores.append(f"gráfico {grafico['id']}: id repetido")
         vistos.add(grafico["id"])
@@ -305,45 +415,98 @@ def _armar_todo(datos, cortes, rostro, estilo):
     return resuelto, errores
 
 
-def armar(datos, cortes, rostro, estilo):
-    resuelto, errores = _armar_todo(datos, cortes, rostro, estilo)
+def armar(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL):
+    resuelto, errores = _armar_todo(datos, cortes, rostro, estilo, catalogo)
     if errores:
         raise ErrorGraficos("\n".join(errores))
     return resuelto
 
 
-def _fondo(g, ancho):
+def _comentario(texto):
+    """Un texto dentro de un comentario HTML: `--` lo cerraría (S-063)."""
+    return str(texto).replace("--", "–")
+
+
+def _vars_kit(css):
+    """Lo que el esqueleto toma del kit (S-063): el lado mínimo de un dibujo (`--dibujo-min`,
+    200 si no lo declara) y si trae los colores de fondo de panel y de pantalla."""
+    m = re.search(r"--dibujo-min\s*:\s*([0-9.]+)px", css or "")
+    return {"dibujo": int(float(m.group(1))) if m else 200,
+            "panel": bool(re.search(r"--fondo-panel\s*:", css or "")),
+            "pantalla": bool(re.search(r"--fondo-pantalla\s*:", css or ""))}
+
+
+def _fondo(g, ancho, kit):
     """El elemento de fondo del esqueleto y su regla CSS, o ("", "") si el gráfico no lleva
     (S-059: con panel el fondo llega al borde de arriba del lienzo; zona `pantalla`, todo el
-    lienzo). El contenido sigue dentro de `panel`/`zona_segura`."""
+    lienzo). El contenido sigue dentro de `panel`/`zona_segura`. Si el kit declara el color
+    de fondo, la regla lo toma (S-063)."""
     gid = g["id"]
     if g.get("panel_fondo"):
         pf = g["panel_fondo"]
+        color = " background: var(--fondo-panel);" if kit["panel"] else ""
         return (f"    <!-- fondo del panel: darle el color de fondo del estilo; no se anima "
                 f"(está entero del primer cuadro al último); el contenido va dentro de panel -->\n"
                 f'    <div id="{gid}-fondo"></div>\n',
                 f'    [data-composition-id="{gid}"] #{gid}-fondo {{ position: absolute; '
-                f'left: 0; top: 0; width: {ancho:g}px; height: {pf["y1"]:g}px; }}\n')
+                f'left: 0; top: 0; width: {ancho:g}px; height: {pf["y1"]:g}px;{color} }}\n')
     if g["zona"] == "pantalla":
+        color = " background: var(--fondo-pantalla);" if kit["pantalla"] else ""
         return ('    <!-- fondo a pantalla completa: darle el color de fondo del estilo -->\n'
                 f'    <div id="{gid}-fondo"></div>\n',
                 f'    [data-composition-id="{gid}"] #{gid}-fondo {{ position: absolute; '
-                f'inset: 0; }}\n')
+                f'inset: 0;{color} }}\n')
     return "", ""
 
 
-def _esqueleto(g, ancho, alto):
+def _golpes_html(g, kit):
+    """Cada golpe ya armado (S-063): su contenedor con caja, sus pictogramas con el tamaño
+    del kit y su texto escapado. Si no lleva ninguno, el comentario para dibujarlo a mano."""
     gid = g["id"]
-    fondo, regla = _fondo(g, ancho)
+    partes = []
+    for go in g["golpes"]:
+        ancla = f', "{_comentario(go["palabra"])}"' if go.get("palabra") else ""
+        partes.append(f'    <!-- golpe {go["n"]} (t {go["t"]:.3f} s{ancla}): '
+                      f'{_comentario(go["que"])} -->\n'
+                      f'    <div id="{go["selector"][1:]}" class="{gid}-golpe">\n')
+        for nombre in go["pictogramas"]:
+            partes.append(f'      <svg class="{gid}-pic" width="{kit["dibujo"]}" '
+                          f'height="{kit["dibujo"]}">'
+                          f'<use href="iconos/iconos.svg#i-{nombre}"/></svg>\n')
+        if go["texto"]:
+            partes.append(f'      <div class="{gid}-texto">'
+                          f'{html.escape(str(go["texto"]))}</div>\n')
+        if not go["pictogramas"] and not go["texto"]:
+            partes.append("      <!-- sin pictograma ni texto: lo que aparece se dibuja a "
+                          "mano aquí -->\n")
+        partes.append("    </div>\n")
+    return "".join(partes)
+
+
+def _esqueleto(g, ancho, alto, kit):
+    """El esqueleto de un gráfico (S-048/S-063): fondo, cada golpe armado con su entrada de
+    base en su segundo y la salida antes del fin."""
+    gid = g["id"]
+    fondo, regla = _fondo(g, ancho, kit)
+    entradas = "".join(
+        f'        tl.fromTo(S + "#{go["selector"][1:]}", {{ opacity: 0 }}, '
+        f'{{ opacity: 1, duration: 0.25 }}, {go["t"]:g});\n' for go in g["golpes"])
+    salida = _num(g["duracion_s"] - 0.35)
     return f"""<template id="{gid}-template">
   <div id="root" data-composition-id="{gid}" data-width="{ancho}" data-height="{alto}" data-duration="{g['duracion_s']:.3f}">
-    <!-- {gid}: {g['idea']} | forma: {g['forma']} -->
-{fondo}    <style>
-{regla}    </style>
+    <!-- {gid}: {_comentario(g['idea'])} | forma: {g['forma']} -->
+{fondo}{_golpes_html(g, kit)}    <style>
+{regla}    /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
+    [data-composition-id="{gid}"] .{gid}-golpe {{ position: absolute; left: 0; top: 0; width: {ancho:g}px; height: {alto:g}px; }}
+    </style>
     <script src="estilo/vendor/gsap.min.js"></script>
     <script>
       (function () {{
+        var S = '[data-composition-id="{gid}"] ';
         var tl = gsap.timeline({{ paused: true }});
+        /* entradas de base, una por golpe en su segundo: cambiarlas por la entrada que cuenta la idea (se anima lo de adentro; el contenedor, solo opacidad) */
+{entradas}        /* salida de base: todo lo que entró sale antes del fin */
+        tl.to(S + ".{gid}-golpe", {{ opacity: 0, duration: 0.25 }}, {salida:g});
         window.__timelines = window.__timelines || {{}};
         window.__timelines["{gid}"] = tl;
       }})();
@@ -430,10 +593,11 @@ def _escribir(res, salida, kit, kit_pasado, iconos):
     comps = salida / "compositions"
     comps.mkdir(exist_ok=True)
     ancho, alto = res["lienzo"]["ancho"], res["lienzo"]["alto"]
+    kit_vars = _vars_kit((kit / "base.css").read_text(encoding="utf-8"))
     for g in res["graficos"]:
         ruta = comps / f"{g['id']}.html"
         if not ruta.exists():
-            ruta.write_text(_esqueleto(g, ancho, alto), encoding="utf-8")
+            ruta.write_text(_esqueleto(g, ancho, alto, kit_vars), encoding="utf-8")
             continue
         texto = ruta.read_text(encoding="utf-8")
         nuevo, vieja = _con_duracion(texto, g["id"], g["duracion_s"])
@@ -459,7 +623,7 @@ def _escribir(res, salida, kit, kit_pasado, iconos):
     return avisos
 
 
-def _revisar(archivos):
+def _revisar(archivos, catalogo=CATALOGO_REL):
     """Valida el plan en B06 sin rostro, sin kit y sin escribir nada (S-058)."""
     if len(archivos) != 3:
         print("ERROR: --revisar usa <visual-moments.json> <cortes.json> <style-system.json>",
@@ -469,7 +633,7 @@ def _revisar(archivos):
         datos = _leer(archivos[0], "los momentos visuales")
         cortes = _leer(archivos[1], "los cortes")
         estilo = _leer(archivos[2], "el estilo")
-        res, errores = _armar_todo(datos, cortes, {"muestras": []}, estilo)
+        res, errores = _armar_todo(datos, cortes, {"muestras": []}, estilo, catalogo)
     except (ErrorGraficos, KeyError, TypeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -478,8 +642,9 @@ def _revisar(archivos):
               f'({g["duracion_s"]:.3f} s, {len(g["golpes"])} golpes)')
         for go in g["golpes"]:
             ancla = f'"{go["palabra"]}"' if go.get("palabra") else "—"
+            picto = f'[{", ".join(go["pictogramas"])}]' if go["pictogramas"] else "[—]"
             print(f'    {g["desde_s"] + go["t"]:.2f} s  {ancla:<15}'
-                  f'{go["texto"] or "—":<13}← {go["que"]}')
+                  f'{go["texto"] or "—":<13}{picto:<19}← {go["que"]}')
     for error in errores:
         print(error)
     if errores:
@@ -503,9 +668,12 @@ def main(argv=None):
     p.add_argument("--iconos", metavar="ARCHIVO",
                    help="el iconos.svg del proyecto que se copia al proyecto de salida "
                         f"(por defecto {ICONOS})")
+    p.add_argument("--catalogo", metavar="ARCHIVO", default=CATALOGO_REL,
+                   help="el CATALOGO.txt de pictogramas que dice qué nombres existen "
+                        f"(por defecto {CATALOGO_REL})")
     args = p.parse_args(argv)
     if args.revisar:
-        return _revisar(args.archivos)
+        return _revisar(args.archivos, args.catalogo)
     if len(args.archivos) != 6:
         print("ERROR: se esperan <momentos> <cortes> <rostro> <estilo> <kit> <salida> "
               "(o --revisar <momentos> <cortes> <estilo>)", file=sys.stderr)
@@ -524,7 +692,7 @@ def main(argv=None):
                         f"falta {Path(kit) / falta}: el quinto argumento es la carpeta "
                         f"del kit ({Path(kit) / 'kit'})")
                 raise ErrorGraficos(f"falta {Path(kit) / falta}")
-        res = armar(datos, cortes, rostro, estilo)
+        res = armar(datos, cortes, rostro, estilo, args.catalogo)
     except (ErrorGraficos, KeyError, TypeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

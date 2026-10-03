@@ -1,0 +1,58 @@
+<template id="g07-template">
+  <div id="root" data-composition-id="g07" data-width="1080" data-height="1920" data-duration="1.904">
+    <!-- g07: eso no es ser programador | forma: negacion -->
+    <style>
+      [data-composition-id="g07"] .k-pildora {
+        position: absolute;
+        font-size: var(--etiqueta-min);
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      [data-composition-id="g07"] .g07-cruz {
+        position: absolute;
+        left: 560px;
+        top: 1110px;
+        display: block;
+        transform-origin: 50% 50%;
+      }
+      [data-composition-id="g07"] .g07-cruz path {
+        fill: none;
+        stroke: var(--color-acento-1);
+        stroke-width: 20;
+        stroke-linecap: round;
+      }
+      /* el contenedor del golpe lleva caja propia: check exige rect con ancho y alto > 0
+         y el contenido tiene que quedar adentro de su contenedor */
+      [data-composition-id="g07"] #g07-g1 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+    <div id="g07-g1">
+      <div id="g07-t1" class="k-pildora" style="left:65px;top:1149px">PROGRAMADOR</div>
+      <svg id="g07-cruz" class="g07-cruz" width="140" height="140" viewBox="0 0 140 140">
+        <path d="M 16 16 L 124 124"></path>
+        <path d="M 124 16 L 16 124"></path>
+      </svg>
+    </div>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo("#g07-g1",
+          { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 0);
+        tl.fromTo("#g07-t1",
+          { scale: 0, rotation: -8, transformOrigin: "50% 50%" },
+          { scale: 1, rotation: -2, duration: 0.25, ease: "back.out(3)" }, 0.06);
+        tl.set("#g07-cruz path", { strokeDasharray: 200, strokeDashoffset: 200 }, 0.20);
+        tl.to("#g07-cruz path", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 0.20);
+        tl.to("#g07-g1", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, 1.554);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g07"] = tl;
+      })();
+    </script>
+  </div>
+</template>

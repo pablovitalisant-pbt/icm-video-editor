@@ -44,6 +44,8 @@
   --aire-bloque: 40px;
 
   /* --- Pictogramas (§5): el vestido de sticker --- */
+  --fondo-panel: var(--color-fondo-cielo);     /* §6: fondo de un grafico con panel */
+  --fondo-pantalla: var(--color-fondo-cielo);  /* §6: fondo de un grafico a pantalla completa */
   --icono-linea: var(--color-borde);      /* la línea del pictograma es negra */
   --icono-relleno: var(--color-acento-1); /* el relleno plano, un color del estilo */
 }

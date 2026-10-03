@@ -66,6 +66,13 @@ def escribir_check(base, hallazgos=(), runtime=(), nombre="check.json", antes=""
     return ruta
 
 
+def escribir_paquetes(p, graficos):
+    """`paquetes.json` como lo deja `armar_graficos.py` (B10b)."""
+    (Path(p) / "paquetes.json").write_text(
+        json.dumps({"video": "prueba", "graficos": list(graficos)}, ensure_ascii=False),
+        encoding="utf-8")
+
+
 def poner_iconos(p, ids=("i-code", "i-laptop")):
     (p / "iconos").mkdir(parents=True, exist_ok=True)
     (p / "iconos" / "iconos.svg").write_text(
@@ -446,6 +453,92 @@ class RevisarKit(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertEqual(r.stdout.count("falta iconos/iconos.svg en el proyecto"), 1, r.stdout)
         self.assertIn("FALLA 1 problemas en 1 archivos", r.stdout)
+
+    # --- dibujo (S-062): los pictogramas del plan están y tienen tamaño de dibujo ---
+
+    KIT_DIBUJO = KIT + ":root { --dibujo-min: 200px; }\n"
+
+    def dibujo(self, comp, kit=None):
+        """Un proyecto con un solo gráfico, su paquete (pide `clock`) y los iconos."""
+        p = self.caso({"g05.html": comp}, kit=kit or self.KIT_DIBUJO)
+        poner_iconos(p, ids=("i-clock", "i-code"))
+        escribir_paquetes(p, [{"id": "g05", "archivo": "compositions/g05.html",
+                               "golpes": [{"n": 1, "pictogramas": ["clock"]}]}])
+        return p
+
+    # 1. el pictograma que el plan pide y no está: problema con el golpe; si está, pasa.
+    def test_dibujo_falta_el_pictograma(self):
+        p = self.dibujo("<div></div>")
+        salida = self.base / "dibujo.json"
+        r = correr(p, "--salida", salida)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g05.html: falta el pictograma i-clock que el plan pide en el golpe 1",
+                      r.stdout)
+        self.assertIn("FALLA 1 problemas en 1 archivos", r.stdout)
+        datos = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(datos["problemas"], [
+            {"archivo": "g05.html", "tipo": "dibujo", "nombre": "i-clock",
+             "sugerencia": None, "veces": 1}])
+
+        r = correr(self.dibujo('<svg width="200" height="200">'
+                               '<use href="iconos/iconos.svg#i-clock"/></svg>'))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 2. `--dibujo-min` del kit: por debajo es problema; alcanza con un uso grande.
+    def test_dibujo_tamano_minimo(self):
+        r = correr(self.dibujo('<svg width="120" height="120">'
+                               '<use href="iconos/iconos.svg#i-clock"/></svg>'))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g05.html: el pictograma i-clock mide 120 px "
+                      "(mínimo 200 px: --dibujo-min del kit)", r.stdout)
+
+        r = correr(self.dibujo('<svg width="240" height="240">'
+                               '<use href="iconos/iconos.svg#i-clock"/></svg>'))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+        # el mismo pictograma dos veces, una chica y una grande: pasa
+        r = correr(self.dibujo('<svg width="60" height="60">'
+                               '<use href="iconos/iconos.svg#i-clock"/></svg>'
+                               '<svg width="240" height="240">'
+                               '<use href="iconos/iconos.svg#i-clock"/></svg>'))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 3. sin width y height en el <svg> es problema; sin `--dibujo-min` solo se exige eso.
+    def test_dibujo_sin_atributos(self):
+        r = correr(self.dibujo('<svg><use href="iconos/iconos.svg#i-clock"/></svg>'))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g05.html: el pictograma i-clock no tiene width y height en su <svg>",
+                      r.stdout)
+
+        r = correr(self.dibujo('<svg width="80" height="80">'
+                               '<use href="iconos/iconos.svg#i-clock"/></svg>', kit=KIT))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 3b. atributos en varias líneas, comilla simple, `200px` y `xlink:href`: se leen igual.
+    def test_dibujo_atributos_sueltos(self):
+        comp = ('<svg\n  class="g05-icono"\n  width="200px"\n  height="200px">'
+                "<use xlink:href='iconos/iconos.svg#i-clock'/></svg>")
+        r = correr(self.dibujo(comp))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 4. sin paquetes.json, o con golpes sin `pictogramas` (paquetes previos a S-061): no corre.
+    def test_dibujo_no_corre(self):
+        r = correr(self.caso({"g05.html": "<div></div>"}))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+        p = self.caso({"g05.html": "<div></div>"})
+        escribir_paquetes(p, [{"id": "g05", "archivo": "compositions/g05.html",
+                               "golpes": [{"n": 1, "texto": "ALGO"}]}])
+        r = correr(p)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 5. un pictograma que el plan no pide, chico, no se mide.
+    def test_dibujo_no_mide_lo_que_el_plan_no_pide(self):
+        comp = ('<svg width="40" height="40"><use href="iconos/iconos.svg#i-code"/></svg>'
+                '<svg width="200" height="200"><use href="iconos/iconos.svg#i-clock"/></svg>')
+        r = correr(self.dibujo(comp))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("i-code", r.stdout)
 
 
 if __name__ == "__main__":

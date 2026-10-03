@@ -1,0 +1,135 @@
+{
+  "duration": 59.91,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#g01-g1",
+      "bySec": 1.099
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g01-g2",
+      "bySec": 2.439
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g01-g3",
+      "bySec": 4.08
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g02-g1",
+      "bySec": 7.519
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g03-g1",
+      "bySec": 10.77
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g03-g2",
+      "bySec": 12.341
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g03-g3",
+      "bySec": 13.822
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g03-g4",
+      "bySec": 15.015
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g03-g5",
+      "bySec": 17.117
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g1",
+      "bySec": 22.42
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g2",
+      "bySec": 24.142
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g3",
+      "bySec": 25.004
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g4",
+      "bySec": 27.206
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g5",
+      "bySec": 28.346
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g6",
+      "bySec": 29.827
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g06-g1",
+      "bySec": 36.784
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g06-g2",
+      "bySec": 37.965
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g06-g3",
+      "bySec": 39.045
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g06-g4",
+      "bySec": 40.606
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g07-g1",
+      "bySec": 45.346
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g09-g1",
+      "bySec": 48.891
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g09-g2",
+      "bySec": 50.432
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g09-g3",
+      "bySec": 52.553
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g09-g4",
+      "bySec": 53.874
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g09-g5",
+      "bySec": 55.535
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g10-g1",
+      "bySec": 58.357
+    }
+  ]
+}

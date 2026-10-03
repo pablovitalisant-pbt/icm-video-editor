@@ -91,7 +91,8 @@ Los íconos y las ilustraciones son **stickers planos** (SVG), calcados de la fu
 - **Banda de abajo** (comparación, cifra, CTA): y **1010–1250**, x **65–1015**. El dibujo puede subir por encima de la banda (hasta y 900): el sticker se pega encima, no entra en una caja.
 - **Banda de arriba** (etiqueta, título corto): y **270–480**.
 - **Sin panel (lo normal):** un proceso o una lista son **solo sus stickers pegados** sobre el video, cada uno con su propio fondo (§2). Nada de una franja de fondo a todo el ancho: eso es una lámina de presentación. El panel se usa solo si un texto largo necesita fondo para leerse.
-- **Panel** (solo si hace falta fondo): y **270–960**, fondo propio a todo el ancho, con la persona debajo; el texto va adentro del panel. El alto lo fija el contenido: el panel abraza sus stickers, no deja franjas vacías.
+- **Gráfico con panel** (la persona baja y el gráfico usa la parte de arriba del lienzo; cuándo, lo decide el plan del video): fondo liso Sky Wash (`--fondo-panel`) desde el borde de arriba del lienzo hasta y 960 y a todo el ancho, sin borde; el contenido va entre y 270 y y 960 y lo llena: stickers grandes, cada bloque con su fondo blanco y su contorno.
+- **Gráfico a pantalla completa:** fondo liso Sky Wash (`--fondo-pantalla`) en todo el lienzo; el contenido dentro de la zona segura.
 - **Cuánto ocupa un gráfico:** manda el dibujo: los stickers van grandes y se pisan entre sí (20–60 px, §4). Un bloque de texto suelto ocupa entre el 40 % y el 80 % del ancho útil (≈380–760 px); una serie de dos o tres dibujos ocupa el ancho útil repartido en partes que se superponen. Nunca tres bloques de texto apilados.
 - **Menos texto:** 1 a 3 palabras por elemento. El texto dice lo que el dibujo no dice solo.
 - **Sin rótulos:** prohibido un texto que solo nombre el tipo de gráfico ("COMPARACIÓN", "TRES PASOS", "QUÉ INCLUYE", "LISTA"). El gráfico no se presenta a sí mismo (REVISAR §11).

@@ -1,0 +1,154 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravo-cambio-paradigma-reel-6\\montaje\\corte-voz.mp4",
+    "duracion_s": 59.9,
+    "integrado_lufs": -16.9,
+    "rango_lra": 2.8,
+    "piso_lufs": -18.5,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 0.699,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "ping",
+      "t": 2.039,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "drop",
+      "t": 3.68,
+      "ganancia_db": 0.29,
+      "sonoridad_lufs": -15.19
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 7.119,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 10.37,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "ping",
+      "t": 13.422,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "ping",
+      "t": 16.156,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "whoosh",
+      "t": 18.298,
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 22.02,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "ping",
+      "t": 24.604,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "ping",
+      "t": 26.806,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "whoosh",
+      "t": 30.568,
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 36.384,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "ping",
+      "t": 38.645,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 44.946,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "drop",
+      "t": 46.467,
+      "ganancia_db": 0.29,
+      "sonoridad_lufs": -15.19
+    },
+    {
+      "tipo": "whoosh",
+      "t": 46.87,
+      "ganancia_db": -9.84,
+      "sonoridad_lufs": -19.06
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 48.491,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "ping",
+      "t": 50.032,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "ping",
+      "t": 53.474,
+      "ganancia_db": -19.43,
+      "sonoridad_lufs": -11.47
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 57.957,
+      "ganancia_db": -7.77,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "cierre",
+      "t": 59.258,
+      "ganancia_db": -18.56,
+      "sonoridad_lufs": -10.34
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -16.7,
+    "rango_lra": 2.9,
+    "piso_lufs": -18.2,
+    "pico_verdadero_dbtp": -2.9
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  }
+}

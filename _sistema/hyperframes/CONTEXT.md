@@ -25,7 +25,7 @@ Fuera del motor: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herram
 
 Leer los hallazgos de `check` (cada uno trae el archivo, el elemento y el segundo):
 
-- `motion_appears_late`: el elemento de un golpe no se ve a tiempo. Se corrige el segundo de su `fromTo`.
+- `motion_appears_late`: el elemento de un golpe no se ve a tiempo. Se corrige el segundo de su `fromTo`. Si dice `never reaches visible opacity` y el elemento sí se ve en el cuadro, es que no tiene caja propia (mide 0 × 0 porque sus hijos van con `position: absolute`): regla 4.
 - `text_box_overflow`, `container_overflow`, `text_occluded`, `content_overlap` y parecidos: un texto se sale de su bloque, un bloque se sale de su contenedor, algo tapa un texto o dos elementos se pisan. Son reales aunque digan `info`: se corrigen con lo que dice su `fixHint` (agrandar el bloque, achicar la letra, mover). No se tapan con `data-layout-allow-overflow` ni `data-layout-allow-occlusion` (`revisar_kit.py` los rechaza).
 - `contrast_aa_failure` con el mismo color de letra y de fondo (por ejemplo "1:1", `rgb(0,0,0)` sobre `rgb(0,0,0)`): el control mide el fondo en las esquinas del rectángulo del texto; en un texto angosto y girado esas esquinas caen fuera de su bloque, sobre lo transparente. No se cambia el color: se agranda el bloque que lleva el texto para que las esquinas caigan adentro, o el giro se pone en el bloque y no en el texto (medido el 2026-10-03).
 - Lo que se superpone a propósito (un sticker sobre otro) se marca en el elemento con `data-layout-allow-overlap`.
@@ -78,7 +78,7 @@ Reglas (cada una evita una falla comprobada o documentada por el motor):
 1. Todo el archivo es un solo `<template>`. Los `<style>` y `<script>` van adentro del `<template>`: el motor solo copia lo que está adentro.
 2. Ids y clases propios llevan el prefijo del gráfico (`g03-...`); los selectores de CSS empiezan con `[data-composition-id="g03"]`. Así dos gráficos no se pisan.
 3. Una sola línea de tiempo: `gsap.timeline({ paused: true })`, armada de corrido (sin esperar nada) y registrada en `window.__timelines["<id>"]`. Los tiempos son segundos desde el inicio DEL GRÁFICO (los `t` de `paquetes.json`), como tercer argumento: `tl.fromTo(el, {...}, {...}, 1.79)`.
-4. Cada golpe tiene un elemento con el id de su `selector` (`g03-g1`, `g03-g2`...). Ese elemento tiene que verse (opacidad 0,5 o más) antes de 0,4 s después de su `t`: `check` lo controla.
+4. Cada golpe tiene un elemento con el id de su `selector` (`g03-g1`, `g03-g2`...). Ese elemento tiene que verse (opacidad 0,5 o más) antes de 0,4 s después de su `t`: `check` lo controla. Y tiene que tener caja propia (ancho y alto mayores que 0): si es un contenedor que agrupa hijos con `position: absolute`, se le da `position: absolute; left: 0; top: 0; width: 1080px; height: 1920px` (el lienzo entero; los hijos conservan sus medidas). A ese contenedor se le anima solo la opacidad o un desplazamiento; la escala y el giro van en sus hijos.
 5. Las entradas se escriben con `fromTo` (estado inicial y final en la línea de tiempo). No dejar elementos ocultos por CSS para mostrarlos después con `to`.
 6. Prohibido, porque el render salta de cuadro en cuadro y no "reproduce": transiciones y animaciones de CSS (`transition`, `@keyframes`), `setTimeout`, `setInterval`, `requestAnimationFrame`, `Date`, `Math.random()`, repeticiones infinitas (`repeat: -1`).
 7. Sin red: nada de URLs externas (fuentes, imágenes, scripts). Solo archivos del proyecto, con ruta desde la carpeta del proyecto (`estilo/...`), nunca con `../`.
