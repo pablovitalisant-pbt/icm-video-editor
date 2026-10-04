@@ -39,6 +39,40 @@ KIT_COLORES = """/* kit de colores */
 """
 
 
+# Lo que un gráfico no puede usar porque el render salta de cuadro en cuadro (S-078):
+# (fragmento del gráfico, nombre que se informa, sugerencia).
+PROHIBIDOS = [
+    ("<style>#g04 { transition: all .3s; }</style>", "transition",
+     "animar con la línea de tiempo de GSAP"),
+    ("<style>#g04 { transition-duration: 1s; }</style>", "transition-duration",
+     "animar con la línea de tiempo de GSAP"),
+    ("<style>#g04 { animation: aparecer 1s; }</style>", "animation",
+     "animar con la línea de tiempo de GSAP"),
+    ("<style>@keyframes aparecer { from { opacity: 0 } }</style>", "@keyframes",
+     "animar con la línea de tiempo de GSAP"),
+    ("<script>setTimeout(f, 1000);</script>", "setTimeout(",
+     "poner el cambio en la línea de tiempo, en su segundo"),
+    ("<script>setInterval(f, 1000);</script>", "setInterval(",
+     "poner el cambio en la línea de tiempo, en su segundo"),
+    ("<script>requestAnimationFrame(f);</script>", "requestAnimationFrame(",
+     "poner el cambio en la línea de tiempo, en su segundo"),
+    ("<script>var x = Math.random();</script>", "Math.random(",
+     "un valor fijo escrito en el gráfico"),
+    ("<script>var t = Date.now();</script>", "Date.now(",
+     "el tiempo de la línea de tiempo"),
+    ("<script>var d = new Date(0);</script>", "new Date(",
+     "el tiempo de la línea de tiempo"),
+    ("<script>gsap.to('#g04', { repeat: -1 });</script>", "repeat: -1",
+     "una cantidad fija de repeticiones que termina antes de la salida"),
+    ("<style>#g04 { will-change: transform; }</style>", "will-change",
+     "transformaciones 2D (x, y, scale, rotation)"),
+    ("<style>#g04 { transform: translate3d(0, 0, 0); }</style>", "translate3d(",
+     "transformaciones 2D (x, y, scale, rotation)"),
+    ("<style>#g04 { transform: translateZ(0); }</style>", "translateZ(",
+     "transformaciones 2D (x, y, scale, rotation)"),
+]
+
+
 def proyecto(raiz, comps, kit=KIT, index="<html></html>"):
     p = Path(raiz)
     (p / "estilo").mkdir(parents=True, exist_ok=True)
@@ -539,6 +573,100 @@ class RevisarKit(unittest.TestCase):
         r = correr(self.dibujo(comp))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertNotIn("i-code", r.stdout)
+
+
+    # --- prohibido (S-078): lo que el render no puede reproducir ---
+
+    # 1. Humo: un proyecto limpio sigue dando OK con el mismo texto de hoy.
+    def test_prohibido_humo(self):
+        p = self.caso({"g01.html": '<div class="k-titulo"></div>'})
+        r = correr(p)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(
+            r.stdout.strip(),
+            "OK 2 archivos: usan 0 variables y 1 clases del kit, 0 pictogramas")
+
+    # 2. Cada fila de la tabla: el problema sale con su archivo, tipo `prohibido`,
+    #    nombre y sugerencia; código 1.
+    def test_prohibido_una_por_fila(self):
+        for comp, nombre, sugerencia in PROHIBIDOS:
+            with self.subTest(nombre=nombre):
+                p = self.caso({"g04.html": comp})
+                salida = self.base / "prohibido.json"
+                r = correr(p, "--salida", salida)
+                self.assertEqual(r.returncode, 1, comp + r.stdout + r.stderr)
+                self.assertIn(f"g04.html: {nombre} no se permite (1 vez): {sugerencia}",
+                              r.stdout)
+                datos = json.loads(salida.read_text(encoding="utf-8"))
+                self.assertEqual(datos["problemas"], [{
+                    "archivo": "g04.html", "tipo": "prohibido", "nombre": nombre,
+                    "sugerencia": sugerencia, "veces": 1}])
+
+    # 3. `repeat: -1` en sus tres formas; una cantidad fija no cuenta.
+    def test_prohibido_repeat_menos_uno(self):
+        for forma in ("{ repeat: -1 }", "{repeat:-1}", '{ "repeat": -1 }'):
+            with self.subTest(forma=forma):
+                comp = f"<script>gsap.to('#g04', {forma});</script>"
+                r = correr(self.caso({"g04.html": comp}))
+                self.assertEqual(r.returncode, 1, forma + r.stdout + r.stderr)
+                self.assertIn("g04.html: repeat: -1 no se permite (1 vez)", r.stdout)
+
+        r = correr(self.caso(
+            {"g04.html": "<script>gsap.to('#g04', { repeat: 2 });</script>"}))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # 4. La palabra dentro de un comentario HTML, de un comentario CSS y de un
+    #    texto visible no cuenta; la propiedad real del mismo archivo sí.
+    def test_prohibido_no_cuenta_en_comentario_ni_texto(self):
+        comp = ("<!-- transition: all .3s; -->"
+                "<div>transition</div>"
+                "<style>/* animation: aparecer 1s; */"
+                "#g04 { transition: all .3s; }</style>")
+        r = correr(self.caso({"g04.html": comp}))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.count("no se permite"), 1, r.stdout)
+        self.assertIn("g04.html: transition no se permite (1 vez)", r.stdout)
+
+    # 5. `transitionend`, `animationName` y una clase `.animation-x` no cuentan:
+    #    solo la propiedad de CSS con sus dos puntos y `@keyframes`.
+    def test_prohibido_no_cuenta_identificadores(self):
+        comp = ("<style>.animation-x { top: 0 }"
+                "@keyframes aparecer { from { opacity: 0 } to { opacity: 1 } }"
+                "#g04 { animation: aparecer 1s; }</style>"
+                '<script>el.addEventListener("transitionend", f);'
+                "var n = animationName;</script>")
+        r = correr(self.caso({"g04.html": comp}))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g04.html: @keyframes no se permite (1 vez)", r.stdout)
+        self.assertIn("g04.html: animation no se permite (1 vez)", r.stdout)
+        self.assertEqual(r.stdout.count("no se permite"), 2, r.stdout)
+        self.assertNotIn("transitionend", r.stdout)
+        self.assertNotIn("animationName", r.stdout)
+        self.assertNotIn("animation-x", r.stdout)
+
+    # 6. Dos apariciones del mismo nombre: un problema con `veces` 2.
+    def test_prohibido_veces(self):
+        comp = ("<style>#g04 { transition: all .3s; }"
+                "#g05 { transition: color .2s; }</style>")
+        salida = self.base / "prohibido-veces.json"
+        r = correr(self.caso({"g04.html": comp}), "--salida", salida)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("g04.html: transition no se permite (2 veces): "
+                      "animar con la línea de tiempo de GSAP", r.stdout)
+        datos = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(datos["problemas"][0]["veces"], 2)
+
+    # 7. `--salida` trae el problema con los cinco campos.
+    def test_prohibido_salida_campos(self):
+        p = self.caso({"g04.html": "<script>var x = Math.random();</script>"})
+        salida = self.base / "prohibido-campos.json"
+        r = correr(p, "--salida", salida)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        datos = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(datos["ok"], False)
+        self.assertEqual(datos["problemas"], [{
+            "archivo": "g04.html", "tipo": "prohibido", "nombre": "Math.random(",
+            "sugerencia": "un valor fijo escrito en el gráfico", "veces": 1}])
 
 
 if __name__ == "__main__":

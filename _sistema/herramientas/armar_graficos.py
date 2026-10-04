@@ -47,6 +47,9 @@ ICONOS = Path(__file__).resolve().parent.parent / "hyperframes" / "iconos" / "ic
 RAIZ = Path(__file__).resolve().parents[2]
 CATALOGO_REL = "_sistema/hyperframes/iconos/CATALOGO.txt"
 CATALOGO = RAIZ / CATALOGO_REL
+# La biblioteca de resortes (S-077): se copia al proyecto de salida, al lado de GSAP. Se lee
+# al usarla (no como valor por defecto) para poder apuntarla a otro lado desde los tests.
+RESORTES = RAIZ / "_sistema" / "hyperframes" / "movimiento" / "resortes.js"
 FORMAS_SIN_MINIMO = ("frase", "cta", "pregunta")  # no se les exige dibujo (S-061, S-066)
 MAX_GOLPES_PANEL = 4     # los que entran en la franja de un panel (S-061)
 MAX_GOLPES_PANTALLA = 5  # los que entran a pantalla completa (S-061)
@@ -572,13 +575,20 @@ def _golpes_html(g, kit):
 
 def _esqueleto(g, ancho, alto, kit):
     """El esqueleto de un gráfico (S-048/S-063): fondo, cada golpe armado con su entrada de
-    base en su segundo y la salida antes del fin."""
+    base en su segundo y la salida antes del fin. Desde S-077 las dos se mueven: el
+    contenedor aparece en 2 cuadros y lo de adentro sube con un resorte; al salir, baja."""
     gid = g["id"]
     fondo, regla = _fondo(g, ancho, kit)
-    entradas = "".join(
-        f'        tl.fromTo(S + "#{go["selector"][1:]}", {{ opacity: 0 }}, '
-        f'{{ opacity: 1, duration: 0.25 }}, {go["t"]:g});\n' for go in g["golpes"])
+    entradas = ""
+    for go in g["golpes"]:
+        sel = f'#{go["selector"][1:]}'
+        entradas += (f'        tl.fromTo(S + "{sel}", {{ opacity: 0 }}, '
+                     f'{{ opacity: 1, duration: 0.066 }}, {go["t"]:g});\n')
+        if go["pictogramas"] or go["texto"]:
+            entradas += (f'        tl.fromTo(S + "{sel} > *", {{ y: 60 }}, '
+                         f'Resortes.hacia("medio", {{ y: 0 }}), {go["t"]:g});\n')
     salida = _num(g["duracion_s"] - 0.35)
+    apagado = _num(salida + 0.2)
     return f"""<template id="{gid}-template">
   <div id="root" data-composition-id="{gid}" data-width="{ancho}" data-height="{alto}" data-duration="{g['duracion_s']:.3f}">
     <!-- {gid}: {_comentario(g['idea'])} | forma: {g['forma']} -->
@@ -587,13 +597,15 @@ def _esqueleto(g, ancho, alto, kit):
     [data-composition-id="{gid}"] .{gid}-golpe {{ position: absolute; left: 0; top: 0; width: {ancho:g}px; height: {alto:g}px; }}
     </style>
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {{
         var S = '[data-composition-id="{gid}"] ';
         var tl = gsap.timeline({{ paused: true }});
-        /* entradas de base, una por golpe en su segundo: cambiarlas por la entrada que cuenta la idea (se anima lo de adentro; el contenedor, solo opacidad) */
-{entradas}        /* salida de base: todo lo que entró sale antes del fin */
-        tl.to(S + ".{gid}-golpe", {{ opacity: 0, duration: 0.25 }}, {salida:g});
+        /* entradas de base, una por golpe en su segundo: son de base, se cambian por la entrada que cuenta la idea (se anima lo de adentro; el contenedor, en 2 cuadros). Una entrada nunca es solo opacidad */
+{entradas}        /* salida de base: antes del fin el golpe baja y recién al final se apaga; una salida nunca es solo opacidad */
+        tl.to(S + ".{gid}-golpe", {{ y: 80, duration: 0.25, ease: "power2.in" }}, {salida:g});
+        tl.to(S + ".{gid}-golpe", {{ opacity: 0, duration: 0.066 }}, {apagado:g});
         window.__timelines = window.__timelines || {{}};
         window.__timelines["{gid}"] = tl;
       }})();
@@ -616,6 +628,7 @@ def _index_html(res):
     <meta charset="UTF-8">
     <link rel="stylesheet" href="estilo/base.css">
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <style>
       html, body {{ margin: 0; width: {ancho}px; height: {alto}px; overflow: hidden; background: transparent; }}
       #root {{ position: relative; width: {ancho}px; height: {alto}px; overflow: hidden; }}
@@ -677,6 +690,13 @@ def _escribir(res, salida, kit, kit_pasado, iconos):
         shutil.copyfile(iconos, salida / "iconos" / "iconos.svg")
     else:
         avisos.append(f"AVISO sin pictogramas: falta {iconos}")
+    # La biblioteca de resortes (S-077), al lado de GSAP. Se pisa en cada corrida: la fuente
+    # manda. Se lee la constante al usarla, para poder apuntarla a otro lado.
+    if RESORTES.is_file():
+        (salida / "estilo" / "vendor").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(RESORTES, salida / "estilo" / "vendor" / "resortes.js")
+    else:
+        avisos.append(f"AVISO sin resortes: falta {RESORTES}")
     comps = salida / "compositions"
     comps.mkdir(exist_ok=True)
     ancho, alto = res["lienzo"]["ancho"], res["lienzo"]["alto"]
@@ -703,7 +723,7 @@ def _escribir(res, salida, kit, kit_pasado, iconos):
         json.dumps(paquetes, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     motion = {"duration": res["duracion_s"],
               "assertions": [{"kind": "appearsBy", "selector": go["selector"],
-                              "bySec": _num(g["desde_s"] + go["t"] + 0.4)}
+                              "bySec": _num(g["desde_s"] + go["t"] + 0.25)}
                              for g in res["graficos"] for go in g["golpes"]]}
     (salida / "index.motion.json").write_text(
         json.dumps(motion, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

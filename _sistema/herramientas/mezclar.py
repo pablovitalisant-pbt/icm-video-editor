@@ -11,11 +11,17 @@ con `--musica`, esta entra como cama debajo de la voz: `nivel_db` bajo la voz mi
 `ducking_db` más arriba en las pausas, con los fundidos del estilo; la pista se repite con un
 cruce si es más corta que la voz. La música del referente no se usa: la pista es un archivo.
 
+S-079: un efecto cuyo sonido trae `pico_en_golpe` en el catálogo del kit (un sonido que sube
+hacia su golpe: un riser) se coloca para que su punto más fuerte caiga en `t`
+(`inicio_s` = `t` − `mas_fuerte_en_s`); si eso lo empezaría antes de 0, se recorta por delante
+lo que falte. Los demás empiezan en `t`, como siempre. Si más de dos efectos caen dentro de
+0,05 s, se mezcla igual pero se avisa (`apilados` en la salida).
+
 Uso: python mezclar.py <voz (mp4 o wav)> <efectos.json> <kit_carpeta> <style-system.json> <salida.wav> [--musica <pista>]
      efectos.json: {"efectos": [{"tipo": "ping", "t": 2.0, "nivel_db": -14}]}  (nivel_db opcional)
 
-Escribe <salida>.json con lo medido (y de dónde salió cada nivel, `nivel_de`) y sale 1
-(sin salida) si algo no cierra.
+Escribe <salida>.json con lo medido (y de dónde salió cada nivel, `nivel_de`; y dónde quedó
+colocado cada efecto, `inicio_s`) y sale 1 (sin salida) si algo no cierra.
 """
 
 import argparse
@@ -98,7 +104,9 @@ def _nivel_de(efecto, niveles, catalogo, tipo):
 
 
 def _ganancia(efecto, niveles, catalogo, voz_lufs, kit):
-    """La ganancia del efecto: deja su sonoridad a su nivel (dB) de la voz, y de dónde salió."""
+    """La ganancia del efecto: deja su sonoridad a su nivel (dB) de la voz, y de dónde salió.
+    Devuelve además dónde empieza (`inicio_s`) y cuánto se le recorta por delante (`recorte_s`):
+    un sonido que sube hacia su golpe se adelanta para que su punto más fuerte caiga en `t`."""
     tipo = efecto.get("tipo")
     ruta = Path(kit) / f"{tipo}.wav"
     nivel, origen = _nivel_de(efecto, niveles, catalogo, tipo)
@@ -106,7 +114,29 @@ def _ganancia(efecto, niveles, catalogo, voz_lufs, kit):
         raise ErrorMezcla(f"el efecto '{tipo}' no está en el kit: {ruta}")
     x = sf.read(str(ruta), always_2d=False)[0]
     medido = sonoridad(x)
-    return ruta, float(efecto["t"]), medido, voz_lufs + nivel - medido, origen
+    t = float(efecto["t"])
+    # S-079: `pico_en_golpe` lo dice el catálogo; sin la clave (o sin kit.json), todo como hoy.
+    inicio, recorte = t, 0.0
+    entrada = catalogo.get(tipo) or {}
+    if entrada.get("pico_en_golpe"):
+        inicio = t - float(entrada.get("mas_fuerte_en_s") or 0.0)
+        recorte = max(0.0, -inicio)      # lo que le falta para empezar en 0
+        inicio = max(0.0, inicio)
+    return ruta, t, medido, voz_lufs + nivel - medido, origen, inicio, recorte
+
+
+def _apilados(efectos, ventana_s=0.05):
+    """Los grupos de más de dos efectos cuyo `t` cae dentro de `ventana_s` (S-079), en orden:
+    [{"t": el del primero, "tipos": [...]}]. Un instante se informa una sola vez."""
+    grupos, actual = [], []
+    for ef in sorted(efectos, key=lambda e: e["t"]) + [None]:
+        if ef is not None and (not actual or ef["t"] - actual[-1]["t"] <= ventana_s + 1e-9):
+            actual.append(ef)
+            continue
+        if len(actual) > 2:
+            grupos.append({"t": round(actual[0]["t"], 2), "tipos": [e["tipo"] for e in actual]})
+        actual = [] if ef is None else [ef]
+    return grupos
 
 
 def _tramos_de(hay, ventana_s, pausa_s, dur):
@@ -262,11 +292,15 @@ def _filtro(voz_dur, efectos, limiter_db, musica_idx=None):
     etiquetas = ["[voice]"]
     for k, ef in enumerate(efectos):
         etiqueta = "[fx%d]" % (k + 1)
-        cadena = ("[%d:a]aresample=%d,aformat=sample_fmts=flt:channel_layouts=stereo,"
-                  "volume=%.4fdB,adelay=%dS:all=1"
-                  % (k + 1, SR, ef["ganancia_db"], int(round(ef["t"] * SR))))
-        resto = voz_dur - ef["t"]
-        if resto < ef["dur"]:
+        cadena = ("[%d:a]aresample=%d,aformat=sample_fmts=flt:channel_layouts=stereo"
+                  % (k + 1, SR))
+        if ef.get("recorte_s"):
+            # S-079: el sonido que sube se recorta por delante y se coloca desde 0.
+            cadena += ",atrim=start=%.6f,asetpts=PTS-STARTPTS" % ef["recorte_s"]
+        cadena += (",volume=%.4fdB,adelay=%dS:all=1"
+                   % (ef["ganancia_db"], int(round(ef["inicio_s"] * SR))))
+        resto = voz_dur - ef["inicio_s"]
+        if resto < ef["dur"] - ef.get("recorte_s", 0.0):
             fade = min(FADE_S, resto)
             cadena += ",atrim=end=%.6f,afade=t=out:st=%.6f:d=%.6f" % (resto, resto - fade, fade)
         partes.append(cadena + etiqueta)
@@ -360,14 +394,21 @@ def main(argv=None):
             if not 0.0 <= float(ef["t"]) <= voz_dur:
                 raise ErrorMezcla(f"t fuera de la voz: {ef.get('t')} (la voz dura "
                                   f"{voz_dur:.3f} s)")
-            ruta, t, medido, ganancia, origen = _ganancia(
+            ruta, t, medido, ganancia, origen, inicio, recorte = _ganancia(
                 ef, niveles, catalogo, voz_medida["integrado_lufs"], args.kit)
             efectos.append({"tipo": ef["tipo"], "t": t, "ruta": ruta, "dur":
                             sf.info(str(ruta)).duration, "ganancia_db": ganancia,
-                            "sonoridad_lufs": medido, "nivel_de": origen})
+                            "sonoridad_lufs": medido, "nivel_de": origen,
+                            "inicio_s": inicio, "recorte_s": recorte})
     except (ErrorMezcla, mv.ErrorMaster, KeyError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
+
+    # S-079: más de dos efectos en el mismo instante: se mezcla igual, pero se avisa.
+    apilados = _apilados(efectos)
+    for grupo in apilados:
+        print(f"AVISO: {len(grupo['tipos'])} efectos en el mismo instante "
+              f"(t = {grupo['t']:.2f} s): {', '.join(grupo['tipos'])}")
 
     salida.parent.mkdir(parents=True, exist_ok=True)
     indice = 1 + len(efectos) if cama is not None else None
@@ -389,9 +430,10 @@ def main(argv=None):
              "efectos": [{"tipo": e["tipo"], "t": e["t"],
                           "ganancia_db": round(e["ganancia_db"], 2),
                           "sonoridad_lufs": round(e["sonoridad_lufs"], 2),
-                          "nivel_de": e["nivel_de"]} for e in efectos],
+                          "nivel_de": e["nivel_de"],
+                          "inicio_s": round(e["inicio_s"], 6)} for e in efectos],
              "mezcla": mezcla, "limitador": limiter_db is not None, "objetivo": {"tp_max": tp_max},
-             "musica": info_musica}
+             "musica": info_musica, "apilados": apilados}
     Path(str(salida) + ".json").write_text(
         json.dumps(datos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"OK {args.salida}")

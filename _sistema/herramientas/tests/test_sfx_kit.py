@@ -412,5 +412,43 @@ class TestKitGlobal(unittest.TestCase):
                 self.assertEqual(list(carpeta.glob("*.wav")), [], "escribió WAV")
 
 
+    def test_g5_pico_en_golpe_llega_al_catalogo(self):
+        """S-079: `"pico_en_golpe": true` en `fuentes.json` sale verdadero en `kit.json`; los
+        demás (los del archivo que no lo dicen y los 7 sintetizados) salen falsos; y la clave
+        no toca los WAV (mismo hash con y sin ella)."""
+        def fuente(c):
+            ffmpeg_crea(c / "originales" / "w.mp3",
+                        "sine=frequency=1000:duration=0.5:sample_rate=44100")
+            ffmpeg_crea(c / "originales" / "p.wav",
+                        "sine=frequency=700:duration=0.3:sample_rate=48000")
+
+        def entradas(con_marca):
+            whoosh = {"archivo": "originales/w.mp3", "descripcion": "Sube",
+                      "fuente": FUENTE}
+            if con_marca:
+                whoosh["pico_en_golpe"] = True
+            return {"whoosh": whoosh,
+                    "pop": {"archivo": "originales/p.wav", "descripcion": "Pop",
+                            "fuente": FUENTE}}
+
+        con = self.kit(entradas(True), fuente, nombre="kit con pico")
+        sin = self.kit(entradas(False), fuente, nombre="kit sin pico")
+        self.assertEqual(corre(con).returncode, 0)
+        self.assertEqual(corre(sin).returncode, 0)
+
+        kit = json.loads((con / "kit.json").read_text(encoding="utf-8"))
+        self.assertIs(kit["archivos"]["whoosh"]["pico_en_golpe"], True)
+        self.assertIs(kit["archivos"]["pop"]["pico_en_golpe"], False)
+        for nombre in NOMBRES:
+            if nombre != "whoosh":
+                with self.subTest(nombre):
+                    self.assertIs(kit["archivos"][nombre]["pico_en_golpe"], False, nombre)
+
+        for nombre in NOMBRES + ["pop"]:
+            with self.subTest(nombre):
+                self.assertEqual((con / f"{nombre}.wav").read_bytes(),
+                                 (sin / f"{nombre}.wav").read_bytes(), nombre)
+
+
 if __name__ == "__main__":
     unittest.main()

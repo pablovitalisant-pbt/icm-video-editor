@@ -19,7 +19,7 @@ Todos desde la raíz del ICM, con el lanzador (usa la versión instalada aquí, 
 | `lint <proyecto>` | errores de estructura antes de abrir el navegador | 2 s |
 | `check <proyecto> --json --at <segundos>` | abre la página y controla, en esos segundos del video: errores de la página, texto que se sale o se pisa, contraste, y que cada golpe aparezca a tiempo (`index.motion.json`). `--at` lleva los segundos donde cada gráfico está completo (en un video, el `check_at` de `paquetes.json`): sin `--at` mira 9 instantes repartidos y casi ningún gráfico se revisa completo. Largo: en segundo plano con `_sistema\herramientas\fondo.ps1` (el log es el JSON) | 11 instantes en 74 s |
 | `snapshot <proyecto> --at 1.5,4.5 --no-end --output <carpeta>` | cuadros sueltos en PNG más `contact-sheet.jpg` (para mirar el gráfico). Los tiempos son del proyecto entero. Sin `--no-end` agrega además el último cuadro del proyecto | 7 s |
-| `render <proyecto> --format webm --output <archivo.webm>` | la capa transparente (VP9 con alfa). Largo: en segundo plano con `_sistema\herramientas\fondo.ps1` | 8 s de video en 31 s; un reel de 60 s en unos 4 min |
+| `render <proyecto> --format webm --output <archivo.webm>` | la capa transparente (VP9 con alfa), a 30 cuadros por segundo. Con `--fps 240`, la capa para `_sistema\herramientas\desenfoque.py` (el render final con desenfoque de movimiento). Largo: en segundo plano con `_sistema\herramientas\fondo.ps1` | 8 s de video en 31 s; un reel de 60 s en unos 4 min |
 
 Fuera del motor: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\revisar_kit.py <carpeta del proyecto> [--check <salida de check>] [--salida <archivo.json>]` (al instante). Dice, por archivo, qué variable `var(--...)`, clase `k-...` o pictograma no existe, qué colores están escritos a mano (con la variable del kit que vale lo mismo) y, con `--check`, cada hallazgo de disposición de `check`. Es el que decide si el proyecto está bien: `check` informa un texto desbordado con severidad `info` y `"ok": true` (medido el 2026-10-03: así pasaron tres letreros con las letras fuera de su bloque), y una variable que no existe no da ningún error.
 
@@ -43,7 +43,7 @@ El `-c:v libvpx-vp9` delante de la capa es obligatorio: el decodificador `vp9` p
 <proyecto>/
   index.html            monta cada gráfico en su tiempo (fondo transparente)
   index.motion.json     qué tiene que estar visible y cuándo (lo controla check)
-  estilo/               copia del kit del estilo de gráficos: base.css, fuentes/, vendor/gsap.min.js
+  estilo/               copia del kit del estilo de gráficos: base.css, fuentes/, vendor/gsap.min.js, vendor/resortes.js
   compositions/<id>.html  un archivo por gráfico
   iconos/iconos.svg     los pictogramas (copia de `_sistema/hyperframes/iconos/iconos.svg`)
   assets/               imágenes que no se dibujan (logo, capturas), copiadas aquí
@@ -61,6 +61,7 @@ Estructura (la del esqueleto; no se cambia):
     <!-- elementos del gráfico -->
     <style> /* estilos de este gráfico */ </style>
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var tl = gsap.timeline({ paused: true });
@@ -78,9 +79,9 @@ Reglas (cada una evita una falla comprobada o documentada por el motor):
 1. Todo el archivo es un solo `<template>`. Los `<style>` y `<script>` van adentro del `<template>`: el motor solo copia lo que está adentro.
 2. Ids y clases propios llevan el prefijo del gráfico (`g03-...`); los selectores de CSS empiezan con `[data-composition-id="g03"]`. Así dos gráficos no se pisan.
 3. Una sola línea de tiempo: `gsap.timeline({ paused: true })`, armada de corrido (sin esperar nada) y registrada en `window.__timelines["<id>"]`. Los tiempos son segundos desde el inicio DEL GRÁFICO (los `t` de `paquetes.json`), como tercer argumento: `tl.fromTo(el, {...}, {...}, 1.79)`.
-4. Cada golpe tiene un elemento con el id de su `selector` (`g03-g1`, `g03-g2`...). Ese elemento tiene que verse (opacidad 0,5 o más) antes de 0,4 s después de su `t`: `check` lo controla. Y tiene que tener caja propia (ancho y alto mayores que 0): si es un contenedor que agrupa hijos con `position: absolute`, se le da `position: absolute; left: 0; top: 0; width: 1080px; height: 1920px` (el lienzo entero; los hijos conservan sus medidas). A ese contenedor se le anima solo la opacidad o un desplazamiento; la escala y el giro van en sus hijos.
+4. Cada golpe tiene un elemento con el id de su `selector` (`g03-g1`, `g03-g2`...). Ese elemento tiene que verse (opacidad 0,5 o más) antes de 0,25 s después de su `t`: `check` lo controla. Y lo que entra con él se tiene que leer en su palabra, a más tardar 0,15 s después de su `t`: lo mide `_sistema\herramientas\movimiento.py` sobre la capa renderizada (hallazgo `tarde`). Y tiene que tener caja propia (ancho y alto mayores que 0): si es un contenedor que agrupa hijos con `position: absolute`, se le da `position: absolute; left: 0; top: 0; width: 1080px; height: 1920px` (el lienzo entero; los hijos conservan sus medidas). A ese contenedor se le anima solo la opacidad o un desplazamiento; la escala y el giro van en sus hijos.
 5. Las entradas se escriben con `fromTo` (estado inicial y final en la línea de tiempo). No dejar elementos ocultos por CSS para mostrarlos después con `to`.
-6. Prohibido, porque el render salta de cuadro en cuadro y no "reproduce": transiciones y animaciones de CSS (`transition`, `@keyframes`), `setTimeout`, `setInterval`, `requestAnimationFrame`, `Date`, `Math.random()`, repeticiones infinitas (`repeat: -1`).
+6. Prohibido, porque el render salta de cuadro en cuadro y no "reproduce": transiciones y animaciones de CSS (`transition`, `@keyframes`), `setTimeout`, `setInterval`, `requestAnimationFrame`, `Date`, `Math.random()`, repeticiones infinitas (`repeat: -1`). Y lo que hace que el mismo cuadro se pinte distinto según el anterior: `will-change`, `translate3d`, `translateZ` (solo transformaciones 2D). Lo controla `revisar_kit.py` (problema `prohibido`).
 7. Sin red: nada de URLs externas (fuentes, imágenes, scripts). Solo archivos del proyecto, con ruta desde la carpeta del proyecto (`estilo/...`), nunca con `../`.
 8. No poner `transform` por CSS en un elemento al que GSAP le anima `x`, `y`, `scale` o `rotation` (GSAP pisa el transform entero y el elemento salta). Para centrar: `left`/`top` con medidas, márgenes, o `xPercent`/`yPercent` dentro del `fromTo`.
 9. El elemento raíz no lleva fondo ni clases. Un fondo a pantalla completa (zona `pantalla`) es un elemento propio, el primero adentro de la raíz: `<div id="g03-fondo">` con `position: absolute; inset: 0`.
@@ -89,18 +90,61 @@ Reglas (cada una evita una falla comprobada o documentada por el motor):
 12. Colores, tipografías, radios y sombras salen de las variables y clases de `estilo/base.css`, también en los dibujos SVG (`fill="var(--color-acento-1)"`, `stroke="var(--color-borde)"`) y en lo que anima GSAP (`{ fill: "var(--color-fondo-sol)" }`). En el gráfico no se escribe ningún color a mano (`#FB4903`, `rgb(...)`, `white`): así, cuando el estilo cambia un color, el gráfico cambia solo. Un color que no está en el kit no es del estilo. Lo controla `revisar_kit.py`.
 13. El gráfico termina de salir antes de que termine su ventana: la salida empieza a más tardar 0,35 s antes de `duracion_s`. Excepción: el fondo de un gráfico con panel no entra ni sale; está entero del primer cuadro al último (sin `fromTo` de opacidad ni de posición) y lo que entra y sale es lo que va encima.
 14. Un bloque con texto (píldora, tarjeta, etiqueta) toma su tamaño del texto: lleva el relleno de su clase del kit y, si hace falta, `max-width`, pero no `width` ni `height` fijos. Si no entra en su lugar, se achica la letra (sin bajar del mínimo del estilo) o se parte en dos líneas; las letras nunca tocan ni pasan el borde del bloque. Una palabra sola, una dirección web o un nombre propio no se parten en dos líneas: se achica la letra hasta que entren en una.
+15. Una entrada o una salida nunca es solo opacidad (A-033). La opacidad puede acompañar, en 2 cuadros (`duration: 0.066`), a algo que se mueve; un fundido de 0,15 s o más lo marca `movimiento.py` (hallazgo `fundido`). Las maneras de entrar y de salir están en "Entrar, salir y quedarse".
+16. Lo que entra, sale o cambia de destino se mueve con un resorte (`Resortes.hacia`, sección "Resortes"), con la dureza que el `DESIGN.md` §7 del estilo le da a ese tipo de elemento. Las curvas con nombre de GSAP quedan para lo que no es una entrada ni una salida: un trazo que se dibuja, un número que cuenta, un empuje lento, la salida empujada (`power2.in`).
+17. Lo que se queda en pantalla más de 2 s no queda muerto: hace el reposo que dice el `DESIGN.md` §7 (por ejemplo crecer muy lento de 1,00 a 1,03, una sola vez). `movimiento.py` marca el gráfico que queda quieto más de 2 s (hallazgo `quieto`).
 
 Recetas comprobadas (2026-10-03, `_sistema/hyperframes/medicion/compositions/m03.html`):
 
-- Entrar: `tl.fromTo("#g03-g1", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, t)`.
+- Entrar (S-077, lo que trae el esqueleto): el contenedor del golpe aparece en 2 cuadros y lo de adentro sube con un resorte: `tl.fromTo(S + "#g03-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, t)` y `tl.fromTo(S + "#g03-g1 > *", { y: 60 }, Resortes.hacia("medio", { y: 0 }), t)`.
 - Dibujar un trazo de SVG: `var largo = el.getTotalLength(); tl.fromTo(el, { opacity: 0, strokeDasharray: largo, strokeDashoffset: largo }, { opacity: 1, strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, t)`.
 - Contar un número: `var n = { v: 0 }; tl.to(n, { v: 87, duration: 0.9, ease: "power1.out", onUpdate: function () { el.textContent = Math.round(n.v) + "%"; } }, t)`.
 - Varios en fila: `tl.fromTo(".g03-item", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.15 }, t)`.
-- Aparecer desde el centro de un SVG: `{ scale: 0, transformOrigin: "50% 50%" }` → `{ scale: 1, ease: "back.out(3)" }`.
+- Aparecer desde el centro de un SVG: `tl.fromTo(el, { scale: 0, transformOrigin: "50% 50%" }, Resortes.hacia("seco", { scale: 1 }), t)` (con `"jugueton"` si el estilo rebota).
 - Cambiar de color: `tl.to(".g03-apagar", { fill: "var(--color-neutro)", duration: 0.15, stagger: 0.08 }, t)`.
-- Salir: `tl.to("#g03-todo", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, duracion_s - 0.35)` o un barrido `{ clipPath: "inset(0 100% 0 0)" }`.
+- Salir: empujado y apagado recién al final: `tl.to(S + ".g03-golpe", { y: 80, duration: 0.25, ease: "power2.in" }, duracion_s - 0.35)` y `tl.to(S + ".g03-golpe", { opacity: 0, duration: 0.066 }, duracion_s - 0.15)`; o un barrido `{ clipPath: "inset(0 100% 0 0)" }`.
 
-Más que recetas sueltas: siete técnicas completas para animar un dibujo (construir, transformar, conectar, medir, pegar, demostrar, bifurcar), con su demo, en `_sistema/hyperframes/TECNICAS.md`.
+Más que recetas sueltas: siete técnicas completas para animar un dibujo (construir, transformar, conectar, medir, pegar, demostrar, bifurcar) y una demo de cómo entrar, salir y quedarse, en `_sistema/hyperframes/TECNICAS.md`.
+
+## Resortes
+
+`estilo/vendor/resortes.js` (S-076; la fuente es `_sistema/hyperframes/movimiento/resortes.js`, y `armar_graficos.py` la copia a cada proyecto). Un resorte arranca rápido, frena con peso y se asienta; es una función pura del tiempo, así que funciona bajo el salto de cuadros (medido: la posición de cada cuadro coincide con la fórmula con 0,5 px de error).
+
+| Dureza | Sobrepaso | Se lee en (llega a la mitad) | Termina de asentarse | Para |
+|---|---|---|---|---|
+| `seco` | 1,5 % | 0,05 s | 0,30 s | botones, píldoras, etiquetas, indicadores |
+| `medio` | 0,5 % | 0,10 s | 0,56 s | tarjetas, paneles, bloques |
+| `pesado` | ninguno | 0,13 s | 0,74 s | texto grande, logos |
+| `jugueton` | 20,5 % | 0,10 s | 1,21 s | stickers y personajes; nunca texto |
+
+- `Resortes.hacia(dureza, vars)` devuelve `vars` con su `duration` y su `ease`: `tl.fromTo(el, { y: 60 }, Resortes.hacia("medio", { y: 0 }), t)`. No se le agrega `duration` ni `ease` a mano.
+- Lo que tarda en "leerse" (llegar a la mitad): `Resortes.mitad(dureza)`; lo que tarda en asentarse: `Resortes.dura(dureza)`. Sirven para encadenar: lo siguiente entra cuando lo anterior ya se leyó, no cuando terminó de asentarse.
+- Una dureza propia: `Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.9 }, { scale: 1 })` (`respuesta`: segundos; `amortiguacion`: 1 no rebota, menos rebota).
+- Cuál va con cada tipo de elemento lo dice el `DESIGN.md` §7 del estilo.
+
+## Entrar, salir y quedarse
+
+Demo de todo esto: `_sistema/hyperframes/tecnicas/compositions/t8.html` (`TECNICAS.md`).
+
+Entrar (se elige la que cuenta la idea, no siempre la misma):
+
+- subir tras una máscara: el texto sube desde abajo de un borde que lo tapa (contenedor con `overflow: hidden`); sin opacidad;
+- crecer desde algo: sale de la pieza de la que nace (escala de 0,85 a 1 con el punto de apoyo en esa pieza), con la opacidad en 2 cuadros;
+- construirse: primero el contorno, después el relleno, después lo de adentro;
+- escribirse o dibujarse: letra por letra, o el trazo en su dirección;
+- caer y pegarse (`TECNICAS.md`, `t5`).
+
+Salir:
+
+- levantarse tras su máscara;
+- quedar tapado por lo que lo reemplaza;
+- achicarse hacia lo que lo reemplaza;
+- irse empujado, con la opacidad recién al final (la salida de base del esqueleto);
+- corte seco (el fondo de un panel: regla 13).
+
+Cambiar: el texto de una caja que cambia de forma se va antes de que la caja empiece a cambiar y el nuevo entra cuando ya casi llegó. En un cambio de texto, el que se va ya no se ve cuando llega el que entra.
+
+Quedarse: regla 17.
 
 ## Pictogramas
 
@@ -117,7 +161,7 @@ Más que recetas sueltas: siete técnicas completas para animar un dibujo (const
 
 ## El kit de un estilo de gráficos
 
-`estilos/graficos/<slug>/kit/`: `base.css` (las variables del estilo: colores, tipografías con `@font-face`, radios, sombras, el vestido de los pictogramas `--icono-linea` e `--icono-relleno`; y sus clases de formas), `fuentes/` (archivos de fuente con su licencia) y `vendor/gsap.min.js` (copia de `_sistema/hyperframes/node_modules/gsap/dist/gsap.min.js`). En `base.css` las fuentes se nombran con ruta relativa al propio archivo (`url("fuentes/X.ttf")`), sin `../`.
+`estilos/graficos/<slug>/kit/`: `base.css` (las variables del estilo: colores, tipografías con `@font-face`, radios, sombras, el vestido de los pictogramas `--icono-linea` e `--icono-relleno`; y sus clases de formas), `fuentes/` (archivos de fuente con su licencia), `vendor/gsap.min.js` (copia de `_sistema/hyperframes/node_modules/gsap/dist/gsap.min.js`) y `vendor/resortes.js` (copia de `_sistema/hyperframes/movimiento/resortes.js`). En `base.css` las fuentes se nombran con ruta relativa al propio archivo (`url("fuentes/X.ttf")`), sin `../`.
 
 ## Instalar desde cero
 
@@ -137,3 +181,5 @@ Más que recetas sueltas: siete técnicas completas para animar un dibujo (const
 - 2026-10-03, tercera corrida del piloto: una variable que no existe (`var(--fuente-titulo)` por `--fuente-titulos`) no da error en `lint` ni en `check`: el texto sale con la fuente por defecto del navegador (Times) y el borde o el color no se aplican. Lo mismo un texto sin `font-family`. Probado con el mismo cuadro antes y después: con `body { font-family: ...; color: ... }` en `base.css` (lo pone G02), el texto sin familia sale con la del estilo. Los nombres que no existen los encuentra `_sistema\herramientas\revisar_kit.py` (S-051).
 - 2026-10-03: `var(--...)` funciona como valor de un atributo de SVG (`fill`, `stroke`), en `style` y animado con GSAP; al cambiar la variable en `estilo/base.css` el dibujo cambia sin tocar el gráfico (probado con un cuadro antes y después). Los gráficos de las tres corridas del piloto y los ejemplos de `stickers-pastel` tenían los colores de los dibujos escritos a mano (de 15 a 56 por archivo): un cambio de color del estilo no les llegaba. Los ejemplos de `stickers-pastel` y las siete demos de `tecnicas/` se pasaron a variables: 24 cuadros comparados antes y después, idénticos. Desde S-052 `revisar_kit.py` lo controla.
 - Sin medir todavía: gráficos con canvas o WebGL.
+- 2026-10-04 (A-033): una curva de GSAP escrita como función (`ease: function (p) {...}`) funciona bajo el salto de cuadros y pasa `lint` sin avisos. Tres cajas movidas con `Resortes.hacia` (`seco`, `jugueton`, `pesado`), renderizadas a 30 fps: la posición en cada cuadro coincide con la fórmula del resorte con 0,5 px de error máximo; sobrepaso medido 1,3 %, 20,2 % y 0 %. A 30 fps, la caja con `seco` avanza hasta 225 px entre un cuadro y el siguiente.
+- 2026-10-04: `render --fps` acepta 60, 120 y 240 (la documentación del motor nombra 24, 30 y 60): 3 s de video dan 180, 360 y 720 cuadros, en 31, 42 y 65 s.

@@ -7,9 +7,10 @@ proyecto HyperFrames del ICM (B10b, G02, U02).
 Controles sobre `index.html` y `compositions/*.html`:
 variable (S-051), clase (S-051), color (S-052: ningún color escrito a mano),
 marca (S-060: `data-layout-allow-overflow`/`-occlusion` no se permiten),
-icono (S-060: cada pictograma usado existe en `iconos/iconos.svg`) y
+icono (S-060: cada pictograma usado existe en `iconos/iconos.svg`),
 dibujo (S-062: cada pictograma que el plan pide está en su gráfico y mide lo
-que el kit exige, `--dibujo-min`).
+que el kit exige, `--dibujo-min`) y
+prohibido (S-078: nada que dependa del reloj, del azar o de lo ya pintado).
 Con `--check` se suman los hallazgos de `hyperframes check --json` (S-060):
 todos cuentan, de cualquier severidad.
 
@@ -62,6 +63,45 @@ MARCA = re.compile(r"\b(" + "|".join(MARCAS) + r")\b")
 USO_ICONO = re.compile(r"(?:xlink:)?href\s*=\s*(['\"])iconos/iconos\.svg#(i-[A-Za-z0-9_-]+)\1")
 ID_ICONO = re.compile(r"""id\s*=\s*["'](i-[A-Za-z0-9_-]+)["']""")
 CAMPOS_JSON = ("archivo", "tipo", "nombre", "sugerencia", "veces")
+
+# --- lo que el render no puede reproducir (S-078) ---
+# El render pinta cada cuadro por separado: nada puede depender del reloj, del
+# azar ni de lo que se pintó antes. Cada aparición es un problema; `nombre` es lo
+# que se informa (None = lo que captura el paréntesis del patrón) y el texto dice
+# qué usar en su lugar. La palabra suelta en un comentario o en un texto visible
+# no cuenta: el texto ya llega sin comentarios y las propiedades piden sus `:`.
+PROHIBIDOS = (
+    (re.compile(r"(?<![\w.#])(transition(?:-[a-z-]+)?)\s*:"), None,
+     "animar con la línea de tiempo de GSAP"),
+    (re.compile(r"(?<![\w.#])(animation(?:-[a-z-]+)?)\s*:"), None,
+     "animar con la línea de tiempo de GSAP"),
+    (re.compile(r"(@keyframes)\b"), None,
+     "animar con la línea de tiempo de GSAP"),
+    (re.compile(r"(setTimeout\()"), None,
+     "poner el cambio en la línea de tiempo, en su segundo"),
+    (re.compile(r"(setInterval\()"), None,
+     "poner el cambio en la línea de tiempo, en su segundo"),
+    (re.compile(r"(requestAnimationFrame\()"), None,
+     "poner el cambio en la línea de tiempo, en su segundo"),
+    (re.compile(r"(Math\.random\()"), None, "un valor fijo escrito en el gráfico"),
+    (re.compile(r"(Date\.now\()"), None, "el tiempo de la línea de tiempo"),
+    (re.compile(r"(new Date\()"), None, "el tiempo de la línea de tiempo"),
+    (re.compile(r"['\"]?repeat['\"]?\s*:\s*-1\b"), "repeat: -1",
+     "una cantidad fija de repeticiones que termina antes de la salida"),
+    (re.compile(r"(?<![\w.#])(will-change)\s*:"), None,
+     "transformaciones 2D (x, y, scale, rotation)"),
+    (re.compile(r"(translate3d\()"), None,
+     "transformaciones 2D (x, y, scale, rotation)"),
+    (re.compile(r"(translateZ\()"), None,
+     "transformaciones 2D (x, y, scale, rotation)"),
+)
+
+
+def hallazgos_prohibidos(texto):
+    """(posición, nombre, sugerencia) de cada aparición, en orden de aparición (S-078)."""
+    return sorted((m.start(), nombre or m.group(1), sugerencia)
+                  for patron, nombre, sugerencia in PROHIBIDOS
+                  for m in patron.finditer(texto))
 
 # --- los pictogramas que pide el plan (S-062) ---
 # Solo un `<use>` del proyecto: un `href` en otro elemento no dibuja el pictograma.
@@ -163,10 +203,22 @@ def revisar(archivo, variables_kit, clases_kit):
     for nombre, (pos, veces) in colores.items():
         hallados.append((pos, "color", nombre, veces))
 
+    prohibidos, sugerencias_prohibidas = {}, {}
+    for pos, nombre, sugerencia in hallazgos_prohibidos(texto):
+        sugerencias_prohibidas[nombre] = sugerencia
+        if nombre in prohibidos:
+            prohibidos[nombre][1] += 1
+        else:
+            prohibidos[nombre] = [pos, 1]
+    for nombre, (pos, veces) in prohibidos.items():
+        hallados.append((pos, "prohibido", nombre, veces))
+
     problemas = []
     for _, tipo, nombre, veces in sorted(hallados):
         if tipo == "color":
             sugerencia = sugerir_color(nombre, variables_kit)
+        elif tipo == "prohibido":
+            sugerencia = sugerencias_prohibidas[nombre]
         else:
             candidatos = variables_kit if tipo == "variable" else clases_kit
             sugerencia = sugerir(nombre, candidatos)
@@ -340,6 +392,10 @@ def texto_problema(p):
     if p["tipo"] == "marca":
         cuanto = "1 vez" if p["veces"] == 1 else f"{p['veces']} veces"
         return f"{p['archivo']}: {p['nombre']} no se permite ({cuanto}): {MARCAS[p['nombre']]}"
+    if p["tipo"] == "prohibido":
+        cuanto = "1 vez" if p["veces"] == 1 else f"{p['veces']} veces"
+        return (f"{p['archivo']}: {p['nombre']} no se permite ({cuanto}): "
+                f"{p['sugerencia']}")
     if p["tipo"] == "dibujo":
         return f"{p['archivo']}: {p['_mensaje']}"
     if p["tipo"] == "icono":

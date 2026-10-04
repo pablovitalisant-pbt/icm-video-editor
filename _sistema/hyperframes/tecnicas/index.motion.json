@@ -1,5 +1,5 @@
 {
-  "duration": 31,
+  "duration": 39.5,
   "assertions": [
     {
       "kind": "appearsBy",
@@ -65,6 +65,36 @@
       "kind": "appearsBy",
       "selector": "#t7-g3",
       "bySec": 29.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#t8-g1",
+      "bySec": 32.05
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#t8-g2",
+      "bySec": 33.05
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#t8-g3",
+      "bySec": 34.05
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#t8-g4",
+      "bySec": 35.25
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#t8-g5",
+      "bySec": 36.55
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#t8-g6",
+      "bySec": 37.75
     }
   ]
 }

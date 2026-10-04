@@ -14,8 +14,11 @@ Uso:
 
 Escribe 48 kHz, 24 bits, mono: los 7 de siempre (golpe_grave, drop, ping, click, tics,
 whoosh, cierre) y cada nombre extra de `fuentes.json`, todos con el pico en -3 dBFS y sin
-corriente continua, más kit.json (tipo, duración, pico, banda, `mas_fuerte_en_s`, `nivel_db`
-y descripción de cada uno).
+corriente continua, más kit.json (tipo, duración, pico, banda, `mas_fuerte_en_s`, `nivel_db`,
+`pico_en_golpe` y descripción de cada uno).
+
+S-079: una entrada de `fuentes.json` puede traer `"pico_en_golpe": true` (el sonido sube hacia
+su golpe y su punto más fuerte no está al principio); así lo lee `mezclar.py` para colocarlo.
 """
 
 import argparse
@@ -261,6 +264,8 @@ def generar(carpeta, semilla=7):
             "banda_hz": _banda(x),
             "mas_fuerte_en_s": _mas_fuerte_en_s(x),
             "nivel_db": float(fuentes.get(nombre, {}).get("nivel_db", NIVEL_DB)),
+            # S-079: si el sonido sube hacia su golpe (los sintetizados no), lo dice la entrada.
+            "pico_en_golpe": bool(fuentes.get(nombre, {}).get("pico_en_golpe", False)),
             "descripcion": descripcion,
         }
         if fuente:

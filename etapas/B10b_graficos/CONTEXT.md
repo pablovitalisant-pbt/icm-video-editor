@@ -25,7 +25,7 @@ Cada gráfico se dibuja para su idea. No se reutiliza un gráfico cambiándole e
    - Dónde: zona `banda` sin `panel` → dentro de un rectángulo de `libre`; con `panel` → el contenido dentro de `panel`, y el fondo es el elemento `<id>-fondo` que ya trae el esqueleto, del tamaño de `panel_fondo` (hasta el borde de arriba del lienzo, a todo el ancho: no queda una franja sin usar sobre el gráfico): se le da el color de fondo del estilo y no se anima (ahí el video no tiene nada detrás y la persona baja y sube con corte seco; lo que entra y sale es el contenido); zona `pantalla` → el fondo es el `<id>-fondo` del esqueleto (todo el lienzo) y el contenido va dentro de `zona_segura`.
    - Con qué se muestra cada cosa: con los recursos de la sección 5 del `DESIGN.md` del estilo (piezas de interfaz, ilustraciones, pictogramas...), como en sus ejemplos. Si el plan (B06) pide pictogramas en un golpe, ya están en el esqueleto: se ubican, se agrandan (nunca por debajo del `--dibujo-min` del kit, si lo declara), se visten como dice el estilo y se unen con lo demás. No se quitan: si un gráfico no entra en su lugar, se achica el texto o se reordena, y si aun así no entra se vuelve a B06 a partir la idea en dos gráficos; nunca se resuelve sacando la imagen y dejando los rótulos.
    - Los textos: el de cada golpe es su `texto` del paquete, el rótulo corto de su dibujo. Cada bloque con texto toma su tamaño del texto (regla 14 del motor): sin ancho ni alto fijos.
-   - Las entradas: las del esqueleto son de base (aparecer). Se cambian por la que cuenta la idea, animando lo de adentro de cada contenedor de golpe.
+   - Las entradas y las salidas: las del esqueleto son de base (el contenedor aparece en 2 cuadros y lo de adentro sube con un resorte; al salir, baja). Se cambian por las que cuentan la idea, animando lo de adentro de cada contenedor de golpe: cómo se entra, cómo se sale y qué hace lo que se queda está en `_sistema/hyperframes/CONTEXT.md` ("Entrar, salir y quedarse" y "Resortes"). Ninguna es solo opacidad, y las entradas de un gráfico no son todas la misma.
    - Con qué técnica se mueve: elegir de `_sistema/hyperframes/TECNICAS.md` la que cuenta esta idea (construir, transformar, conectar, medir, pegar, demostrar, bifurcar) y leer su demo.
    - Cómo: las reglas de `_sistema/hyperframes/CONTEXT.md` y el `DESIGN.md` del estilo (colores, letras y formas solo por las variables y clases de `estilo/base.css`, con el nombre exacto que tienen ahí; en los dibujos SVG también: `fill="var(--...)"`, nunca un color escrito a mano; dibujos como dice su sección 5; movimiento como dice su sección 7).
    - Imágenes que no se dibujan (el logo de la marca, una captura o una lámina del material): se copian al proyecto (`New-Item -ItemType Directory -Force videos\<id>\graficos\assets`; `Copy-Item <archivo> videos\<id>\graficos\assets\`) y se nombran en el gráfico como `assets/<archivo>`. Nunca con una ruta de afuera del proyecto.
@@ -41,11 +41,11 @@ Cada gráfico se dibuja para su idea. No se reutiliza un gráfico cambiándole e
 
 - `videos/<id>/graficos/` (el proyecto: `compositions/<id>.html` de cada gráfico, `paquetes.json`, `kit.json`, `check.json`, `qa-graficos.json`, cuadros). `capa.webm` y los PNG no van a git.
 - `videos/<id>/render/candidato.mp4`.
-- Sigue B11 (revisión).
+- Sigue B10c (crítica en vueltas).
 
 ## Revisión
 
-Sin parada de Pablo (la parada es B11). Chequeo propio antes de seguir: `lint` sin errores, `check` con `"ok": true`, `_sistema\herramientas\revisar_kit.py --check` con `OK`, `_sistema\herramientas\qa_graficos.py` con `OK`, y cada gráfico mirado sobre el video contra `_sistema/graficos/REVISAR.md`.
+Sin parada de Pablo (la parada es B11; antes va B10c). Chequeo propio antes de seguir: `lint` sin errores, `check` con `"ok": true`, `_sistema\herramientas\revisar_kit.py --check` con `OK`, `_sistema\herramientas\qa_graficos.py` con `OK`, y cada gráfico mirado sobre el video contra `_sistema/graficos/REVISAR.md`.
 
 ## Medido
 

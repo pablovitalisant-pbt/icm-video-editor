@@ -1,0 +1,821 @@
+"""Tests de movimiento.py (S-073): ver y medir el movimiento de un video (tiras de
+cuadros seguidos, eventos, tramos quietos).
+
+Clips sintéticos: unos con `lavfi` y otros armando los cuadros con numpy y
+codificándolos por tubería (así se controla exactamente en qué cuadro cambia la imagen,
+que es lo que mide la herramienta). Nunca videos reales de Pablo. Carpeta temporal con
+espacios, tildes y ñ.
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+RAIZ = Path(__file__).resolve().parents[1]
+MOVIMIENTO = RAIZ / "movimiento.py"
+ANCHO, ALTO = 320, 180
+HUECO_LAMINA, ALTO_ETIQUETA = 4, 18      # cómo separa y rotula las láminas la herramienta
+
+sys.path.insert(0, str(RAIZ))
+try:
+    import movimiento
+except Exception:                      # en la fase de rojo la herramienta todavía no está
+    movimiento = None
+
+CLAVES = {"video", "fps", "duracion_s", "cuadros", "ancho", "alto", "con_alfa", "umbral",
+          "eventos", "quieto_max", "hueco_max", "rapidos", "tiras", "hoja"}
+CLAVES_EVENTO = {"t", "dura_ms", "energia"}
+
+
+def ffmpeg(args, entrada=None):
+    return subprocess.run(["ffmpeg", "-y", "-v", "error"] + args, input=entrada,
+                          capture_output=True)
+
+
+def correr(*args):
+    """Corre la herramienta y devuelve (código, stdout, stderr)."""
+    r = subprocess.run([sys.executable, str(MOVIMIENTO), *[str(a) for a in args]],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.returncode, r.stdout, r.stderr
+
+
+def metricas(carpeta):
+    return json.loads((Path(carpeta) / "metricas.json").read_text(encoding="utf-8"))
+
+
+def clip_lavfi(salida, filtro, segundos, fps=30):
+    r = ffmpeg(["-f", "lavfi", "-i", filtro, "-t", str(segundos), "-r", str(fps),
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", str(salida)])
+    if r.returncode != 0:
+        raise RuntimeError("ffmpeg falló: " + r.stderr.decode("utf-8", "replace"))
+
+
+def clip_de_cuadros(cuadros, salida, fps=30, codec="libx264"):
+    """Codifica una lista de cuadros (HxWx3 RGB u HxWx4 RGBA) por tubería."""
+    alto, ancho = cuadros[0].shape[:2]
+    fmt = "rgba" if cuadros[0].shape[2] == 4 else "rgb24"
+    args = ["-f", "rawvideo", "-pix_fmt", fmt, "-s", f"{ancho}x{alto}", "-r", str(fps), "-i", "-"]
+    if codec == "libvpx-vp9":
+        args += ["-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0"]
+    else:
+        args += ["-c:v", codec, "-pix_fmt", "yuv420p"]
+    r = ffmpeg(args + [str(salida)], entrada=b"".join(c.tobytes() for c in cuadros))
+    if r.returncode != 0:
+        raise RuntimeError("ffmpeg falló: " + r.stderr.decode("utf-8", "replace"))
+
+
+def caja(cuadro, x, y=70, lado=40, color=255, alfa=255):
+    x0, x1 = max(x, 0), min(x + lado, cuadro.shape[1])
+    if x1 <= x0:
+        return cuadro
+    cuadro[y:y + lado, x0:x1, :3] = color
+    if cuadro.shape[2] == 4:
+        cuadro[y:y + lado, x0:x1, 3] = alfa
+    return cuadro
+
+
+def clip_de_una_caja(carpeta, salida, cambios, fps=30, segundos=2.0, rgba=False):
+    """Fondo negro (o transparente) y una caja que se mueve según `cambios`:
+    {cuadro: x}. Entre los cuadros listados la caja se queda donde estaba."""
+    n = int(round(segundos * fps))
+    forma = (ALTO, ANCHO, 4 if rgba else 3)
+    cuadros, x = [], -100
+    for k in range(n):
+        if k in cambios:
+            x = cambios[k]
+        cuadros.append(caja(np.zeros(forma, np.uint8), x))
+    clip_de_cuadros(cuadros, salida, fps=fps, codec="libvpx-vp9" if rgba else "libx264")
+    return salida
+
+
+def clip_corte_y_deslizamiento(salida, fps=30, segundos=4.0):
+    """Fondo negro que salta a blanco en el segundo 1,0 (un corte seco a pantalla
+    completa: un solo cuadro con un cambio enorme) y, desde el segundo 3,0, una caja
+    negra que se desliza 10 cuadros sobre el blanco (movimiento de verdad)."""
+    cuadros = []
+    for k in range(int(round(segundos * fps))):
+        cuadro = np.full((ALTO, ANCHO, 3), 255 if k >= 30 else 0, np.uint8)
+        if 90 <= k < 100:
+            caja(cuadro, 40 + 20 * (k - 90), color=0)
+        cuadros.append(cuadro)
+    clip_de_cuadros(cuadros, salida, fps=fps)
+    return salida
+
+
+def tira_mas_grande(carpeta):
+    tiras = sorted(Path(carpeta).glob("tira_rapido_*.jpg"))
+    return tiras[0] if tiras else None
+
+
+class TestHumo(unittest.TestCase):
+    def test_humo_clip_con_movimiento(self):
+        """1. Clip H.264 de 2 s a 30 fps con movimiento: todas las salidas y las claves."""
+        with tempfile.TemporaryDirectory() as tmp:
+            # No sirve `testsrc2`: ahí el movimiento es parejo en todos los cuadros, la
+            # mediana de E no es 0 y el umbral (2,5 veces la mediana) no lo cruza ningún
+            # cuadro. Es el mismo caso que la capa de gráficos: fondo quieto y un tramo
+            # con movimiento.
+            video = clip_de_una_caja(Path(tmp), Path(tmp) / "movimiento.mp4",
+                                     {k: -40 + int(round(480 * (k / 30 - 1)))
+                                      for k in range(30, 45)})
+            salida = Path(tmp) / "salida"
+            codigo, out, err = correr(video, salida)
+            self.assertEqual(codigo, 0, err)
+            self.assertTrue((salida / "metricas.json").is_file(), err)
+            self.assertTrue((salida / "hoja.jpg").is_file())
+            m = metricas(salida)
+            self.assertEqual(CLAVES, set(m))
+            self.assertEqual(m["cuadros"], 60)
+            self.assertEqual(m["video"], video.name)
+            self.assertFalse(m["con_alfa"])
+            self.assertTrue(m["tiras"], "un clip con movimiento tiene que dar tiras")
+            for nombre in m["tiras"]:
+                self.assertTrue((salida / nombre).is_file(), nombre)
+            self.assertIn("OK", out)
+            self.assertIn("60 cuadros", out)
+
+    def test_clip_quieto(self):
+        """2. Un color, 2 s: sin eventos, sin rápidos, sin tiras, quieto = la duración."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "quieto.mp4"
+            clip_lavfi(video, f"color=c=black:s={ANCHO}x{ALTO}:rate=30", 2)
+            salida = Path(tmp) / "salida"
+            codigo, out, err = correr(video, salida)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertEqual(m["eventos"], [])
+            self.assertEqual(m["rapidos"], [])
+            self.assertEqual(m["tiras"], [])
+            self.assertEqual(list(salida.glob("tira_rapido_*.jpg")), [])
+            self.assertLessEqual(abs(m["quieto_max"]["segundos"] - 2.0), 1.5 / 30)
+
+
+class TestEventos(unittest.TestCase):
+    def test_un_evento_conocido(self):
+        """3. La caja entra deslizándose desde el segundo 1,0 durante 0,5 s."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = clip_de_una_caja(Path(tmp), Path(tmp) / "caja.mp4",
+                                     {k: -40 + int(round(480 * (k / 30 - 1)))
+                                      for k in range(30, 45)})
+            salida = Path(tmp) / "salida"
+            codigo, out, err = correr(video, salida)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertEqual(len(m["eventos"]), 1, m["eventos"])
+            ev = m["eventos"][0]
+            self.assertEqual(CLAVES_EVENTO, set(ev))
+            self.assertLessEqual(abs(ev["t"] - 1.0), 0.07)
+            self.assertLessEqual(abs(ev["dura_ms"] - 500), 100)
+            self.assertTrue(m["rapidos"], "tiene que haber un momento rápido")
+            self.assertLessEqual(abs(m["rapidos"][0] - 1.0), 0.6)
+            self.assertGreaterEqual(m["quieto_max"]["segundos"], 0.9)
+            self.assertIsNotNone(tira_mas_grande(salida))
+
+    def test_dos_cuadros_quietos_juntan_los_eventos(self):
+        """4a. Dos cambios separados por 2 cuadros quietos son un solo evento."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = clip_de_una_caja(Path(tmp), Path(tmp) / "juntos.mp4",
+                                     {30: 60, 33: 140})
+            codigo, out, err = correr(video, Path(tmp) / "salida")
+            self.assertEqual(codigo, 0, err)
+            self.assertEqual(len(metricas(Path(tmp) / "salida")["eventos"]), 1)
+
+    def test_diez_cuadros_quietos_separan_los_eventos(self):
+        """4b. Separados por 10 cuadros quietos son dos eventos."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = clip_de_una_caja(Path(tmp), Path(tmp) / "separados.mp4",
+                                     {30: 60, 41: 140})
+            codigo, out, err = correr(video, Path(tmp) / "salida")
+            self.assertEqual(codigo, 0, err)
+            self.assertEqual(len(metricas(Path(tmp) / "salida")["eventos"]), 2)
+
+
+class TestTransparencia(unittest.TestCase):
+    def test_capa_vp9_con_alfa(self):
+        """5. VP9 con transparencia: se detecta el alfa, el evento y el fondo compuesto."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = clip_de_una_caja(Path(tmp), Path(tmp) / "capa.webm",
+                                     {k: -40 + int(round(480 * (k / 30 - 1)))
+                                      for k in range(30, 45)}, rgba=True)
+            salida = Path(tmp) / "salida"
+            codigo, out, err = correr(video, salida)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertTrue(m["con_alfa"], "la capa VP9 tiene alfa")
+            self.assertGreaterEqual(len(m["eventos"]), 1)
+            tira = tira_mas_grande(salida)
+            self.assertIsNotNone(tira)
+            with Image.open(tira) as abierta:
+                img = abierta.convert("RGB")
+            esquina = img.getpixel((0, 0))
+            for valor in esquina:
+                self.assertLessEqual(abs(valor - 128), 6,
+                                     f"la esquina debería ser gris 128, es {esquina}")
+            pixeles = np.asarray(img, np.int16)
+            gris = (np.abs(pixeles - 128) <= 10).all(axis=2).mean()
+            self.assertGreater(gris, 0.4, "el fondo compuesto tiene que ser gris, no negro")
+
+
+class TestFormato(unittest.TestCase):
+    def test_25_fps(self):
+        """6. Clip a 25 fps de 2 s: fps 25 y 50 cuadros."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v25.mp4"
+            clip_lavfi(video, f"testsrc2=size={ANCHO}x{ALTO}:rate=25", 2, fps=25)
+            salida = Path(tmp) / "salida"
+            codigo, out, err = correr(video, salida)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertEqual(m["fps"], 25)
+            self.assertEqual(m["cuadros"], 50)
+
+    def test_rutas_con_espacios_tilde_y_ene(self):
+        """7. Carpeta y archivo con espacios, tilde y ñ."""
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp) / "salida con espacios y ñ" / "más tildé"
+            carpeta.mkdir(parents=True)
+            video = Path(tmp) / "clip de movimientó ñ.mp4"
+            clip_lavfi(video, f"testsrc2=size={ANCHO}x{ALTO}:rate=30", 2)
+            codigo, out, err = correr(video, carpeta)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(carpeta)
+            self.assertEqual(m["video"], video.name)
+            self.assertTrue((carpeta / m["hoja"]).is_file())
+            for nombre in m["tiras"]:
+                self.assertTrue((carpeta / nombre).is_file())
+
+    def test_hoja_max(self):
+        """10. --hoja-max 5 con un clip de 10 s: la hoja trae 5 miniaturas."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "largo.mp4"
+            clip_lavfi(video, f"testsrc2=size={ANCHO}x{ALTO}:rate=30", 10)
+            salida = Path(tmp) / "salida"
+            codigo, out, err = correr(video, salida, "--hoja-max", "5")
+            self.assertEqual(codigo, 0, err)
+            # 5 miniaturas de 320 px de ancho en una fila (6 por fila como máximo)
+            with Image.open(salida / "hoja.jpg") as img:
+                self.assertGreaterEqual(img.width, 5 * 320)
+                self.assertLess(img.width, 6 * 320)
+
+
+class TestErroresEIdempotencia(unittest.TestCase):
+    def test_corrupto_y_inexistente(self):
+        """8. Bytes al azar con .mp4 y archivo que no existe: código 2, sin metricas.json."""
+        with tempfile.TemporaryDirectory() as tmp:
+            corrupto = Path(tmp) / "corrupto.mp4"
+            corrupto.write_bytes(os.urandom(4096))
+            for video in (corrupto, Path(tmp) / "no existe.mp4"):
+                salida = Path(tmp) / ("salida_" + video.stem)
+                codigo, out, err = correr(video, salida)
+                self.assertEqual(codigo, 2, f"{video.name}: {out} {err}")
+                self.assertIn(video.name, err, "el mensaje tiene que nombrar la ruta")
+                self.assertFalse((salida / "metricas.json").exists())
+
+    def test_dos_veces_lo_mismo(self):
+        """9. Correr dos veces deja metricas.json idéntico."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "movimiento.mp4"
+            clip_lavfi(video, f"testsrc2=size={ANCHO}x{ALTO}:rate=30", 2)
+            salida = Path(tmp) / "salida"
+            self.assertEqual(correr(video, salida)[0], 0)
+            primera = (salida / "metricas.json").read_bytes()
+            self.assertEqual(correr(video, salida)[0], 0)
+            self.assertEqual(primera, (salida / "metricas.json").read_bytes())
+
+
+class TestFunciones(unittest.TestCase):
+    """11. Las tres funciones puras, sin video."""
+
+    def test_energia(self):
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        negro = np.zeros((100, 100, 4), np.uint8)
+        self.assertEqual(movimiento.energia(negro, negro), 0)
+        con_bloque = negro.copy()
+        con_bloque[:10, :10] = 255           # 100 px de 10000, opacos y blancos
+        # p = luminancia * alfa/255 = 255; media = 100*255/10000 = 2,55
+        # alfa: media = 100*255/10000 = 2,55
+        self.assertAlmostEqual(movimiento.energia(negro, con_bloque), 2.55 + 2.55, places=6)
+        # dos cuadros opacos: solo cuenta la luminancia
+        opaco = negro.copy()
+        opaco[..., 3] = 255
+        opaco_bloque = opaco.copy()
+        opaco_bloque[:10, :10, :3] = 255
+        self.assertAlmostEqual(movimiento.energia(opaco, opaco_bloque), 2.55, places=6)
+
+    def test_eventos(self):
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        E = [0, 0, 5, 6, 0, 0, 0, 0, 0, 0, 0, 7, 0]
+        ev = movimiento.eventos(E, 10, 1)
+        self.assertEqual(len(ev), 2)
+        self.assertAlmostEqual(ev[0]["t"], 0.2, places=6)
+        self.assertAlmostEqual(ev[0]["dura_ms"], 200, places=6)
+        self.assertAlmostEqual(ev[0]["energia"], 6, places=6)
+        self.assertAlmostEqual(ev[1]["t"], 1.1, places=6)
+        self.assertAlmostEqual(ev[1]["energia"], 7, places=6)
+        # 2 cuadros quietos entre los dos tramos: es un solo evento, del cuadro 1 al 4
+        juntos = movimiento.eventos([0, 5, 0, 0, 6, 0], 10, 1)
+        self.assertEqual(len(juntos), 1)
+        self.assertAlmostEqual(juntos[0]["t"], 0.1, places=6)
+        self.assertAlmostEqual(juntos[0]["dura_ms"], 400, places=6)
+        self.assertAlmostEqual(juntos[0]["energia"], 6, places=6)
+        self.assertEqual(movimiento.eventos([0, 0, 0], 10, 1), [])
+
+    def test_quieto_max(self):
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        E = [0, 0, 5, 0, 0, 0, 0, 0, 0]
+        q = movimiento.quieto_max(E, 10, 1)
+        self.assertAlmostEqual(q["segundos"], 0.6, places=6)
+        self.assertAlmostEqual(q["desde_s"], 0.3, places=6)
+
+
+class TestHojaLarga(unittest.TestCase):
+    def test_hoja_de_60_s_con_120_miniaturas(self):
+        """15. 60 s sin --hoja-max: la hoja existe, metricas.json la nombra y trae 120."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ancho_v, alto_v = 64, 114            # vertical y chico, como una capa real
+            video = Path(tmp) / "larga.mp4"
+            clip_lavfi(video, f"testsrc2=size={ancho_v}x{alto_v}:rate=30", 60, fps=30)
+            salida = Path(tmp) / "salida"
+            codigo, out, err = correr(video, salida)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertEqual(m["hoja"], "hoja.jpg")
+            self.assertTrue((salida / m["hoja"]).is_file(), err)
+            # Vertical: miniaturas de 180 px de ancho, 10 por fila, una cada 0,5 s.
+            alto_min = round(alto_v * 180 / ancho_v)
+            with Image.open(salida / m["hoja"]) as img:
+                columnas = round((img.width + HUECO_LAMINA) / (180 + HUECO_LAMINA))
+                filas = round((img.height + HUECO_LAMINA)
+                              / (alto_min + ALTO_ETIQUETA + HUECO_LAMINA))
+            self.assertEqual(columnas, 10, "van 10 por fila")
+            self.assertEqual(columnas * filas, 120,
+                             f"esperaba 120 miniaturas, hay {columnas * filas}")
+
+
+class TestRapidos(unittest.TestCase):
+    def test_el_corte_seco_no_le_gana_al_movimiento(self):
+        """16. Un corte seco a pantalla completa no puede elegirse como el más rápido."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = clip_corte_y_deslizamiento(Path(tmp) / "corte.mp4")
+            salida = Path(tmp) / "salida"
+            codigo, out, err = correr(video, salida, "--rapidos", "1")
+            self.assertEqual(codigo, 0, err)
+            rapidos = metricas(salida)["rapidos"]
+            self.assertEqual(len(rapidos), 1, rapidos)
+            self.assertGreaterEqual(
+                rapidos[0], 2.9,
+                f"eligió el corte seco del segundo 1,0 ({rapidos[0]} s), no el movimiento")
+            self.assertLessEqual(rapidos[0], 3.4)
+
+
+class TestSegundaPasada(unittest.TestCase):
+    def test_si_la_segunda_pasada_falla(self):
+        """17. Si FFmpeg falla al pedir los cuadros: código 2 y sin metricas.json."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "quieto.mp4"
+            clip_lavfi(video, f"color=c=black:s={ANCHO}x{ALTO}:rate=30", 2)
+            salida = Path(tmp) / "salida"
+            original, argv = subprocess.run, sys.argv
+
+            def run_que_falla(args, *a, **resto):
+                if any("select=" in str(x) for x in args):
+                    error = "Error initializing filters"
+                    if resto.get("text"):
+                        return subprocess.CompletedProcess(args, 1, "", error)
+                    return subprocess.CompletedProcess(args, 1, b"", error.encode())
+                return original(args, *a, **resto)
+
+            movimiento.subprocess.run = run_que_falla
+            sys.argv = ["movimiento.py", str(video), str(salida)]
+            try:
+                codigo = movimiento.main()
+            finally:
+                movimiento.subprocess.run = original
+                sys.argv = argv
+            self.assertEqual(codigo, 2)
+            self.assertFalse((salida / "metricas.json").exists())
+
+
+# --- S-074: por golpe y por gráfico (paquetes.json, entrada/salida, hallazgos) ---
+
+CLAVES_GRAFICO = {"id", "quieto_max_s", "quieto_desde_s", "salida", "golpes"}
+CLAVES_GOLPE = {"n", "t", "cambio", "inicio_ms", "lee_ms", "dura_ms", "entrada", "tira"}
+CLAVES_SALIDA = {"tipo", "dura_ms"}
+CLAVES_HALLAZGO = {"grafico", "golpe", "tipo", "grave", "mensaje"}
+
+
+def pintar(cuadro, x, alfa=255, y=70, lado=40, color=255):
+    """Pinta una caja cuadrada con ese alfa (en un cuadro RGB el alfa no se guarda)."""
+    x0, x1 = max(x, 0), min(x + lado, cuadro.shape[1])
+    if x1 > x0 and alfa > 0:
+        cuadro[y:y + lado, x0:x1, :3] = color
+        if cuadro.shape[2] == 4:
+            cuadro[y:y + lado, x0:x1, 3] = alfa
+    return cuadro
+
+
+def clip_alfa(salida, dibujar, segundos=3.0, fps=30):
+    """Fondo transparente: `dibujar(k, cuadro)` dibuja lo que se ve en ese cuadro."""
+    cuadros = []
+    for k in range(int(round(segundos * fps))):
+        cuadro = np.zeros((ALTO, ANCHO, 4), np.uint8)
+        dibujar(k, cuadro)
+        cuadros.append(cuadro)
+    clip_de_cuadros(cuadros, salida, fps=fps, codec="libvpx-vp9")
+    return salida
+
+
+def clip_opaco(salida, dibujar, segundos=3.0, fps=30, fondo=128):
+    """Fondo opaco liso (un panel): `dibujar(k, cuadro)` dibuja encima."""
+    cuadros = []
+    for k in range(int(round(segundos * fps))):
+        cuadro = np.full((ALTO, ANCHO, 3), fondo, np.uint8)
+        dibujar(k, cuadro)
+        cuadros.append(cuadro)
+    clip_de_cuadros(cuadros, salida, fps=fps)
+    return salida
+
+
+def escribir_paquetes(carpeta, graficos):
+    ruta = Path(carpeta) / "paquetes.json"
+    ruta.write_text(json.dumps({"graficos": graficos}, ensure_ascii=False), encoding="utf-8")
+    return ruta
+
+
+def un_grafico(gid="g01", desde=0.5, hasta=2.5, golpes=((1, 1.0),), panel=None):
+    return {"id": gid, "desde_s": desde, "hasta_s": hasta, "zona": "banda", "panel": panel,
+            "golpes": [{"n": n, "t": t, "selector": f"#{gid}-g{n}"} for n, t in golpes]}
+
+
+def error_propio(err):
+    """El error lo da la herramienta, no el analizador de argumentos."""
+    return err.lstrip().startswith("movimiento.py:")
+
+
+class TestGolpes(unittest.TestCase):
+    def test_1_entrada_deslizando(self):
+        """1. Una caja que entra deslizando en 0,3 s desde T."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 45                       # T = 1,5 s
+            video = clip_alfa(carpeta / "desliza.webm",
+                              lambda k, c: pintar(c, -40 + min(max(k - f0, 0), 9) * 18),
+                              segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [un_grafico(golpes=((1, 1.0),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            grafico = m["graficos"][0]
+            self.assertEqual(set(grafico), CLAVES_GRAFICO)
+            golpe = grafico["golpes"][0]
+            self.assertEqual(set(golpe), CLAVES_GOLPE)
+            self.assertTrue(golpe["cambio"])
+            self.assertEqual(golpe["entrada"], "movimiento")
+            self.assertGreaterEqual(golpe["lee_ms"], 0)
+            self.assertLessEqual(golpe["lee_ms"], 150)
+            self.assertEqual(m["hallazgos"], [])
+
+    def test_2_entrada_por_fundido(self):
+        """2. Una caja quieta cuyo alfa sube de 0 a 255 en 0,4 s."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 120                      # T = 4,0 s
+
+            def dibujar(k, c):
+                if k >= f0:
+                    pintar(c, 100, min(255, round(255 * (k - f0) / 12)))
+
+            video = clip_alfa(carpeta / "fundido.webm", dibujar, segundos=5.5)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=3.0, hasta=4.6, golpes=((1, 1.0),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 1, err)
+            m = metricas(salida)
+            self.assertEqual(m["graficos"][0]["golpes"][0]["entrada"], "fundido")
+            fundidos = [h for h in m["hallazgos"] if h["tipo"] == "fundido"]
+            self.assertTrue(fundidos, m["hallazgos"])
+            self.assertEqual(set(fundidos[0]), CLAVES_HALLAZGO)
+            self.assertTrue(fundidos[0]["grave"])
+            linea = next(l for l in out.splitlines() if "g01" in l)
+            self.assertRegex(linea, r"\b1\b")
+
+    def test_3_entrada_de_un_cuadro(self):
+        """3. La capa aparece entera en un solo cuadro: corte, sin hallazgo."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+
+            def dibujar(k, c):
+                if 45 <= k < 75:
+                    c[..., :3] = 255
+                    c[..., 3] = 255
+
+            video = clip_alfa(carpeta / "corte.webm", dibujar, segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [un_grafico()])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertEqual(m["graficos"][0]["golpes"][0]["entrada"], "corte")
+            self.assertEqual(m["hallazgos"], [])
+
+    def test_4_entrada_tarde(self):
+        """4. La caja entra recién 0,4 s después de T: hallazgo tarde."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 57                       # 0,4 s después de T = 1,5 s
+            video = clip_alfa(carpeta / "tarde.webm",
+                              lambda k, c: pintar(c, -40 + min(max(k - f0, 0), 9) * 18),
+                              segundos=4.0)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=3.5, golpes=((1, 1.0),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 1, err)
+            m = metricas(salida)
+            self.assertGreater(m["graficos"][0]["golpes"][0]["lee_ms"], 150)
+            self.assertEqual(sorted(h["tipo"] for h in m["hallazgos"]), ["tarde"])
+            self.assertTrue(all(h["grave"] for h in m["hallazgos"]))
+
+    def test_5_golpe_sin_nada(self):
+        """5. Un golpe que no cambia nada en pantalla."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_alfa(carpeta / "vacio.webm", lambda k, c: None, segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [un_grafico()])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 1, err)
+            m = metricas(salida)
+            golpe = m["graficos"][0]["golpes"][0]
+            self.assertIs(golpe["cambio"], False)
+            for campo in ("inicio_ms", "lee_ms", "dura_ms", "entrada"):
+                self.assertIsNone(golpe[campo], f"{campo} tenía que ser null")
+            self.assertTrue(any(h["tipo"] == "sin_cambio" and h["grave"]
+                                for h in m["hallazgos"]), m["hallazgos"])
+
+    def test_6_quieto(self):
+        """6. Un gráfico que queda 3 s sin cambiar después de su último golpe."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 30                       # T = 1,0 s
+
+            def dibujar(k, c):
+                if f0 <= k < 150:
+                    pintar(c, -40 + min(max(k - f0, 0), 9) * 18)
+
+            video = clip_alfa(carpeta / "quieto.webm", dibujar, segundos=5.5)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=5.0, golpes=((1, 0.5),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertGreater(m["graficos"][0]["quieto_max_s"], 2.0)
+            # el tramo quieto arranca cuando la caja se queda en su lugar: T + 0,4 s
+            desde = m["graficos"][0]["quieto_desde_s"]
+            self.assertLessEqual(abs(desde - 1.367), 2.0 / 30, f"quieto_desde_s = {desde}")
+            self.assertEqual(sorted(h["tipo"] for h in m["hallazgos"]), ["quieto"])
+            self.assertFalse(m["hallazgos"][0]["grave"])
+
+
+class TestSalidas(unittest.TestCase):
+    """7. Cómo sale un gráfico, con las mismas reglas que la entrada."""
+
+    def _correr_salida(self, carpeta, dibujar):
+        video = clip_alfa(carpeta / "sale.webm", dibujar, segundos=3.0)
+        paquetes = escribir_paquetes(carpeta, [
+            un_grafico(desde=0.5, hasta=2.5, golpes=((1, 0.2),))])
+        salida = carpeta / "salida"
+        codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+        return codigo, err, salida
+
+    def test_7a_salida_por_fundido(self):
+        """7a. El alfa baja de 255 a 0 en los últimos 0,3 s."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            def dibujar(k, c):
+                if 21 <= k < 66:
+                    pintar(c, 100, 255)
+                elif 66 <= k < 75:
+                    pintar(c, 100, round(255 * (1 - (k - 65) / 9)))
+
+            codigo, err, carpeta = self._correr_salida(Path(tmp), dibujar)
+            self.assertEqual(codigo, 1, err)
+            m = metricas(carpeta)
+            salida = m["graficos"][0]["salida"]
+            self.assertEqual(set(salida), CLAVES_SALIDA)
+            self.assertEqual(salida["tipo"], "fundido")
+            self.assertGreaterEqual(salida["dura_ms"], 150)
+            self.assertLessEqual(salida["dura_ms"], 450)
+            self.assertTrue(any(h["tipo"] == "fundido" and h["grave"]
+                                for h in m["hallazgos"]), m["hallazgos"])
+
+    def test_7b_salida_de_un_cuadro(self):
+        """7b. La capa se va entera en un solo cuadro: corte."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            codigo, err, carpeta = self._correr_salida(
+                Path(tmp), lambda k, c: pintar(c, 100, 255) if 21 <= k < 75 else None)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(carpeta)
+            self.assertEqual(m["graficos"][0]["salida"]["tipo"], "corte")
+            self.assertEqual(m["hallazgos"], [])
+
+    def test_7c_salida_deslizando(self):
+        """7c. La caja se va deslizando 0,3 s."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            def dibujar(k, c):
+                if 21 <= k < 66:
+                    pintar(c, 100, 255)
+                elif 66 <= k < 75:
+                    pintar(c, 100 + (k - 65) * 30, 255)
+
+            codigo, err, carpeta = self._correr_salida(Path(tmp), dibujar)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(carpeta)
+            self.assertEqual(m["graficos"][0]["salida"]["tipo"], "movimiento")
+            self.assertEqual(m["hallazgos"], [])
+
+
+class TestPanel(unittest.TestCase):
+    """8. Sobre un fondo opaco el alfa no cambia: se mide con p."""
+
+    def test_8a_panel_con_deslizamiento(self):
+        """8a. Una caja que se desliza sobre el panel."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 45                       # T = 1,5 s
+            video = clip_opaco(carpeta / "panel-desliza.mp4",
+                               lambda k, c: pintar(c, -40 + min(max(k - f0, 0), 9) * 18,
+                                                   255 if k >= f0 else 0, color=0),
+                               segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [un_grafico()])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertEqual(m["graficos"][0]["golpes"][0]["entrada"], "movimiento")
+            self.assertEqual(m["hallazgos"], [])
+
+    def test_8b_panel_con_fundido(self):
+        """8b. Una caja que aparece por fundido sobre el panel."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 120                      # T = 4,0 s
+
+            def dibujar(k, c):
+                if k >= f0:
+                    pintar(c, 100, color=round(128 * (1 - min(k - f0, 12) / 12)))
+
+            video = clip_opaco(carpeta / "panel-fundido.mp4", dibujar, segundos=5.5)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=3.0, hasta=4.6, golpes=((1, 1.0),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 1, err)
+            m = metricas(salida)
+            self.assertEqual(m["graficos"][0]["golpes"][0]["entrada"], "fundido")
+            self.assertTrue(any(h["tipo"] == "fundido" and h["grave"]
+                                for h in m["hallazgos"]), m["hallazgos"])
+
+
+class TestGolpesJuntos(unittest.TestCase):
+    def test_9_dos_golpes_a_0_3_s(self):
+        """9. El movimiento del golpe grande no se le cuenta al golpe chico."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+
+            def dibujar(k, c):
+                if k >= 45:                                   # T1 = 1,5 s: caja chica
+                    pintar(c, -20 + min(max(k - 45, 0), 6) * 7, 255, y=10, lado=20)
+                if k >= 54:                                   # T2 = 1,8 s: caja grande
+                    pintar(c, -80 + min(max(k - 54, 0), 6) * 34, 255, y=80, lado=80)
+
+            video = clip_alfa(carpeta / "dos.webm", dibujar, segundos=3.5)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=3.0, golpes=((1, 1.0), (2, 1.3)))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 0, err)
+            golpes = metricas(salida)["graficos"][0]["golpes"]
+            self.assertEqual([g["n"] for g in golpes], [1, 2])
+            for golpe in golpes:
+                self.assertTrue(golpe["cambio"], golpe)
+                self.assertEqual(golpe["entrada"], "movimiento")
+                self.assertLessEqual(golpe["lee_ms"], 150, golpe)
+            self.assertEqual(metricas(salida)["hallazgos"], [])
+
+
+class TestTelefono(unittest.TestCase):
+    def test_10_telefono(self):
+        """10. telefono.jpg con un cuadro por golpe; sin --paquetes, código 2."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = carpeta / "capa.mp4"
+            telefono = carpeta / "candidato.mp4"
+            clip_lavfi(video, f"testsrc2=size={ANCHO}x{ALTO}:rate=30", 3)
+            clip_lavfi(telefono, f"testsrc2=size={ANCHO}x{ALTO}:rate=30", 3)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(golpes=((1, 0.5), (2, 1.0), (3, 1.5)))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes,
+                                      "--telefono", telefono)
+            self.assertTrue((salida / "telefono.jpg").is_file(), err)
+            with Image.open(salida / "telefono.jpg") as imagen:
+                alto_min = round(ALTO * 360 / ANCHO)
+                columnas = round((imagen.width + HUECO_LAMINA) / (360 + HUECO_LAMINA))
+                filas = round((imagen.height + HUECO_LAMINA)
+                              / (alto_min + ALTO_ETIQUETA + HUECO_LAMINA))
+            self.assertEqual(columnas * filas, 3)
+            codigo, out, err = correr(video, salida, "--telefono", telefono)
+            self.assertEqual(codigo, 2, f"{out} {err}")
+            self.assertTrue(error_propio(err), err)
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes,
+                                      "--telefono", carpeta / "no existe.mp4")
+            self.assertEqual(codigo, 2, f"{out} {err}")
+            self.assertTrue(error_propio(err), err)
+
+
+class TestPaquetesRotos(unittest.TestCase):
+    def test_11_paquetes_que_no_sirven(self):
+        """11. paquetes.json que no existe, que no es JSON y sin gráficos."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = carpeta / "v.mp4"
+            clip_lavfi(video, f"color=c=black:s={ANCHO}x{ALTO}:rate=30", 1)
+            roto = carpeta / "roto.json"
+            roto.write_text("no es json {", encoding="utf-8")
+            vacio = carpeta / "sin.json"
+            vacio.write_text('{"video": "x"}', encoding="utf-8")
+            salida = carpeta / "salida"
+            for paquetes in (carpeta / "no existe.json", roto, vacio):
+                codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+                self.assertEqual(codigo, 2, f"{paquetes.name}: {out} {err}")
+                self.assertTrue(error_propio(err), err)
+
+
+class TestClasificar(unittest.TestCase):
+    def test_12_clasificar(self):
+        """12. La función pura, con arreglos escritos a mano: un caso de cada tipo."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        clasificar = getattr(movimiento, "clasificar", None)
+        self.assertIsNotNone(clasificar, "falta clasificar(cuadros, fps)")
+
+        limpio = np.zeros((ALTO, ANCHO, 4), np.uint8)
+        opaco = limpio.copy()
+        opaco[..., 3] = 255
+        self.assertEqual(clasificar([limpio, limpio, opaco], 30), "corte")
+
+        desliza, x = [limpio], -40
+        for _ in range(10):
+            cuadro = limpio.copy()
+            pintar(cuadro, x, 255)
+            desliza.append(cuadro)
+            x += 18
+        self.assertEqual(clasificar(desliza, 30), "movimiento")
+
+        fundido = []
+        for i in range(13):
+            cuadro = np.zeros((ALTO, ANCHO, 4), np.uint8)
+            pintar(cuadro, 100, round(255 * i / 12))
+            fundido.append(cuadro)
+        self.assertEqual(clasificar(fundido, 30), "fundido")
+
+
+class TestSinPaquetes(unittest.TestCase):
+    def test_13_sin_paquetes_igual_que_antes(self):
+        """13. Sin --paquetes, metricas.json es el de siempre."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_de_una_caja(carpeta, carpeta / "mov.mp4",
+                                     {30 + i: 40 + 20 * i for i in range(10)})
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            self.assertEqual(set(m), CLAVES)
+            self.assertNotIn("graficos", m)
+            self.assertNotIn("hallazgos", m)
+
+
+if __name__ == "__main__":
+    unittest.main()

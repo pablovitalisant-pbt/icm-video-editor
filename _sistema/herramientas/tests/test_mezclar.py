@@ -413,7 +413,8 @@ class TestMusica(Base):
         """Sin `--musica` y con `audio.musica` en null: el `.json` de hoy, más `musica: null`."""
         r, j, salida = self.invocar([{"tipo": "ping", "t": 2.0, "nivel_db": -14}], "mus1")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(set(j), {"voz", "efectos", "mezcla", "limitador", "objetivo", "musica"})
+        self.assertEqual(set(j), {"voz", "efectos", "mezcla", "limitador", "objetivo", "musica",
+                                  "apilados"})
         self.assertIsNone(j["musica"])
         # Los números que daba la herramienta antes de la cama de música.
         self.assertAlmostEqual(j["mezcla"]["integrado_lufs"], -16.7, delta=0.2)
@@ -530,6 +531,144 @@ class TestMusica(Base):
         self.assertIsNone(j["musica"]["en_pausas_lufs"], "no hay pausas: no hay subida")
         self.assertAlmostEqual(j["musica"]["con_voz_lufs"], self.voz_seguida_i - 24,
                                delta=TOL_LU)
+
+
+def crear_riser(ruta, dur=1.5, pico_s=1.0, meseta_s=0.05, caida_s=0.25, sr=SR):
+    """Un sonido que sube hacia su golpe: la amplitud crece hasta `pico_s`, se mantiene una
+    ventana (`meseta_s`) y cae (S-079). Su ventana de 50 ms más fuerte es la que empieza en
+    `pico_s`: sin la meseta la ventana que TERMINA en el pico tiene más energía (el pico está
+    en el borde) y el punto más fuerte caería una ventana antes."""
+    t = np.arange(int(dur * sr)) / sr
+    env = np.where(t < pico_s, t / pico_s,
+                   np.where(t <= pico_s + meseta_s, 1.0,
+                            np.maximum(0.0, 1.0 - (t - pico_s - meseta_s) / caida_s)))
+    sf.write(str(ruta), 0.9 * np.sin(2 * np.pi * 300.0 * t) * env, sr, subtype="PCM_24")
+
+
+def ventana_mas_fuerte_s(x, ms=50, sr=SR):
+    """El inicio (s) de la ventana de 50 ms más fuerte de una señal (S-079)."""
+    return float(int(np.argmax(ventanas_db(x, ms, sr)))) * ms / 1000.0
+
+
+class TestPicoEnGolpe(Base):
+    """S-079: un sonido que sube hacia su golpe (`pico_en_golpe` en el catálogo) se pone para
+    que su punto más fuerte caiga en su `t`; los demás, como hoy; y `apilados` avisa cuando
+    más de dos efectos caen en el mismo instante."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        entry = {"tipo": "riser", "nivel_db": -14.0, "mas_fuerte_en_s": 1.0}
+        # Con la marca, sin la marca y con un kit de antes (sin la clave).
+        for nombre, marca in (("kit riser", True), ("kit riser falso", False),
+                              ("kit riser viejo", None)):
+            carpeta = cls.dir / nombre
+            shutil.copytree(cls.kit, carpeta)
+            crear_riser(carpeta / "riser.wav")
+            datos = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+            datos["archivos"]["riser"] = dict(entry)
+            if marca is not None:
+                datos["archivos"]["riser"]["pico_en_golpe"] = marca
+            (carpeta / "kit.json").write_text(json.dumps(datos, ensure_ascii=False),
+                                              encoding="utf-8")
+            setattr(cls, nombre.replace(" ", "_"), carpeta)
+        # Un kit con `pop` (el estilo no lo nombra) para el aviso de apilados.
+        cls.kit_apilados = cls.dir / "kit apilados"
+        shutil.copytree(cls.kit, cls.kit_apilados)
+        shutil.copy(cls.kit / "ping.wav", cls.kit_apilados / "pop.wav")
+        datos = json.loads((cls.kit_apilados / "kit.json").read_text(encoding="utf-8"))
+        datos["archivos"]["pop"] = {"tipo": "pop", "nivel_db": -14.0}
+        (cls.kit_apilados / "kit.json").write_text(json.dumps(datos, ensure_ascii=False),
+                                                   encoding="utf-8")
+
+    def aislado(self, efectos, nombre, kit):
+        """El efecto solo dentro de la mezcla: la mezcla menos la misma voz sin efectos."""
+        r, j, salida = self.invocar(efectos, nombre, kit=kit)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r2, _, sola = self.invocar([], nombre + " voz", kit=kit)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        return j, leer_wav(salida, estereo=True) - leer_wav(sola, estereo=True)
+
+    def test_2_con_la_marca_el_mas_fuerte_cae_en_su_t(self):
+        """Un riser (más fuerte en 1,0 s) en t=3,0: `inicio_s` = 2,0 y su ventana más fuerte
+        queda en 3,0 s, no en 4,0."""
+        j, aislado = self.aislado([{"tipo": "riser", "t": 3.0, "nivel_db": -14}],
+                                  "pico2", self.kit_riser)
+        self.assertAlmostEqual(j["efectos"][0]["inicio_s"], 2.0, delta=0.01,
+                               msg=json.dumps(j, ensure_ascii=False))
+        self.assertAlmostEqual(ventana_mas_fuerte_s(aislado[:, 0]), 3.0, delta=0.05)
+
+    def test_3_sin_la_marca_empieza_en_su_t(self):
+        """El mismo riser sin la marca: arranca en t=3,0 y su punto más fuerte cae en 4,0."""
+        j, aislado = self.aislado([{"tipo": "riser", "t": 3.0, "nivel_db": -14}],
+                                  "pico3", self.kit_riser_falso)
+        self.assertAlmostEqual(j["efectos"][0]["inicio_s"], 3.0, delta=0.01,
+                               msg=json.dumps(j, ensure_ascii=False))
+        self.assertAlmostEqual(ventana_mas_fuerte_s(aislado[:, 0]), 4.0, delta=0.05)
+
+    def test_4_adelantado_que_empezaria_antes_de_cero(self):
+        """Con la marca y t=0,4 (empezaría en −0,6): no falla, empieza en 0 y su punto más
+        fuerte queda en 0,4."""
+        j, aislado = self.aislado([{"tipo": "riser", "t": 0.4, "nivel_db": -14}],
+                                  "pico4", self.kit_riser)
+        self.assertAlmostEqual(j["efectos"][0]["inicio_s"], 0.0, delta=0.01,
+                               msg=json.dumps(j, ensure_ascii=False))
+        self.assertAlmostEqual(ventana_mas_fuerte_s(aislado[:, 0]), 0.4, delta=0.05)
+
+    def test_5_kit_de_antes_sin_la_clave_da_lo_de_hoy(self):
+        """Un `kit.json` sin `pico_en_golpe`: mismos números y mismo audio que uno con la
+        clave en falso."""
+        efectos = [{"tipo": "riser", "t": 3.0, "nivel_db": -14}]
+        r1, j1, s1 = self.invocar(efectos, "pico5_viejo", kit=self.kit_riser_viejo)
+        r2, j2, s2 = self.invocar(efectos, "pico5_falso", kit=self.kit_riser_falso)
+        self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertAlmostEqual(j1["efectos"][0]["inicio_s"], 3.0, delta=0.01,
+                               msg=json.dumps(j1, ensure_ascii=False))
+        self.assertEqual(j1["apilados"], [])
+        self.assertEqual(j1["efectos"], j2["efectos"], "el kit sin la clave no dio lo de hoy")
+        self.assertEqual(s1.read_bytes(), s2.read_bytes(), "el audio cambió")
+
+    def test_6_apilados_avisa_y_sale_cero(self):
+        """Tres efectos a 5,00, 5,02 y 5,04: un `AVISO` que nombra los tres, código 0 y un
+        elemento en `apilados`. Dos juntos: sin aviso."""
+        r, j, salida = self.invocar([{"tipo": "ping", "t": 5.00, "nivel_db": -14},
+                                     {"tipo": "pop", "t": 5.02, "nivel_db": -14},
+                                     {"tipo": "whoosh", "t": 5.04, "nivel_db": -14}],
+                                    "pico6", kit=self.kit_apilados)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(salida.is_file(), r.stdout + r.stderr)
+        apilados = j["apilados"]
+        self.assertEqual(len(apilados), 1, json.dumps(j, ensure_ascii=False))
+        self.assertEqual(set(apilados[0]["tipos"]), {"ping", "pop", "whoosh"})
+        aviso = [l for l in (r.stdout + r.stderr).splitlines() if "AVISO" in l]
+        self.assertEqual(len(aviso), 1, r.stdout + r.stderr)
+        self.assertIn("3 efectos", aviso[0])
+        for tipo in ("ping", "pop", "whoosh"):
+            self.assertIn(tipo, aviso[0])
+
+        # Dos efectos juntos: no hay nada que avisar.
+        r2, j2, _ = self.invocar([{"tipo": "ping", "t": 5.00, "nivel_db": -14},
+                                  {"tipo": "whoosh", "t": 5.02, "nivel_db": -14}],
+                                 "pico6_dos", kit=self.kit_apilados)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertEqual(j2["apilados"], [])
+        self.assertNotIn("AVISO", r2.stdout + r2.stderr)
+
+    def test_7_mezclar_dos_veces_no_cambia_el_json(self):
+        """Correr la misma mezcla otra vez deja el mismo `<salida>.json`, `apilados`
+        incluido."""
+        efectos = [{"tipo": "riser", "t": 3.0, "nivel_db": -14},
+                   {"tipo": "ping", "t": 6.0, "nivel_db": -14}]
+        r1, j1, s1 = self.invocar(efectos, "pico7", kit=self.kit_riser)
+        self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+        self.assertEqual(j1["apilados"], [])
+        primero = Path(str(s1) + ".json").read_bytes()
+        r2, j2, s2 = self.invocar(efectos, "pico7", kit=self.kit_riser)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertEqual(j2["apilados"], [])
+        self.assertEqual(Path(str(s2) + ".json").read_bytes(), primero,
+                         "correr dos veces cambió el .json")
 
 
 if __name__ == "__main__":

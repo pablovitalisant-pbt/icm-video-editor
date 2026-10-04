@@ -43,7 +43,7 @@ Una etapa que no aparece aquí no existe para el agente editor. Cada ruta se pue
 | crear un estilo de edición (nombre + video de referencia) | `etapas/A01_ingesta-referencia/CONTEXT.md`; después, en orden: `etapas/A02_analisis-tecnico/CONTEXT.md`, `etapas/A03_transcripcion-referencia/CONTEXT.md`, `etapas/A04_visual/CONTEXT.md`, `etapas/A05_audio/CONTEXT.md`, `etapas/A06_narrativa/CONTEXT.md`, `etapas/A07_estilo/CONTEXT.md`, `etapas/A08_sistema-de-estilo/CONTEXT.md` (sin parada: A-027) |
 | la marca de un dueño nuevo | `etapas/M01_marca/CONTEXT.md` (parada de Pablo) |
 | seguir un estilo a medias | ver qué salidas ya existen en `referencias/<id>/`, `estilos/edicion/<slug>/` o `estilos/graficos/<slug>/` (cada CONTEXT.md dice las suyas) y seguir con la primera etapa sin salida |
-| editar un video (estilo de edición + estilo de gráficos + formato + material) | `etapas/B01_ingesta-video/CONTEXT.md`; después `etapas/B02_transcripcion-raw/CONTEXT.md`, `etapas/B03_visual-raw/CONTEXT.md`, `etapas/B04_mapa-contenido/CONTEXT.md`, `etapas/B05_estructura/CONTEXT.md` (parada de Pablo), `etapas/B06_momentos-visuales/CONTEXT.md`, `etapas/B07_plan/CONTEXT.md`, `etapas/B08_corte/CONTEXT.md`, `etapas/B09_voz-y-mezcla/CONTEXT.md`, `etapas/B10_render/CONTEXT.md`, `etapas/B10b_graficos/CONTEXT.md` y `etapas/B11_revision/CONTEXT.md` (parada de Pablo), `etapas/B12_entrega/CONTEXT.md`. B13 (portada y textos de publicación) todavía no está documentada: si Pablo la pide, parar y avisar |
+| editar un video (estilo de edición + estilo de gráficos + formato + material) | `etapas/B01_ingesta-video/CONTEXT.md`; después `etapas/B02_transcripcion-raw/CONTEXT.md`, `etapas/B03_visual-raw/CONTEXT.md`, `etapas/B04_mapa-contenido/CONTEXT.md`, `etapas/B05_estructura/CONTEXT.md` (parada de Pablo), `etapas/B06_momentos-visuales/CONTEXT.md`, `etapas/B07_plan/CONTEXT.md`, `etapas/B08_corte/CONTEXT.md`, `etapas/B09_voz-y-mezcla/CONTEXT.md`, `etapas/B10_render/CONTEXT.md`, `etapas/B10b_graficos/CONTEXT.md`, `etapas/B10c_critica/CONTEXT.md` y `etapas/B11_revision/CONTEXT.md` (parada de Pablo), `etapas/B12_entrega/CONTEXT.md`. B13 (portada y textos de publicación) todavía no está documentada: si Pablo la pide, parar y avisar |
 | construir, seguir construyendo, programar, arreglar o cambiar el ICM mismo | no es una ruta: el mensaje de "Si te piden construir o cambiar el ICM mismo", más arriba, y nada más |
 
 ## Dónde está cada cosa
@@ -59,8 +59,8 @@ Una etapa que no aparece aquí no existe para el agente editor. Cada ruta se pue
 | Marcas (colores, tipografías, logos de cada dueño) | `marcas/<dueño>/` |
 | Análisis de cada video de referencia | `referencias/<id>/` |
 | Videos editados | `videos/<id>/` |
-| Qué gráfico necesita cada idea, y cuándo está bien hecho | `_sistema/graficos/DECIDIR.md`, `_sistema/graficos/REVISAR.md` |
-| Motor de los gráficos (comandos y reglas) | `_sistema/hyperframes/CONTEXT.md` |
+| Qué gráfico necesita cada idea, cuándo está bien hecho y cómo se les pone nota a los de un video | `_sistema/graficos/DECIDIR.md`, `_sistema/graficos/REVISAR.md`, `_sistema/graficos/CRITICA.md` |
+| Motor de los gráficos (comandos, reglas, resortes, cómo entrar y salir) | `_sistema/hyperframes/CONTEXT.md` |
 | Herramientas | `_sistema/herramientas/CONTEXT.md` |
 | Perfiles de formato (reel, largo) | `_sistema/formatos/<formato>.md` |
 

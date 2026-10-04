@@ -101,24 +101,25 @@ Los íconos y las ilustraciones son **stickers planos** (SVG), calcados de la fu
 
 ## 7. Movimiento
 
-La fuente es una web y no describe movimiento ("printed collage, not a kinetic experience"). Se diseña uno coherente con el look (A-023): **un look de stickers rebota**. Todo entra con rebote y rotación, se pega, y sale rápido.
+La fuente es una web y no describe movimiento ("printed collage, not a kinetic experience"). Se diseña uno coherente con el look (A-023): **un look de stickers rebota**. Los stickers caen, rebotan y se pegan torcidos; el texto no rebota. Desde el 2026-10-04 (A-033) todo lo que entra se mueve con resortes (`_sistema/hyperframes/CONTEXT.md`, "Resortes") y ninguna entrada ni salida es solo opacidad.
 
 `<giro>` es el giro de reposo del sticker (§4, entre −12° y +12°, nunca 0°): el sticker no se endereza al pegarse.
 
-| Elemento | Entrada | Curva / duración |
+| Elemento | Entrada (la opacidad, de 0 a 1 en 2 cuadros: `duration: 0.066`) | Dureza / curva |
 |---|---|---|
-| Bloque / sticker grande | `scale 0.8, rotation <giro − 14°>, y 60, opacity 0` → `scale 1, rotation <giro>, y 0, opacity 1` | `back.out(2.2)`, 0.35 s |
-| Etiqueta / píldora | `scale 0, rotation <giro − 16°>` → `scale 1, rotation <giro>` | `back.out(3)`, 0.25 s |
-| Texto | `y 40, opacity 0` → `y 0, opacity 1` | `power2.out`, 0.30 s |
-| Dibujo / sticker | `scale 0, rotation <giro − 20°>` → `scale 1, rotation <giro>`, `transformOrigin 50% 50%` | `back.out(3)`, 0.30 s |
-| Trazo (flecha, subrayado) | `strokeDasharray = largo, strokeDashoffset = largo, opacity 0` → `strokeDashoffset 0, opacity 1` | `power2.inOut`, 0.70–0.90 s |
+| Bloque / sticker grande | cae y se pega: `scale 0.8, rotation <giro − 14°>, y 60` → `scale 1, rotation <giro>, y 0` | `Resortes.hacia("jugueton", ...)` |
+| Etiqueta / píldora | `scale 0, rotation <giro − 16°>` → `scale 1, rotation <giro>` | `Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.5 }, ...)` (rebote corto) |
+| Dibujo / sticker | `scale 0, rotation <giro − 20°>` → `scale 1, rotation <giro>`, `transformOrigin 50% 50%` | `Resortes.hacia("jugueton", ...)` |
+| Texto | sube tras una máscara (contenedor con `overflow: hidden`, `yPercent 110` → `0`), o `y 40` → `y 0` si va dentro de un sticker | `Resortes.hacia("pesado", ...)`: el texto no rebota |
+| Trazo (flecha, subrayado) | se dibuja: `strokeDasharray = largo, strokeDashoffset = largo, opacity 0` → `strokeDashoffset 0, opacity 1` | `power2.inOut`, 0.70–0.90 s |
 | Número | cuenta de `0` al valor con `onUpdate` | `power1.out`, 0.90 s |
 
-- **Se asienta torcido y con vida:** la entrada termina en el `<giro>` de reposo, nunca en `0°`. El rebote lo da el propio `back.out` (pasa unos grados del giro y vuelve). Un sticker que termina derecho o alineado con su vecino deja de parecer pegado.
-- **Escalonado:** los elementos de una misma lista entran con `stagger 0.15 s`; los golpes de un gráfico se separan **0.12–0.18 s** entre sí (nunca todos juntos, nunca más de 0.4 s de espera). Los stickers de una serie se pegan en orden, cada uno pisando al anterior.
+- **Se asienta torcido y con vida:** la entrada termina en el `<giro>` de reposo, nunca en `0°`. El rebote lo da el resorte (pasa unos grados del giro y vuelve). Un sticker que termina derecho o alineado con su vecino deja de parecer pegado.
+- **Escalonado:** los elementos de una misma lista entran con `stagger 0.15 s`; los golpes de un gráfico se separan **0.12–0.18 s** entre sí (nunca todos juntos, nunca más de 0.4 s de espera). Los stickers de una serie se pegan en orden, cada uno pisando al anterior. Lo siguiente entra cuando lo anterior ya se leyó (`Resortes.mitad`), no cuando terminó de rebotar.
 - **Destacado:** cuando algo se resalta, un solo pulso `scale 1 → 1.06 → 1` en 0.3 s (`power2.inOut`), una vez. No late ni parpadea.
-- **Salida:** `opacity 0, y 80`, `power2.in`, 0.25 s, empezando a **0.35 s antes** de que termine la ventana del gráfico. Sale limpio; no queda nada a medias.
-- **Nunca:** `repeat: -1`, bucles infinitos, giros continuos, parpadeos, animaciones de CSS (`transition`, `@keyframes`), degradados animados. Un sticker se pega una vez y se queda quieto.
+- **Reposo:** desde el último golpe hasta la salida, el grupo entero del gráfico crece muy lento, de `scale 1` a `1.03` (curva `none`, una sola vez, `transformOrigin` en su centro). Es un empuje continuo, no un pulso: nada late.
+- **Salida:** los stickers se van hacia abajo, `y 80`, `power2.in`, 0.25 s, y la opacidad baja recién en los últimos 2 cuadros; empieza **0.35 s antes** de que termine la ventana del gráfico. Sale limpio; no queda nada a medias. Otras salidas del motor ("Entrar, salir y quedarse") valen cuando cuentan la idea: un sticker tapado por el que lo reemplaza.
+- **Nunca:** una entrada o una salida que sea solo opacidad, rebote en el texto, `repeat: -1`, bucles infinitos, giros continuos, parpadeos, animaciones de CSS (`transition`, `@keyframes`), degradados animados.
 
 ## 8. Qué sí y qué no
 

@@ -1,6 +1,6 @@
 # TÉCNICAS — cómo se anima un dibujo para que cuente la idea
 
-Siete demos cortas, cada una una forma de mover un dibujo, en `_sistema/hyperframes/tecnicas/compositions/`. Están en un look neutro a propósito: de aquí se toma la TÉCNICA (cómo está armado el SVG y cómo está escrita la animación); el dibujo, la composición y el look de un gráfico de un video son propios de su idea y de su estilo. No se copia ninguna demo.
+Ocho demos cortas, siete con una forma de mover un dibujo y una con las maneras de entrar, salir y quedarse en pantalla, en `_sistema/hyperframes/tecnicas/compositions/`. Están en un look neutro a propósito: de aquí se toma la TÉCNICA (cómo está armado el SVG y cómo está escrita la animación); el dibujo, la composición y el look de un gráfico de un video son propios de su idea y de su estilo. No se copia ninguna demo.
 
 Se leen las que sirven para el gráfico que se va a escribir (una o dos), no todas.
 
@@ -13,6 +13,7 @@ Se leen las que sirven para el gráfico que se va a escribir (una o dos), no tod
 | `t5.html` | pegar: las cosas caen grandes y giradas, se aplastan al tocar y quedan torcidas, unas sobre otras | `lista`, `frase`, cualquier entrada con peso |
 | `t6.html` | demostrar: una pantalla simple donde se escribe letra por letra, una mano hace clic y aparece el resultado | `demostracion`, `cosa-real` |
 | `t7.html` | bifurcar: de un punto sale un camino que se abre en ramas; cada destino aparece cuando su rama llega | `bifurcacion`, `jerarquia`, `proceso` con desvíos |
+| `t8.html` | entrar, salir y quedarse (A-033), con resortes: subir tras una máscara, crecer desde algo, construirse, cambiar dentro de una caja que cambia de forma, tres salidas sin fundido y el reposo de lo que se queda | cualquier forma: es cómo entra y sale cada parte |
 
 Qué mirar en cada una:
 
@@ -25,4 +26,4 @@ Qué mirar en cada una:
 
 ## Medido
 
-- 2026-10-03: las siete pasan `lint` (0 errores) y se ven completas en `snapshot` (cuadros a mitad de la animación y al final), con trazos, contador, texto que se escribe y punto que viaja bajo el salto de cuadros de HyperFrames.
+- 2026-10-03: las siete primeras pasan `lint` (0 errores) y se ven completas en `snapshot` (cuadros a mitad de la animación y al final), con trazos, contador, texto que se escribe y punto que viaja bajo el salto de cuadros de HyperFrames.

@@ -96,25 +96,26 @@ La fuente no tiene ilustraciones: muestra pantallas de un producto. Aquí las co
 
 ## 7. Movimiento
 
-Tomado de la fuente: las cosas aparecen ya en su lugar y lo que se anima es lo de adentro. Sin rebote, sin giros.
+Tomado de la fuente: las cosas aparecen ya en su lugar y lo que se anima es lo de adentro. Sin rebote, sin giros. Desde el 2026-10-04 (A-033) todo lo que entra se mueve con resortes sin rebote (`_sistema/hyperframes/CONTEXT.md`, "Resortes") y ninguna entrada ni salida es solo opacidad.
 
-| Elemento | Entrada | Curva / duración |
+| Elemento | Entrada (la opacidad, de 0 a 1 en 2 cuadros: `duration: 0.066`) | Dureza / curva |
 |---|---|---|
-| Tarjeta / ventana / panel / caja | `scale 0.6, opacity 0` → `scale 1, opacity 1`, `transformOrigin 50% 50%` | `power3.out`, 0.20 s |
-| Ficha / objeto protagonista | `scale 0.4, opacity 0` → `scale 1, opacity 1` | `power3.out`, 0.18 s |
-| Píldora / chip / botón | `scale 0.8, opacity 0` → `scale 1, opacity 1` | `power2.out`, 0.15 s |
-| Texto dentro de un bloque | `opacity 0, y 16` → `opacity 1, y 0` | `power2.out`, 0.18 s |
+| Tarjeta / ventana / panel / caja | crece desde su centro: `scale 0.6` → `scale 1`, `transformOrigin 50% 50%` | `Resortes.hacia("medio", ...)` |
+| Ficha / objeto protagonista | `scale 0.4` → `scale 1` | `Resortes.hacia("medio", ...)` |
+| Píldora / chip / botón | `scale 0.8` → `scale 1` | `Resortes.hacia({ respuesta: 0.22, amortiguacion: 1 }, ...)` (seco y sin rebote) |
+| Texto dentro de un bloque | sube tras una máscara (`yPercent 110` → `0` en un contenedor con `overflow: hidden`), o `y 16` → `y 0` | `Resortes.hacia("pesado", ...)` |
 | Texto que se escribe | letra por letra, 30 caracteres por segundo (`onUpdate` sobre el largo del texto) | `none` |
 | Barra de línea de tiempo / relleno de progreso | `scaleX 0` → `scaleX 1` (o su fracción), `transformOrigin 0% 50%` | `power2.inOut`, 0.5-0.7 s |
 | Conector / curva | `strokeDashoffset largo → 0` con opacidad | `power2.inOut`, 0.35 s |
 | Número | cuenta hasta el valor con `onUpdate` | `power2.out`, 0.6-0.9 s |
-| Interruptor | capa de luz `opacity 0 → 1` y perilla `x 0 → 34` | `power2.out`, 0.15 s |
-| Ficha que se prende | `k-ficha-luz` `opacity 0 → 1` | `power1.out`, 0.15 s |
+| Interruptor | la perilla se desliza, `x 0 → 34`, y la capa de luz se enciende con ella | `Resortes.hacia({ respuesta: 0.22, amortiguacion: 1 }, ...)` |
+| Ficha que se prende | `k-ficha-luz` crece desde la ficha: `scale 0.8` → `scale 1` | `Resortes.hacia("medio", ...)` |
 
 - **Escalonado:** las partes de una serie entran de a una, **0.15-0.30 s** entre sí si se nombran juntas, o cada una en su palabra.
 - **Destacado:** el marco de luz aparece alrededor (0.15 s), y lo demás puede bajar a opacidad 0.45. No late ni parpadea.
-- **Salida:** todo el contenido junto, `opacity 0, scale 0.97`, `power2.in`, 0.15 s, empezando **0.35 s antes** de que termine la ventana del gráfico. El fondo de un panel no entra ni sale.
-- **Nunca:** rebotes (`back.out`, `elastic`), giros, deslizamientos largos desde fuera del lienzo, `repeat: -1`, parpadeos, animaciones de CSS.
+- **Reposo:** lo que se queda en pantalla más de 2 s crece muy lento, de `scale 1` a `1.03`, hasta la salida (curva `none`, una sola vez).
+- **Salida:** todo el contenido junto se achica y baja, `scale 0.97, y 40`, `power2.in`, 0.2 s, y la opacidad baja recién en los últimos 2 cuadros; empieza **0.35 s antes** de que termine la ventana del gráfico. El fondo de un panel no entra ni sale.
+- **Nunca:** una entrada o una salida que sea solo opacidad, rebotes (`jugueton`, `back.out`, `elastic`), giros, deslizamientos largos desde fuera del lienzo, `repeat: -1`, parpadeos, animaciones de CSS.
 
 ## 8. Qué sí y qué no
 

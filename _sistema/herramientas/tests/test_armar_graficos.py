@@ -5,7 +5,10 @@ estilo de gráficos se escriben en una carpeta temporal con espacios, tildes y �
 videos ni del estilo real.
 """
 
+import contextlib
+import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -15,6 +18,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 ARMAR = RAIZ / "armar_graficos.py"
+# La biblioteca de resortes del proyecto (S-077): la fuente que `armar_graficos.py` copia.
+RESORTES = (Path(__file__).resolve().parents[3] / "_sistema" / "hyperframes"
+            / "movimiento" / "resortes.js")
 sys.path.insert(0, str(RAIZ))
 from armar_plan import Resolutor  # noqa: E402  (el resolvedor que el contrato manda reusar)
 
@@ -234,9 +240,9 @@ class ArmarGraficos(unittest.TestCase):
         motion = self.leer(salida, "index.motion.json")
         self.assertEqual(motion["duration"], DURACION)
         self.assertEqual(motion["assertions"],
-                         [{"kind": "appearsBy", "selector": "#g03-g1", "bySec": 11.9},
-                          {"kind": "appearsBy", "selector": "#g03-g2", "bySec": 14.4},
-                          {"kind": "appearsBy", "selector": "#g04-g1", "bySec": 18.9}])
+                         [{"kind": "appearsBy", "selector": "#g03-g1", "bySec": 11.75},
+                          {"kind": "appearsBy", "selector": "#g03-g2", "bySec": 14.25},
+                          {"kind": "appearsBy", "selector": "#g04-g1", "bySec": 18.75}])
 
     # 2 — anclas -------------------------------------------------------------
     def test_2_anclas_igual_que_armar_plan_y_t_relativo(self):
@@ -943,10 +949,16 @@ class ArmarGraficos(unittest.TestCase):
                       "left: 0; top: 0; width: 1080px; height: 1920px; }", html)
         self.assertIn("var S = '[data-composition-id=\"g07\"] ';", html)
         self.assertIn('tl.fromTo(S + "#g07-g1", { opacity: 0 }, '
-                      "{ opacity: 1, duration: 0.25 }, 0.2);", html)
+                      "{ opacity: 1, duration: 0.066 }, 0.2);", html)
+        self.assertIn('tl.fromTo(S + "#g07-g1 > *", { y: 60 }, '
+                      'Resortes.hacia("medio", { y: 0 }), 0.2);', html)
         self.assertIn('tl.fromTo(S + "#g07-g2", { opacity: 0 }, '
-                      "{ opacity: 1, duration: 0.25 }, 2.2);", html)
-        self.assertIn('tl.to(S + ".g07-golpe", { opacity: 0, duration: 0.25 }, 5.05);', html)
+                      "{ opacity: 1, duration: 0.066 }, 2.2);", html)
+        self.assertNotIn("#g07-g2 > *", html)
+        self.assertIn('tl.to(S + ".g07-golpe", { y: 80, duration: 0.25, '
+                      'ease: "power2.in" }, 5.05);', html)
+        self.assertIn('tl.to(S + ".g07-golpe", { opacity: 0, duration: 0.066 }, 5.25);',
+                      html)
         self.assertIn('window.__timelines["g07"] = tl;', html)
 
     def test_37_dos_pictogramas_texto_escapado_y_guiones(self):
@@ -1182,6 +1194,135 @@ class ArmarGraficos(unittest.TestCase):
         # sin `--estilo`
         r3 = self.revisar(uno)
         self.assertEqual(r3.stdout.splitlines()[0], "pictogramas_min 0 (el estilo no lo pide)")
+
+    # 48 — el movimiento del esqueleto (S-077) ---------------------------------
+    def fundidos_largos(self, texto):
+        """Los objetos de animación que SOLO tocan `opacity` con más de 0,07 s (S-077):
+        una entrada o una salida nunca es solo opacidad."""
+        malos = []
+        for objeto in re.findall(r"\{([^{}]*)\}", texto):
+            claves = {p.split(":")[0].strip() for p in objeto.split(",") if p.strip()}
+            if "opacity" not in claves or claves - {"opacity", "duration", "ease"}:
+                continue
+            m = re.search(r"duration\s*:\s*([0-9.]+)", objeto)
+            if m and float(m.group(1)) > 0.07:
+                malos.append(objeto.strip())
+        return malos
+
+    def test_48_la_biblioteca_va_al_proyecto(self):
+        """`estilo/vendor/resortes.js` igual byte a byte que la fuente del proyecto, y
+        `index.html` y cada esqueleto lo cargan en la línea siguiente a la de GSAP."""
+        r, salida = self.correr(vm([m1(), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(RESORTES.is_file())
+        self.assertEqual((salida / "estilo" / "vendor" / "resortes.js").read_bytes(),
+                         RESORTES.read_bytes())
+
+        for nombre in ("index.html", "compositions/g03.html", "compositions/g04.html"):
+            lineas = (salida / nombre).read_text(encoding="utf-8").splitlines()
+            i = next(k for k, l in enumerate(lineas) if "estilo/vendor/gsap.min.js" in l)
+            self.assertEqual(lineas[i + 1].strip(),
+                             '<script src="estilo/vendor/resortes.js"></script>', nombre)
+
+    def test_49_entradas_de_base_de_cada_golpe(self):
+        """Un golpe con texto o pictogramas lleva las dos líneas del ejemplo; uno sin
+        pictograma ni texto, solo la primera. El comentario dice qué son las de base."""
+        golpes = [golpe(19.7, texto="ESPERAR", pictograma="clock"),
+                  golpe(20.65, texto="", pictograma="user"),
+                  golpe(21.6, texto="", pictograma="")]
+        r, salida = self.correr(plan(golpes, forma="frase"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        html = (salida / "compositions" / "g07.html").read_text(encoding="utf-8")
+        self.assertIn('tl.fromTo(S + "#g07-g1", { opacity: 0 }, '
+                      "{ opacity: 1, duration: 0.066 }, 0.2);", html)
+        self.assertIn('tl.fromTo(S + "#g07-g1 > *", { y: 60 }, '
+                      'Resortes.hacia("medio", { y: 0 }), 0.2);', html)
+        self.assertIn('tl.fromTo(S + "#g07-g2", { opacity: 0 }, '
+                      "{ opacity: 1, duration: 0.066 }, 1.15);", html)
+        self.assertIn('tl.fromTo(S + "#g07-g2 > *", { y: 60 }, '
+                      'Resortes.hacia("medio", { y: 0 }), 1.15);', html)
+        self.assertIn('tl.fromTo(S + "#g07-g3", { opacity: 0 }, '
+                      "{ opacity: 1, duration: 0.066 }, 2.1);", html)
+        self.assertNotIn("#g07-g3 > *", html)
+        self.assertIn("entradas de base", html)
+        self.assertIn("nunca es solo opacidad", html)
+
+    def test_50_ni_la_entrada_ni_la_salida_son_solo_opacidad(self):
+        """En el esqueleto no queda ningún tween de solo opacidad de más de 0,07 s."""
+        r, salida = self.correr(plan([golpe(19.7, texto="UNO", pictograma="clock"),
+                                      golpe(20.65, texto="", pictograma="")], forma="frase"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        html = (salida / "compositions" / "g07.html").read_text(encoding="utf-8")
+        self.assertEqual(self.fundidos_largos(html), [])
+
+    def test_51_la_salida_de_base(self):
+        """Las dos líneas del ejemplo: a 0,35 s del fin el contenedor baja y recién al final
+        se apaga (ventana de 5,4 s: 5,05 y 5,25)."""
+        r, salida = self.correr(plan([golpe(19.7, texto="", pictograma="clock")],
+                                     forma="frase"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        html = (salida / "compositions" / "g07.html").read_text(encoding="utf-8")
+        self.assertIn('tl.to(S + ".g07-golpe", { y: 80, duration: 0.25, '
+                      'ease: "power2.in" }, 5.05);', html)
+        self.assertIn('tl.to(S + ".g07-golpe", { opacity: 0, duration: 0.066 }, 5.25);',
+                      html)
+
+    def test_52_bysec_a_025(self):
+        """`bySec` de cada golpe = `desde_s` + `t` + 0,25."""
+        r, salida = self.correr(vm([m1(), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        paquetes = self.leer(salida, "paquetes.json")
+        motion = self.leer(salida, "index.motion.json")
+        esperado = [{"kind": "appearsBy", "selector": go["selector"],
+                     "bySec": round(g["desde_s"] + go["t"] + 0.25, 3)}
+                    for g in paquetes["graficos"] for go in g["golpes"]]
+        self.assertEqual(motion["assertions"], esperado)
+        self.assertEqual([a["bySec"] for a in motion["assertions"]], [11.75, 14.25, 18.75])
+
+    def test_53_sin_la_fuente_de_la_biblioteca(self):
+        """Ruta parchada a una que no existe: aviso, código 0 y el resto del proyecto
+        armado. Se llama a `main` en el proceso para poder parchar la constante (S-077)."""
+        import armar_graficos
+        from unittest import mock
+        falta = self.tmp / "no está" / "resortes.js"
+        salida = self.tmp / "salida-sin-resortes"
+        vm_path = self.tmp / "sin-resortes.json"
+        vm_path.write_text(json.dumps(vm([m1(), m2(), m3()]), ensure_ascii=False),
+                           encoding="utf-8")
+        rostro_path = self.tmp / "rostro-sin-resortes.json"
+        rostro_path.write_text('{"muestras": []}', encoding="utf-8")
+        buf = io.StringIO()
+        with mock.patch.object(armar_graficos, "RESORTES", falta):
+            with contextlib.redirect_stdout(buf):
+                codigo = armar_graficos.main(
+                    [str(vm_path), str(self.cortes), str(rostro_path), str(self.estilo),
+                     str(self.kit), str(salida), "--catalogo", str(self.catalogo)])
+        self.assertEqual(codigo, 0, buf.getvalue())
+        self.assertIn(f"AVISO sin resortes: falta {falta}", buf.getvalue())
+        self.assertFalse((salida / "estilo" / "vendor" / "resortes.js").exists())
+        self.assertTrue((salida / "index.html").is_file())
+        self.assertTrue((salida / "compositions" / "g03.html").is_file())
+        self.assertTrue((salida / "paquetes.json").is_file())
+
+    def test_54_revisar_no_copia_la_biblioteca(self):
+        """`--revisar` no escribe nada, tampoco `resortes.js`."""
+        r = self.revisar(vm([m1(), m2(), m3()]))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(list(self.tmp.rglob("resortes.js")), [])
+
+    def test_55_dos_corridas_tambien_con_la_biblioteca(self):
+        """Idempotencia: la segunda corrida deja los mismos bytes, esqueletos incluidos."""
+        datos = vm([m1(), m2(), m3()])
+        r1, salida = self.correr(datos)
+        self.assertEqual(r1.returncode, 0, r1.stderr)
+        nombres = ("index.html", "index.motion.json", "paquetes.json",
+                   "compositions/g03.html", "compositions/g04.html",
+                   "estilo/vendor/resortes.js")
+        antes = {n: (salida / n).read_bytes() for n in nombres}
+        r2, _ = self.correr(datos)
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        for n, contenido in antes.items():
+            self.assertEqual((salida / n).read_bytes(), contenido, n)
 
 
 if __name__ == "__main__":

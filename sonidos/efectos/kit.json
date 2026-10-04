@@ -12,6 +12,7 @@
       ],
       "mas_fuerte_en_s": 0.0,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Golpe grave: impacto de ~0,3 s (20-150 Hz); abre cortes a otro tipo de imagen y entradas de gráfico."
     },
     "drop": {
@@ -24,6 +25,7 @@
       ],
       "mas_fuerte_en_s": 0.6,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Drop con retumbo: barrido de agudo a grave (0,6 s) que queda como retumbo de 45 Hz (~2,1 s); una vez, en la frase más fuerte del gancho."
     },
     "ping": {
@@ -36,6 +38,7 @@
       ],
       "mas_fuerte_en_s": 0.05,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Ping: campanita \"ding\" de Daronoxus (Freesound, vía Pixabay), ~2,6 kHz, cortada a 1,2 s; al aparecer una frase clave o una cifra. Elegida por Pablo (B11, 2026-10-01).",
       "fuente": {
         "titulo": "ding",
@@ -56,6 +59,7 @@
       ],
       "mas_fuerte_en_s": 0.0,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Click: tic agudo muy corto (3 ms, ruido sobre 4 kHz); al aparecer una frase clave o una cifra."
     },
     "tics": {
@@ -68,6 +72,7 @@
       ],
       "mas_fuerte_en_s": 0.15,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Tics de contador: 12 tics agudos seguidos en ~1 s; mientras corre un contador."
     },
     "whoosh": {
@@ -80,6 +85,7 @@
       ],
       "mas_fuerte_en_s": 0.05,
       "nivel_db": -12.0,
+      "pico_en_golpe": false,
       "descripcion": "Whoosh: \"Simple Whoosh\" de DRAGON-STUDIO (Pixabay), ~0,3 s de aire rápido; al volver de gráficos o b-roll a la persona. Elegido por Pablo (B11, 2026-10-01).",
       "fuente": {
         "titulo": "Simple Whoosh",
@@ -100,6 +106,7 @@
       ],
       "mas_fuerte_en_s": 0.0,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Cierre: aleteo agudo corto (3 pulsos de ~3 kHz), ~0,25 s; con el fundido final."
     },
     "pop": {
@@ -112,6 +119,7 @@
       ],
       "mas_fuerte_en_s": 0.0,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Pop: toque ligero; cuando aparece la pieza que carga la idea (palabra clave, ficha, check, tarjeta).",
       "fuente": {
         "titulo": "Long pop",
@@ -130,6 +138,7 @@
       ],
       "mas_fuerte_en_s": 0.0,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Ding: campanita, cortada a 1 s; dato importante, numero revelado, algo que se confirma o se prende.",
       "fuente": {
         "titulo": "Cooking bell ding",
@@ -148,6 +157,7 @@
       ],
       "mas_fuerte_en_s": 0.45,
       "nivel_db": -18.0,
+      "pico_en_golpe": false,
       "descripcion": "Teclado: 0,6 s de teclas (del original de 26 s); mientras un texto se escribe en pantalla.",
       "fuente": {
         "titulo": "Keyboard typing",
@@ -166,6 +176,7 @@
       ],
       "mas_fuerte_en_s": 0.05,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Obturador de camara; cuando se muestra una foto o una captura.",
       "fuente": {
         "titulo": "Camera shutter click",
@@ -184,6 +195,7 @@
       ],
       "mas_fuerte_en_s": 0.1,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Revelacion magica: brillo; resultado final, antes y despues, sorpresa.",
       "fuente": {
         "titulo": "Fairy magic sparkle",
@@ -202,6 +214,7 @@
       ],
       "mas_fuerte_en_s": 2.45,
       "nivel_db": -16.0,
+      "pico_en_golpe": true,
       "descripcion": "Riser: sonido que sube; empieza antes del gancho o de una revelacion y su punto mas fuerte cae en el cambio (ver mas_fuerte_en_s en kit-extra.json).",
       "fuente": {
         "titulo": "Cinematic trailer riser",
@@ -220,6 +233,7 @@
       ],
       "mas_fuerte_en_s": 0.1,
       "nivel_db": -16.0,
+      "pico_en_golpe": false,
       "descripcion": "Error: zumbido de respuesta incorrecta, cortado a 0,7 s; algo se descarta o se tacha.",
       "fuente": {
         "titulo": "Game show wrong answer buzz",
@@ -238,6 +252,7 @@
       ],
       "mas_fuerte_en_s": 0.05,
       "nivel_db": -14.0,
+      "pico_en_golpe": false,
       "descripcion": "Dinero: monedas; cuando se nombra un precio, un ahorro o una cifra de dinero.",
       "fuente": {
         "titulo": "Clinking coins",

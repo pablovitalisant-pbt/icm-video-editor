@@ -1,6 +1,6 @@
 # REVISAR — cuándo un gráfico está bien hecho
 
-Lo usa quien escribe un gráfico, antes de darlo por terminado, y quien revisa el video. Se revisa mirando cuadros del gráfico (hoja de cuadros), no leyendo el código.
+Lo usa quien escribe un gráfico, antes de darlo por terminado, y quien revisa el video. Se revisa mirando cuadros del gráfico (hoja de cuadros), no leyendo el código. El movimiento (puntos 7, 8, 13 y 15) se mira en tiras de cuadros seguidos, no en cuadros sueltos: las deja `movimiento.py` (`_sistema/herramientas/CONTEXT.md`). Cómo se le pone nota al conjunto de los gráficos de un video: `_sistema/graficos/CRITICA.md`.
 
 Un gráfico pasa si cumple TODO:
 
@@ -16,5 +16,9 @@ Un gráfico pasa si cumple TODO:
 10. Variedad: no repite la composición del gráfico anterior del mismo video.
 11. Tamaño: aprovecha el lugar que tiene. A pantalla completa, el contenido ocupa al menos el 70 % del ancho y el 75 % del alto de la zona segura, sobre un fondo que cubre todo el lienzo. En un panel, lo llena, y el fondo del panel llega hasta el borde de arriba del lienzo y a todo el ancho (no queda una franja sin usar sobre el gráfico). En una franja libre, ocupa al menos la mitad de su ancho y de su alto. Un dibujo chico perdido en un fondo grande no pasa.
 12. Sin relleno: no hay rótulos que nombran el tipo de gráfico ("COMPARACIÓN", "TRES PASOS", "LISTA") ni títulos que repiten lo que la persona ya está diciendo. Todo texto en pantalla aporta algo que el dibujo no dice solo.
+13. Entrar y salir (A-033): ninguna entrada ni salida es solo opacidad (un fundido). Cada cosa entra y sale de una de las maneras de `_sistema/hyperframes/CONTEXT.md` ("Entrar, salir y quedarse"), con la dureza de resorte que el `DESIGN.md` §7 del estilo le da a ese tipo de elemento. El texto de una caja que cambia de forma no se ve mientras la caja cambia.
+14. Profundidad: lo de adelante se separa de lo de atrás con sombra de contacto, superposición o tamaño, nunca con brillo alrededor de las piezas. Un texto no queda centrado en un campo vacío.
+15. Vivo: lo que se queda en pantalla más de 2 s no queda muerto: hace lo que el `DESIGN.md` §7 del estilo dice para el reposo.
+16. Sin lugares comunes: título centrado sobre un degradado, todo entrando con el mismo fundido, etiquetas en las esquinas, marcos alrededor del cuadro, explosiones de partículas, giros, fallas digitales, destellos de luz, rebote en el texto. Salvo que el `DESIGN.md` del estilo lo pida con esas palabras.
 
 Si falla un punto, se corrige el gráfico y se vuelve a mirar. Tres vueltas sin lograrlo: se simplifica el gráfico (menos elementos, la misma idea) antes de seguir intentando lo mismo.

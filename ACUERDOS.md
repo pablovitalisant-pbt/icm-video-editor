@@ -175,6 +175,27 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Salieron de este archivo los acuerdos que solo trataban de cómo se construye: A-004, A-005, A-006, A-007 y A-012.
 - Queda dentro, porque va junto al código que prueba: los tests de las herramientas (`_sistema/herramientas/tests/`, `_sistema/remotion/tests/`). Ninguna etapa los usa.
 
+### Gráficos en movimiento (2026-10-04)
+
+**A-033** (2026-10-04, Pablo) — Los gráficos se revisan en movimiento, se critican en vueltas con nota y se animan con resortes.
+- (Pablo) "Si bien hemos mejorado muchísimo, todavía estamos lejos de alcanzar la excelencia en el diseño de las animaciones." "Todas y cada una de las cosas que nos sirven de ese repositorio [...] las pasadas [de crítica] y la mejora en todo el resto de cosas sí las vamos a implementar."
+- Fuente: un kit público para hacer videos de producto en código, con su video explicativo, que Pablo dejó en su carpeta de descargas el 2026-10-03. Se toman las ideas; su código no se copia (no declara licencia).
+- Medido el 2026-10-04 sobre el mejor candidato que había (60 s, 8 gráficos, 22 golpes): los gráficos se revisaban en cuadros sueltos de su pose final y nadie miraba el movimiento; dos golpes se leían 0,25 y 0,5 s tarde sin que ningún control lo marcara; todo quedaba quieto entre golpes; las entradas de base del esqueleto eran fundidos.
+- Se adopta:
+  1. Ver el movimiento: tiras de 12 cuadros seguidos por golpe y en los momentos más rápidos, y números (cuándo se lee cada golpe, cómo entra, cuánto queda quieto): `movimiento.py`.
+  2. Crítica en vueltas (etapa B10c): ocho notas de 1 a 10 con evidencia, topes automáticos, los tres peores problemas corregidos por vuelta, tres vueltas como mínimo y cinco como máximo: `_sistema/graficos/CRITICA.md` y `critica.py`.
+  3. Resortes en lugar de curvas a ojo, con una dureza por tipo de elemento: `resortes.js`.
+  4. Una entrada o una salida nunca es solo opacidad; hay un vocabulario de maneras de entrar, de salir y de quedarse en pantalla.
+  5. Cada golpe se lee en su palabra (hasta 0,15 s después de su segundo).
+  6. Profundidad sin brillo y una lista de lugares comunes que no se usan (`_sistema/graficos/REVISAR.md` 13 a 16).
+  7. El sonido que sube hacia un momento llega a su punto más fuerte en el golpe, no empieza en él.
+  8. Desenfoque de movimiento en el render final de la capa de gráficos: `desenfoque.py`.
+  9. Antes del render se controla lo que hace que un cuadro dependa del anterior.
+- No se adopta, y por qué: su motor de render (el de aquí ya es exacto al cuadro); la música sintetizada sobre una grilla de compases y la voz generada (aquí manda la voz grabada de la persona); la captura de la marca desde un sitio web (aquí la marca es M01); el crítico como otro agente (A-025: un solo agente; lo reemplaza una etapa que juzga solo lo que se ve, sin abrir el código).
+- Estado: hecho el 2026-10-04 (S-073 a S-082), cada pieza probada con material real: `movimiento.py`, `critica.py`, `resortes.js`, el esqueleto con movimiento de `armar_graficos.py`, el control `prohibido` de `revisar_kit.py`, `pico_en_golpe` en `sfx_kit.py` y `mezclar.py`, la demo `t8`, `desenfoque.py` y `capa_final.py`; la etapa B10c, `CRITICA.md`, `REVISAR.md` 13 a 16, las reglas 15 a 17 del motor, G01 y G02, y el `DESIGN.md` §7 de los dos estilos de gráficos.
+- Lo que cambió respecto de la fuente: el desenfoque se renderiza gráfico por gráfico (el motor no puede con un reel entero a 240 cuadros por segundo: pide 119 GB de disco temporal), y el crítico es una etapa del mismo agente que juzga solo imágenes y números.
+- Sin comprobar todavía: la etapa B10c entera, con sus vueltas, ejecutada por un agente sobre un video; y los ejemplos y el catálogo de los dos estilos de gráficos, que siguen con el movimiento anterior hasta que se rehagan con U02.
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -198,3 +219,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-04 — A-030 música: se pregunta en la parada de inicio; medirla y mezclarla, por construir (S-070, S-071).
 - 2026-10-04 — A-031 biblioteca de sonidos global en `sonidos/` (S-069 y migración; cambia A-022).
 - 2026-10-04 — A-032 este workspace solo ejecuta: la construcción salió de la carpeta (con ella, A-004 a A-007 y A-012); las rutas pasan a `CONTEXT.md`. Cambia A-025 y A-028.
+- 2026-10-04 — A-033 gráficos en movimiento: tiras y medidas del movimiento, crítica en vueltas, resortes, entradas y salidas sin fundido, desenfoque.

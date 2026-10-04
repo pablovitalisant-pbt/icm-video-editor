@@ -87,6 +87,7 @@
   "archivo": "originales/mixkit-cinematic-trailer-riser-790.mp3",
   "quitar_silencio": false,
   "nivel_db": -16,
+  "pico_en_golpe": true,
   "descripcion": "Riser: sonido que sube; empieza antes del gancho o de una revelacion y su punto mas fuerte cae en el cambio (ver mas_fuerte_en_s en kit-extra.json).",
   "fuente": {
    "titulo": "Cinematic trailer riser",
