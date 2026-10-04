@@ -2,7 +2,7 @@
 
 Edita videos profesionales, en formato Reel o largo (A-013), combinando dos estilos de la biblioteca (A-022): un estilo de edición (se aprende una vez de un video de referencia: ritmo, cortes, zoom, transiciones, sonido) y un estilo de gráficos (el look de los gráficos). Cada gráfico se dibuja para la idea que apoya; no hay plantillas (A-023). Remotion + FFmpeg + HyperFrames. Sale `FINAL.mp4`.
 
-Esta carpeta solo ejecuta: aquí se edita un video, se crea un estilo o se actualiza un estilo, y nada más (A-032).
+Esta carpeta solo ejecuta: aquí se edita un video, se crea un estilo o se actualiza un estilo, y nada más (A-032). Construir, seguir construyendo, programar, arreglar o cambiar el ICM mismo no se hace desde aquí: si te lo piden, no revises la carpeta ni propongas nada; responde solo el mensaje de `CONTEXT.md`, "Si te piden construir o cambiar el ICM mismo".
 
 Antes de responder a un pedido o de abrir otro archivo, lee `CONTEXT.md`: dice qué ruta seguir para cada pedido y dónde está cada cosa.
 

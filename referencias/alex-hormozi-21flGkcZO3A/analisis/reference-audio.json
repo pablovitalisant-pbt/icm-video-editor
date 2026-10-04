@@ -1,118 +1,124 @@
 {
- "referencia": "alex-hormozi-21flGkcZO3A",
- "fecha": "2026-09-30",
- "fuentes": {
-  "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
-  "voz": "audio/voz.json",
-  "sfx": "audio/sfx/sfx.json",
-  "hojas_sfx": [
-   "audio/sfx/hojas/sfx_01.png",
-   "audio/sfx/hojas/sfx_02.png"
+  "referencia": "alex-hormozi-21flGkcZO3A",
+  "fecha": "2026-09-30",
+  "fuentes": {
+    "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
+    "voz": "audio/voz.json",
+    "sfx": "audio/sfx/sfx.json",
+    "hojas_sfx": [
+      "audio/sfx/hojas/sfx_01.png",
+      "audio/sfx/hojas/sfx_02.png"
+    ],
+    "espectrogramas": [
+      "audio/_exploracion/resto_espectro_completo.png",
+      "audio/_exploracion/resto_espectro_0-30s.png"
+    ],
+    "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
+  },
+  "voz": {
+    "medidas": {
+      "voz": {
+        "integrado_lufs": -16.7,
+        "rango_lra": 3.5,
+        "pico_verdadero_dbtp": -0.1
+      },
+      "resto": {
+        "integrado_lufs": -43.5,
+        "rango_lra": 13.6,
+        "pico_verdadero_dbtp": -10.8
+      },
+      "fondo": {
+        "resto_en_pausas_dbfs": -55.5,
+        "resto_con_voz_dbfs": -51.5,
+        "voz_dbfs": -19.9,
+        "voz_sobre_fondo_db": 35.6
+      },
+      "habla": {
+        "palabras": 2358,
+        "duracion_s": 620.5,
+        "palabras_por_s": 3.8,
+        "tiempo_hablando_pct": 65.1
+      },
+      "pausas": {
+        "n_mas_03": 189,
+        "n_mas_06": 44,
+        "mediana_entre_palabras_s": 0.0,
+        "p90_entre_palabras_s": 0.2,
+        "max_s": 2.1
+      },
+      "tono": {
+        "mediana_hz": 125.8,
+        "rango_p10_p90_st": 10.6,
+        "movimiento_st_por_s": 21.8
+      }
+    },
+    "lectura": "voz muy comprimida y pareja (rango 3,5 LU) a -16,7 LUFS con picos al limite (-0,1 dBTP); habla rapida (3,8 palabras/s); pausas cortas: solo 44 de mas de 0,6 s en 10 min (una cada ~14 s, maximo 2,1 s): el montaje no deja silencios largos; tono expresivo (rango 10,6 semitonos, 21,8 st/s)"
+  },
+  "musica": {
+    "hay": false,
+    "medida": "el resto queda 35,6 dB bajo la voz (-55,5 dBFS en pausas contra -19,9 de la voz) y su espectro es una cama grave de 20-200 Hz sin notas visibles",
+    "lectura": "no hay musica audible: el video va solo con voz y efectos",
+    "declarada": "no dicho",
+    "tramos": [],
+    "bajo_la_voz_db": null,
+    "ducking_db": null,
+    "tempo_bpm": null,
+    "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-04)"
+  },
+  "efectos": {
+    "candidatos": {
+      "n": 31,
+      "por_banda": {
+        "sub": 11,
+        "medio": 5,
+        "agudo": 15
+      },
+      "con_evento_cercano": 23,
+      "en_primeros_35s": 14,
+      "mediana_delta_evento_ms": 44
+    },
+    "clasificados": {
+      "GOLPE_GRAVE": 6,
+      "DROP_BOOM": 1,
+      "PING": 2,
+      "CLICK": 3,
+      "WHOOSH": 2,
+      "CIERRE": 1,
+      "FOLEY_real": 7,
+      "descartes_voz_o_inciertos": 5,
+      "colas_del_mismo_sonido": 4
+    },
+    "disenados": 15,
+    "en_gancho_0_40s": 11,
+    "despues_de_40s": 4,
+    "sincronia": {
+      "mediana_delta_evento_ms": -9,
+      "n_con_evento": 15,
+      "lectura": "el sonido y el cambio de imagen arrancan juntos: mediana -9 ms entre los 15 efectos disenados (el corte cae apenas antes que el sonido)"
+    },
+    "bajo_umbral_vistos_en_espectrograma": [
+      "5,6-6,6 s: tics agudos continuos (10-12 kHz) mientras corre el contador",
+      "~9,4 s: ping tonal (1,1 y 3,2 kHz)"
+    ],
+    "tipos": {
+      "GOLPE_GRAVE": "golpe sub-grave de ~0,3 s (20-150 Hz) en cada corte o entrada de grafico del gancho (7,95 / 10,50 / 13,55 / 19,75 / 25,55 / 38,55 s)",
+      "DROP_BOOM": "barrido que cae de agudo a grave y queda como retumbo ~2,7 s, en la frase fuerte del gancho (3,75 s, \"reach.\")",
+      "PING": "tono corto y limpio (~4,5 kHz o ~1-2 kHz) cuando aparece una frase o cifra (2,80 / 20,25 s)",
+      "CLICK": "click o tic agudo muy corto cuando aparece texto o arranca un contador (7,15 / 23,95 / 353,60 s)",
+      "TICS_CONTADOR": "textura de tics agudos seguidos mientras el numero cuenta (5,6-6,6 s; bajo el umbral)",
+      "WHOOSH": "rafaga corta de ruido agudo al volver de un bloque de graficos o b-roll a la camara (140,85 / 359,15 s)",
+      "CIERRE": "aleteo agudo corto en el fundido final (620,65 s)",
+      "FOLEY": "sonido real de la escena (libros, 230-236 s): no es efecto agregado"
+    }
+  },
+  "reglas_sincronia": [
+    "palabra -> corte: el cambio de imagen cae ~0,1 s antes de la primera palabra de la idea nueva (A04)",
+    "corte o entrada de grafico en el gancho -> golpe grave que arranca junto con el cambio (mediana -9 ms)",
+    "frase fuerte del gancho -> drop/boom",
+    "texto o cifra que aparece -> ping o click; contador corriendo -> tics",
+    "vuelta de un bloque (graficos, b-roll) a la camara -> whoosh corto",
+    "despues del gancho casi no hay efectos: 4 en 580 s; la voz queda sola",
+    "fin -> sonido de cierre con el fundido"
   ],
-  "espectrogramas": [
-   "audio/_exploracion/resto_espectro_completo.png",
-   "audio/_exploracion/resto_espectro_0-30s.png"
-  ],
-  "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
- },
- "voz": {
-  "medidas": {
-   "voz": {
-    "integrado_lufs": -16.7,
-    "rango_lra": 3.5,
-    "pico_verdadero_dbtp": -0.1
-   },
-   "resto": {
-    "integrado_lufs": -43.5,
-    "rango_lra": 13.6,
-    "pico_verdadero_dbtp": -10.8
-   },
-   "fondo": {
-    "resto_en_pausas_dbfs": -55.5,
-    "resto_con_voz_dbfs": -51.5,
-    "voz_dbfs": -19.9,
-    "voz_sobre_fondo_db": 35.6
-   },
-   "habla": {
-    "palabras": 2358,
-    "duracion_s": 620.5,
-    "palabras_por_s": 3.8,
-    "tiempo_hablando_pct": 65.1
-   },
-   "pausas": {
-    "n_mas_03": 189,
-    "n_mas_06": 44,
-    "mediana_entre_palabras_s": 0.0,
-    "p90_entre_palabras_s": 0.2,
-    "max_s": 2.1
-   },
-   "tono": {
-    "mediana_hz": 125.8,
-    "rango_p10_p90_st": 10.6,
-    "movimiento_st_por_s": 21.8
-   }
-  },
-  "lectura": "voz muy comprimida y pareja (rango 3,5 LU) a -16,7 LUFS con picos al limite (-0,1 dBTP); habla rapida (3,8 palabras/s); pausas cortas: solo 44 de mas de 0,6 s en 10 min (una cada ~14 s, maximo 2,1 s): el montaje no deja silencios largos; tono expresivo (rango 10,6 semitonos, 21,8 st/s)"
- },
- "musica": {
-  "hay": false,
-  "medida": "el resto queda 35,6 dB bajo la voz (-55,5 dBFS en pausas contra -19,9 de la voz) y su espectro es una cama grave de 20-200 Hz sin notas visibles",
-  "lectura": "no hay musica audible: el video va solo con voz y efectos"
- },
- "efectos": {
-  "candidatos": {
-   "n": 31,
-   "por_banda": {
-    "sub": 11,
-    "medio": 5,
-    "agudo": 15
-   },
-   "con_evento_cercano": 23,
-   "en_primeros_35s": 14,
-   "mediana_delta_evento_ms": 44
-  },
-  "clasificados": {
-   "GOLPE_GRAVE": 6,
-   "DROP_BOOM": 1,
-   "PING": 2,
-   "CLICK": 3,
-   "WHOOSH": 2,
-   "CIERRE": 1,
-   "FOLEY_real": 7,
-   "descartes_voz_o_inciertos": 5,
-   "colas_del_mismo_sonido": 4
-  },
-  "disenados": 15,
-  "en_gancho_0_40s": 11,
-  "despues_de_40s": 4,
-  "sincronia": {
-   "mediana_delta_evento_ms": -9,
-   "n_con_evento": 15,
-   "lectura": "el sonido y el cambio de imagen arrancan juntos: mediana -9 ms entre los 15 efectos disenados (el corte cae apenas antes que el sonido)"
-  },
-  "bajo_umbral_vistos_en_espectrograma": [
-   "5,6-6,6 s: tics agudos continuos (10-12 kHz) mientras corre el contador",
-   "~9,4 s: ping tonal (1,1 y 3,2 kHz)"
-  ],
-  "tipos": {
-   "GOLPE_GRAVE": "golpe sub-grave de ~0,3 s (20-150 Hz) en cada corte o entrada de grafico del gancho (7,95 / 10,50 / 13,55 / 19,75 / 25,55 / 38,55 s)",
-   "DROP_BOOM": "barrido que cae de agudo a grave y queda como retumbo ~2,7 s, en la frase fuerte del gancho (3,75 s, \"reach.\")",
-   "PING": "tono corto y limpio (~4,5 kHz o ~1-2 kHz) cuando aparece una frase o cifra (2,80 / 20,25 s)",
-   "CLICK": "click o tic agudo muy corto cuando aparece texto o arranca un contador (7,15 / 23,95 / 353,60 s)",
-   "TICS_CONTADOR": "textura de tics agudos seguidos mientras el numero cuenta (5,6-6,6 s; bajo el umbral)",
-   "WHOOSH": "rafaga corta de ruido agudo al volver de un bloque de graficos o b-roll a la camara (140,85 / 359,15 s)",
-   "CIERRE": "aleteo agudo corto en el fundido final (620,65 s)",
-   "FOLEY": "sonido real de la escena (libros, 230-236 s): no es efecto agregado"
-  }
- },
- "reglas_sincronia": [
-  "palabra -> corte: el cambio de imagen cae ~0,1 s antes de la primera palabra de la idea nueva (A04)",
-  "corte o entrada de grafico en el gancho -> golpe grave que arranca junto con el cambio (mediana -9 ms)",
-  "frase fuerte del gancho -> drop/boom",
-  "texto o cifra que aparece -> ping o click; contador corriendo -> tics",
-  "vuelta de un bloque (graficos, b-roll) a la camara -> whoosh corto",
-  "despues del gancho casi no hay efectos: 4 en 580 s; la voz queda sola",
-  "fin -> sonido de cierre con el fundido"
- ],
- "mezcla": "voz adelante y sola (sin musica); efectos por debajo de la voz salvo el drop del gancho (el sonido mas fuerte del resto: +35,7 dB sobre la base)"
+  "mezcla": "voz adelante y sola (sin musica); efectos por debajo de la voz salvo el drop del gancho (el sonido mas fuerte del resto: +35,7 dB sobre la base)"
 }

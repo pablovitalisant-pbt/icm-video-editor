@@ -1,0 +1,121 @@
+{
+ "ping": {
+  "archivo": "originales/freesound_community-ding-101492.mp3",
+  "max_s": 1.2,
+  "nivel_db": -14,
+  "descripcion": "Ping: campanita \"ding\" de Daronoxus (Freesound, vía Pixabay), ~2,6 kHz, cortada a 1,2 s; al aparecer una frase clave o una cifra. Elegida por Pablo (B11, 2026-10-01).",
+  "fuente": {
+   "titulo": "ding",
+   "autor": "Daronoxus (Freesound), publicado por freesound_community",
+   "pagina": "https://pixabay.com/sound-effects/film-special-effects-ding-101492/",
+   "url": "https://cdn.pixabay.com/download/audio/2022/03/24/audio_4ff823c44c.mp3?filename=freesound_community-ding-101492.mp3",
+   "licencia": "Pixabay Content License: uso comercial sin atribución; no se redistribuye el archivo suelto (por eso no va a git)",
+   "descargas_2026_10_01": 295318
+  }
+ },
+ "whoosh": {
+  "archivo": "originales/dragon-studio-simple-whoosh-382724.mp3",
+  "nivel_db": -12,
+  "descripcion": "Whoosh: \"Simple Whoosh\" de DRAGON-STUDIO (Pixabay), ~0,3 s de aire rápido; al volver de gráficos o b-roll a la persona. Elegido por Pablo (B11, 2026-10-01).",
+  "fuente": {
+   "titulo": "Simple Whoosh",
+   "autor": "DRAGON-STUDIO",
+   "pagina": "https://pixabay.com/sound-effects/film-special-effects-simple-whoosh-382724/",
+   "url": "https://cdn.pixabay.com/download/audio/2025/07/30/audio_b3087a581e.mp3?filename=dragon-studio-simple-whoosh-382724.mp3",
+   "licencia": "Pixabay Content License: uso comercial sin atribución; no se redistribuye el archivo suelto (por eso no va a git)",
+   "descargas_2026_10_01": 432100
+  }
+ },
+ "pop": {
+  "archivo": "originales/mixkit-long-pop-2358.mp3",
+  "nivel_db": -14,
+  "descripcion": "Pop: toque ligero; cuando aparece la pieza que carga la idea (palabra clave, ficha, check, tarjeta).",
+  "fuente": {
+   "titulo": "Long pop",
+   "pagina": "https://mixkit.co/free-sound-effects/pop/",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3",
+   "licencia": "Mixkit Sound Effects Free License: uso comercial sin atribucion; no se revende el archivo tal cual (por eso no va a git)"
+  }
+ },
+ "ding": {
+  "archivo": "originales/mixkit-cooking-bell-ding-1791.mp3",
+  "max_s": 1.0,
+  "nivel_db": -14,
+  "descripcion": "Ding: campanita, cortada a 1 s; dato importante, numero revelado, algo que se confirma o se prende.",
+  "fuente": {
+   "titulo": "Cooking bell ding",
+   "pagina": "https://mixkit.co/free-sound-effects/bell/",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1791/1791-preview.mp3",
+   "licencia": "Mixkit Sound Effects Free License"
+  }
+ },
+ "teclado": {
+  "archivo": "originales/mixkit-keyboard-typing-1386.mp3",
+  "max_s": 0.6,
+  "nivel_db": -18,
+  "descripcion": "Teclado: 0,6 s de teclas (del original de 26 s); mientras un texto se escribe en pantalla.",
+  "fuente": {
+   "titulo": "Keyboard typing",
+   "pagina": "https://mixkit.co/free-sound-effects/keyboard/",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1386/1386-preview.mp3",
+   "licencia": "Mixkit Sound Effects Free License"
+  }
+ },
+ "obturador": {
+  "archivo": "originales/mixkit-camera-shutter-click-1133.mp3",
+  "nivel_db": -14,
+  "descripcion": "Obturador de camara; cuando se muestra una foto o una captura.",
+  "fuente": {
+   "titulo": "Camera shutter click",
+   "pagina": "https://mixkit.co/free-sound-effects/camera/",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1133/1133-preview.mp3",
+   "licencia": "Mixkit Sound Effects Free License"
+  }
+ },
+ "magia": {
+  "archivo": "originales/mixkit-fairy-magic-sparkle-871.mp3",
+  "nivel_db": -14,
+  "descripcion": "Revelacion magica: brillo; resultado final, antes y despues, sorpresa.",
+  "fuente": {
+   "titulo": "Fairy magic sparkle",
+   "pagina": "https://mixkit.co/free-sound-effects/magic/",
+   "url": "https://assets.mixkit.co/active_storage/sfx/871/871-preview.mp3",
+   "licencia": "Mixkit Sound Effects Free License"
+  }
+ },
+ "riser": {
+  "archivo": "originales/mixkit-cinematic-trailer-riser-790.mp3",
+  "quitar_silencio": false,
+  "nivel_db": -16,
+  "descripcion": "Riser: sonido que sube; empieza antes del gancho o de una revelacion y su punto mas fuerte cae en el cambio (ver mas_fuerte_en_s en kit-extra.json).",
+  "fuente": {
+   "titulo": "Cinematic trailer riser",
+   "pagina": "https://mixkit.co/free-sound-effects/riser/",
+   "url": "https://assets.mixkit.co/active_storage/sfx/790/790-preview.mp3",
+   "licencia": "Mixkit Sound Effects Free License"
+  }
+ },
+ "error": {
+  "archivo": "originales/mixkit-game-show-wrong-answer-buzz-950.mp3",
+  "max_s": 0.7,
+  "nivel_db": -16,
+  "descripcion": "Error: zumbido de respuesta incorrecta, cortado a 0,7 s; algo se descarta o se tacha.",
+  "fuente": {
+   "titulo": "Game show wrong answer buzz",
+   "pagina": "https://mixkit.co/free-sound-effects/wrong/",
+   "url": "https://assets.mixkit.co/active_storage/sfx/950/950-preview.mp3",
+   "licencia": "Mixkit Sound Effects Free License"
+  }
+ },
+ "dinero": {
+  "archivo": "originales/mixkit-clinking-coins-1993.mp3",
+  "nivel_db": -14,
+  "descripcion": "Dinero: monedas; cuando se nombra un precio, un ahorro o una cifra de dinero.",
+  "fuente": {
+   "titulo": "Clinking coins",
+   "pagina": "https://mixkit.co/free-sound-effects/money/",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1993/1993-preview.mp3",
+   "licencia": "Mixkit Sound Effects Free License"
+  }
+ }
+}

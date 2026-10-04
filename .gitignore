@@ -47,3 +47,6 @@ videos/*/graficos/sobre-video/
 estilos/graficos/*/ejemplos/iconos/
 videos/*/graficos/iconos/
 _sistema/hyperframes/iconos/iconos.svg
+sonidos/musica/*
+!sonidos/musica/pistas.json
+sonidos/efectos/originales/

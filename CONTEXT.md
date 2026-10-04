@@ -21,6 +21,15 @@ Es para editar un video: la ruta "editar con una referencia y una carpeta de mat
   ```
   La respuesta se guarda en A01 (`musica_declarada`) y la usa A05. Si ya hay estilo de edición con esa referencia, o el pedido no trae referencia, no se pregunta: lo dice el estilo.
 
+## Si te piden construir o cambiar el ICM mismo
+
+Vale para cualquier pedido de construir, seguir construyendo, terminar, programar, arreglar, mejorar o cambiar el ICM: sus etapas, sus herramientas, sus reglas o estos archivos de entrada. Ese trabajo no se hace desde esta carpeta (A-032): aquí solo se editan videos y se crean o actualizan estilos. Un solo mensaje y nada más (sin leer más archivos, sin correr comandos, sin informar el estado de la carpeta, sin proponer pendientes):
+```
+BLOQUEO inicio: cambiar el ICM mismo no es un trabajo de este workspace; aquí solo se editan videos y se crean o actualizan estilos
+Pregunta: ¿quieres editar un video o trabajar un estilo?
+```
+Cambiar un estilo (su look, sus cortes, sus sonidos) sí es de aquí: U01 o U02, en la tabla de abajo.
+
 ## Rutas del agente editor
 
 Una etapa que no aparece aquí no existe para el agente editor. Cada ruta se puede pedir sola: actualizar o crear un estilo no ejecuta ninguna etapa de edición de video.
@@ -35,7 +44,7 @@ Una etapa que no aparece aquí no existe para el agente editor. Cada ruta se pue
 | la marca de un dueño nuevo | `etapas/M01_marca/CONTEXT.md` (parada de Pablo) |
 | seguir un estilo a medias | ver qué salidas ya existen en `referencias/<id>/`, `estilos/edicion/<slug>/` o `estilos/graficos/<slug>/` (cada CONTEXT.md dice las suyas) y seguir con la primera etapa sin salida |
 | editar un video (estilo de edición + estilo de gráficos + formato + material) | `etapas/B01_ingesta-video/CONTEXT.md`; después `etapas/B02_transcripcion-raw/CONTEXT.md`, `etapas/B03_visual-raw/CONTEXT.md`, `etapas/B04_mapa-contenido/CONTEXT.md`, `etapas/B05_estructura/CONTEXT.md` (parada de Pablo), `etapas/B06_momentos-visuales/CONTEXT.md`, `etapas/B07_plan/CONTEXT.md`, `etapas/B08_corte/CONTEXT.md`, `etapas/B09_voz-y-mezcla/CONTEXT.md`, `etapas/B10_render/CONTEXT.md`, `etapas/B10b_graficos/CONTEXT.md` y `etapas/B11_revision/CONTEXT.md` (parada de Pablo), `etapas/B12_entrega/CONTEXT.md`. B13 (portada y textos de publicación) todavía no está documentada: si Pablo la pide, parar y avisar |
-| cambiar el ICM mismo: sus etapas, sus herramientas, sus reglas o estos archivos de entrada | no es una ruta de este workspace (A-032): no se hace desde aquí. Un solo mensaje y nada más: `BLOQUEO inicio: cambiar el ICM mismo no es un trabajo de este workspace; aquí solo se editan videos y se crean o actualizan estilos` y, en la línea siguiente, `Pregunta: ¿quieres editar un video o trabajar un estilo?` |
+| construir, seguir construyendo, programar, arreglar o cambiar el ICM mismo | no es una ruta: el mensaje de "Si te piden construir o cambiar el ICM mismo", más arriba, y nada más |
 
 ## Dónde está cada cosa
 
@@ -44,7 +53,8 @@ Una etapa que no aparece aquí no existe para el agente editor. Cada ruta se pue
 | Reglas que valen en todas las rutas (modo de ejecución, mensaje de parada, valores por defecto, cómo se corren los comandos) | `CLAUDE.md` |
 | Decisiones con ID (se consulta por ID, no se lee entero) | `ACUERDOS.md` |
 | Etapas | `etapas/<ID>_<nombre>/CONTEXT.md` (bloques: A estilo de edición, M marca, G estilo de gráficos, U actualizar un estilo, B editar un video) |
-| Estilos de edición (de un video de referencia) | `estilos/edicion/<slug>/` (`estilo.md`, `EDITING_STYLE.md`, `style-system.json`, `sonidos/`, `CAMBIOS.md`) |
+| Estilos de edición (de un video de referencia) | `estilos/edicion/<slug>/` (`estilo.md`, `EDITING_STYLE.md`, `style-system.json`, `CAMBIOS.md`) |
+| Sonidos: efectos y música, los mismos para cualquier estilo | `sonidos/CONTEXT.md` (`sonidos/efectos/kit.json`, `sonidos/musica/pistas.json`) |
 | Estilos de gráficos (el look) | `estilos/graficos/<slug>/` (`estilo.md`, `DESIGN.md`, `kit/`, `ejemplos/`, `catalogo/`, `CAMBIOS.md`) |
 | Marcas (colores, tipografías, logos de cada dueño) | `marcas/<dueño>/` |
 | Análisis de cada video de referencia | `referencias/<id>/` |

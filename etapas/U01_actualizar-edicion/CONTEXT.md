@@ -5,7 +5,8 @@ Un solo trabajo: aplicar a un estilo de edición lo que Pablo pide (agregar, cam
 ## Entradas
 
 - El pedido de Pablo, en sus palabras. Puede traer notas por tiempo sobre un video ("0:15 — ese corte es muy brusco"): cada nota se ubica en `videos/<id>/plan/EDIT_PLAN.md` (qué pasa en ese segundo).
-- El estilo: `estilos/edicion/<slug>/` (`EDITING_STYLE.md`, `style-system.json`, `sonidos/`, `CAMBIOS.md`).
+- El estilo: `estilos/edicion/<slug>/` (`EDITING_STYLE.md`, `style-system.json`, `CAMBIOS.md`).
+- Si el pedido toca un sonido o la música: `sonidos/CONTEXT.md` (la biblioteca es una sola para todos los estilos, A-031).
 - NO cargar: estilos de gráficos, `referencias/` (salvo que el pedido sea "como en el referente": entonces, solo el JSON de `referencias/<id>/analisis/` que tenga ese dato).
 
 ## Proceso
@@ -18,22 +19,22 @@ Un solo trabajo: aplicar a un estilo de edición lo que Pablo pide (agregar, cam
    | qué lleva apoyo visual según la función | §3 | — |
    | cortes, jump cuts, pausas | §4 | `animacion.jump_cut` |
    | transiciones | §8 | `animacion.transicion_luz`, `fundido_final`, `entrada_video` |
-   | efectos de sonido: cuáles, cuándo, volumen | §9 | `audio.sfx.niveles_db`, y los archivos de `sonidos/` |
-   | música | §10 | `audio.musica` |
+   | efectos de sonido: cuáles, cuándo, volumen | §9 | `audio.sfx.niveles_db`; los sonidos mismos están en `sonidos/efectos/` |
+   | música: si lleva, nivel, ducking, carácter | §10 | `audio.musica`; las pistas están en `sonidos/musica/` |
    | voz: volumen, compresión | §11 | `audio.voz` |
    | zoom y reencuadre | §17 | `animacion.zoom_enfasis`, `formatos.<formato>.persona` |
    | algo que hay que hacer siempre o nunca | §18 | — |
 
    Lo que habla de cómo se VEN los gráficos no es de este estilo: `etapas/U02_actualizar-graficos/CONTEXT.md`.
 2. Aplicar el cambio: primero la regla en `EDITING_STYLE.md` (general: "cuando pasa X, se hace Y"), después el valor en `style-system.json` si lo hay. Un valor no se cambia sin su regla. Si el pedido no trae cantidad ("un poco", "más rápido", "casi no se note"), se elige un paso moderado (volumen: 3 dB; "casi no se note": 12 dB; tiempos y escalas: un 20 %), y el valor de antes y el de después van en el "Decidí yo" de la parada para que Pablo lo corrija.
-3. Si el pedido es cambiar un sonido: buscar versiones con licencia verificada que permita uso comercial en video (por ejemplo la Pixabay Content License) y evidencia de que son conocidas (WebFetch de la página: descargas y reproducciones). Parada de Pablo: se le dan las páginas para que escuche y elija. Lo que elige lo BAJA ÉL con el botón Descargar de la página (Pixabay corta las descargas por script) a `estilos\edicion\<slug>\sonidos\originales\`; se carga con `sonidos/fuentes.json` (título, autor, página, licencia) y `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py estilos\edicion\<slug>\sonidos --semilla 7`.
+3. Si el pedido es cambiar o agregar un sonido, o agregar una pista de música: buscar versiones con licencia verificada que permita uso comercial en video (por ejemplo la Pixabay Content License) y evidencia de que son conocidas (WebFetch de la página: descargas y reproducciones). Parada de Pablo: se le dan las páginas para que escuche y elija. Lo que elige lo BAJA ÉL con el botón Descargar de la página (Pixabay corta las descargas por script) a `sonidos\efectos\originales\` (un efecto) o a `sonidos\musica\` (una pista); se carga como dice `sonidos/CONTEXT.md` ("Agregar o cambiar un efecto", "Agregar una pista de música"). Un nombre de efecto que ya existe cambia ese sonido para todos los estilos: si Pablo lo quiere solo para este, entra con otro nombre y `EDITING_STYLE.md` §9 y `audio.sfx.niveles_db` de este estilo pasan a usarlo.
 4. Parada de Pablo (abajo), con el cambio dicho en una línea: la regla antes y la regla después.
 5. Si Pablo quiere verlo aplicado: se vuelve a montar el último video editado con este estilo, sin tocar su `final/`: B06 (solo si la regla cambia qué pasa en pantalla), B07, B09, B10 y B10b pasos 8 y 9 (la capa de gráficos no cambia). Se le da la ruta del candidato nuevo.
 6. Al aprobar, una línea en `estilos/edicion/<slug>/CAMBIOS.md`: `AAAA-MM-DD · qué pidió Pablo (con sus palabras) · qué se cambió (sección de EDITING_STYLE.md, clave de style-system.json, archivos) · por qué`.
 
 ## Salidas
 
-- `EDITING_STYLE.md`, `style-system.json` y `sonidos/` actualizados; la línea en `CAMBIOS.md` (se escribe después de que Pablo aprueba; si la conversación termina en la parada, es lo primero que se hace al retomarla). `ejecucion.md` del estilo: lo que se decidió sin que el pedido lo dijera.
+- `EDITING_STYLE.md` y `style-system.json` actualizados y, si el pedido tocó un sonido o una pista, `sonidos/` (`efectos/fuentes.json` y `kit.json`, o `musica/pistas.json`); la línea en `CAMBIOS.md` (se escribe después de que Pablo aprueba; si la conversación termina en la parada, es lo primero que se hace al retomarla). `ejecucion.md` del estilo: lo que se decidió sin que el pedido lo dijera.
 
 ## Revisión
 
