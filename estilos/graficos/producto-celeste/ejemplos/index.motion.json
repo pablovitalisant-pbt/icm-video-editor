@@ -1,0 +1,24 @@
+{
+  "duration": 27,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#e1-g1", "bySec": 0.4 },
+    { "kind": "appearsBy", "selector": "#e1-g2", "bySec": 1.0 },
+    { "kind": "appearsBy", "selector": "#e1-g3", "bySec": 2.3 },
+
+    { "kind": "appearsBy", "selector": "#e2-g1", "bySec": 5.9 },
+    { "kind": "appearsBy", "selector": "#e2-g2", "bySec": 6.9 },
+    { "kind": "appearsBy", "selector": "#e2-g3", "bySec": 7.9 },
+
+    { "kind": "appearsBy", "selector": "#e3-g1", "bySec": 11.4 },
+    { "kind": "appearsBy", "selector": "#e3-g2", "bySec": 11.9 },
+    { "kind": "appearsBy", "selector": "#e3-g3", "bySec": 12.4 },
+
+    { "kind": "appearsBy", "selector": "#e4-g1", "bySec": 16.9 },
+    { "kind": "appearsBy", "selector": "#e4-g2", "bySec": 17.7 },
+    { "kind": "appearsBy", "selector": "#e4-g3", "bySec": 18.5 },
+
+    { "kind": "appearsBy", "selector": "#e5-g1", "bySec": 22.4 },
+    { "kind": "appearsBy", "selector": "#e5-g2", "bySec": 22.9 },
+    { "kind": "appearsBy", "selector": "#e5-g3", "bySec": 23.7 }
+  ]
+}

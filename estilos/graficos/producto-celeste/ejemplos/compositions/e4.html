@@ -1,0 +1,67 @@
+<template id="e4-template">
+  <div id="root" data-composition-id="e4" data-width="1080" data-height="1920" data-duration="5">
+    <!-- e4: tres cosas, cada una con su dibujo (pegar). Correo, agenda y notas: tres interruptores que prenden su ficha. Panel oscuro. -->
+    <div id="e4-fondo" class="k-fondo-oscuro"></div>
+
+    <div id="e4-ventana" class="k-ventana">
+      <div class="k-puntos"><span></span><span></span><span></span></div>
+      <div id="e4-fila">
+        <div id="e4-f1" class="k-ficha k-serie-1 e4-ficha"><div class="k-ficha-luz"></div>
+          <svg width="180" height="180"><use href="iconos/iconos.svg#i-envelope-simple" /></svg></div>
+        <div id="e4-f2" class="k-ficha k-serie-2 e4-ficha"><div class="k-ficha-luz"></div>
+          <svg width="180" height="180"><use href="iconos/iconos.svg#i-calendar-blank" /></svg></div>
+        <div id="e4-f3" class="k-ficha k-serie-3 e4-ficha"><div class="k-ficha-luz"></div>
+          <svg width="180" height="180"><use href="iconos/iconos.svg#i-note-pencil" /></svg></div>
+      </div>
+    </div>
+
+    <div id="e4-pildoras">
+      <div id="e4-g1" class="k-pildora"><span class="k-interruptor k-serie-1"><span class="k-interruptor-luz"></span><span class="k-perilla"></span></span>Correo</div>
+      <div id="e4-g2" class="k-pildora"><span class="k-interruptor k-serie-2"><span class="k-interruptor-luz"></span><span class="k-perilla"></span></span>Agenda</div>
+      <div id="e4-g3" class="k-pildora"><span class="k-interruptor k-serie-3"><span class="k-interruptor-luz"></span><span class="k-perilla"></span></span>Notas</div>
+    </div>
+
+    <style>
+      [data-composition-id="e4"] #e4-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+      [data-composition-id="e4"] #e4-ventana {
+        position: absolute; left: 65px; right: 65px; top: 300px;
+        display: flex; flex-direction: column; gap: 34px;
+        padding: 34px var(--aire-bloque) 46px;
+      }
+      [data-composition-id="e4"] #e4-fila { display: flex; justify-content: space-between; }
+      [data-composition-id="e4"] .e4-ficha { width: 250px; height: 250px; }
+      [data-composition-id="e4"] #e4-pildoras {
+        position: absolute; left: 65px; right: 65px; top: 760px;
+        display: flex; justify-content: space-between;
+      }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 5;
+
+        tl.fromTo("#e4-ventana", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        tl.set(".e4-ficha .k-ficha-luz, #e4-pildoras .k-interruptor-luz", { opacity: 0 }, 0);
+
+        function cosa(n, t) {
+          tl.fromTo("#e4-g" + n, { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" },
+            { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, t);
+          tl.to("#e4-g" + n + " .k-interruptor-luz", { opacity: 1, duration: 0.15, ease: "power1.out" }, t + 0.25);
+          tl.to("#e4-g" + n + " .k-perilla", { x: 34, duration: 0.15, ease: "power2.out" }, t + 0.25);
+          tl.to("#e4-f" + n + " .k-ficha-luz", { opacity: 1, duration: 0.15, ease: "power1.out" }, t + 0.3);
+        }
+        cosa(1, 0.2);
+        cosa(2, 1.0);
+        cosa(3, 1.8);
+
+        tl.to("#e4-ventana, #e4-pildoras", { opacity: 0, scale: 0.97, duration: 0.15, ease: "power2.in" }, fin - 0.35);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["e4"] = tl;
+      })();
+    </script>
+  </div>
+</template>
