@@ -141,6 +141,11 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - (Claude) Cada gráfico de un video es un archivo HTML + GSAP escrito para esa idea (`videos/<id>/graficos/compositions/<id>.html`), con sus apariciones ancladas a las palabras; HyperFrames los renderiza juntos como una capa transparente y FFmpeg la pone sobre el video de la persona (`Montaje` con `solo_persona`). Reglas del motor: `_sistema/hyperframes/CONTEXT.md`.
 - (Claude) Los 13 componentes de gráficos de Remotion (el look "tarjetas" de los dos primeros videos) salen de las rutas del agente editor. Quedan en `_sistema/remotion/` para reproducir esos dos videos; no se borran.
 
+**A-026** (2026-10-03, Pablo: "¿hay algo escrito en el ICM que lo impida, como un estilo hardcodeado?"; detalle: Claude) — Ninguna regla del ICM fija el look: lo fija el estilo. Corrige el último punto de A-024.
+- (Pablo) Pidió un estilo de gráficos como los de un video de referencia (pantallas de producto, fondos con degradado y resplandor) y el agente respondió que tres reglas del ICM lo alejaban: pictogramas obligatorios en G01 y REVISAR, el mínimo de pictogramas en `armar_graficos.py`, y `qa_graficos.py` midiendo contra un fondo liso.
+- (Claude) Las tres eran reglas del Director del mismo día, pensadas para un estilo y escritas como generales. Quedan así: con qué se muestra cada cosa (piezas de interfaz, ilustraciones, pictogramas, capturas) lo define la sección 5 del `DESIGN.md` de cada estilo, copiando el recurso de su fuente; los pictogramas son un recurso disponible; el mínimo de pictogramas lo pide el estilo en su `estilo.md` (`pictogramas_min`); los fondos pueden ser cualquier `background` de CSS y los controles miden igual.
+- (Claude) Lo que sí es general y sigue: nada entra antes de nombrarse, el texto no se sale de su bloque, lo último que aparece alcanza a leerse, la cara no se tapa, el fondo de un panel cubre hasta arriba.
+
 **A-025** (2026-10-03, Pablo) — El ICM lo ejecuta cualquier agente de IA. Reemplaza a A-018.
 - (Pablo) "claude-deep siempre fue simplemente el agente con el que estoy probando el ICM, pero no es obligación usar claude-deep para ejecutar el ICM. Un ICM es para que lo ejecute cualquier agente de IA."
 - (Pablo) Un agente al que se le dice "inicia el ICM" tiene que empezar a editar un video, no leer la construcción, ni ofrecer opciones, ni abrir otro agente.
@@ -171,3 +176,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-10-03 — A-023 cada gráfico se hace para su idea (HyperFrames, sin plantillas); Refero Styles como fuente de estilos de gráficos.
 - 2026-10-03 — A-024 lo que un gráfico muestra se reconoce, se lee y llega a tiempo (notas de Pablo sobre la cuarta corrida): pictogramas, texto dentro de su bloque, fondo de panel completo, nada entra antes de nombrarse.
 - 2026-10-03 — A-025 el ICM lo ejecuta cualquier agente (reemplaza A-018); "inicia" es editar un video; `icm.ps1` es un lanzador opcional.
+- 2026-10-03 — A-026 ninguna regla del ICM fija el look (pictogramas y fondo liso dejan de ser obligatorios; los pide cada estilo). Corrige A-024.

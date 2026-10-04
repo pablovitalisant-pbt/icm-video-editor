@@ -42,7 +42,7 @@ def cortes_json():
             "segmentos": [], "resumen": {"duracion_s": DURACION}}
 
 
-SIN_PICTOGRAMA = object()   # para probar el golpe al que le falta la clave (S-061)
+SIN_PICTOGRAMA = object()   # para probar el golpe al que le falta la clave (opcional desde S-066)
 
 
 def golpe(t, texto="", pictograma=SIN_PICTOGRAMA, que="aparece"):
@@ -56,7 +56,7 @@ def golpe(t, texto="", pictograma=SIN_PICTOGRAMA, que="aparece"):
 def g_03(**cambios):
     # El primer golpe cae en la primera palabra de la ventana (regla S-054): la ventana
     # empieza en "tenías" (11.5 s) y el golpe es el suyo, así que su `t` relativo es 0,0.
-    # `pictograma` es obligatorio desde S-061: uno de los dos golpes lo lleva.
+    # `pictograma` es opcional desde S-066: uno de los dos golpes lo lleva.
     g = {"id": "g03", "idea": "antes solo había dos caminos", "forma": "bifurcacion",
          "contenido": ["una idea", "camino 1", "camino 2"],
          "golpes": [{"en": {"palabra": "tenías", "desde_s": 11.5}, "que": "aparece",
@@ -140,6 +140,14 @@ class ArmarGraficos(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
+    def escribir_estilo_md(self, contenido, encoding="utf-8"):
+        """El `estilo.md` del estilo de gráficos, al lado de la carpeta del kit (S-066).
+        `newline=""` para que un `\\r\\n` escrito a mano quede tal cual."""
+        ruta = self.estilo_g / "estilo.md"
+        with open(ruta, "w", encoding=encoding, newline="") as f:
+            f.write(contenido)
+        return ruta
+
     def correr(self, datos, rostro=None, kit=None, salida=None, iconos=None, catalogo=True):
         vm_path = self.tmp / "visual-moments.json"
         vm_path.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -170,14 +178,17 @@ class ArmarGraficos(unittest.TestCase):
         finally:
             self.cortes.write_text(original, encoding="utf-8")
 
-    def revisar(self, datos, catalogo=True):
-        """`--revisar <momentos> <cortes> <estilo>`: sin rostro, sin kit y sin escribir."""
+    def revisar(self, datos, catalogo=True, estilo=None):
+        """`--revisar <momentos> <cortes> <estilo>`: sin rostro, sin kit y sin escribir.
+        `estilo` = la carpeta del estilo de gráficos (`--estilo`, S-066)."""
         vm_path = self.tmp / "revisar.json"
         vm_path.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
         cmd = [sys.executable, str(ARMAR), "--revisar", str(vm_path),
                str(self.cortes), str(self.estilo)]
         if catalogo is not None:
             cmd += ["--catalogo", str(self.catalogo if catalogo is True else catalogo)]
+        if estilo is not None:
+            cmd += ["--estilo", str(estilo)]
         antes = sorted(str(p.relative_to(self.tmp)) for p in self.tmp.rglob("*"))
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                            errors="replace")
@@ -777,16 +788,13 @@ class ArmarGraficos(unittest.TestCase):
         self.assertEqual(r3.returncode, 0, r3.stderr)
         self.assertTrue((salida3 / "iconos" / "iconos.svg").is_file())
 
-    # 30 — el pictograma de cada golpe es obligatorio (S-061) -------------------
-    def test_30_pictograma_obligatorio(self):
-        """Sin la clave, problema; con "", con uno y con varios, pasa."""
-        salida = self.tmp / "salida-sin-pictograma"
-        r, _ = self.correr(plan([golpe(19.7)], forma="frase"), salida=salida)
-        self.assertEqual(r.returncode, 1, r.stdout)
-        self.assertIn("momento 1 (g07) golpe 1: falta 'pictograma' (el nombre del pictograma "
-                      'que aparece en ese golpe, una lista, o "" si no aparece ninguno)',
-                      r.stderr)
-        self.assertFalse(salida.exists())
+    # 30 — el pictograma de cada golpe es opcional (S-061, opcional desde S-066) --
+    def test_30_pictograma_opcional(self):
+        """Sin la clave vale `""` y pasa; con "", con uno y con varios, pasa."""
+        r, salida = self.correr(plan([golpe(19.7)], forma="frase"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        g = self.grafico(self.leer(salida, "paquetes.json"), "g07")
+        self.assertEqual([go["pictogramas"] for go in g["golpes"]], [[]])
 
         for i, picto in enumerate(["", "clock", ["user", "code"]]):
             with self.subTest(picto=picto):
@@ -815,9 +823,11 @@ class ArmarGraficos(unittest.TestCase):
                                     salida=self.tmp / f"salida-norm-{i}")
                 self.assertEqual(r3.returncode, 0, r3.stderr)
 
-    # 32 — hacen falta dibujos (S-061) -----------------------------------------
+    # 32 — hacen falta dibujos cuando el estilo lo pide (S-061, S-066) ---------
     def test_32_hacen_falta_dibujos(self):
-        """Forma `lista`: con 1 de 4 no alcanza (mínimo 2), con 2 pasa; `frase` no exige."""
+        """Forma `lista` con `pictogramas_min: 0.5`: con 1 de 4 no alcanza (mínimo 2), con 2
+        pasa; `frase` no exige aunque el estilo pida el mínimo."""
+        self.escribir_estilo_md("---\nnombre: Demo\npictogramas_min: 0.5\n---\n")
         cuatro = [golpe(19.7, pictograma="clock")] + [golpe(t, pictograma="")
                                                       for t in (20.4, 21.0, 21.6)]
         r, _ = self.correr(plan(cuatro, forma="lista"))
@@ -1073,6 +1083,105 @@ class ArmarGraficos(unittest.TestCase):
         self.assertIn('momento 1 (g03) golpe 1: "TENIAS" se dice "tenías": el texto en '
                       "pantalla lleva la ortografía completa (tildes)", r.stdout)
         self.assertIn("FALLA 1 problemas", r.stdout)
+
+    # 44 — el mínimo lo pide el estilo, no la herramienta (S-066) ---------------
+    def test_44_el_minimo_lo_pide_el_estilo(self):
+        """`pictogramas_min: 0.5` con 4 golpes: 1 pictograma no alcanza (mínimo 2), 2 pasan.
+        El mismo plan con un estilo sin esa línea, o sin `--estilo`, pasa."""
+        self.escribir_estilo_md("---\nnombre: Demo\npictogramas_min: 0.5\n---\n\nLook.\n")
+        cuatro = [golpe(19.7, pictograma="clock")] + [golpe(t, pictograma="")
+                                                      for t in (20.4, 21.0, 21.6)]
+        r = self.revisar(plan(cuatro, forma="lista"), estilo=self.estilo_g)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g07): 1 de 4 golpes lleva pictograma (mínimo 2): cada cosa "
+                      "que se nombra se muestra con su dibujo; un gráfico de solo rótulos es "
+                      "una lista de texto", r.stdout)
+        self.assertIn("FALLA 1 problemas", r.stdout)
+
+        cuatro[1]["pictograma"] = "user"
+        r2 = self.revisar(plan(cuatro, forma="lista"), estilo=self.estilo_g)
+        self.assertEqual(r2.returncode, 0, r2.stdout)
+        self.assertIn("OK 1 gráficos", r2.stdout)
+
+        # el mismo plan con un estilo sin la línea del mínimo
+        self.escribir_estilo_md("---\nnombre: Demo\n---\n")
+        r3 = self.revisar(plan(cuatro, forma="lista"), estilo=self.estilo_g)
+        self.assertEqual(r3.returncode, 0, r3.stdout)
+
+        # y sin `--estilo`
+        self.escribir_estilo_md("---\nnombre: Demo\npictogramas_min: 0.5\n---\n")
+        r4 = self.revisar(plan(cuatro, forma="lista"))
+        self.assertEqual(r4.returncode, 0, r4.stdout)
+
+    # 45 — cómo se lee el valor del mínimo (S-066) -----------------------------
+    def test_45_como_se_lee_el_valor_del_minimo(self):
+        """`0,5` (coma decimal), `"0.5"` (entre comillas), con BOM y con `\\r\\n` valen 0.5;
+        `mucho` vale 0; un `estilo.md` sin encabezado vale 0."""
+        cuatro = [golpe(19.7, pictograma="clock")] + [golpe(t, pictograma="")
+                                                      for t in (20.4, 21.0, 21.6)]
+        casos = [("---\r\npictogramas_min: 0,5\r\n---\r\n", "utf-8"),
+                 ('---\npictogramas_min: "0.5"\n---\n', "utf-8"),
+                 ("---\r\npictogramas_min: 0.5\r\n---\r\n", "utf-8-sig"),
+                 ("---\npictogramas_min: 0.5\n---\n", "utf-8-sig")]
+        for texto, encoding in casos:
+            with self.subTest(texto=texto, encoding=encoding):
+                self.escribir_estilo_md(texto, encoding=encoding)
+                r = self.revisar(plan(cuatro, forma="lista"), estilo=self.estilo_g)
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn("(mínimo 2):", r.stdout)
+
+        for texto in ("---\npictogramas_min: mucho\n---\n", "# sin encabezado\n"):
+            with self.subTest(sin_minimo=texto):
+                self.escribir_estilo_md(texto)
+                r2 = self.revisar(plan(cuatro, forma="lista"), estilo=self.estilo_g)
+                self.assertEqual(r2.returncode, 0, r2.stdout)
+
+    # 46 — en modo normal el mínimo sale del estilo del kit (S-066) -------------
+    def test_46_en_modo_normal_el_minimo_sale_del_estilo_del_kit(self):
+        """El `estilo.md` que está en la carpeta que contiene a la del kit (el 5.º arg):
+        con `pictogramas_min: 1` los cuatro golpes llevan dibujo."""
+        self.escribir_estilo_md("---\npictogramas_min: 1\n---\n")
+        cuatro = [golpe(19.7, pictograma="clock")] + [golpe(t, pictograma="")
+                                                      for t in (20.4, 21.0, 21.6)]
+        salida = self.tmp / "salida-min-normal"
+        r, _ = self.correr(plan(cuatro, forma="lista"), salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("momento 1 (g07): 1 de 4 golpes lleva pictograma (mínimo 4):", r.stderr)
+        self.assertFalse(salida.exists())
+
+        # los cuatro con dibujo pasan
+        for go in cuatro[1:]:
+            go["pictograma"] = "user"
+        r2, salida2 = self.correr(plan(cuatro, forma="lista"),
+                                  salida=self.tmp / "salida-min-normal-ok")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        self.assertTrue((salida2 / "paquetes.json").is_file())
+
+        # sin `estilo.md` al lado del kit, no hay mínimo
+        (self.estilo_g / "estilo.md").unlink()
+        cuatro[1]["pictograma"] = ""
+        r3, salida3 = self.correr(plan(cuatro, forma="lista"), salida=self.tmp / "salida-sin-min")
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+        self.assertTrue((salida3 / "paquetes.json").is_file())
+
+    # 47 — `--revisar` dice de dónde salió el mínimo (S-066) -------------------
+    def test_47_revisar_dice_de_donde_sale_el_minimo(self):
+        """La primera línea de la salida: el valor y el archivo, o que el estilo no lo pide."""
+        uno = plan([golpe(19.7, pictograma="clock")], forma="frase")
+        self.escribir_estilo_md("---\npictogramas_min: 0.5\n---\n")
+        r = self.revisar(uno, estilo=self.estilo_g)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(r.stdout.splitlines()[0],
+                         f"pictogramas_min 0.5 ({self.estilo_g / 'estilo.md'})")
+
+        # sin `estilo.md` en esa carpeta
+        r2 = self.revisar(uno, estilo=self.tmp / "no está")
+        self.assertEqual(r2.returncode, 0, r2.stdout)
+        self.assertEqual(r2.stdout.splitlines()[0], "pictogramas_min 0 (el estilo no lo pide)")
+
+        # sin `--estilo`
+        r3 = self.revisar(uno)
+        self.assertEqual(r3.stdout.splitlines()[0], "pictogramas_min 0 (el estilo no lo pide)")
 
 
 if __name__ == "__main__":

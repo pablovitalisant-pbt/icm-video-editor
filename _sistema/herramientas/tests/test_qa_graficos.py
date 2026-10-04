@@ -301,6 +301,101 @@ class TestFondoPanelDelLienzo(unittest.TestCase):
         self.assertLess(c["medido"]["ancho"], 0.5)
 
 
+class TestFondoNoLiso(unittest.TestCase):
+    """10. S-067: el contenido se mide igual sobre un fondo liso, degradado o con resplandor.
+
+    El fondo es parte del look (un estilo copiado de un video de producto): la medición no puede
+    depender de que el fondo sea de un solo color. El contenido con fondo son los píxeles donde la
+    imagen cambia de golpe (borde), no los que se apartan de un color de fondo.
+    """
+
+    BLOQUES = ((200, 400, 700, 900), (300, 1200, 900, 1500))
+    CAJA = {"x0": 200, "y0": 400, "x1": 900, "y1": 1500}
+    LIENZO_RECT = {"x0": 0, "y0": 0, "x1": ANCHO, "y1": ALTO}
+
+    def gris(self):
+        im = np.zeros((H, W, 4), dtype=np.uint8)
+        im[..., :3] = (30, 30, 30)
+        im[..., 3] = 255
+        return im
+
+    def degradado(self):
+        """Opaco, de (11,16,32) arriba a (27,42,107) abajo: menos de 1 nivel por píxel."""
+        im = np.zeros((H, W, 4), dtype=np.uint8)
+        f = np.linspace(0.0, 1.0, H)[:, None]
+        for c, (a, b) in enumerate(zip((11, 16, 32), (27, 42, 107))):
+            im[..., c] = np.round(a + (b - a) * f).astype(np.uint8)
+        im[..., 3] = 255
+        return im
+
+    def resplandor(self, im, niveles=40, radio=300):
+        """Suma una gaussiana suave (radio `radio` px del lienzo, hasta `niveles`) al fondo."""
+        ys, xs = np.mgrid[0:H, 0:W]
+        s = radio * ESCALA / 3.0
+        g = niveles * np.exp(-((ys - H / 2.0) ** 2 + (xs - W / 2.0) ** 2) / (2.0 * s * s))
+        im[..., :3] = np.clip(im[..., :3].astype(np.float32) + g[..., None], 0, 255).astype(np.uint8)
+        return im
+
+    def caja(self, im, g):
+        cont = qa_graficos.mascara_contenido(im, g, LIENZO, ESCALA)
+        return qa_graficos.caja_en(cont, self.LIENZO_RECT, ESCALA)
+
+    def assertCaja(self, caja, esperada, delta=2):
+        self.assertIsNotNone(caja, f"no hay contenido: se esperaba {esperada}")
+        for k, v in esperada.items():
+            self.assertAlmostEqual(caja[k], v, delta=delta, msg=f"{k}: {caja} vs {esperada}")
+
+    def test_degradado_con_dos_bloques_mide_los_bloques(self):
+        """1. El fondo degradado no es contenido: la caja es la de los bloques, no el lienzo."""
+        im = self.degradado()
+        for r in self.BLOQUES:
+            bloque(im, r, (240, 240, 240))
+        self.assertCaja(self.caja(im, grafico(zona="pantalla")), self.CAJA)
+
+    def test_resplandor_sin_contenido_no_tiene_contenido(self):
+        """2. Un resplandor suave no inventa contenido."""
+        self.assertIsNone(self.caja(self.resplandor(self.degradado()), grafico(zona="pantalla")))
+
+    def test_fondo_liso_da_la_misma_caja_que_antes(self):
+        """3. Regresión: con fondo liso la caja es la misma que daba el método por color (S-050)."""
+        im = self.gris()
+        for r in self.BLOQUES:
+            bloque(im, r, (240, 240, 240))
+        self.assertCaja(self.caja(im, grafico(zona="pantalla")), self.CAJA)
+
+    def test_limite_del_fondo_del_panel_no_es_contenido(self):
+        """4. Guarda: el salto de opaco a transparente dentro del panel no es borde."""
+        panel = {"x0": 100, "y0": 1000, "x1": 980, "y1": 1240}
+        fondo = {"x0": 0, "y0": 0, "x1": 1080, "y1": 1150}      # el fondo termina dentro del panel
+        im = np.zeros((H, W, 4), dtype=np.uint8)
+        corte = int(round(1150 * ESCALA))
+        im[:corte, :, :3] = (60, 60, 60)
+        im[:corte, :, 3] = 255
+        bloque(im, (140, 1020, 844, 1140), (240, 240, 240))
+        self.assertCaja(self.caja(im, grafico(panel=panel, panel_fondo=fondo)),
+                        {"x0": 140, "y0": 1020, "x1": 844, "y1": 1140})
+
+    def test_pixel_suelto_de_ruido_no_agranda_la_caja(self):
+        """5. Un píxel suelto lejos del contenido no agranda la caja."""
+        im = self.gris()
+        bloque(im, self.BLOQUES[0], (240, 240, 240))
+        y, x = int(round(1800 * ESCALA)), int(round(1000 * ESCALA))
+        im[y, x, :3] = (255, 255, 255)
+        im[y, x, 3] = 255
+        self.assertCaja(self.caja(im, grafico(zona="pantalla")),
+                        {"x0": 200, "y0": 400, "x1": 700, "y1": 900})
+
+    def test_tarjeta_de_bajo_contraste_con_texto_si_tiene_caja(self):
+        """Riesgo de falso negativo: la tarjeta gris oscuro no es borde, el texto blanco sí."""
+        im = np.zeros((H, W, 4), dtype=np.uint8)
+        im[..., :3] = (18, 18, 18)
+        im[..., 3] = 255
+        bloque(im, (200, 400, 900, 1000), (36, 36, 36))          # 18 de salto: no es borde
+        bloque(im, (300, 560, 800, 640), (240, 240, 240))        # el texto
+        self.assertCaja(self.caja(im, grafico(zona="pantalla")),
+                        {"x0": 300, "y0": 560, "x1": 800, "y1": 640})
+
+
 class TestHumo(unittest.TestCase):
     """7. Capa sintética con transparencia + `paquetes.json` chico, y un no-video."""
 

@@ -18,9 +18,10 @@ import numpy as np
 
 ESCALA = 0.5                            # se mide a media escala del lienzo
 ALFA_DIBUJADO, ALFA_OPACO = 40, 250     # por encima de esto el píxel está dibujado / es opaco
-DIFERENCIA = 30                         # diferencia por canal que separa el contenido del fondo
+BORDE = 24                              # salto de luminancia (0-255) que separa el contenido del fondo
+MARGEN_BORDE = 6                        # px a media escala del límite de la región que no cuentan
+MIN_BORDE_FILA = 3                      # píxeles de borde que hacen que una fila o columna cuente
 TOLERANCIA_PX = 12                      # px del lienzo que el contenido puede salirse
-LADO_ESQUINA = 24                       # px a media escala de los cuadrados de las esquinas
 MIN_VISIBLE, MIN_CARA = 0.005, 0.03     # algo dibujado en el lienzo / rasgos tapados
 MIN_FONDO, MIN_FONDO_PANEL = 0.98, 0.95
 PANTALLA = (0.70, 0.75)                 # ancho y alto mínimos del contenido (zona pantalla, S-065)
@@ -79,19 +80,42 @@ def caja_en(mask, rect, escala):
     return None if t is None else _caja(t[0], escala, t[1], t[2])
 
 
-def color_fondo(rgba, rect, escala):
-    """Mediana de los opacos de las cuatro esquinas (de 24 px a media escala) de `rect`."""
-    c = _corte(rgba.shape[:2], rect, escala)
+def luminancia(rgba):
+    """La luminancia (0-255) de cada píxel de un cuadro RGB(A)."""
+    return rgba[..., :3].astype(np.float32) @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+
+
+def mascara_borde(rgba, rect, escala):
+    """Los píxeles de borde (S-067) dentro de `rect` (px del lienzo), en el cuadro chico entero.
+
+    El fondo es parte del look y no tiene por qué ser liso: el contenido es donde la imagen
+    cambia de golpe, sobre la luminancia de los píxeles opacos. No cuentan el límite de la
+    región ni las filas y columnas con menos de `MIN_BORDE_FILA` píxeles de borde (un punto
+    suelto de ruido no agranda la caja)."""
+    forma = rgba.shape[:2]
+    fuera = np.zeros(forma, dtype=bool)
+    c = _corte(forma, rect, escala)
     if c is None:
-        return np.zeros(3)
+        return fuera
     x0, y0, x1, y1 = c
-    op = opaco(rgba)
-    esq = [(x0, y0), (max(x0, x1 - LADO_ESQUINA), y0), (x0, max(y0, y1 - LADO_ESQUINA)),
-           (max(x0, x1 - LADO_ESQUINA), max(y0, y1 - LADO_ESQUINA))]
-    tr = [rgba[cy:cy + LADO_ESQUINA, cx:cx + LADO_ESQUINA, :3]
-          [op[cy:cy + LADO_ESQUINA, cx:cx + LADO_ESQUINA]] for cx, cy in esq]
-    tr = [t for t in tr if len(t)]
-    return np.median(np.concatenate(tr), axis=0) if tr else np.zeros(3)
+    op = opaco(rgba[y0:y1, x0:x1])
+    lum = luminancia(rgba[y0:y1, x0:x1])
+    # Un salto contra lo transparente no es un borde del contenido: los dos píxeles van opacos.
+    cambio = np.zeros(op.shape, dtype=np.float32)
+    con = op[:, :-1] & op[:, 1:]
+    cambio[:, :-1] = np.where(con, np.abs(lum[:, :-1] - lum[:, 1:]), 0.0)
+    con = op[:-1, :] & op[1:, :]
+    np.maximum(cambio[:-1, :], np.where(con, np.abs(lum[:-1, :] - lum[1:, :]), 0.0),
+               out=cambio[:-1, :])
+    borde = cambio > BORDE
+    m = MARGEN_BORDE
+    if borde.shape[0] > 2 * m and borde.shape[1] > 2 * m:
+        borde[:m, :] = borde[-m:, :] = borde[:, :m] = borde[:, -m:] = False
+    filas = borde.sum(axis=1) >= MIN_BORDE_FILA
+    cols = borde.sum(axis=0) >= MIN_BORDE_FILA
+    borde &= filas[:, None] | cols[None, :]
+    fuera[y0:y1, x0:x1] = borde
+    return fuera
 
 
 def rect_fondo(g, lienzo):
@@ -110,14 +134,9 @@ def rect_fondo_panel(g):
 
 
 def mascara_contenido(rgba, g, lienzo, escala):
-    """Dibujados que son contenido: con fondo, los que se apartan de su color; sin fondo, todos."""
-    dib = dibujado(rgba)
+    """Dibujados que son contenido: con fondo, los bordes (S-067); sin fondo, todos."""
     rect = rect_fondo(g, lienzo)
-    if rect is None:
-        return dib
-    color = color_fondo(rgba, rect, escala)
-    dif = np.abs(rgba[..., :3].astype(np.int16) - color.astype(np.int16)).max(axis=2)
-    return dib & (dif > DIFERENCIA)
+    return dibujado(rgba) if rect is None else mascara_borde(rgba, rect, escala)
 
 
 def t_lleno_de(g):

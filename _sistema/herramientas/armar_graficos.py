@@ -10,6 +10,8 @@ Uso: python armar_graficos.py <visual-moments.json> <cortes.json> <rostro-person
      <style-system.json> <carpeta del kit del estilo de graficos> <carpeta de salida>
 El quinto argumento es el kit del estilo de graficos (estilos/graficos/<slug>/kit: ahi
 estan base.css y vendor/gsap.min.js), no la carpeta del estilo.
+Cuantos golpes llevan dibujo lo pide el estilo (S-066): el `pictogramas_min` del estilo.md
+que esta al lado de ese kit (en --revisar, el que pase --estilo); sin el, no hay minimo.
 Sale 1, sin escribir nada, si el plan no cierra (y los dice todos juntos).
 """
 
@@ -17,6 +19,7 @@ import argparse
 import difflib
 import html
 import json
+import math
 import re
 import shutil
 import sys
@@ -44,7 +47,7 @@ ICONOS = Path(__file__).resolve().parent.parent / "hyperframes" / "iconos" / "ic
 RAIZ = Path(__file__).resolve().parents[2]
 CATALOGO_REL = "_sistema/hyperframes/iconos/CATALOGO.txt"
 CATALOGO = RAIZ / CATALOGO_REL
-FORMAS_SIN_MINIMO = ("frase", "cta", "pregunta")  # no se les exige dibujo (S-061)
+FORMAS_SIN_MINIMO = ("frase", "cta", "pregunta")  # no se les exige dibujo (S-061, S-066)
 MAX_GOLPES_PANEL = 4     # los que entran en la franja de un panel (S-061)
 MAX_GOLPES_PANTALLA = 5  # los que entran a pantalla completa (S-061)
 
@@ -200,17 +203,50 @@ def _normalizar_pictograma(valor):
 
 
 def _pictogramas(go):
-    """Los nombres de un golpe: `None` si falta la clave (es un problema, S-061); la lista
-    normalizada si está (vacía cuando el golpe no lleva ningún pictograma)."""
-    if "pictograma" not in go:
-        return None
-    valor = go["pictograma"]
+    """Los nombres de un golpe, normalizados (S-061). La clave es opcional (S-066): si falta
+    —o no es texto ni lista— el golpe no lleva ninguno (`[]`)."""
+    valor = go.get("pictograma", "")
     if isinstance(valor, str):
         nombre = _normalizar_pictograma(valor)
         return [nombre] if nombre else []
     if isinstance(valor, list):
         return [n for n in (_normalizar_pictograma(v) for v in valor) if n]
-    return None
+    return []
+
+
+def _minimo_pictogramas(estilo_md):
+    """Cuántos golpes llevan dibujo lo pide el estilo, no la herramienta (S-066, A-022): la
+    línea `pictogramas_min` del encabezado (entre las líneas `---`) de su `estilo.md`, un
+    número entre 0 y 1. Vale 0 si el archivo no está, no tiene encabezado ni esa línea, o el
+    valor no es un número de ese rango (ahí no hay mínimo)."""
+    if estilo_md is None or not Path(estilo_md).is_file():
+        return 0.0
+    try:
+        lineas = Path(estilo_md).read_text(encoding="utf-8-sig").splitlines()
+    except OSError:
+        return 0.0
+    if not lineas or lineas[0].strip() != "---":
+        return 0.0
+    for linea in lineas[1:]:
+        if linea.strip() == "---":
+            break
+        m = re.match(r"\s*pictogramas_min\s*:\s*(.+?)\s*$", linea)
+        if not m:
+            continue
+        valor = m.group(1).strip().strip('"').strip("'").replace(",", ".")
+        try:
+            numero = float(valor)
+        except ValueError:
+            return 0.0
+        return numero if 0 <= numero <= 1 else 0.0
+    return 0.0
+
+
+def _origen_minimo(minimo, estilo_md):
+    """La primera línea de `--revisar` (S-066): de dónde salió el mínimo."""
+    if minimo > 0:
+        return f"pictogramas_min {minimo:g} ({estilo_md})"
+    return "pictogramas_min 0 (el estilo no lo pide)"
 
 
 def _catalogo(cat, errores):
@@ -232,9 +268,10 @@ def _parecidos(nombre, nombres):
     return difflib.get_close_matches(nombre, sorted(nombres), n=3, cutoff=0.6)
 
 
-def _revisar_pictogramas(n, gid, golpes, forma, panel, zona, cat, errores):
+def _revisar_pictogramas(n, gid, golpes, forma, panel, zona, cat, minimo, errores):
     """Los dibujos del plan (S-061): cada golpe dice cuál muestra, los nombres existen,
-    hay suficientes y no hay más golpes de los que entran en la zona."""
+    hay suficientes —el mínimo lo pide el estilo (S-066)— y no hay más golpes de los que
+    entran en la zona."""
     usados = [p for go in golpes for p in go["pictogramas"]]
     nombres = _catalogo(cat, errores) if usados else None
     if nombres is not None:
@@ -248,13 +285,13 @@ def _revisar_pictogramas(n, gid, golpes, forma, panel, zona, cat, errores):
                     f'momento {n} ({gid}) golpe {go["n"]}: el pictograma "{nombre}" no existe'
                     f"{pista}: buscar en {cat['texto']} por lo que la cosa es, en inglés")
 
-    if golpes and forma not in FORMAS_SIN_MINIMO:
+    if golpes and forma not in FORMAS_SIN_MINIMO and minimo > 0:
         con_dibujo = sum(1 for go in golpes if go["pictogramas"])
-        minimo = (len(golpes) + 1) // 2
-        if con_dibujo < minimo:
+        pedido = math.ceil(minimo * len(golpes))
+        if con_dibujo < pedido:
             errores.append(
                 f"momento {n} ({gid}): {con_dibujo} de {len(golpes)} golpes lleva pictograma "
-                f"(mínimo {minimo}): cada cosa que se nombra se muestra con su dibujo; un "
+                f"(mínimo {pedido}): cada cosa que se nombra se muestra con su dibujo; un "
                 "gráfico de solo rótulos es una lista de texto")
 
     if panel:
@@ -291,7 +328,7 @@ def _revisar_texto(n, gid, golpes, desde, hasta, palabras, errores):
 
 
 def _un_grafico(res, g, n, desde, hasta, m, palabras, dichas_video, muestras, fmt, cat,
-                errores):
+                minimo, errores):
     gid = str(g.get("id") or f"g{int(n):02d}")
     ctx = f"gráfico {gid}"
     if not ID_OK.fullmatch(gid):
@@ -325,11 +362,6 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, dichas_video, muestras, fm
             errores.append(f"momento {n} ({gid}) golpe {k + 1}: falta 'texto' (las palabras "
                            'que se leen en pantalla en ese golpe; "" si no muestra palabras)')
         pictos = _pictogramas(go)
-        if pictos is None:
-            errores.append(
-                f"momento {n} ({gid}) golpe {k + 1}: falta 'pictograma' (el nombre del "
-                'pictograma que aparece en ese golpe, una lista, o "" si no aparece ninguno)')
-            pictos = []
         crudos.append((_num(t_glob - desde),
                        en.get("palabra") if isinstance(en, dict) else None,
                        go.get("que", ""), go.get("texto") or "", pictos))
@@ -340,7 +372,7 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, dichas_video, muestras, fm
     _revisar_texto(n, gid, golpes, desde, hasta, palabras, errores)
     _revisar_ortografia(n, gid, golpes, dichas_video, errores)
     _revisar_pictogramas(n, gid, golpes, g.get("forma"), bool(m.get("paneles")), zona, cat,
-                         errores)
+                         minimo, errores)
     if golpes and golpes[0]["t"] > MAX_PRIMER_GOLPE_S:
         errores.append(f"momento {n} ({gid}): el primer golpe llega {golpes[0]['t']:g} s "
                        f"después de que empieza la ventana (máximo {MAX_PRIMER_GOLPE_S:g} s): "
@@ -417,7 +449,7 @@ def _mensaje_ultimo_golpe(g, con_panel, graficos, duracion):
                     "el golpe a una palabra anterior")
 
 
-def _armar_todo(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL):
+def _armar_todo(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL, minimo=0.0):
     """El plan resuelto y TODOS los problemas, sin lanzar: `--revisar` los informa (S-058)."""
     errores = []
     cat = {"ruta": _ruta_catalogo(catalogo), "texto": str(catalogo),
@@ -442,7 +474,7 @@ def _armar_todo(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL):
         n = m.get("n", i + 1)
         m["_formato"] = formato
         grafico = _un_grafico(res, g, n, desde_m[i], hasta_m[i], m, palabras, dichas_video,
-                              muestras, fmt, cat, errores)
+                              muestras, fmt, cat, minimo, errores)
         if grafico["id"] in vistos:
             errores.append(f"gráfico {grafico['id']}: id repetido")
         vistos.add(grafico["id"])
@@ -470,8 +502,8 @@ def _armar_todo(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL):
     return resuelto, errores
 
 
-def armar(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL):
-    resuelto, errores = _armar_todo(datos, cortes, rostro, estilo, catalogo)
+def armar(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL, minimo=0.0):
+    resuelto, errores = _armar_todo(datos, cortes, rostro, estilo, catalogo, minimo)
     if errores:
         raise ErrorGraficos("\n".join(errores))
     return resuelto
@@ -678,17 +710,20 @@ def _escribir(res, salida, kit, kit_pasado, iconos):
     return avisos
 
 
-def _revisar(archivos, catalogo=CATALOGO_REL):
-    """Valida el plan en B06 sin rostro, sin kit y sin escribir nada (S-058)."""
+def _revisar(archivos, catalogo=CATALOGO_REL, estilo_md=None):
+    """Valida el plan en B06 sin rostro, sin kit y sin escribir nada (S-058). El mínimo de
+    dibujos sale del `estilo.md` que pase `--estilo` (S-066)."""
     if len(archivos) != 3:
         print("ERROR: --revisar usa <visual-moments.json> <cortes.json> <style-system.json>",
               file=sys.stderr)
         return 1
+    minimo = _minimo_pictogramas(estilo_md)
+    print(_origen_minimo(minimo, estilo_md))
     try:
         datos = _leer(archivos[0], "los momentos visuales")
         cortes = _leer(archivos[1], "los cortes")
         estilo = _leer(archivos[2], "el estilo")
-        res, errores = _armar_todo(datos, cortes, {"muestras": []}, estilo, catalogo)
+        res, errores = _armar_todo(datos, cortes, {"muestras": []}, estilo, catalogo, minimo)
     except (ErrorGraficos, KeyError, TypeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -726,9 +761,14 @@ def main(argv=None):
     p.add_argument("--catalogo", metavar="ARCHIVO", default=CATALOGO_REL,
                    help="el CATALOGO.txt de pictogramas que dice qué nombres existen "
                         f"(por defecto {CATALOGO_REL})")
+    p.add_argument("--estilo", metavar="CARPETA",
+                   help="la carpeta del estilo de gráficos, para leer el `pictogramas_min` "
+                        "de su estilo.md (--revisar; en modo normal se lee el estilo.md que "
+                        "está al lado de la carpeta del kit)")
     args = p.parse_args(argv)
     if args.revisar:
-        return _revisar(args.archivos, args.catalogo)
+        return _revisar(args.archivos, args.catalogo,
+                        Path(args.estilo) / "estilo.md" if args.estilo else None)
     if len(args.archivos) != 6:
         print("ERROR: se esperan <momentos> <cortes> <rostro> <estilo> <kit> <salida> "
               "(o --revisar <momentos> <cortes> <estilo>)", file=sys.stderr)
@@ -747,7 +787,8 @@ def main(argv=None):
                         f"falta {Path(kit) / falta}: el quinto argumento es la carpeta "
                         f"del kit ({Path(kit) / 'kit'})")
                 raise ErrorGraficos(f"falta {Path(kit) / falta}")
-        res = armar(datos, cortes, rostro, estilo, args.catalogo)
+        res = armar(datos, cortes, rostro, estilo, args.catalogo,
+                    _minimo_pictogramas(Path(kit).parent / "estilo.md"))
     except (ErrorGraficos, KeyError, TypeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
