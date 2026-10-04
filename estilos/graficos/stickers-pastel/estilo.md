@@ -5,7 +5,7 @@ origen: https://styles.refero.design/style/8b6b547f-a357-4f1b-9842-4579c62dd42b
 colores: propios
 pictogramas_min: 0.5
 creado: 2026-10-03
-aprobado: 2026-10-03 (para la prueba: lo aprobo el Director en lugar de Pablo; Pablo decide si se queda)
+aprobado: 2026-10-03 (aprobado para una prueba, en lugar de Pablo; Pablo decide si se queda)
 ---
 
 Look de stickers inflables sobre papel pastel: bloques y dibujos planos con contorno negro grueso, radios generosos, rotaciones leves, sin sombras ni degradados, y entradas que rebotan como una calcomanía que se pega.

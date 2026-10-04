@@ -18,7 +18,6 @@ node_modules/
 _sistema/remotion/out/
 __pycache__/
 *.pyc
-_construccion/slices/*.log.json
 *.log
 # Excepcion: los archivos de marca de cada estilo si van a git
 !marcas/*/*.png
@@ -45,8 +44,6 @@ estilos/graficos/*/catalogo/
 videos/*/graficos/cuadros/
 videos/*/graficos/sobre-video/
 **/snapshots/
-# Cosas a borrar cuando Pablo de permiso
-_construccion/_para-borrar/
 estilos/graficos/*/ejemplos/iconos/
 videos/*/graficos/iconos/
 _sistema/hyperframes/iconos/iconos.svg

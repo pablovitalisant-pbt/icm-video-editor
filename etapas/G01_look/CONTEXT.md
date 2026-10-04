@@ -34,7 +34,7 @@ Un estilo de gráficos define solo el look: cómo se ven y cómo se mueven los g
    7. Movimiento: cómo entra, cómo se destaca y cómo sale cada tipo de elemento (bloque, texto, trazo, número, ícono), con duración en segundos y curva de GSAP (`back.out(2)`, `power2.inOut`...), el escalonado entre elementos y lo que nunca se hace. Si la fuente es una web y no dice nada de movimiento, se diseña uno coherente con el look (un look de stickers rebota; uno sobrio se desliza).
    8. Qué sí y qué no: reglas cortas, cada una con su motivo.
    9. Origen: la fuente, qué se tomó tal cual y qué se adaptó para video (tamaños, contraste sobre video, tipografías reemplazadas, movimiento agregado).
-5. Escribir `estilos/graficos/<slug>/estilo.md`: frontmatter `nombre`, `slug`, `origen` (URL o archivo), `colores` (`propios` o `marca <dueño>`), `creado`, `aprobado` (vacío hasta la parada de G02) y, solo si el look dibuja las cosas con pictogramas, `pictogramas_min: 0.5` (la parte de los golpes de un gráfico que tiene que llevar pictograma; sin esa línea el plan de un video no está obligado a usar ninguno) y dos líneas: qué look es y de dónde viene.
+5. Escribir `estilos/graficos/<slug>/estilo.md`: frontmatter `nombre`, `slug`, `origen` (URL o archivo), `colores` (`propios` o `marca <dueño>`), `creado`, `aprobado` (vacío hasta que G02 pase su chequeo) y, solo si el look dibuja las cosas con pictogramas, `pictogramas_min: 0.5` (la parte de los golpes de un gráfico que tiene que llevar pictograma; sin esa línea el plan de un video no está obligado a usar ninguno) y dos líneas: qué look es y de dónde viene.
 
 ## Salidas
 
@@ -43,8 +43,8 @@ Un estilo de gráficos define solo el look: cómo se ven y cómo se mueven los g
 
 ## Revisión
 
-Sin parada de Pablo: la parada es el catálogo de G02. Antes de seguir, chequeo propio: las 9 secciones están, todo color tiene hex, toda tipografía existe como archivo libre, hay tamaños mínimos y hay duraciones y curvas de movimiento.
+Sin parada de Pablo (A-027). Antes de seguir, chequeo propio: las 9 secciones están, todo color tiene hex, toda tipografía existe como archivo libre, hay tamaños mínimos y hay duraciones y curvas de movimiento.
 
 ## Medido
 
-- 2026-10-03, `stickers-pastel` (claude-deep solo, desde un enlace de Refero Styles): WebFetch devolvió el sistema completo como relevamiento, no textual ("I can't reproduce the page verbatim..."), con los 11 colores, las 2 tipografías con sus reemplazos, radios, componentes y reglas; agregar `.md` a la URL no sirve (devuelve la navegación). `DESIGN.md` de 12,6 KB con las 9 secciones: adaptó solo, y bien, lo que la web no trae para video (bordes de 1 px a 5-8 px, mínimos de letra, máximo de 3 colores por pantalla, movimiento de rebote). Las dos tipografías de la fuente eran de pago: quedaron Bowlby One e Inter, las que la propia fuente nombra como reemplazo.
+- 2026-10-03, `stickers-pastel` (un agente solo, desde un enlace de Refero Styles): WebFetch devolvió el sistema completo como relevamiento, no textual ("I can't reproduce the page verbatim..."), con los 11 colores, las 2 tipografías con sus reemplazos, radios, componentes y reglas; agregar `.md` a la URL no sirve (devuelve la navegación). `DESIGN.md` de 12,6 KB con las 9 secciones: adaptó solo, y bien, lo que la web no trae para video (bordes de 1 px a 5-8 px, mínimos de letra, máximo de 3 colores por pantalla, movimiento de rebote). Las dos tipografías de la fuente eran de pago: quedaron Bowlby One e Inter, las que la propia fuente nombra como reemplazo.

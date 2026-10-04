@@ -1,6 +1,6 @@
 # G02_kit-y-catalogo — el look puesto en código: kit, ejemplos y catálogo
 
-Un solo trabajo: volver usable el `DESIGN.md` de G01. Salen el kit del estilo (variables, fuentes, GSAP), unos ejemplos del look aplicado a gráficos distintos y el catálogo que Pablo mira para aprobar el estilo.
+Un solo trabajo: volver usable el `DESIGN.md` de G01. Salen el kit del estilo (variables, fuentes, GSAP), unos ejemplos del look aplicado a gráficos distintos y el catálogo que muestra el look (Pablo lo mira cuando quiera; no se le pide aprobación: A-027).
 
 ## Entradas
 
@@ -40,10 +40,15 @@ Un solo trabajo: volver usable el `DESIGN.md` de G01. Salen el kit del estilo (v
 
 ## Revisión
 
-Parada de Pablo: mira `catalogo/catalogo.mp4` y `catalogo/hoja.jpg` y aprueba el look o pide cambios. Mensaje de parada con el formato de CLAUDE.md; en "Decidí yo": el nombre del estilo, las tipografías reemplazadas y el movimiento si la fuente no lo traía. Lo que pida se aplica como en `etapas/U02_actualizar-graficos/CONTEXT.md` (primero `DESIGN.md`, después kit y ejemplos) y se vuelve a mostrar. Al aprobar: la fecha en `aprobado` de `estilo.md`.
+Sin parada de Pablo (A-027): el agente no se detiene a pedir la aprobación del look. Chequeo propio, todo en verde antes de dar el estilo por listo:
+- `lint` sin errores y `_sistema\herramientas\revisar_kit.py` con `OK` (paso 3);
+- `check.json` con `"ok": true` y `_sistema\herramientas\revisar_kit.py --check` con `OK` (paso 4);
+- la hoja del catálogo (paso 6) mirada contra `_sistema/graficos/REVISAR.md` y contra `DESIGN.md` §1: se reconoce lo que distingue al look, no solo sus colores.
+
+Cuando pasa: la fecha en `aprobado` de `estilo.md` (`aprobado: <AAAA-MM-DD> (chequeo de G02, sin parada: A-027)`) y, en `estilos/graficos/<slug>/ejecucion.md`, el nombre del estilo, las tipografías reemplazadas y el movimiento si la fuente no lo traía. Si el pedido era solo crear el estilo: mensaje `FIN` (formato de CLAUDE.md) con las rutas de `catalogo/catalogo.mp4` y `catalogo/hoja.jpg`. Si era editar un video, se sigue sin parar: Pablo ve el look en la parada de B05 (en "Mirar", `catalogo/hoja.jpg`) y en el candidato de B11, y lo cambia cuando quiera con `etapas/U02_actualizar-graficos/CONTEXT.md`.
 
 ## Medido
 
-- 2026-10-03, `stickers-pastel` (claude-deep solo, G01 + G02 en 15 min, 105 turnos): kit con Bowlby One e Inter bajadas de google/fonts, `base.css` de 3,7 KB; cinco ejemplos de 3,7 a 6,3 KB cada uno; mirar cada uno con `snapshot` antes del siguiente lo hizo (dos vueltas en `e4` y `e5`); `lint` sin errores; capa de 27 s (1,9 MB) y catálogo.
+- 2026-10-03, `stickers-pastel` (un agente solo, G01 + G02 en 15 min, 105 turnos): kit con Bowlby One e Inter bajadas de google/fonts, `base.css` de 3,7 KB; cinco ejemplos de 3,7 a 6,3 KB cada uno; mirar cada uno con `snapshot` antes del siguiente lo hizo (dos vueltas en `e4` y `e5`); `lint` sin errores; capa de 27 s (1,9 MB) y catálogo.
 - 2026-10-03: el primer catálogo se puso sobre un video de una persona y los ejemplos, que van en zonas fijas, le taparon la boca y los ojos. Por eso el catálogo va sobre fondo liso (paso 5).
 - 2026-10-03: los primeros ejemplos salieron como láminas de presentación: renglones de texto con íconos de ~90 px y rótulos como "COMPARACIÓN" y "TRES PASOS". De ahí los tamaños mínimos de dibujo de `DESIGN.md` §5 y los puntos 3 y 11 de `_sistema/graficos/REVISAR.md`.

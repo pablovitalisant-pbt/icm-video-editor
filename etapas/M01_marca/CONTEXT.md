@@ -29,7 +29,7 @@ Parada de Pablo, solo si la marca es nueva: lee `marcas/<dueño>/marca.json` y a
 
 ## Medido
 
-- 2026-09-30, `servicios-digitales-pbt` (medido en A07, cuando la marca vivía dentro del estilo): la web usa Archivo Narrow 700 (títulos) y Hanken Grotesk 400/700 (texto) de Google Fonts, naranja #F26522 como énfasis y botón, texto #1A1C1C y #594138, fondo #F9F9F9, secciones #111111, bordes #E1BFB3. Logos `logo-pbt.png` y `logo-pbt-white.png` (864 × 258). La web no tiene rojo: el negativo #D7263D lo eligió Claude.
+- 2026-09-30, `servicios-digitales-pbt` (medido en A07, cuando la marca vivía dentro del estilo): la web usa Archivo Narrow 700 (títulos) y Hanken Grotesk 400/700 (texto) de Google Fonts, naranja #F26522 como énfasis y botón, texto #1A1C1C y #594138, fondo #F9F9F9, secciones #111111, bordes #E1BFB3. Logos `logo-pbt.png` y `logo-pbt-white.png` (864 × 258). La web no tiene rojo: el negativo #D7263D se eligió por delegación de Pablo (A-008).
 - 2026-09-30: WebFetch no sirve para sacar colores ni fuentes (devuelve el texto de la página, no el CSS).
 - 2026-10-01: `Invoke-WebRequest` del HTML dio las dos familias y la configuración de Tailwind con los colores con nombre; la captura con el Chrome de Remotion (1280 × 2400) salió bien en ~8 s. Sin la carpeta de destino el Chrome no guarda la captura ("Failed to write file") y no da error de salida.
 - 2026-10-01: `Invoke-WebRequest -OutFile` falla sin la carpeta `fuentes`; fuentes Archivo Narrow (wght 400-700) y Hanken Grotesk (100-900) bajadas de google/fonts.

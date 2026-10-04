@@ -5,6 +5,7 @@ Un solo trabajo: dejar una copia de trabajo del video de referencia en `referenc
 ## Entradas
 
 - Del pedido de Pablo: la referencia (URL o ruta de un archivo local) y, si los dice, nombre del estilo, dueño y su marca (URL o archivos). Lo que no diga: valores por defecto (modo de ejecución de CLAUDE.md, A-020).
+- Si la referencia lleva música de fondo: sí o no, dicho por Pablo en el pedido o en la parada de inicio de `CONTEXT.md` (A-030). Es lo único de esta etapa que no tiene valor por defecto.
 - Referencia: `_sistema/herramientas/CONTEXT.md` (yt-dlp y FFmpeg).
 - No cargar: nada más. Esta etapa no mira el contenido del video.
 
@@ -23,12 +24,12 @@ Todo desde la raíz del ICM, en PowerShell. `$Y` = `_sistema\herramientas\.venv\
    Referencia en archivo local: `New-Item -ItemType Directory -Force referencias\<id>` y `Copy-Item <ruta> referencias\<id>\reference.<ext>`; si no es H.264 + AAC, se convierte: `ffmpeg -i referencias\<id>\reference.<ext> -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k referencias\<id>\reference.mp4`.
 4. Validar: `ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,sample_rate,channels -of compact=p=0 referencias\<id>\reference.mp4`. Tiene que ser H.264 + AAC y la duración tiene que quedar a menos de 1 s de la informada (archivo local: de la del archivo original); si no, se bajó otra cosa: repetir.
 5. Hash: `(Get-FileHash referencias\<id>\reference.mp4 -Algorithm SHA256).Hash`.
-6. Escribir `referencias/<id>/ingesta.json` (formato abajo).
+6. Escribir `referencias/<id>/ingesta.json` (formato abajo), con `musica_declarada` = `si` o `no` (lo que dijo Pablo). Si la referencia ya estaba (paso 1) y su `ingesta.json` no trae ese campo, se agrega ahora con lo que dijo Pablo; no se baja nada de nuevo.
 
 ## Salidas
 
 - `referencias/<id>/reference.mp4` (H.264 + AAC; no va a git).
-- `referencias/<id>/ingesta.json`: `id`, `origen` {`tipo` url|archivo, `url` o `ruta`, `titulo`, `canal`, `fecha_publicacion`, `vistas_al_ingresar`, `duracion_informada_s`}, `fecha_ingesta`, `archivo`, `formato_descargado`, `tamano_bytes`, `sha256`, `duracion_medida_s`, `video` {`codec`, `ancho`, `alto`, `fps`}, `audio` {`codec`, `sample_rate`, `canales`}, `validacion`. Ejemplo: `referencias/alex-hormozi-21flGkcZO3A/ingesta.json`.
+- `referencias/<id>/ingesta.json`: `id`, `origen` {`tipo` url|archivo, `url` o `ruta`, `titulo`, `canal`, `fecha_publicacion`, `vistas_al_ingresar`, `duracion_informada_s`}, `fecha_ingesta`, `archivo`, `formato_descargado`, `tamano_bytes`, `sha256`, `duracion_medida_s`, `video` {`codec`, `ancho`, `alto`, `fps`}, `audio` {`codec`, `sample_rate`, `canales`}, `validacion`, `musica_declarada` (`si` | `no`: lo que dijo Pablo; lo lee A05). Ejemplo: `referencias/alex-hormozi-21flGkcZO3A/ingesta.json`.
 - `estilos/edicion/<slug>/estilo.md`.
 - Sigue A02.
 

@@ -1,5 +1,5 @@
 # ICM Video Editor
 
-Las instrucciones de este workspace están en `CLAUDE.md` y valen para cualquier agente, no solo para Claude. Léelo primero: dice dónde estás, qué rutas hay y qué archivo abrir para cada pedido.
+Las instrucciones de este workspace valen para cualquier agente de IA y están en dos archivos. Léelos en este orden antes de responder: `CLAUDE.md` (dónde estás y las reglas que valen siempre) y `CONTEXT.md` (qué ruta seguir para cada pedido y dónde está cada cosa).
 
-Si te piden iniciar o ejecutar el ICM, el que lo ejecuta eres tú, con tus herramientas: no abras otro agente ni otro programa (`CLAUDE.md`, "Si te piden iniciar, ejecutar o comenzar el ICM").
+Si te piden iniciar o ejecutar el ICM, el que lo ejecuta eres tú, con tus herramientas: no abras otro agente ni otro programa (`CONTEXT.md`, "Inicio").

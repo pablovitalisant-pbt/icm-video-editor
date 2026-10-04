@@ -6,7 +6,7 @@ Cada componente recibe `estilo` (el contenido de `estilos/edicion/<slug>/style-s
 
 Los tiempos (`*_s`) son segundos desde el inicio de la composición donde se usa el componente; antes de su tiempo de entrada no se ve nada. Por ahora solo hay formato `reel` (A-013; el largo se agrega cuando haya perfil).
 
-Para mirar uno: `npx remotion still <Demo> out/x.png --frame=N --props=props/<demo>.json --public-dir ../../marcas/servicios-digitales-pbt` desde `_sistema/remotion` (las fuentes, el logo y la foto son archivos del estilo). Las fuentes las carga cada composición una vez con `usarFuentes(estilo)` (cada archivo con su `tipografias.<rol>.rango_peso`; si falta, el render falla nombrando la tipografía); los componentes usan `estilo.tipografias.<rol>.familia` (S-017, S-023). Para agregar uno: slice PBT-IA (contrato en `_construccion/slices/`), con demo y tests, y su entrada aquí en cuanto queda verde (A-007).
+Para mirar uno: `npx remotion still <Demo> out/x.png --frame=N --props=props/<demo>.json --public-dir ../../marcas/servicios-digitales-pbt` desde `_sistema/remotion` (las fuentes, el logo y la foto son archivos del estilo). Las fuentes las carga cada composición una vez con `usarFuentes(estilo)` (cada archivo con su `tipografias.<rol>.rango_peso`; si falta, el render falla nombrando la tipografía); los componentes usan `estilo.tipografias.<rol>.familia` (S-017, S-023). Dentro de un pedido de edición no se agrega ninguno (A-020).
 
 ## Tratamientos, pesos y tests (S-040, S-044)
 

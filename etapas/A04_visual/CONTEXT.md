@@ -1,6 +1,6 @@
 # A04_visual — la gramática visual de la referencia
 
-Un solo trabajo: convertir lo que se ve en la referencia en datos: cada cambio de imagen clasificado, cómo entra cada tipo de elemento cuadro a cuadro, cámara, composición, colores por rol y sincronía con las palabras (v2 §6 pasos 5-16; ejemplo 1 y 3 de `_construccion/fuentes/`). No se decide nada del estilo nuevo: eso es A07.
+Un solo trabajo: convertir lo que se ve en la referencia en datos: cada cambio de imagen clasificado, cómo entra cada tipo de elemento cuadro a cuadro, cámara, composición, colores por rol y sincronía con las palabras (v2 §6 pasos 5-16). No se decide nada del estilo nuevo: eso es A07.
 
 ## Entradas
 
@@ -10,7 +10,7 @@ Un solo trabajo: convertir lo que se ve en la referencia en datos: cada cambio d
 
 ## Proceso
 
-Todo desde la raíz del ICM, en PowerShell. `R` = `referencias\<id>` (marcador: en cada comando va la ruta real). Las imágenes se miran de a una; nunca volcar datos por cuadro a la salida (RELEVO §5). Antes del paso 1: `New-Item -ItemType Directory -Force R\analisis\_exploracion, R\analisis\secuencias` (FFmpeg no crea carpetas; medido el 2026-10-01).
+Todo desde la raíz del ICM, en PowerShell. `R` = `referencias\<id>` (marcador: en cada comando va la ruta real). Las imágenes se miran de a una; nunca volcar datos por cuadro a la salida. Antes del paso 1: `New-Item -ItemType Directory -Force R\analisis\_exploracion, R\analisis\secuencias` (FFmpeg no crea carpetas; medido el 2026-10-01).
 
 1. Vista general: `ffmpeg -v error -y -i R\reference.mp4 -vf "fps=1/10,scale=240:-1,tile=8x8:padding=4:margin=4" -frames:v 1 R\analisis\_exploracion\vista_cada10s.png` (si dura más de 10 min: `fps=1/N` con N = duración/64). Mirarla: qué tipos de imagen existen (cámara, gráficos, capturas, b-roll, textos).
 2. Eventos (10 min de video ≈ 45 s; si puede pasar del tiempo máximo de una llamada, en segundo plano con `_sistema\herramientas\fondo.ps1`): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\eventos.py R\reference.mp4 R\analisis\eventos --transcript R\analisis\reference-transcript.json`.
@@ -39,4 +39,4 @@ Sin parada de Pablo (A-008). Chequeo: todos los eventos y todos los suaves tiene
 - 2026-09-30, costo: 3 hojas de eventos + 5 secuencias + 3 hojas de chequeo + 1 vista general = 12 imágenes para 10 min de video.
 - 2026-09-30: en `drawtext`, `-copyts` antes de `-ss` hace que `%{pts\:flt}` muestre el segundo real del video. Para armar una hoja desde cuadros sueltos con `-i f%02d.jpg`, la numeración tiene que empezar en `f01` sin huecos.
 - 2026-10-01, prueba de punta a punta (auditoría), 90 s: la vista general (paso 1) falló sin la carpeta `_exploracion` (FFmpeg: "Could not open file"); creada la carpeta, bien. eventos.py 11 s (23 eventos), suaves.py 3 s (7 candidatos); el modelo armar_visual.py copiado a `_exploracion` y corrido desde ahí, bien.
-- 2026-10-01, prueba de punta a punta (claude-deep solo, `ali-abdaal-gtRqbbiWU30`, 636 s): FFmpeg imprime `Fontconfig error: Cannot load default config file` con `drawtext`, pero el segundo se dibuja igual en las secuencias: no afecta.
+- 2026-10-01, prueba de punta a punta (un agente solo, `ali-abdaal-gtRqbbiWU30`, 636 s): FFmpeg imprime `Fontconfig error: Cannot load default config file` con `drawtext`, pero el segundo se dibuja igual en las secuencias: no afecta.

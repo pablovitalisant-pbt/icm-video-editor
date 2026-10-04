@@ -6,7 +6,7 @@ Qué componente usa cada función editorial de este estilo, cuándo sí y cuánd
 
 - Entrada: ~0,1 s antes del inicio de la primera palabra de la idea que muestra (tiempos de palabra de la transcripción del raw). Los ítems que se nombran uno por uno entran cada uno con su palabra.
 - Salida: los gráficos a pantalla completa y los paneles salen con corte seco a la imagen siguiente; los textos encima de la persona (frase clave, contador, rótulo, tarjeta) se apagan en 2 cuadros con desenfoque. Después de un gráfico, captura o b-roll siempre se vuelve a la persona.
-- Tratamiento "tarjetas" (`tratamiento_graficos`; opción B del lienzo de Claude Design "Gráficos PBT — propuestas", elegida por Pablo en B11 el 2026-10-01, porque la letra delgada y el naranja sobre el video no se leían): ningún texto va en color de acento sobre el video ni en letra delgada. Todo texto encima de la persona va en una píldora (`fondo_oscuro`, letra blanca: el contexto) o en una tarjeta sólida (`fondo_claro`, letra `texto_sobre_claro`, borde y sombra dura `fondo_oscuro`, giro leve). El énfasis es el FONDO de la tarjeta que lleva la idea (`acento_principal` con letra `texto_sobre_acento`): una sola por pantalla. Lo descartado (el ANTES) va apagado (`tono` "apagado": gris, borde punteado, sin sombra).
+- Tratamiento "tarjetas" (`tratamiento_graficos`; opción B del lienzo de propuestas "Gráficos PBT — propuestas", elegida por Pablo en B11 el 2026-10-01, porque la letra delgada y el naranja sobre el video no se leían): ningún texto va en color de acento sobre el video ni en letra delgada. Todo texto encima de la persona va en una píldora (`fondo_oscuro`, letra blanca: el contexto) o en una tarjeta sólida (`fondo_claro`, letra `texto_sobre_claro`, borde y sombra dura `fondo_oscuro`, giro leve). El énfasis es el FONDO de la tarjeta que lleva la idea (`acento_principal` con letra `texto_sobre_acento`): una sola por pantalla. Lo descartado (el ANTES) va apagado (`tono` "apagado": gris, borde punteado, sin sombra).
 - Paneles y lienzos sobre fondo claro (`panel.fondo` = `fondo_claro`; `Lienzo` con `fondo` "claro"); sus títulos (`MaquinaEscribir`) en `texto_sobre_claro`.
 - Nada fuera de la zona segura del formato (perfil `_sistema/formatos/reel.md`).
 - Legibilidad (v2 §40): ningún texto dura menos de lo que toma leerlo; lo mide el QA del bloque B. Si no alcanza, se simplifica el texto antes que alargar el plano.
@@ -44,9 +44,9 @@ Qué componente usa cada función editorial de este estilo, cuándo sí y cuánd
 
 ## Lo que el estilo usa y todavía no tiene componente
 
-Se construye con un slice cuando el primer video lo necesite (v2 §43: se reutiliza lo que hay antes de crear algo nuevo):
+No está construido (v2 §43: se reutiliza lo que hay antes de crear algo nuevo):
 
 - Documento en perspectiva (3D) que la cámara recorre, para mostrar un recurso completo [321-348 s del referente].
 - Persona recortada delante de un muro de capturas (quitar el fondo) [33-38,6 s].
-- `Contador` y `TarjetaTitulo` todavía no tienen el tratamiento "tarjetas": se dibujan como antes (letra sobre el video). La primera vez que un video los use con este estilo, slice para pasarlos a tarjetas (como S-041 a S-043) antes de renderizar.
+- `Contador` y `TarjetaTitulo` todavía no tienen el tratamiento "tarjetas": se dibujan como antes (letra sobre el video). Pasarlos a tarjetas (como S-041 a S-043) no está hecho.
 - Íconos: hay 8 propios de trazo en `_sistema/remotion/src/componentes/graficos/iconos.tsx` (S-042); si un video necesita otro, se agrega ahí (dibujo propio, 24 × 24).

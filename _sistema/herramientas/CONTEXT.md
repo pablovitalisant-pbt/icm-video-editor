@@ -1,6 +1,6 @@
 # _sistema/herramientas — herramientas del ICM (S00)
 
-Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etapa agrega aquí lo que necesita, con su versión y su prueba.
+Todo vive dentro de la carpeta del ICM (A-009). En la columna Versión, `S-NNN` identifica el cambio que dejó una herramienta propia como está; no es un archivo.
 
 ## Qué hay y dónde
 
@@ -44,7 +44,7 @@ Todo vive dentro de la carpeta del ICM (A-009). Se instala por partes: cada etap
 | Remotion (+ @remotion/cli, @remotion/fonts; React 19.2.3, TypeScript 5.9.3) | 4.0.531 | composición y render de los videos (A08, B08-B13) | proyecto en `_sistema/remotion/`; desde ahí: `npx remotion render <Composicion> out/<archivo>.mp4 --props=<props.json>` o `npx remotion still <Composicion> out/<archivo>.png --frame=<n> --props=<props.json>` |
 | YuNet (modelo de detección de caras para `cv2.FaceDetectorYN`) | `face_detection_yunet_2026may.onnx` | encuadre de la persona en el raw (B03) | `_sistema\herramientas\modelos\face_detection_yunet_2026may.onnx` (no va a git; se baja con el comando de "Instalar desde cero") |
 | Demucs | 4.1.0 | separar la voz del resto (música, efectos) (A05, B11) | `_sistema\herramientas\.venv\Scripts\demucs.exe --two-stems=vocals -n htdemucs -o <carpeta> <audio.wav>` |
-| Python del sistema | 3.14.5 | solo `_construccion/verificar.py` (biblioteca estándar) | `python` |
+| Python del sistema | 3.14.5 | ninguna etapa lo usa: las herramientas corren con el Python del entorno (primera fila) | `python` |
 
 ## tecnico.py (S-002)
 
@@ -181,7 +181,7 @@ Biblioteca estándar. Lee todos los `estilo/*.css` del proyecto (lo que existe: 
 
 ## fondo.ps1 (S-045)
 
-Para todo comando que pueda pasar del tiempo máximo de una llamada a la consola (10 min en Claude Code, 2 min si no se le pide más; ~60 s en el puente de PowerShell de Cowork). Lo lanza desprendido de la consola (sigue aunque la llamada termine), con toda su salida (stdout y stderr) a un log, y vuelve enseguida. Se llama desde la carpeta donde tiene que correr el comando (la raíz del ICM, salvo que la etapa diga otra):
+Para todo comando que pueda pasar del tiempo máximo de una llamada a la consola (cada agente tiene el suyo: entre ~1 y 10 min). Lo lanza desprendido de la consola (sigue aunque la llamada termine), con toda su salida (stdout y stderr) a un log, y vuelve enseguida. Se llama desde la carpeta donde tiene que correr el comando (la raíz del ICM, salvo que la etapa diga otra):
 
 ```
 pwsh -NoProfile -File _sistema\herramientas\fondo.ps1 -Log <ruta.log> -Comando '<el comando de la etapa, tal cual>'
@@ -190,7 +190,7 @@ pwsh -NoProfile -File _sistema\herramientas\fondo.ps1 -Log <ruta.log> -Esperar 1
 
 - `-Comando` entre comillas simples; las comillas dobles de adentro (rutas con espacios) quedan como están; una comilla simple de adentro se escribe doble (`''`); si el programa va entre comillas, el comando empieza con `&`. Dentro de `-Comando` no sirven las variables de la consola (`$Y`, `$R`, `$raw`): el proceso desprendido no las conoce, van las rutas escritas. Varios comandos seguidos: separados con `;` (el `FIN` trae el código del último).
 - Lanzar imprime `EN MARCHA pid <pid> log <ruta>`. El log empieza con `INICIO <fecha> <comando>` (lanzar lo reescribe: un `FIN` viejo no se confunde) y termina con `FIN <código> <segundos> s`.
-- `-Esperar <s>` mira el log hasta `<s>` segundos, imprime sus últimas 5 líneas y sale con 0 (`FIN 0`), 1 (terminó con error: leer el log), 2 (`SIGUE`: volver a llamar) o 3 (`NO HAY LOG`: no se lanzó). `-Esperar 100` cabe en el tiempo por defecto de una llamada de Claude Code; desde el puente de Cowork, `-Esperar 50`.
+- `-Esperar <s>` mira el log hasta `<s>` segundos, imprime sus últimas 5 líneas y sale con 0 (`FIN 0`), 1 (terminó con error: leer el log), 2 (`SIGUE`: volver a llamar) o 3 (`NO HAY LOG`: no se lanzó). El número de `-Esperar` tiene que caber en el tiempo máximo de una llamada de la consola del agente: 100 si ese máximo es de 2 min o más; 50 si es de ~1 min.
 - La salida de Python, FFmpeg y Node queda en UTF-8 en el log (tildes y ñ bien).
 
 ## eventos.py (S-003, S-004)
@@ -265,4 +265,4 @@ Python 3.13 y no 3.14: WhisperX 3.8.6 no soporta 3.14 (medido en icm-remedios-ca
 - 2026-09-30 (S-027/S-028): con el raw del piloto, `cortes.py` (8 tramos) al instante y `montar.py` de 60 s de reel en 64 s.
 - 2026-09-30 (S-030): `master_voz.py` sobre 59,5 s de corte: 4,4 s.
 - 2026-10-01 (S-035): `mezclar.py` con 59,5 s de voz y 6 efectos: al instante; mezcla −16,7 LUFS / −2,6 dBTP.
-- 2026-10-01 (S-045, prueba de punta a punta): `_sistema\herramientas\fondo.ps1` corrió WhisperX del raw entero (548 s), `montar.py` (64 s), la transcripción del corte (33 s) y el render de Montaje (149 s, con `Set-Location _sistema\remotion; npx ...` dentro de `-Comando`); claude-deep lo usó solo leyendo esta sección (lanzar + `-Esperar 100`, 72 s en total). Con `Invoke-Expression` el stderr de los programas se perdía; arreglado en la segunda vuelta del slice.
+- 2026-10-01 (S-045, prueba de punta a punta): `_sistema\herramientas\fondo.ps1` corrió WhisperX del raw entero (548 s), `montar.py` (64 s), la transcripción del corte (33 s) y el render de Montaje (149 s, con `Set-Location _sistema\remotion; npx ...` dentro de `-Comando`); un agente lo usó solo leyendo esta sección (lanzar + `-Esperar 100`, 72 s en total). Con `Invoke-Expression` el stderr de los programas se perdía; arreglado después.

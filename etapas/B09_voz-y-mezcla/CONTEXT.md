@@ -11,7 +11,7 @@ Un solo trabajo: dejar la voz del corte en el objetivo del estilo y armar la pis
 
 1. Voz: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\master_voz.py videos\<id>\montaje\corte.mp4 videos\<id>\montaje\corte-voz.mp4 --lufs <audio.voz.lufs> --lra <audio.voz.lra_max> --lra_min <audio.voz.lra_min> --tp <audio.voz.tp_max>`. Tiene que decir que cumple; si no, mirar `corte-voz.mp4.json`.
 2. Mezcla: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py videos\<id>\montaje\corte-voz.mp4 videos\<id>\plan\efectos.json estilos\edicion\<edicion>\sonidos estilos\edicion\<edicion>\style-system.json videos\<id>\montaje\mezcla.wav`.
-3. Música: si el estilo no la lleva (`audio.musica` en `null` en `style-system.json`; EDITING_STYLE §10), no hay paso. Un estilo con música necesita su paso aquí (slice nuevo).
+3. Música: si el estilo no la lleva (`audio.musica` en `null` en `style-system.json`; EDITING_STYLE §10), no hay paso. Si el estilo la lleva: todavía no hay herramienta que la mezcle (A-030; está por construirse). Dentro de un pedido de edición no es un bloqueo: se sigue sin música y se anota en `ejecucion.md` y en el "Decidí yo" de la parada de B11, para que Pablo sepa que el video va sin la música que su estilo pide.
 
 ## Salidas
 

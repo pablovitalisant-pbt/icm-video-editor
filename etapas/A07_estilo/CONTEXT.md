@@ -28,7 +28,13 @@ El estilo de edición manda sobre el montaje: ritmo, cortes, jump cuts, zoom, tr
 
 ## Revisión
 
-Parada de Pablo: lee `EDITING_STYLE.md` y aprueba o corrige (el estilo va a mandar en el montaje de todos los videos que lo usen). Mensaje de parada con el formato de CLAUDE.md (modo de ejecución, A-020): en "Mirar", `EDITING_STYLE.md` (la tabla de la sección 20); en "Decidí yo", el nombre del estilo si salió por defecto.
+Sin parada de Pablo (A-027): el agente no se detiene a pedir la aprobación del estilo. Chequeo propio antes de seguir a A08:
+- están las 20 secciones;
+- cada regla es condicional ("cuando pasa X, se hace Y") y lleva su ejemplo del referente en segundos, o la marca "(ajustar en el primer render)";
+- ninguna regla copia el orden ni las proporciones narrativas del referente (A-015);
+- la sección 10 dice si el referente lleva música y con qué dato lo dice (`reference-audio.json` → `musica`, A05).
+
+El nombre del estilo, si salió por defecto, se anota en `estilos/edicion/<slug>/ejecucion.md`. Pablo ve el estilo en la parada de B05 del video que lo usa (ahí va en "Mirar" la tabla de la sección 20) y lo cambia cuando quiera con `etapas/U01_actualizar-edicion/CONTEXT.md`.
 
 ## Medido
 

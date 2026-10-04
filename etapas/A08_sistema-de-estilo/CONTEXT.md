@@ -1,12 +1,12 @@
 # A08_sistema-de-estilo — del EDITING_STYLE a valores de edición y kit de sonidos
 
-Un solo trabajo: volver ejecutable el estilo de edición aprobado en A07 (v2 §35, §43; A-022). Salen `estilos/edicion/<slug>/style-system.json` (los valores que leen `Montaje` y las herramientas de audio) y el kit de efectos de sonido del estilo.
+Un solo trabajo: volver ejecutable el estilo de edición escrito en A07 (v2 §35, §43; A-022). Salen `estilos/edicion/<slug>/style-system.json` (los valores que leen `Montaje` y las herramientas de audio) y el kit de efectos de sonido del estilo.
 
 Los gráficos no salen de aquí: los escribe B10b con el estilo de gráficos del video (A-023).
 
 ## Entradas
 
-- `estilos/edicion/<slug>/EDITING_STYLE.md` aprobado (A07).
+- `estilos/edicion/<slug>/EDITING_STYLE.md` (A07).
 - `marcas/<dueño>/marca.json` y `marcas/<dueño>/fuentes/` (M01).
 - Perfil de cada formato: `_sistema/formatos/<formato>.md`.
 - Modelo: `estilos/edicion/servicios-digitales-pbt/` (`style-system.json`, `estilo.md` sección Sonidos).
@@ -20,8 +20,9 @@ Los gráficos no salen de aquí: los escribe B10b con el estilo de gráficos del
    - `numeros` (separadores del público del dueño) y `audio` (`voz` con `lufs`, `lra_min`, `lra_max`, `tp_max` de EDITING_STYLE §11; `sfx.niveles_db` por tipo respecto de la voz, §9).
    - `tratamiento_graficos`: el del modelo (lo leen los componentes de gráficos de Remotion, que el editor ya no usa).
    - Ningún valor inventado: cada uno sale de EDITING_STYLE, `marca.json` o el perfil; los que son iniciales se marcan "ajustar al ver/oír el primer render".
-2. Kit de efectos del estilo: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py estilos\edicion\<slug>\sonidos --semilla 7` (los tipos son los de EDITING_STYLE §9; si el estilo usa uno que el kit no tiene: dentro de un pedido de edición se usa el más cercano y se anota en `ejecucion.md`; construyendo el ICM, slice para agregarlo). Anotar el comando en `estilo.md` (los WAV no van a git).
+2. Kit de efectos del estilo: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py estilos\edicion\<slug>\sonidos --semilla 7` (los tipos son los de EDITING_STYLE §9; si el estilo usa uno que el kit no tiene: se usa el más cercano y se anota en `ejecucion.md`). Anotar el comando en `estilo.md` (los WAV no van a git).
 3. Crear `estilos/edicion/<slug>/CAMBIOS.md` con el encabezado `# CAMBIOS — <nombre del estilo>` y la línea `Un renglón por cambio: fecha · qué pidió Pablo · qué se cambió · por qué.`
+4. Con el chequeo de "Revisión" en verde, escribir en el frontmatter de `estilos/edicion/<slug>/estilo.md`: `aprobado: <AAAA-MM-DD> (chequeo de A08, sin parada: A-027)`. Esa fecha es la que hace elegible al estilo (tabla de valores por defecto de CLAUDE.md).
 
 ## Salidas
 
@@ -30,14 +31,14 @@ Los gráficos no salen de aquí: los escribe B10b con el estilo de gráficos del
 
 ## Revisión
 
-Sin parada de Pablo: el estilo ya lo aprobó en A07. Chequeo propio: cada valor de `style-system.json` se puede rastrear a EDITING_STYLE, `marca.json` o el perfil, y el JSON tiene las mismas claves que el modelo en el primer nivel, en `formatos.<formato>` y en `animacion`. `Montaje` recién lo valida al renderizar el primer video (B10).
+Sin parada de Pablo (A-027). Chequeo propio, antes del paso 4: cada valor de `style-system.json` se puede rastrear a EDITING_STYLE, `marca.json` o el perfil, y el JSON tiene las mismas claves que el modelo en el primer nivel, en `formatos.<formato>` y en `animacion`. `Montaje` recién lo valida al renderizar el primer video (B10). Si el pedido era solo crear el estilo: mensaje `FIN` (formato de CLAUDE.md) con las rutas de `EDITING_STYLE.md` y `style-system.json`. Si era editar un video, se sigue con B01 sin parar.
 
 ## Medido
 
-- 2026-10-01, `servicios-digitales-pbt`: 13 componentes genéricos construidos y verificados en 14 slices (S-010 a S-018, S-022, S-023, S-026; catálogo en `_sistema/remotion/COMPONENTES.md`); fuentes Archivo Narrow (wght 400-700) y Hanken Grotesk (100-900) de google/fonts; kit de 7 efectos generado; catálogo de 8 demos (36,5 s) renderizado en ~3 min. Comparado con las secuencias de A04: misma jerarquía de la frase clave (línea chica + línea fuerte que entra palabra por palabra en su lugar), contador que cuenta, gráficos que se arman por partes, un solo color de énfasis; diferencias buscadas (A07 §20): colores y letras de la marca, frase clave en la banda del reel.
+- 2026-10-01, `servicios-digitales-pbt`: 13 componentes genéricos construidos y verificados (S-010 a S-018, S-022, S-023, S-026; catálogo en `_sistema/remotion/COMPONENTES.md`); fuentes Archivo Narrow (wght 400-700) y Hanken Grotesk (100-900) de google/fonts; kit de 7 efectos generado; catálogo de 8 demos (36,5 s) renderizado en ~3 min. Comparado con las secuencias de A04: misma jerarquía de la frase clave (línea chica + línea fuerte que entra palabra por palabra en su lugar), contador que cuenta, gráficos que se arman por partes, un solo color de énfasis; diferencias buscadas (A07 §20): colores y letras de la marca, frase clave en la banda del reel.
 - 2026-10-01: los componentes que miden texto (frase clave, contador, rótulo, tarjeta) tienen que medir con la fuente ya cargada: `usarFuentes` retiene un render más (S-017).
 - 2026-10-01: en Chromium `filter: blur(N px)` usa desviación estándar N: el borde de una capa borrosa se oscurece hasta ~2N px hacia adentro (S-023).
 - 2026-10-01, prueba de punta a punta (auditoría): `Invoke-WebRequest -OutFile` falla sin la carpeta `fuentes`; el `python` del sistema no tiene fontTools (`ModuleNotFoundError`), el del entorno sí (instancer de Archivo a `wdth=87.5` en 4 s); sfx_kit 1 s (7 sonidos por síntesis); sincronizar + 2 demos con `_sistema\herramientas\fondo.ps1` 56 s; concat y vuelta al estilo del piloto, bien (props sin cambios en git).
-- 2026-10-01, prueba de punta a punta (claude-deep solo, estilo `servicios-digitales-pbt-ali-abdaal`): la demo de persona falló porque el estilo nuevo no permite jump cut con escala distinta de 1 y la demo usa 1,2 ("Encuadre: escala 1.2 fuera del rango permitido"). Una demo que choca con un límite del estilo se deja fuera del catálogo y se anota; no es un error del estilo.
+- 2026-10-01, prueba de punta a punta (un agente solo, estilo `servicios-digitales-pbt-ali-abdaal`): la demo de persona falló porque el estilo nuevo no permite jump cut con escala distinta de 1 y la demo usa 1,2 ("Encuadre: escala 1.2 fuera del rango permitido"). Una demo que choca con un límite del estilo se deja fuera del catálogo y se anota; no es un error del estilo.
 - 2026-10-03 (A-022, A-023): esta etapa ya no baja fuentes (M01), no mapea componentes ni escribe `GRAPHICS_GUIDE.md` ni renderiza el catálogo de demos de Remotion: los gráficos son del estilo de gráficos (bloque G). Las líneas de arriba sobre componentes y catálogo quedan como historia de los dos primeros videos.
-- 2026-10-03, prueba de A07 + A08 con las etapas nuevas (claude-deep solo, estilo de prueba sobre la referencia ya analizada `referencias/ali-abdaal-gtRqbbiWU30`): 2,3 min, 32 turnos; `EDITING_STYLE.md` de 17 KB con las 20 secciones, `style-system.json` con las claves del modelo, kit de 7 efectos, `CAMBIOS.md` y `ejecucion.md`. `marca.json` de Pablo no trae `archivo` ni `rango_peso`: los midió con fontTools (Archivo Narrow 400-700, Hanken Grotesk 100-900). El estilo de prueba quedó en `_construccion/_para-borrar/prueba-a0708`.
+- 2026-10-03, prueba de A07 + A08 con las etapas nuevas (un agente solo, estilo de prueba sobre la referencia ya analizada `referencias/ali-abdaal-gtRqbbiWU30`): 2,3 min, 32 turnos; `EDITING_STYLE.md` de 17 KB con las 20 secciones, `style-system.json` con las claves del modelo, kit de 7 efectos, `CAMBIOS.md` y `ejecucion.md`. `marca.json` de Pablo no trae `archivo` ni `rango_peso`: los midió con fontTools (Archivo Narrow 400-700, Hanken Grotesk 100-900).

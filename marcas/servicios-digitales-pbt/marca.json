@@ -11,7 +11,7 @@
   "acento_secundario": {"hex": "#E1BFB3", "en_la_web": "bordes y marcos (beige rosado)", "reemplaza_en_referencia": "#6604EF morado (círculos, íconos, mapas)"},
   "linea": {"hex": "#8D7166", "en_la_web": "bordes finos"},
   "positivo": {"hex": "#25D366", "en_la_web": "botón de WhatsApp", "reemplaza_en_referencia": "verde (flecha arriba)"},
-  "negativo": {"hex": "#D7263D", "en_la_web": "no existe en la web: elegido por Claude para la X y la flecha abajo (A-008)", "reemplaza_en_referencia": "rojo (X, flecha abajo)"}
+  "negativo": {"hex": "#D7263D", "en_la_web": "no existe en la web: elegido por delegación de Pablo para la X y la flecha abajo (A-008)", "reemplaza_en_referencia": "rojo (X, flecha abajo)"}
  },
  "tipografias": {
   "titulos": {"familia": "Archivo Narrow", "pesos": [600, 700], "origen": "Google Fonts (la web la usa en h1/h2, 700)", "uso_en_video": "línea grande de la frase clave, contadores, títulos de gráficos: 700, MAYÚSCULAS"},
