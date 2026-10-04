@@ -4,6 +4,7 @@ script en una carpeta temporal con espacio, tilde y ñ y se miden los WAV que pr
 se usa audio real de Pablo.
 """
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -294,6 +295,121 @@ class TestFuentesDeArchivo(unittest.TestCase):
         for nombre in NOMBRES:
             self.assertEqual(primera[nombre], (carpeta / f"{nombre}.wav").read_bytes(), nombre)
         self.assertEqual(kit1, (carpeta / "kit.json").read_bytes(), "kit.json")
+
+
+# S-069: firma de los 7 sintetizados con semilla 7 medida antes del cambio (los WAV del
+# kit viejo): el catálogo global no puede tocar la síntesis.
+HASHES_SEMILLA_7 = {
+    "golpe_grave": "a0916e65c9387f4192f91b4e595bda85cbb679e17e7628c08aa0c3757a6ed012",
+    "drop": "365287f39162198784427dcb3f6a522c653623941053945067fbaae2542549e8",
+    "ping": "bdcbdb98516b075cefd1bfaed82d5297fd40ed6475ab6558b9ff5860d6341cdc",
+    "click": "a9a551fb854153c7bb8fcfd75af3ff93947e06189b1c1a66bff9d0e073bcf228",
+    "tics": "9556eb4a330168f97823d812fc4ae83c303ac18777e958bc9589df02d4374527",
+    "whoosh": "c78776dc2867b80b86b5ed4ed7980d311303215820b602b63f4e6df3a4e097d8",
+    "cierre": "7fe99dfb66912d86b1d73c4784765ccfa4d270294f4ebaff26a905b1dfccaede",
+}
+
+
+class TestKitGlobal(unittest.TestCase):
+    """S-069: cualquier nombre de `fuentes.json` es un sonido más del kit y el catálogo
+    (`kit.json`) lleva `mas_fuerte_en_s` y `nivel_db` (también en los 7 sintetizados)."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp(prefix="global ~ ñ "))
+
+    def kit(self, entradas, originales=None, nombre="kit de ñ"):
+        carpeta = self.dir / nombre
+        (carpeta / "originales").mkdir(parents=True, exist_ok=True)
+        if originales:
+            originales(carpeta)
+        (carpeta / "fuentes.json").write_text(
+            json.dumps(entradas, ensure_ascii=False), encoding="utf-8")
+        return carpeta
+
+    def test_g1_sintetizados_iguales_a_antes(self):
+        """Los 7 con semilla 7 salen byte a byte iguales que antes del cambio."""
+        carpeta = self.dir / "kit base"
+        r = corre(carpeta)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for nombre, firma in HASHES_SEMILLA_7.items():
+            with self.subTest(nombre):
+                ruta = carpeta / f"{nombre}.wav"
+                self.assertEqual(hashlib.sha256(ruta.read_bytes()).hexdigest(), firma, nombre)
+
+    def test_g2_nombre_nuevo_y_catalogo(self):
+        """Un nombre nuevo genera su WAV (mono, 48 kHz, 24 bits, pico −3 dBFS) y su entrada
+        en kit.json con `mas_fuerte_en_s` y `nivel_db`; los 7 también llevan los dos campos."""
+        carpeta = self.kit(
+            {"pop": {"archivo": "originales/pop.wav", "descripcion": "Pop de archivo",
+                     "fuente": FUENTE, "nivel_db": -11.5}},
+            lambda c: ffmpeg_crea(c / "originales" / "pop.wav",
+                                  "sine=frequency=900:duration=0.4:sample_rate=44100"))
+        r = corre(carpeta)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("8 sonidos", r.stdout)
+        self.assertIn("1 de archivo", r.stdout)
+
+        x, info = onda(carpeta, "pop")
+        self.assertEqual(info.samplerate, SR)
+        self.assertEqual(info.channels, 1)
+        self.assertEqual(info.subtype, "PCM_24")
+        self.assertAlmostEqual(dbfs(np.abs(x).max()), -3.0, delta=0.1)
+        self.assertAlmostEqual(info.duration, 0.4, delta=0.03)
+
+        kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(kit["archivos"]), 8)
+        e = kit["archivos"]["pop"]
+        self.assertEqual(e["nivel_db"], -11.5)
+        self.assertAlmostEqual(e["mas_fuerte_en_s"], round(e["mas_fuerte_en_s"], 2))
+        self.assertGreaterEqual(e["mas_fuerte_en_s"], 0.0)
+        self.assertLessEqual(e["mas_fuerte_en_s"], info.duration)
+        for nombre in NOMBRES:
+            with self.subTest(nombre):
+                s = kit["archivos"][nombre]
+                self.assertAlmostEqual(s["mas_fuerte_en_s"], round(s["mas_fuerte_en_s"], 2))
+                self.assertEqual(s["nivel_db"], -14.0)
+
+    def test_g3_desde_s_max_s_y_sin_quitar_silencio(self):
+        """`desde_s`, `max_s` y `quitar_silencio: false` cambian la duración como se espera."""
+        def fuente(c):
+            # 0,5 s de silencio delante + 1,5 s de tono = 2,0 s de fuente (adelay alarga).
+            ffmpeg_crea(c / "originales" / "tono.wav",
+                        "sine=frequency=600:duration=1.5:sample_rate=48000", silencio_s=0.5)
+        casos = [("completo", {}, 1.5), ("desde_s", {"desde_s": 0.25}, 1.25),
+                 ("max_s", {"max_s": 0.5}, 0.5), ("crudo", {"quitar_silencio": False}, 2.0)]
+        for nombre, extra, esperado in casos:
+            with self.subTest(nombre):
+                carpeta = self.kit({"ping": {"archivo": "originales/tono.wav",
+                                             "fuente": FUENTE, **extra}},
+                                   fuente, nombre="kit " + nombre)
+                self.assertEqual(corre(carpeta).returncode, 0)
+                _, info = onda(carpeta, "ping")
+                self.assertAlmostEqual(info.duration, esperado, delta=0.005,
+                                       msg=f"{nombre}: {info.duration:.4f} s")
+
+    def test_g4_errores_dejan_la_carpeta_igual(self):
+        """Nombre inválido, archivo que falta y archivo corrupto: código 1, nada escrito."""
+        casos = [
+            ("nombre inválido", {"Mi Sonido": {"archivo": "originales/x.wav", "fuente": FUENTE}},
+             lambda c: ffmpeg_crea(c / "originales" / "x.wav",
+                                   "sine=frequency=500:duration=0.3:sample_rate=48000"),
+             "Mi Sonido"),
+            ("archivo que falta", {"pop": {"archivo": "originales/no-esta.wav",
+                                           "fuente": FUENTE}}, None, "no-esta.wav"),
+            ("archivo corrupto", {"pop": {"archivo": "originales/roto.mp3",
+                                          "fuente": FUENTE}},
+             lambda c: (c / "originales" / "roto.mp3").write_bytes(b"no es audio"), "roto.mp3"),
+        ]
+        for titulo, entradas, originales, aguja in casos:
+            with self.subTest(titulo):
+                carpeta = self.kit(entradas, originales, nombre="kit " + titulo)
+                (carpeta / "kit.json").write_text('{"previo": true}', encoding="utf-8")
+                antes = (carpeta / "kit.json").read_bytes()
+                r = corre(carpeta)
+                self.assertEqual(r.returncode, 1, titulo)
+                self.assertIn(aguja, r.stdout + r.stderr, titulo)
+                self.assertEqual((carpeta / "kit.json").read_bytes(), antes, "pisó kit.json")
+                self.assertEqual(list(carpeta.glob("*.wav")), [], "escribió WAV")
 
 
 if __name__ == "__main__":

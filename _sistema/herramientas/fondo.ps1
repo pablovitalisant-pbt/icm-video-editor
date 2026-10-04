@@ -71,9 +71,15 @@ Add-Content -LiteralPath $log -Value ("FIN $codigo $seg s") -Encoding utf8
     $exe = (Get-Process -Id $PID).Path
     $linea = '"{0}" -NoProfile -ExecutionPolicy Bypass -EncodedCommand {1}' -f $exe, $encoded
 
+    # ShowWindow = 0: el hijo no abre ventana de terminal (S-068). Sin esto, cada
+    # lanzamiento abre una ventana de Windows Terminal y una de pseudoconsola.
+    $arranque = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{
+        ShowWindow = [uint16]0
+    }
     $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
-        CommandLine      = $linea
-        CurrentDirectory = (Get-Location).Path
+        CommandLine               = $linea
+        CurrentDirectory          = (Get-Location).Path
+        ProcessStartupInformation = $arranque
     }
     if ($r.ReturnValue -ne 0) {
         Write-Output ("FALLO al lanzar: ReturnValue " + $r.ReturnValue)

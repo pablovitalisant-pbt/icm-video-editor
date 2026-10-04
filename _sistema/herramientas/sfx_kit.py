@@ -1,21 +1,26 @@
-"""sfx_kit.py (S-031, S-039) — genera el kit de efectos de sonido del estilo (B11, EDITING_STYLE §9).
+"""sfx_kit.py (S-031, S-039, S-069) — genera la biblioteca de efectos de sonido (B11,
+EDITING_STYLE §9). Es global: cualquier estilo puede usar los sonidos de cualquier otro.
 
 Los sonidos del referente no se pueden usar (son de otro): por defecto se sintetizan con
-numpy y soundfile, con semilla fija (son del estilo, sin licencias, y se regeneran
+numpy y soundfile, con semilla fija (son de la biblioteca, sin licencias, y se regeneran
 iguales). Si en la carpeta hay un `fuentes.json`, cada sonido que aparezca ahí se toma de
 un archivo real (MP3/WAV) en vez de sintetizarse, con su fuente y licencia anotadas en
 kit.json; los demás siguen sintetizados y salen byte a byte iguales que con la misma semilla.
+Desde S-069 el nombre puede ser cualquiera con el patrón `^[a-z][a-z0-9_]*$`: los que no son
+de los 7 son sonidos nuevos, tomados del archivo.
 
 Uso:
     python _sistema/herramientas/sfx_kit.py <carpeta_salida> [--semilla 7]
 
-Escribe 48 kHz, 24 bits, mono: golpe_grave, drop, ping, click, tics, whoosh y cierre,
-todos con el pico en -3 dBFS y sin corriente continua, más kit.json (tipo, duración,
-pico, banda y descripción de cada uno).
+Escribe 48 kHz, 24 bits, mono: los 7 de siempre (golpe_grave, drop, ping, click, tics,
+whoosh, cierre) y cada nombre extra de `fuentes.json`, todos con el pico en -3 dBFS y sin
+corriente continua, más kit.json (tipo, duración, pico, banda, `mas_fuerte_en_s`, `nivel_db`
+y descripción de cada uno).
 """
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -25,8 +30,10 @@ import soundfile as sf
 
 SR = 48000
 PICO = 10 ** (-3 / 20)                     # -3 dBFS
+NIVEL_DB = -14.0                           # nivel por defecto del catálogo, respecto de la voz
 
 NOMBRES = ("golpe_grave", "drop", "ping", "click", "tics", "whoosh", "cierre")
+PATRON = re.compile(r"^[a-z][a-z0-9_]*$")  # S-069: los nombres que acepta fuentes.json
 
 
 class ErrorSfx(Exception):
@@ -67,6 +74,16 @@ def _cierra(x, fundido=True):
     x = _fundido(x) if fundido else np.asarray(x, dtype=float)
     x = x - x.mean()
     return x / np.abs(x).max() * PICO
+
+
+def _mas_fuerte_en_s(x, ventana_s=0.05):
+    """Inicio, en segundos, de la ventana de 50 ms con más energía (RMS). Sirve para alinear
+    un sonido que crece. Redondeado a 2 decimales (S-069)."""
+    v = int(ventana_s * SR)
+    if len(x) <= v:
+        return 0.0
+    rms = [np.sqrt(np.mean(x[i:i + v] ** 2)) for i in range(0, len(x) - v + 1, v)]
+    return round(float(np.argmax(rms)) * ventana_s, 2)
 
 
 def _banda(x):
@@ -158,8 +175,10 @@ def _leer_fuentes(carpeta):
     if not isinstance(datos, dict):
         raise ErrorSfx(f"fuentes.json mal formado ({ruta}): se esperaba un objeto")
     for nombre, entrada in datos.items():
-        if nombre not in NOMBRES:
-            raise ErrorSfx(f"fuentes.json: '{nombre}' no es un sonido del kit")
+        # S-069: cualquier nombre con el patrón es un sonido más del kit (biblioteca global).
+        if not PATRON.match(nombre):
+            raise ErrorSfx(f"fuentes.json: '{nombre}' no es un nombre válido "
+                           f"(se esperaba {PATRON.pattern})")
         if not isinstance(entrada, dict) or not entrada.get("archivo"):
             raise ErrorSfx(f"fuentes.json: '{nombre}' sin 'archivo'")
     return datos
@@ -184,7 +203,12 @@ def _de_archivo(carpeta, entrada):
     pico = np.abs(x).max() if len(x) else 0.0
     if pico <= 0:
         raise ErrorSfx(f"el archivo es todo silencio (o está vacío): {ruta}")
-    x = x[np.argmax(np.abs(x) >= pico * 10 ** (-40 / 20)):]   # quita el silencio del principio
+    if entrada.get("quitar_silencio", True):
+        x = x[np.argmax(np.abs(x) >= pico * 10 ** (-40 / 20)):]  # silencio del principio
+    if entrada.get("desde_s"):
+        x = x[int(round(float(entrada["desde_s"]) * SR)):]
+    if not len(x):
+        raise ErrorSfx(f"el archivo queda vacío después de desde_s: {ruta}")
     x = x - x.mean()
     max_s = entrada.get("max_s")
     if max_s and len(x) > max_s * SR:
@@ -203,6 +227,9 @@ def generar(carpeta, semilla=7):
     rng = np.random.default_rng(semilla)
     piezas = [("golpe_grave", golpe_grave), ("drop", drop), ("ping", ping),
               ("click", click), ("tics", tics), ("whoosh", whoosh), ("cierre", cierre)]
+    sintetizados = [nombre for nombre, _ in piezas]
+    # S-069: los 7 sintetizados y, después, cualquier otro nombre de fuentes.json.
+    orden = sintetizados + [n for n in fuentes if n not in sintetizados]
     senales, meta = {}, {}
     # Primero todo en memoria: si algo falla, no se escribe nada.
     for nombre, sintetizar in piezas:
@@ -215,10 +242,15 @@ def generar(carpeta, semilla=7):
         else:
             x = _cierra(x, fundido=nombre not in ("click", "tics"))
         senales[nombre], meta[nombre] = x, (descripcion, fuente)
+    for nombre in orden[len(piezas):]:
+        entrada = fuentes[nombre]
+        senales[nombre] = _de_archivo(carpeta, entrada)
+        meta[nombre] = (entrada.get("descripcion", f"Sonido de archivo: {nombre}"),
+                        entrada.get("fuente"))
 
     carpeta.mkdir(parents=True, exist_ok=True)
     archivos = {}
-    for nombre, _ in piezas:
+    for nombre in orden:
         x = senales[nombre]
         descripcion, fuente = meta[nombre]
         sf.write(str(carpeta / f"{nombre}.wav"), x, SR, subtype="PCM_24")
@@ -227,6 +259,8 @@ def generar(carpeta, semilla=7):
             "duracion_s": round(len(x) / SR, 3),
             "pico_dbfs": round(float(20 * np.log10(np.abs(x).max())), 2),
             "banda_hz": _banda(x),
+            "mas_fuerte_en_s": _mas_fuerte_en_s(x),
+            "nivel_db": float(fuentes.get(nombre, {}).get("nivel_db", NIVEL_DB)),
             "descripcion": descripcion,
         }
         if fuente:

@@ -148,19 +148,19 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 **A-029** (2026-10-04, Pablo) — Nada que el ICM lance abre una ventana en la pantalla.
 - (Pablo) "Las ventanas de PowerShell que se abren se deben abrir en silencio, o sea que el usuario no vea ventanas raras de terminales abrirse de la nada."
 - Medido el 2026-10-04 en la PC de Pablo: el único punto de las etapas y herramientas que lanza un proceso suelto es `_sistema\herramientas\fondo.ps1` (`Invoke-CimMethod Win32_Process Create`), y cada lanzamiento abre una ventana de terminal. El mismo lanzamiento con `ProcessStartupInformation` = `Win32_ProcessStartup` con `ShowWindow = 0` no abre ninguna, tampoco sus hijos (Python → FFmpeg → Node: 0 ventanas nuevas en 5 s).
-- Estado: todavía no está hecho. Hasta entonces, cada lanzamiento en segundo plano con `_sistema\herramientas\fondo.ps1` abre una ventana.
+- Estado: hecho el 2026-10-04 (S-068). `_sistema\herramientas\fondo.ps1` lanza oculto: 0 ventanas nuevas, medido con un comando que llama a Python y a FFmpeg.
 
 **A-030** (2026-10-04, Pablo) — Música: el agente sabe si la referencia la lleva y la mezcla en el video.
 - (Pablo) Caso del 2026-10-03: una referencia con música y efectos mezclados; el agente solo distingue voz y resto, y no supo qué era. "Si no hay manera de hacer que el agente sepa si es o no es música, que le pregunte al usuario al principio", en la parada donde se piden el material y la referencia.
 - Desde hoy, por declaración: la parada de inicio pregunta si la referencia lleva música; A01 lo guarda (`musica_declarada` en `ingesta.json`) y A05 lo usa para separar la música (lo sostenido) de los efectos (lo suelto). Lo que dijo Pablo manda sobre lo que se ve en el espectrograma.
-- Estado: todavía no está hecho medir la música con una herramienta (en qué tramos hay, a qué nivel bajo la voz, tempo) ni mezclarla en B09 (una pista de la biblioteca o del material, al nivel y con el ducking del estilo). Hasta entonces, B09 no mezcla música (su paso 3) y se dice en el reporte.
+- Estado (2026-10-04): las dos herramientas están hechas y probadas con audio real: `musica.py` (S-070: en qué tramos hay música, a qué nivel bajo la voz y con qué tempo) y `mezclar.py --musica` (S-071: la cama de música, al nivel y con el ducking del estilo). Falta llevarlas a las etapas: que A05 use la medida, que el estilo guarde `audio.musica` (A08) y que B09 sepa de dónde sale la pista. Hasta entonces, B09 no mezcla música (su paso 3) y se dice en el reporte.
 - La música del referente no se usa (es de otro): el estilo guarda cómo se usa (si hay, a qué nivel, dónde entra y sale); la pista sale de la biblioteca de sonidos (A-031) o de la carpeta del material.
 
 **A-031** (2026-10-04, Pablo) — La biblioteca de sonidos es global: cualquier video usa cualquier sonido. Cambia A-022 en lo que toca a `estilos/edicion/<slug>/sonidos/`.
 - (Pablo) "Que la biblioteca de efectos de sonido sea global, es decir, que cualquier estilo de video pueda usar los sonidos de cualquier otro estilo. Los sfx son para el video que lo necesite."
 - Una sola carpeta `sonidos/` en la raíz (`efectos/` y `musica/`) con su catálogo. Los estilos de edición dejan de tener sonidos propios y guardan solo cuándo va cada sonido y a qué nivel (`EDITING_STYLE.md` §9, `audio.sfx.niveles_db`).
 - Medido el 2026-10-04: los tres kits comparten 5 de sus 7 sonidos byte a byte; `ping` y `whoosh` tienen dos versiones (sintetizada y de archivo) y un estilo sumó 8 sonidos de archivo con un script propio porque `sfx_kit.py` solo acepta sus 7 nombres.
-- Estado: todavía no está hecho. Faltan que `sfx_kit.py` acepte cualquier nombre en `fuentes.json`, que `mezclar.py` tome el nivel por defecto del catálogo, y unir los tres kits en `sonidos/`. Hasta entonces las etapas siguen con `estilos/edicion/<slug>/sonidos/`.
+- Estado (2026-10-04): las herramientas ya lo permiten (S-069: `sfx_kit.py` acepta cualquier nombre en `fuentes.json` y `mezclar.py` toma el nivel por defecto del catálogo). Falta unir los tres kits en `sonidos/`. Hasta entonces las etapas siguen con `estilos/edicion/<slug>/sonidos/`.
 
 ### Este workspace solo ejecuta (2026-10-04)
 

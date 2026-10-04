@@ -31,6 +31,38 @@ def lineas(path):
     return path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
 
 
+# Clases de ventana de consola: la de Windows Terminal, la del conhost viejo y la del
+# pseudoconsola. Si el lanzamiento abre una terminal, aparece una de estas (S-068).
+CLASES_DE_CONSOLA = {
+    "CASCADIA_HOSTING_WINDOW_CLASS",
+    "ConsoleWindowClass",
+    "PseudoConsoleWindow",
+}
+
+
+def ventanas_visibles():
+    """Identificadores de las ventanas visibles de consola que hay ahora."""
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    user32.IsWindowVisible.argtypes = [wintypes.HWND]
+    user32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    proc = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    vistas = set()
+
+    def visita(hwnd, _):
+        if user32.IsWindowVisible(hwnd):
+            buf = ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(hwnd, buf, 256)
+            if buf.value in CLASES_DE_CONSOLA:
+                vistas.add(int(hwnd))
+        return True
+
+    user32.EnumWindows(proc(visita), 0)
+    return vistas
+
+
 class TestFondo(unittest.TestCase):
 
     @classmethod
@@ -163,6 +195,47 @@ class TestFondo(unittest.TestCase):
         self.assertIn("salida ñandú", ls)
         self.assertIn("error estándar", ls)
         self.assertRegex(ls[-1].strip(), r"^FIN 4 \d+ s$")
+
+    def test_9_lanzar_sin_ventana(self):
+        """Lanzar no abre ninguna ventana de consola visible nueva (S-068)."""
+        log = self.dir / "t9.log"
+        if log.exists():
+            log.unlink()
+        antes = ventanas_visibles()
+        r = correr("-Log", str(log), "-Comando", "Start-Sleep 3")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        nuevas = set()
+        t0 = time.monotonic()
+        while time.monotonic() - t0 < 2.0:
+            nuevas |= ventanas_visibles() - antes
+            time.sleep(0.05)
+        r2 = correr("-Log", str(log), "-Esperar", "30")
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertRegex(lineas(log)[-1].strip(), r"^FIN 0 \d+ s$")
+        self.assertEqual(nuevas, set(), f"ventanas de consola nuevas: {nuevas}")
+
+    def test_10_programa_de_consola_adentro_sin_ventana(self):
+        """Un comando que llama a ffmpeg tampoco abre ventana y su salida va al log (S-068)."""
+        s = self.script("anidado.py",
+                        "import subprocess\n"
+                        "r = subprocess.run(['ffmpeg', '-version'], capture_output=True, text=True)\n"
+                        "print(r.stdout.splitlines()[0])\n")
+        log = self.dir / "t10.log"
+        if log.exists():
+            log.unlink()
+        antes = ventanas_visibles()
+        r = correr("-Log", str(log), "-Comando", self.comando(s))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        nuevas = set()
+        t0 = time.monotonic()
+        while time.monotonic() - t0 < 2.0:
+            nuevas |= ventanas_visibles() - antes
+            time.sleep(0.05)
+        r2 = correr("-Log", str(log), "-Esperar", "60")
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        ls = lineas(log)
+        self.assertTrue(any("ffmpeg version" in x for x in ls), ls)
+        self.assertEqual(nuevas, set(), f"ventanas de consola nuevas: {nuevas}")
 
 
 if __name__ == "__main__":

@@ -24,6 +24,12 @@ import soundfile as sf
 RAIZ = Path(__file__).resolve().parents[1]
 MEZCLAR = RAIZ / "mezclar.py"
 SFX_KIT = RAIZ / "sfx_kit.py"
+
+sys.path.insert(0, str(RAIZ))
+try:
+    import mezclar                     # la herramienta, para probar sus cuentas sin mezclar
+finally:
+    sys.path.remove(str(RAIZ))
 ESTILO = RAIZ.parents[1] / "estilos" / "edicion" / "servicios-digitales-pbt" / "style-system.json"
 
 SR = 48000
@@ -121,6 +127,41 @@ def probar(ruta):
     return json.loads(r.stdout)
 
 
+def rms_db(x):
+    """El nivel (dBFS) de una señal, por su valor eficaz."""
+    p = float((np.asarray(x, dtype=float) ** 2).mean())
+    return 10 * np.log10(p) if p > 0 else -np.inf
+
+
+def ventanas_db(x, ms=50, sr=SR):
+    """El nivel (dBFS) de cada ventana de `ms` milisegundos de una señal."""
+    n = int(ms * sr / 1000)
+    v = np.asarray(x, dtype=float)[:len(x) - len(x) % n].reshape(-1, n)
+    return 10 * np.log10(np.maximum((v ** 2).mean(axis=1), 1e-20))
+
+
+def tono_con_pausas(segundos, habla_s, pausa_s, sr=SR, frecuencia=220.0):
+    """Ráfagas de tono separadas por silencios (voz sintética, nunca la de Pablo)."""
+    n = int(segundos * sr)
+    x = np.zeros(n)
+    t = 0.0
+    while t < segundos:
+        ini, fin = int(t * sr), min(n, int((t + habla_s) * sr))
+        if fin > ini:
+            tt = np.arange(fin - ini) / sr
+            rampa = np.minimum(1.0, np.minimum(tt / 0.05, (habla_s - tt) / 0.05))
+            x[ini:fin] = 0.3 * np.sin(2 * np.pi * frecuencia * tt) * np.clip(rampa, 0.0, 1.0)
+        t += habla_s + pausa_s
+    return x
+
+
+def musica_acorde(segundos, sr=SR):
+    """Un acorde con pulso a 2 Hz (música sintética, nunca la de Pablo)."""
+    t = np.arange(int(segundos * sr)) / sr
+    x = sum(np.sin(2 * np.pi * f * t) for f in (110.0, 138.59, 164.81)) / 3.0
+    return 0.4 * x * (0.6 + 0.4 * np.sin(2 * np.pi * 2.0 * t))
+
+
 class Base(unittest.TestCase):
 
     @classmethod
@@ -143,17 +184,19 @@ class Base(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.dir, ignore_errors=True)
 
-    def invocar(self, efectos, nombre, voz=None):
+    def invocar(self, efectos, nombre, voz=None, kit=None, musica=None, estilo=None):
         efx = self.dir / f"{nombre}.json"
         efx.write_text(json.dumps({"efectos": efectos}, ensure_ascii=False), encoding="utf-8")
         salida = self.dir / f"{nombre}.wav"
-        if salida.exists():
-            salida.unlink()
         pista = Path(str(salida) + ".json")
-        if pista.exists():
-            pista.unlink()
-        r = correr([sys.executable, str(MEZCLAR), str(voz or self.voz), str(efx), str(self.kit),
-                    str(ESTILO), str(salida)])
+        for ruta in (salida, pista):
+            if ruta.exists():
+                ruta.unlink()
+        orden = [sys.executable, str(MEZCLAR), str(voz or self.voz), str(efx),
+                 str(kit or self.kit), str(estilo or ESTILO), str(salida)]
+        if musica is not None:
+            orden += ["--musica", str(musica)]
+        r = correr(orden)
         datos = json.loads(pista.read_text(encoding="utf-8")) if pista.exists() else None
         return r, datos, salida
 
@@ -250,6 +293,243 @@ class TestMezclar(Base):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         x = leer_wav(salida, estereo=True)
         self.assertAlmostEqual(len(x) / SR, DUR_VOZ, delta=0.005)
+
+
+class TestNivelDelCatalogo(Base):
+    """S-069: el nivel de cada efecto sale del efecto, del estilo o del catálogo del kit
+    (el `nivel_db` de `archivos[tipo]` en `<kit>/kit.json`), y el `.json` dice de dónde."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # Un kit con un sonido que el estilo no nombra: `pop` solo está en el catálogo.
+        cls.kit_extra = cls.dir / "kit extra"
+        shutil.copytree(cls.kit, cls.kit_extra)
+        shutil.copy(cls.kit / "ping.wav", cls.kit_extra / "pop.wav")
+        datos = json.loads((cls.kit_extra / "kit.json").read_text(encoding="utf-8"))
+        datos["archivos"]["pop"] = {"tipo": "pop", "nivel_db": -14.0}
+        (cls.kit_extra / "kit.json").write_text(
+            json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+
+    def test_1_efecto_y_estilo_dan_el_mismo_nivel(self):
+        """El `nivel_db` del efecto manda; sin él, el del estilo; los dos dan el mismo audio."""
+        r1, j1, s1 = self.invocar([{"tipo": "ping", "t": 2.0, "nivel_db": -14}], "nivel_efecto")
+        r2, j2, s2 = self.invocar([{"tipo": "ping", "t": 2.0}], "nivel_estilo")
+        self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertEqual(j1["efectos"][0]["nivel_de"], "efecto")
+        self.assertEqual(j2["efectos"][0]["nivel_de"], "estilo")
+        self.assertAlmostEqual(j1["efectos"][0]["ganancia_db"],
+                               j2["efectos"][0]["ganancia_db"], delta=0.01,
+                               msg="el plan de hoy (sin nivel_db) cambió de números")
+        self.assertEqual(s1.read_bytes(), s2.read_bytes(), "el audio cambió")
+
+    def test_2_catalogo_y_wav_que_falta(self):
+        """Un tipo que solo está en el catálogo se mezcla a su `nivel_db`; sin WAV, código 1."""
+        r, j, s = self.invocar([{"tipo": "pop", "t": 1.0}], "nivel_catalogo", kit=self.kit_extra)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(j["efectos"][0]["nivel_de"], "catalogo")
+        r2, j2, s2 = self.invocar([{"tipo": "pop", "t": 1.0, "nivel_db": -14}],
+                                  "nivel_pop_efecto", kit=self.kit_extra)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertEqual(j2["efectos"][0]["nivel_de"], "efecto")
+        self.assertAlmostEqual(j["efectos"][0]["ganancia_db"],
+                               j2["efectos"][0]["ganancia_db"], delta=0.01,
+                               msg="el catálogo no aplicó su nivel_db")
+        self.assertEqual(s.read_bytes(), s2.read_bytes(), "el audio cambió")
+
+        # `no_existe`: ni el efecto, ni el estilo, ni el catálogo lo dan.
+        r, j, s = self.invocar([{"tipo": "no_existe", "t": 1.0}], "nivel_sin_nada")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("no_existe", r.stderr)
+        self.assertFalse(s.exists())
+
+        # `pop` está en el catálogo pero su WAV no está en la carpeta.
+        sin_wav = self.dir / "kit sin wav"
+        sin_wav.mkdir()
+        shutil.copy(self.kit / "ping.wav", sin_wav / "ping.wav")
+        (sin_wav / "kit.json").write_text(
+            json.dumps({"archivos": {"pop": {"tipo": "pop", "nivel_db": -14.0}}},
+                       ensure_ascii=False), encoding="utf-8")
+        r, j, s = self.invocar([{"tipo": "pop", "t": 1.0}], "nivel_sin_wav", kit=sin_wav)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("pop", r.stderr)
+        self.assertIn("pop.wav", r.stderr)
+
+
+class TestMusica(Base):
+    """S-071: la cama de música debajo de la voz — el nivel, el ducking y los fundidos que
+    pide `audio.musica` del estilo, con la pista que se le pasa a la herramienta."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # Voz con pausas de 1 s (para ver habla y pausas) y voz que no para (huecos de 0,2 s).
+        x = tono_con_pausas(DUR_VOZ, 0.5, 1.0)
+        cls.voz_pausas = cls.dir / "voz pausas ñ.wav"
+        sf.write(str(cls.voz_pausas), np.stack([x, x], axis=1), SR, subtype="PCM_24")
+        cls.voz_pausas_i = medicion(cls.voz_pausas)[0]
+        y = tono_con_pausas(DUR_VOZ, 0.8, 0.2)
+        cls.voz_seguida = cls.dir / "voz seguida.wav"
+        sf.write(str(cls.voz_seguida), np.stack([y, y], axis=1), SR, subtype="PCM_24")
+        cls.voz_seguida_i = medicion(cls.voz_seguida)[0]
+        # Música: mono 44,1 kHz en MP3 (otra tasa, otro códec y otro canal), y su decodificación
+        # como la deja la herramienta (estéreo 48 kHz), que es la que se mide.
+        crudo = cls.dir / "musica cruda.wav"
+        sf.write(str(crudo), musica_acorde(12.0, 44100), 44100, subtype="PCM_16")
+        cls.musica = cls.dir / "musica ñ.mp3"
+        ffmpeg(["-i", str(crudo), "-c:a", "libmp3lame", "-b:a", "128k", str(cls.musica)])
+        cls.musica48 = cls.dir / "musica 48.wav"
+        ffmpeg(["-i", str(cls.musica), "-af",
+                "aresample=48000,aformat=sample_fmts=flt:channel_layouts=stereo",
+                str(cls.musica48)])
+        cls.musica_i = medicion(cls.musica48)[0]
+        # Pista corta exacta (3 s) y pista corrupta.
+        cls.corta = cls.dir / "corta.wav"
+        sf.write(str(cls.corta), musica_acorde(3.0), SR, subtype="PCM_24")
+        cls.corrupta = cls.dir / "corrupta.mp3"
+        cls.corrupta.write_bytes(b"no es audio \x00\x01" * 40)
+
+    def estilo_con_musica(self, nombre, musica):
+        """El estilo real con su `audio.musica` cambiado, en un archivo temporal."""
+        datos = json.loads(ESTILO.read_text(encoding="utf-8"))
+        datos["audio"]["musica"] = musica
+        ruta = self.dir / f"estilo {nombre}.json"
+        ruta.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+        return ruta
+
+    def aislada(self, estilo, nombre, musica):
+        """La música sola dentro de la mezcla: la mezcla con música menos la misma sin ella."""
+        r1, j1, salida = self.invocar([], nombre + "_con", voz=self.voz_pausas, estilo=estilo,
+                                      musica=musica)
+        self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+        r2, j2, sin = self.invocar([], nombre + "_sin", voz=self.voz_pausas)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertFalse(j1["limitador"], "el limitador corrió: la resta no aísla la música")
+        self.assertFalse(j2["limitador"], "el limitador corrió: la resta no aísla la música")
+        return leer_wav(salida, estereo=True) - leer_wav(sin, estereo=True)
+
+    def test_1_sin_musica_los_numeros_de_hoy_no_cambian(self):
+        """Sin `--musica` y con `audio.musica` en null: el `.json` de hoy, más `musica: null`."""
+        r, j, salida = self.invocar([{"tipo": "ping", "t": 2.0, "nivel_db": -14}], "mus1")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(set(j), {"voz", "efectos", "mezcla", "limitador", "objetivo", "musica"})
+        self.assertIsNone(j["musica"])
+        # Los números que daba la herramienta antes de la cama de música.
+        self.assertAlmostEqual(j["mezcla"]["integrado_lufs"], -16.7, delta=0.2)
+        self.assertAlmostEqual(j["mezcla"]["rango_lra"], 0.6, delta=0.2)
+        self.assertAlmostEqual(j["mezcla"]["pico_verdadero_dbtp"], -9.1, delta=0.2)
+        self.assertAlmostEqual(j["efectos"][0]["ganancia_db"], -15.45, delta=0.2)
+        self.assertFalse(j["limitador"])
+
+    def test_2_nivel_bajo_la_voz_y_ducking_en_las_pausas(self):
+        """La música queda a `nivel_db` de la voz mientras hay habla y `ducking_db` más arriba
+        en las pausas; la ganancia que lo logra se mide sin mezclar y en el `.json`."""
+        nivel, ducking = -24.0, 6.0
+        estilo = self.estilo_con_musica("nivel", {"nivel_db": nivel, "ducking_db": ducking})
+        base, en_pausas = mezclar.nivel_musica(self.voz_pausas_i, self.musica_i, nivel, ducking)
+        self.assertAlmostEqual(base, self.voz_pausas_i + nivel - self.musica_i, delta=0.01)
+        self.assertAlmostEqual(en_pausas, base + ducking, delta=0.01)
+        # La música sola con esa ganancia queda a `nivel_db` de la voz.
+        ganada = self.dir / "musica ganada.wav"
+        ffmpeg(["-i", str(self.musica48), "-af", "volume=%.4fdB" % base, str(ganada)])
+        self.assertAlmostEqual(medicion(ganada)[0], self.voz_pausas_i + nivel, delta=TOL_LU)
+
+        r, j, salida = self.invocar([], "mus2", voz=self.voz_pausas, estilo=estilo,
+                                    musica=self.musica)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertAlmostEqual(j["musica"]["con_voz_lufs"], self.voz_pausas_i + nivel,
+                               delta=TOL_LU, msg=json.dumps(j["musica"], ensure_ascii=False))
+        self.assertAlmostEqual(j["musica"]["en_pausas_lufs"],
+                               self.voz_pausas_i + nivel + ducking, delta=TOL_LU,
+                               msg=json.dumps(j["musica"], ensure_ascii=False))
+
+    def test_3_pista_mas_corta_se_repite_sin_huecos(self):
+        """Una pista de 3 s con una voz de 10 s da 4 vueltas y ninguna ventana de 50 ms de la
+        música por debajo de −60 dBFS (el cruce de las vueltas no deja huecos)."""
+        estilo = self.estilo_con_musica("corta", {"nivel_db": -24, "ducking_db": 0,
+                                                  "entra_s": 0.0, "fundido_entrada_s": 0.0,
+                                                  "fundido_salida_s": 0.0})
+        r, j, salida = self.invocar([], "mus3", voz=self.voz_pausas, estilo=estilo,
+                                    musica=self.corta)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(j["musica"]["vueltas"], 4)
+        aislada = self.aislada(estilo, "mus3", self.corta)
+        self.assertGreater(ventanas_db(aislada[:, 0]).min(), -60.0,
+                           "hay un hueco en las vueltas de la música")
+
+    def test_4_fundido_de_entrada_y_de_salida(self):
+        """Los primeros y los últimos 100 ms de la música quedan al menos 12 dB por debajo de
+        su nivel medio."""
+        estilo = self.estilo_con_musica("fundidos", {"nivel_db": -24, "ducking_db": 0,
+                                                     "entra_s": 0.0, "fundido_entrada_s": 0.5,
+                                                     "fundido_salida_s": 1.5})
+        aislada = self.aislada(estilo, "mus4", self.musica)[:, 0]
+        medio = rms_db(aislada)
+        self.assertLess(rms_db(aislada[:int(0.1 * SR)]) - medio, -12.0, "sin fundido de entrada")
+        self.assertLess(rms_db(aislada[-int(0.1 * SR):]) - medio, -12.0, "sin fundido de salida")
+
+    def test_5_el_pico_de_la_mezcla_no_pasa_el_techo(self):
+        """Con música y efectos que se enciman, el pico verdadero no pasa `audio.voz.tp_max`."""
+        estilo = self.estilo_con_musica("pico", {"nivel_db": -6, "ducking_db": 6})
+        efectos = [{"tipo": "golpe_grave", "t": t, "nivel_db": 6} for t in (1.0, 1.05, 1.1)]
+        r, j, salida = self.invocar(efectos, "mus5", voz=self.voz_pausas, estilo=estilo,
+                                    musica=self.musica)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertLessEqual(medicion(salida)[2], -1.0 + 1e-6,
+                             "el pico verdadero pasó el techo del estilo")
+
+    def test_6_los_cuatro_casos_de_musica(self):
+        """`--musica` y `audio.musica`: los cuatro cruces, con su código, su mensaje y su salida."""
+        definida = self.estilo_con_musica("cuatro", {"nivel_db": -24})
+        # (1) Sin música en el estilo y sin `--musica`: como siempre.
+        r, j, salida = self.invocar([], "c1", voz=self.voz_pausas)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIsNone(j["musica"])
+        self.assertNotIn("AVISO", r.stdout + r.stderr)
+        # (2) Con música en el estilo y sin `--musica`: se mezcla sin música y se avisa.
+        r, j, salida = self.invocar([], "c2", voz=self.voz_pausas, estilo=definida)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIsNone(j["musica"])
+        self.assertIn("AVISO", r.stdout + r.stderr)
+        # (3) Con `--musica` y sin música en el estilo: no se mezcla.
+        r, j, salida = self.invocar([], "c3", voz=self.voz_pausas, musica=self.musica)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("no lleva música", r.stderr)
+        self.assertFalse(salida.exists())
+        # (4) Con las dos: la cama entra y el `.json` cuenta cómo.
+        r, j, salida = self.invocar([], "c4", voz=self.voz_pausas, estilo=definida,
+                                    musica=self.musica)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(set(j["musica"]),
+                         {"archivo", "duracion_pista_s", "vueltas", "ganancia_db",
+                          "con_voz_lufs", "en_pausas_lufs", "entra_s", "fundidos_s"})
+        self.assertEqual(j["musica"]["fundidos_s"], [0.5, 1.5])
+
+    def test_7_pista_corrupta_no_deja_salida(self):
+        """Una pista que FFmpeg no decodifica: código 1 con la ruta y sin escribir la salida."""
+        estilo = self.estilo_con_musica("corrupta", {"nivel_db": -24})
+        r, j, salida = self.invocar([], "mus7", voz=self.voz_pausas, estilo=estilo,
+                                    musica=self.corrupta)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn(self.corrupta.name, r.stderr)
+        self.assertFalse(salida.exists())
+        self.assertFalse(Path(str(salida) + ".json").exists())
+
+    def test_8_voz_que_no_para_no_sube_la_musica(self):
+        """Sin pausas de 0,6 s no hay ducking: la música queda entera al nivel del habla."""
+        _, pausas = mezclar.tramos_voz(leer_wav(self.voz_pausas, estereo=True)[:, 0])
+        self.assertTrue(pausas, "la voz con pausas de 1 s debería dar al menos una")
+        self.assertGreaterEqual(max(f - i for i, f in pausas), 0.6 - 0.05)
+        _, sin_pausas = mezclar.tramos_voz(leer_wav(self.voz_seguida, estereo=True)[:, 0])
+        self.assertEqual(sin_pausas, [], "los huecos de 0,2 s no son pausas")
+        estilo = self.estilo_con_musica("seguida", {"nivel_db": -24, "ducking_db": 6})
+        r, j, salida = self.invocar([], "mus8", voz=self.voz_seguida, estilo=estilo,
+                                    musica=self.musica)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIsNone(j["musica"]["en_pausas_lufs"], "no hay pausas: no hay subida")
+        self.assertAlmostEqual(j["musica"]["con_voz_lufs"], self.voz_seguida_i - 24,
+                               delta=TOL_LU)
 
 
 if __name__ == "__main__":
