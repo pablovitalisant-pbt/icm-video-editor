@@ -116,7 +116,10 @@ class TestFondo(unittest.TestCase):
 
 
 class TestTamanoPantalla(unittest.TestCase):
-    """3. El contenido tiene que aprovechar la zona segura; el fondo no cuenta."""
+    """3. El contenido tiene que aprovechar la zona segura; el fondo no cuenta.
+
+    S-065: en `pantalla` el mínimo de alto pasó de 50 % a 75 % (el de ancho sigue en 70 %).
+    """
 
     def test_30_por_ciento_del_ancho_falla(self):
         im = lienzo(alpha=255, color=(30, 30, 30))
@@ -125,11 +128,24 @@ class TestTamanoPantalla(unittest.TestCase):
         self.assertFalse(c["ok"])
         self.assertLess(c["medido"]["ancho"], 0.5)
 
-    def test_80_por_60_pasa(self):
+    def test_80_por_60_falla_por_el_alto(self):
+        """S-065: ya no pasa; el aviso dice que hay que repartir el contenido en todo el alto."""
         im = lienzo(alpha=255, color=(30, 30, 30))
         bloque(im, (160, 300, 160 + 760, 300 + 588), (240, 240, 240))   # 760/950, 588/980
         c = control(medir(im, grafico(zona="pantalla", libre=LIBRE)), "tamano")
+        self.assertFalse(c["ok"])
+        self.assertAlmostEqual(c["medido"]["alto"], 0.60, delta=0.01)
+        self.assertEqual(c["detalle"],
+                         "el contenido ocupa 60 % del alto de la zona segura (mínimo 75 %): "
+                         "agrandar los dibujos y repartir el contenido en todo el alto de la "
+                         "zona segura")
+
+    def test_80_por_76_pasa(self):
+        im = lienzo(alpha=255, color=(30, 30, 30))
+        bloque(im, (160, 300, 160 + 760, 300 + 745), (240, 240, 240))   # 760/950, 745/980
+        c = control(medir(im, grafico(zona="pantalla", libre=LIBRE)), "tamano")
         self.assertTrue(c["ok"])
+        self.assertEqual(c["esperado"], {"ancho": 0.7, "alto": 0.75})
 
 
 class TestTamanoBanda(unittest.TestCase):

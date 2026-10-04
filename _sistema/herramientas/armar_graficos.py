@@ -20,6 +20,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 from pathlib import Path
 
 from armar_plan import Resolutor, normalizar
@@ -124,6 +125,57 @@ def _se_dice(una, otra):
     """Coincide exacta o comparte `PREFIJO_MIN` letras de prefijo (`programador`/`programadores`)."""
     return una == otra or (len(una) >= PREFIJO_MIN and len(otra) >= PREFIJO_MIN
                            and una[:PREFIJO_MIN] == otra[:PREFIJO_MIN])
+
+
+def _sin_signos(palabra):
+    """La palabra sin los signos pegados a los lados (`programador,` → `programador`)."""
+    i, j = 0, len(palabra)
+    while i < j and not palabra[i].isalnum():
+        i += 1
+    while j > i and not palabra[j - 1].isalnum():
+        j -= 1
+    return palabra[i:j]
+
+
+def _base(palabra):
+    """La palabra en minúsculas sin tildes ni diéresis; la ñ se conserva: `año` y `ano` no son
+    la misma base (S-064)."""
+    letras = []
+    for c in unicodedata.normalize("NFD", palabra.lower()):
+        if not unicodedata.combining(c):
+            letras.append(c)
+        elif c == "̃" and letras and letras[-1] == "n":
+            letras.append(c)
+    return unicodedata.normalize("NFC", "".join(letras))
+
+
+def _dichas(palabras):
+    """base → las formas (minúsculas) con que el video entero dice esas palabras (S-064)."""
+    indice = {}
+    for p in palabras:
+        for t in str(p.get("texto") or "").split():
+            forma = _sin_signos(t).lower()
+            if forma:
+                indice.setdefault(_base(forma), set()).add(forma)
+    return indice
+
+
+def _revisar_ortografia(n, gid, golpes, indice, errores):
+    """Lo que se lee lleva la ortografía de lo que se dice (S-064): si el video dice
+    `dirección`, el texto en pantalla no puede decir `DIRECCION`. Una vez por golpe."""
+    for go in golpes:
+        vistas = set()
+        for p in str(go.get("texto") or "").split():
+            forma = _sin_signos(p).lower()
+            if not forma or forma in vistas:
+                continue
+            vistas.add(forma)
+            dichas = indice.get(_base(forma))
+            if dichas and forma not in dichas:
+                opciones = " o ".join(f'"{d}"' for d in sorted(dichas))
+                errores.append(
+                    f'momento {n} ({gid}) golpe {go["n"]}: "{_sin_signos(p)}" se dice '
+                    f"{opciones}: el texto en pantalla lleva la ortografía completa (tildes)")
 
 
 def _ruta_catalogo(valor):
@@ -238,7 +290,8 @@ def _revisar_texto(n, gid, golpes, desde, hasta, palabras, errores):
                 "palabra; si es el primer golpe, la ventana empieza ahí")
 
 
-def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, cat, errores):
+def _un_grafico(res, g, n, desde, hasta, m, palabras, dichas_video, muestras, fmt, cat,
+                errores):
     gid = str(g.get("id") or f"g{int(n):02d}")
     ctx = f"gráfico {gid}"
     if not ID_OK.fullmatch(gid):
@@ -285,6 +338,7 @@ def _un_grafico(res, g, n, desde, hasta, m, palabras, muestras, fmt, cat, errore
                "pictogramas": pictos, "selector": f"#{gid}-g{j}"}
               for j, (t, palabra, que, texto, pictos) in enumerate(crudos, start=1)]
     _revisar_texto(n, gid, golpes, desde, hasta, palabras, errores)
+    _revisar_ortografia(n, gid, golpes, dichas_video, errores)
     _revisar_pictogramas(n, gid, golpes, g.get("forma"), bool(m.get("paneles")), zona, cat,
                          errores)
     if golpes and golpes[0]["t"] > MAX_PRIMER_GOLPE_S:
@@ -374,6 +428,7 @@ def _armar_todo(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL):
         errores.append(f"formatos.{formato} no tiene 'zona_segura'")
     duracion = float(cortes["resumen"]["duracion_s"])
     palabras = cortes.get("palabras") or []
+    dichas_video = _dichas(palabras)
     muestras = rostro.get("muestras") or []
     momentos = datos.get("momentos") or []
     res = Resolutor(palabras, float(datos.get("adelanto", ADELANTO_S)))
@@ -386,8 +441,8 @@ def _armar_todo(datos, cortes, rostro, estilo, catalogo=CATALOGO_REL):
             continue
         n = m.get("n", i + 1)
         m["_formato"] = formato
-        grafico = _un_grafico(res, g, n, desde_m[i], hasta_m[i], m, palabras, muestras, fmt,
-                              cat, errores)
+        grafico = _un_grafico(res, g, n, desde_m[i], hasta_m[i], m, palabras, dichas_video,
+                              muestras, fmt, cat, errores)
         if grafico["id"] in vistos:
             errores.append(f"gráfico {grafico['id']}: id repetido")
         vistos.add(grafico["id"])

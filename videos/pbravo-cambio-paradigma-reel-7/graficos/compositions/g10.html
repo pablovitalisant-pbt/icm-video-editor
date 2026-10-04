@@ -1,0 +1,50 @@
+<template id="g10-template">
+  <div id="root" data-composition-id="g10" data-width="1080" data-height="1920" data-duration="4.775">
+    <!-- g10: el cierre: el sitio de Servicios Digitales PBT | forma: cta -->
+    <!-- fondo a pantalla completa: darle el color de fondo del estilo -->
+    <div id="g10-fondo"></div>
+    <!-- golpe 1 (t 0.000 s, "profesional"): aparece el rótulo del enlace -->
+    <div id="g10-g1" class="g10-golpe">
+      <div id="g10-enlace" class="k-titulo">SERVICIOSDIGITALESPBT<br>.SITE</div>
+    </div>
+    <!-- golpe 2 (t 1.681 s, "haría"): aparece el logo de la marca arriba del rótulo -->
+    <div id="g10-g2" class="g10-golpe">
+      <img id="g10-logo" src="assets/logo-pbt.png" alt="Servicios Digitales PBT">
+    </div>
+    <style>
+    [data-composition-id="g10"] #g10-fondo { position: absolute; inset: 0; background: var(--fondo-pantalla); }
+    /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
+    [data-composition-id="g10"] .g10-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    /* el rótulo del enlace, sobre su propio bloque, alineado con el borde izquierdo del logo */
+    [data-composition-id="g10"] #g10-enlace {
+      position: absolute; left: 65px; top: 920px;
+      max-width: 950px; box-sizing: border-box;
+      background: var(--color-fondo);
+      border: var(--borde-grueso) solid var(--color-borde);
+      border-radius: var(--radio-bloque);
+      padding: var(--aire-bloque);
+      font-family: var(--fuente-texto); font-weight: 800;
+      font-size: var(--texto-min); line-height: 1.15; letter-spacing: 0.01em;
+      color: var(--color-tinta);
+    }
+    /* el logo de la marca: se dibuja con su proporción original (864x258), arriba del rótulo */
+    [data-composition-id="g10"] #g10-logo { position: absolute; left: 65px; top: 300px; width: 950px; height: 284px; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g10"] ';
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(S + "#g10-g1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
+        tl.fromTo(S + "#g10-enlace", { opacity: 0, y: 54, rotation: -2 }, { opacity: 1, y: 0, rotation: -2, duration: 0.28, ease: "power2.out" }, 0);
+        tl.fromTo(S + "#g10-g2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.681);
+        tl.fromTo(S + "#g10-logo", { opacity: 0, y: 46, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(2)" }, 1.681);
+        /* la salida tambien apaga el fondo: el video cierra con fundido a negro y este es su ultimo grafico */
+        tl.to(S + ".g10-golpe", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, 4.125);
+        tl.to(S + "#g10-fondo", { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.125);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g10"] = tl;
+      })();
+    </script>
+  </div>
+</template>

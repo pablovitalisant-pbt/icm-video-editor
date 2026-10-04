@@ -1003,6 +1003,77 @@ class ArmarGraficos(unittest.TestCase):
         self.assertEqual(r2.returncode, 0, r2.stderr)
         self.assertEqual(ruta.read_text(encoding="utf-8"), mio)
 
+    # 37 — el texto en pantalla lleva la ortografía de lo que se dice (S-064) ----
+    def test_40_la_ortografia_de_lo_que_se_dice(self):
+        """`DIRECCION` con `dirección,` dicha antes en el video: problema; con tilde, pasa."""
+        palabras = [("dirección,", 19.6, 20.0), ("y", 21.8, 22.1)]
+        mal = plan([golpe(19.7, texto="LA DIRECCION", pictograma="clock")], forma="frase")
+        r, salida = self.correr_palabras(mal, palabras, salida=self.tmp / "sal-orto-mal")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('momento 1 (g07) golpe 1: "DIRECCION" se dice "dirección": el texto '
+                      "en pantalla lleva la ortografía completa (tildes)", r.stderr)
+        self.assertFalse(salida.exists())
+
+        bien = plan([golpe(19.7, texto="LA DIRECCIÓN", pictograma="clock")], forma="frase")
+        r2, _ = self.correr_palabras(bien, palabras)
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+
+    def test_41_tu_y_tu_y_palabras_que_no_se_dicen(self):
+        """Las dos formas dichas (`tu` y `tú`): pasa con cualquiera; con una sola, problema.
+        Una palabra que no se dice en el video no se controla."""
+        dos = [("tu", 20.0, 20.3), ("tú", 21.0, 21.3)]
+        r, _ = self.correr_palabras(
+            plan([golpe(19.7, texto="TU", pictograma="clock")], forma="frase"), dos)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+        r2, _ = self.correr_palabras(
+            plan([golpe(19.7, texto="TU", pictograma="clock")], forma="frase"),
+            [("tú", 21.0, 21.3)], salida=self.tmp / "sal-orto-tu")
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn('momento 1 (g07) golpe 1: "TU" se dice "tú"', r2.stderr)
+
+        r3, _ = self.correr_palabras(
+            plan([golpe(19.7, texto="TÚ", pictograma="clock")], forma="frase"),
+            [("tu", 20.0, 20.3)], salida=self.tmp / "sal-orto-tu2")
+        self.assertEqual(r3.returncode, 1, r3.stdout)
+        self.assertIn('momento 1 (g07) golpe 1: "TÚ" se dice "tu"', r3.stderr)
+
+        r4, _ = self.correr_palabras(
+            plan([golpe(19.7, texto="RAPIDO", pictograma="clock")], forma="frase"),
+            [("y", 21.8, 22.1)])
+        self.assertEqual(r4.returncode, 0, r4.stderr)
+
+    def test_42_una_vez_por_golpe_y_varias_formas(self):
+        """Dos palabras mal en un golpe: dos problemas; la misma dos veces: uno. Con dos
+        formas dichas de la misma base, el mensaje las une con ` o `."""
+        r, salida = self.correr_palabras(
+            plan([golpe(19.7, texto="DIRECCION RAPIDA DIRECCION", pictograma="clock")],
+                 forma="frase"),
+            [("dirección,", 19.55, 19.9), ("rápida", 19.6, 19.9)],
+            salida=self.tmp / "sal-orto-dos")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertEqual(r.stderr.count("se dice"), 2, r.stderr)
+        self.assertIn('"DIRECCION" se dice "dirección"', r.stderr)
+        self.assertIn('"RAPIDA" se dice "rápida"', r.stderr)
+
+        # dos formas con la misma base y el texto con una tercera: se dicen las dos
+        r2, _ = self.correr_palabras(
+            plan([golpe(19.7, texto="SÌ", pictograma="clock")], forma="frase"),
+            [("sí", 20.0, 20.3), ("si", 21.0, 21.3)],
+            salida=self.tmp / "sal-orto-dos-formas")
+        self.assertEqual(r2.returncode, 1, r2.stdout)
+        self.assertIn('"SÌ" se dice "si" o "sí"', r2.stderr)
+
+    def test_43_revisar_tambien_controla_la_ortografia(self):
+        """`--revisar` avisa lo mismo y no escribe nada."""
+        r = self.revisar(vm([m1(grafico=g_03(golpes=[
+            {"en": 11.5, "que": "aparece", "texto": "TENIAS", "pictograma": "clock"},
+            {"en": 14.0, "que": "sigue", "texto": "", "pictograma": ""}])), m2(), m3()]))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('momento 1 (g03) golpe 1: "TENIAS" se dice "tenías": el texto en '
+                      "pantalla lleva la ortografía completa (tildes)", r.stdout)
+        self.assertIn("FALLA 1 problemas", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

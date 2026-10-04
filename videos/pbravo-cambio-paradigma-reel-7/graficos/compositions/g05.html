@@ -1,0 +1,66 @@
+<template id="g05-template">
+  <div id="root" data-composition-id="g05" data-width="1080" data-height="1920" data-duration="6.396">
+    <!-- g05: el camino viejo de un software propio es esperar, pagar y corregir | forma: proceso -->
+    <!-- fondo del panel: darle el color de fondo del estilo; no se anima (está entero del primer cuadro al último); el contenido va dentro de panel -->
+    <div id="g05-fondo"></div>
+    <!-- golpe 1 (t 0.000 s, "esperar"): primera tarjeta de la serie -->
+    <div id="g05-g1" class="g05-golpe">
+      <div id="g05-c1" class="g05-tarjeta k-sticker">
+        <svg width="240" height="240" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-hourglass"/></svg>
+        <div class="g05-rotulo">ESPERAR</div>
+      </div>
+    </div>
+    <!-- golpe 2 (t 2.202 s, "pagar"): segunda tarjeta -->
+    <div id="g05-g2" class="g05-golpe">
+      <div id="g05-c2" class="g05-tarjeta k-sticker">
+        <svg width="240" height="240" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-money"/></svg>
+        <div class="g05-rotulo">PAGAR</div>
+      </div>
+    </div>
+    <!-- golpe 3 (t 4.823 s, "corregir"): tercera tarjeta -->
+    <div id="g05-g3" class="g05-golpe">
+      <div id="g05-c3" class="g05-tarjeta k-sticker">
+        <svg width="240" height="240" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-wrench"/></svg>
+        <div class="g05-rotulo">CORREGIR</div>
+      </div>
+    </div>
+    <style>
+    [data-composition-id="g05"] #g05-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; background: var(--fondo-panel); }
+    /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
+    [data-composition-id="g05"] .g05-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    /* la serie: tres tarjetas con su dibujo y su rótulo, en una fila, dentro del panel (65,270 - 1015,960) */
+    [data-composition-id="g05"] .g05-tarjeta {
+      position: absolute; top: 390px; box-sizing: border-box;
+      min-width: 320px; min-height: 450px; padding: 36px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+      background: var(--color-fondo);
+      border: var(--borde-grueso) solid var(--color-borde);
+      border-radius: var(--radio-tarjeta);
+    }
+    [data-composition-id="g05"] #g05-c1 { left: 80px; }
+    [data-composition-id="g05"] #g05-c1 svg { --icono-relleno: var(--color-fondo-sol); }
+    [data-composition-id="g05"] #g05-c2 { left: 380px; }
+    [data-composition-id="g05"] #g05-c2 svg { --icono-relleno: var(--color-acento-1); }
+    [data-composition-id="g05"] #g05-c3 { left: 680px; }
+    [data-composition-id="g05"] #g05-c3 svg { --icono-relleno: var(--color-acento-3); }
+    /* el rótulo de la tarjeta: toma su tamaño del texto, nunca se le pone ancho fijo */
+    [data-composition-id="g05"] .g05-rotulo { font-family: var(--fuente-texto); font-weight: 700; font-size: var(--etiqueta-min); line-height: 1; letter-spacing: 0.032em; text-transform: uppercase; color: var(--color-tinta); }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g05"] ';
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(S + "#g05-g1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
+        tl.fromTo(S + "#g05-c1", { opacity: 0, scale: 0.6, rotation: -22 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.32, ease: "back.out(3)" }, 0);
+        tl.fromTo(S + "#g05-g2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.202);
+        tl.fromTo(S + "#g05-c2", { opacity: 0, scale: 0.6, rotation: 20 }, { opacity: 1, scale: 1, rotation: 7, duration: 0.32, ease: "back.out(3)" }, 2.202);
+        tl.fromTo(S + "#g05-g3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.823);
+        tl.fromTo(S + "#g05-c3", { opacity: 0, scale: 0.6, rotation: -18 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.32, ease: "back.out(3)" }, 4.823);
+        tl.to(S + ".g05-golpe", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, 6.046);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g05"] = tl;
+      })();
+    </script>
+  </div>
+</template>

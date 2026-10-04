@@ -23,7 +23,7 @@ TOLERANCIA_PX = 12                      # px del lienzo que el contenido puede s
 LADO_ESQUINA = 24                       # px a media escala de los cuadrados de las esquinas
 MIN_VISIBLE, MIN_CARA = 0.005, 0.03     # algo dibujado en el lienzo / rasgos tapados
 MIN_FONDO, MIN_FONDO_PANEL = 0.98, 0.95
-PANTALLA = (0.70, 0.50)                 # ancho y alto mínimos del contenido (zona pantalla)
+PANTALLA = (0.70, 0.75)                 # ancho y alto mínimos del contenido (zona pantalla, S-065)
 PANEL = (0.70, 0.55)                    # ídem dentro del panel
 LIBRE = (0.50, 0.50)                    # ídem dentro de cada rectángulo libre
 
@@ -264,9 +264,15 @@ def medir_grafico(leer, g, zona_segura, lienzo, cada, escala=ESCALA):
             controles.append(_control("zona_segura", fuera <= TOLERANCIA_PX, round(fuera),
                 TOLERANCIA_PX, f"se sale de la zona segura por {fuera:.0f} px (tolerancia "
                 f"{TOLERANCIA_PX} px): moverlo adentro"))
-        ok, medido, detalle = (_provecho(caja, zona_segura, PANTALLA, "de la zona segura")
-                               if g["zona"] == "pantalla"
-                               else _libres(cont, g.get("libre") or [], escala))
+        if g["zona"] == "pantalla":
+            ok, medido, detalle = _provecho(caja, zona_segura, PANTALLA, "de la zona segura")
+            if not ok and caja is not None and medido["alto"] < PANTALLA[1]:
+                # S-065: el aviso por alto dice qué hacer con el alto entero, no solo cuánto mide.
+                detalle = (f"el contenido ocupa {medido['alto'] * 100:.0f} % del alto de la zona "
+                           f"segura (mínimo {PANTALLA[1] * 100:.0f} %): agrandar los dibujos y "
+                           "repartir el contenido en todo el alto de la zona segura")
+        else:
+            ok, medido, detalle = _libres(cont, g.get("libre") or [], escala)
 
     mins = PANEL if g.get("panel") else (PANTALLA if g["zona"] == "pantalla" else LIBRE)
     controles.append(_control("tamano", ok, medido, _mins(mins), detalle))

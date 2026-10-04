@@ -1,0 +1,290 @@
+{
+  "video": "pbravo-cambio-paradigma-reel-7",
+  "estilo": "servicios-digitales-pbt",
+  "formato": "reel",
+  "video_archivo": "corte-voz.mp4",
+  "audio_archivo": "mezcla.wav",
+  "adelanto": -0.1,
+  "solo_persona": true,
+  "encuadre": {
+    "origen_y": 1.0,
+    "cortes": [
+      { "en": 0, "escala": 1.0 },
+      { "en": 6.22, "escala": 1.25 },
+      { "en": 9.23, "escala": 1.0 },
+      { "en": { "palabra": "normalmente", "desde_s": 20.0 }, "escala": 1.25 },
+      { "en": { "palabra": "explicarle", "desde_s": 22.0 }, "escala": 1.0 },
+      { "en": 41.92, "escala": 1.25 },
+      { "en": { "palabra": "ni", "desde_s": 43.6 }, "escala": 1.0 }
+    ]
+  },
+  "zoom": { "en": { "palabra": "completamente", "desde_s": 32.4 }, "hasta": 34.6, "origen_y": 0.4 },
+  "luz": { "en": { "palabra": "tienes", "desde_s": 30.9 } },
+  "fundido": true,
+  "entrada_desenfoque": true,
+  "momentos": [
+    {
+      "n": 1,
+      "desde": 0,
+      "hasta": 6.22,
+      "funcion": "HOOK",
+      "texto_hablado": "La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia.",
+      "motivo": "El gancho: la tesis del reel en una frase. La frase se arma palabra por palabra en la franja de arriba, con la palabra fuerte al final; se queda hasta el corte al titulo.",
+      "capas": [],
+      "efectos": [
+        { "tipo": "golpe_grave", "en": { "palabra": "artificial", "desde_s": 0.6 } },
+        { "tipo": "ping", "en": { "palabra": "elimina", "desde_s": 2.0 } },
+        { "tipo": "drop", "en": { "palabra": "direccion", "desde_s": 3.6 } }
+      ],
+      "grafico": {
+        "idea": "la inteligencia artificial no elimina la necesidad de direccion: la cambia",
+        "forma": "frase",
+        "contenido": [
+          "la frase del gancho en dos niveles: el renglon chico 'LA IA NO ELIMINA' y el renglon fuerte en mayusculas 'LA DIRECCION'"
+        ],
+        "zona": "banda",
+        "desde": { "palabra": "artificial", "desde_s": 0.6 },
+        "hasta": 6.22,
+        "golpes": [
+          { "en": { "palabra": "artificial", "desde_s": 0.6 }, "que": "entra el renglon chico con 'LA IA'", "pictograma": "", "texto": "LA IA" },
+          { "en": { "palabra": "elimina", "desde_s": 2.0 }, "que": "se completa el renglon chico con 'NO ELIMINA'", "pictograma": "", "texto": "NO ELIMINA" },
+          { "en": { "palabra": "direccion", "desde_s": 3.6 }, "que": "aparece el renglon fuerte: 'LA DIRECCION'", "pictograma": "", "texto": "LA DIRECCIÓN" }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "desde": 6.22,
+      "hasta": 10.37,
+      "funcion": "REVELACION",
+      "texto_hablado": "el cambio de paradigma / hasta hace muy poco si tenias una idea para un software",
+      "motivo": "El titulo del reel y el arranque del contexto. La revelacion dura 1,6 s: ninguna ventana de grafico puede dejar 1,5 s despues de su ultimo golpe sin invadir lo que sigue, asi que la tarjeta entra en 'paradigma' y acompana el cambio de seccion; el resto del momento vuelve a la persona.",
+      "capas": [],
+      "efectos": [
+        { "tipo": "golpe_grave", "en": { "palabra": "paradigma", "desde_s": 7.1 } },
+        { "tipo": "whoosh", "en": { "palabra": "poco", "desde_s": 8.7 } }
+      ],
+      "grafico": {
+        "idea": "el paradigma de construir software esta cambiando",
+        "forma": "transformacion",
+        "contenido": [
+          "un engranaje grande a la izquierda (el paradigma que habia)",
+          "una flecha curva que lo da vuelta",
+          "una chispa grande a la derecha (el paradigma que entra)",
+          "el renglon 'EL CAMBIO DE PARADIGMA' abajo de los dos dibujos"
+        ],
+        "zona": "pantalla",
+        "desde": { "palabra": "paradigma", "desde_s": 7.1 },
+        "hasta": 8.75,
+        "golpes": [
+          { "en": { "palabra": "paradigma", "desde_s": 7.1 }, "que": "aparecen los dos dibujos con la flecha entre ellos y el renglon", "pictograma": ["gear", "sparkle"], "texto": "EL CAMBIO DE PARADIGMA" }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "desde": { "palabra": "idea", "desde_s": 10.3 },
+      "hasta": 18.34,
+      "funcion": "CONTEXTO",
+      "texto_hablado": "si tenias una idea para un software tenias basicamente dos alternativas O aprendias a programar o buscabas a alguien que supiera programar.",
+      "motivo": "El antes: la idea que se abria en dos caminos. Con panel, para que la persona siga a la vista; el corte de pausa de 11,87 s cae bajo el panel y mantiene la densidad entre el primer golpe y el segundo.",
+      "capas": [],
+      "paneles": [ { "capas": [], "persona_ojos_y": 769 } ],
+      "efectos": [
+        { "tipo": "golpe_grave", "en": { "palabra": "idea", "desde_s": 10.3 } },
+        { "tipo": "ping", "en": { "palabra": "dos", "desde_s": 13.4 } },
+        { "tipo": "whoosh", "en": { "palabra": "Y", "desde_s": 18.3 } }
+      ],
+      "grafico": {
+        "idea": "antes, una idea de software tenia dos caminos: aprender a programar o buscar a alguien que supiera",
+        "forma": "bifurcacion",
+        "contenido": [
+          "una ampolleta grande arriba (la idea)",
+          "de la ampolleta salen dos caminos",
+          "el camino 1 llega a una pantalla con codigo",
+          "el camino 2 llega a una persona"
+        ],
+        "zona": "banda",
+        "golpes": [
+          { "en": { "palabra": "idea", "desde_s": 10.3 }, "que": "aparece la ampolleta", "pictograma": "lightbulb", "texto": "TU IDEA" },
+          { "en": { "palabra": "dos", "desde_s": 13.4 }, "que": "de la ampolleta salen dos caminos", "pictograma": "", "texto": "DOS CAMINOS" },
+          { "en": { "palabra": "programar", "desde_s": 15.1 }, "que": "el camino 1 llega a una pantalla con codigo", "pictograma": "code", "texto": "PROGRAMAR" },
+          { "en": { "palabra": "alguien", "desde_s": 16.7 }, "que": "el camino 2 llega a una persona", "pictograma": "user", "texto": "ALGUIEN" }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "desde": 18.34,
+      "hasta": 24.6,
+      "funcion": "PROBLEMA",
+      "texto_hablado": "Y ese segundo camino normalmente significaba explicarle tu idea a un programador,",
+      "motivo": "Sin grafico: es el puente al proceso. El segundo camino ya tiene su dibujo en el contexto y lo concreto (los tres costos) llega en el momento siguiente; aca la persona lo dice, con tres cortes de encuadre.",
+      "capas": [],
+      "efectos": []
+    },
+    {
+      "n": 5,
+      "desde": { "palabra": "esperar", "desde_s": 24.5 },
+      "hasta": 31.0,
+      "funcion": "PROBLEMA",
+      "texto_hablado": "esperar a que tuviera tiempo, pagarle y despues empezar a corregir cosas.",
+      "motivo": "Los costos del segundo camino, uno por uno en el orden en que se dicen. Con panel, para que la persona siga a la vista.",
+      "capas": [],
+      "paneles": [ { "capas": [], "persona_ojos_y": 769 } ],
+      "efectos": [
+        { "tipo": "golpe_grave", "en": { "palabra": "esperar", "desde_s": 24.5 } },
+        { "tipo": "ping", "en": { "palabra": "pagarle", "desde_s": 26.8 } },
+        { "tipo": "whoosh", "en": { "palabra": "Hoy", "desde_s": 30.5 } }
+      ],
+      "grafico": {
+        "idea": "el segundo camino eran tres costos: esperar a que tenga tiempo, pagarle y corregir",
+        "forma": "proceso",
+        "contenido": [
+          "un reloj de arena (esperar)",
+          "unos billetes (pagar)",
+          "una llave (corregir)",
+          "los tres pasos en fila, encendidos en orden"
+        ],
+        "zona": "banda",
+        "golpes": [
+          { "en": { "palabra": "esperar", "desde_s": 24.5 }, "que": "aparece el reloj de arena", "pictograma": "hourglass", "texto": "ESPERAR" },
+          { "en": { "palabra": "pagarle", "desde_s": 26.8 }, "que": "aparecen los billetes", "pictograma": "money", "texto": "PAGAR" },
+          { "en": { "palabra": "corregir", "desde_s": 29.4 }, "que": "aparece la llave", "pictograma": "wrench", "texto": "CORREGIR" }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "desde": 31.0,
+      "hasta": 34.6,
+      "funcion": "CONTRASTE",
+      "texto_hablado": "Hoy tienes una posibilidad completamente diferente.",
+      "motivo": "El giro del video: la persona vuelve a cuadro entero con la transicion de luz y el unico zoom de enfasis del reel. Sin grafico: lo concreto llega en la frase siguiente.",
+      "capas": [],
+      "efectos": [
+        { "tipo": "whoosh", "en": { "palabra": "tienes", "desde_s": 30.9 } },
+        { "tipo": "ping", "en": { "palabra": "diferente", "desde_s": 33.4 } }
+      ]
+    },
+    {
+      "n": 7,
+      "desde": { "palabra": "La", "desde_s": 34.5 },
+      "hasta": 41.92,
+      "funcion": "CONTRASTE",
+      "texto_hablado": "La inteligencia artificial puede asumir buena parte del trabajo tecnico necesario para construir software.",
+      "motivo": "Que asume hoy la inteligencia artificial, con la relacion a la vista. Con panel, para que la persona siga a la vista.",
+      "capas": [],
+      "paneles": [ { "capas": [], "persona_ojos_y": 769 } ],
+      "efectos": [
+        { "tipo": "golpe_grave", "en": { "palabra": "La", "desde_s": 34.5 } },
+        { "tipo": "ping", "en": { "palabra": "trabajo", "desde_s": 38.0 } },
+        { "tipo": "whoosh", "en": { "palabra": "Yo", "desde_s": 41.8 } }
+      ],
+      "grafico": {
+        "idea": "hoy la inteligencia artificial puede asumir buena parte del trabajo tecnico",
+        "forma": "relacion",
+        "contenido": [
+          "un robot a la derecha (la inteligencia artificial)",
+          "una pila de engranajes a la izquierda (el trabajo tecnico)",
+          "una flecha que lleva el trabajo hacia el robot",
+          "una ventana de software que sale del robot"
+        ],
+        "zona": "banda",
+        "golpes": [
+          { "en": { "palabra": "La", "desde_s": 34.5 }, "que": "aparece el robot", "pictograma": "robot", "texto": "LA IA" },
+          { "en": { "palabra": "puede", "desde_s": 36.0 }, "que": "una flecha sale del trabajo hacia el robot", "pictograma": "", "texto": "PUEDE ASUMIR" },
+          { "en": { "palabra": "trabajo", "desde_s": 38.0 }, "que": "aparece la pila de engranajes", "pictograma": "gear", "texto": "EL TRABAJO" },
+          { "en": { "palabra": "construir", "desde_s": 40.1 }, "que": "sale del robot la ventana del software", "pictograma": "app-window", "texto": "TU APP" }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "desde": 41.92,
+      "hasta": 48.49,
+      "funcion": "CONTRASTE",
+      "texto_hablado": "Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy.",
+      "motivo": "Lo que el reel no pide. La X sobre 'programador' va a pantalla completa: el grafico tapa los dos saltos de la persona (45,83 s y 46,85 s) y la frase personal se dice con la pantalla ocupada.",
+      "capas": [],
+      "efectos": [
+        { "tipo": "golpe_grave", "en": { "palabra": "programador", "desde_s": 45.0 } },
+        { "tipo": "ping", "en": { "palabra": "soy", "desde_s": 46.4 } }
+      ],
+      "grafico": {
+        "idea": "el reel no te pide que seas programador, y yo tampoco lo soy",
+        "forma": "negacion",
+        "contenido": [
+          "una pantalla con codigo grande (ser programador)",
+          "una X roja encima de la pantalla",
+          "abajo, el renglon 'YO NO LO SOY'"
+        ],
+        "zona": "pantalla",
+        "desde": { "palabra": "programador", "desde_s": 45.0 },
+        "hasta": 48.19,
+        "golpes": [
+          { "en": { "palabra": "programador", "desde_s": 45.0 }, "que": "aparece la pantalla con codigo y cae la X encima", "pictograma": ["code", "prohibit"], "texto": "PROGRAMADOR" },
+          { "en": { "palabra": "soy", "desde_s": 46.4 }, "que": "aparece el renglon de abajo", "pictograma": "", "texto": "YO NO LO SOY" }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "desde": { "palabra": "dirigir", "desde_s": 48.5 },
+      "hasta": 54.83,
+      "funcion": "PAYOFF",
+      "texto_hablado": "pero te voy a ensenar a dirigir un equipo de inteligencias artificiales que van a construir tu producto de manera profesional, tal como lo haria un equipo de desarrolladores senior.",
+      "motivo": "La promesa: tu diriges, el equipo de inteligencias artificiales construye. Con panel, para que la persona siga a la vista hasta el cierre.",
+      "capas": [],
+      "paneles": [ { "capas": [], "persona_ojos_y": 769 } ],
+      "efectos": [
+        { "tipo": "golpe_grave", "en": { "palabra": "dirigir", "desde_s": 48.5 } },
+        { "tipo": "ping", "en": { "palabra": "construir", "desde_s": 52.5 } }
+      ],
+      "grafico": {
+        "idea": "te voy a ensenar a dirigir un equipo de inteligencias artificiales que construyen tu producto",
+        "forma": "jerarquia",
+        "contenido": [
+          "una persona arriba (tu, el que dirige)",
+          "una flecha de direccion que baja",
+          "tres robots abajo (el equipo de inteligencias artificiales)",
+          "una ventana de software que sale del equipo (tu producto)"
+        ],
+        "zona": "banda",
+        "golpes": [
+          { "en": { "palabra": "dirigir", "desde_s": 48.5 }, "que": "aparece la persona arriba", "pictograma": "user", "texto": "TU" },
+          { "en": { "palabra": "inteligencias", "desde_s": 50.1 }, "que": "aparece el equipo abajo con la flecha de direccion", "pictograma": "robot", "texto": "TU EQUIPO" },
+          { "en": { "palabra": "construir", "desde_s": 52.5 }, "que": "el equipo entrega la ventana de software", "pictograma": "app-window", "texto": "TU APP" }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "desde": 54.83,
+      "hasta": 59.91,
+      "funcion": "CTA",
+      "texto_hablado": "tal como lo haria un equipo de desarrolladores senior. (sin voz nueva: el tramo sigue sonando)",
+      "motivo": "El cierre: el rotulo del sitio con el logo de la marca, sin voz nueva. A pantalla completa sobre los ultimos 4,8 s, con el fundido final.",
+      "capas": [],
+      "efectos": [
+        { "tipo": "whoosh", "en": { "palabra": "profesional", "desde_s": 55.0 } },
+        { "tipo": "cierre", "en": { "palabra": "senior", "desde_s": 59.2 } }
+      ],
+      "grafico": {
+        "idea": "el cierre: el sitio de Servicios Digitales PBT",
+        "forma": "cta",
+        "contenido": [
+          "el rotulo del enlace SERVICIOSDIGITALESPBT.SITE",
+          "el logo de la marca arriba del rotulo"
+        ],
+        "zona": "pantalla",
+        "desde": { "palabra": "profesional", "desde_s": 55.0 },
+        "hasta": 59.91,
+        "golpes": [
+          { "en": { "palabra": "profesional", "desde_s": 55.0 }, "que": "aparece el rotulo del enlace", "pictograma": "", "texto": "SERVICIOSDIGITALESPBT.SITE" },
+          { "en": { "palabra": "haria", "desde_s": 56.8 }, "que": "aparece el logo de la marca arriba del rotulo", "pictograma": "", "texto": "SERVICIOS DIGITALES PBT" }
+        ]
+      }
+    }
+  ]
+}

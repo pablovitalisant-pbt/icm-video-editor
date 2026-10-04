@@ -1,0 +1,213 @@
+{
+  "palabras": 132,
+  "lineas": [
+    {
+      "numero": 1,
+      "texto": "La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia.",
+      "tomas": [
+        {
+          "desde_i": 0,
+          "hasta_i": 12,
+          "desde": 0.131,
+          "hasta": 6.118,
+          "similitud": 1.0,
+          "dicho": "la inteligencia artificial no elimina la necesidad de dirección sino que la cambia"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "texto": "el cambio de paradigma",
+      "tomas": [
+        {
+          "desde_i": 13,
+          "hasta_i": 16,
+          "desde": 6.478,
+          "hasta": 7.68,
+          "similitud": 1.0,
+          "dicho": "el cambio de paradigma"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "texto": "hasta hace muy poco si tenías una idea para un software tenías básicamente dos alternativas O aprendías a programar o buscabas a alguien que supiera programar.",
+      "tomas": [
+        {
+          "desde_i": 17,
+          "hasta_i": 42,
+          "desde": 7.88,
+          "hasta": 18.132,
+          "similitud": 1.0,
+          "dicho": "hasta hace muy poco si tenías una idea para un software tenías básicamente dos alternativas o aprendías a programar o buscabas a alguien que supiera programar"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "texto": "Y ese segundo camino normalmente significaba explicarle tu idea a un programador,",
+      "tomas": [
+        {
+          "desde_i": 43,
+          "hasta_i": 54,
+          "desde": 18.412,
+          "hasta": 24.419,
+          "similitud": 1.0,
+          "dicho": "y ese segundo camino normalmente significaba explicarle tu idea a un programador,"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "texto": "esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas.",
+      "tomas": [
+        {
+          "desde_i": 55,
+          "hasta_i": 66,
+          "desde": 24.739,
+          "hasta": 30.426,
+          "similitud": 1.0,
+          "dicho": "esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "texto": "Hoy tienes una posibilidad completamente diferente. La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software.",
+      "tomas": [
+        {
+          "desde_i": 67,
+          "hasta_i": 86,
+          "desde": 30.706,
+          "hasta": 41.999,
+          "similitud": 1.0,
+          "dicho": "Hoy tienes una posibilidad completamente diferente La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software."
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "texto": "Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy.",
+      "tomas": [
+        {
+          "desde_i": 87,
+          "hasta_i": 101,
+          "desde": 42.04,
+          "hasta": 46.785,
+          "similitud": 1.0,
+          "dicho": "Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy."
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "texto": "pero te voy a enseñar a dirigir un equipo de inteligencias artificiales que van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior.",
+      "tomas": [
+        {
+          "desde_i": 102,
+          "hasta_i": 131,
+          "desde": 46.925,
+          "hasta": 59.8,
+          "similitud": 1.0,
+          "dicho": "Pero te voy a enseñar a dirigir un equipo de inteligencias artificiales que van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior."
+        }
+      ]
+    }
+  ],
+  "cadena": [
+    {
+      "desde_i": 0,
+      "hasta_i": 12,
+      "desde": 0.131,
+      "hasta": 6.118,
+      "similitud": 1.0,
+      "dicho": "la inteligencia artificial no elimina la necesidad de dirección sino que la cambia",
+      "numero": 1,
+      "texto": "La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia."
+    },
+    {
+      "desde_i": 13,
+      "hasta_i": 16,
+      "desde": 6.478,
+      "hasta": 7.68,
+      "similitud": 1.0,
+      "dicho": "el cambio de paradigma",
+      "numero": 2,
+      "texto": "el cambio de paradigma"
+    },
+    {
+      "desde_i": 17,
+      "hasta_i": 42,
+      "desde": 7.88,
+      "hasta": 18.132,
+      "similitud": 1.0,
+      "dicho": "hasta hace muy poco si tenías una idea para un software tenías básicamente dos alternativas o aprendías a programar o buscabas a alguien que supiera programar",
+      "numero": 3,
+      "texto": "hasta hace muy poco si tenías una idea para un software tenías básicamente dos alternativas O aprendías a programar o buscabas a alguien que supiera programar."
+    },
+    {
+      "desde_i": 43,
+      "hasta_i": 54,
+      "desde": 18.412,
+      "hasta": 24.419,
+      "similitud": 1.0,
+      "dicho": "y ese segundo camino normalmente significaba explicarle tu idea a un programador,",
+      "numero": 4,
+      "texto": "Y ese segundo camino normalmente significaba explicarle tu idea a un programador,"
+    },
+    {
+      "desde_i": 55,
+      "hasta_i": 66,
+      "desde": 24.739,
+      "hasta": 30.426,
+      "similitud": 1.0,
+      "dicho": "esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas.",
+      "numero": 5,
+      "texto": "esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas."
+    },
+    {
+      "desde_i": 67,
+      "hasta_i": 86,
+      "desde": 30.706,
+      "hasta": 41.999,
+      "similitud": 1.0,
+      "dicho": "Hoy tienes una posibilidad completamente diferente La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software.",
+      "numero": 6,
+      "texto": "Hoy tienes una posibilidad completamente diferente. La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software."
+    },
+    {
+      "desde_i": 87,
+      "hasta_i": 101,
+      "desde": 42.04,
+      "hasta": 46.785,
+      "similitud": 1.0,
+      "dicho": "Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy.",
+      "numero": 7,
+      "texto": "Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy."
+    },
+    {
+      "desde_i": 102,
+      "hasta_i": 131,
+      "desde": 46.925,
+      "hasta": 59.8,
+      "similitud": 1.0,
+      "dicho": "Pero te voy a enseñar a dirigir un equipo de inteligencias artificiales que van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior.",
+      "numero": 8,
+      "texto": "pero te voy a enseñar a dirigir un equipo de inteligencias artificiales que van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior."
+    }
+  ],
+  "tramo": {
+    "desde": 0.131,
+    "hasta": 59.8,
+    "desde_mmss": "00:00",
+    "hasta_mmss": "00:59",
+    "duracion_s": 59.669,
+    "lineas_cubiertas": 8,
+    "lineas_total": 8,
+    "sin_ubicar": []
+  },
+  "archivo": "videos\\pbravo-cambio-paradigma-reel-7\\montaje\\qa-narrativo\\corte.json",
+  "texto": "videos\\pbravo-cambio-paradigma-reel-7\\montaje\\guion-corte.txt",
+  "umbral": 0.6,
+  "ventana": 120.0
+}
