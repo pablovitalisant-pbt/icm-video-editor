@@ -4,17 +4,28 @@ Edita videos profesionales, en formato Reel o largo (A-013), combinando dos esti
 
 `ACUERDOS.md` manda: si otro archivo lo contradice, vale ACUERDOS.md.
 
-Quién lo ejecuta: un solo agente, `claude-deep` (Claude Code + DeepSeek, en PowerShell en la PC de Pablo; A-018). El ICM está escrito para que lo pueda ejecutar cualquier agente que tenga consola, lectura de archivos y de imágenes, y acceso a la web: lo que una etapa necesita está en los archivos y comandos que nombra su `CONTEXT.md`, no en skills ni plugins. (`AGENTS.md` apunta a este archivo para los agentes que buscan ese nombre.) Las paradas de Pablo son en la misma conversación: se le dice qué mirar y en qué ruta.
+Quién lo ejecuta: tú, el agente que está leyendo esto, sea cual sea el modelo o el programa (A-025). No se abre otro agente ni otro programa para que edite: las etapas se ejecutan con tus propias herramientas, que son una consola de PowerShell en la PC donde está esta carpeta, lectura de archivos y de imágenes, y acceso a la web. Lo que una etapa necesita está en los archivos y comandos que nombra su `CONTEXT.md`, no en skills ni plugins. (`AGENTS.md` apunta a este archivo para los agentes que buscan ese nombre.) Las paradas de Pablo son en la misma conversación: se le dice qué mirar y en qué ruta.
+
+## Si te piden iniciar, ejecutar o comenzar el ICM
+
+Es para editar un video: la ruta "editar con una referencia y una carpeta de material" de "Rutas del agente editor", ejecutada por ti. No es para construir el ICM, ni para leer `_construccion/`, ni para informar el estado del proyecto, ni para retomar un video anterior (eso se hace solo si Pablo nombra ese video).
+
+- Si el pedido trae la carpeta del material: empieza por la primera etapa de la ruta, sin anunciarlo.
+- Si no la trae, un solo mensaje y nada más (sin opciones, sin resumen, sin leer más archivos):
+  ```
+  PARADA inicio: falta el material del video
+  Pregunta: ¿en qué carpeta está el material (el video grabado y, si hay, el guion y el material de apoyo)? Si quieres el estilo de edición de otro video, dame también esa referencia (URL o archivo).
+  ```
 
 Cómo se corren los comandos de las etapas (comprobado de punta a punta el 2026-10-01):
-- Son de PowerShell: con la herramienta PowerShell, no con Bash (en Bash se pierden las `\` de las rutas), desde la raíz del ICM salvo que la etapa diga otra carpeta. La consola recuerda la carpeta de la llamada anterior: si un comando entró a otra carpeta (`Set-Location`), la llamada siguiente empieza con `Set-Location <raíz del ICM>` (medido el 2026-10-03: sin eso las rutas relativas de la etapa fallan con "Cannot find path"). `<id>`, `<slug>`, `<edicion>`, `<graficos>`, `<dueño>`, `<raw>` y los marcadores como `R` se reemplazan por el valor real en cada comando (los del video están en `videos/<id>/video.md`).
+- Son de PowerShell: con la herramienta de consola de PowerShell que tengas, no con Bash (en Bash se pierden las `\` de las rutas), desde la raíz del ICM salvo que la etapa diga otra carpeta. La consola recuerda la carpeta de la llamada anterior: si un comando entró a otra carpeta (`Set-Location`), la llamada siguiente empieza con `Set-Location <raíz del ICM>` (medido el 2026-10-03: sin eso las rutas relativas de la etapa fallan con "Cannot find path"). `<id>`, `<slug>`, `<edicion>`, `<graficos>`, `<dueño>`, `<raw>` y los marcadores como `R` se reemplazan por el valor real en cada comando (los del video están en `videos/<id>/video.md`).
 - Lo que la etapa manda "en segundo plano" (puede pasar del tiempo máximo de una llamada): `_sistema\herramientas\fondo.ps1`, como dice `_sistema/herramientas/CONTEXT.md`.
 - Borrar no se puede (A-020): para rehacer una salida se sobrescribe; lo que sobra se deja y se anota en `ejecucion.md`.
 - FFmpeg, el Chrome sin pantalla, `Invoke-WebRequest -OutFile` y `Copy-Item` no crean carpetas: antes de escribir en una carpeta nueva, `New-Item -ItemType Directory -Force <carpeta>`. Las herramientas de Python del ICM crean las suyas.
 
 ## Modo de ejecución: en silencio entre paradas (A-020)
 
-Se abre con `pwsh -NoProfile -File icm.ps1` en la carpeta del ICM (la primera vez, Claude Code pregunta si se confía en la carpeta: sí; sin consola, `-Pedido` y `-Salida`, ver el encabezado de `icm.ps1`): claude-deep en modo de permisos auto, sin preguntas (prohibidos: Bash, borrar, `git commit`/`push`, el modo plan y el widget de preguntas). Lo normal es que Pablo dé solo la referencia (URL o archivo) y la carpeta del material. Desde ahí:
+Vale para cualquier agente. No se usa: borrar, `git commit`/`push`, el modo plan ni los widgets de preguntas (las preguntas van como texto, en el mensaje de parada). Lo normal es que Pablo dé solo la carpeta del material y, si quiere, una referencia (URL o archivo). Desde ahí:
 
 - El único texto que el agente le escribe a Pablo es un mensaje de parada. No confirma que entendió, no avisa avances, no pregunta si sigue, no pide permiso, no resume lo hecho. Al cerrar una etapa abre la siguiente en el mismo turno; entre herramientas, nada de texto (o una línea).
 - Paradas, las únicas:
@@ -48,20 +59,22 @@ Se abre con `pwsh -NoProfile -File icm.ps1` en la carpeta del ICM (la primera ve
 | video principal | B01 paso 3 |
 | qué parte se edita | B02 paso 4 (lo elige el agente; Pablo lo ve en la parada de B05) |
 
+Lanzador opcional: `icm.ps1` abre Claude Code con DeepSeek (`claude-deep`) en esta carpeta, para quien quiera ejecutar el ICM con ese agente desde una consola. No es parte del ICM: un agente que ya está leyendo esto no lo usa ni lo necesita.
+
 ## ¿A qué vienes?
 
 | Si vienes a... | Lee |
 |---|---|
-| construir o seguir construyendo el ICM (cualquier cuenta de Claude) | `_construccion/RELEVO.md` |
-| programar un slice PBT-IA (Claude Code) | `_construccion/PROGRAMADOR.md` y el contrato `_construccion/slices/S-NNN.md` que te pasaron |
-| editar un video, o crear o actualizar un estilo | "Rutas del agente editor", abajo |
+| editar un video, o crear o actualizar un estilo (lo normal: "inicia", "ejecuta", "edita", "haz un video") | "Rutas del agente editor", abajo |
+| construir o cambiar el ICM mismo, solo si Pablo lo pide con esas palabras ("seguir construyendo el ICM", "como Director") | `_construccion/RELEVO.md` |
+| programar un slice PBT-IA, solo si te pasaron el contrato | `_construccion/PROGRAMADOR.md` y el contrato `_construccion/slices/S-NNN.md` |
 
 ## Dónde está cada cosa
 
 | Qué | Dónde |
 |---|---|
 | Contrato del proyecto (decisiones con ID) | `ACUERDOS.md` |
-| Estado de la construcción y siguiente acción | `_construccion/ESTADO.md` |
+| Estado de la construcción del ICM (no se lee para editar un video) | `_construccion/ESTADO.md` |
 | Etapas | `etapas/<ID>_<nombre>/CONTEXT.md` (bloques: A estilo de edición, M marca, G estilo de gráficos, U actualizar un estilo, B editar un video) |
 | Estilos de edición (de un video de referencia) | `estilos/edicion/<slug>/` (`estilo.md`, `EDITING_STYLE.md`, `style-system.json`, `sonidos/`, `CAMBIOS.md`) |
 | Estilos de gráficos (el look) | `estilos/graficos/<slug>/` (`estilo.md`, `DESIGN.md`, `kit/`, `ejemplos/`, `catalogo/`, `CAMBIOS.md`) |

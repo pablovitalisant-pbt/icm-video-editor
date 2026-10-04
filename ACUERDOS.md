@@ -106,6 +106,8 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 
 ### Quién ejecuta el ICM
 
+(A-018 quedó reemplazado por A-025 el 2026-10-03: claude-deep fue el agente con que se probó el ICM, no el único que lo puede ejecutar.)
+
 **A-018** (2026-10-01, Pablo; detalle: Claude) — El ICM lo ejecuta UN SOLO agente: `claude-deep` (Claude Code con DeepSeek, desde PowerShell en la PC de Pablo). Nada de lo que el agente editor tiene que hacer (crear un estilo, editar un video) puede depender de herramientas que ese agente no tiene: Claude Design / Artifacts, el navegador integrado de Claude, Windows-MCP, la VM de Cowork.
 - Verificado el 2026-10-01 con `_construccion\probar-agente.ps1` (claude-deep, modelo `deepseek-v4-flash`, headless): ve imágenes con Read (leyó bien el texto de una tarjeta y el color de fondo), busca con WebSearch, lee páginas con WebFetch (también las de Pixabay, con sus descargas), y tiene dos consolas: `PowerShell` (pwsh 7.6.3) y `Bash` (Git Bash).
 - Lo que no tiene y cómo se reemplaza: diseño de propuestas → maquetas HTML locales fotografiadas con el Chrome Headless Shell de Remotion (B11); colores y fuentes de una web → HTML/CSS con `Invoke-WebRequest` + captura con el mismo Chrome (A07); bajar un archivo de Pixabay → lo baja Pablo con el botón de la página (Pixabay corta las descargas por script con Cloudflare; B11).
@@ -139,6 +141,13 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - (Claude) Cada gráfico de un video es un archivo HTML + GSAP escrito para esa idea (`videos/<id>/graficos/compositions/<id>.html`), con sus apariciones ancladas a las palabras; HyperFrames los renderiza juntos como una capa transparente y FFmpeg la pone sobre el video de la persona (`Montaje` con `solo_persona`). Reglas del motor: `_sistema/hyperframes/CONTEXT.md`.
 - (Claude) Los 13 componentes de gráficos de Remotion (el look "tarjetas" de los dos primeros videos) salen de las rutas del agente editor. Quedan en `_sistema/remotion/` para reproducir esos dos videos; no se borran.
 
+**A-025** (2026-10-03, Pablo) — El ICM lo ejecuta cualquier agente de IA. Reemplaza a A-018.
+- (Pablo) "claude-deep siempre fue simplemente el agente con el que estoy probando el ICM, pero no es obligación usar claude-deep para ejecutar el ICM. Un ICM es para que lo ejecute cualquier agente de IA."
+- (Pablo) Un agente al que se le dice "inicia el ICM" tiene que empezar a editar un video, no leer la construcción, ni ofrecer opciones, ni abrir otro agente.
+- (Claude) El que ejecuta es el agente que lee `CLAUDE.md`, con sus propias herramientas (consola de PowerShell en la PC del ICM, lectura de archivos e imágenes, web). `CLAUDE.md` dice qué hacer ante "inicia": la ruta de editar un video; si falta la carpeta del material, una sola pregunta. La ruta de construcción (`_construccion/RELEVO.md`) se toma solo si Pablo la pide con esas palabras.
+- (Claude) `icm.ps1` queda como lanzador opcional de un agente en particular (Claude Code con DeepSeek). Las etapas no pueden exigir nada que solo tenga un agente.
+- (Claude) Lo que A-018 y A-020 decían de `claude-deep` vale como historia de las pruebas; el modo de ejecución en silencio entre paradas (A-020) sigue, para cualquier agente.
+
 **A-024** (2026-10-03, Pablo: las nueve notas de la cuarta corrida; detalle: Claude) — Lo que un gráfico muestra se reconoce, se lee y llega a tiempo.
 - (Pablo) Notas sobre `videos/pbravo-cambio-paradigma-reel-4`: elementos que aparecen tan rápido que nadie alcanza a leerlos; letreros con las letras desbordadas; con la pantalla dividida, una franja blanca arriba sin usar ("ese espacio debe ser usado por completo respetando las guías de seguridad del lienzo"); gráficos que aparecen demasiado pronto, sin contexto todavía, y desconcentran; un dibujo de programador que "no transmite de manera inmediata e inequívoca la idea de un programador".
 - (Claude) Nada entra antes de nombrarse: cada golpe declara el `texto` que muestra y `_sistema\herramientas\armar_graficos.py` controla, ya en B06 (`--revisar`), que no entre antes de que se diga. Después del último golpe quedan al menos 1,5 s.
@@ -161,3 +170,4 @@ Fuente de la verdad. Si cualquier otro archivo, prompt o conversación lo contra
 - 2026-10-03 — A-022 estilos en dos ramas (edición y gráficos), biblioteca combinable y ruta para actualizar estilos (cambia A-011).
 - 2026-10-03 — A-023 cada gráfico se hace para su idea (HyperFrames, sin plantillas); Refero Styles como fuente de estilos de gráficos.
 - 2026-10-03 — A-024 lo que un gráfico muestra se reconoce, se lee y llega a tiempo (notas de Pablo sobre la cuarta corrida): pictogramas, texto dentro de su bloque, fondo de panel completo, nada entra antes de nombrarse.
+- 2026-10-03 — A-025 el ICM lo ejecuta cualquier agente (reemplaza A-018); "inicia" es editar un video; `icm.ps1` es un lanzador opcional.
