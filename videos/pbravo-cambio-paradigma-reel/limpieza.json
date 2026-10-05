@@ -1,0 +1,97 @@
+{
+  "video": "pbravo-cambio-paradigma-reel",
+  "limpiezas": [
+    {
+      "fecha": "2026-10-05T11:05:47",
+      "archivos": 17,
+      "bytes": 619354724,
+      "borrados": [
+        {
+          "ruta": "montaje/corte-voz.mp4",
+          "bytes": 142513259,
+          "regenera": "B09"
+        },
+        {
+          "ruta": "montaje/corte.mp4",
+          "bytes": 142299655,
+          "regenera": "B08"
+        },
+        {
+          "ruta": "montaje/mezcla.wav",
+          "bytes": 17251302,
+          "regenera": "B09"
+        },
+        {
+          "ruta": "render/candidato-ronda1.mp4",
+          "bytes": 80858105,
+          "regenera": "B10b"
+        },
+        {
+          "ruta": "render/candidato.mp4",
+          "bytes": 75178315,
+          "regenera": "B10b"
+        },
+        {
+          "ruta": "render/publico/corte-voz.mp4",
+          "bytes": 142513259,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/fuentes/ArchivoNarrow-wght.ttf",
+          "bytes": 93304,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/fuentes/ArchivoSemiCondensed-wght.ttf",
+          "bytes": 263556,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/fuentes/HankenGrotesk-wght.ttf",
+          "bytes": 132892,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/fuentes/OFL-Archivo.txt",
+          "bytes": 4388,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/fuentes/OFL-ArchivoNarrow.txt",
+          "bytes": 4495,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/fuentes/OFL-HankenGrotesk.txt",
+          "bytes": 4402,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/logo-pbt-white.png",
+          "bytes": 32968,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/logo-pbt.png",
+          "bytes": 195544,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/marca.json",
+          "bytes": 2609,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/mezcla.wav",
+          "bytes": 17251302,
+          "regenera": "B10"
+        },
+        {
+          "ruta": "render/publico/yo.png",
+          "bytes": 755369,
+          "regenera": "B10"
+        }
+      ]
+    }
+  ]
+}
