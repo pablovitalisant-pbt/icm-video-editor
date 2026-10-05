@@ -28,6 +28,10 @@ TARDE_MS, QUIETO_S, FUNDIDO_S = 150, 2.0, 0.15              # umbrales de los ha
 A_MEDIO, ALFA_MIN, P_MIN = 0.6, 40, 12                      # píxel "a medio camino"
 AREA_MIN = 0.003                                            # 0,3 % del cuadro: se lee
 AREA_QUIETO = 0.001                                         # 0,1 %: el cuadro cambió
+VACIO_S = 1.0                                               # el lugar vacío cuenta desde acá
+CELDAS, CELDA_MIN, CELDAS_VACIO = 3, 0.02, 6                # 3x3; celda usada; vacío
+FONDO_DIF, ALFA_CONTENIDO = 24, 128                         # contenido; alfa que no lo es
+TRAMO_S = 0.5                                               # margen del tramo del lugar
 
 
 class ErrorMovimiento(Exception):
@@ -167,10 +171,11 @@ def _medida(ancho, alto, lado):
     return (lado, otro) if ancho <= alto else (otro, lado)
 
 
-def _medir(video, codec, fps, w, h, quiero=None):
+def _medir(video, codec, fps, w, h, quiero=None, lugares=()):
     """Un cuadro por vez por la tubería: E (E[0] = 0), cuadros, si hay alfa, el error,
     los cuadros pedidos en `quiero` (las ventanas que hay que mirar, a tamaño de
-    medición: nunca el video entero) y los cuadros con cambio del método del ancla.
+    medición: nunca el video entero), los cuadros con cambio del método del ancla y, por
+    cada lugar de `lugares`, el tramo más largo con el lugar vacío.
 
     El ancla es el primer cuadro y pasa a serlo cada cuadro k cuya área cambiada contra
     el ancla llega a AREA_QUIETO: un movimiento lento y continuo, que de un cuadro al
@@ -181,7 +186,7 @@ def _medir(video, codec, fps, w, h, quiero=None):
         "-pix_fmt", "rgba", "-"]
     proceso = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     E, anterior, cuadros, alfa, n, guardados = [0.0], None, 0, False, w * h * 4, {}
-    ancla, cambios = None, []
+    ancla, cambios, vacios = None, [], {}
     try:
         while True:
             b = proceso.stdout.read(n)
@@ -196,6 +201,18 @@ def _medir(video, codec, fps, w, h, quiero=None):
             elif area_cambiada(ancla, cuadro) >= AREA_QUIETO:
                 cambios.append(cuadros)
                 ancla = cuadro
+            for clave, caja, ini, fin in lugares:
+                if not ini <= cuadros <= fin:
+                    continue
+                v = vacios.setdefault(clave, {"mejor": 0, "desde": None, "racha": 0})
+                if vacio_en(cuadro, caja):
+                    if not v["racha"]:
+                        v["racha_ini"] = cuadros
+                    v["racha"] += 1
+                    if v["racha"] > v["mejor"]:
+                        v["mejor"], v["desde"] = v["racha"], v["racha_ini"]
+                else:
+                    v["racha"] = 0
             if quiero and cuadros in quiero:
                 guardados[cuadros] = cuadro
             anterior, cuadros = cuadro, cuadros + 1
@@ -204,7 +221,7 @@ def _medir(video, codec, fps, w, h, quiero=None):
         error = proceso.stderr.read().decode("utf-8", "replace")
         proceso.stderr.close()
         proceso.wait()
-    return E, cuadros, alfa, error, guardados, cambios
+    return E, cuadros, alfa, error, guardados, cambios, vacios
 
 
 def _pedir(video, codec, fps, expr, ancho, alto):
@@ -312,16 +329,86 @@ def _lee_ms(T, fin, fps, guardados):
 
 
 def _paquetes(ruta):
-    """Los gráficos de `paquetes.json`; lo demás del archivo se ignora."""
+    """Los gráficos y la zona segura de `paquetes.json`; lo demás se ignora."""
     if not ruta.is_file():
         raise ErrorMovimiento(f"no existe {ruta}")
     try:
-        graficos = json.loads(ruta.read_text(encoding="utf-8"))["graficos"]
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+        graficos = datos["graficos"]
         if not isinstance(graficos, list):
             raise ValueError
     except (ValueError, KeyError, TypeError):
         raise ErrorMovimiento(f"no se pudo leer {ruta}: le falta `graficos`") from None
-    return graficos
+    return graficos, datos.get("zona_segura")
+
+
+def _texto(valor, por_defecto):
+    """El texto tal como viene de `paquetes.json`, o el valor por defecto si falta."""
+    return valor if isinstance(valor, str) else por_defecto
+
+
+def _caja(datos, ancho, alto):
+    """Los cuatro bordes de una caja, o None si no los trae."""
+    if isinstance(datos, dict) and all(isinstance(datos.get(k), (int, float))
+                                       and not isinstance(datos.get(k), bool)
+                                       for k in ("x0", "y0", "x1", "y1")):
+        return datos
+    return None
+
+
+def _lugar(g, zona_segura, ancho, alto, w, h):
+    """El lugar del gráfico a tamaño de medición: su `panel` recortado al cuadro; si no
+    tiene y su zona es `pantalla`, la `zona_segura` de arriba (o el cuadro entero); si no
+    (una banda sin panel: va sobre la persona), no se mide."""
+    caja = _caja(g.get("panel"), ancho, alto)
+    if caja is None:
+        if g.get("zona") != "pantalla":
+            return None
+        caja = _caja(zona_segura, ancho, alto) or {"x0": 0, "y0": 0, "x1": ancho, "y1": alto}
+    sx, sy = w / ancho, h / alto
+    x0 = max(0, min(w, round(caja["x0"] * sx)))
+    x1 = max(0, min(w, round(caja["x1"] * sx)))
+    y0 = max(0, min(h, round(caja["y0"] * sy)))
+    y1 = max(0, min(h, round(caja["y1"] * sy)))
+    return (x0, y0, x1, y1) if x1 > x0 and y1 > y0 else None
+
+
+def _tramo_vacio(g, fps):
+    """Los cuadros del tramo del lugar: del primer golpe + 0,5 s a `hasta_s` − 0,5 s.
+    None si no hay golpes o el tramo queda vacío."""
+    if not g["golpes"]:
+        return None
+    ini = round((g["desde_s"] + g["golpes"][0]["t"] + TRAMO_S) * fps)
+    fin = round((g["hasta_s"] - TRAMO_S) * fps)
+    return (ini, fin) if fin >= ini else None
+
+
+def vacio_en(cuadro, caja):
+    """Si el lugar de ese cuadro está vacío: el fondo es el color más frecuente (los tres
+    canales de a 16 niveles; su color, el promedio de ese grupo), un píxel es contenido si
+    algún canal se aparta del fondo más de 24 y su alfa llega a 128, y el lugar (3 × 3
+    celdas iguales) está vacío si quedan 6 celdas usadas o menos, con el 2 % o más de sus
+    píxeles de contenido."""
+    x0, y0, x1, y1 = caja
+    trozo = cuadro[y0:y1, x0:x1]
+    alto, ancho = trozo.shape[:2]
+    if alto < CELDAS or ancho < CELDAS:
+        return False
+    rgb = trozo[..., :3].astype(np.uint16)
+    claves = (rgb[..., 0] // 16) * 256 + (rgb[..., 1] // 16) * 16 + (rgb[..., 2] // 16)
+    grupo = claves == int(np.argmax(np.bincount(claves.ravel(), minlength=4096)))
+    fondo = rgb[grupo].mean(axis=0)
+    dif = np.abs(rgb.astype(np.float32) - fondo).max(axis=2)
+    contenido = (dif > FONDO_DIF) & (trozo[..., 3] >= ALFA_CONTENIDO)
+    cortes_y = [round(j * alto / CELDAS) for j in range(CELDAS + 1)]
+    cortes_x = [round(i * ancho / CELDAS) for i in range(CELDAS + 1)]
+    usadas = 0
+    for j in range(CELDAS):
+        for i in range(CELDAS):
+            celda = contenido[cortes_y[j]:cortes_y[j + 1], cortes_x[i]:cortes_x[i + 1]]
+            if celda.size and celda.mean() >= CELDA_MIN:
+                usadas += 1
+    return usadas <= CELDAS_VACIO
 
 
 def _ventana(g, j, fps):
@@ -364,7 +451,7 @@ def _traer(video, codec, fps, indices, ancho, alto):
             if k in quiero}
 
 
-def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios):
+def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios, vacio=None):
     """Los golpes, el tramo quieto y la salida de un gráfico.
 
     `lee_ms` es el primer cuadro, después de T, en que se ve lo primero del golpe: la
@@ -384,7 +471,9 @@ def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios):
         tope = max(vals) if len(vals) else 0.0
         tira = f"{g['id']}-g{go['n']}.jpg"
         if tope < umbral:
-            golpes.append({"n": go["n"], "t": round(T, 3), "cambio": False,
+            golpes.append({"n": go["n"], "t": round(T, 3),
+                           "palabra": _texto(go.get("palabra"), None),
+                           "texto": _texto(go.get("texto"), None), "cambio": False,
                            "inicio_ms": None, "lee_ms": None, "pico_ms": None,
                            "dura_ms": None, "entrada": None, "tira": tira})
             continue
@@ -393,7 +482,9 @@ def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios):
         vistos = [guardados[k] for k in range(ini - 1, fin + 2) if k in guardados]
         pico = round((justos[0] - T * fps) * 1000 / fps)
         lee = _lee_ms(T, fin, fps, guardados)
-        golpes.append({"n": go["n"], "t": round(T, 3), "cambio": True,
+        golpes.append({"n": go["n"], "t": round(T, 3),
+                       "palabra": _texto(go.get("palabra"), None),
+                       "texto": _texto(go.get("texto"), None), "cambio": True,
                        "inicio_ms": round((vivos[0] - T * fps) * 1000 / fps),
                        "lee_ms": pico if lee is None else lee, "pico_ms": pico,
                        "dura_ms": round((vivos[-1] - vivos[0] + 1) * 1000 / fps),
@@ -418,8 +509,15 @@ def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios):
         vistos = [guardados[k] for k in range(ini - 1, fin + 2) if k in guardados]
         salida = {"tipo": clasificar(vistos, fps) if len(vistos) > 1 else "ninguna",
                   "dura_ms": round((vivos[-1] - vivos[0] + 1) * 1000 / fps)}
-    return {"id": g["id"], "quieto_max_s": quieto, "quieto_desde_s": quieto_desde,
-            "salida": salida, "golpes": golpes}
+    vacio_max = None if vacio is None else round(vacio["mejor"] / fps, 3)
+    vacio_desde = None if vacio is None else round(
+        (vacio["desde"] if vacio["desde"] is not None
+         else round((g["desde_s"] + g["golpes"][0]["t"] + TRAMO_S) * fps)) / fps, 3)
+    return {"id": g["id"], "idea": _texto(g.get("idea"), ""),
+            "texto_hablado": _texto(g.get("texto_hablado"), ""),
+            "zona": _texto(g.get("zona"), ""), "quieto_max_s": quieto,
+            "quieto_desde_s": quieto_desde, "vacio_max_s": vacio_max,
+            "vacio_desde_s": vacio_desde, "salida": salida, "golpes": golpes}
 
 
 def _hallazgos(hechos, fuentes):
@@ -447,6 +545,14 @@ def _hallazgos(hechos, fuentes):
                           "mensaje": f"{g['id']}: queda {g['quieto_max_s']} s sin cambiar desde "
                                      f"el segundo {g['quieto_desde_s']}: darle el reposo de su "
                                      f"estilo (DESIGN.md sección 7) o acercar los golpes"})
+        if g["vacio_max_s"] is not None and g["vacio_max_s"] > VACIO_S:
+            fuera.append({"grafico": g["id"], "golpe": None, "tipo": "vacio", "grave": False,
+                          "mensaje": f"{g['id']}: un tercio o más de su lugar queda vacío "
+                                     f"{g['vacio_max_s']} s desde el segundo "
+                                     f"{g['vacio_desde_s']}: que lo primero que entra llene "
+                                     f"el lugar o que el lugar ya traiga dibujada su "
+                                     f"estructura (_sistema/hyperframes/CONTEXT.md, "
+                                     f"\"Entrar, salir y quedarse\")"})
         if g["salida"]["tipo"] == "fundido":
             fuera.append({"grafico": g["id"], "golpe": None, "tipo": "fundido", "grave": True,
                           "mensaje": f"{g['id']} salida ({fuente['hasta_s']} s): sale por fundido; "
@@ -477,11 +583,18 @@ def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None):
     if telefono is not None and paquetes is None:
         raise ErrorMovimiento("--telefono necesita --paquetes")
     codec, ancho, alto, fps, duracion = _ficha(video)
-    graficos = _paquetes(paquetes) if paquetes is not None else None
+    graficos, zona_segura = _paquetes(paquetes) if paquetes is not None else (None, None)
     ficha_telefono = _ficha(telefono) if telefono is not None else None
     w, h = _medida(ancho, alto, LADO)
-    E, cuadros, con_alfa, error, guardados, cambios = _medir(
-        video, codec, fps, w, h, _quiero(graficos, fps) if graficos is not None else None)
+    lugares = []
+    for g in graficos or ():
+        tramo = _tramo_vacio(g, fps)
+        caja = _lugar(g, zona_segura, ancho, alto, w, h) if tramo else None
+        if caja:
+            lugares.append((g["id"], caja, max(0, tramo[0]), tramo[1]))
+    E, cuadros, con_alfa, error, guardados, cambios, vacios = _medir(
+        video, codec, fps, w, h, _quiero(graficos, fps) if graficos is not None else None,
+        lugares)
     if not cuadros:
         raise ErrorMovimiento(f"no se pudo leer {video}: {error.strip()}")
     umbral = max(UMBRAL_MIN, VECES * statistics.median(E))
@@ -526,8 +639,8 @@ def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None):
               f"quieto máximo {datos['quieto_max']['segundos']} s: {carpeta}")
         return 0
 
-    datos["graficos"] = [_de_grafico(g, E, fps, umbral, guardados, cuadros, cambios)
-                         for g in graficos]
+    datos["graficos"] = [_de_grafico(g, E, fps, umbral, guardados, cuadros, cambios,
+                                     vacios.get(g["id"])) for g in graficos]
     datos["hallazgos"] = _hallazgos(datos["graficos"], graficos)
     (carpeta / "metricas.json").write_text(
         json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")

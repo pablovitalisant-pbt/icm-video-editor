@@ -568,7 +568,7 @@
         380,
         388
       ],
-      "tapado": 0.0001,
+      "tapado": 0.0,
       "ok": true,
       "pantalla_completa": false
     },
@@ -1908,7 +1908,7 @@
         357,
         382
       ],
-      "tapado": 0.0001,
+      "tapado": 0.0,
       "ok": true,
       "pantalla_completa": false
     },

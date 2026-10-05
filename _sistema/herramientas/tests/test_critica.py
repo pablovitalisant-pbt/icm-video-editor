@@ -33,8 +33,9 @@ def notas(**cambios):
 
 
 def fallas(vistas=None):
-    """Las veinte fallas, ninguna vista salvo las que traiga `vistas` ({n: donde})."""
-    d = {str(i): {"se_ve": False, "donde": "sin ver"} for i in range(1, 21)}
+    """Las veinte fallas, ninguna vista salvo las que traiga `vistas` ({n: donde}).
+    El donde va siempre, también en las que no se ven: dice que se miró para descartarla."""
+    d = {str(i): {"se_ve": False, "donde": "no se vio, se descartó"} for i in range(1, 21)}
     for k, v in (vistas or {}).items():
         d[str(k)] = {"se_ve": True, "donde": v}
     return d
@@ -371,6 +372,27 @@ class TestCritica(Base):
         self.assertEqual(r1.returncode, 0, out1)
         self.assertEqual(out1, out2)
         self.assertEqual(_huella(self.dir), antes)
+
+    def test_37_tope_por_hallazgo_vacio(self):
+        """37a. Un hallazgo `vacio` topa `composicion` en 7, como `quieto` topa `ritmo`."""
+        lec = lector("r1", notas_=notas(composicion=9),
+                     problemas=[problema(criterio="composicion")])
+        r, out = self.corre(self.caso(
+            [vuelta(1, "r1")], {"r1": lec},
+            hallazgos={"r1": [hallazgo(tipo="vacio", grave=False)]}))
+        self.assertNotEqual(r.returncode, 2, out)
+        self.assertIn("composicion: 9 → 7 (1 hallazgo vacio)", out)
+        self.assertIn("bajo 8: composicion 7", out)
+
+    def test_37b_falla_no_vista_sin_donde(self):
+        """37b. Una falla que no se ve y no dice dónde: código 2, y el error nombra la
+        vuelta, el archivo y la falla."""
+        f = fallas()
+        f["8"] = {"se_ve": False}
+        out = self.falla_forma(self.caso([vuelta(1, "r1")],
+                                         {"r1": lector("r1", fallas_=f)}), "r1/lector.json")
+        self.assertIn("vuelta 1", out.lower(), out)
+        self.assertIn("8", out, out)
 
     def test_19_min_y_max(self):
         dos = [vuelta(1, "r1"), vuelta(2, "r2")]

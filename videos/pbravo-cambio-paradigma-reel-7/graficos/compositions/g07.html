@@ -68,7 +68,10 @@
         // golpe 1 (0.000, "artificial"): el robot y su rotulo. El contenedor aparece en 2 cuadros
         // y lo de adentro entra con el resorte del estilo (DESIGN.md 7, S-077).
         tl.fromTo(S + "#g07-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
-        tl.fromTo(S + "#g07-robot", { opacity: 0, y: -70, scale: 0.7, rotation: -18 }, Resortes.hacia("jugueton", { opacity: 1, y: 0, scale: 1, rotation: -5 }), 0);
+        // el robot entra con cuerpo pero grande y en el medio del panel (2,133 de su tamano, centrado en
+        // 540,615): lo primero que entra llena su lugar, para que el panel no quede vacio mientras el
+        // grafico se arma (CONTEXT, "Entrar, salir y quedarse"). Se corre y se achica a su lugar en el golpe 3.
+        tl.fromTo(S + "#g07-robot", { opacity: 0, scale: 1, rotation: -18, x: -310, y: 180 }, Resortes.hacia("jugueton", { opacity: 1, scale: 2.133, rotation: -5, x: -310, y: 180 }), 0);
         tl.fromTo(S + "#g07-rot1", { opacity: 0, x: 70, scale: 0.8, rotation: -12 }, Resortes.hacia("pesado", { opacity: 1, x: 0, scale: 1, rotation: 4 }), 0.14);
         // golpe 2 (1.481, "puede"): primero el rotulo (es lo que se lee), despues la flecha y su punta
         tl.fromTo(S + "#g07-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 1.481);
@@ -77,6 +80,9 @@
         tl.fromTo(S + "#g07-punta", { opacity: 0, scale: 0, transformOrigin: "0% 50%" }, Resortes.hacia("seco", { opacity: 1, scale: 1 }), 1.98);
         // golpe 3 (3.462, "trabajo"): el engranaje entra de costado, donde arranca la flecha
         tl.fromTo(S + "#g07-g3", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 3.462);
+        // y recien aca el robot se corre y se achica a su lugar de arriba a la derecha, cuando el engranaje
+        // ya lleno el costado: la flecha que estaba debajo queda a la vista, de una pieza a la otra
+        tl.to(S + "#g07-robot", Resortes.hacia("medio", { scale: 1, x: 0, y: 0 }), 3.462);
         tl.fromTo(S + "#g07-gear", { opacity: 0, x: -80, scale: 0.85, rotation: -14 }, Resortes.hacia("pesado", { opacity: 1, x: 0, scale: 1, rotation: 6 }), 3.462);
         tl.fromTo(S + "#g07-rot3", { opacity: 0, scale: 0.8, rotation: -21 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.5 }, { opacity: 1, scale: 1, rotation: -5 }), 3.602);
         // golpe 4 (5.603, "construir"): sale del robot la ventana del software

@@ -22,7 +22,8 @@ CRITERIOS = ["idea", "legibilidad", "movimiento", "ritmo", "look",
              "sincronia", "composicion", "terminacion"]
 # tipo de hallazgo en metricas.json -> (criterio que topea, tope de nota)
 TOPES_HALLAZGO = {"fundido": ("movimiento", 6), "tarde": ("sincronia", 6),
-                  "sin_cambio": ("sincronia", 6), "quieto": ("ritmo", 7)}
+                  "sin_cambio": ("sincronia", 6), "quieto": ("ritmo", 7),
+                  "vacio": ("composicion", 7)}
 # número de falla conocida -> (criterio que topea, tope de nota)
 TOPES_FALLA = {1: ("sincronia", 6), 2: ("movimiento", 6), 3: ("sincronia", 7),
                4: ("composicion", 7), 5: ("ritmo", 7), 6: ("terminacion", 7),
@@ -88,8 +89,9 @@ def revisa_fallas(n, archivo, fallas, errores):
             errores.append(f"vuelta {n}: {archivo}: la falla {k} no dice si se ve")
         elif not isinstance(f.get("se_ve"), bool):
             errores.append(f"vuelta {n}: {archivo}: la falla {k}: se_ve {f.get('se_ve')!r} no es true ni false")
-        elif f["se_ve"] and (not isinstance(f.get("donde"), str) or len(f["donde"]) < LARGO_DONDE):
-            errores.append(f"vuelta {n}: {archivo}: la falla {k} se ve y no dice dónde ({LARGO_DONDE} caracteres o más)")
+        elif not isinstance(f.get("donde"), str) or len(f["donde"]) < LARGO_DONDE:
+            errores.append(f"vuelta {n}: {archivo}: la falla {k}: falta el donde "
+                           f"(dónde se miró para descartarla, {LARGO_DONDE} caracteres o más)")
     for k in fallas:
         if k not in FALLAS_VALIDAS:
             errores.append(f"vuelta {n}: {archivo}: sobra la falla {k}")

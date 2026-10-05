@@ -350,22 +350,22 @@
         {
           "nombre": "zona_segura",
           "ok": true,
-          "medido": 3,
+          "medido": 0,
           "esperado": 12,
-          "detalle": "se sale de la zona segura por 3 px (tolerancia 12 px): moverlo adentro"
+          "detalle": "se sale de la zona segura por 0 px (tolerancia 12 px): moverlo adentro"
         },
         {
           "nombre": "tamano",
           "ok": true,
           "medido": {
-            "ancho": 1.004,
-            "alto": 0.984
+            "ancho": 0.971,
+            "alto": 0.922
           },
           "esperado": {
             "ancho": 0.7,
             "alto": 0.75
           },
-          "detalle": "ocupa 100 % del ancho de la zona segura y 98 % del alto (mínimo 70 % y 75 %): agrandar"
+          "detalle": "ocupa 97 % del ancho de la zona segura y 92 % del alto (mínimo 70 % y 75 %): agrandar"
         }
       ]
     }

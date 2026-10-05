@@ -440,9 +440,10 @@ class TestSegundaPasada(unittest.TestCase):
 
 # --- S-074: por golpe y por gráfico (paquetes.json, entrada/salida, hallazgos) ---
 
-CLAVES_GRAFICO = {"id", "quieto_max_s", "quieto_desde_s", "salida", "golpes"}
-CLAVES_GOLPE = {"n", "t", "cambio", "inicio_ms", "lee_ms", "pico_ms", "dura_ms",
-                "entrada", "tira"}
+CLAVES_GRAFICO = {"id", "idea", "texto_hablado", "zona", "quieto_max_s", "quieto_desde_s",
+                  "vacio_max_s", "vacio_desde_s", "salida", "golpes"}
+CLAVES_GOLPE = {"n", "t", "palabra", "texto", "cambio", "inicio_ms", "lee_ms", "pico_ms",
+                "dura_ms", "entrada", "tira"}
 CLAVES_SALIDA = {"tipo", "dura_ms"}
 CLAVES_HALLAZGO = {"grafico", "golpe", "tipo", "grave", "mensaje"}
 
@@ -1109,6 +1110,246 @@ class TestQuietoProlongado(unittest.TestCase):
             self.assertEqual(codigo, 0, err)
             q = metricas(carpeta / "salida")["quieto_max"]
             self.assertLessEqual(abs(q["segundos"] - 3.0), 1.5 / 30, q)
+
+
+# --- S-086: el lugar vacío de un gráfico (`vacio`) y el guion en metricas.json ---
+
+PANEL_ENTERO = {"x0": 0, "y0": 0, "x1": ANCHO, "y1": ALTO}   # 320x180: se mide 1 a 1
+ZONA_ARRIBA = {"x0": 40, "y0": 30, "x1": 280, "y1": 150}
+
+
+def bloque(cuadro, x0, y0, x1, y1, valor=255):
+    """Un rectángulo lleno, recortado al cuadro."""
+    x0, y0 = max(int(x0), 0), max(int(y0), 0)
+    x1, y1 = min(int(x1), cuadro.shape[1]), min(int(y1), cuadro.shape[0])
+    if x1 > x0 and y1 > y0:
+        cuadro[y0:y1, x0:x1] = valor
+    return cuadro
+
+
+def clip_panel(salida, dibujar, segundos=4.0, fps=30, fondo=128):
+    """Un panel opaco y liso, sin pérdida (el color exacto importa): `dibujar(k, cuadro)`
+    dibuja lo que se ve en ese cuadro."""
+    cuadros = []
+    for k in range(int(round(segundos * fps))):
+        cuadro = np.full((ALTO, ANCHO, 3), fondo, np.uint8)
+        dibujar(k, cuadro)
+        cuadros.append(cuadro)
+    return clip_sin_perdida(cuadros, salida, fps=fps)
+
+
+def paquetes_con_zona(carpeta, graficos, zona_segura=None, nombre="paquetes.json"):
+    """`paquetes.json` con los gráficos y, si se pide, la zona segura de arriba."""
+    datos = {"graficos": graficos}
+    if zona_segura is not None:
+        datos["zona_segura"] = zona_segura
+    ruta = Path(carpeta) / nombre
+    ruta.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+    return ruta
+
+
+class TestLugarVacio(unittest.TestCase):
+    """29-34. El lugar vacío se mide con píxeles: el panel si lo trae, la zona segura si
+    la zona es `pantalla`, y nada si es una banda sin panel."""
+
+    def _medir(self, carpeta, dibujar, graficos, zona_segura=None, segundos=4.0,
+               fondo=128):
+        video = clip_panel(carpeta / "panel.mp4", dibujar, segundos=segundos, fondo=fondo)
+        paquetes = paquetes_con_zona(carpeta, graficos, zona_segura)
+        salida = carpeta / "salida"
+        codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+        return codigo, out, err, salida
+
+    def test_29_pieza_chica_sola(self):
+        """29. Una pieza chica sola en una esquina 1,8 s y después el lugar lleno:
+        `vacio_max_s` entre 1,5 y 2,5, hallazgo `vacio` no grave y código 0."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+
+            def dibujar(k, c):
+                if k >= 15:
+                    bloque(c, 10, 10, 70, 50)          # una pieza en la celda de arriba a la izquierda
+                if k >= 84:                            # a los 2,8 s el lugar se llena
+                    bloque(c, 6, 6, 314, 174)
+
+            codigo, out, err, salida = self._medir(
+                carpeta, dibujar,
+                [un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),), panel=PANEL_ENTERO)])
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            m = metricas(salida)
+            g = m["graficos"][0]
+            self.assertGreaterEqual(g["vacio_max_s"], 1.5, g)
+            self.assertLessEqual(g["vacio_max_s"], 2.5, g)
+            self.assertLessEqual(abs(g["vacio_desde_s"] - 1.0), 0.1, g)
+            vacios = [h for h in m["hallazgos"] if h["tipo"] == "vacio"]
+            self.assertTrue(vacios, m["hallazgos"])
+            self.assertEqual(set(vacios[0]), CLAVES_HALLAZGO)
+            self.assertIsNone(vacios[0]["golpe"])
+            self.assertFalse(vacios[0]["grave"])
+
+    def test_30_panel_lleno_desde_el_golpe(self):
+        """30. El lugar se llena en el primer golpe y no vuelve a vaciarse: `vacio_max_s`
+        de 0,2 o menos y sin hallazgos."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+
+            def dibujar(k, c):
+                if k < 15:
+                    return
+                paso = max(0, (k - 50) // 10)          # crece 1 px cada 10 cuadros: no queda quieto
+                bloque(c, 20 - paso, 20 - paso, 300 + paso, 160 + paso)
+
+            codigo, out, err, salida = self._medir(
+                carpeta, dibujar,
+                [un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),), panel=PANEL_ENTERO)])
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            m = metricas(salida)
+            g = m["graficos"][0]
+            self.assertLessEqual(g["vacio_max_s"], 0.2, g)
+            self.assertEqual(m["hallazgos"], [])
+
+    def test_31_pieza_chica_de_0_6_s(self):
+        """31. La pieza chica sola dura 0,6 s: por debajo de 1 s, sin hallazgo `vacio`."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+
+            def dibujar(k, c):
+                if 16 <= k < 50:
+                    bloque(c, 10, 10, 70, 50)          # 0,66 s sola
+                elif k >= 50:
+                    paso = max(0, (k - 50) // 10)
+                    bloque(c, 6 - paso, 6 - paso, 314 + paso, 174 + paso)
+
+            codigo, out, err, salida = self._medir(
+                carpeta, dibujar,
+                [un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),), panel=PANEL_ENTERO)])
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            m = metricas(salida)
+            self.assertLessEqual(m["graficos"][0]["vacio_max_s"], 1.0, m["graficos"][0])
+            self.assertEqual(m["hallazgos"], [])
+
+    def test_32_zona_pantalla_sin_panel(self):
+        """32. Sin panel y con zona `pantalla`: se mide en la zona segura de arriba; una
+        pieza chica arriba y el resto vacío 1,8 s dan hallazgo."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+
+            def dibujar(k, c):
+                if k >= 15:
+                    bloque(c, 45, 35, 85, 55)          # una pieza chica arriba
+                if k >= 84:                            # a los 2,8 s se llena la zona
+                    bloque(c, 40, 30, 280, 150)
+
+            g = un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),))
+            g["zona"] = "pantalla"
+            codigo, out, err, salida = self._medir(carpeta, dibujar, [g], ZONA_ARRIBA)
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            m = metricas(salida)
+            self.assertGreaterEqual(m["graficos"][0]["vacio_max_s"], 1.5, m["graficos"][0])
+            self.assertTrue(any(h["tipo"] == "vacio" for h in m["hallazgos"]), m["hallazgos"])
+
+    def test_33_banda_sin_panel_no_se_mide(self):
+        """33. Una banda sin panel (va sobre la persona): `vacio_max_s` y `vacio_desde_s`
+        en null y sin hallazgo."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+
+            def dibujar(k, c):
+                if k >= 15:
+                    bloque(c, 10, 10, 70, 50)
+
+            codigo, out, err, salida = self._medir(
+                carpeta, dibujar,
+                [un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),))])
+            m = metricas(salida)
+            self.assertIsNone(m["graficos"][0]["vacio_max_s"], m["graficos"][0])
+            self.assertIsNone(m["graficos"][0]["vacio_desde_s"], m["graficos"][0])
+            self.assertNotIn("vacio", [h["tipo"] for h in m["hallazgos"]], m["hallazgos"])
+
+    def test_34_fondo_de_color(self):
+        """34. Fondo de un color que no es blanco ni negro y una pieza grande que no llega
+        a ser mayoría: el fondo no cuenta como contenido (el lugar sigue midiéndose vacío)."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+
+            def dibujar(k, c):
+                if k >= 15:
+                    bloque(c, 0, 60, ANCHO, 120)       # una franja: 3 de las 9 celdas
+
+            codigo, out, err, salida = self._medir(
+                carpeta, dibujar,
+                [un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),), panel=PANEL_ENTERO)],
+                fondo=64)
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            m = metricas(salida)
+            self.assertGreater(m["graficos"][0]["vacio_max_s"], 2.0, m["graficos"][0])
+            vacios = [h for h in m["hallazgos"] if h["tipo"] == "vacio"]
+            self.assertTrue(vacios, m["hallazgos"])
+            self.assertFalse(vacios[0]["grave"])
+
+
+class TestGuion(unittest.TestCase):
+    """35-36. El guion de `paquetes.json` entra en metricas.json y un paquete roto no rompe."""
+
+    def _clip(self, carpeta):
+        def dibujar(k, c):
+            if k >= 15:
+                bloque(c, 10, 10, 70, 50)
+        return clip_panel(carpeta / "guion.mp4", dibujar)
+
+    def test_35_guion_en_metricas(self):
+        """35. `idea`, `texto_hablado` y `zona` en el gráfico, `palabra` y `texto` en el
+        golpe; si el paquete no los trae, `""` y null."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = self._clip(carpeta)
+            con = un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),))
+            con["idea"] = "una idea"
+            con["texto_hablado"] = "lo que se dice"
+            con["golpes"][0]["palabra"] = "arranca"
+            con["golpes"][0]["texto"] = "ARRANCA"
+            codigo, out, err = correr(video, carpeta / "s1", "--paquetes",
+                                      paquetes_con_zona(carpeta, [con]))
+            self.assertNotEqual(codigo, 2, err)
+            g = metricas(carpeta / "s1")["graficos"][0]
+            self.assertEqual((g["idea"], g["texto_hablado"], g["zona"]),
+                             ("una idea", "lo que se dice", "banda"))
+            self.assertEqual((g["golpes"][0]["palabra"], g["golpes"][0]["texto"]),
+                             ("arranca", "ARRANCA"))
+
+            sin = un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),))
+            sin.pop("zona")
+            codigo, out, err = correr(video, carpeta / "s2", "--paquetes",
+                                      paquetes_con_zona(carpeta, [sin], nombre="sin.json"))
+            self.assertNotEqual(codigo, 2, err)
+            g = metricas(carpeta / "s2")["graficos"][0]
+            self.assertEqual((g["idea"], g["texto_hablado"], g["zona"]), ("", "", ""))
+            self.assertIsNone(g["golpes"][0]["palabra"], g["golpes"][0])
+            self.assertIsNone(g["golpes"][0]["texto"], g["golpes"][0])
+
+    def test_36_panel_fuera_del_cuadro(self):
+        """36. `paquetes.json` sin `zona_segura` y con un panel que se sale del cuadro:
+        no rompe y el lugar se mide recortado al cuadro."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = self._clip(carpeta)
+            g = un_grafico(desde=0.0, hasta=4.0, golpes=((1, 0.5),),
+                           panel={"x0": -40, "y0": -30, "x1": 400, "y1": 260})
+            g["zona"] = "pantalla"
+            codigo, out, err = correr(video, carpeta / "salida", "--paquetes",
+                                      paquetes_con_zona(carpeta, [g]))
+            self.assertNotEqual(codigo, 2, f"{out} {err}")
+            self.assertTrue((carpeta / "salida" / "metricas.json").is_file(), err)
+            medido = metricas(carpeta / "salida")["graficos"][0]
+            self.assertIsNotNone(medido["vacio_max_s"], medido)
 
 
 if __name__ == "__main__":

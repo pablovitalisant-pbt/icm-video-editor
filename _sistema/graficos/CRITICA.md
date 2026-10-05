@@ -38,7 +38,7 @@ Cada una dice a qué criterio le pone tope y cuál. El tope lo aplica `critica.p
 | 6 | Texto que toca o pasa el borde de su bloque; una palabra, una dirección web o un nombre partidos en dos renglones. | `terminacion` | 7 |
 | 7 | Un dibujo que no se reconoce sin leer su rótulo. | `idea` | 7 |
 | 8 | Rótulos sin dibujo: una lista de una presentación en lugar de un gráfico, o una caja con un rótulo que serviría igual con el texto de otra idea. | `idea` | 6 |
-| 9 | Un gráfico chico perdido en un fondo grande: un tercio o más de su lugar queda vacío durante más de 1 s. | `composicion` | 7 |
+| 9 | Un gráfico chico perdido en un fondo grande: un tercio o más de su lugar queda vacío durante más de 1 s (hallazgo `vacio`, que lo mide; también se marca si se ve en un gráfico que la herramienta no mide). | `composicion` | 7 |
 | 10 | Una franja sin usar sobre un panel. | `composicion` | 7 |
 | 11 | Dos textos a la vista en un cambio: el que se va todavía se ve cuando llega el que entra. | `terminacion` | 7 |
 | 12 | Un texto visible mientras su caja cambia de tamaño. | `movimiento` | 7 |
@@ -51,7 +51,7 @@ Cada una dice a qué criterio le pone tope y cuál. El tope lo aplica `critica.p
 | 19 | Un salto: algo cambia de lugar o de tamaño de un cuadro al siguiente sin movimiento que lo lleve. | `movimiento` | 7 |
 | 20 | Algo que no es del estilo: una letra, un color o una forma que su `DESIGN.md` no trae, o más colores por pantalla de los que permite. | `look` | 6 |
 
-Además, los hallazgos de `metricas.json` ponen su tope aunque nadie marque la falla: `tarde` y `sin_cambio`, `sincronia` 6; `fundido`, `movimiento` 6; `quieto`, `ritmo` 7.
+Además, los hallazgos de `metricas.json` ponen su tope aunque nadie marque la falla: `tarde` y `sin_cambio`, `sincronia` 6; `fundido`, `movimiento` 6; `quieto`, `ritmo` 7; `vacio`, `composicion` 7.
 
 ## Qué se escribe en cada vuelta
 
@@ -60,7 +60,7 @@ Dos archivos, cada uno de quien lo sabe. Las rutas de adentro se escriben desde 
 **El lector**, en `videos/<id>/graficos/critica/r<N>/lector.json` (uno por vuelta):
 
 - `quien`: `"aparte"` (un lector que no hizo ni corrigió los gráficos) o `"mismo"` (no hubo cómo abrir uno: `etapas/B10c_critica/CONTEXT.md`, paso 3).
-- `fallas`: las veinte, con su número como clave (`"1"` a `"20"`): `se_ve` (`true` o `false`) y `donde` (gráfico, segundo y archivo; obligatorio cuando se ve).
+- `fallas`: las veinte, con su número como clave (`"1"` a `"20"`): `se_ve` (`true` o `false`) y `donde` (gráfico, segundo y archivo; va siempre: cuando se ve, dónde; cuando no, qué se miró para descartarla).
 - `notas`: los ocho criterios, cada uno con `nota` (entero de 1 a 10) y `evidencia` (20 caracteres o más que nombren un gráfico, un segundo o un archivo de la vuelta).
 - `problemas`: los tres peores (o menos, si no hay tres; con alguna nota bajo 8 o alguna falla vista tiene que haber de uno a tres), en orden de daño: `grafico`, `t` (segundo del video), `que` (lo que se ve), `causa` (lo que se ve que lo produce) y `criterio` (a cuál de los ocho daña).
 - `anteriores` (desde la vuelta 2; uno por cada problema de `problemas` de la vuelta anterior): `problema` (su número en esa lista, desde 1), `sigue` (`true` si se sigue viendo) y `donde` (el archivo de ESTA vuelta donde se comprobó; tiene que existir).
@@ -74,7 +74,7 @@ Un `lector.json` de ejemplo, de una vuelta 2 (dos de las veinte fallas y dos de 
   "quien": "aparte",
   "fallas": {
     "8": {"se_ve": true, "donde": "g01, 0,7 a 4,0 s (r2/g01-g3.jpg): tres rótulos y ningún dibujo"},
-    "16": {"se_ve": false, "donde": "r2/telefono.jpg"}
+    "16": {"se_ve": false, "donde": "r2/telefono.jpg: los 22 rótulos, con sus tildes"}
   },
   "notas": {
     "idea": {"nota": 6, "evidencia": "g01, 0,7 a 4,0 s (r2/g01-g3.jpg): tres rótulos sin dibujo; serviría con el texto de otra idea"},

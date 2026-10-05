@@ -67,11 +67,14 @@
         // golpe 1 (0.000, "idea"): la ampolleta y su rotulo. El contenedor aparece en 2 cuadros
         // y lo de adentro entra con el resorte del estilo (DESIGN.md 7, S-077).
         tl.fromTo(S + "#g03-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
-        tl.fromTo(S + "#g03-bulbo", { opacity: 0, scale: 0, rotation: -27, transformOrigin: "50% 50%" }, Resortes.hacia("jugueton", { opacity: 1, scale: 1, rotation: -7 }), 0);
+        // la ampolleta entra con cuerpo pero grande y en el medio del panel (1,333 de su tamano, centrada
+        // en 540,615): lo primero que entra llena su lugar, para que el panel no quede vacio mientras el
+        // grafico se arma (CONTEXT, "Entrar, salir y quedarse"). Se corre y se achica a su lugar en el golpe 3.
+        tl.fromTo(S + "#g03-bulbo", { opacity: 0, scale: 1, rotation: -20, x: -40, y: 125 }, Resortes.hacia("jugueton", { opacity: 1, scale: 1.333, rotation: -7, x: -40, y: 125 }), 0);
         tl.fromTo(S + "#g03-rot1", { opacity: 0, scale: 0, rotation: -20 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.5 }, { opacity: 1, scale: 1, rotation: -4 }), 0.14);
-        // el hueco hasta "dos" (2,5 s): un solo destacado de la ampolleta, una vez, sin latido
-        tl.to(S + "#g03-bulbo", { scale: 1.06, duration: 0.15, ease: "power2.out" }, 1.85);
-        tl.to(S + "#g03-bulbo", { scale: 1, duration: 0.15, ease: "power2.inOut" }, 2);
+        // el hueco hasta "dos" (1,75 s): la ampolleta no queda muerta donde esta: crece muy lento hasta el
+        // final del tramo (reposo, DESIGN.md 7). Un empuje continuo, nunca un pulso (S-084).
+        tl.to(S + "#g03-bulbo", { scale: 1.373, duration: 1.75, ease: "none" }, 1.25);
         // golpe 2 (3.052, "dos"): primero el rotulo (es lo que se lee), despues los dos caminos, uno tras otro
         tl.fromTo(S + "#g03-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 3.052);
         tl.fromTo(S + "#g03-rot2", { opacity: 0, x: -80, rotation: -12 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.5 }, { opacity: 1, x: 0, rotation: 4 }), 3.052);
@@ -80,6 +83,8 @@
         // golpe 3 (4.765, "programar"): el camino 1 llega a una pantalla con codigo.
         // El dibujo entra primero, como sticker grande (DESIGN.md 7): es lo que se lee en su segundo.
         tl.fromTo(S + "#g03-g3", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 4.765);
+        // y recien aca la ampolleta se corre y se achica a su lugar del Y, cuando ya llego lo que llena el panel
+        tl.to(S + "#g03-bulbo", Resortes.hacia("medio", { scale: 1, x: 0, y: 0 }), 4.765);
         tl.fromTo(S + "#g03-code", { opacity: 0, scale: 0.8, x: -70, rotation: -14 }, Resortes.hacia("jugueton", { opacity: 1, scale: 1, x: 0, rotation: 6 }), 4.765);
         tl.fromTo(S + "#g03-rot3", { opacity: 0, scale: 0, rotation: -21 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.5 }, { opacity: 1, scale: 1, rotation: -5 }), 4.905);
         // golpe 4 (6.347, "alguien"): el camino 2 llega a una persona, entrando desde abajo

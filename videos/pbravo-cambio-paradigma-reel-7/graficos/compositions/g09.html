@@ -72,9 +72,14 @@
         // Cada pieza entra con una receta distinta (de arriba, de costado, desde su centro) para que
         // la jerarquia no se arme con el mismo gesto tres veces (DESIGN.md 7, S-077).
         tl.fromTo(S + "#g09-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
-        tl.fromTo(S + "#g09-persona", { opacity: 0, scale: 0, rotation: -24 }, Resortes.hacia("jugueton", { opacity: 1, scale: 1, rotation: -5 }), 0);
+        // la persona entra con cuerpo pero grande y en el medio del panel (2,909 de su tamano, centrada en
+        // 540,615): lo primero que entra llena su lugar, para que el panel no quede vacio mientras el
+        // grafico se arma (CONTEXT, "Entrar, salir y quedarse"). Se corre y se achica a su lugar en el golpe 2.
+        tl.fromTo(S + "#g09-persona", { opacity: 0, scale: 1, rotation: -24, y: 220 }, Resortes.hacia("jugueton", { opacity: 1, scale: 2.909, rotation: -5, y: 220 }), 0);
         tl.fromTo(S + "#g09-rot1", { opacity: 0, scale: 0.6, rotation: 11 }, Resortes.hacia("pesado", { opacity: 1, scale: 1, rotation: 4 }), 0.25);
         tl.fromTo(S + "#g09-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 1.541);
+        // y la persona se corre y se achica a su lugar de arriba, cuando el equipo ya lleno la base
+        tl.to(S + "#g09-persona", Resortes.hacia("medio", { scale: 1, y: 0 }), 1.541);
         trazar("#g09-flecha", 1.541, 0.30);
         tl.fromTo(S + "#g09-punta", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 1.78);
         tl.fromTo(S + "#g09-rot2", { opacity: 0, x: -70, scale: 0.85, rotation: -10 }, Resortes.hacia("pesado", { opacity: 1, x: 0, scale: 1, rotation: -4 }), 1.541);

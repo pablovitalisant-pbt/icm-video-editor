@@ -3,11 +3,10 @@
     <!-- g10: el cierre: el sitio de Servicios Digitales PBT | forma: cta -->
     <!-- fondo a pantalla completa: darle el color de fondo del estilo -->
     <div id="g10-fondo"></div>
-    <!-- golpe 1 (t 0.000 s, "profesional"): el bloque del cierre, blanco y de punta a punta
-         de la zona segura (65,278 - 1015,1240), con el rotulo del enlace en su medio -->
+    <!-- golpe 1 (t 0.000 s, "profesional"): el bloque del cierre, blanco, adentro de la zona segura
+         (80,309 - 1000,1209), con la llamada a la accion en su banda de destacado -->
     <div id="g10-g1" class="g10-golpe">
       <div id="g10-tarjeta"></div>
-      <div id="g10-brillo"></div>
       <div id="g10-enlace" class="k-titulo">SERVICIOSDIGITALESPBT.SITE</div>
     </div>
     <!-- golpe 2 (t 1.681 s, "haría"): el logo de la marca entra arriba del rotulo, adentro del bloque -->
@@ -18,38 +17,32 @@
     [data-composition-id="g10"] #g10-fondo { position: absolute; inset: 0; background: var(--fondo-pantalla); }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g10"] .g10-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    /* el bloque del cierre: una tarjeta blanca que ocupa la zona segura entera (65,278 - 1015,1240),
-       para que el cierre no quede como una pieza chica en un fondo celeste vacio.
-       Va derecha, sin el giro del estilo: inclinada se sale de la zona segura. */
+    /* el bloque del cierre: una tarjeta blanca adentro de la zona segura (80,309 - 1000,1209), mas chica
+       que la zona para que la llamada a la accion mande y para que el reposo (crecer a 1,03) la deje
+       adentro. Va derecha, sin el giro del estilo: inclinada se sale de la zona segura. */
     [data-composition-id="g10"] #g10-tarjeta {
-      position: absolute; left: 65px; top: 278px; width: 950px; height: 962px;
+      position: absolute; left: 80px; top: 309px; width: 920px; height: 900px;
       box-sizing: border-box;
       background: var(--color-fondo);
       border: var(--borde-grueso) solid var(--color-borde);
       border-radius: var(--radio-bloque);
     }
-    /* el rotulo del enlace: la llamada a la accion, el texto mas grande de su pantalla.
-       Va en una sola linea (no se parte) y en el medio de la tarjeta. Al destacarse prende su
-       fondo, no cambia de tamano: el bloque ya llega a los bordes de la zona segura. */
+    /* la llamada a la accion: la banda de destacado del estilo (Mint Pop) de punta a punta de la tarjeta,
+       con el texto mas grande de su pantalla adentro, en una sola linea (una direccion web no se parte). */
     [data-composition-id="g10"] #g10-enlace {
-      position: absolute; left: 65px; top: 760px;
-      width: 950px; box-sizing: border-box; text-align: center;
+      position: absolute; left: 80px; top: 734px;
+      width: 920px; box-sizing: border-box; text-align: center;
+      background: var(--color-fondo-menta);
+      border: var(--borde-base) solid var(--color-borde);
       border-radius: var(--radio-bloque);
-      padding: 26px 24px;
+      padding: 70px 40px;
       font-family: var(--fuente-texto); font-weight: 800;
-      font-size: 52px; line-height: 1.15; letter-spacing: 0.01em;
+      font-size: 56px; line-height: 1.15; letter-spacing: 0.01em;
       white-space: nowrap;
       color: var(--color-tinta);
     }
-    /* el destacado del enlace: una capa del color del sol, justo debajo del texto, que se prende y se
-       apaga sin cambiar el tamano de nada (el bloque ya llega a los bordes de la zona segura) */
-    [data-composition-id="g10"] #g10-brillo {
-      position: absolute; left: 65px; top: 760px; width: 950px; height: 112px;
-      box-sizing: border-box; border-radius: var(--radio-bloque);
-      background: var(--color-fondo-sol); opacity: 0;
-    }
-    /* el logo de la marca: arriba del rotulo, y mas chico que la llamada a la accion (864x258, en su proporcion) */
-    [data-composition-id="g10"] #g10-logo { position: absolute; left: 370px; top: 610px; width: 340px; height: 102px; }
+    /* el logo de la marca: arriba de la llamada a la accion, y mas chico que ella (864x258, en su proporcion) */
+    [data-composition-id="g10"] #g10-logo { position: absolute; left: 370px; top: 572px; width: 340px; height: 102px; }
     </style>
     <script src="estilo/vendor/gsap.min.js"></script>
     <script src="estilo/vendor/resortes.js"></script>
@@ -64,9 +57,11 @@
         // golpe 2 (1.681, "haria"): el logo de la marca, arriba del rotulo
         tl.fromTo(S + "#g10-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 1.681);
         tl.fromTo(S + "#g10-logo", { opacity: 0, x: 60, scale: 0.8, rotation: 8 }, Resortes.hacia("jugueton", { opacity: 1, x: 0, scale: 1, rotation: 0 }), 1.681);
-        // el hueco hasta la salida (1,2 s): el rotulo del enlace se destaca una sola vez, prendiendo su fondo
-        tl.to(S + "#g10-brillo", { opacity: 1, duration: 0.15, ease: "power2.out" }, 3);
-        tl.to(S + "#g10-brillo", { opacity: 0, duration: 0.15, ease: "power2.inOut" }, 3.15);
+        // el hueco hasta la salida (1,2 s): el cierre entero no queda muerto, crece muy lento, cada pieza en
+        // su centro (reposo, DESIGN.md 7): un empuje continuo, nunca un pulso (S-084)
+        tl.to(S + "#g10-tarjeta", { scale: 1.03, duration: 1.225, ease: "none" }, 2.9);
+        tl.to(S + "#g10-enlace", { scale: 1.03, duration: 1.225, ease: "none" }, 2.9);
+        tl.to(S + "#g10-logo", { scale: 1.03, duration: 1.225, ease: "none" }, 2.9);
         /* la salida tambien apaga el fondo: el video cierra con fundido a negro y este es su ultimo grafico */
         tl.to(S + ".g10-golpe", { y: 80, duration: 0.25, ease: "power2.in" }, 4.125);
         tl.to(S + ".g10-golpe", { opacity: 0, duration: 0.066 }, 4.31);

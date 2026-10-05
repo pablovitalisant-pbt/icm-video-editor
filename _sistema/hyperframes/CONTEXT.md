@@ -127,6 +127,8 @@ Más que recetas sueltas: siete técnicas completas para animar un dibujo (const
 
 Demo de todo esto: `_sistema/hyperframes/tecnicas/compositions/t8.html` (`TECNICAS.md`).
 
+El lugar no queda vacío mientras el gráfico se arma: si el primer golpe trae una sola cosa y lo siguiente llega segundos después, esa cosa entra grande y al medio de su lugar y se corre y se achica cuando llega lo siguiente (un cambio de lugar con resorte), o el lugar ya trae dibujada su estructura (los caminos, los casilleros, la línea que después se llena). Una pieza chica sola en un rincón de un panel durante más de 1 s es la falla 9 de `_sistema/graficos/CRITICA.md`.
+
 Entrar (se elige la que cuenta la idea, no siempre la misma). En el segundo del golpe tiene que verse algo: lo primero que entra arranca en su `t` ya con cuerpo (un rótulo que aparece, una pieza que entra desde 0,8 de su tamaño, no desde 0). Lo que tarda en verse (un trazo que se dibuja, algo que crece desde un punto) va encadenado después de eso, nunca primero; `movimiento.py` mide cuándo se ve lo primero (`lee_ms`), no cuándo entra lo más grande:
 
 - subir tras una máscara: el texto sube desde abajo de un borde que lo tapa (contenedor con `overflow: hidden`); sin opacidad;

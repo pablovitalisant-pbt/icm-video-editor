@@ -142,6 +142,39 @@ El lector aparte de la vuelta 4 (`"quien": "aparte"`, `critica/r4/lector.json`) 
 - Paso 4, la parada: el candidato pesa 80,6 MB, así que se armó la vista previa en 720p (`render/vista-previa.mp4`, 7,9 MB).
 - **Lo que va dicho en "Decidí yo"**: `critica.py` cerró en `TOPE` con **ritmo 7** (la falla 17: el lector aparte sigue viendo la misma fila de tarjetas blancas de contorno negro sobre la banda celeste en g05 y g07, y el mismo panel y las mismas piezas en g03 y g09). Las otras siete notas quedaron en 8 o más. Todas las vueltas de esta corrida las juzgó un lector aparte (`"quien": "aparte"`), nunca el mismo que corrige. El desvío del globo que se había anotado en la vuelta 1 (un pictograma que el plan no pedía) quedó resuelto en la vuelta 3 → 4.
 
+## B11 — revisión, ronda 6 (2026-10-05, con los tres cambios que pidió Pablo) y B12 — entrega
+
+Pablo aprobó el candidato con tres cambios y pidió la entrega sin volver a preguntar. Los tres se corrigieron en el archivo de cada gráfico y la etapa se cerró con la vuelta 6 de la crítica.
+
+Los tres cambios:
+
+- **(1) 0:55, el cierre (g10): la dirección web se leía chica dentro de una tarjeta blanca grande; la llamada a la acción tenía que ser lo que mejor se lee.** El enlace pasó de renglón a banda de destacado del estilo (`--color-fondo-menta`, borde base, 56 px, `font-weight: 800`, `white-space: nowrap`), de punta a punta de la tarjeta (920 px de ancho, `left: 80px`, `top: 734px`, `padding: 70px 40px`); la tarjeta bajó a 920 × 900 en (80,309) y el logo a 340 × 102 arriba del enlace. Se sacó `#g10-brillo` y su regla (era un destello del sol detrás del texto, que además viola el §2 del estilo: el sol no va detrás de texto). **Un primer intento dejó la dirección cortada por el borde de la banda** (56 px ≈ 788 px de ancho contra 774 px de contenido con la banda corta): se corrigió ensanchando la banda a la tarjeta entera y se verificó con una segunda tira que la dirección entra con aire a los dos lados y sigue adentro de la tarjeta con el reposo a 1,03.
+- **(2) En g03, g05 y g10 había un pulso donde el estilo pide su reposo.** Los tres destacados (escala 1 → 1,06 → 1 en 0,3 s) se habían puesto en B10c para tapar tramos `quieto`; el estilo no pide latido en esos tramos (S-084: un empuje continuo, nunca un pulso). Se reemplazaron por el reposo de DESIGN.md 7 en cada pieza (`scale: 1.03`, `ease: "none"`, en el centro de cada una): g03 `#g03-bulbo` 1,75 s desde 1,25; g05 `#g05-c1` y `#g05-c2` 2,9 s desde 3,14 y `#g05-c3` 0,92 s desde 5,13; g10 `#g10-tarjeta`, `#g10-enlace` y `#g10-logo` 1,225 s desde 2,9.
+- **(3) 0:10, 0:35 y 0:49 (g03, g07, g09): el gráfico arrancaba con una pieza chica sola en su panel; el lugar no tenía que quedar vacío mientras se arma.** Lo primero que entra ahora entra con cuerpo, grande y centrado en su lugar, y recién se corre y se achica a su sitio en el golpe que llena el panel (CONTEXT, "Entrar, salir y quedarse"): g03 `#g03-bulbo` a 1,333× (centrada en 540,615) y el achique al golpe 3 (4,765 s, `Resortes.hacia("medio", { scale: 1, x: 0, y: 0 })`); g07 `#g07-robot` a 2,133× y el achique al golpe 3 (3,462 s); g09 `#g09-persona` a 2,909× y el achique al golpe 2 (1,541 s). El achique se ató al golpe que deja el panel lleno: si se movía antes, el panel quedaba vacío en el hueco del medio y `movimiento.py` lo marcaba `vacio`.
+
+Controles, en orden:
+
+- `lint` 0 errores; `revisar_kit.py --check` OK.
+- `hf.ps1 snapshot` de los cinco gráficos tocados (tiras de contacto, antes de la corrida larga): la dirección del cierre entra con aire, el reposo deja todo adentro de la zona segura en los cinco.
+- `vuelta_graficos.py --medir 6` en segundo plano, 355 s → `graficos/critica/r6/`: `metricas.json` con `hallazgos: []`, `vacio` 0 s en g03, g05, g07 y g10 y 0,167 s en g09, `quieto` entre 0,867 y 1,467 s. Es la vuelta con la que se cierra (las vueltas 1 a 5 quedan como registro).
+- `capa_final.py` sobre `graficos/capa.webm` (desenfoque de movimiento, obturador 180°): en segundo plano, `OK 1798 cuadros` en 1821 s; sobrescribió `capa.webm` y `capa.webm.json`.
+- `qa_graficos.py` `OK 8 gráficos` sobre la capa final; `overlay` de FFmpeg sobre `render/persona.mp4` → `render/candidato.mp4` (81,6 MB).
+- `qa_cara.py` en segundo plano: `OK ningun grafico tapa la cara (118 muestras con cara)` en 148 s.
+
+B12 — entrega:
+
+- `qa_final.py` sobre el candidato (`render/qa-candidato.json`): `ok: true`, todo en verde (la sonoridad no se movió: −16,8 LUFS).
+- Se creó `final/` y se copió el candidato a `final/FINAL.mp4`: **mismo hash, True** (81.632.236 bytes).
+- `qa_final.py` sobre `final/FINAL.mp4` → `final/qa-final.json`: `OK`, `ok: true`, 15 de 15 controles en verde, ninguno sin verde.
+- `final/REPORTE.md` escrito.
+- El pedido era "haz la entrega (B12) sin volver a preguntarme", así que la parada de B11 quedó respondida con estos tres cambios y el FIN cierra el video.
+
+Problemas resueltos y decisiones por defecto:
+
+- **La dirección cortada en el primer armado de la banda** (arriba): se resolvió en la misma etapa, sin preguntar, y quedó verificada con una tira de contacto.
+- La entrega se hizo por defecto a `final/`, como dice B12.
+- **Sobrantes que quedan y no se borran (A-020)**: `_tmp_medir.py` en la raíz del ICM (guion de medición de las vueltas de disposición; reemplazado por `movimiento.py`), y `render/cuadros/c33.png` y `c34.png`, que quedaron de la tira de 34 cuadros de una corrida anterior de B11 (la tira nueva de 32 los tapó de c01 a c32 y no los usa).
+
 ## B11 — revisión (corrida anterior, antes de la última B10c — queda como registro)
 
 La corrida de B11 que sigue es anterior a B10c: los gráficos cambiaron después, así que se volvió a correr entera sobre el candidato nuevo.
