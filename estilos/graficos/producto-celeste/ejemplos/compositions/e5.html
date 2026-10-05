@@ -26,6 +26,7 @@
     </style>
 
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var tl = gsap.timeline({ paused: true });
@@ -33,19 +34,31 @@
         var letras = document.querySelector("#e5-letras");
         var frase = "Pruébalo gratis";
 
-        tl.fromTo("#e5-g1", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
-          { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        // Caja de pedido: crece desde su centro (§7, caja)
+        tl.fromTo("#e5-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
+        tl.fromTo("#e5-g1", { scale: 0.6, transformOrigin: "50% 50%" },
+          Resortes.hacia("medio", { scale: 1, immediateRender: false }), 0);
 
+        // Frase que se escribe: letra por letra, 30 caracteres por segundo (§7)
+        tl.fromTo("#e5-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0.5);
         var n = { v: 0 };
-        tl.fromTo("#e5-g2", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.5);
-        tl.fromTo(n, { v: 1 }, { v: frase.length, duration: 0.5, ease: "none",
+        tl.fromTo(n, { v: 0 }, { v: frase.length, duration: frase.length / 30, ease: "none",
           onUpdate: function () { letras.textContent = frase.slice(0, Math.round(n.v)); } }, 0.5);
 
-        tl.fromTo("#e5-enviar", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 1.15);
-        tl.fromTo("#e5-g3", { opacity: 0, scale: 0.8, transformOrigin: "0% 50%" },
-          { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, 1.3);
+        // El boton de enviar empuja una vez (no es entrada ni salida)
+        tl.fromTo("#e5-enviar", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.15);
 
-        tl.to("#e5-g1, #e5-g3", { opacity: 0, scale: 0.97, duration: 0.15, ease: "power2.in" }, fin - 0.35);
+        // Pildora con la direccion
+        tl.fromTo("#e5-g3", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 1.3);
+        tl.fromTo("#e5-g3", { scale: 0.8, transformOrigin: "0% 50%" },
+          Resortes.hacia({ respuesta: 0.22, amortiguacion: 1 }, { scale: 1, immediateRender: false }), 1.3);
+
+        // Reposo (§7)
+        tl.to("#e5-g1", { scale: 1.03, duration: fin - 0.35 - 1.9, ease: "none" }, 1.9);
+
+        // Salida (§7)
+        tl.to("#e5-g1, #e5-g3", { scale: 0.97, y: 40, duration: 0.2, ease: "power2.in" }, fin - 0.35);
+        tl.to("#e5-g1, #e5-g3", { opacity: 0, duration: 0.066 }, fin - 0.15);
 
         window.__timelines = window.__timelines || {};
         window.__timelines["e5"] = tl;

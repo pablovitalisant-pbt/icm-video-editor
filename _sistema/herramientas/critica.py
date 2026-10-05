@@ -1,8 +1,10 @@
-"""critica.py (S-075): la compuerta de las vueltas de crítica de los gráficos.
+"""critica.py (S-085): la compuerta de las vueltas de crítica de los gráficos.
 
-No opina sobre la crítica: comprueba que esté bien hecha (cada nota con su evidencia, los
-topes que fijan los hallazgos medidos, los arreglos de la vuelta anterior comprobados) y
-dice si se sigue, si falta otra vuelta o si se llegó al máximo.
+Las notas las pone el lector, en un archivo por vuelta (`<revisado>/lector.json`); esta
+herramienta comprueba la forma de los dos archivos, calcula la nota que vale de cada
+criterio (la del lector, bajada a los topes de las fallas vistas, de los hallazgos medidos
+y de los problemas que siguen) y da el veredicto. Nadie corrige una nota a mano; esta
+herramienta no escribe nada.
 
 Uso:  python critica.py <critica.json> [--min 3] [--max 5]
 """
@@ -19,138 +21,230 @@ if hasattr(sys.stdout, "reconfigure"):
 CRITERIOS = ["idea", "legibilidad", "movimiento", "ritmo", "look",
              "sincronia", "composicion", "terminacion"]
 # tipo de hallazgo en metricas.json -> (criterio que topea, tope de nota)
-TOPES = {"fundido": ("movimiento", 6), "tarde": ("sincronia", 6),
-         "sin_cambio": ("sincronia", 6), "quieto": ("ritmo", 7)}
+TOPES_HALLAZGO = {"fundido": ("movimiento", 6), "tarde": ("sincronia", 6),
+                  "sin_cambio": ("sincronia", 6), "quieto": ("ritmo", 7)}
+# número de falla conocida -> (criterio que topea, tope de nota)
+TOPES_FALLA = {1: ("sincronia", 6), 2: ("movimiento", 6), 3: ("sincronia", 7),
+               4: ("composicion", 7), 5: ("ritmo", 7), 6: ("terminacion", 7),
+               7: ("idea", 7), 8: ("idea", 6), 9: ("composicion", 7),
+               10: ("composicion", 7), 11: ("terminacion", 7), 12: ("movimiento", 7),
+               13: ("ritmo", 7), 14: ("composicion", 7), 15: ("look", 7),
+               16: ("terminacion", 7), 17: ("ritmo", 7), 18: ("legibilidad", 6),
+               19: ("movimiento", 7), 20: ("look", 6)}
+FALLAS_VALIDAS = {str(i) for i in range(1, 21)}
 REF_GRAFICO = re.compile(r"g\d+")
 REF_SEGUNDO = re.compile(r"\d+[.,]\d+\s*s")
-LARGO_EVIDENCIA = 20
-MAX_PROBLEMAS = 3
+LARGO_EVIDENCIA, LARGO_DONDE, MAX_PROBLEMAS = 20, 10, 3
 
 
-def nota_de(notas, criterio):
+def lee_json(ruta):
+    """El contenido del archivo, o None si no se puede leer o no es JSON."""
+    try:
+        return json.loads(ruta.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+        return None
+
+
+def nota_de(notas, c):
     """La nota entera del criterio, o None si falta o no es un entero válido."""
-    n = notas.get(criterio) if isinstance(notas, dict) else None
+    n = notas.get(c) if isinstance(notas, dict) else None
     v = n.get("nota") if isinstance(n, dict) else None
     return v if isinstance(v, int) and not isinstance(v, bool) else None
 
 
-def revisa_notas(v, base, errores):
-    n, notas = v.get("n"), v.get("notas")
+def revisa_notas(n, archivo, notas, base, errores):
     if not isinstance(notas, dict):
-        errores.append(f"vuelta {n}: falta la tabla de notas de los 8 criterios")
+        errores.append(f"vuelta {n}: {archivo}: falta la tabla de notas de los 8 criterios")
         return
     for c in CRITERIOS:
         if c not in notas:
-            errores.append(f"vuelta {n}: falta el criterio {c}")
+            errores.append(f"vuelta {n}: {archivo}: falta el criterio {c}")
     for c in notas:
         if c not in CRITERIOS:
-            errores.append(f"vuelta {n}: sobra el criterio {c}")
+            errores.append(f"vuelta {n}: {archivo}: sobra el criterio {c}")
     for c in CRITERIOS:
         par = notas.get(c)
         if not isinstance(par, dict):
             continue
         nota, ev = par.get("nota"), par.get("evidencia")
         if not isinstance(nota, int) or isinstance(nota, bool) or not 1 <= nota <= 10:
-            errores.append(f"vuelta {n}: criterio {c}: la nota {nota!r} no es un entero "
-                           f"de 1 a 10")
+            errores.append(f"vuelta {n}: {archivo}: criterio {c}: la nota {nota!r} no es un entero de 1 a 10")
         if not isinstance(ev, str) or len(ev) < LARGO_EVIDENCIA:
-            errores.append(f"vuelta {n}: criterio {c}: falta la evidencia (dónde se ve, "
-                           f"{LARGO_EVIDENCIA} caracteres o más)")
+            errores.append(f"vuelta {n}: {archivo}: criterio {c}: falta la evidencia (dónde se ve, {LARGO_EVIDENCIA} caracteres o más)")
         elif not (REF_GRAFICO.search(ev) or REF_SEGUNDO.search(ev)
                   or any(t and (base / t).is_file() for t in re.split(r"[\s,;()\[\]]+", ev))):
-            errores.append(f"vuelta {n}: criterio {c}: la evidencia no nombra un gráfico, "
-                           f"un segundo ni un archivo")
+            errores.append(f"vuelta {n}: {archivo}: criterio {c}: la evidencia no nombra un gráfico, un segundo ni un archivo")
 
 
-def lee_hallazgos(v, base, errores):
-    n, rev = v.get("n"), v.get("revisado")
-    if not isinstance(rev, str) or not rev.strip():
-        errores.append(f"vuelta {n}: falta revisado, la carpeta de lo que se miró")
-        return []
-    met = base / rev / "metricas.json"
-    if not (base / rev).is_dir() or not met.is_file():
-        errores.append(f"vuelta {n}: revisado {rev}: no existe o no trae metricas.json")
-        return []
-    try:
-        datos = json.loads(met.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError, OSError):
-        errores.append(f"vuelta {n}: revisado {rev}: metricas.json no es JSON válido")
-        return []
-    h = datos.get("hallazgos") if isinstance(datos, dict) else None
-    if not isinstance(h, list):
-        errores.append(f"vuelta {n}: revisado {rev}: metricas.json no trae hallazgos")
-        return []
-    return h
+def revisa_fallas(n, archivo, fallas, errores):
+    if not isinstance(fallas, dict):
+        errores.append(f"vuelta {n}: {archivo}: falta la tabla de las 20 fallas")
+        return
+    for k in sorted(FALLAS_VALIDAS, key=int):
+        f = fallas.get(k)
+        if k not in fallas:
+            errores.append(f"vuelta {n}: {archivo}: falta la falla {k}")
+        elif not isinstance(f, dict):
+            errores.append(f"vuelta {n}: {archivo}: la falla {k} no dice si se ve")
+        elif not isinstance(f.get("se_ve"), bool):
+            errores.append(f"vuelta {n}: {archivo}: la falla {k}: se_ve {f.get('se_ve')!r} no es true ni false")
+        elif f["se_ve"] and (not isinstance(f.get("donde"), str) or len(f["donde"]) < LARGO_DONDE):
+            errores.append(f"vuelta {n}: {archivo}: la falla {k} se ve y no dice dónde ({LARGO_DONDE} caracteres o más)")
+    for k in fallas:
+        if k not in FALLAS_VALIDAS:
+            errores.append(f"vuelta {n}: {archivo}: sobra la falla {k}")
 
 
-def revisa_topes(v, hallazgos, errores):
-    n, notas = v.get("n"), v.get("notas")
-    for tipo, (criterio, tope) in TOPES.items():
-        malos = [h for h in hallazgos if isinstance(h, dict) and h.get("tipo") == tipo]
-        nota = nota_de(notas, criterio)
-        if malos and nota is not None and nota > tope:
-            quienes = ", ".join(f"{h.get('grafico')} golpe {h.get('golpe')}" for h in malos)
-            errores.append(f"vuelta {n}: la nota {nota} de {criterio} supera el tope "
-                           f"{tope}: hay {len(malos)} hallazgos {tipo} ({quienes})")
-
-
-def revisa_problemas(v, errores):
-    """Devuelve los problemas de la vuelta (los que la siguiente tiene que arreglar)."""
-    n, notas = v.get("n"), v.get("notas")
-    problemas = v.get("problemas", [])
+def revisa_problemas_forma(n, archivo, problemas, errores):
+    """Comprueba cada problema; cuántos hay se mira con las notas que valen ya calculadas."""
     if not isinstance(problemas, list):
-        errores.append(f"vuelta {n}: problemas no es una lista")
+        errores.append(f"vuelta {n}: {archivo}: problemas no es una lista")
         return []
-    bajas = [c for c in CRITERIOS if (nota_de(notas, c) or 8) < 8]
-    if bajas and not 1 <= len(problemas) <= MAX_PROBLEMAS:
-        errores.append(f"vuelta {n}: con las notas {', '.join(bajas)} bajo 8 hacen falta "
-                       f"de 1 a {MAX_PROBLEMAS} problemas (hay {len(problemas)})")
-    elif len(problemas) > MAX_PROBLEMAS:
-        errores.append(f"vuelta {n}: hay {len(problemas)} problemas; se anotan hasta "
-                       f"{MAX_PROBLEMAS} por vuelta")
     for i, p in enumerate(problemas, 1):
-        if not isinstance(p, dict) or not p.get("grafico") or not p.get("que") \
-                or not p.get("causa"):
-            errores.append(f"vuelta {n}: problema {i}: le falta grafico, que o causa")
+        if not isinstance(p, dict) or not p.get("grafico") or not p.get("que") or not p.get("causa"):
+            errores.append(f"vuelta {n}: {archivo}: problema {i}: le falta grafico, que o causa")
+        elif p.get("criterio") not in CRITERIOS:
+            errores.append(f"vuelta {n}: {archivo}: problema {i}: criterio {p.get('criterio')!r} no es de los ocho")
     return problemas
 
 
-def revisa_arreglos(v, previos, base, errores):
-    n, arreglos = v.get("n"), v.get("arreglos", [])
+def cubre(n, archivo, lista, previos, errores):
+    """La lista cubre exactamente los problemas 1..k de la vuelta anterior."""
+    vistos = [a.get("problema") for a in lista if isinstance(a, dict)]
+    vistos = [p for p in vistos if isinstance(p, int) and not isinstance(p, bool)]
+    if len(vistos) != len(lista):
+        errores.append(f"vuelta {n}: {archivo}: uno no dice a qué problema responde")
+    esperados = list(range(1, len(previos) + 1))
+    if sorted(vistos) != esperados:
+        errores.append(f"vuelta {n}: {archivo}: van los problemas {sorted(vistos)} y la vuelta anterior anotó {esperados}")
+
+
+def revisa_anteriores(n, archivo, anteriores, previos, base, errores):
+    if anteriores is None:
+        anteriores = []
+    if not isinstance(anteriores, list):
+        errores.append(f"vuelta {n}: {archivo}: anteriores no es una lista")
+        return
+    if n == 1:
+        if anteriores:
+            errores.append(f"vuelta {n}: {archivo}: no van en la primera vuelta")
+        return
+    for a in anteriores:
+        if not isinstance(a, dict):
+            errores.append(f"vuelta {n}: {archivo}: uno no es un objeto")
+            continue
+        p, donde = a.get("problema"), a.get("donde")
+        if not isinstance(a.get("sigue"), bool):
+            errores.append(f"vuelta {n}: {archivo}: el problema {p}: sigue {a.get('sigue')!r} no es true ni false")
+        if not isinstance(donde, str) or not (base / donde).is_file():
+            errores.append(f"vuelta {n}: {archivo}: el donde del problema {p} ({donde}) no existe")
+    cubre(n, archivo, anteriores, previos, errores)
+
+
+def revisa_arreglos(n, arreglos, previos, errores):
+    if arreglos is None:
+        arreglos = []
     if not isinstance(arreglos, list):
-        errores.append(f"vuelta {n}: arreglos no es una lista")
+        errores.append(f"vuelta {n}: critica.json: arreglos no es una lista")
         return
     if n == 1:
         if arreglos:
-            errores.append("vuelta 1: arreglos: no van en la primera vuelta")
+            errores.append(f"vuelta {n}: critica.json: arreglos: no van en la primera vuelta")
         return
-    if not arreglos:
-        if previos:
-            errores.append(f"vuelta {n}: arreglos: la vuelta anterior anotó {len(previos)} "
-                           f"problemas y no hay ninguno")
-        return
-    vistos = []
     for a in arreglos:
-        p = a.get("problema") if isinstance(a, dict) else None
-        if not isinstance(p, int) or isinstance(p, bool):
-            errores.append(f"vuelta {n}: arreglos: uno no dice a qué problema responde")
+        if isinstance(a, dict) and not a.get("que"):
+            errores.append(f"vuelta {n}: critica.json: arreglos: al arreglo {a.get('problema')} le falta qué se cambió")
+    cubre(n, "critica.json: arreglos", arreglos, previos, errores)
+
+
+def nota_que_vale(criterio, lector, hallazgos, anteriores, prev):
+    """(nota que vale, texto del tope que la dejó más abajo o None)."""
+    nota = nota_de(lector.get("notas"), criterio)
+    if nota is None:
+        return None, None
+    topes = []                      # (valor, texto)
+    fallas = lector.get("fallas")
+    if isinstance(fallas, dict):
+        for k, f in fallas.items():
+            if isinstance(f, dict) and f.get("se_ve") is True:
+                crit, tope = TOPES_FALLA.get(int(k) if k in FALLAS_VALIDAS else 0, (None, 0))
+                if crit == criterio:
+                    topes.append((tope, f"falla {k}"))
+    for tipo, (crit, tope) in TOPES_HALLAZGO.items():
+        malos = [h for h in hallazgos if isinstance(h, dict) and h.get("tipo") == tipo]
+        if crit == criterio and malos:
+            topes.append((tope, f"{len(malos)} hallazgo{'s' if len(malos) != 1 else ''} {tipo}"))
+    for a in anteriores or []:
+        if not (isinstance(a, dict) and a.get("sigue") is True):
             continue
-        vistos.append(p)
-        if not a.get("que"):
-            errores.append(f"vuelta {n}: arreglos: al arreglo {p} le falta qué se cambió")
-        comp = a.get("comprobado")
-        if not isinstance(comp, str) or not (base / comp).is_file():
-            errores.append(f"vuelta {n}: arreglos: el comprobado del arreglo {p} ({comp}) "
-                           f"no existe")
-    esperados = list(range(1, len(previos) + 1))
-    if sorted(vistos) != esperados:
-        errores.append(f"vuelta {n}: arreglos: van los problemas {sorted(vistos)} y la "
-                       f"vuelta anterior anotó {esperados}")
+        i = a.get("problema")
+        if isinstance(i, int) and 1 <= i <= len(prev[1]):
+            p = prev[1][i - 1]
+            if isinstance(p, dict) and p.get("criterio") == criterio and prev[0].get(criterio) is not None:
+                topes.append((prev[0][criterio], f"el problema {i} de la vuelta anterior sigue"))
+    if not topes:
+        return nota, None
+    valor, texto = min(topes, key=lambda t: t[0])
+    return (min(nota, valor), texto) if valor < nota else (nota, None)
+
+
+def procesa_vuelta(n, v, base, errores, prev):
+    """(notas que valen, problemas del lector, líneas de notas bajadas, si juzgó el mismo)."""
+    if "notas" in v or "problemas" in v:
+        errores.append(f"vuelta {n}: las notas y los problemas van en {v.get('revisado')}/lector.json, no en critica.json")
+    rev = v.get("revisado")
+    if not (isinstance(rev, str) and rev.strip()):
+        errores.append(f"vuelta {n}: falta revisado, la carpeta de lo que se miró")
+        return {}, [], [], False
+    met, archivo = base / rev / "metricas.json", f"{rev}/lector.json"
+    datos, hallazgos = (lee_json(met) if met.is_file() else None), []
+    if not met.is_file():
+        errores.append(f"vuelta {n}: revisado {rev}: no existe o no trae metricas.json")
+    elif datos is None:
+        errores.append(f"vuelta {n}: revisado {rev}: metricas.json no es JSON válido")
+    elif not isinstance(datos.get("hallazgos"), list):
+        errores.append(f"vuelta {n}: revisado {rev}: metricas.json no trae hallazgos")
+    else:
+        hallazgos = datos["hallazgos"]
+    lr = base / rev / "lector.json"
+    lector = lee_json(lr)
+    if not lr.is_file():
+        errores.append(f"vuelta {n}: falta {archivo} (lo escribe el lector)")
+    elif lector is None:
+        errores.append(f"vuelta {n}: {archivo}: no es JSON válido")
+    elif not isinstance(lector, dict):
+        errores.append(f"vuelta {n}: {archivo}: no es un objeto")
+        lector = None
+    revisa_arreglos(n, v.get("arreglos"), prev[1], errores)
+    if lector is None:
+        return {}, [], [], False
+    if lector.get("quien") not in ("aparte", "mismo"):
+        errores.append(f"vuelta {n}: {archivo}: quien {lector.get('quien')!r} no es aparte ni mismo")
+    revisa_fallas(n, archivo, lector.get("fallas"), errores)
+    revisa_notas(n, archivo, lector.get("notas"), base, errores)
+    problemas = revisa_problemas_forma(n, archivo, lector.get("problemas"), errores)
+    revisa_anteriores(n, f"{archivo}: anteriores", lector.get("anteriores"), prev[1], base, errores)
+
+    efectivas, bajadas = {}, []
+    if isinstance(lector.get("notas"), dict):
+        for c in CRITERIOS:
+            valor, motivo = nota_que_vale(c, lector, hallazgos, lector.get("anteriores"), prev)
+            if valor is not None:
+                efectivas[c] = valor
+                if motivo:
+                    bajadas.append(f"  {c}: {nota_de(lector['notas'], c)} → {valor} ({motivo})")
+    if isinstance(lector.get("problemas"), list):
+        bajas = [c for c in CRITERIOS if (efectivas.get(c) or 8) < 8]
+        vistas = any(isinstance(f, dict) and f.get("se_ve") is True for f in (lector.get("fallas") or {}).values())
+        if len(problemas) > MAX_PROBLEMAS:
+            errores.append(f"vuelta {n}: {archivo}: hay {len(problemas)} problemas; se anotan hasta {MAX_PROBLEMAS} por vuelta")
+        elif (bajas or vistas) and not problemas:
+            errores.append(f"vuelta {n}: {archivo}: con notas bajo 8 o fallas vistas hacen falta de 1 a {MAX_PROBLEMAS} problemas")
+    return efectivas, problemas, bajadas, lector.get("quien") == "mismo"
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Comprueba las vueltas de crítica de los "
-                                             "gráficos de un video y da el veredicto.")
+    ap = argparse.ArgumentParser(description="Comprueba las vueltas de crítica de los gráficos de un video y da el veredicto.")
     ap.add_argument("critica", help="critica.json con las vueltas")
     ap.add_argument("--min", type=int, default=3, help="vueltas que pide SIGUE")
     ap.add_argument("--max", type=int, default=5, help="vueltas que pide TOPE")
@@ -161,9 +255,8 @@ def main():
     if not ruta.is_file():
         print(f"{ruta.name} no existe: {ruta}")
         return 2
-    try:
-        datos = json.loads(ruta.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+    datos = lee_json(ruta)
+    if datos is None:
         print(f"{ruta.name} no es JSON válido: {ruta}")
         return 2
     vueltas = datos.get("vueltas") if isinstance(datos, dict) else None
@@ -171,31 +264,28 @@ def main():
         print(f"{ruta.name} no trae vueltas con al menos una")
         return 2
 
-    errores = []
+    errores, salidas, prev = [], [], ({}, [])
     for i, v in enumerate(vueltas, 1):
         if not isinstance(v, dict) or v.get("n") != i:
             viene = v.get("n") if isinstance(v, dict) else v
-            errores.append(f"vuelta {i}: las vueltas van 1, 2, 3... sin saltos "
-                           f"(viene {viene!r})")
-    previos = []
-    for v in vueltas:
-        if isinstance(v, dict):
-            revisa_notas(v, base, errores)
-            revisa_topes(v, lee_hallazgos(v, base, errores), errores)
-            revisa_arreglos(v, previos, base, errores)
-            previos = revisa_problemas(v, errores)
+            errores.append(f"vuelta {i}: las vueltas van 1, 2, 3... sin saltos (viene {viene!r})")
+        else:
+            ef, problemas, bajadas, mismo = procesa_vuelta(i, v, base, errores, prev)
+            salidas.append((i, ef, bajadas, mismo))
+            prev = (ef, problemas)
     if errores:
         for e in errores:
             print(e)
         return 2
 
-    for v in vueltas:
-        pares = ", ".join(f"{c} {nota_de(v.get('notas'), c)}" for c in CRITERIOS)
-        print(f"vuelta {v.get('n')}: {pares}")
-    ult = vueltas[-1]
-    notas = ult.get("notas")
-    bajo8 = [(c, nota_de(notas, c)) for c in CRITERIOS if (nota_de(notas, c) or 8) < 8]
-    total = len(vueltas)
+    for i, ef, bajadas, mismo in salidas:
+        print(f"vuelta {i}: " + ", ".join(f"{c} {ef.get(c)}" for c in CRITERIOS))
+        for linea in bajadas:
+            print(linea)
+        if mismo:
+            print(f"AVISO: la vuelta {i} la juzgó el mismo que corrige")
+    ult, total = salidas[-1][1], len(vueltas)
+    bajo8 = [(c, ult[c]) for c in CRITERIOS if (ult.get(c) or 8) < 8]
     quedan = ", ".join(f"{c} {n}" for c, n in bajo8)
     if total >= args.min and not bajo8:
         print(f"SIGUE: {total} vueltas; las 8 notas en 8 o más.")
@@ -203,9 +293,7 @@ def main():
     if total >= args.max and bajo8:
         print(f"TOPE: {total} vueltas; quedan bajo 8: {quedan}. Van a la parada de revisión.")
         return 0
-    partes = []
-    if total < args.min:
-        partes.append(f"van {total} de {args.min} vueltas")
+    partes = [f"van {total} de {args.min} vueltas"] if total < args.min else []
     if bajo8:
         partes.append(f"bajo 8: {quedan}")
     print("OTRA VUELTA: " + "; ".join(partes))

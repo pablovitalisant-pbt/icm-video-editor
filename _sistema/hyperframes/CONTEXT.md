@@ -92,7 +92,7 @@ Reglas (cada una evita una falla comprobada o documentada por el motor):
 14. Un bloque con texto (píldora, tarjeta, etiqueta) toma su tamaño del texto: lleva el relleno de su clase del kit y, si hace falta, `max-width`, pero no `width` ni `height` fijos. Si no entra en su lugar, se achica la letra (sin bajar del mínimo del estilo) o se parte en dos líneas; las letras nunca tocan ni pasan el borde del bloque. Una palabra sola, una dirección web o un nombre propio no se parten en dos líneas: se achica la letra hasta que entren en una.
 15. Una entrada o una salida nunca es solo opacidad (A-033). La opacidad puede acompañar, en 2 cuadros (`duration: 0.066`), a algo que se mueve; un fundido de 0,15 s o más lo marca `movimiento.py` (hallazgo `fundido`). Las maneras de entrar y de salir están en "Entrar, salir y quedarse".
 16. Lo que entra, sale o cambia de destino se mueve con un resorte (`Resortes.hacia`, sección "Resortes"), con la dureza que el `DESIGN.md` §7 del estilo le da a ese tipo de elemento. Las curvas con nombre de GSAP quedan para lo que no es una entrada ni una salida: un trazo que se dibuja, un número que cuenta, un empuje lento, la salida empujada (`power2.in`).
-17. Lo que se queda en pantalla más de 2 s no queda muerto: hace el reposo que dice el `DESIGN.md` §7 (por ejemplo crecer muy lento de 1,00 a 1,03, una sola vez). `movimiento.py` marca el gráfico que queda quieto más de 2 s (hallazgo `quieto`).
+17. Lo que se queda en pantalla más de 2 s no queda muerto: hace el reposo que dice el `DESIGN.md` §7 (por ejemplo crecer muy lento de 1,00 a 1,03, una sola vez). `movimiento.py` marca el gráfico en el que no cambia nada a la vista durante más de 2 s (hallazgo `quieto`); un empuje lento y continuo no es quieto, aunque en una tira de 12 cuadros seguidos no se note (S-084): no se cambia por un pulso si el estilo no lo pide.
 
 Recetas comprobadas (2026-10-03, `_sistema/hyperframes/medicion/compositions/m03.html`):
 
@@ -121,12 +121,13 @@ Más que recetas sueltas: siete técnicas completas para animar un dibujo (const
 - Lo que tarda en "leerse" (llegar a la mitad): `Resortes.mitad(dureza)`; lo que tarda en asentarse: `Resortes.dura(dureza)`. Sirven para encadenar: lo siguiente entra cuando lo anterior ya se leyó, no cuando terminó de asentarse.
 - Una dureza propia: `Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.9 }, { scale: 1 })` (`respuesta`: segundos; `amortiguacion`: 1 no rebota, menos rebota).
 - Cuál va con cada tipo de elemento lo dice el `DESIGN.md` §7 del estilo.
+- Un proyecto armado antes de que existieran los resortes no los tiene (falta `estilo/vendor/resortes.js` y sus gráficos no lo cargan): se vuelve a correr el paso 2 de `etapas/B10b_graficos/CONTEXT.md` (copia la biblioteca y rehace `index.html`; no pisa los gráficos ya escritos) y, en cada gráfico que use resortes, se agrega `<script src="estilo/vendor/resortes.js"></script>` después del de GSAP.
 
 ## Entrar, salir y quedarse
 
 Demo de todo esto: `_sistema/hyperframes/tecnicas/compositions/t8.html` (`TECNICAS.md`).
 
-Entrar (se elige la que cuenta la idea, no siempre la misma):
+Entrar (se elige la que cuenta la idea, no siempre la misma). En el segundo del golpe tiene que verse algo: lo primero que entra arranca en su `t` ya con cuerpo (un rótulo que aparece, una pieza que entra desde 0,8 de su tamaño, no desde 0). Lo que tarda en verse (un trazo que se dibuja, algo que crece desde un punto) va encadenado después de eso, nunca primero; `movimiento.py` mide cuándo se ve lo primero (`lee_ms`), no cuándo entra lo más grande:
 
 - subir tras una máscara: el texto sube desde abajo de un borde que lo tapa (contenedor con `overflow: hidden`); sin opacidad;
 - crecer desde algo: sale de la pieza de la que nace (escala de 0,85 a 1 con el punto de apoyo en esa pieza), con la opacidad en 2 cuadros;

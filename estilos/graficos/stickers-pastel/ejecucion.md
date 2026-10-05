@@ -127,3 +127,47 @@ Vio el catálogo y pidió dos cosas más (abren la segunda ronda de U02): los di
 - Render: `capa.webm` 2,3 MB, 27,0 s, 1 m 17,1 s (captura 40,6 s + encode 32,7 s).
 - Catálogo: `catalogo.mp4` (x264 crf 18 sobre `0x2b2b2b`, sin audio), `hoja.jpg` 145.435 B (15 cuadros, 5 × 3), `antes-despues.jpg` (la hoja de la ronda anterior arriba, la nueva abajo). `antes.jpg` es la hoja anterior, copiada antes de sobrescribir.
 - Zona segura de la fila de `e2` y `e4`, medida sobre el cuadro: de x = 71 a x = 1013.
+
+---
+
+# U02 — ronda del 04/10/2026: los ejemplos seguían con el movimiento anterior
+
+## Pedido
+
+"Actualiza el estilo de gráficos stickers-pastel: sus ejemplos y su catálogo siguen con el movimiento anterior. Rehazlos con el movimiento que ya dice la sección 7 de su DESIGN.md (resortes según el tipo de elemento, entradas y salidas con movimiento, reposo)."
+
+## Qué estaba pasando
+
+- `DESIGN.md` §7 y el kit ya decían resortes desde A-033 (04/10/2026), pero los cinco ejemplos seguían con el movimiento viejo: `back.out(2.2)` y `back.out(3)`, entradas y salidas solo con opacidad (fundidos de 0,18 a 0,70 s), el pie de `e1` sin giro propio, ningún reposo y ningún `resortes.js` enlazado (ni en `ejemplos/index.html` ni dentro de los ejemplos). La flecha de `e5` dibujaba con `power2.inOut` pero también hacía un fundido de 0,70 s.
+- Los cinco ejemplos se rehicieron enteros; no se retocó ninguna animación vieja.
+
+## Decidí yo
+
+- **Cadencia de 0,15 s entre golpes.** §7 deja dos lecturas ("los elementos de una misma lista entran con `stagger 0,15 s`" y "los golpes se separan 0,12–0,18 s"). Se usó una sola: 0,15 s entre todo lo que entra, en los cinco ejemplos. Cumple las dos y nunca deja más de 0,4 s de espera, salvo el trazo de la flecha de `e5`, que dibuja 0,70 s por lo que pide §7.
+- **Los rótulos de las tarjetas viajan con el resorte de la tarjeta.** §7 le da al texto su propio `y 40 → 0`, pero en `e2` y `e4` un texto que se mueve 40 px dentro de una tarjeta que está en su alto mínimo se sale de la caja. El rótulo entra con la tarjeta; el `y 40 → 0` del texto se usa en `e3` y en `e5`, donde el texto sí tiene aire.
+- **El check de `e4` entra como sticker, no como trazo.** §7 dibuja un trazo con `strokeDasharray` y 0,70–0,90 s; un dibujo de 0,70 s dentro de una cadena de 0,15 s se descolgaba del resto. Entra con el resorte de dibujo (`jugueton`), que es lo que §7 le da a un dibujo. El trazo con `strokeDasharray` lo sigue mostrando la flecha de `e5`.
+- **La punta de la flecha de `e5` usa `seco`.** No es un sticker (es la punta del trazo) y con `jugueton` rebotaba sobre la línea recién dibujada. `seco` (1,5 % de sobrepaso) es la dureza más corta que §7 tiene.
+- **Toda entrada lleva su opacidad aparte, en dos cuadros.** La función vieja de `e5` fundía el trazo a lo largo de 0,70 s: eso es el hallazgo `fundido`. Ahora el trazo se dibuja y la opacidad entra en 0,066 s, como el resto.
+- **El reposo de §7 deja los bordes a ~14 px de la zona segura** en `e1`, `e3` y `e5` (lo más ancho de `e3` pasa de x = 1015 a x = 1029; lo más a la izquierda de `e1` y `e5`, de x = 65 a x = 51). Es el 3 % de §7 sobre un elemento apoyado en el borde de la zona segura: queda dentro del lienzo de 1080 y solo pasa durante el reposo. `check` no lo marca; si Pablo lo quiere exacto, hay que correr 14 px hacia adentro los elementos de los bordes.
+- **Tres cuadros por ejemplo para la hoja**, tomados en `S + 0,6 / 1,6 / 4,2` (entrada, asentado, final del reposo), para que el catálogo muestre el movimiento, no solo el estado final. Los tiempos de la hoja anterior no quedaron registrados, así que el "antes" y el "después" de `antes-despues.jpg` no siempre caen en el mismo momento del ejemplo.
+
+## Problemas y cómo se resolvieron
+
+- **`ejemplos/estilo/vendor/resortes.js` no existía.** `Copy-Item kit ejemplos\estilo -Recurse -Force` con `ejemplos\estilo` ya creada no renombra: mete la carpeta adentro y quedó un `ejemplos/estilo/kit/` de más, y los resortes seguían sin estar. Se copió lo que hacía falta, archivo por archivo (`base.css`, `fuentes\*`, `vendor\*`). El `kit/` de más no se borra (A-020) y no le hace nada a `revisar_kit.py`, que lee `estilo/*.css` sin bajar a subcarpetas.
+- **A `ejemplos/index.html` le faltaba el enlace a los resortes.** G02 paso 2 pide GSAP y después los resortes. Se agregó el `<script>`; los cinco ejemplos ya lo tienen.
+
+## Medido en esta ronda
+
+- Cinco ejemplos reescritos: resortes por tipo de elemento (`jugueton` en bloques, stickers y dibujos; `{respuesta: 0.3, amortiguacion: 0.5}` en píldoras, etiquetas y números; `pesado` en texto; `seco` en la punta de la flecha), opacidad en dos cuadros, destacado de 0,15 s, reposo de grupo a 1,03 y salida `y 80` + `power2.in` 0,25 s desde `fin − 0,35 s`.
+- `lint`: 0 errores, 0 avisos. `revisar_kit.py --check`: `OK 6 archivos: usan 11 variables y 6 clases del kit, 10 pictogramas`.
+- `check --json` en 10 momentos (1,5 / 4,4 / 6,5 / 9,9 / 12,5 / 15,4 / 18 / 20,9 / 23,5 / 26,4): `"ok": true`, 0 hallazgos en `lint`, `runtime`, `layout` (10 muestras) y `motion` (300 muestras), contraste 16/16.
+- Render: `capa.webm` 6,9 MB, 27,0 s, 2 m 4,8 s (captura 1 m 12,8 s + encode 48,3 s). El webm anterior de esta misma ronda pesaba 2,3 MB: ahora hay más elementos en movimiento por cuadro.
+- Catálogo: `catalogo.mp4` 2.524.946 B (sobre `0x2b2b2b`, x264 crf 18, sin audio), `hoja.jpg` 133.723 B (15 cuadros, 5 × 3), `antes-despues.jpg` 270.957 B.
+- `movimiento.py`: 810 cuadros, 13 eventos, `quieto máximo 3,467 s`. Ese tramo quieto es el reposo de §7: el grupo crece 3 % en ~2,7 s, por debajo de lo que el detector ve como movimiento. Las seis `tira_rapido_<n>.jpg` muestran que ninguna entrada ni salida aparece sola: cada una se mueve mientras la opacidad entra o sale en dos cuadros.
+
+## Lo que quedó en disco y no se borró (A-020)
+
+- `catalogo/cuadros-e1` … `cuadros-e5`: las hojas de control de esta ronda (tres cuadros por ejemplo).
+- `catalogo/movimiento/`: las seis tiras de cuadros seguidos y `metricas.json`.
+- `ejemplos/estilo/kit/`: la carpeta de más que dejó el `Copy-Item` del principio de esta ronda (inofensiva, ver arriba).
+- `catalogo/antes.jpg` sigue siendo la hoja del catálogo anterior (ronda del 03/10/2026).

@@ -1,0 +1,60 @@
+{
+  "fps": 30,
+  "subcuadros": 8,
+  "usados": 4,
+  "obturador": 180,
+  "cuadros": 1798,
+  "ancho": 1080,
+  "alto": 1920,
+  "graficos": [
+    {
+      "id": "g01",
+      "cuadro_inicio": 20,
+      "cuadros": 167,
+      "render_s": 129.961
+    },
+    {
+      "id": "g02",
+      "cuadro_inicio": 213,
+      "cuadros": 50,
+      "render_s": 60.183
+    },
+    {
+      "id": "g03",
+      "cuadro_inicio": 311,
+      "cuadros": 240,
+      "render_s": 210.513
+    },
+    {
+      "id": "g05",
+      "cuadro_inicio": 738,
+      "cuadros": 192,
+      "render_s": 121.137
+    },
+    {
+      "id": "g07",
+      "cuadro_inicio": 1038,
+      "cuadros": 220,
+      "render_s": 175.377
+    },
+    {
+      "id": "g08",
+      "cuadro_inicio": 1348,
+      "cuadros": 98,
+      "render_s": 103.575
+    },
+    {
+      "id": "g09",
+      "cuadro_inicio": 1454,
+      "cuadros": 191,
+      "render_s": 251.04
+    },
+    {
+      "id": "g10",
+      "cuadro_inicio": 1654,
+      "cuadros": 144,
+      "render_s": 97.154
+    }
+  ],
+  "total_s": 1631.723
+}

@@ -1,10 +1,11 @@
-"""Tests de critica.py (S-075). Todo con archivos escritos en una carpeta temporal con
-espacio, tilde y ñ: nunca material real de Pablo.
+"""Tests de critica.py (S-085): las notas las pone el lector, en un archivo por vuelta
+(r<N>/lector.json); la herramienta calcula la nota que vale (con los topes) y da el veredicto.
 
-critica.json y metricas.json son de forma fija; el script no opina sobre la crítica, solo
-comprueba que esté bien hecha y da el veredicto. Cada test de error exige, además del
-código 2, el texto que nombra qué falta: si el script no existiera, el error de Python
-tampoco trae ese texto (y no alcanza con mirar el código de salida).
+Todo con archivos escritos en una carpeta temporal con espacio, tilde y ñ: nunca material
+real de Pablo. `critica.json` (lo escribe el que corrige) y `r<N>/metricas.json` + `r<N>/lector.json`
+son de forma fija; el script no opina sobre la crítica, solo comprueba que esté bien hecha.
+Cada test de error exige, además del código 2, el texto que nombra qué falta: si el script no
+existiera, el error de Python tampoco trae ese texto (y no alcanza con mirar el código de salida).
 """
 
 import hashlib
@@ -31,18 +32,41 @@ def notas(**cambios):
     return d
 
 
-def vuelta(n, revisado, notas_=None, problemas=(), arreglos=()):
-    return {"n": n, "revisado": revisado, "notas": notas_ if notas_ is not None else notas(),
-            "problemas": list(problemas), "arreglos": list(arreglos)}
+def fallas(vistas=None):
+    """Las veinte fallas, ninguna vista salvo las que traiga `vistas` ({n: donde})."""
+    d = {str(i): {"se_ve": False, "donde": "sin ver"} for i in range(1, 21)}
+    for k, v in (vistas or {}).items():
+        d[str(k)] = {"se_ve": True, "donde": v}
+    return d
 
 
-def problema(grafico="g07", t=36.6, que="el segundo golpe se lee medio segundo tarde",
-             causa="su entrada empieza 0,4 s después de su segundo"):
-    return {"grafico": grafico, "t": t, "que": que, "causa": causa}
+def problema(grafico="g07", t=36.6, que="el segundo golpe se lee tarde",
+             causa="su entrada empieza después de su segundo", criterio="sincronia"):
+    return {"grafico": grafico, "t": t, "que": que, "causa": causa, "criterio": criterio}
 
 
-def arreglo(problema_n=1, que="se adelantó la entrada del golpe", comprobado="r2/g07-g2.jpg"):
-    return {"problema": problema_n, "que": que, "comprobado": comprobado}
+def anterior(problema_n=1, sigue=False, donde="r2/g01-g2.jpg"):
+    return {"problema": problema_n, "sigue": sigue, "donde": donde}
+
+
+def arreglo(problema_n=1, que="se adelantó la entrada del golpe"):
+    return {"problema": problema_n, "que": que}
+
+
+def lector(revisado, quien="aparte", fallas_=None, notas_=None, problemas=(),
+           anteriores=None):
+    d = {"quien": quien,
+         "fallas": fallas_ if fallas_ is not None else fallas(),
+         "notas": notas_ if notas_ is not None else notas(),
+         "problemas": list(problemas)}
+    if anteriores is not None:
+        d["anteriores"] = list(anteriores)
+    return d
+
+
+def vuelta(n, revisado, arreglos=()):
+    """La parte de `critica.json`: n, revisado y arreglos (las notas y los problemas no van)."""
+    return {"n": n, "revisado": revisado, "arreglos": list(arreglos)}
 
 
 def hallazgo(grafico="g03", golpe=2, tipo="fundido", grave=True,
@@ -66,23 +90,35 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.dir = Path(tempfile.mkdtemp(prefix="critica ~ ñ "))
 
-    def caso(self, vueltas, hallazgos=None, carpeta=None, nombre="critica.json"):
-        """Escribe las carpetas `revisado` con su metricas.json y el critica.json."""
+    def caso(self, vueltas, lectores=None, hallazgos=None, carpeta=None,
+             nombre="critica.json"):
+        """Escribe cada `revisado` con su metricas.json y su lector.json, los archivos que
+        nombran los `anteriores`, y el critica.json. `lectores`: {revisado: contenido}."""
         carpeta = Path(carpeta) if carpeta is not None else self.dir
         carpeta.mkdir(parents=True, exist_ok=True)
+        lectores = lectores or {}
         for v in vueltas:
-            rev = carpeta / v["revisado"]
-            rev.mkdir(parents=True, exist_ok=True)
-            (rev / "metricas.json").write_text(
-                json.dumps({"hallazgos": (hallazgos or {}).get(v["revisado"], [])},
+            rev = v["revisado"]
+            (carpeta / rev).mkdir(parents=True, exist_ok=True)
+            (carpeta / rev / "metricas.json").write_text(
+                json.dumps({"hallazgos": (hallazgos or {}).get(rev, [])},
                            ensure_ascii=False), encoding="utf-8")
+            if rev in lectores:
+                (carpeta / rev / "lector.json").write_text(
+                    json.dumps(lectores[rev], ensure_ascii=False), encoding="utf-8")
+        for lec in lectores.values():
+            for a in lec.get("anteriores") or []:
+                if isinstance(a, dict) and isinstance(a.get("donde"), str):
+                    p = carpeta / a["donde"]
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(b"cuadro")
         ruta = carpeta / nombre
         ruta.write_text(json.dumps({"video": "mi-video", "vueltas": vueltas},
                                    ensure_ascii=False), encoding="utf-8")
         return ruta
 
     def toque(self, *rutas):
-        """Archivos de verdad donde la crítica dice que comprobó un arreglo."""
+        """Archivos de verdad donde la crítica dice que comprobó algo."""
         for r in rutas:
             p = self.dir / r
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -98,7 +134,7 @@ class Base(unittest.TestCase):
         """Código 2 y el mensaje que nombra qué falta (no el error de un script ausente)."""
         r, out = self.corre(ruta, *extra)
         self.assertEqual(r.returncode, 2, out)
-        self.assertIn(trozo, out.lower(), out)
+        self.assertIn(trozo.lower(), out.lower(), out)
         self.assertNotIn("Traceback", out, out)
         return out
 
@@ -106,8 +142,9 @@ class Base(unittest.TestCase):
 class TestCritica(Base):
 
     def test_01_humo_tres_vueltas_sigue(self):
-        vueltas = [vuelta(1, "r1"), vuelta(2, "r2"), vuelta(3, "r3")]
-        ruta = self.caso(vueltas)
+        vueltas = [vuelta(i, f"r{i}") for i in (1, 2, 3)]
+        lectores = {f"r{i}": lector(f"r{i}", anteriores=[]) for i in (1, 2, 3)}
+        ruta = self.caso(vueltas, lectores)
         r, out = self.corre(ruta)
         self.assertEqual(r.returncode, 0, out)
         self.assertIn("SIGUE", out)
@@ -115,31 +152,188 @@ class TestCritica(Base):
             self.assertIn(f"vuelta {v['n']}", out.lower(), out)
 
     def test_02_una_vuelta_pide_otra(self):
-        ruta = self.caso([vuelta(1, "r1")])
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lector("r1")})
         r, out = self.corre(ruta)
         self.assertEqual(r.returncode, 1, out)
         self.assertIn("OTRA VUELTA: van 1 de 3 vueltas", out)
 
-    def test_03_tres_vueltas_con_un_siete(self):
-        vueltas = [vuelta(1, "r1"), vuelta(2, "r2"),
-                   vuelta(3, "r3", notas(ritmo=7), problemas=[problema()])]
-        r, out = self.corre(self.caso(vueltas))
-        self.assertEqual(r.returncode, 1, out)
-        self.assertIn("OTRA VUELTA", out)
-        self.assertIn("ritmo", out)
-        self.assertIn("7", out)
-        self.assertNotIn("TOPE", out)
-
-    def test_04_cinco_vueltas_tope(self):
+    def test_03_cinco_vueltas_tope(self):
         vueltas = [vuelta(i, f"r{i}") for i in (1, 2, 3, 4)]
-        vueltas.append(vuelta(5, "r5", notas(ritmo=7), problemas=[problema()]))
-        r, out = self.corre(self.caso(vueltas))
+        vueltas.append(vuelta(5, "r5"))
+        lectores = {f"r{i}": lector(f"r{i}", anteriores=[]) for i in (1, 2, 3, 4)}
+        lectores["r5"] = lector("r5", notas_=notas(ritmo=7),
+                                problemas=[problema(criterio="ritmo")], anteriores=[])
+        r, out = self.corre(self.caso(vueltas, lectores))
         self.assertEqual(r.returncode, 0, out)
         self.assertIn("TOPE", out)
         self.assertIn("ritmo", out)
         self.assertIn("parada de revisión", out)
 
-    def test_05_error_1_sin_critica(self):
+    def test_04_tope_por_falla(self):
+        lec = lector("r1", fallas_=fallas({8: "g01, 0,7 a 4,0 s (r1/g01-g3.jpg): rótulos sin dibujo"}),
+                     notas_=notas(idea=9), problemas=[problema(criterio="idea")])
+        r, out = self.corre(self.caso([vuelta(1, "r1")], {"r1": lec}))
+        self.assertEqual(r.returncode, 1, out)
+        self.assertIn("idea: 9 → 6 (falla 8)", out)
+        self.assertIn("bajo 8: idea 6", out)
+
+    def test_05_tope_por_hallazgo_no_es_error(self):
+        lec = lector("r1", notas_=notas(sincronia=9),
+                     problemas=[problema(criterio="sincronia")])
+        r, out = self.corre(self.caso(
+            [vuelta(1, "r1")], {"r1": lec},
+            hallazgos={"r1": [hallazgo(tipo="tarde"), hallazgo(tipo="tarde", golpe=3)]}))
+        self.assertNotEqual(r.returncode, 2, out)
+        self.assertIn("sincronia: 9 → 6 (2 hallazgos tarde)", out)
+        self.assertIn("bajo 8: sincronia 6", out)
+
+    def test_06_problema_que_sigue(self):
+        v1 = vuelta(1, "r1", arreglos=[])
+        v2 = vuelta(2, "r2", arreglos=[arreglo(1)])
+        lec1 = lector("r1", notas_=notas(composicion=6),
+                      problemas=[problema(criterio="composicion")])
+        lec2 = lector("r2", notas_=notas(composicion=9),
+                      problemas=[problema(criterio="composicion")],
+                      anteriores=[anterior(1, sigue=True, donde="r2/g01-g2.jpg")])
+        r, out = self.corre(self.caso([v1, v2], {"r1": lec1, "r2": lec2}))
+        self.assertNotEqual(r.returncode, 2, out)
+        self.assertIn("composicion: 9 → 6 (el problema 1 de la vuelta anterior sigue)", out)
+
+    def test_07_la_mas_baja_gana(self):
+        lec = lector("r1", fallas_=fallas({12: "g01, 0,7 s (r1/g01-g1.jpg): el texto se ve mientras cambia la caja"}),
+                     notas_=notas(movimiento=9), problemas=[problema(criterio="movimiento")])
+        r, out = self.corre(self.caso(
+            [vuelta(1, "r1")], {"r1": lec}, hallazgos={"r1": [hallazgo(tipo="fundido")]}))
+        self.assertNotEqual(r.returncode, 2, out)
+        self.assertIn("movimiento: 9 → 6", out)   # el hallazgo (6) gana sobre la falla (7)
+        self.assertNotIn("9 → 7", out)
+
+    def test_08_falta_lector(self):
+        vueltas = [vuelta(1, "r1"), vuelta(2, "r2")]
+        lectores = {"r1": lector("r1"), "r2": lector("r2", anteriores=[])}
+        ruta = self.caso(vueltas, lectores)
+        (self.dir / "r2" / "lector.json").unlink()
+        out = self.falla_forma(ruta, "r2/lector.json")
+        self.assertIn("vuelta 2", out.lower())
+
+    def test_09_fallas(self):
+        with self.subTest(caso="falta una falla"):
+            f = fallas()
+            del f["13"]
+            out = self.falla_forma(self.caso([vuelta(1, "r1")],
+                                             {"r1": lector("r1", fallas_=f)}),
+                                   "r1/lector.json")
+            self.assertIn("13", out)
+        with self.subTest(caso="sobra una clave"):
+            f = fallas()
+            f["21"] = {"se_ve": False, "donde": "sin ver"}
+            out = self.falla_forma(self.caso([vuelta(1, "r1")],
+                                             {"r1": lector("r1", fallas_=f)}),
+                                   "r1/lector.json")
+            self.assertIn("21", out)
+        with self.subTest(caso="se_ve no booleano"):
+            f = fallas()
+            f["5"] = {"se_ve": "sí", "donde": "sin ver"}
+            self.falla_forma(self.caso([vuelta(1, "r1")], {"r1": lector("r1", fallas_=f)}),
+                             "r1/lector.json")
+        with self.subTest(caso="se_ve sin donde"):
+            f = fallas()
+            f["8"] = {"se_ve": True}
+            self.falla_forma(self.caso([vuelta(1, "r1")], {"r1": lector("r1", fallas_=f)}),
+                             "r1/lector.json")
+
+    def test_10_notas(self):
+        with self.subTest(caso="falta un criterio"):
+            n = notas()
+            del n["look"]
+            self.falla_forma(self.caso([vuelta(1, "r1")], {"r1": lector("r1", notas_=n)}),
+                             "look")
+        with self.subTest(caso="nota fuera de 1 a 10"):
+            self.falla_forma(self.caso([vuelta(1, "r1")],
+                                       {"r1": lector("r1", notas_=notas(ritmo=11))}), "ritmo")
+        with self.subTest(caso="evidencia corta"):
+            corta = {"nota": 8, "evidencia": "g03, 13,4 s"}
+            self.falla_forma(self.caso([vuelta(1, "r1")],
+                                       {"r1": lector("r1", notas_=notas(look=corta))}), "look")
+        with self.subTest(caso="evidencia sin donde se ve"):
+            ciega = {"nota": 8, "evidencia": "se ve bien en general, todo correcto"}
+            self.falla_forma(self.caso([vuelta(1, "r1")],
+                                       {"r1": lector("r1", notas_=notas(look=ciega))}), "look")
+
+    def test_11_problemas(self):
+        with self.subTest(caso="cuatro problemas"):
+            cuatro = [problema(grafico=f"g0{i}") for i in (1, 2, 3, 4)]
+            self.falla_forma(self.caso([vuelta(1, "r1")],
+                                       {"r1": lector("r1", notas_=notas(ritmo=7),
+                                                     problemas=cuatro)}), "problemas")
+        with self.subTest(caso="uno sin criterio"):
+            malo = problema()
+            del malo["criterio"]
+            self.falla_forma(self.caso([vuelta(1, "r1")],
+                                       {"r1": lector("r1", notas_=notas(ritmo=7),
+                                                     problemas=[malo])}), "r1/lector.json")
+        with self.subTest(caso="criterio que no existe"):
+            self.falla_forma(self.caso([vuelta(1, "r1")],
+                                       {"r1": lector("r1", notas_=notas(ritmo=7),
+                                                     problemas=[problema(criterio="brillo")])}),
+                             "brillo")
+        with self.subTest(caso="ninguno habiendo una falla vista"):
+            f = fallas({8: "g01, 0,7 s (r1/g01-g3.jpg): rótulos sin dibujo"})
+            self.falla_forma(self.caso([vuelta(1, "r1")],
+                                       {"r1": lector("r1", fallas_=f, problemas=[])}),
+                             "problemas")
+        with self.subTest(caso="ninguno con una nota que vale 7"):
+            self.falla_forma(self.caso([vuelta(1, "r1")],
+                                       {"r1": lector("r1", notas_=notas(ritmo=7),
+                                                     problemas=[])}), "problemas")
+
+    def test_12_anteriores_y_arreglos(self):
+        def v1():
+            return vuelta(1, "r1"), lector("r1", notas_=notas(ritmo=7),
+                                           problemas=[problema("g01"), problema("g02")])
+        with self.subTest(caso="anteriores no cubre"):
+            v2 = vuelta(2, "r2", arreglos=[arreglo(1), arreglo(2)])
+            lec2 = lector("r2", anteriores=[anterior(1)])
+            out = self.falla_forma(self.caso([v1()[0], v2], {"r1": v1()[1], "r2": lec2}),
+                                   "r2/lector.json")
+            self.assertIn("vuelta 2", out.lower())
+        with self.subTest(caso="donde que no existe"):
+            v2 = vuelta(2, "r2", arreglos=[arreglo(1), arreglo(2)])
+            lec2 = lector("r2", anteriores=[anterior(1, donde="r2/no-existe.jpg"),
+                                            anterior(2)])
+            ruta = self.caso([v1()[0], v2], {"r1": v1()[1], "r2": lec2})
+            (self.dir / "r2" / "no-existe.jpg").unlink()   # que falte de verdad
+            self.falla_forma(ruta, "no-existe")
+        with self.subTest(caso="arreglos no cubre"):
+            v2 = vuelta(2, "r2", arreglos=[arreglo(1)])
+            lec2 = lector("r2", anteriores=[anterior(1), anterior(2)])
+            out = self.falla_forma(self.caso([v1()[0], v2], {"r1": v1()[1], "r2": lec2}),
+                                   "critica.json")
+            self.assertIn("arreglos", out.lower())
+        with self.subTest(caso="arreglos en la vuelta 1"):
+            v1b = vuelta(1, "r1", arreglos=[arreglo(1)])
+            out = self.falla_forma(self.caso([v1b], {"r1": v1()[1]}), "critica.json")
+            self.assertIn("arreglos", out.lower())
+
+    def test_13_forma_vieja(self):
+        vieja = vuelta(1, "r1")
+        vieja["notas"] = notas()
+        ruta = self.caso([vieja], {"r1": lector("r1")})
+        out = self.falla_forma(ruta, "lector.json")
+        self.assertIn("critica.json", out.lower())
+
+    def test_14_aviso_quien_mismo(self):
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lector("r1", quien="mismo")})
+        r, out = self.corre(ruta)
+        self.assertNotEqual(r.returncode, 2, out)
+        self.assertIn("AVISO: la vuelta 1 la juzgó el mismo que corrige", out)
+        self.assertIn("OTRA VUELTA", out)
+
+    def test_15_quien_invalido(self):
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lector("r1", quien="otro")})
+        self.falla_forma(ruta, "quien")
+
+    def test_16_los_de_hoy(self):
         # No existe.
         self.falla_forma(self.dir / "no-esta.json", "no existe")
         # No es JSON.
@@ -150,142 +344,50 @@ class TestCritica(Base):
         vacio = self.dir / "vacio.json"
         vacio.write_text('{"video": "mi-video", "vueltas": []}', encoding="utf-8")
         self.falla_forma(vacio, "vueltas")
+        # n salteado.
+        salteadas = [vuelta(1, "r1"), vuelta(3, "r3")]
+        lectores = {"r1": lector("r1"), "r3": lector("r3")}
+        self.falla_forma(self.caso(salteadas, lectores), "sin saltos")
+        # revisado sin metricas.json.
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lector("r1")})
+        (self.dir / "r1" / "metricas.json").unlink()
+        self.falla_forma(ruta, "metricas.json")
 
-    def test_06_error_2_vueltas_salteadas(self):
-        ruta = self.caso([vuelta(1, "r1"), vuelta(3, "r3")])
-        self.falla_forma(ruta, "sin saltos")
-
-    def test_07_error_3_criterios_y_evidencia(self):
-        with self.subTest(caso="falta un criterio"):
-            n = notas()
-            del n["look"]
-            self.falla_forma(self.caso([vuelta(1, "r1", n)]), "look")
-        with self.subTest(caso="sobra un criterio"):
-            n = notas()
-            n["brillo"] = {"nota": 8, "evidencia": EVID}
-            self.falla_forma(self.caso([vuelta(1, "r1", n)]), "brillo")
-        with self.subTest(caso="nota fuera de 1 a 10"):
-            self.falla_forma(self.caso([vuelta(1, "r1", notas(ritmo=11))]), "ritmo")
-        with self.subTest(caso="nota no entera"):
-            malo = {"nota": "ocho", "evidencia": EVID}
-            self.falla_forma(self.caso([vuelta(1, "r1", notas(ritmo=malo))]), "ritmo")
-        with self.subTest(caso="evidencia corta"):
-            corta = {"nota": 8, "evidencia": "g03, 13,4 s"}
-            self.falla_forma(self.caso([vuelta(1, "r1", notas(look=corta))]), "look")
-        with self.subTest(caso="evidencia sin donde se ve"):
-            ciega = {"nota": 8, "evidencia": "se ve bien en general, todo correcto"}
-            self.falla_forma(self.caso([vuelta(1, "r1", notas(look=ciega))]), "look")
-
-    def test_08_error_4_revisado(self):
-        with self.subTest(caso="carpeta revisado ausente"):
-            ruta = self.caso([vuelta(1, "r1")])
-            for sobra in (self.dir / "r1").glob("*"):
-                sobra.unlink()
-            (self.dir / "r1").rmdir()
-            self.falla_forma(ruta, "revisado")
-        with self.subTest(caso="metricas sin hallazgos"):
-            ruta = self.caso([vuelta(1, "r1")])
-            (self.dir / "r1" / "metricas.json").write_text(
-                '{"otra": 1}', encoding="utf-8")
-            self.falla_forma(ruta, "hallazgos")
-
-    def test_09_error_5_tope_de_nota(self):
-        ruta = self.caso([vuelta(1, "r1", notas(movimiento=7), problemas=[problema()])],
-                         hallazgos={"r1": [hallazgo(tipo="fundido")]})
-        out = self.falla_forma(ruta, "tope")
-        self.assertIn("movimiento", out.lower(), out)
-        self.assertIn("vuelta 1", out.lower(), out)
-
-    def test_10_error_6_problemas(self):
-        with self.subTest(caso="nota bajo 8 sin problemas"):
-            self.falla_forma(self.caso([vuelta(1, "r1", notas(ritmo=7))]), "problemas")
-        with self.subTest(caso="cuatro problemas"):
-            cuatro = [problema(grafico=f"g0{i}") for i in (1, 2, 3, 4)]
-            ruta = self.caso([vuelta(1, "r1", notas(ritmo=7), problemas=cuatro)])
-            self.falla_forma(ruta, "problemas")
-
-    def test_11_error_7_arreglos(self):
-        with self.subTest(caso="vuelta 1 con arreglos"):
-            self.toque("r2/g07-g2.jpg")
-            v1 = vuelta(1, "r1", arreglos=[arreglo()])
-            self.falla_forma(self.caso([v1]), "arreglos")
-        with self.subTest(caso="falta un arreglo"):
-            self.toque("r2/g01-g2.jpg")
-            v1 = vuelta(1, "r1", notas(ritmo=7),
-                        problemas=[problema("g01"), problema("g02")])
-            v2 = vuelta(2, "r2", arreglos=[arreglo(1, comprobado="r2/g01-g2.jpg")])
-            self.falla_forma(self.caso([v1, v2]), "arreglos")
-        with self.subTest(caso="arreglo sin que"):
-            self.toque("r2/g01-g2.jpg")
-            v1 = vuelta(1, "r1", notas(ritmo=7), problemas=[problema("g01")])
-            v2 = vuelta(2, "r2", arreglos=[arreglo(1, que="", comprobado="r2/g01-g2.jpg")])
-            self.falla_forma(self.caso([v1, v2]), "arreglos")
-
-    def test_12_topes_limite(self):
-        # (tipo de hallazgo, criterio, nota que pasa, nota que no)
-        casos = [("fundido", "movimiento", 6, 7),
-                 ("tarde", "sincronia", 6, 7),
-                 ("sin_cambio", "sincronia", 6, 7),
-                 ("quieto", "ritmo", 7, 8)]
-        for tipo, criterio, pasa, no_pasa in casos:
-            h = {"r1": [hallazgo(tipo=tipo)]}
-            with self.subTest(tipo=tipo, nota=pasa):
-                ruta = self.caso([vuelta(1, "r1", notas(**{criterio: pasa}),
-                                         problemas=[problema()])], hallazgos=h)
-                r, out = self.corre(ruta)
-                self.assertNotEqual(r.returncode, 2, out)
-                self.assertNotIn("tope", out.lower(), out)
-            with self.subTest(tipo=tipo, nota=no_pasa):
-                ruta = self.caso([vuelta(1, "r1", notas(**{criterio: no_pasa}),
-                                         problemas=[problema()])], hallazgos=h)
-                self.falla_forma(ruta, "tope")
-
-    def test_13_evidencia(self):
-        ciega = {"nota": 8, "evidencia": "se ve bien en general, todo correcto"}
-        self.falla_forma(self.caso([vuelta(1, "r1", notas(look=ciega))]), "look")
-        buena = {"nota": 8, "evidencia": "g03, 13,4 s: el rótulo entra tarde pero se lee"}
-        r, out = self.corre(self.caso([vuelta(1, "r1", notas(look=buena))]))
-        self.assertNotEqual(r.returncode, 2, out)
-
-    def test_14_comprobado_inexistente(self):
-        v1 = vuelta(1, "r1", notas(ritmo=7), problemas=[problema("g01")])
-        v2 = vuelta(2, "r2", arreglos=[arreglo(1, comprobado="r2/no-existe.jpg")])
-        self.falla_forma(self.caso([v1, v2]), "comprobado")
-        # El mismo caso con el archivo de verdad: no es error de forma.
-        v2_ok = vuelta(2, "r2", arreglos=[arreglo(1, comprobado="r2/g01-g2.jpg")])
-        ruta = self.caso([v1, v2_ok])
-        (self.dir / "r2" / "g01-g2.jpg").write_bytes(b"jpg")
-        r, out = self.corre(ruta)
-        self.assertNotEqual(r.returncode, 2, out)
-
-    def test_15_min_y_max(self):
-        dos = [vuelta(1, "r1"), vuelta(2, "r2")]
-        r, out = self.corre(self.caso(dos))
-        self.assertEqual(r.returncode, 1, out)          # con los valores por defecto
-        self.assertIn("van 2 de 3", out)
-        r, out = self.corre(self.caso(dos), "--min", "2", "--max", "3")
+    def test_17_carpeta_con_espacios_tilde_y_ene(self):
+        carpeta = self.dir / "crítica gráficos ñandú"
+        vueltas = [vuelta(i, f"r{i}") for i in (1, 2, 3)]
+        lectores = {f"r{i}": lector(f"r{i}", anteriores=[]) for i in (1, 2, 3)}
+        r, out = self.corre(self.caso(vueltas, lectores, carpeta=carpeta))
         self.assertEqual(r.returncode, 0, out)
         self.assertIn("SIGUE", out)
-        tres = dos + [vuelta(3, "r3", notas(ritmo=7), problemas=[problema()])]
-        r, out = self.corre(self.caso(tres), "--min", "2", "--max", "3")
+
+    def test_18_no_escribe_nada(self):
+        vueltas = [vuelta(i, f"r{i}") for i in (1, 2, 3)]
+        lectores = {f"r{i}": lector(f"r{i}", anteriores=[]) for i in (1, 2, 3)}
+        ruta = self.caso(vueltas, lectores)
+        antes = _huella(self.dir)
+        r1, out1 = self.corre(ruta)
+        r2, out2 = self.corre(ruta)
+        self.assertEqual(r1.returncode, 0, out1)
+        self.assertEqual(out1, out2)
+        self.assertEqual(_huella(self.dir), antes)
+
+    def test_19_min_y_max(self):
+        dos = [vuelta(1, "r1"), vuelta(2, "r2")]
+        lec = {"r1": lector("r1"), "r2": lector("r2", anteriores=[])}
+        r, out = self.corre(self.caso(dos, lec))
+        self.assertEqual(r.returncode, 1, out)          # con los valores por defecto
+        self.assertIn("van 2 de 3", out)
+        r, out = self.corre(self.caso(dos, lec), "--min", "2", "--max", "3")
+        self.assertEqual(r.returncode, 0, out)
+        self.assertIn("SIGUE", out)
+        tres = dos + [vuelta(3, "r3")]
+        lec3 = dict(lec, r3=lector("r3", notas_=notas(ritmo=7),
+                                   problemas=[problema(criterio="ritmo")], anteriores=[]))
+        r, out = self.corre(self.caso(tres, lec3), "--min", "2", "--max", "3")
         self.assertEqual(r.returncode, 0, out)
         self.assertIn("TOPE", out)
         self.assertIn("ritmo", out)
-
-    def test_16_carpeta_con_espacios_tilde_y_ene(self):
-        carpeta = self.dir / "crítica gráficos ñandú"
-        ruta = self.caso([vuelta(i, f"r{i}") for i in (1, 2, 3)], carpeta=carpeta)
-        r, out = self.corre(ruta)
-        self.assertEqual(r.returncode, 0, out)
-        self.assertIn("SIGUE", out)
-
-    def test_17_no_escribe_nada(self):
-        vueltas = [vuelta(1, "r1"), vuelta(2, "r2"), vuelta(3, "r3")]
-        ruta = self.caso(vueltas)
-        antes = _huella(self.dir)
-        r, out = self.corre(ruta)
-        self.assertEqual(r.returncode, 0, out)
-        self.assertEqual(_huella(self.dir), antes)
 
 
 if __name__ == "__main__":

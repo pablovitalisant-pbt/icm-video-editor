@@ -6,14 +6,14 @@
     <!-- golpe 1 (t 0.000 s, "paradigma"): aparecen los dos dibujos con la flecha entre ellos y el renglon -->
     <div id="g02-g1" class="g02-golpe">
       <div id="g02-gear" class="k-sticker">
-        <svg width="410" height="410" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-gear"/></svg>
+        <svg width="440" height="440" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-gear"/></svg>
       </div>
       <div id="g02-sparkle" class="k-sticker">
-        <svg width="410" height="410" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-sparkle"/></svg>
+        <svg width="440" height="440" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-sparkle"/></svg>
       </div>
       <svg id="g02-trazo" width="1080" height="1920" viewBox="0 0 1080 1920">
-        <path id="g02-arco" d="M 300 726 C 300 900, 780 900, 780 726" fill="none" stroke="var(--color-borde)" stroke-width="18" stroke-linecap="round"/>
-        <path id="g02-punta" d="M 780 700 L 748 758 L 812 758 Z" fill="var(--color-borde)"/>
+        <path id="g02-arco" d="M 330 845 C 330 930, 760 930, 760 828" fill="none" stroke="var(--color-borde)" stroke-width="18" stroke-linecap="round"/>
+        <path id="g02-punta" d="M 760 800 L 728 858 L 792 858 Z" fill="var(--color-borde)"/>
       </svg>
       <div id="g02-titulo" class="k-titulo">EL CAMBIO DE PARADIGMA</div>
     </div>
@@ -21,17 +21,18 @@
     [data-composition-id="g02"] #g02-fondo { position: absolute; inset: 0; background: var(--fondo-pantalla); }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g02"] .g02-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    /* los dos paradigmas: un dibujo a cada lado, cada uno con su vestido de sticker */
-    [data-composition-id="g02"] .k-sticker { position: absolute; top: 315px; width: 470px; height: 470px; background: var(--color-fondo); padding: 0; }
-    [data-composition-id="g02"] #g02-gear { left: 105px; }
+    /* los dos paradigmas: un dibujo a cada lado, cada uno con su vestido de sticker.
+       Los dos ocupan media pantalla cada uno: el cambio se ve de un lado al otro del lienzo, no en un rincon. */
+    [data-composition-id="g02"] .k-sticker { position: absolute; width: 500px; height: 500px; background: var(--color-fondo); padding: 0; }
+    [data-composition-id="g02"] #g02-gear { left: 100px; top: 310px; }
     [data-composition-id="g02"] #g02-gear svg { --icono-relleno: var(--color-fondo-sol); }
-    [data-composition-id="g02"] #g02-sparkle { left: 510px; }
+    [data-composition-id="g02"] #g02-sparkle { left: 490px; top: 300px; }
     [data-composition-id="g02"] #g02-sparkle svg { --icono-relleno: var(--color-acento-1); }
     /* el trazo que da vuelta uno en el otro: arco dibujado a mano que cruza por debajo de los dos */
     [data-composition-id="g02"] #g02-trazo { position: absolute; left: 0; top: 0; }
     /* el renglon, abajo de los dos dibujos */
     [data-composition-id="g02"] #g02-titulo {
-      position: absolute; left: 65px; top: 880px; max-width: 950px; box-sizing: border-box;
+      position: absolute; left: 65px; top: 920px; max-width: 950px; box-sizing: border-box;
       font-size: 100px;
       background: var(--color-fondo);
       border: var(--borde-grueso) solid var(--color-borde);
@@ -44,8 +45,8 @@
       (function () {
         var S = '[data-composition-id="g02"] ';
         var tl = gsap.timeline({ paused: true });
-        tl.fromTo(S + "#g02-gear", { opacity: 0, scale: 0.45, rotation: -55 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "back.out(3)" }, 0);
-        tl.fromTo(S + "#g02-sparkle", { opacity: 0, scale: 0.3, rotation: 40 }, { opacity: 1, scale: 1, rotation: 7, duration: 0.26, ease: "back.out(3)" }, 0.08);
+        tl.fromTo(S + "#g02-gear", { opacity: 0, scale: 0.45, rotation: -55 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.24, ease: "back.out(3)" }, 0);
+        tl.fromTo(S + "#g02-sparkle", { opacity: 0, scale: 0.3, rotation: 40 }, { opacity: 1, scale: 1, rotation: 5, duration: 0.26, ease: "back.out(3)" }, 0.08);
         (function trazar(sel, t, d) {
           var p = document.querySelector(S + sel), largo = p.getTotalLength();
           tl.fromTo(p, { opacity: 0, strokeDasharray: largo, strokeDashoffset: largo }, { opacity: 1, strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);

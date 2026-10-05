@@ -1,0 +1,43 @@
+{
+  "quien": "aparte",
+  "fallas": {
+    "1": {"se_ve": false, "donde": "r4/metricas.json: sin hallazgos y los golpes se leen entre 9 y 86 ms"},
+    "2": {"se_ve": false, "donde": "r4/g01-g2.jpg y r4/g05-g2.jpg: las pildoras y las tarjetas entran con escala y giro y se asientan, no solo por opacidad"},
+    "3": {"se_ve": false, "donde": "r4/metricas.json: ningun golpe entra antes de su palabra (el peor, g09 golpe 1 a 48,5 s con 9 ms)"},
+    "4": {"se_ve": false, "donde": "r4/g03-g1.jpg (10,4 s) y r4/g05-g1.jpg (24,6 s): el panel abre con su primer dibujo ya entrando"},
+    "5": {"se_ve": false, "donde": "r4/metricas.json: lo ultimo de cada grafico queda mas de un segundo (g10, de 56,8 a 59,9 s)"},
+    "6": {"se_ve": false, "donde": "r4/telefono.jpg: ningun texto toca el borde de su bloque; 'EL CAMBIO DE PARADIGMA' corta entre palabras"},
+    "7": {"se_ve": false, "donde": "r4/g03-g3.jpg (15,1 s) y r4/g08-g1.jpg (44,9 s): el dibujo de 'programar' es ahora una ventana de codigo reconocible"},
+    "8": {"se_ve": false, "donde": "r4/telefono.jpg: cada momento trae su dibujo; g01 es la forma 'frase' y g10 la forma 'cta'"},
+    "9": {"se_ve": false, "donde": "r4/g10-g1.jpg (55,1 s): el bloque blanco del cierre llega de x62 a x1025 y de y278 a y1238, llena la zona segura"},
+    "10": {"se_ve": false, "donde": "r4/g03-g4.jpg y r4/g09-g3.jpg: el fondo celeste de los paneles llega al borde de arriba y a todo el ancho"},
+    "11": {"se_ve": false, "donde": "r4/g05-g2.jpg (26,8 s) y r4/g09-g2.jpg: los rotulos se suman, ninguno se ve saliendo mientras entra otro"},
+    "12": {"se_ve": false, "donde": "r4/g05-g2.jpg y r4/g07-g1.jpg: las tarjetas entran enteras, con su texto, sin cambiar de forma a la vista"},
+    "13": {"se_ve": false, "donde": "r4/metricas.json: 'quieto_max_s' por grafico entre 0,8 y 1,9 s, ninguno pasa los 2 s"},
+    "14": {"se_ve": false, "donde": "r4/g02-g1.jpg y r4/g07-g3.jpg: las piezas se separan con contorno negro y superposicion, como pide el DESIGN"},
+    "15": {"se_ve": false, "donde": "r4/telefono.jpg: sin degradados, sin brillos, sin marcos de cuadro, sin particulas ni rebote de texto"},
+    "16": {"se_ve": false, "donde": "r4/g01-g3.jpg: 'LA DIRECCION' lleva su tilde y los demas rotulos no la necesitan"},
+    "17": {"se_ve": true, "donde": "r4/telefono.jpg: g05 (24,6 s), g07 (34,6 s) y g09 (48,5 s) repiten la banda celeste con una fila de tarjetas blancas de contorno negro y pildoras; g03 (10,4 s) usa el mismo panel y las mismas piezas"},
+    "18": {"se_ve": false, "donde": "r4/g10-g2.jpg (56,8 s): el enlace SERVICIOSDIGITALESPBT.SITE es el texto mas grande de su pantalla"},
+    "19": {"se_ve": false, "donde": "r4/g03-g1.jpg y r4/g10-g1.jpg: nada cambia de lugar ni de tamano de un cuadro al siguiente sin movimiento que lo lleve"},
+    "20": {"se_ve": false, "donde": "r4/telefono.jpg: colores, letras y formas del DESIGN, hasta 3 rellenos por pantalla (g03 a 17,2 s: amarillo, violeta y naranja)"}
+  },
+  "notas": {
+    "idea": {"nota": 8, "evidencia": "r4/telefono.jpg: cada momento muestra lo concreto (g05 a 24,6 s el reloj de arena, los billetes y la llave; g07 a 34,6 s el robot y la rueda; g03 a 15,1 s el dibujo de la ventana de codigo, ya legible en r4/g03-g3.jpg)"},
+    "legibilidad": {"nota": 8, "evidencia": "r4/telefono.jpg: en g05 a 24,6 s se leen 'ESPERAR' y 'PAGAR' a 360 px y en g09 a 48,5 s 'TU EQUIPO' y 'TU APP'; en r4/g10-g2.jpg (56,8 s) el enlace del cierre es el texto mas grande"},
+    "movimiento": {"nota": 8, "evidencia": "r4/g01-g2.jpg y r4/g07-g3.jpg: las pildoras entran con rebote y se asientan y la flecha se dibuja por trazo; r4/g05-g2.jpg muestra la tarjeta creciendo desde su tamano"},
+    "ritmo": {"nota": 7, "evidencia": "r4/metricas.json: los golpes se leen en su palabra (9 a 86 ms) y cada grafico se arma por partes (g05 a 24,6, 26,8 y 29,4 s), pero g03, g05, g07 y g09 repiten la misma fila de tarjetas (r4/telefono.jpg)"},
+    "look": {"nota": 8, "evidencia": "r4/telefono.jpg: el celeste Sky Wash, las tarjetas blancas de contorno negro, la letra chunky y el amarillo, naranja y violeta son los del DESIGN (g02 a 7,1 s, g07 a 38,6 s), sin degradados ni sombras"},
+    "sincronia": {"nota": 9, "evidencia": "r4/metricas.json: todos los golpes se leen entre 9 y 86 ms, dentro de los 150 permitidos; el peor, g09 golpe 3 a 52,5 s con 86 ms"},
+    "composicion": {"nota": 8, "evidencia": "r4/g10-g1.jpg (55,1 s): el bloque blanco del cierre ya llena la zona segura (x62 a x1025, y278 a y1238); en g02 a 7,1 s y g08 a 45,0 s el contenido llena el lienzo"},
+    "terminacion": {"nota": 8, "evidencia": "r4/telefono.jpg: en g03 a 17,2 s y g05 a 29,8 s las tarjetas y los rotulos estan alineados, nada toca su borde ni se sale de la zona segura, y ningun cuadro muestra dos textos a la vez"}
+  },
+  "problemas": [
+    {"grafico": "g03", "t": 10.4, "que": "g03, g05, g07 y g09 vuelven a armarse igual: banda celeste arriba y una fila de tarjetas blancas de contorno negro con pildoras de rotulo", "causa": "el mismo armado de tarjetas en fila, en el mismo lugar, una vez tras otra", "criterio": "ritmo"}
+  ],
+  "anteriores": [
+    {"problema": 1, "sigue": false, "donde": "r4/g10-g1.jpg"},
+    {"problema": 2, "sigue": false, "donde": "r4/g03-g3.jpg"},
+    {"problema": 3, "sigue": true, "donde": "r4/telefono.jpg"}
+  ]
+}

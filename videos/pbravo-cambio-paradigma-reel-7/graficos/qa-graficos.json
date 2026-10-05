@@ -74,22 +74,22 @@
         {
           "nombre": "zona_segura",
           "ok": true,
-          "medido": 5,
+          "medido": 11,
           "esperado": 12,
-          "detalle": "se sale de la zona segura por 5 px (tolerancia 12 px): moverlo adentro"
+          "detalle": "se sale de la zona segura por 11 px (tolerancia 12 px): moverlo adentro"
         },
         {
           "nombre": "tamano",
           "ok": true,
           "medido": {
-            "ancho": 1.008,
-            "alto": 0.914
+            "ancho": 1.017,
+            "alto": 0.963
           },
           "esperado": {
             "ancho": 0.7,
             "alto": 0.75
           },
-          "detalle": "ocupa 101 % del ancho de la zona segura y 91 % del alto (mínimo 70 % y 75 %): agrandar"
+          "detalle": "ocupa 102 % del ancho de la zona segura y 96 % del alto (mínimo 70 % y 75 %): agrandar"
         }
       ]
     },
@@ -130,14 +130,14 @@
           "nombre": "tamano",
           "ok": true,
           "medido": {
-            "ancho": 1.011,
-            "alto": 0.994
+            "ancho": 0.962,
+            "alto": 0.965
           },
           "esperado": {
             "ancho": 0.7,
             "alto": 0.55
           },
-          "detalle": "ocupa 101 % del ancho del panel y 99 % del alto (mínimo 70 % y 55 %): agrandar"
+          "detalle": "ocupa 96 % del ancho del panel y 97 % del alto (mínimo 70 % y 55 %): agrandar"
         }
       ]
     },
@@ -178,14 +178,14 @@
           "nombre": "tamano",
           "ok": true,
           "medido": {
-            "ancho": 0.998,
-            "alto": 0.693
+            "ancho": 0.977,
+            "alto": 0.629
           },
           "esperado": {
             "ancho": 0.7,
             "alto": 0.55
           },
-          "detalle": "ocupa 100 % del ancho del panel y 69 % del alto (mínimo 70 % y 55 %): agrandar"
+          "detalle": "ocupa 98 % del ancho del panel y 63 % del alto (mínimo 70 % y 55 %): agrandar"
         }
       ]
     },
@@ -198,7 +198,7 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.5001,
+          "medido": 0.5,
           "esperado": 0.005,
           "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
@@ -226,14 +226,14 @@
           "nombre": "tamano",
           "ok": true,
           "medido": {
-            "ancho": 0.945,
-            "alto": 1.014
+            "ancho": 0.977,
+            "alto": 0.962
           },
           "esperado": {
             "ancho": 0.7,
             "alto": 0.55
           },
-          "detalle": "ocupa 95 % del ancho del panel y 101 % del alto (mínimo 70 % y 55 %): agrandar"
+          "detalle": "ocupa 98 % del ancho del panel y 96 % del alto (mínimo 70 % y 55 %): agrandar"
         }
       ]
     },
@@ -260,22 +260,22 @@
         {
           "nombre": "zona_segura",
           "ok": true,
-          "medido": 1,
+          "medido": 3,
           "esperado": 12,
-          "detalle": "se sale de la zona segura por 1 px (tolerancia 12 px): moverlo adentro"
+          "detalle": "se sale de la zona segura por 3 px (tolerancia 12 px): moverlo adentro"
         },
         {
           "nombre": "tamano",
           "ok": true,
           "medido": {
-            "ancho": 0.899,
-            "alto": 0.833
+            "ancho": 0.962,
+            "alto": 0.929
           },
           "esperado": {
             "ancho": 0.7,
             "alto": 0.75
           },
-          "detalle": "ocupa 90 % del ancho de la zona segura y 83 % del alto (mínimo 70 % y 75 %): agrandar"
+          "detalle": "ocupa 96 % del ancho de la zona segura y 93 % del alto (mínimo 70 % y 75 %): agrandar"
         }
       ]
     },
@@ -288,9 +288,9 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.5,
+          "medido": 0.5016,
           "esperado": 0.005,
-          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
+          "detalle": "no hay nada dibujado (50.2 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
         {
           "nombre": "cara",
@@ -316,14 +316,14 @@
           "nombre": "tamano",
           "ok": true,
           "medido": {
-            "ancho": 0.989,
-            "alto": 0.974
+            "ancho": 0.859,
+            "alto": 0.965
           },
           "esperado": {
             "ancho": 0.7,
             "alto": 0.55
           },
-          "detalle": "ocupa 99 % del ancho del panel y 97 % del alto (mínimo 70 % y 55 %): agrandar"
+          "detalle": "ocupa 86 % del ancho del panel y 97 % del alto (mínimo 70 % y 55 %): agrandar"
         }
       ]
     },
@@ -359,13 +359,13 @@
           "ok": true,
           "medido": {
             "ancho": 1.004,
-            "alto": 0.876
+            "alto": 0.984
           },
           "esperado": {
             "ancho": 0.7,
             "alto": 0.75
           },
-          "detalle": "ocupa 100 % del ancho de la zona segura y 88 % del alto (mínimo 70 % y 75 %): agrandar"
+          "detalle": "ocupa 100 % del ancho de la zona segura y 98 % del alto (mínimo 70 % y 75 %): agrandar"
         }
       ]
     }

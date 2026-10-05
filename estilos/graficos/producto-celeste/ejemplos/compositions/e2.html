@@ -39,25 +39,38 @@
     </style>
 
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var tl = gsap.timeline({ paused: true });
         var fin = 5;
 
-        tl.fromTo("#e2-panel", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
-          { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        // Panel: crece desde su centro (§7, panel). El fondo del panel no entra ni sale (regla 13 del motor).
+        tl.fromTo("#e2-panel", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
+        tl.fromTo("#e2-panel", { scale: 0.6, transformOrigin: "50% 50%" },
+          Resortes.hacia("medio", { scale: 1, immediateRender: false }), 0);
 
+        // Cada paso: la ficha entra, su barra crece y su ficha se prende (§7)
         function paso(n, t) {
-          tl.fromTo("#e2-g" + n, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" },
-            { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, t);
-          tl.fromTo("#e2-b" + n, { scaleX: 0, opacity: 0, transformOrigin: "0% 50%" },
-            { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.inOut" }, t + 0.1);
+          tl.fromTo("#e2-g" + n, { opacity: 0 }, { opacity: 1, duration: 0.066 }, t);
+          tl.fromTo("#e2-g" + n, { scale: 0.4, transformOrigin: "50% 50%" },
+            Resortes.hacia("medio", { scale: 1, immediateRender: false }), t);
+          tl.fromTo("#e2-b" + n, { scaleX: 0, transformOrigin: "0% 50%" },
+            { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, t + 0.1);
+          tl.fromTo("#e2-g" + n + " .k-ficha-luz", { opacity: 0 }, { opacity: 1, duration: 0.066 }, t + 0.15);
+          tl.fromTo("#e2-g" + n + " .k-ficha-luz", { scale: 0.8, transformOrigin: "50% 50%" },
+            Resortes.hacia("medio", { scale: 1, immediateRender: false }), t + 0.15);
         }
         paso(1, 0.1);
         paso(2, 1.0);
         paso(3, 1.9);
 
-        tl.to(".e2-ficha, #e2-panel", { opacity: 0, scale: 0.97, duration: 0.15, ease: "power2.in" }, fin - 0.35);
+        // Reposo (§7)
+        tl.to("#e2-panel, .e2-ficha", { scale: 1.03, duration: fin - 0.35 - 2.6, ease: "none" }, 2.6);
+
+        // Salida (§7)
+        tl.to("#e2-panel, .e2-ficha", { scale: 0.97, y: 40, duration: 0.2, ease: "power2.in" }, fin - 0.35);
+        tl.to("#e2-panel, .e2-ficha", { opacity: 0, duration: 0.066 }, fin - 0.15);
 
         window.__timelines = window.__timelines || {};
         window.__timelines["e2"] = tl;

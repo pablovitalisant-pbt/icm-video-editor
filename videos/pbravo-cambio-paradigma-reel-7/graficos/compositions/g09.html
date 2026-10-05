@@ -13,8 +13,8 @@
     <!-- golpe 2 (t 1.541 s, "inteligencias"): aparece el equipo abajo con la flecha de dirección -->
     <div id="g09-g2" class="g09-golpe">
       <svg id="g09-trazo" width="1080" height="1920" viewBox="0 0 1080 1920">
-        <path id="g09-flecha" d="M 540 604 L 540 644" fill="none" stroke="var(--color-borde)" stroke-width="16" stroke-linecap="round"/>
-        <path id="g09-punta" d="M 540 668 L 512 626 L 568 626 Z" fill="var(--color-borde)"/>
+        <path id="g09-flecha" d="M 530 505 L 530 545" fill="none" stroke="var(--color-borde)" stroke-width="16" stroke-linecap="round"/>
+        <path id="g09-punta" d="M 530 571 L 502 529 L 558 529 Z" fill="var(--color-borde)"/>
       </svg>
       <div id="g09-r1" class="k-sticker">
         <svg width="200" height="200" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-robot"/></svg>
@@ -38,25 +38,29 @@
     [data-composition-id="g09"] #g09-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; background: var(--fondo-panel); }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g09"] .g09-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    /* los dibujos, dentro del panel (65,270 - 1015,960) */
+    /* la jerarquia, en piramide y no en fila (el DESIGN pide que dos paneles seguidos no se armen igual):
+       la persona arriba en el medio, un robot que dirige en el medio, dos robots abajo a los costados
+       y la ventana de software saliendo del medio de la piramide. Todo dentro del panel (65,270 - 1015,960). */
     [data-composition-id="g09"] .k-sticker { position: absolute; padding: 0; background: var(--color-fondo); }
-    [data-composition-id="g09"] #g09-persona { left: 420px; top: 280px; width: 240px; height: 240px; }
+    [data-composition-id="g09"] #g09-persona { left: 430px; top: 285px; width: 220px; height: 220px; }
     [data-composition-id="g09"] #g09-persona svg { --icono-relleno: var(--color-acento-1); }
-    [data-composition-id="g09"] #g09-r1 { left: 240px; top: 680px; width: 200px; height: 200px; }
-    [data-composition-id="g09"] #g09-r2 { left: 420px; top: 680px; width: 200px; height: 200px; }
-    [data-composition-id="g09"] #g09-r3 { left: 600px; top: 680px; width: 200px; height: 200px; }
+    [data-composition-id="g09"] #g09-r1 { left: 215px; top: 750px; width: 200px; height: 200px; }
+    [data-composition-id="g09"] #g09-r2 { left: 430px; top: 580px; width: 200px; height: 200px; }
+    [data-composition-id="g09"] #g09-r3 { left: 645px; top: 750px; width: 200px; height: 200px; }
     [data-composition-id="g09"] #g09-r1 svg, [data-composition-id="g09"] #g09-r2 svg, [data-composition-id="g09"] #g09-r3 svg { --icono-relleno: var(--color-acento-3); }
-    [data-composition-id="g09"] #g09-app { left: 760px; top: 700px; width: 220px; height: 220px; }
+    [data-composition-id="g09"] #g09-app { left: 430px; top: 750px; width: 200px; height: 200px; }
     [data-composition-id="g09"] #g09-app svg { --icono-relleno: var(--color-fondo-sol); }
-    /* los rótulos, cada uno sobre su propio bloque */
+    /* los rótulos, cada uno al lado de lo que nombra: TU a la derecha de la persona, TU EQUIPO a la
+       izquierda de la base y TU APP a la derecha de la ventana */
     [data-composition-id="g09"] .k-pildora { position: absolute; max-width: 950px; background: var(--color-fondo); font-size: var(--etiqueta-min); line-height: 1; padding: 10px 30px; }
-    [data-composition-id="g09"] #g09-rot1 { left: 420px; top: 535px; }
-    [data-composition-id="g09"] #g09-rot2 { left: 65px; top: 620px; }
-    [data-composition-id="g09"] #g09-rot3 { left: 760px; top: 620px; }
+    [data-composition-id="g09"] #g09-rot1 { left: 680px; top: 335px; }
+    [data-composition-id="g09"] #g09-rot2 { left: 65px; top: 600px; }
+    [data-composition-id="g09"] #g09-rot3 { left: 660px; top: 690px; }
     /* la flecha de dirección: trazo dibujado a mano que baja de la persona al equipo */
     [data-composition-id="g09"] #g09-trazo { position: absolute; left: 0; top: 0; }
     </style>
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var S = '[data-composition-id="g09"] ';
@@ -65,19 +69,21 @@
           var p = document.querySelector(S + sel), largo = p.getTotalLength();
           tl.fromTo(p, { opacity: 0, strokeDasharray: largo, strokeDashoffset: largo }, { opacity: 1, strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
         }
-        tl.fromTo(S + "#g09-g1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
-        tl.fromTo(S + "#g09-persona", { opacity: 0, scale: 0.4, rotation: -24 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.32, ease: "back.out(3)" }, 0);
-        tl.fromTo(S + "#g09-rot1", { opacity: 0, scale: 0.6, rotation: 11 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.25, ease: "back.out(3)" }, 0.25);
-        tl.fromTo(S + "#g09-g2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.541);
+        // Cada pieza entra con una receta distinta (de arriba, de costado, desde su centro) para que
+        // la jerarquia no se arme con el mismo gesto tres veces (DESIGN.md 7, S-077).
+        tl.fromTo(S + "#g09-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
+        tl.fromTo(S + "#g09-persona", { opacity: 0, scale: 0, rotation: -24 }, Resortes.hacia("jugueton", { opacity: 1, scale: 1, rotation: -5 }), 0);
+        tl.fromTo(S + "#g09-rot1", { opacity: 0, scale: 0.6, rotation: 11 }, Resortes.hacia("pesado", { opacity: 1, scale: 1, rotation: 4 }), 0.25);
+        tl.fromTo(S + "#g09-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 1.541);
         trazar("#g09-flecha", 1.541, 0.30);
         tl.fromTo(S + "#g09-punta", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 1.78);
-        tl.fromTo(S + "#g09-rot2", { opacity: 0, scale: 0.6, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(3)" }, 1.541);
-        tl.fromTo(S + "#g09-r1", { opacity: 0, scale: 0.5, rotation: -20 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.28, ease: "back.out(3)" }, 1.541);
-        tl.fromTo(S + "#g09-r2", { opacity: 0, scale: 0.5, rotation: 22 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.28, ease: "back.out(3)" }, 1.691);
-        tl.fromTo(S + "#g09-r3", { opacity: 0, scale: 0.5, rotation: -18 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.28, ease: "back.out(3)" }, 1.841);
-        tl.fromTo(S + "#g09-g3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.023);
-        tl.fromTo(S + "#g09-app", { opacity: 0, scale: 0.35, rotation: 30 }, { opacity: 1, scale: 1, rotation: 5, duration: 0.30, ease: "back.out(3)" }, 4.023);
-        tl.fromTo(S + "#g09-rot3", { opacity: 0, scale: 0.6, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(3)" }, 4.29);
+        tl.fromTo(S + "#g09-rot2", { opacity: 0, x: -70, scale: 0.85, rotation: -10 }, Resortes.hacia("pesado", { opacity: 1, x: 0, scale: 1, rotation: -4 }), 1.541);
+        tl.fromTo(S + "#g09-r2", { opacity: 0, y: -80, scale: 0.6, rotation: -20 }, Resortes.hacia("jugueton", { opacity: 1, y: 0, scale: 1, rotation: 5 }), 1.541);
+        tl.fromTo(S + "#g09-r1", { opacity: 0, x: -80, scale: 0.6, rotation: 22 }, Resortes.hacia("jugueton", { opacity: 1, x: 0, scale: 1, rotation: -4 }), 1.691);
+        tl.fromTo(S + "#g09-r3", { opacity: 0, x: 80, scale: 0.6, rotation: -18 }, Resortes.hacia("seco", { opacity: 1, x: 0, scale: 1, rotation: 4 }), 1.841);
+        tl.fromTo(S + "#g09-g3", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 4.023);
+        tl.fromTo(S + "#g09-app", { opacity: 0, scale: 0.35, rotation: 30 }, Resortes.hacia("jugueton", { opacity: 1, scale: 1, rotation: 5 }), 4.023);
+        tl.fromTo(S + "#g09-rot3", { opacity: 0, scale: 0.6, rotation: -12 }, Resortes.hacia("pesado", { opacity: 1, scale: 1, rotation: -4 }), 4.29);
         tl.to(S + ".g09-golpe", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, 5.989);
         window.__timelines = window.__timelines || {};
         window.__timelines["g09"] = tl;

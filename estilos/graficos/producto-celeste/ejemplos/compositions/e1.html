@@ -27,27 +27,46 @@
     </style>
 
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var tl = gsap.timeline({ paused: true });
         var fin = 5;
         var cifra = document.querySelector("#e1-cifra");
 
-        tl.fromTo("#e1-tarjeta", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
-          { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
-        tl.fromTo("#e1-g1", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 0.05);
-        tl.fromTo("#e1-chip", { opacity: 0, scale: 0.8, transformOrigin: "0% 50%" },
-          { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, 0.25);
+        // Tarjeta: crece desde su centro (DESIGN.md §7, tarjeta)
+        tl.fromTo("#e1-tarjeta", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
+        tl.fromTo("#e1-tarjeta", { scale: 0.6, transformOrigin: "50% 50%" },
+          Resortes.hacia("medio", { scale: 1, immediateRender: false }), 0);
 
-        tl.fromTo("#e1-g2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.6);
+        // Ficha / objeto protagonista
+        tl.fromTo("#e1-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0.05);
+        tl.fromTo("#e1-g1", { scale: 0.4, transformOrigin: "50% 50%" },
+          Resortes.hacia("medio", { scale: 1, immediateRender: false }), 0.05);
+
+        // Chip
+        tl.fromTo("#e1-chip", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0.25);
+        tl.fromTo("#e1-chip", { scale: 0.8, transformOrigin: "0% 50%" },
+          Resortes.hacia({ respuesta: 0.22, amortiguacion: 1 }, { scale: 1, immediateRender: false }), 0.25);
+
+        // Texto dentro de un bloque, y la cifra que cuenta (§7)
+        tl.fromTo("#e1-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0.6);
+        tl.fromTo("#e1-g2", { y: 16 }, Resortes.hacia("pesado", { y: 0, immediateRender: false }), 0.6);
         var n = { v: 180 };
         tl.to(n, { v: 10, duration: 0.8, ease: "power2.out",
           onUpdate: function () { cifra.textContent = Math.round(n.v); } }, 0.9);
 
-        tl.fromTo("#e1-g3", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" },
-          { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, 1.9);
+        // Boton
+        tl.fromTo("#e1-g3", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 1.9);
+        tl.fromTo("#e1-g3", { scale: 0.8, transformOrigin: "50% 50%" },
+          Resortes.hacia({ respuesta: 0.22, amortiguacion: 1 }, { scale: 1, immediateRender: false }), 1.9);
 
-        tl.to("#e1-tarjeta", { opacity: 0, scale: 0.97, duration: 0.15, ease: "power2.in" }, fin - 0.35);
+        // Reposo (§7): lo que se queda mas de 2 s crece muy lento, una sola vez
+        tl.to("#e1-tarjeta", { scale: 1.03, duration: fin - 0.35 - 2.4, ease: "none" }, 2.4);
+
+        // Salida (§7): se achica y baja; la opacidad, recien en los ultimos 2 cuadros
+        tl.to("#e1-tarjeta", { scale: 0.97, y: 40, duration: 0.2, ease: "power2.in" }, fin - 0.35);
+        tl.to("#e1-tarjeta", { opacity: 0, duration: 0.066 }, fin - 0.15);
 
         window.__timelines = window.__timelines || {};
         window.__timelines["e1"] = tl;

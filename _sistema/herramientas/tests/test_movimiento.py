@@ -59,7 +59,7 @@ def clip_lavfi(salida, filtro, segundos, fps=30):
         raise RuntimeError("ffmpeg falló: " + r.stderr.decode("utf-8", "replace"))
 
 
-def clip_de_cuadros(cuadros, salida, fps=30, codec="libx264"):
+def clip_de_cuadros(cuadros, salida, fps=30, codec="libx264", crf=None):
     """Codifica una lista de cuadros (HxWx3 RGB u HxWx4 RGBA) por tubería."""
     alto, ancho = cuadros[0].shape[:2]
     fmt = "rgba" if cuadros[0].shape[2] == 4 else "rgb24"
@@ -68,9 +68,28 @@ def clip_de_cuadros(cuadros, salida, fps=30, codec="libx264"):
         args += ["-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0"]
     else:
         args += ["-c:v", codec, "-pix_fmt", "yuv420p"]
+        if crf is not None:
+            args += ["-crf", str(crf)]
     r = ffmpeg(args + [str(salida)], entrada=b"".join(c.tobytes() for c in cuadros))
     if r.returncode != 0:
         raise RuntimeError("ffmpeg falló: " + r.stderr.decode("utf-8", "replace"))
+    return salida
+
+
+def clip_sin_perdida(cuadros, salida, fps=30):
+    """Codifica sin pérdida (H.264, -qp 0), conservando los bordes sub-píxel.
+
+    Un codificador con pérdida borra el cambio de un borde que se mueve menos de un
+    píxel por cuadro (crf 23 lo pierde del todo): con eso el clip no sirve para medir
+    un empuje lento.
+    """
+    args = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ANCHO}x{ALTO}",
+            "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-qp", "0", str(salida)]
+    r = ffmpeg(args, entrada=b"".join(c.tobytes() for c in cuadros))
+    if r.returncode != 0:
+        raise RuntimeError("ffmpeg falló: " + r.stderr.decode("utf-8", "replace"))
+    return salida
 
 
 def caja(cuadro, x, y=70, lado=40, color=255, alfa=255):
@@ -329,12 +348,25 @@ class TestFunciones(unittest.TestCase):
         self.assertAlmostEqual(juntos[0]["energia"], 6, places=6)
         self.assertEqual(movimiento.eventos([0, 0, 0], 10, 1), [])
 
-    def test_quieto_max(self):
+    def test_quieto_mas_largo(self):
+        """27. El tramo más largo sin ningún cuadro con cambio, entre dos bordes."""
         self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
-        E = [0, 0, 5, 0, 0, 0, 0, 0, 0]
-        q = movimiento.quieto_max(E, 10, 1)
+        # sin cambios: el tramo entero, desde el arranque
+        self.assertEqual(movimiento.quieto_mas_largo([], 0, 9, 10),
+                         {"segundos": 1.0, "desde_s": 0.0})
+        # con cambios cada pocos cuadros: el tramo más largo y dónde arranca
+        q = movimiento.quieto_mas_largo([2, 4], 0, 10, 10)
         self.assertAlmostEqual(q["segundos"], 0.6, places=6)
-        self.assertAlmostEqual(q["desde_s"], 0.3, places=6)
+        self.assertAlmostEqual(q["desde_s"], 0.5, places=6)
+        # cambios fuera del tramo: no cuentan (ni antes de ini ni después de fin)
+        q = movimiento.quieto_mas_largo([1, 20], 5, 15, 10)
+        self.assertAlmostEqual(q["segundos"], 1.1, places=6)
+        self.assertAlmostEqual(q["desde_s"], 0.0, places=6)
+        # fin <= ini: nada
+        self.assertEqual(movimiento.quieto_mas_largo([1, 2], 5, 5, 10),
+                         {"segundos": 0.0, "desde_s": 0.0})
+        self.assertEqual(movimiento.quieto_mas_largo([], 9, 4, 10),
+                         {"segundos": 0.0, "desde_s": 0.0})
 
 
 class TestHojaLarga(unittest.TestCase):
@@ -409,7 +441,8 @@ class TestSegundaPasada(unittest.TestCase):
 # --- S-074: por golpe y por gráfico (paquetes.json, entrada/salida, hallazgos) ---
 
 CLAVES_GRAFICO = {"id", "quieto_max_s", "quieto_desde_s", "salida", "golpes"}
-CLAVES_GOLPE = {"n", "t", "cambio", "inicio_ms", "lee_ms", "dura_ms", "entrada", "tira"}
+CLAVES_GOLPE = {"n", "t", "cambio", "inicio_ms", "lee_ms", "pico_ms", "dura_ms",
+                "entrada", "tira"}
 CLAVES_SALIDA = {"tipo", "dura_ms"}
 CLAVES_HALLAZGO = {"grafico", "golpe", "tipo", "grave", "mensaje"}
 
@@ -562,7 +595,7 @@ class TestGolpes(unittest.TestCase):
             m = metricas(salida)
             golpe = m["graficos"][0]["golpes"][0]
             self.assertIs(golpe["cambio"], False)
-            for campo in ("inicio_ms", "lee_ms", "dura_ms", "entrada"):
+            for campo in ("inicio_ms", "lee_ms", "pico_ms", "dura_ms", "entrada"):
                 self.assertIsNone(golpe[campo], f"{campo} tenía que ser null")
             self.assertTrue(any(h["tipo"] == "sin_cambio" and h["grave"]
                                 for h in m["hallazgos"]), m["hallazgos"])
@@ -815,6 +848,267 @@ class TestSinPaquetes(unittest.TestCase):
             self.assertEqual(set(m), CLAVES)
             self.assertNotIn("graficos", m)
             self.assertNotIn("hallazgos", m)
+
+
+# --- S-083: `lee_ms` es cuándo se ve lo primero del golpe; `pico_ms`, el golpe más fuerte ---
+
+class TestLecturaDelGolpe(unittest.TestCase):
+    """La lectura se mide por área de píxeles cambiados contra el cuadro de antes de T
+    (0,3 % del cuadro), no por el cuadro de más energía de la ventana."""
+
+    def test_15_entrada_en_dos_tiempos(self):
+        """15. Caja chica en T y caja grande 0,3 s después: se lee temprano, el pico es tarde."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 45                       # T = 1,5 s
+
+            def dibujar(k, c):
+                if k >= f0 + 1:                               # lo primero: caja chica (1 %)
+                    pintar(c, 130, 255, y=60, lado=24)
+                if k >= f0 + 9:                               # 0,3 s después: caja grande (20 %)
+                    pintar(c, 20, 255, y=20, lado=108)
+
+            video = clip_alfa(carpeta / "dos-tiempos.webm", dibujar, segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=2.5, golpes=((1, 1.0),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            golpe = m["graficos"][0]["golpes"][0]
+            self.assertTrue(golpe["cambio"], golpe)
+            self.assertGreaterEqual(golpe["lee_ms"], 0, golpe)
+            self.assertLessEqual(golpe["lee_ms"], 100,
+                                 f"se lee {golpe['lee_ms']} ms: lo primero entra en T")
+            self.assertGreaterEqual(golpe["pico_ms"], 250,
+                                    f"el pico llega a los {golpe['pico_ms']} ms")
+            self.assertEqual([h for h in m["hallazgos"] if h["grave"]], [], m["hallazgos"])
+
+    def test_16_lo_mismo_al_reves_se_lee_tarde(self):
+        """16. Nada hasta T + 0,3 s y ahí entra la caja grande: hallazgo tarde."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 45                       # T = 1,5 s
+            video = clip_alfa(carpeta / "tarde.webm",
+                              lambda k, c: pintar(c, 20, 255, y=20, lado=108) if k >= f0 + 9
+                              else None, segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=2.5, golpes=((1, 1.0),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 1, err)
+            m = metricas(salida)
+            self.assertGreater(m["graficos"][0]["golpes"][0]["lee_ms"], 150, m)
+            self.assertTrue(any(h["tipo"] == "tarde" for h in m["hallazgos"]), m["hallazgos"])
+
+    def test_17_trazo_lento(self):
+        """17. Una línea de 2 px que crece 0,8 s y tarda en cubrir el 0,3 %: hallazgo tarde."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 30                       # T = 1,0 s
+
+            def dibujar(k, c):
+                if k > f0:
+                    ancho = min(ANCHO, round(ANCHO * (k - f0) / 24))
+                    c[10:12, :ancho] = 255
+
+            video = clip_opaco(carpeta / "trazo.mp4", dibujar, segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=3.0, golpes=((1, 0.5),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 1, err)
+            m = metricas(salida)
+            self.assertGreater(m["graficos"][0]["golpes"][0]["lee_ms"], 150, m)
+            self.assertTrue(any(h["tipo"] == "tarde" for h in m["hallazgos"]), m["hallazgos"])
+
+    def test_18_golpe_diminuto(self):
+        """18. Una caja de menos del 0,3 % del cuadro: se lee en T y no hay tarde."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 45                       # T = 1,5 s
+            video = clip_alfa(carpeta / "diminuto.webm",
+                              lambda k, c: pintar(c, 150, 255, y=80, lado=12)
+                              if k >= f0 + 1 else None, segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=2.5, golpes=((1, 1.0),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            golpe = m["graficos"][0]["golpes"][0]
+            self.assertTrue(golpe["cambio"], golpe)
+            self.assertGreaterEqual(golpe["lee_ms"], 0, golpe)
+            self.assertLessEqual(golpe["lee_ms"], 100, golpe)
+            self.assertEqual([h for h in m["hallazgos"] if h["grave"]], [], m["hallazgos"])
+
+    def test_19_lo_que_ya_estaba_no_cuenta(self):
+        """19. Una caja quieta desde antes de T no suma: lo nuevo se lee tarde."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 45                       # T = 1,5 s
+
+            def dibujar(k, c):
+                pintar(c, 20, 255, y=20, lado=108)            # quieta desde antes de T
+                if k >= f0 + 9:                               # 0,3 s después: caja chica nueva
+                    pintar(c, 150, 255, y=80, lado=24)
+
+            video = clip_alfa(carpeta / "quieta.webm", dibujar, segundos=3.0)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=2.5, golpes=((1, 1.0),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 1, err)
+            m = metricas(salida)
+            self.assertGreater(m["graficos"][0]["golpes"][0]["lee_ms"], 150, m)
+            self.assertTrue(any(h["tipo"] == "tarde" for h in m["hallazgos"]), m["hallazgos"])
+
+    def test_20_pico_ms_en_cada_golpe(self):
+        """20. `pico_ms` está en un golpe con cambio y es null en uno sin cambio."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 30                       # T1 = 1,0 s; T2 = 2,5 s
+
+            def dibujar(k, c):
+                if k >= f0:
+                    pintar(c, -40 + min(max(k - f0, 0), 9) * 18, 255)
+
+            video = clip_alfa(carpeta / "dos-golpes.webm", dibujar, segundos=4.0)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=3.5, golpes=((1, 0.5), (2, 2.0)))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            m = metricas(salida)
+            con_cambio, sin_cambio = m["graficos"][0]["golpes"]
+            self.assertTrue(con_cambio["cambio"], con_cambio)
+            self.assertIn("pico_ms", con_cambio)
+            self.assertIsInstance(con_cambio["pico_ms"], int, con_cambio)
+            self.assertFalse(sin_cambio["cambio"], sin_cambio)
+            self.assertIn("pico_ms", sin_cambio)
+            self.assertIsNone(sin_cambio["pico_ms"], sin_cambio)
+
+
+# --- S-084: un tramo está quieto cuando no cambia nada a la vista ---
+
+LADO_CAJA = 76          # 76x76 en 320x180: alrededor del 10 % del cuadro
+FONDO = 128
+
+
+def panel(segundos, fps=30, valor=FONDO):
+    """Cuadros de un fondo liso, para armar un clip por tubería."""
+    return [np.full((ALTO, ANCHO, 3), valor, np.uint8)
+            for _ in range(int(round(segundos * fps)))]
+
+
+def caja_aa(w, h, x, y, valor=255, fondo=FONDO):
+    """Un cuadro con una caja de bordes con cobertura sub-píxel (antialias): así un
+    crecimiento de una centésima por cuadro cambia algo en la imagen."""
+    xs = np.clip(np.minimum(np.arange(ANCHO) + 1, x + w) - np.maximum(np.arange(ANCHO), x), 0, 1)
+    ys = np.clip(np.minimum(np.arange(ALTO) + 1, y + h) - np.maximum(np.arange(ALTO), y), 0, 1)
+    cov = ys[:, None] * xs[None, :]
+    return np.repeat((fondo + (valor - fondo) * cov).round().astype(np.uint8)[..., None], 3, 2)
+
+
+def cuadros_empuje_lento(segundos=5.5, f0=30, dura=90, fps=30):
+    """La caja entra de un cuadro en `f0` y desde ahí crece de 1,00 a 1,03 durante
+    `dura` cuadros (3 s a 30 fps): un empuje lento y continuo, como el reposo de un estilo."""
+    cuadros, p0 = panel(segundos, fps), f0 + 1
+    for k in range(p0, len(cuadros)):
+        g = 1.0 + 0.03 * min(k - p0, dura) / dura
+        cuadros[k] = caja_aa(LADO_CAJA * g, LADO_CAJA * g, 120.0, 50.0)
+    return cuadros
+
+
+def cuadros_empuje_lento_todo(segundos=3.0, fps=30):
+    """La caja está desde el primer cuadro y crece de 1,00 a 1,03 durante todo el clip."""
+    n = int(round(segundos * fps))
+    return [caja_aa(LADO_CAJA * (1.0 + 0.03 * k / (n - 1)),
+                    LADO_CAJA * (1.0 + 0.03 * k / (n - 1)), 120.0, 50.0)
+            for k in range(n)]
+
+
+def cuadros_deriva_lenta(segundos=5.5, f0=30, dura=90, px=12.0, fps=30):
+    """La caja entra de un cuadro en `f0` y desde ahí se corre `px` del lienzo en `dura`."""
+    cuadros = panel(segundos, fps)
+    for k in range(f0 + 1, len(cuadros)):
+        dx = px * min(k - (f0 + 1), dura) / dura
+        cuadros[k] = caja_aa(LADO_CAJA, LADO_CAJA, 120.0 + dx, 50.0)
+    return cuadros
+
+
+def cuadros_quietos(segundos=5.5, f0=30, fps=30):
+    """La caja entra de un cuadro en `f0` y se queda quieta el resto del clip."""
+    cuadros = panel(segundos, fps)
+    for k in range(f0 + 1, len(cuadros)):
+        cuadros[k] = caja_aa(LADO_CAJA, LADO_CAJA, 120.0, 50.0)
+    return cuadros
+
+
+class TestQuietoProlongado(unittest.TestCase):
+    """22-26. Un movimiento lento y continuo no es un tramo quieto."""
+
+    def _con_grafico(self, carpeta, cuadros, hasta=4.5):
+        """Un gráfico con un solo golpe en T = 0,5 s, sobre el clip que se le pase."""
+        video = clip_sin_perdida(cuadros, carpeta / "lento.mp4")
+        paquetes = escribir_paquetes(carpeta, [
+            un_grafico(desde=0.5, hasta=hasta, golpes=((1, 0.5),))])
+        salida = carpeta / "salida"
+        codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+        self.assertEqual(codigo, 0, err)
+        return metricas(salida)
+
+    def test_22_empuje_lento_no_es_quieto(self):
+        """22. La caja entra en T y crece 1,00 a 1,03 en 3 s: no hay tramo quieto."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            m = self._con_grafico(Path(tmp), cuadros_empuje_lento())
+            self.assertLess(m["graficos"][0]["quieto_max_s"], 1.0, m["graficos"][0])
+            self.assertNotIn("quieto", [h["tipo"] for h in m["hallazgos"]], m["hallazgos"])
+
+    def test_23_quieto_de_verdad(self):
+        """23. La misma caja, quieta 3 s: el hallazgo `quieto` sigue (guardia)."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            m = self._con_grafico(Path(tmp), cuadros_quietos())
+            self.assertGreater(m["graficos"][0]["quieto_max_s"], 2.0, m["graficos"][0])
+            self.assertIn("quieto", [h["tipo"] for h in m["hallazgos"]], m["hallazgos"])
+
+    def test_24_deriva_lenta_no_es_quieto(self):
+        """24. La caja se corre 12 px en 3 s: tampoco hay tramo quieto."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            m = self._con_grafico(Path(tmp), cuadros_deriva_lenta())
+            self.assertNotIn("quieto", [h["tipo"] for h in m["hallazgos"]], m["hallazgos"])
+
+    def test_25_sin_paquetes_el_quieto_del_video(self):
+        """25. Sin --paquetes: el empuje lento no da quieto; un clip quieto, toda su duración."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_sin_perdida(cuadros_empuje_lento_todo(), carpeta / "empuje.mp4")
+            codigo, out, err = correr(video, carpeta / "s_empuje")
+            self.assertEqual(codigo, 0, err)
+            q = metricas(carpeta / "s_empuje")["quieto_max"]
+            self.assertLess(q["segundos"], 1.0, q)
+            video = clip_de_cuadros(panel(3.0), carpeta / "quieto.mp4")
+            codigo, out, err = correr(video, carpeta / "s_quieto")
+            self.assertEqual(codigo, 0, err)
+            q = metricas(carpeta / "s_quieto")["quieto_max"]
+            self.assertLessEqual(abs(q["segundos"] - 3.0), 1.5 / 30, q)
+
+    def test_26_ruido_de_compresion_no_es_cambio(self):
+        """26. Un clip quieto con pérdida (crf 30) y fondo con textura: quieto entero."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            rng = np.random.default_rng(7)
+            textura = rng.integers(90, 170, (ALTO, ANCHO, 3), dtype=np.uint8)
+            cuadros = [textura.copy() for _ in range(90)]
+            video = clip_de_cuadros(cuadros, carpeta / "textura.mp4", crf=30)
+            codigo, out, err = correr(video, carpeta / "salida")
+            self.assertEqual(codigo, 0, err)
+            q = metricas(carpeta / "salida")["quieto_max"]
+            self.assertLessEqual(abs(q["segundos"] - 3.0), 1.5 / 30, q)
 
 
 if __name__ == "__main__":

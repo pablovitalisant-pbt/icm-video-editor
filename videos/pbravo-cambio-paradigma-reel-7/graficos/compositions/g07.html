@@ -3,25 +3,25 @@
     <!-- g07: la inteligencia artificial puede asumir buena parte del trabajo tecnico | forma: relacion -->
     <!-- fondo del panel: darle el color de fondo del estilo; no se anima (está entero del primer cuadro al último); el contenido va dentro de panel -->
     <div id="g07-fondo"></div>
-    <!-- golpe 1 (t 0.000 s, "artificial"): aparece el robot con su rótulo -->
+    <!-- golpe 1 (t 0.000 s, "artificial"): aparece el robot arriba a la derecha con su rótulo -->
     <div id="g07-g1" class="g07-golpe">
       <div id="g07-robot" class="k-sticker">
-        <svg width="236" height="236" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-robot"/></svg>
+        <svg width="260" height="260" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-robot"/></svg>
       </div>
       <div id="g07-rot1" class="k-pildora">LA IA</div>
     </div>
-    <!-- golpe 2 (t 1.481 s, "puede"): la flecha lleva el trabajo hacia el robot -->
+    <!-- golpe 2 (t 1.481 s, "puede"): la flecha cruza el panel y lleva el trabajo hacia el robot -->
     <div id="g07-g2" class="g07-golpe">
       <svg id="g07-trazo" width="1080" height="1920" viewBox="0 0 1080 1920">
-        <path id="g07-flecha" d="M 380 490 C 470 460, 560 430, 640 420" fill="none" stroke="var(--color-borde)" stroke-width="16" stroke-linecap="round"/>
-        <path id="g07-punta" d="M 650 419 L 598 399 L 598 439 Z" fill="var(--color-borde)"/>
+        <path id="g07-flecha" d="M 400 545 C 490 500, 580 480, 665 470" fill="none" stroke="var(--color-borde)" stroke-width="16" stroke-linecap="round"/>
+        <path id="g07-punta" d="M 682 469 L 624 447 L 624 491 Z" fill="var(--color-borde)"/>
       </svg>
       <div id="g07-rot2" class="k-pildora">PUEDE ASUMIR</div>
     </div>
-    <!-- golpe 3 (t 3.462 s, "trabajo"): aparece la pila de engranajes -->
+    <!-- golpe 3 (t 3.462 s, "trabajo"): aparece el engranaje abajo a la izquierda, donde arranca la flecha -->
     <div id="g07-g3" class="g07-golpe">
       <div id="g07-gear" class="k-sticker">
-        <svg width="236" height="236" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-gear"/></svg>
+        <svg width="280" height="280" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-gear"/></svg>
       </div>
       <div id="g07-rot3" class="k-pildora">EL TRABAJO</div>
     </div>
@@ -36,24 +36,27 @@
     [data-composition-id="g07"] #g07-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; background: var(--fondo-panel); }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g07"] .g07-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    /* los dibujos, dentro del panel (65,270 - 1015,960) */
+    /* la relacion: el robot arriba a la derecha, el trabajo abajo a la izquierda y la flecha cruzando
+       el panel de una punta a la otra; la app sale en el medio, debajo de la flecha.
+       Los dibujos y sus rotulos van dentro del panel (65,270 - 1015,960). */
     [data-composition-id="g07"] .k-sticker { position: absolute; padding: 0; background: var(--color-fondo); }
-    [data-composition-id="g07"] #g07-robot { left: 660px; top: 275px; width: 280px; height: 280px; }
+    [data-composition-id="g07"] #g07-robot { left: 700px; top: 285px; width: 300px; height: 300px; }
     [data-composition-id="g07"] #g07-robot svg { --icono-relleno: var(--color-acento-3); }
-    [data-composition-id="g07"] #g07-gear { left: 80px; top: 400px; width: 280px; height: 280px; }
+    [data-composition-id="g07"] #g07-gear { left: 82px; top: 500px; width: 320px; height: 320px; }
     [data-composition-id="g07"] #g07-gear svg { --icono-relleno: var(--color-acento-1); }
-    [data-composition-id="g07"] #g07-app { left: 690px; top: 630px; width: 240px; height: 240px; }
+    [data-composition-id="g07"] #g07-app { left: 430px; top: 640px; width: 200px; height: 200px; }
     [data-composition-id="g07"] #g07-app svg { --icono-relleno: var(--color-fondo-sol); }
-    /* los rótulos, cada uno sobre su propio bloque */
+    /* los rótulos, cada uno debajo de su dibujo */
     [data-composition-id="g07"] .k-pildora { position: absolute; max-width: 950px; background: var(--color-fondo); font-size: var(--etiqueta-min); line-height: 1; padding: 10px 30px; }
-    [data-composition-id="g07"] #g07-rot1 { left: 660px; top: 570px; }
-    [data-composition-id="g07"] #g07-rot2 { left: 80px; top: 700px; }
-    [data-composition-id="g07"] #g07-rot3 { left: 80px; top: 800px; }
-    [data-composition-id="g07"] #g07-rot4 { left: 690px; top: 882px; }
+    [data-composition-id="g07"] #g07-rot1 { left: 700px; top: 600px; }
+    [data-composition-id="g07"] #g07-rot2 { left: 65px; top: 380px; }
+    [data-composition-id="g07"] #g07-rot3 { left: 82px; top: 850px; }
+    [data-composition-id="g07"] #g07-rot4 { left: 470px; top: 866px; }
     /* la flecha que lleva el trabajo hacia el robot: trazo dibujado a mano */
     [data-composition-id="g07"] #g07-trazo { position: absolute; left: 0; top: 0; }
     </style>
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var S = '[data-composition-id="g07"] ';
@@ -62,20 +65,27 @@
           var p = document.querySelector(S + sel), largo = p.getTotalLength();
           tl.fromTo(p, { opacity: 0, strokeDasharray: largo, strokeDashoffset: largo }, { opacity: 1, strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
         }
-        tl.fromTo(S + "#g07-g1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
-        tl.fromTo(S + "#g07-robot", { opacity: 0, scale: 0.4, rotation: -24 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.32, ease: "back.out(3)" }, 0);
-        tl.fromTo(S + "#g07-rot1", { opacity: 0, scale: 0.6, rotation: 12 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.25, ease: "back.out(3)" }, 0.25);
-        tl.fromTo(S + "#g07-g2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.481);
-        trazar("#g07-flecha", 1.481, 0.45);
-        tl.fromTo(S + "#g07-punta", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 1.88);
-        tl.fromTo(S + "#g07-rot2", { opacity: 0, scale: 0.6, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(3)" }, 1.95);
-        tl.fromTo(S + "#g07-g3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.462);
-        tl.fromTo(S + "#g07-gear", { opacity: 0, scale: 0.4, rotation: 26 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.32, ease: "back.out(3)" }, 3.462);
-        tl.fromTo(S + "#g07-rot3", { opacity: 0, scale: 0.6, rotation: -11 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.25, ease: "back.out(3)" }, 3.72);
-        tl.fromTo(S + "#g07-g4", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 5.603);
-        tl.fromTo(S + "#g07-app", { opacity: 0, scale: 0.35, rotation: -30 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.30, ease: "back.out(3)" }, 5.603);
-        tl.fromTo(S + "#g07-rot4", { opacity: 0, scale: 0.6, rotation: 10 }, { opacity: 1, scale: 1, rotation: 5, duration: 0.25, ease: "back.out(3)" }, 5.87);
-        tl.to(S + ".g07-golpe", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, 6.967);
+        // golpe 1 (0.000, "artificial"): el robot y su rotulo. El contenedor aparece en 2 cuadros
+        // y lo de adentro entra con el resorte del estilo (DESIGN.md 7, S-077).
+        tl.fromTo(S + "#g07-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
+        tl.fromTo(S + "#g07-robot", { opacity: 0, y: -70, scale: 0.7, rotation: -18 }, Resortes.hacia("jugueton", { opacity: 1, y: 0, scale: 1, rotation: -5 }), 0);
+        tl.fromTo(S + "#g07-rot1", { opacity: 0, x: 70, scale: 0.8, rotation: -12 }, Resortes.hacia("pesado", { opacity: 1, x: 0, scale: 1, rotation: 4 }), 0.14);
+        // golpe 2 (1.481, "puede"): primero el rotulo (es lo que se lee), despues la flecha y su punta
+        tl.fromTo(S + "#g07-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 1.481);
+        tl.fromTo(S + "#g07-rot2", { opacity: 0, scale: 0.8, rotation: -20 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.5 }, { opacity: 1, scale: 1, rotation: -4 }), 1.481);
+        trazar("#g07-flecha", 1.6, 0.4);
+        tl.fromTo(S + "#g07-punta", { opacity: 0, scale: 0, transformOrigin: "0% 50%" }, Resortes.hacia("seco", { opacity: 1, scale: 1 }), 1.98);
+        // golpe 3 (3.462, "trabajo"): el engranaje entra de costado, donde arranca la flecha
+        tl.fromTo(S + "#g07-g3", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 3.462);
+        tl.fromTo(S + "#g07-gear", { opacity: 0, x: -80, scale: 0.85, rotation: -14 }, Resortes.hacia("pesado", { opacity: 1, x: 0, scale: 1, rotation: 6 }), 3.462);
+        tl.fromTo(S + "#g07-rot3", { opacity: 0, scale: 0.8, rotation: -21 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.5 }, { opacity: 1, scale: 1, rotation: -5 }), 3.602);
+        // golpe 4 (5.603, "construir"): sale del robot la ventana del software
+        tl.fromTo(S + "#g07-g4", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 5.603);
+        tl.fromTo(S + "#g07-app", { opacity: 0, scale: 0.8, y: 60, rotation: -24 }, Resortes.hacia({ respuesta: 0.4, amortiguacion: 0.86 }, { opacity: 1, scale: 1, y: 0, rotation: 5 }), 5.603);
+        tl.fromTo(S + "#g07-rot4", { opacity: 0, scale: 0.8, rotation: -11 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.5 }, { opacity: 1, scale: 1, rotation: -4 }), 5.743);
+        // salida: empujado, y apagado recien en los dos ultimos cuadros
+        tl.to(S + ".g07-golpe", { y: 80, duration: 0.25, ease: "power2.in" }, 6.967);
+        tl.to(S + ".g07-golpe", { opacity: 0, duration: 0.066 }, 7.15);
         window.__timelines = window.__timelines || {};
         window.__timelines["g07"] = tl;
       })();

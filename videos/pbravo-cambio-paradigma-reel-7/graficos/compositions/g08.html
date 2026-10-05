@@ -6,10 +6,10 @@
     <!-- golpe 1 (t 0.000 s, "programador"): aparece la pantalla con código y cae la X encima -->
     <div id="g08-g1" class="g08-golpe">
       <div id="g08-code" class="k-sticker">
-        <svg width="380" height="380" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-code"/></svg>
+        <svg width="420" height="420" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-terminal-window"/></svg>
       </div>
       <div id="g08-prohibido" class="k-sticker">
-        <svg width="350" height="350" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-prohibit"/></svg>
+        <svg width="380" height="380" viewBox="0 0 256 256"><use href="iconos/iconos.svg#i-prohibit"/></svg>
       </div>
     </div>
     <!-- golpe 2 (t 1.521 s, "soy"): aparece el renglón de abajo -->
@@ -20,15 +20,15 @@
     [data-composition-id="g08"] #g08-fondo { position: absolute; inset: 0; background: var(--fondo-pantalla); }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g08"] .g08-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    /* la pantalla con código: el vestido de sticker */
+    /* la pantalla con código: el vestido de sticker. Mas grande, y la X cae mas abajo: entre las dos llenan la pantalla. */
     [data-composition-id="g08"] .k-sticker { position: absolute; padding: 0; background: var(--color-fondo); }
-    [data-composition-id="g08"] #g08-code { left: 85px; top: 300px; width: 430px; height: 430px; }
+    [data-composition-id="g08"] #g08-code { left: 90px; top: 300px; width: 480px; height: 480px; }
     [data-composition-id="g08"] #g08-code svg { --icono-relleno: var(--color-acento-3); }
     /* la X encima de la pantalla, pisando su borde de abajo a la derecha */
-    [data-composition-id="g08"] #g08-prohibido { left: 400px; top: 420px; width: 390px; height: 390px; }
+    [data-composition-id="g08"] #g08-prohibido { left: 500px; top: 470px; width: 440px; height: 440px; }
     [data-composition-id="g08"] #g08-prohibido svg { --icono-relleno: var(--color-acento-1); }
     /* el renglón, debajo de la pantalla, sobre su propio bloque */
-    [data-composition-id="g08"] #g08-titulo { position: absolute; left: 65px; top: 900px; max-width: 950px; box-sizing: border-box; background: var(--color-fondo); border: var(--borde-grueso) solid var(--color-borde); border-radius: var(--radio-bloque); padding: var(--aire-bloque); }
+    [data-composition-id="g08"] #g08-titulo { position: absolute; left: 65px; top: 990px; max-width: 950px; box-sizing: border-box; background: var(--color-fondo); border: var(--borde-grueso) solid var(--color-borde); border-radius: var(--radio-bloque); padding: var(--aire-bloque); }
     </style>
     <script src="estilo/vendor/gsap.min.js"></script>
     <script>
@@ -37,7 +37,7 @@
         var tl = gsap.timeline({ paused: true });
         tl.fromTo(S + "#g08-g1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
         tl.fromTo(S + "#g08-code", { opacity: 0, scale: 0.4, rotation: -26 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.32, ease: "back.out(3)" }, 0);
-        tl.fromTo(S + "#g08-prohibido", { opacity: 0, y: -220, scale: 1.3 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.in" }, 0.15);
+        tl.fromTo(S + "#g08-prohibido", { opacity: 0, y: -220, scale: 1.3 }, { opacity: 1, y: 0, scale: 1, rotation: 6, duration: 0.24, ease: "power3.in" }, 0.15);
         tl.fromTo(S + "#g08-g2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.521);
         tl.fromTo(S + "#g08-titulo", { opacity: 0, y: 54, rotation: -2 }, { opacity: 1, y: 0, rotation: -2, duration: 0.28, ease: "power2.out" }, 1.521);
         tl.to(S + ".g08-golpe", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, 2.894);

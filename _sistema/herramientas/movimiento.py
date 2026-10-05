@@ -26,6 +26,8 @@ GOLPE_ANTES_S, GOLPE_DESPUES_S, COLCHON_S = 0.1, 1.0, 0.35  # ventana de cada go
 SALIDA_ANTES_S, TELEFONO_ANCHO, TELEFONO_FILA = 0.6, 360, 6
 TARDE_MS, QUIETO_S, FUNDIDO_S = 150, 2.0, 0.15              # umbrales de los hallazgos
 A_MEDIO, ALFA_MIN, P_MIN = 0.6, 40, 12                      # píxel "a medio camino"
+AREA_MIN = 0.003                                            # 0,3 % del cuadro: se lee
+AREA_QUIETO = 0.001                                         # 0,1 %: el cuadro cambió
 
 
 class ErrorMovimiento(Exception):
@@ -66,17 +68,25 @@ def eventos(E, fps, umbral):
              "energia": round(float(max(E[a:b + 1])), 6)} for a, b in unidos]
 
 
-def quieto_max(E, fps, umbral):
-    """El tramo más largo de cuadros seguidos con E < umbral."""
-    mejor, inicio = (0, 0, 0), None
-    for k, e in enumerate(list(E) + [umbral]):        # el centinela cierra el último
-        if e < umbral and inicio is None:
-            inicio = k
-        elif e >= umbral and inicio is not None:
-            if k - inicio > mejor[0]:
-                mejor = (k - inicio, inicio, k - 1)
-            inicio = None
-    return {"segundos": round(mejor[0] / fps, 3), "desde_s": round(mejor[1] / fps, 3)}
+def quieto_mas_largo(cambios, ini, fin, fps):
+    """El tramo más largo sin ningún cuadro con cambio entre `ini` y `fin`: los dos
+    extremos son bordes y solo cuentan los cambios estrictamente entre ellos. El tramo
+    arranca en el cuadro siguiente al último cambio y llega hasta el cambio siguiente,
+    así que `desde_s` se cuenta desde `ini`. Con `fin` ≤ `ini`: 0 y 0.
+
+    Límite que se acepta: un cambio de color parejo y muy lento, de menos de 12 niveles
+    en total, no cuenta como cambio (un píxel cuenta como cambiado si su p cambió más de
+    P_MIN de luminancia).
+    """
+    if fin <= ini:
+        return {"segundos": 0.0, "desde_s": 0.0}
+    puntos = [ini - 1] + [k for k in cambios if ini <= k <= fin] + [fin + 1]
+    mejor = (0.0, 0.0)
+    for a, b in zip(puntos, puntos[1:]):
+        ini_t, fin_t = a + 1, b - 1
+        if fin_t >= ini_t and (fin_t + 1 - ini_t) / fps > mejor[0]:
+            mejor = ((fin_t + 1 - ini_t) / fps, (ini_t - ini) / fps)
+    return {"segundos": round(mejor[0], 3), "desde_s": round(mejor[1], 3)}
 
 
 def _hueco(evs, duracion):
@@ -158,14 +168,20 @@ def _medida(ancho, alto, lado):
 
 
 def _medir(video, codec, fps, w, h, quiero=None):
-    """Un cuadro por vez por la tubería: E (E[0] = 0), cuadros, si hay alfa, el error y
+    """Un cuadro por vez por la tubería: E (E[0] = 0), cuadros, si hay alfa, el error,
     los cuadros pedidos en `quiero` (las ventanas que hay que mirar, a tamaño de
-    medición: nunca el video entero)."""
+    medición: nunca el video entero) y los cuadros con cambio del método del ancla.
+
+    El ancla es el primer cuadro y pasa a serlo cada cuadro k cuya área cambiada contra
+    el ancla llega a AREA_QUIETO: un movimiento lento y continuo, que de un cuadro al
+    siguiente casi no se nota, junta cambio hasta cruzar ese 0,1 % y cuenta. Solo se
+    tiene un cuadro de ancla en memoria."""
     args = _base(video, codec) + [
         "-vf", f"fps={fps},scale={w}:{h}:flags=area", "-f", "rawvideo",
         "-pix_fmt", "rgba", "-"]
     proceso = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     E, anterior, cuadros, alfa, n, guardados = [0.0], None, 0, False, w * h * 4, {}
+    ancla, cambios = None, []
     try:
         while True:
             b = proceso.stdout.read(n)
@@ -175,6 +191,11 @@ def _medir(video, codec, fps, w, h, quiero=None):
             alfa = alfa or bool(cuadro[..., 3].min() < 255)
             if anterior is not None:
                 E.append(energia(anterior, cuadro))
+            if ancla is None:
+                ancla = cuadro
+            elif area_cambiada(ancla, cuadro) >= AREA_QUIETO:
+                cambios.append(cuadros)
+                ancla = cuadro
             if quiero and cuadros in quiero:
                 guardados[cuadros] = cuadro
             anterior, cuadros = cuadro, cuadros + 1
@@ -183,7 +204,7 @@ def _medir(video, codec, fps, w, h, quiero=None):
         error = proceso.stderr.read().decode("utf-8", "replace")
         proceso.stderr.close()
         proceso.wait()
-    return E, cuadros, alfa, error, guardados
+    return E, cuadros, alfa, error, guardados, cambios
 
 
 def _pedir(video, codec, fps, expr, ancho, alto):
@@ -262,6 +283,34 @@ def clasificar(cuadros, fps):
     return "fundido" if mejor >= math.ceil(FUNDIDO_S * fps) else "movimiento"
 
 
+def area_cambiada(base, cuadro):
+    """La fracción de píxeles que cambiaron contra `base` (0 a 1), con la misma regla de
+    píxel cambiado que `clasificar`: su alfa cambió más de ALFA_MIN, o si no su p más de
+    P_MIN."""
+    d_alfa = cuadro[..., 3].astype(np.float32) - base[..., 3].astype(np.float32)
+    con_alfa = np.abs(d_alfa) > ALFA_MIN
+    d_p = _brillo(cuadro) - _brillo(base)
+    return float((con_alfa | (~con_alfa & (np.abs(d_p) > P_MIN))).mean())
+
+
+def _lee_ms(T, fin, fps, guardados):
+    """Cuándo se ve lo primero del golpe: el primer cuadro, después de T, cuya área
+    cambiada contra el cuadro de antes de T (`r`, el último que no pasa de T) llega a 0,3 %
+    del cuadro, o a la mitad de lo que llega a cambiar si es menos. None si no hay cuadro
+    de referencia guardado o si ningún píxel cambió: ahí el que llama usa el pico."""
+    r = math.floor(T * fps + 1e-6)
+    base = next((guardados[k] for k in range(r, -1, -1) if k in guardados), None)
+    if base is None:
+        return None
+    areas = [(k, area_cambiada(base, guardados[k]))
+             for k in range(r + 1, fin + 1) if k in guardados]
+    final = max((a for _, a in areas), default=0.0)
+    if final <= 0:
+        return None
+    tope = min(AREA_MIN, final / 2)
+    return round((next(k for k, a in areas if a >= tope) - T * fps) * 1000 / fps)
+
+
 def _paquetes(ruta):
     """Los gráficos de `paquetes.json`; lo demás del archivo se ignora."""
     if not ruta.is_file():
@@ -315,8 +364,15 @@ def _traer(video, codec, fps, indices, ancho, alto):
             if k in quiero}
 
 
-def _de_grafico(g, E, fps, umbral, guardados, cuadros):
-    """Los golpes, el tramo quieto y la salida de un gráfico."""
+def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios):
+    """Los golpes, el tramo quieto y la salida de un gráfico.
+
+    `lee_ms` es el primer cuadro, después de T, en que se ve lo primero del golpe: la
+    fracción de píxeles cambiados contra el cuadro de antes de T llega al 0,3 % del cuadro
+    (o a la mitad de lo que llega a cambiar, si es menos). Límite que se acepta: si otra
+    cosa se mueve en la ventana después de T (lo que entró en el golpe anterior y todavía
+    se asienta), cuenta como cambio. `pico_ms` dice cuándo llega el movimiento más fuerte
+    (el primer cuadro con E ≥ 50 % del máximo de la ventana) y no da hallazgos."""
     def vivos_en(ini, fin):
         return [k for k in range(ini, fin + 1) if E[k] >= 0.1 * tope]
 
@@ -329,23 +385,25 @@ def _de_grafico(g, E, fps, umbral, guardados, cuadros):
         tira = f"{g['id']}-g{go['n']}.jpg"
         if tope < umbral:
             golpes.append({"n": go["n"], "t": round(T, 3), "cambio": False,
-                           "inicio_ms": None, "lee_ms": None, "dura_ms": None,
-                           "entrada": None, "tira": tira})
+                           "inicio_ms": None, "lee_ms": None, "pico_ms": None,
+                           "dura_ms": None, "entrada": None, "tira": tira})
             continue
         vivos = vivos_en(ini, fin)
         justos = [k for k in range(ini, fin + 1) if E[k] >= 0.5 * tope] or vivos
         vistos = [guardados[k] for k in range(ini - 1, fin + 2) if k in guardados]
+        pico = round((justos[0] - T * fps) * 1000 / fps)
+        lee = _lee_ms(T, fin, fps, guardados)
         golpes.append({"n": go["n"], "t": round(T, 3), "cambio": True,
                        "inicio_ms": round((vivos[0] - T * fps) * 1000 / fps),
-                       "lee_ms": round((justos[0] - T * fps) * 1000 / fps),
+                       "lee_ms": pico if lee is None else lee, "pico_ms": pico,
                        "dura_ms": round((vivos[-1] - vivos[0] + 1) * 1000 / fps),
                        "entrada": clasificar(vistos, fps) if len(vistos) > 1 else None,
                        "tira": tira})
 
     primero = round((g["desde_s"] + g["golpes"][0]["t"]) * fps) if g["golpes"] else None
-    ultimo = round((g["hasta_s"] - COLCHON_S) * fps)
-    tramo = (None if primero is None else
-             quieto_max(E[primero:max(ultimo, primero + 1)], fps, umbral))
+    ultimo = min(max(round((g["hasta_s"] - COLCHON_S) * fps), primero + 1), cuadros - 1) \
+        if primero is not None else None
+    tramo = None if primero is None else quieto_mas_largo(cambios, primero, ultimo, fps)
     # quieto_max mide desde el arranque de la ventana; acá se pasa a segundos del video
     quieto = None if tramo is None else tramo["segundos"]
     quieto_desde = None if tramo is None else round(primero / fps + tramo["desde_s"], 3)
@@ -422,7 +480,7 @@ def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None):
     graficos = _paquetes(paquetes) if paquetes is not None else None
     ficha_telefono = _ficha(telefono) if telefono is not None else None
     w, h = _medida(ancho, alto, LADO)
-    E, cuadros, con_alfa, error, guardados = _medir(
+    E, cuadros, con_alfa, error, guardados, cambios = _medir(
         video, codec, fps, w, h, _quiero(graficos, fps) if graficos is not None else None)
     if not cuadros:
         raise ErrorMovimiento(f"no se pudo leer {video}: {error.strip()}")
@@ -458,7 +516,8 @@ def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None):
     datos = {"video": video.name, "fps": fps, "duracion_s": round(duracion, 3),
              "cuadros": cuadros, "ancho": ancho, "alto": alto, "con_alfa": con_alfa,
              "umbral": round(umbral, 6), "eventos": evs,
-             "quieto_max": quieto_max(E, fps, umbral), "hueco_max": _hueco(evs, duracion),
+             "quieto_max": quieto_mas_largo(cambios, 0, cuadros - 1, fps),
+             "hueco_max": _hueco(evs, duracion),
              "rapidos": indices_rapidos, "tiras": tiras, "hoja": hoja}
     if graficos is None:
         (carpeta / "metricas.json").write_text(
@@ -467,7 +526,7 @@ def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None):
               f"quieto máximo {datos['quieto_max']['segundos']} s: {carpeta}")
         return 0
 
-    datos["graficos"] = [_de_grafico(g, E, fps, umbral, guardados, cuadros)
+    datos["graficos"] = [_de_grafico(g, E, fps, umbral, guardados, cuadros, cambios)
                          for g in graficos]
     datos["hallazgos"] = _hallazgos(datos["graficos"], graficos)
     (carpeta / "metricas.json").write_text(

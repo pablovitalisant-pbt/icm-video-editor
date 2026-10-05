@@ -1,0 +1,30 @@
+# LECTOR — ponerles nota a los gráficos de una vuelta, sin haberlos hecho
+
+Quien lee esto es el lector de la crítica de un video (A-034): alguien que no hizo ni corrigió los gráficos y que empieza sin saber qué se quiso hacer ni qué se cambió. Un solo trabajo: mirar lo que dejó la vuelta `<N>` del video `<id>` y escribir `videos/<id>/graficos/critica/r<N>/lector.json`. No edita el video, no corrige nada y no sigue `CLAUDE.md` ni `CONTEXT.md`: este archivo es todo su contrato.
+
+`<id>` y `<N>` vienen en el pedido.
+
+## Entradas
+
+- `_sistema/graficos/CRITICA.md`, entero: cómo se juzga, los ocho criterios, las veinte fallas con su tope y la forma de `lector.json`.
+- `_sistema/graficos/REVISAR.md`: cuándo un gráfico está bien hecho.
+- `videos/<id>/video.md`: la línea `estilo_graficos` dice cuál es el estilo. De ese estilo, `estilos/graficos/<graficos>/DESIGN.md`, entero.
+- `videos/<id>/graficos/paquetes.json`: por cada gráfico, su `idea`, lo que se dice mientras está (`texto_hablado`), sus `golpes` (en qué palabra entra cada cosa) y su ventana (`desde_s`, `hasta_s`). Es lo que el gráfico tenía que mostrar; no cómo lo hizo.
+- `videos/<id>/graficos/critica/r<N>/`, todo: `telefono.jpg` (cada golpe sobre la persona, a 360 px de ancho), la tira de cada golpe `<grafico>-g<n>.jpg` (12 cuadros seguidos: cómo entra), `tira_rapido_<n>.jpg` (los momentos más rápidos), `hoja.jpg` y `metricas.json` (`hallazgos`; por golpe, `lee_ms` y `entrada`; por gráfico, `quieto_max_s` y `salida`).
+- Desde la vuelta 2: de `videos/<id>/graficos/critica/r<N-1>/lector.json`, la lista `problemas` (para comprobar si siguen).
+- NO abrir: el código de los gráficos (`videos/<id>/graficos/compositions/`), `videos/<id>/graficos/critica/critica.json`, `videos/<id>/ejecucion.md`, ni las carpetas de vueltas más viejas que la anterior. Lo que se quiso hacer o lo que se dice que se arregló no cuenta: cuenta lo que se ve.
+
+## Proceso
+
+1. Leer las entradas. Mirar todas las imágenes de `r<N>/`, no una muestra: `telefono.jpg`, cada tira de golpe y las tiras rápidas.
+2. Recorrer las veinte fallas de `CRITICA.md`, una por una, y decidir de cada una si se ve o no y dónde. Ante la duda, se ve.
+3. Desde la vuelta 2: por cada problema de la vuelta anterior, mirar en las imágenes de esta vuelta si sigue.
+4. Poner las ocho notas, cada una con su evidencia. Un 8 es "se le puede mostrar a un cliente exigente"; ante la duda entre dos notas, la más baja. No hace falta bajar las notas a los topes: eso lo hace la herramienta con las fallas marcadas.
+5. Elegir los tres peores problemas (los que más dañan lo que el video quiere decir), con lo que se ve y la causa que se ve. En `donde` de una falla y en `que` de un problema se nombra la tira del golpe donde se ve (`r<N>/<grafico>-g<n>.jpg`), no solo `telefono.jpg`: es lo que va a mirar quien corrija.
+6. Escribir `videos/<id>/graficos/critica/r<N>/lector.json` con la forma de `CRITICA.md` ("Qué se escribe en cada vuelta") y `"quien": "aparte"`.
+7. Si se puede correr un comando, comprobar la forma: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\critica.py videos\<id>\graficos\critica\critica.json`. Las líneas que nombren `lector.json` se corrigen ahí y se repite. Las otras líneas y el veredicto no son del lector.
+
+## Salida
+
+- `videos/<id>/graficos/critica/r<N>/lector.json`.
+- La respuesta al pedido: una sola línea, `LECTOR vuelta <N>: escrito r<N>/lector.json`. Si no se pudo escribir el archivo, la respuesta es el JSON entero y nada más.

@@ -3,11 +3,14 @@
     <!-- g10: el cierre: el sitio de Servicios Digitales PBT | forma: cta -->
     <!-- fondo a pantalla completa: darle el color de fondo del estilo -->
     <div id="g10-fondo"></div>
-    <!-- golpe 1 (t 0.000 s, "profesional"): aparece el rótulo del enlace -->
+    <!-- golpe 1 (t 0.000 s, "profesional"): el bloque del cierre, blanco y de punta a punta
+         de la zona segura (65,278 - 1015,1240), con el rotulo del enlace en su medio -->
     <div id="g10-g1" class="g10-golpe">
-      <div id="g10-enlace" class="k-titulo">SERVICIOSDIGITALESPBT<br>.SITE</div>
+      <div id="g10-tarjeta"></div>
+      <div id="g10-brillo"></div>
+      <div id="g10-enlace" class="k-titulo">SERVICIOSDIGITALESPBT.SITE</div>
     </div>
-    <!-- golpe 2 (t 1.681 s, "haría"): aparece el logo de la marca arriba del rótulo -->
+    <!-- golpe 2 (t 1.681 s, "haría"): el logo de la marca entra arriba del rotulo, adentro del bloque -->
     <div id="g10-g2" class="g10-golpe">
       <img id="g10-logo" src="assets/logo-pbt.png" alt="Servicios Digitales PBT">
     </div>
@@ -15,32 +18,58 @@
     [data-composition-id="g10"] #g10-fondo { position: absolute; inset: 0; background: var(--fondo-pantalla); }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g10"] .g10-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    /* el rótulo del enlace, sobre su propio bloque, alineado con el borde izquierdo del logo */
-    [data-composition-id="g10"] #g10-enlace {
-      position: absolute; left: 65px; top: 920px;
-      max-width: 950px; box-sizing: border-box;
+    /* el bloque del cierre: una tarjeta blanca que ocupa la zona segura entera (65,278 - 1015,1240),
+       para que el cierre no quede como una pieza chica en un fondo celeste vacio.
+       Va derecha, sin el giro del estilo: inclinada se sale de la zona segura. */
+    [data-composition-id="g10"] #g10-tarjeta {
+      position: absolute; left: 65px; top: 278px; width: 950px; height: 962px;
+      box-sizing: border-box;
       background: var(--color-fondo);
       border: var(--borde-grueso) solid var(--color-borde);
       border-radius: var(--radio-bloque);
-      padding: var(--aire-bloque);
+    }
+    /* el rotulo del enlace: la llamada a la accion, el texto mas grande de su pantalla.
+       Va en una sola linea (no se parte) y en el medio de la tarjeta. Al destacarse prende su
+       fondo, no cambia de tamano: el bloque ya llega a los bordes de la zona segura. */
+    [data-composition-id="g10"] #g10-enlace {
+      position: absolute; left: 65px; top: 760px;
+      width: 950px; box-sizing: border-box; text-align: center;
+      border-radius: var(--radio-bloque);
+      padding: 26px 24px;
       font-family: var(--fuente-texto); font-weight: 800;
-      font-size: var(--texto-min); line-height: 1.15; letter-spacing: 0.01em;
+      font-size: 52px; line-height: 1.15; letter-spacing: 0.01em;
+      white-space: nowrap;
       color: var(--color-tinta);
     }
-    /* el logo de la marca: se dibuja con su proporción original (864x258), arriba del rótulo */
-    [data-composition-id="g10"] #g10-logo { position: absolute; left: 65px; top: 300px; width: 950px; height: 284px; }
+    /* el destacado del enlace: una capa del color del sol, justo debajo del texto, que se prende y se
+       apaga sin cambiar el tamano de nada (el bloque ya llega a los bordes de la zona segura) */
+    [data-composition-id="g10"] #g10-brillo {
+      position: absolute; left: 65px; top: 760px; width: 950px; height: 112px;
+      box-sizing: border-box; border-radius: var(--radio-bloque);
+      background: var(--color-fondo-sol); opacity: 0;
+    }
+    /* el logo de la marca: arriba del rotulo, y mas chico que la llamada a la accion (864x258, en su proporcion) */
+    [data-composition-id="g10"] #g10-logo { position: absolute; left: 370px; top: 610px; width: 340px; height: 102px; }
     </style>
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var S = '[data-composition-id="g10"] ';
         var tl = gsap.timeline({ paused: true });
-        tl.fromTo(S + "#g10-g1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
-        tl.fromTo(S + "#g10-enlace", { opacity: 0, y: 54, rotation: -2 }, { opacity: 1, y: 0, rotation: -2, duration: 0.28, ease: "power2.out" }, 0);
-        tl.fromTo(S + "#g10-g2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.681);
-        tl.fromTo(S + "#g10-logo", { opacity: 0, y: 46, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(2)" }, 1.681);
+        // golpe 1 (0.000, "profesional"): la tarjeta del cierre y el rotulo del enlace, con los resortes del estilo (S-077)
+        tl.fromTo(S + "#g10-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
+        tl.fromTo(S + "#g10-tarjeta", { opacity: 0, scale: 0.94, y: 40 }, Resortes.hacia("pesado", { opacity: 1, scale: 1, y: 0 }), 0);
+        tl.fromTo(S + "#g10-enlace", { opacity: 0, y: 54 }, Resortes.hacia("pesado", { opacity: 1, y: 0 }), 0.08);
+        // golpe 2 (1.681, "haria"): el logo de la marca, arriba del rotulo
+        tl.fromTo(S + "#g10-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 1.681);
+        tl.fromTo(S + "#g10-logo", { opacity: 0, x: 60, scale: 0.8, rotation: 8 }, Resortes.hacia("jugueton", { opacity: 1, x: 0, scale: 1, rotation: 0 }), 1.681);
+        // el hueco hasta la salida (1,2 s): el rotulo del enlace se destaca una sola vez, prendiendo su fondo
+        tl.to(S + "#g10-brillo", { opacity: 1, duration: 0.15, ease: "power2.out" }, 3);
+        tl.to(S + "#g10-brillo", { opacity: 0, duration: 0.15, ease: "power2.inOut" }, 3.15);
         /* la salida tambien apaga el fondo: el video cierra con fundido a negro y este es su ultimo grafico */
-        tl.to(S + ".g10-golpe", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, 4.125);
+        tl.to(S + ".g10-golpe", { y: 80, duration: 0.25, ease: "power2.in" }, 4.125);
+        tl.to(S + ".g10-golpe", { opacity: 0, duration: 0.066 }, 4.31);
         tl.to(S + "#g10-fondo", { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.125);
         window.__timelines = window.__timelines || {};
         window.__timelines["g10"] = tl;

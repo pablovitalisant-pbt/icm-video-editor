@@ -37,27 +37,41 @@
     </style>
 
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var tl = gsap.timeline({ paused: true });
         var fin = 5;
 
-        tl.fromTo("#e4-ventana", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
-          { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
-        tl.set(".e4-ficha .k-ficha-luz, #e4-pildoras .k-interruptor-luz", { opacity: 0 }, 0);
+        // Ventana: crece desde su centro (§7, ventana)
+        tl.fromTo("#e4-ventana", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0);
+        tl.fromTo("#e4-ventana", { scale: 0.6, transformOrigin: "50% 50%" },
+          Resortes.hacia("medio", { scale: 1, immediateRender: false }), 0);
 
+        // Cada cosa: la pildora entra, el interruptor prende su luz, la perilla corre y la ficha se prende (§7)
         function cosa(n, t) {
-          tl.fromTo("#e4-g" + n, { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" },
-            { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, t);
-          tl.to("#e4-g" + n + " .k-interruptor-luz", { opacity: 1, duration: 0.15, ease: "power1.out" }, t + 0.25);
-          tl.to("#e4-g" + n + " .k-perilla", { x: 34, duration: 0.15, ease: "power2.out" }, t + 0.25);
-          tl.to("#e4-f" + n + " .k-ficha-luz", { opacity: 1, duration: 0.15, ease: "power1.out" }, t + 0.3);
+          tl.fromTo("#e4-g" + n, { opacity: 0 }, { opacity: 1, duration: 0.066 }, t);
+          tl.fromTo("#e4-g" + n, { scale: 0.8, transformOrigin: "50% 50%" },
+            Resortes.hacia({ respuesta: 0.22, amortiguacion: 1 }, { scale: 1, immediateRender: false }), t);
+          tl.fromTo("#e4-g" + n + " .k-perilla", { x: 0 },
+            Resortes.hacia("seco", { x: 34, immediateRender: false }), t + 0.1);
+          tl.fromTo("#e4-g" + n + " .k-interruptor-luz", { opacity: 0 }, { opacity: 1, duration: 0.066 }, t + 0.2);
+          tl.fromTo("#e4-g" + n + " .k-interruptor-luz", { scale: 0.8, transformOrigin: "50% 50%" },
+            Resortes.hacia("seco", { scale: 1, immediateRender: false }), t + 0.2);
+          tl.fromTo("#e4-f" + n + " .k-ficha-luz", { opacity: 0 }, { opacity: 1, duration: 0.066 }, t + 0.25);
+          tl.fromTo("#e4-f" + n + " .k-ficha-luz", { scale: 0.8, transformOrigin: "50% 50%" },
+            Resortes.hacia("medio", { scale: 1, immediateRender: false }), t + 0.25);
         }
         cosa(1, 0.2);
         cosa(2, 1.0);
         cosa(3, 1.8);
 
-        tl.to("#e4-ventana, #e4-pildoras", { opacity: 0, scale: 0.97, duration: 0.15, ease: "power2.in" }, fin - 0.35);
+        // Reposo (§7)
+        tl.to("#e4-ventana, #e4-pildoras", { scale: 1.03, duration: fin - 0.35 - 2.6, ease: "none" }, 2.6);
+
+        // Salida (§7)
+        tl.to("#e4-ventana, #e4-pildoras", { scale: 0.97, y: 40, duration: 0.2, ease: "power2.in" }, fin - 0.35);
+        tl.to("#e4-ventana, #e4-pildoras", { opacity: 0, duration: 0.066 }, fin - 0.15);
 
         window.__timelines = window.__timelines || {};
         window.__timelines["e4"] = tl;

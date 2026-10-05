@@ -1,26 +1,31 @@
 <template id="e5-template">
   <div id="root" data-composition-id="e5" data-width="1080" data-height="1920" data-duration="5">
-    <div id="e5-frase" class="k-bloque">
-      <div id="e5-titulo" class="k-titulo">Un paso más</div>
-    </div>
+    <div id="e5-todo">
+      <div id="e5-frase" class="k-bloque">
+        <div id="e5-titulo" class="k-titulo">Un paso más</div>
+      </div>
 
-    <svg id="e5-flecha" width="300" height="480" viewBox="0 0 300 480">
-      <path id="e5-flecha-negra" d="M250 14 C 262 170, 240 270, 182 350 L 182 404"
-        fill="none" stroke="var(--color-borde)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
-      <path id="e5-flecha-color" d="M250 14 C 262 170, 240 270, 182 350 L 182 404"
-        fill="none" stroke="var(--color-acento-1)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
-      <path id="e5-flecha-punta" d="M182 452 L 156 394 L 208 394 Z"
-        fill="var(--color-acento-1)" stroke="var(--color-borde)" stroke-width="7" stroke-linejoin="round" />
-    </svg>
-
-    <div id="e5-accion" class="k-bloque">
-      <svg id="e5-mano" width="200" height="200" viewBox="0 0 256 256">
-        <use href="iconos/iconos.svg#i-hand-waving" />
+      <svg id="e5-flecha" width="300" height="480" viewBox="0 0 300 480">
+        <path id="e5-flecha-negra" d="M250 14 C 262 170, 240 270, 182 350 L 182 404"
+          fill="none" stroke="var(--color-borde)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="e5-flecha-color" d="M250 14 C 262 170, 240 270, 182 350 L 182 404"
+          fill="none" stroke="var(--color-acento-1)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="e5-flecha-punta" d="M182 452 L 156 394 L 208 394 Z"
+          fill="var(--color-acento-1)" stroke="var(--color-borde)" stroke-width="7" stroke-linejoin="round" />
       </svg>
-      <div id="e5-cta" class="k-pildora">Escríbeme hoy</div>
+
+      <div id="e5-accion" class="k-bloque">
+        <svg id="e5-mano" width="200" height="200" viewBox="0 0 256 256">
+          <use href="iconos/iconos.svg#i-hand-waving" />
+        </svg>
+        <div id="e5-cta" class="k-pildora">Escríbeme hoy</div>
+      </div>
     </div>
 
     <style>
+      [data-composition-id="e5"] #e5-todo {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      }
       [data-composition-id="e5"] #e5-frase {
         position: absolute; left: 65px; top: 300px; max-width: 900px;
         display: flex; align-items: center;
@@ -37,36 +42,57 @@
     </style>
 
     <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
     <script>
       (function () {
         var tl = gsap.timeline({ paused: true });
         var fin = 5;
+        var PILDORA = { respuesta: 0.3, amortiguacion: 0.5 };
 
+        /* cada tipo de elemento con la dureza que le da DESIGN.md §7; la opacidad
+           va aparte y dura dos cuadros: ninguna entrada es solo un fundido */
+        function entra(sel, dureza, desde, hasta, t) {
+          tl.fromTo(sel, desde, Resortes.hacia(dureza, hasta), t);
+          tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.066 }, t);
+        }
+        /* el trazo se dibuja: es la unica entrada del estilo con una curva con nombre */
         function trazo(sel, t) {
           var el = document.querySelector(sel);
           var largo = el.getTotalLength();
-          tl.fromTo(el, { opacity: 0, strokeDasharray: largo, strokeDashoffset: largo },
-            { opacity: 1, strokeDashoffset: 0, duration: 0.70, ease: "power2.inOut" }, t);
+          tl.fromTo(el, { strokeDasharray: largo, strokeDashoffset: largo },
+            { strokeDashoffset: 0, duration: 0.70, ease: "power2.inOut" }, t);
+          tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.066 }, t);
         }
 
-        tl.fromTo("#e5-frase", { opacity: 0, scale: 0.85, rotation: -14, y: -40 },
-          { opacity: 1, scale: 1, rotation: -4, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0);
-        tl.fromTo("#e5-titulo", { y: 40 }, { y: 0, duration: 0.30, ease: "power2.out" }, 0.15);
+        /* la frase es un bloque y su titulo es texto dentro de un sticker: sube, sin rebote */
+        entra("#e5-frase", "jugueton",
+          { scale: 0.8, rotation: -18, y: 60 }, { scale: 1, rotation: -4, y: 0 }, 0);
+        entra("#e5-titulo", "pesado", { y: 40 }, { y: 0 }, 0.15);
 
-        tl.fromTo("#e5-accion", { opacity: 0, scale: 0.85, rotation: 16, y: 60 },
-          { opacity: 1, scale: 1, rotation: 5, y: 0, duration: 0.35, ease: "back.out(2.2)" }, 0.45);
-        tl.fromTo("#e5-mano", { scale: 0, rotation: 30, transformOrigin: "50% 50%" },
-          { scale: 1, rotation: 0, duration: 0.30, ease: "back.out(3)" }, 0.60);
+        /* el cierre es otro bloque, con una mano dibujada y la pildora de la accion */
+        entra("#e5-accion", "jugueton",
+          { scale: 0.8, rotation: -9, y: 60 }, { scale: 1, rotation: 5, y: 0 }, 0.30);
+        entra("#e5-mano", "jugueton",
+          { scale: 0, rotation: -26, transformOrigin: "50% 50%" }, { scale: 1, rotation: -6 }, 0.45);
 
-        trazo("#e5-flecha-negra", 0.90);
-        trazo("#e5-flecha-color", 0.90);
-        tl.fromTo("#e5-flecha-punta", { opacity: 0, scale: 0, transformOrigin: "50% 10%" },
-          { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.60);
+        /* la flecha se dibuja de arriba abajo; la punta entra justo cuando el trazo llega */
+        trazo("#e5-flecha-negra", 0.60);
+        trazo("#e5-flecha-color", 0.60);
+        entra("#e5-flecha-punta", "seco",
+          { scale: 0, rotation: -8, transformOrigin: "50% 10%" }, { scale: 1, rotation: 3 }, 1.30);
 
-        tl.fromTo("#e5-cta", { opacity: 0, scale: 0, rotation: -22, transformOrigin: "50% 50%" },
-          { opacity: 1, scale: 1, rotation: -4, duration: 0.30, ease: "back.out(3)" }, 1.75);
+        entra("#e5-cta", PILDORA, { scale: 0, rotation: -20 }, { scale: 1, rotation: -4 }, 1.45);
 
-        tl.to("#e5-frase, #e5-accion, #e5-flecha", { opacity: 0, y: 80, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+        /* el destacado del estilo: un pulso de 1 a 1,06 y vuelta, una sola vez */
+        tl.to("#e5-cta", { scale: 1.06, duration: 0.15, ease: "power2.inOut" }, 2.15);
+        tl.to("#e5-cta", { scale: 1, duration: 0.15, ease: "power2.inOut" }, 2.30);
+
+        /* reposo: desde el ultimo golpe hasta la salida, el grupo entero crece muy lento, una sola vez */
+        tl.to("#e5-todo", { scale: 1.03, duration: fin - 0.35 - 2.5, ease: "none" }, 2.5);
+
+        /* salida: se va hacia abajo y la opacidad baja recien en los ultimos dos cuadros */
+        tl.to("#e5-todo", { y: 80, duration: 0.25, ease: "power2.in" }, fin - 0.35);
+        tl.to("#e5-todo", { opacity: 0, duration: 0.066 }, fin - 0.14);
 
         window.__timelines = window.__timelines || {};
         window.__timelines["e5"] = tl;

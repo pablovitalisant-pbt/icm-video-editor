@@ -275,7 +275,7 @@
           "que": "el camino 1 llega a una pantalla con codigo",
           "texto": "PROGRAMAR",
           "pictogramas": [
-            "code"
+            "terminal-window"
           ],
           "selector": "#g03-g3"
         },
@@ -772,7 +772,7 @@
           "que": "aparece la pantalla con codigo y cae la X encima",
           "texto": "PROGRAMADOR",
           "pictogramas": [
-            "code",
+            "terminal-window",
             "prohibit"
           ],
           "selector": "#g08-g1"

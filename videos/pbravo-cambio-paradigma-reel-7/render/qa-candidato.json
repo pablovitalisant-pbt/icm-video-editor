@@ -90,14 +90,14 @@
     {
       "nombre": "sonoridad",
       "ok": true,
-      "medido": -18.1,
-      "esperado": "-18.2 ±1.0 LU",
+      "medido": -16.8,
+      "esperado": "-16.7 ±1.0 LU",
       "detalle": ""
     },
     {
       "nombre": "pico",
       "ok": true,
-      "medido": -4.0,
+      "medido": -3.2,
       "esperado": "≤ -1.0 dBTP",
       "detalle": ""
     },
