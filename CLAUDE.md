@@ -14,12 +14,12 @@ Cómo se corren los comandos de las etapas (comprobado de punta a punta el 2026-
 - Son de PowerShell: con la herramienta de consola de PowerShell que tengas, no con Bash (en Bash se pierden las `\` de las rutas), desde la raíz del ICM salvo que la etapa diga otra carpeta. La consola recuerda la carpeta de la llamada anterior: si un comando entró a otra carpeta (`Set-Location`), la llamada siguiente empieza con `Set-Location <raíz del ICM>` (medido el 2026-10-03: sin eso las rutas relativas de la etapa fallan con "Cannot find path"). `<id>`, `<slug>`, `<edicion>`, `<graficos>`, `<dueño>`, `<raw>` y los marcadores como `R` se reemplazan por el valor real en cada comando (los del video están en `videos/<id>/video.md`).
 - Cada llamada a una herramienta cuesta: lo que se necesita junto se pide junto (varios archivos o varias imágenes en una misma tanda de lecturas, varios comandos cortos en una misma llamada de consola), y un archivo que no cambió no se vuelve a abrir. No se lee el código de una herramienta para saber qué pide o qué mide: eso está en su sección de `_sistema/herramientas/CONTEXT.md`; si falta, se anota en `ejecucion.md`. Un guion de trabajo propio (para leer un JSON, para una cuenta) no se deja en esta carpeta: va en la carpeta temporal del sistema.
 - Lo que la etapa manda "en segundo plano" (puede pasar del tiempo máximo de una llamada): `_sistema\herramientas\fondo.ps1`, como dice `_sistema/herramientas/CONTEXT.md`.
-- Borrar no se puede (A-020): para rehacer una salida se sobrescribe; lo que sobra se deja y se anota en `ejecucion.md`.
+- Borrar no se puede (A-020): para rehacer una salida se sobrescribe; lo que sobra se deja y se anota en `ejecucion.md`. La única excepción es limpiar un video entregado cuando Pablo lo pide, y lo hace una herramienta, no tú a mano (A-035: `etapas/B14_limpieza/CONTEXT.md`).
 - FFmpeg, el Chrome sin pantalla, `Invoke-WebRequest -OutFile` y `Copy-Item` no crean carpetas: antes de escribir en una carpeta nueva, `New-Item -ItemType Directory -Force <carpeta>`. Las herramientas de Python del ICM crean las suyas.
 
 ## Modo de ejecución: en silencio entre paradas (A-020)
 
-Vale para cualquier agente. No se usa: borrar, `git commit`/`push`, el modo plan ni los widgets de preguntas (las preguntas van como texto, en el mensaje de parada). Lo normal es que Pablo dé solo la carpeta del material y, si quiere, una referencia (URL o archivo). Desde ahí:
+Vale para cualquier agente. No se usa: borrar (salvo la herramienta de B14), `git commit`/`push`, el modo plan ni los widgets de preguntas (las preguntas van como texto, en el mensaje de parada). Lo normal es que Pablo dé solo la carpeta del material y, si quiere, una referencia (URL o archivo). Desde ahí:
 
 - El único texto que el agente le escribe a Pablo es un mensaje de parada. No confirma que entendió, no avisa avances, no pregunta si sigue, no pide permiso, no resume lo hecho. Al cerrar una etapa abre la siguiente en el mismo turno; entre herramientas, nada de texto (o una línea).
 - Paradas, las únicas:
@@ -28,7 +28,7 @@ Vale para cualquier agente. No se usa: borrar, `git commit`/`push`, el modo plan
   - B05: estructura y script lock. Si en este pedido se creó un estilo (de edición o de gráficos), esta parada lo muestra en "Mirar" y lo nombra en "Decidí yo"; no se pregunta por él.
   - B11: el candidato.
   - U01 o U02, cuando se actualiza un estilo: el cambio.
-  - Fin: B12 entregado; o, si el pedido era solo crear un estilo, el estilo listo (A08 o G02).
+  - Fin: B12 entregado; o, si el pedido era solo crear un estilo, el estilo listo (A08 o G02); o, si era limpiar un video entregado, el video limpiado (B14).
   - Bloqueo: solo cuando no se puede seguir sin Pablo (un archivo o dato que solo él tiene, la referencia sin audio, varias cámaras sin herramienta para sincronizarlas, una descarga que falla siempre, algo que el ICM no sabe hacer). Lo que se puede resolver se resuelve en silencio: reintentar, crear la carpeta, leer el log, otro camino de la misma etapa.
 - Crear un estilo no tiene parada (A-027): ni A07 (estilo de edición) ni G02 (look de los gráficos) se detienen a pedir aprobación. El estilo queda listo cuando pasa el chequeo de su etapa, que le pone la fecha en `aprobado`; si Pablo quiere otra cosa, lo cambia después con U01 o U02.
 - Lo que el pedido no dice se decide con la tabla de abajo, sin preguntar. Cada decisión por defecto y cada problema resuelto se anota, con su etapa, en `ejecucion.md` del estilo (`estilos/edicion/<slug>/` o `estilos/graficos/<slug>/`) o del video (`videos/<id>/`); no en el chat. `ejecucion.md` es el registro de lo que pasó, no una fuente: los valores de un estilo se leen siempre del estilo (`estilos/...`), no de lo que anotó una corrida anterior.
@@ -39,7 +39,7 @@ Vale para cualquier agente. No se usa: borrar, `git commit`/`push`, el modo plan
   Decidí yo: <lo que Pablo podría querer cambiar, máximo 3 líneas, o "nada">
   Pregunta: <una sola>
   ```
-  El de fin dice `FIN` en vez de `PARADA` y, en vez de la pregunta, las rutas de `FINAL.mp4` y `REPORTE.md` (si el pedido era solo crear un estilo: las rutas que dice la Revisión de A08 o de G02). El de bloqueo dice `BLOQUEO <etapa>`, qué falta y la pregunta.
+  El de fin dice `FIN` en vez de `PARADA` y, en vez de la pregunta, las rutas de `FINAL.mp4` y `REPORTE.md` (si el pedido era solo crear un estilo: las rutas que dice la Revisión de A08 o de G02; si era limpiar un video: lo que dice la Revisión de B14). El de bloqueo dice `BLOQUEO <etapa>`, qué falta y la pregunta.
 - Con la respuesta de Pablo se sigue en silencio hasta la próxima parada.
 
 | Si el pedido no dice... | Se hace |

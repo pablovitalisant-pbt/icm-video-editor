@@ -196,3 +196,7 @@ Salidas: `render/qa-candidato.json` (`ok: true`, todos los controles en verde), 
 - `qa_cara.py`: 119 s en segundo plano, `OK`. La corrida anterior (sobre el candidato viejo) se descartó y se volvió a correr sobre el candidato final.
 - La hoja de 32 cuadros se armó con 34 cuadros extraídos (los dos últimos se miraron aparte, para ver el cierre y el negro final); el `tile=8x4` usó los primeros 32. Se revisaron los 8 gráficos contra `_sistema/graficos/REVISAR.md`: la idea se entiende, no tapan la cara, el cierre muestra el logo y el enlace, y el video termina en negro.
 - El candidato pesa 80 MB (más de 30), así que va con vista previa de 720p.
+
+## B14 — limpieza (2026-10-05)
+
+- Pablo pidió liberar el espacio de los videos entregados (A-035). `limpiar_video.py --aplicar`: 215 archivos, 670,9 MB; el video quedó en 97 MB y `final/FINAL.mp4` igual. Lo borrado y la etapa que lo vuelve a generar: `limpieza.json`.

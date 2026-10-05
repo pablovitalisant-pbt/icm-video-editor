@@ -17,6 +17,7 @@ Un solo trabajo: dejar el video aprobado como entregable, con su QA técnico y u
 
 - `videos/<id>/final/FINAL.mp4` (no va a git), `qa-final.json`, `REPORTE.md`.
 - Opcional: B13 (portada y textos de publicación), solo si Pablo lo pide.
+- Después, y solo cuando Pablo lo pide: `etapas/B14_limpieza/CONTEXT.md` (liberar el espacio del video entregado).
 
 ## Revisión
 
