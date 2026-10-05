@@ -32,7 +32,7 @@ except Exception:                      # en la fase de rojo la herramienta todav
     movimiento = None
 
 CLAVES = {"video", "fps", "duracion_s", "cuadros", "ancho", "alto", "con_alfa", "umbral",
-          "eventos", "quieto_max", "hueco_max", "rapidos", "tiras", "hoja"}
+          "eventos", "quieto_max", "hueco_max", "rapidos", "tiras", "hoja", "reglas"}
 CLAVES_EVENTO = {"t", "dura_ms", "energia"}
 
 
@@ -440,8 +440,8 @@ class TestSegundaPasada(unittest.TestCase):
 
 # --- S-074: por golpe y por gráfico (paquetes.json, entrada/salida, hallazgos) ---
 
-CLAVES_GRAFICO = {"id", "idea", "texto_hablado", "zona", "quieto_max_s", "quieto_desde_s",
-                  "vacio_max_s", "vacio_desde_s", "salida", "golpes"}
+CLAVES_GRAFICO = {"id", "idea", "texto_hablado", "forma", "zona", "quieto_max_s",
+                  "quieto_desde_s", "vacio_max_s", "vacio_desde_s", "salida", "golpes"}
 CLAVES_GOLPE = {"n", "t", "palabra", "texto", "cambio", "inicio_ms", "lee_ms", "pico_ms",
                 "dura_ms", "entrada", "tira"}
 CLAVES_SALIDA = {"tipo", "dura_ms"}
@@ -1350,6 +1350,48 @@ class TestGuion(unittest.TestCase):
             self.assertTrue((carpeta / "salida" / "metricas.json").is_file(), err)
             medido = metricas(carpeta / "salida")["graficos"][0]
             self.assertIsNotNone(medido["vacio_max_s"], medido)
+
+
+# --- S-088: `reglas` (la versión de las reglas de la crítica) y la `forma` del gráfico
+# entran en metricas.json, con y sin --paquetes ---
+
+class TestReglasYForma(unittest.TestCase):
+
+    def _clip(self, carpeta):
+        """Una caja que entra deslizándose desde el segundo 1,0 durante 0,5 s."""
+        return clip_de_una_caja(carpeta, carpeta / "mov.mp4",
+                                {k: -40 + int(round(480 * (k / 30 - 1)))
+                                 for k in range(30, 45)})
+
+    def test_50_reglas_en_metricas(self):
+        """50. `reglas` es 2 en metricas.json, sin y con --paquetes."""
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = self._clip(carpeta)
+            codigo, out, err = correr(video, carpeta / "sin")
+            self.assertEqual(codigo, 0, err)
+            sin = metricas(carpeta / "sin")
+            self.assertEqual(sin.get("reglas"), 2, sorted(sin))
+            paquetes = escribir_paquetes(carpeta, [un_grafico()])
+            codigo, out, err = correr(video, carpeta / "con", "--paquetes", paquetes)
+            self.assertNotEqual(codigo, 2, err)
+            con = metricas(carpeta / "con")
+            self.assertEqual(con.get("reglas"), 2, sorted(con))
+
+    def test_51_forma_en_los_graficos(self):
+        """51. Con --paquetes, `forma` en cada gráfico tal como viene; `""` si falta."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = self._clip(carpeta)
+            con = un_grafico(gid="g01")
+            con["forma"] = "frase"
+            paquetes = escribir_paquetes(carpeta, [con, un_grafico(gid="g02")])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertNotEqual(codigo, 2, err)
+            forma = {g["id"]: g.get("forma") for g in metricas(salida)["graficos"]}
+            self.assertEqual(forma, {"g01": "frase", "g02": ""})
 
 
 if __name__ == "__main__":

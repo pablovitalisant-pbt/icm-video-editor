@@ -1,11 +1,18 @@
-"""capa_final.py (S-082) — la capa final de gráficos, renderizada gráfico por gráfico.
+"""capa_final.py (S-082, S-089, S-091) — la capa final de gráficos, renderizada gráfico por
+gráfico.
 
 El motor no puede renderizar un reel entero a `fps × subcuadros` (con transparencia
-guardaría cada cuadro en disco); un gráfico solo sí. Aquí cada gráfico se renderiza
-aparte a esa frecuencia, se promedian sus subcuadros (el desenfoque de S-081) y queda en
-su lugar exacto de una capa del largo del video; donde no hay gráfico, transparente.
+guardaría cada cuadro en disco); un gráfico solo sí, y desde S-091 se le pide en MOV con un
+solo proceso, que codifica mientras captura. Aquí cada gráfico se renderiza aparte a esa
+frecuencia, se promedian sus subcuadros (el desenfoque de S-081) y queda en su lugar exacto
+de una capa del largo del video; donde no hay gráfico, transparente.
 
-Uso: python capa_final.py <proyecto> <salida .webm> [--fps 30] [--subcuadros 8]
+El motor renderiza hasta `FPS_MOTOR` cuadros por segundo. Si `fps × subcuadros` pasa ese
+tope, el gráfico se renderiza `lento` veces más lento: su línea de tiempo se envuelve con
+`timeScale(1/lento)` y todas sus duraciones se estiran, así el render a `FPS_MOTOR` da
+`fps × subcuadros` subcuadros por cuadro final (S-089).
+
+Uso: python capa_final.py <proyecto> <salida .webm> [--fps 30] [--subcuadros 16]
      [--obturador 180] [--temporal <carpeta>]
 """
 
@@ -32,6 +39,12 @@ VP9 = ["-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0", "-b:v
        "-crf", "24"]
 MOTOR_ENTORNO = {"HYPERFRAMES_NO_UPDATE_CHECK": "1", "HYPERFRAMES_NO_TELEMETRY": "1",
                  "HYPERFRAMES_RENDER_DETACHED": "1"}
+FPS_MOTOR = 240                     # el tope que el motor da de una vez
+
+
+class _Invalido(Exception):
+    """Una entrada que no se puede usar: código 2 (p. ej. una composición sin línea de
+    tiempo, que no se puede renderizar más lento)."""
 
 
 def total_cuadros(duracion_s, fps):
@@ -46,29 +59,59 @@ def inicio_y_fase(desde_s, fps):
     return cuadro, desde_s - cuadro / fps
 
 
-def indice_chico(texto_index, id, fase, duracion_s):
+def indice_chico(texto_index, id, fase, duracion_s, lento=1):
     """El `index.html` del proyecto chico: la línea de capa del gráfico pedido sola (con su
-    `data-start` = fase) y la raíz con la duración `fase + duracion_s`. El resto, igual."""
+    `data-start` = fase) y la raíz con la duración `fase + duracion_s`. Con `lento` > 1 la
+    capa arranca en `fase × lento`, su `data-duration` y la raíz van por `lento`. El resto,
+    igual (con `lento` 1 queda byte a byte como siempre)."""
     salida = []
     for linea in texto_index.splitlines(keepends=True):
         if "data-composition-src" in linea:
             if f'data-composition-id="{id}"' not in linea:
                 continue
             etiqueta = re.search(r'<[^>]*data-composition-src[^>]*>', linea).group(0)
-            linea = linea.replace(etiqueta, re.sub(
-                r'data-start="[^"]*"', f'data-start="{fase:.6f}"', etiqueta, count=1))
+            nueva = re.sub(r'data-start="[^"]*"', f'data-start="{fase * lento:.6f}"',
+                           etiqueta, count=1)
+            if lento > 1:
+                nueva = re.sub(r'data-duration="[^"]*"',
+                               f'data-duration="{duracion_s * lento:.6f}"', nueva, count=1)
+            linea = linea.replace(etiqueta, nueva)
         elif re.search(r'id="root"', linea):
             linea = re.sub(r'data-duration="[^"]*"',
-                           f'data-duration="{fase + duracion_s:.6f}"', linea, count=1)
+                           f'data-duration="{(fase + duracion_s) * lento:.6f}"',
+                           linea, count=1)
         salida.append(linea)
     return "".join(salida)
+
+
+def composicion_lenta(texto, id, lento):
+    """La composición con su línea de tiempo `lento` veces más lenta: todos sus `data-start`
+    y `data-duration` por `lento` y, antes del último `</div>`, un bloque que envuelve la
+    línea de tiempo del gráfico con `timeScale(1/lento)`. Si no la registra, no se puede."""
+    if "__timelines" not in texto:
+        raise _Invalido(f'{id} no registra su línea de tiempo (window.__timelines): '
+                        'no se puede renderizar más lento')
+    texto = re.sub(r'data-(start|duration)="([^"]*)"',
+                   lambda m: f'data-{m.group(1)}="{float(m.group(2)) * lento:.6f}"', texto)
+    escala = f"{1 / lento:.6f}".rstrip("0").rstrip(".")
+    bloque = (f'<script>(function () {{ var T = window.__timelines || {{}}, t = T["{id}"]; '
+              f'if (!t) return; var m = gsap.timeline({{ paused: true }}); t.paused(false); '
+              f't.timeScale({escala}); m.add(t, 0); T["{id}"] = m; }})();</script>')
+    corte = texto.rfind("</div>")
+    return texto[:corte] + bloque + texto[corte:]
+
+
+def orden_motor(proyecto, fps, salida):
+    """Los argumentos del render del motor: MOV y un solo proceso (codifica mientras captura,
+    no guarda cuadros en disco), en una lista (sin intérprete de comandos) (S-091)."""
+    return ["node", str(MOTOR), "render", str(proyecto), "--format", "mov",
+            "--fps", str(fps), "--workers", "1", "--output", str(salida)]
 
 
 def render_motor(proyecto, fps, salida):
     """El render de verdad: el motor del ICM, sin actualizarse y sin telemetría."""
     r = subprocess.run(
-        ["node", str(MOTOR), "render", str(proyecto), "--format", "webm", "--fps", str(fps),
-         "--output", str(salida)],
+        orden_motor(proyecto, fps, salida),
         capture_output=True, text=True, encoding="utf-8", errors="replace",
         env=dict(os.environ, **MOTOR_ENTORNO))
     if r.returncode:
@@ -78,12 +121,14 @@ def render_motor(proyecto, fps, salida):
 
 
 def _grupos(ruta, ancho, alto, K):
-    """Los cuadros de un render, de a K, por tubería (VP9 antes de -i); el último grupo
-    puede venir con menos."""
-    proceso = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-c:v", "libvpx-vp9", "-i", str(ruta),
-         "-f", "rawvideo", "-pix_fmt", "rgba", "-"],
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    """Los cuadros de un render, de a K, por tubería; el último grupo puede venir con menos.
+    El decodificador se fuerza a VP9 solo con un `.webm` (lo necesita por su alfa); un
+    ProRes 4444 trae su alfa (S-091)."""
+    orden = ["ffmpeg", "-v", "error"]
+    if str(ruta).lower().endswith(".webm"):
+        orden += ["-c:v", "libvpx-vp9"]
+    orden += ["-i", str(ruta), "-f", "rawvideo", "-pix_fmt", "rgba", "-"]
+    proceso = subprocess.Popen(orden, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     tamano = ancho * alto * 4
     try:
         grupo = []
@@ -104,23 +149,29 @@ def _grupos(ruta, ancho, alto, K):
         proceso.wait()
 
 
-def _proyecto_chico(proyecto, destino, texto, g):
-    """El proyecto de un solo gráfico, en la carpeta temporal."""
+def _proyecto_chico(proyecto, destino, texto, g, lento=1):
+    """El proyecto de un solo gráfico, en la carpeta temporal. Con `lento` > 1 su línea de
+    tiempo y sus duraciones se estiran (la composición, con el bloque que la envuelve)."""
     destino.mkdir(parents=True, exist_ok=True)
     for nombre in ("estilo", "iconos", "assets"):
         if (proyecto / nombre).is_dir():
             shutil.copytree(proyecto / nombre, destino / nombre, dirs_exist_ok=True)
-    for nombre in ("index.html", f'compositions/{g["id"]}.html'):
-        (destino / nombre).parent.mkdir(parents=True, exist_ok=True)
-        (destino / nombre).write_bytes((proyecto / nombre).read_bytes())
+    (destino / "compositions").mkdir(parents=True, exist_ok=True)
     (destino / "index.html").write_text(
-        indice_chico(texto, g["id"], g["fase"], g["duracion_s"]), encoding="utf-8")
+        indice_chico(texto, g["id"], g["fase"], g["duracion_s"], lento), encoding="utf-8")
+    origen = proyecto / "compositions" / f'{g["id"]}.html'
+    if lento > 1:
+        (destino / "compositions" / origen.name).write_text(
+            composicion_lenta(origen.read_text(encoding="utf-8"), g["id"], lento),
+            encoding="utf-8")
+    else:
+        (destino / "compositions" / origen.name).write_bytes(origen.read_bytes())
     (destino / "index.motion.json").write_text(json.dumps(
-        {"duration": round(g["fase"] + g["duracion_s"], 6), "assertions": []}),
+        {"duration": round((g["fase"] + g["duracion_s"]) * lento, 6), "assertions": []}),
         encoding="utf-8")
 
 
-def armar_capa(proyecto, salida, fps=30, subcuadros=8, obturador=180, temporal=None,
+def armar_capa(proyecto, salida, fps=30, subcuadros=16, obturador=180, temporal=None,
                render=None):
     """Arma la capa final. Devuelve 0 (bien), 1 (falló el render o la escritura) o 2
     (entrada inválida, archivo que falta o gráficos que se pisan)."""
@@ -148,6 +199,14 @@ def armar_capa(proyecto, salida, fps=30, subcuadros=8, obturador=180, temporal=N
         return 2
 
     K = max(1, int(subcuadros))
+    # ponytail: si `fps × K` pasa el tope del motor, el gráfico se renderiza más lento
+    lento = max(1, math.ceil(fps * K / FPS_MOTOR))
+    por_segundo = fps * K / lento
+    if K % lento or por_segundo != int(por_segundo):
+        print(f"ERROR: --subcuadros {K} no se puede con {fps} cuadros por segundo: "
+              f"el motor llega a {FPS_MOTOR}; usar un múltiplo de {lento}", flush=True)
+        return 2
+    por_segundo = int(por_segundo)
     usados = max(1, min(K, round(K * int(obturador) / 360)))
     N = total_cuadros(duracion_s, fps)
     graficos = []
@@ -175,10 +234,15 @@ def armar_capa(proyecto, salida, fps=30, subcuadros=8, obturador=180, temporal=N
     try:
         for g in graficos:
             chico = base / g["id"]
-            _proyecto_chico(proyecto, chico, texto, g)
-            destino = base / f'{g["id"]}.webm'
+            try:
+                _proyecto_chico(proyecto, chico, texto, g, lento)
+            except _Invalido as exc:
+                print(f"ERROR: {exc}", flush=True)
+                codigo = 2
+                break
+            destino = base / f'{g["id"]}.mov'
             t0 = time.monotonic()
-            if render(chico, fps * K, destino) != 0:
+            if render(chico, por_segundo, destino) != 0:
                 print(f'ERROR: el render de {g["id"]} falló; no queda la capa', flush=True)
                 codigo = 1
                 break
@@ -209,6 +273,8 @@ def armar_capa(proyecto, salida, fps=30, subcuadros=8, obturador=180, temporal=N
                         escritor.stdin.write(promediar(usados_g).tobytes())
                 escritos += 1
                 cuadros_g += 1
+            if propio:            # el pico de disco es el del gráfico más largo (S-091)
+                destino.unlink(missing_ok=True)
             registros.append({"id": g["id"], "cuadro_inicio": g["cuadro_inicio"],
                               "cuadros": cuadros_g, "render_s": round(segundos, 3)})
             print(f'{g["id"]}: {cuadros_g} cuadros en {segundos:.0f} s', flush=True)
@@ -241,7 +307,8 @@ def armar_capa(proyecto, salida, fps=30, subcuadros=8, obturador=180, temporal=N
         return codigo
 
     Path(str(salida) + ".json").write_text(json.dumps(
-        {"fps": fps, "subcuadros": K, "usados": usados, "obturador": int(obturador),
+        {"fps": fps, "subcuadros": K, "usados": usados, "lento": lento,
+         "obturador": int(obturador),
          "cuadros": N, "ancho": ancho, "alto": alto, "graficos": registros,
          "total_s": round(time.monotonic() - inicio_reloj, 3)},
         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -254,7 +321,7 @@ def main(argv=None):
     p.add_argument("proyecto")
     p.add_argument("salida")
     p.add_argument("--fps", type=float, default=30)
-    p.add_argument("--subcuadros", type=int, default=8)
+    p.add_argument("--subcuadros", type=int, default=16)
     p.add_argument("--obturador", type=int, default=180)
     p.add_argument("--temporal")
     a = p.parse_args(argv)

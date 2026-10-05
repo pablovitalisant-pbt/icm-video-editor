@@ -1,10 +1,14 @@
-"""critica.py (S-085): la compuerta de las vueltas de crítica de los gráficos.
+"""critica.py (S-085, S-088): la compuerta de las vueltas de crítica de los gráficos.
 
 Las notas las pone el lector, en un archivo por vuelta (`<revisado>/lector.json`); esta
 herramienta comprueba la forma de los dos archivos, calcula la nota que vale de cada
 criterio (la del lector, bajada a los topes de las fallas vistas, de los hallazgos medidos
 y de los problemas que siguen) y da el veredicto. Nadie corrige una nota a mano; esta
 herramienta no escribe nada.
+
+En una vuelta medida con las reglas nuevas (`reglas` en `metricas.json`), además, una nota
+bajo 8 tiene que apoyarse en algo visto, el `donde` de una falla vista tiene que nombrar un
+archivo de la vuelta, y la falla 17 tiene que mostrar la tira de dos gráficos distintos.
 
 Uso:  python critica.py <critica.json> [--min 3] [--max 5]
 """
@@ -51,6 +55,85 @@ def nota_de(notas, c):
     n = notas.get(c) if isinstance(notas, dict) else None
     v = n.get("nota") if isinstance(n, dict) else None
     return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+
+def es_nueva(datos):
+    """Una vuelta es nueva si su metricas.json trae `reglas` con un entero de 2 o más."""
+    r = datos.get("reglas") if isinstance(datos, dict) else None
+    return isinstance(r, int) and not isinstance(r, bool) and r >= 2
+
+
+def trozos(donde):
+    """El donde partido por espacios, comas, punto y coma, dos puntos, paréntesis y
+    corchetes; sin los trozos vacíos y sin el punto final de cada uno."""
+    return [t[:-1] if t.endswith(".") else t
+            for t in re.split(r"[\s,;:()\[\]]+", donde) if t]
+
+
+def archivo_de(trozo, rev, base):
+    """El trozo como archivo de la vuelta que existe (`<rev>/<nombre>` o `<nombre>` solo),
+    o None. La barra puede venir con `/` o con `\\`."""
+    nombre = trozo.replace("\\", "/")
+    prefijo = rev.replace("\\", "/") + "/"
+    if nombre.startswith(prefijo):
+        nombre = nombre[len(prefijo):]
+    return nombre if nombre and (base / rev / nombre).is_file() else None
+
+
+def revisa_reglas_nuevas(n, archivo, lector, rev, datos, base, prev, hallazgos, errores):
+    """S-088, en una vuelta nueva: cada nota del lector bajo 8 se apoya en una falla vista
+    de ese criterio, en un hallazgo medido que lo topea o en un problema que sigue; el
+    donde de una falla vista nombra un archivo de la vuelta; y la falla 17 nombra la tira
+    de un golpe de cada uno de los dos gráficos que repiten."""
+    fallas = lector.get("fallas") or {}
+    apoyos = set()
+    for k, f in (fallas.items() if isinstance(fallas, dict) else ()):
+        if isinstance(f, dict) and f.get("se_ve") is True and k in FALLAS_VALIDAS:
+            apoyos.add(TOPES_FALLA[int(k)][0])
+    for tipo, (crit, _) in TOPES_HALLAZGO.items():
+        if any(isinstance(h, dict) and h.get("tipo") == tipo for h in hallazgos):
+            apoyos.add(crit)
+    for a in lector.get("anteriores") or []:
+        if not (isinstance(a, dict) and a.get("sigue") is True):
+            continue
+        i = a.get("problema")
+        if isinstance(i, int) and not isinstance(i, bool) and 1 <= i <= len(prev[1]):
+            p = prev[1][i - 1]
+            if isinstance(p, dict) and p.get("criterio") in CRITERIOS:
+                apoyos.add(p["criterio"])
+    for c in CRITERIOS:
+        x = nota_de(lector.get("notas"), c)
+        if x is None or x >= 8 or c in apoyos:
+            continue
+        lista = ", ".join(str(k) for k in sorted(k for k, (cr, _) in TOPES_FALLA.items()
+                                                if cr == c))
+        errores.append(f"vuelta {n}: {archivo}: criterio {c}: la nota {x} es menor que 8 y "
+                       f"no hay ninguna falla vista de ese criterio (fallas {lista}): se "
+                       f"marca la falla que se ve o la nota es 8 o más")
+
+    tiras = {}
+    for g in datos.get("graficos") or []:
+        for go in (g.get("golpes") or []) if isinstance(g, dict) else []:
+            t = go.get("tira") if isinstance(go, dict) else None
+            if isinstance(t, str) and t:
+                tiras.setdefault(t, g.get("id"))
+    for k in sorted(FALLAS_VALIDAS, key=int):
+        f = fallas.get(k) if isinstance(fallas, dict) else None
+        if not (isinstance(f, dict) and f.get("se_ve") is True
+                and isinstance(f.get("donde"), str)):
+            continue
+        nombres = [a for a in (archivo_de(t, rev, base) for t in trozos(f["donde"])) if a]
+        if k == "17":
+            if len({tiras[a] for a in nombres if a in tiras}) < 2:
+                errores.append(
+                    f"vuelta {n}: {archivo}: la falla 17: el donde tiene que nombrar la "
+                    f"tira de un golpe de cada uno de los dos gráficos que repiten (dos "
+                    f"gráficos distintos, {rev}/<grafico>-g<n>.jpg)")
+        elif not nombres:
+            errores.append(
+                f"vuelta {n}: {archivo}: la falla {k}: el donde no nombra ningún archivo "
+                f"de esta vuelta que exista ({rev}/<grafico>-g<n>.jpg, "
+                f"{rev}/telefono.jpg...)")
 
 
 def revisa_notas(n, archivo, notas, base, errores):
@@ -226,6 +309,8 @@ def procesa_vuelta(n, v, base, errores, prev):
     revisa_notas(n, archivo, lector.get("notas"), base, errores)
     problemas = revisa_problemas_forma(n, archivo, lector.get("problemas"), errores)
     revisa_anteriores(n, f"{archivo}: anteriores", lector.get("anteriores"), prev[1], base, errores)
+    if es_nueva(datos):
+        revisa_reglas_nuevas(n, archivo, lector, rev, datos, base, prev, hallazgos, errores)
 
     efectivas, bajadas = {}, []
     if isinstance(lector.get("notas"), dict):

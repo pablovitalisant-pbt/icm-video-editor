@@ -32,6 +32,7 @@ VACIO_S = 1.0                                               # el lugar vacío cu
 CELDAS, CELDA_MIN, CELDAS_VACIO = 3, 0.02, 6                # 3x3; celda usada; vacío
 FONDO_DIF, ALFA_CONTENIDO = 24, 128                         # contenido; alfa que no lo es
 TRAMO_S = 0.5                                               # margen del tramo del lugar
+REGLAS = 2                                                  # versión de las reglas de la crítica
 
 
 class ErrorMovimiento(Exception):
@@ -515,6 +516,7 @@ def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios, vacio=None):
          else round((g["desde_s"] + g["golpes"][0]["t"] + TRAMO_S) * fps)) / fps, 3)
     return {"id": g["id"], "idea": _texto(g.get("idea"), ""),
             "texto_hablado": _texto(g.get("texto_hablado"), ""),
+            "forma": _texto(g.get("forma"), ""),
             "zona": _texto(g.get("zona"), ""), "quieto_max_s": quieto,
             "quieto_desde_s": quieto_desde, "vacio_max_s": vacio_max,
             "vacio_desde_s": vacio_desde, "salida": salida, "golpes": golpes}
@@ -627,6 +629,7 @@ def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None):
                   FILA_HOJA[vertical], carpeta, "hoja.jpg") if traidos else ""
 
     datos = {"video": video.name, "fps": fps, "duracion_s": round(duracion, 3),
+             "reglas": REGLAS,
              "cuadros": cuadros, "ancho": ancho, "alto": alto, "con_alfa": con_alfa,
              "umbral": round(umbral, 6), "eventos": evs,
              "quieto_max": quieto_mas_largo(cambios, 0, cuadros - 1, fps),

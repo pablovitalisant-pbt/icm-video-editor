@@ -1,15 +1,21 @@
-"""Tests de capa_final.py (S-082): arma la capa final de gráficos renderizando cada gráfico
-por separado a `fps × subcuadros`, promediando sus subcuadros (desenfoque de movimiento,
-S-081) y escribiéndolo en su lugar exacto de una capa del largo del video.
+"""Tests de capa_final.py (S-082, S-089, S-091): arma la capa final de gráficos renderizando
+cada gráfico por separado a `fps × subcuadros`, promediando sus subcuadros (desenfoque de
+movimiento, S-081) y escribiéndolo en su lugar exacto de una capa del largo del video. Si
+`fps × subcuadros` pasa lo que el motor da de una vez (240), el gráfico se renderiza más
+lento (`lento`) y su línea de tiempo se envuelve con `timeScale` (S-089). El motor recibe el
+render en MOV (ProRes 4444) y con un solo proceso, y el archivo intermedio de cada gráfico se
+borra apenas quedó escrito en la capa (S-091).
 
 El motor no se corre: la función que arma la capa recibe el render como parámetro y acá se
-le pasa un render de mentira que escribe un `.webm` sintético con transparencia, a la
-frecuencia pedida y de la duración de la raíz del `index.html` del proyecto chico. Los
-medios son sintéticos (numpy + FFmpeg por tubería), nunca videos reales. Carpetas
-temporales con espacios, tilde y ñ.
+le pasa un render de mentira que escribe el contenedor que pide la extensión de la salida
+(un `.mov` ProRes 4444 con alfa, lo que pide el motor desde S-091) a la frecuencia pedida y
+de la duración de la raíz del `index.html` del proyecto chico. Los medios son sintéticos
+(numpy + FFmpeg por tubería), nunca videos reales. Carpetas temporales con espacios, tilde
+y ñ.
 """
 
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -74,6 +80,24 @@ def codificar(cuadros, fps, destino):
             "-crf", "24", str(destino)], entrada=crudo)
 
 
+def codificar_mov(cuadros, fps, destino):
+    """Cuadros RGBA (numpy) por tubería → MOV ProRes 4444 con alfa (lo que pide el motor,
+    S-091)."""
+    crudo = b"".join(np.ascontiguousarray(c, np.uint8).tobytes() for c in cuadros)
+    ffmpeg(["-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{ANCHO}x{ALTO}",
+            "-r", str(fps), "-i", "-", "-c:v", "prores_ks", "-profile:v", "4444",
+            "-pix_fmt", "yuva444p10le", str(destino)], entrada=crudo)
+
+
+def codificar_render(cuadros, fps, destino):
+    """El render de mentira escribe el contenedor que pide la extensión de la salida: un
+    `.mov` ProRes 4444 con alfa (lo que pide el motor, S-091) o un `.webm` VP9 con alfa."""
+    if str(destino).lower().endswith(".mov"):
+        codificar_mov(cuadros, fps, destino)
+    else:
+        codificar(cuadros, fps, destino)
+
+
 def decodificar(ruta):
     """VP9 con transparencia → cuadros RGBA (numpy). libvpx-vp9 antes de -i."""
     r = subprocess.run(["ffmpeg", "-v", "error", "-c:v", "libvpx-vp9",
@@ -98,8 +122,10 @@ def rampa(fila):
 # ----------------------------------------------------------------- proyecto de prueba
 
 def escribir_proyecto(destino, duracion_s=4.0, graficos=(), con_assets=False,
-                      ancho=ANCHO, alto=ALTO):
-    """Un proyecto como el que escribe `armar_graficos.py`, en miniatura."""
+                      con_timeline=True, ancho=ANCHO, alto=ALTO):
+    """Un proyecto como el que escribe `armar_graficos.py`, en miniatura. La composición de
+    cada gráfico registra su línea de tiempo (`window.__timelines`) salvo `con_timeline=False`
+    (para probar el error de la composición que no la registra)."""
     destino = Path(destino)
     (destino / "estilo" / "vendor").mkdir(parents=True, exist_ok=True)
     (destino / "iconos").mkdir(exist_ok=True)
@@ -144,21 +170,38 @@ def escribir_proyecto(destino, duracion_s=4.0, graficos=(), con_assets=False,
     (destino / "index.motion.json").write_text(json.dumps(
         {"duration": duracion_s, "assertions": []}), encoding="utf-8")
     for g in graficos:
+        guion = (f'    <script>window.__timelines = window.__timelines || {{}};'
+                 f' window.__timelines["{g["id"]}"] = gsap.timeline({{ paused: true }});'
+                 f'</script>\n' if con_timeline else "")
         (destino / "compositions" / f'{g["id"]}.html').write_text(
-            f'<template id="{g["id"]}-template"><div id="root"'
-            f' data-composition-id="{g["id"]}" data-width="{ancho}" data-height="{alto}"'
-            f' data-duration="{g["duracion_s"]:.3f}"></div></template>\n', encoding="utf-8")
+            f'<template id="{g["id"]}-template">\n'
+            f'  <div id="root" data-composition-id="{g["id"]}" data-width="{ancho}"'
+            f' data-height="{alto}" data-duration="{g["duracion_s"]:.3f}">\n'
+            f'{guion}  </div>\n</template>\n', encoding="utf-8")
     return destino
 
 
 # --------------------------------------------------------------------- render de mentira
 
-def render_falso(velocidad=0.0, x0=5, y0=50, lado_x=20, lado_y=20):
-    """Un render que no usa el motor: escribe un `.webm` sintético a la frecuencia pedida,
-    de la duración de la raíz del `index.html` del proyecto chico, con una caja opaca roja
-    que se mueve `velocidad` px por segundo del gráfico (para el desenfoque, S-081)."""
+def render_falso(velocidad=0.0, x0=5, y0=50, lado_x=20, lado_y=20, registro=None,
+                 colores=()):
+    """Un render que no usa el motor: escribe un video sintético del contenedor que pide la
+    extensión de la salida (`.mov` ProRes 4444 con alfa, lo que pide el motor, S-091) a la
+    frecuencia pedida y de la duración de la raíz del `index.html` del proyecto chico, con
+    una caja opaca roja que se mueve `velocidad` px por segundo del gráfico (para el
+    desenfoque, S-081). Con `colores` dibuja una caja fija de cada color, una al lado de la
+    otra (para el color, S-091). Si se le pasa `registro` (una lista), guarda con qué `fps`
+    lo llamaron, la ruta de la salida y una copia del texto del proyecto chico que recibió
+    (S-089, S-091)."""
     def render(proyecto, fps, salida):
-        texto = (Path(proyecto) / "index.html").read_text(encoding="utf-8")
+        carpeta = Path(proyecto)
+        texto = (carpeta / "index.html").read_text(encoding="utf-8")
+        if registro is not None:
+            composicion = next(iter(sorted((carpeta / "compositions").glob("*.html"))))
+            registro.append({"fps": fps, "salida": str(salida), "index": texto,
+                             "motion": (carpeta / "index.motion.json").read_text(
+                                 encoding="utf-8"),
+                             "composicion": composicion.read_text(encoding="utf-8")})
         duracion = float(re.search(r'id="root"[^>]*data-duration="([^"]+)"',
                                    texto).group(1))
         linea = re.search(r'<div id="[^"]*-capa"[^>]*>', texto).group(0)
@@ -169,10 +212,15 @@ def render_falso(velocidad=0.0, x0=5, y0=50, lado_x=20, lado_y=20):
             t = j / fps - inicio          # tiempo dentro del gráfico
             cuadro = np.zeros((ALTO, ANCHO, 4), np.uint8)
             if 0.0 <= t < dura_grafico:
-                x = int(round(x0 + velocidad * t))
-                cuadro[y0:y0 + lado_y, x:x + lado_x] = [255, 0, 0, 255]
+                if colores:
+                    for k, color in enumerate(colores):
+                        x = x0 + k * 85
+                        cuadro[y0:y0 + lado_y, x:x + lado_x] = [*color, 255]
+                else:
+                    x = int(round(x0 + velocidad * t))
+                    cuadro[y0:y0 + lado_y, x:x + lado_x] = [255, 0, 0, 255]
             cuadros.append(cuadro)
-        codificar(cuadros, fps, salida)
+        codificar_render(cuadros, fps, salida)
         return 0
     return render
 
@@ -194,7 +242,7 @@ def render_fondo_lleno():
             if 0.0 <= t < dura_grafico:
                 cuadro[...] = [255, 0, 0, 255]
             cuadros.append(cuadro)
-        codificar(cuadros, fps, salida)
+        codificar_render(cuadros, fps, salida)
         return 0
     return render
 
@@ -276,7 +324,7 @@ class TestCapaFinal(Base):
                                      con_assets=True)
         temporal = self.dir / "temporal de g01 y g02"
         codigo, _ = self.armar(proyecto, self.dir / "capa4.webm",
-                               render_falso(), temporal=temporal)
+                               render_falso(), subcuadros=8, temporal=temporal)
         self.assertEqual(codigo, 0)
         chicos = sorted(temporal.rglob("index.html"))
         self.assertEqual(len(chicos), 2)
@@ -299,7 +347,7 @@ class TestCapaFinal(Base):
         sin = escribir_proyecto(self.dir / "proyecto sin assets", duracion_s=4.0,
                                 graficos=[G1])
         codigo, _ = self.armar(sin, self.dir / "capa4b.webm", render_falso(),
-                               temporal=self.dir / "temporal sin assets")
+                               subcuadros=8, temporal=self.dir / "temporal sin assets")
         self.assertEqual(codigo, 0)
         for indice in (self.dir / "temporal sin assets").rglob("index.html"):
             self.assertFalse((indice.parent / "assets").exists())
@@ -310,7 +358,7 @@ class TestCapaFinal(Base):
         proyecto = escribir_proyecto(self.dir / "proyecto humo", duracion_s=4.0,
                                      graficos=[G1, G2])
         salida = self.dir / "capa5.webm"
-        codigo, dicho = self.armar(proyecto, salida, render_falso())
+        codigo, dicho = self.armar(proyecto, salida, render_falso(), subcuadros=8)
         self.assertEqual(codigo, 0)
         self.assertIn("OK 120 cuadros", dicho)
         cuadros = decodificar(salida)
@@ -366,7 +414,7 @@ class TestCapaFinal(Base):
             llamadas["n"] += 1
             return 0 if llamadas["n"] == 1 else 1
 
-        codigo, _ = self.armar(proyecto, salida, render)
+        codigo, _ = self.armar(proyecto, salida, render, subcuadros=8)
         self.assertEqual(codigo, 1)
         self.assertEqual(llamadas["n"], 2)
         self.assertEqual(list(carpeta.iterdir()), [])
@@ -376,7 +424,8 @@ class TestCapaFinal(Base):
         proyecto = escribir_proyecto(self.dir / "proyecto pisado", duracion_s=4.0,
                                      graficos=[G1, {"id": "g09", "desde_s": 1.2,
                                                     "duracion_s": 1.0}])
-        codigo, dicho = self.armar(proyecto, self.dir / "capa8.webm", render_falso())
+        codigo, dicho = self.armar(proyecto, self.dir / "capa8.webm", render_falso(),
+                                   subcuadros=8)
         self.assertEqual(codigo, 2)
         self.assertIn("g01", dicho)
         self.assertIn("g09", dicho)
@@ -398,7 +447,8 @@ class TestCapaFinal(Base):
         for proyecto, nombre in ((sin_paquetes, "capa9a.webm"),
                                  (sin_index, "capa9b.webm"),
                                  (vacio, "capa9c.webm")):
-            codigo, _ = self.armar(proyecto, self.dir / nombre, render_falso())
+            codigo, _ = self.armar(proyecto, self.dir / nombre, render_falso(),
+                                   subcuadros=8)
             self.assertEqual(codigo, 2, proyecto.name)
             self.assertFalse((self.dir / nombre).exists())
 
@@ -407,7 +457,7 @@ class TestCapaFinal(Base):
         proyecto = escribir_proyecto(self.dir / "proyecto gráficos ñ", duracion_s=4.0,
                                      graficos=[G1, G2])
         salida = self.dir / "capa final ñ.webm"
-        codigo, _ = self.armar(proyecto, salida, render_falso())
+        codigo, _ = self.armar(proyecto, salida, render_falso(), subcuadros=8)
         self.assertEqual(codigo, 0)
         self.assertTrue(salida.is_file())
         self.assertTrue(Path(str(salida) + ".json").is_file())
@@ -418,7 +468,7 @@ class TestCapaFinal(Base):
         proyecto = escribir_proyecto(self.dir / "proyecto json", duracion_s=4.0,
                                      graficos=[G1, G2])
         salida = self.dir / "capa11.webm"
-        codigo, _ = self.armar(proyecto, salida, render_falso())
+        codigo, _ = self.armar(proyecto, salida, render_falso(), subcuadros=8)
         self.assertEqual(codigo, 0)
         datos = self.leer_json(salida)
         for clave in ("fps", "subcuadros", "usados", "obturador", "cuadros", "ancho",
@@ -433,7 +483,7 @@ class TestCapaFinal(Base):
                 self.assertIn(clave, g, clave)
         self.assertEqual([g["cuadro_inicio"] for g in datos["graficos"]], [15, 60])
 
-        codigo, _ = self.armar(proyecto, salida, render_falso())
+        codigo, _ = self.armar(proyecto, salida, render_falso(), subcuadros=8)
         self.assertEqual(codigo, 0)
         otra = self.leer_json(salida)
 
@@ -455,12 +505,13 @@ class TestCapaFinal(Base):
         viejo = tempfile.tempdir
         tempfile.tempdir = str(privada)
         try:
-            codigo, _ = self.armar(proyecto, self.dir / "capa12a.webm", render_falso())
+            codigo, _ = self.armar(proyecto, self.dir / "capa12a.webm", render_falso(),
+                                   subcuadros=8)
             self.assertEqual(codigo, 0)
             self.assertEqual(list(privada.iterdir()), [])
             propio = self.dir / "temporal propio ñ"
             codigo, _ = self.armar(proyecto, self.dir / "capa12b.webm", render_falso(),
-                                   temporal=propio)
+                                   subcuadros=8, temporal=propio)
             self.assertEqual(codigo, 0)
             self.assertTrue(list(propio.rglob("index.html")))
         finally:
@@ -473,7 +524,7 @@ class TestCapaFinal(Base):
                                      graficos=[{"id": "g01", "desde_s": 0.52,
                                                 "duracion_s": 1.01}])
         salida = self.dir / "capa13.webm"
-        codigo, _ = self.armar(proyecto, salida, render_fondo_lleno())
+        codigo, _ = self.armar(proyecto, salida, render_fondo_lleno(), subcuadros=8)
         self.assertEqual(codigo, 0)
         cuadros = decodificar(salida)
         self.assertEqual(cuadros.shape[0], 60)
@@ -491,7 +542,7 @@ class TestCapaFinal(Base):
                                                 "duracion_s": 0.5}])
         m = capa()
         sin_reemplazo = self.dir / "capa14a.webm"
-        codigo, _ = self.armar(proyecto, sin_reemplazo, render_falso())
+        codigo, _ = self.armar(proyecto, sin_reemplazo, render_falso(), subcuadros=8)
         self.assertEqual(codigo, 0)
         base = decodificar(sin_reemplazo)
 
@@ -499,17 +550,344 @@ class TestCapaFinal(Base):
         try:
             m.promediar = contar_promediar(real, cuenta)
             quieta = self.dir / "capa14b.webm"
-            codigo, _ = self.armar(proyecto, quieta, render_falso())
+            codigo, _ = self.armar(proyecto, quieta, render_falso(), subcuadros=8)
             self.assertEqual(codigo, 0)
             self.assertEqual(cuenta[0], 0)
             self.assertTrue(np.array_equal(decodificar(quieta), base))
 
             movida = self.dir / "capa14c.webm"
-            codigo, _ = self.armar(proyecto, movida, render_falso(velocidad=480.0))
+            codigo, _ = self.armar(proyecto, movida, render_falso(velocidad=480.0),
+                                   subcuadros=8)
             self.assertEqual(codigo, 0)
             self.assertGreater(cuenta[0], 0)
         finally:
             m.promediar = real
+
+    # ------------------------------------------------ más subcuadros que el tope (S-089)
+
+    def test_15_subcuadros_16_renderiza_mas_lento(self):
+        """Con `--subcuadros 16` el render se pide a 240 (no a 480) y el proyecto chico sale
+        al doble: la raíz con `(fase + duracion) × 2`, la capa con `data-start` `fase × 2` y
+        su `data-duration` al doble, la composición con todo al doble y el bloque que envuelve
+        su línea de tiempo con `timeScale(0.5)`; el `.json` trae `lento` 2."""
+        proyecto = escribir_proyecto(self.dir / "proyecto dieciseis", duracion_s=4.0,
+                                     graficos=[{"id": "g01", "desde_s": 0.51,
+                                                "duracion_s": 1.0}])
+        registro = []
+        salida = self.dir / "capa15.webm"
+        codigo, _ = self.armar(proyecto, salida, render_falso(registro=registro),
+                               subcuadros=16)
+        self.assertEqual(codigo, 0)
+        self.assertEqual([r["fps"] for r in registro], [240])
+        chico = registro[0]
+        self.assertIn('data-duration="2.020000"', chico["index"])   # (0.01 + 1.0) × 2
+        linea = re.search(r'<div id="g01-capa"[^>]*>', chico["index"]).group(0)
+        self.assertIn('data-start="0.020000"', linea)               # fase × 2
+        self.assertIn('data-duration="2.000000"', linea)
+        comp = chico["composicion"]
+        self.assertIn('data-duration="2.000000"', comp)             # 1.0 × 2
+        self.assertIn("timeScale(0.5)", comp)
+        self.assertIn('T["g01"]', comp)
+        self.assertLess(comp.rfind("timeScale(0.5)"), comp.rfind("</div>"))
+        self.assertEqual(json.loads(chico["motion"])["duration"], 2.02)
+        datos = self.leer_json(salida)
+        self.assertEqual((datos["lento"], datos["subcuadros"], datos["usados"]), (2, 16, 8))
+
+    def test_16_subcuadros_8_igual_que_hoy(self):
+        """Con `--subcuadros 8` (`lento` 1) el proyecto chico queda como hoy: la composición
+        es la del proyecto, byte a byte y sin el bloque; el `.json` trae `lento` 1."""
+        proyecto = escribir_proyecto(self.dir / "proyecto ocho", duracion_s=4.0,
+                                     graficos=[{"id": "g01", "desde_s": 0.51,
+                                                "duracion_s": 1.0}])
+        registro = []
+        salida = self.dir / "capa16.webm"
+        codigo, _ = self.armar(proyecto, salida, render_falso(registro=registro),
+                               subcuadros=8)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(registro[0]["fps"], 240)
+        chico = registro[0]
+        original = (proyecto / "compositions" / "g01.html").read_text(encoding="utf-8")
+        self.assertEqual(chico["composicion"], original)
+        self.assertNotIn("timeScale", chico["composicion"])
+        self.assertIn('data-duration="1.010000"', chico["index"])   # 0.01 + 1.0
+        self.assertEqual(json.loads(chico["motion"])["duration"], 1.01)
+        self.assertEqual(self.leer_json(salida)["lento"], 1)
+
+    def test_17_subcuadros_32_y_12(self):
+        """`--subcuadros 32` → render a 240, `lento` 4, `timeScale(0.25)`; `--subcuadros 12`
+        → render a 180, `lento` 2."""
+        proyecto = escribir_proyecto(self.dir / "proyecto treinta y dos", duracion_s=4.0,
+                                     graficos=[G1])
+        registro = []
+        codigo, _ = self.armar(proyecto, self.dir / "capa17a.webm",
+                               render_falso(registro=registro), subcuadros=32)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(registro[0]["fps"], 240)
+        self.assertIn("timeScale(0.25)", registro[0]["composicion"])
+        self.assertEqual(self.leer_json(self.dir / "capa17a.webm")["lento"], 4)
+
+        registro = []
+        codigo, _ = self.armar(proyecto, self.dir / "capa17b.webm",
+                               render_falso(registro=registro), subcuadros=12)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(registro[0]["fps"], 180)
+        self.assertEqual(self.leer_json(self.dir / "capa17b.webm")["lento"], 2)
+
+    def test_18_subcuadros_que_no_se_puede(self):
+        """`--subcuadros 20` con 30 cuadros por segundo: código 2 con el texto, el render no
+        se llama ni una vez y no queda ni la capa ni su `.parcial`."""
+        proyecto = escribir_proyecto(self.dir / "proyecto veinte", duracion_s=4.0,
+                                     graficos=[G1])
+        registro = []
+        salida = self.dir / "capa18.webm"
+        codigo, dicho = self.armar(proyecto, salida, render_falso(registro=registro),
+                                   subcuadros=20)
+        self.assertEqual(codigo, 2)
+        self.assertIn("--subcuadros 20 no se puede con 30 cuadros por segundo", dicho)
+        self.assertEqual(registro, [])
+        self.assertFalse(salida.exists())
+        self.assertFalse(Path(str(salida) + ".parcial").exists())
+
+    def test_19_promedio_con_16(self):
+        """Con 16 subcuadros y obturador 180 el cuadro final es el promedio de los 8 primeros
+        del grupo (no de los 16, no de 4): `promediar` recibe 8 cuadros, los 8 primeros."""
+        proyecto = escribir_proyecto(self.dir / "proyecto promedio dieciseis", duracion_s=1.0,
+                                     graficos=[{"id": "g01", "desde_s": 0.0,
+                                                "duracion_s": 1.0}])
+        registro, capturados = [], []
+        m = capa()
+        real = m.promediar
+
+        def espiar(cuadros):
+            capturados.append([c.copy() for c in cuadros])
+            return real(cuadros)
+
+        try:
+            m.promediar = espiar
+            codigo, _ = self.armar(proyecto, self.dir / "capa19.webm",
+                                   render_falso(velocidad=240.0, registro=registro),
+                                   subcuadros=16, obturador=180)
+        finally:
+            m.promediar = real
+        self.assertEqual(codigo, 0)
+        self.assertEqual(registro[0]["fps"], 240)
+        self.assertTrue(capturados)
+        primeros = capturados[0]
+        self.assertEqual(len(primeros), 8)
+        bordes = []
+        for cuadro in primeros:
+            fila = cuadro[50, :, 3]
+            bordes.append(int(np.flatnonzero(fila > 100)[0]))
+        self.assertEqual(bordes, list(range(5, 13)))    # la caja avanza 1 px por cuadro
+        self.assertFalse(all(np.array_equal(primeros[0], c) for c in primeros[1:]))
+
+    def test_20_composicion_sin_timelines(self):
+        """Una composición que no registra `window.__timelines` no se puede renderizar más
+        lento: código 2 con el texto con `--subcuadros 16`; con `--subcuadros 8` no da error."""
+        proyecto = escribir_proyecto(self.dir / "proyecto sin timelines", duracion_s=4.0,
+                                     graficos=[G1], con_timeline=False)
+        a, b = self.dir / "capa20a.webm", self.dir / "capa20b.webm"
+        codigo, dicho = self.armar(proyecto, a, render_falso(), subcuadros=16)
+        self.assertEqual(codigo, 2)
+        self.assertIn("no registra su línea de tiempo", dicho)
+        self.assertFalse(a.exists())
+        self.assertFalse(Path(str(a) + ".parcial").exists())
+        codigo, _ = self.armar(proyecto, b, render_falso(), subcuadros=8)
+        self.assertEqual(codigo, 0)
+
+    def test_21_proyecto_del_video_intacto(self):
+        """El proyecto del video no cambia con `--subcuadros 16`: mismo hash del `index.html`
+        y de cada composición antes y después."""
+        proyecto = escribir_proyecto(self.dir / "proyecto intacto", duracion_s=4.0,
+                                     graficos=[G1, G2])
+
+        def hashes():
+            archivos = [proyecto / "index.html"] + sorted(
+                (proyecto / "compositions").glob("*.html"))
+            return {a.name: hashlib.sha256(a.read_bytes()).hexdigest() for a in archivos}
+
+        antes = hashes()
+        codigo, _ = self.armar(proyecto, self.dir / "capa21.webm", render_falso(),
+                               subcuadros=16)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(hashes(), antes)
+
+    def test_22_por_defecto_16(self):
+        """Sin la opción, `--subcuadros` vale 16: el render se pide a 240 y el `.json` trae 16."""
+        proyecto = escribir_proyecto(self.dir / "proyecto por defecto", duracion_s=4.0,
+                                     graficos=[G1])
+        registro = []
+        m = capa()
+        real = m.render_motor
+        salida = self.dir / "capa22.webm"
+        m.render_motor = render_falso(registro=registro)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                codigo = m.main([str(proyecto), str(salida)])
+        finally:
+            m.render_motor = real
+        self.assertEqual(codigo, 0)
+        self.assertEqual(registro[0]["fps"], 240)
+        self.assertEqual(self.leer_json(salida)["subcuadros"], 16)
+
+    def test_23_multiples_data_start_y_duration(self):
+        """Una composición con más de un `data-duration` y con un `data-start` adentro: todos
+        se multiplican por `lento`."""
+        proyecto = escribir_proyecto(self.dir / "proyecto varios datos", duracion_s=4.0,
+                                     graficos=[G1])
+        (proyecto / "compositions" / "g01.html").write_text(
+            '<template id="g01-template">\n'
+            '  <div id="root" data-composition-id="g01" data-width="160" data-height="120"'
+            ' data-duration="1.000">\n'
+            '    <div id="a" data-start="0.100" data-duration="0.200"></div>\n'
+            '    <div id="b" data-start="0.600" data-duration="0.300"></div>\n'
+            '    <script>window.__timelines = window.__timelines || {};'
+            ' window.__timelines["g01"] = gsap.timeline({ paused: true });</script>\n'
+            '  </div>\n</template>\n', encoding="utf-8")
+        registro = []
+        codigo, _ = self.armar(proyecto, self.dir / "capa23.webm",
+                               render_falso(registro=registro), subcuadros=16)
+        self.assertEqual(codigo, 0)
+        comp = registro[0]["composicion"]
+        self.assertIn('data-duration="2.000000"', comp)
+        self.assertIn('data-start="0.200000"', comp)
+        self.assertIn('data-duration="0.400000"', comp)
+        self.assertIn('data-start="1.200000"', comp)
+        self.assertIn('data-duration="0.600000"', comp)
+        self.assertNotIn('data-duration="1.000"', comp)
+        self.assertIn("timeScale(0.5)", comp)
+
+
+    # ------------------------------------------------- MOV por tubería (S-091)
+
+    def test_25_orden_motor(self):
+        """`orden_motor` devuelve, en una lista de cadenas (sin intérprete de comandos), el
+        render del motor en MOV con un solo proceso, la frecuencia pedida y las rutas."""
+        m = capa()
+        orden = m.orden_motor("proyecto ñ", 240, "capa final ñ.mov")
+        self.assertIsInstance(orden, list)
+        self.assertTrue(all(isinstance(p, str) for p in orden), orden)
+        self.assertEqual(orden[0], "node")
+        self.assertIn(str(m.MOTOR), orden)
+        self.assertEqual(orden[2], "render")
+        self.assertEqual(orden[orden.index("--format") + 1], "mov")
+        self.assertEqual(orden[orden.index("--workers") + 1], "1")
+        self.assertEqual(orden[orden.index("--fps") + 1], "240")
+        self.assertEqual(orden[orden.index("--output") + 1], "capa final ñ.mov")
+        self.assertIn("proyecto ñ", orden)
+
+    def test_26_salida_mov(self):
+        """El render se llama con una salida que termina en `.mov` (y no en `.webm`)."""
+        proyecto = escribir_proyecto(self.dir / "proyecto mov", duracion_s=4.0,
+                                     graficos=[G1])
+        registro = []
+        codigo, _ = self.armar(proyecto, self.dir / "capa26.webm",
+                               render_falso(registro=registro), subcuadros=8)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(len(registro), 1)
+        self.assertTrue(registro[0]["salida"].endswith(".mov"), registro[0]["salida"])
+        self.assertFalse(registro[0]["salida"].endswith(".webm"))
+
+    def test_27_transparencia_mov(self):
+        """Con un MOV ProRes 4444 de entrada (una pieza opaca sobre fondo transparente), en
+        la capa el alfa es 0 fuera de la pieza y 255 adentro."""
+        proyecto = escribir_proyecto(self.dir / "proyecto alfa mov", duracion_s=4.0,
+                                     graficos=[G1])
+        salida = self.dir / "capa27.webm"
+        registro = []
+        codigo, _ = self.armar(proyecto, salida, render_falso(registro=registro),
+                               subcuadros=8)
+        self.assertEqual(codigo, 0)
+        self.assertTrue(registro[0]["salida"].endswith(".mov"), registro[0]["salida"])
+        cuadros = decodificar(salida)
+        alfa = cuadros[..., 3]
+        for i in (0, 10, 50, 119):                        # fuera del gráfico (15 .. 44)
+            self.assertLessEqual(int(alfa[i].max()), 8, f"cuadro {i} no es transparente")
+        for i in (16, 30, 44):                            # dentro: la pieza, opaca
+            self.assertGreaterEqual(int(alfa[i, 50:70, 5:25].min()), 250,
+                                    f"cuadro {i} sin la pieza")
+            self.assertLessEqual(int(alfa[i, 0:40, 0:40].max()), 8,
+                                 f"cuadro {i} con alfa fuera de la pieza")
+
+    def test_28_color(self):
+        """Dos piezas de color (`#FFD731` y `#FB4903`) en el MOV de mentira salen en la capa
+        con 4 niveles de diferencia o menos por canal."""
+        proyecto = escribir_proyecto(self.dir / "proyecto color mov", duracion_s=4.0,
+                                     graficos=[G1])
+        salida = self.dir / "capa28.webm"
+        registro = []
+        codigo, _ = self.armar(proyecto, salida,
+                               render_falso(colores=[(255, 215, 49), (251, 73, 3)],
+                                            registro=registro), subcuadros=8)
+        self.assertEqual(codigo, 0)
+        self.assertTrue(registro[0]["salida"].endswith(".mov"), registro[0]["salida"])
+        cuadro = decodificar(salida)[20]
+        for x, esperado in ((15, (255, 215, 49)), (100, (251, 73, 3))):
+            dicho = cuadro[60, x, :3].astype(int)
+            self.assertLessEqual(int(np.abs(dicho - np.array(esperado)).max()), 4,
+                                 f"x={x}: {dicho} contra {esperado}")
+            self.assertGreaterEqual(int(cuadro[60, x, 3]), 250, f"x={x} sin alfa")
+
+    def test_29_lectura_webm_y_mov(self):
+        """Leer los cuadros del render: un `.mov` (ProRes 4444) se lee sin forzar decodificador
+        y un `.webm` (VP9) se sigue leyendo con su alfa forzando `libvpx-vp9`."""
+        m = capa()
+        cuadros = []
+        for _ in range(6):
+            c = np.zeros((ALTO, ANCHO, 4), np.uint8)
+            c[50:70, 5:25] = [255, 215, 49, 255]
+            cuadros.append(c)
+        webm = self.dir / "lectura29.webm"
+        mov = self.dir / "lectura29.mov"
+        codificar(cuadros, 30, webm)                      # VP9 con alfa
+        codificar_mov(cuadros, 30, mov)                   # ProRes 4444 con alfa
+        for ruta in (webm, mov):
+            grupos = list(m._grupos(ruta, ANCHO, ALTO, 4))
+            self.assertEqual([len(g) for g in grupos], [4, 2], ruta.name)
+            for grupo in grupos:
+                for c in grupo:
+                    self.assertEqual(c.shape, (ALTO, ANCHO, 4))
+                    self.assertLessEqual(int(c[0:20, 0:20, 3].max()), 8, ruta.name)
+                    self.assertGreaterEqual(int(c[50:70, 5:25, 3].min()), 250)
+                    self.assertLessEqual(
+                        int(np.abs(c[60, 15, :3].astype(int)
+                                   - np.array([255, 215, 49])).max()), 4, ruta.name)
+
+    def test_30_borrado_del_intermedio(self):
+        """Sin `--temporal`, el archivo de cada gráfico se borra apenas quedó en la capa: el
+        segundo render ya no lo encuentra y al terminar no queda ninguno. Con `--temporal`
+        quedan todos."""
+        proyecto = escribir_proyecto(self.dir / "proyecto borrado", duracion_s=4.0,
+                                     graficos=[G1, G2])
+        falso = render_falso()
+        vistos = []
+
+        def render(proyecto_chico, fps, salida):
+            codigo = falso(proyecto_chico, fps, salida)     # escribe su propio `.mov`
+            carpeta = Path(salida).parent
+            vistos.append({"carpeta": carpeta,
+                           "archivos": sorted(p.name for p in carpeta.iterdir())})
+            return codigo
+
+        codigo, _ = self.armar(proyecto, self.dir / "capa30a.webm", render, subcuadros=8)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(len(vistos), 2)
+        self.assertEqual(vistos[0]["carpeta"], vistos[1]["carpeta"])
+        self.assertIn("g01.mov", vistos[0]["archivos"])
+        self.assertNotIn("g01.mov", vistos[1]["archivos"])     # el del primero, ya borrado
+        base = vistos[0]["carpeta"]
+        self.assertFalse((base / "g01.mov").exists())
+        self.assertFalse((base / "g02.mov").exists())
+
+        temporal = self.dir / "temporal borrado ñ"
+        vistos.clear()
+        codigo, _ = self.armar(proyecto, self.dir / "capa30b.webm", render, subcuadros=8,
+                               temporal=temporal)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(len(vistos), 2)
+        self.assertIn("g01.mov", vistos[1]["archivos"])        # con `--temporal`, queda
+        self.assertTrue((temporal / "g01.mov").is_file())
+        self.assertTrue((temporal / "g02.mov").is_file())
 
 
 if __name__ == "__main__":

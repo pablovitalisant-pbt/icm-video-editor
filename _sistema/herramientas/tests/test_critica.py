@@ -76,6 +76,12 @@ def hallazgo(grafico="g03", golpe=2, tipo="fundido", grave=True,
             "mensaje": mensaje}
 
 
+def graficos_con_tiras(*pares):
+    """Los gráficos de `metricas.json` para la falla 17: [(id, [tira de cada golpe]), ...]."""
+    return [{"id": gid, "golpes": [{"n": i, "tira": t} for i, t in enumerate(tiras, 1)]}
+            for gid, tiras in pares]
+
+
 def _huella(carpeta):
     """(ruta, tamaño, sha1) de cada archivo, para comprobar que nada se escribió."""
     datos = []
@@ -92,18 +98,25 @@ class Base(unittest.TestCase):
         self.dir = Path(tempfile.mkdtemp(prefix="critica ~ ñ "))
 
     def caso(self, vueltas, lectores=None, hallazgos=None, carpeta=None,
-             nombre="critica.json"):
+             nombre="critica.json", reglas=None, graficos=None):
         """Escribe cada `revisado` con su metricas.json y su lector.json, los archivos que
-        nombran los `anteriores`, y el critica.json. `lectores`: {revisado: contenido}."""
+        nombran los `anteriores`, y el critica.json. `lectores`: {revisado: contenido}.
+        `reglas`: lo que trae metricas.json (un valor, o {revisado: valor}; sin él la
+        vuelta no es nueva). `graficos`: {revisado: [...]} con los golpes y sus tiras."""
         carpeta = Path(carpeta) if carpeta is not None else self.dir
         carpeta.mkdir(parents=True, exist_ok=True)
         lectores = lectores or {}
         for v in vueltas:
             rev = v["revisado"]
             (carpeta / rev).mkdir(parents=True, exist_ok=True)
+            datos = {"hallazgos": (hallazgos or {}).get(rev, [])}
+            valor = reglas.get(rev) if isinstance(reglas, dict) else reglas
+            if valor is not None:
+                datos["reglas"] = valor
+            if graficos and rev in graficos:
+                datos["graficos"] = graficos[rev]
             (carpeta / rev / "metricas.json").write_text(
-                json.dumps({"hallazgos": (hallazgos or {}).get(rev, [])},
-                           ensure_ascii=False), encoding="utf-8")
+                json.dumps(datos, ensure_ascii=False), encoding="utf-8")
             if rev in lectores:
                 (carpeta / rev / "lector.json").write_text(
                     json.dumps(lectores[rev], ensure_ascii=False), encoding="utf-8")
@@ -410,6 +423,158 @@ class TestCritica(Base):
         self.assertEqual(r.returncode, 0, out)
         self.assertIn("TOPE", out)
         self.assertIn("ritmo", out)
+
+
+# --- S-088: en una vuelta nueva (metricas.json con `reglas`), la nota bajo 8 se apoya,
+# el `donde` de una falla vista nombra un archivo de la vuelta y la falla 17 muestra los
+# dos gráficos. En una vuelta sin `reglas` no se comprueba nada de esto.
+
+
+class TestReglasNuevas(Base):
+
+    def test_38_nota_bajo_8_sin_apoyo(self):
+        """38. Vuelta nueva, `idea` 7 sin ninguna falla de `idea` vista: error de B1."""
+        lec = lector("r1", notas_=notas(idea=7), problemas=[problema(criterio="idea")])
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=2)
+        self.falla_forma(ruta, "criterio idea: la nota 7 es menor que 8 y no hay ninguna "
+                               "falla vista de ese criterio (fallas 7, 8)")
+
+    def test_39_nota_bajo_8_con_la_falla_vista(self):
+        """39. La falla 7 vista con un donde que nombra un archivo que existe: sin error."""
+        self.toque("r1/g01-g1.jpg")
+        f = fallas({7: "r1/g01-g1.jpg: el rótulo no dice la idea del momento"})
+        lec = lector("r1", fallas_=f, notas_=notas(idea=7),
+                     problemas=[problema(criterio="idea")])
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=2)
+        r, out = self.corre(ruta)
+        self.assertNotEqual(r.returncode, 2, out)
+        self.assertIn("idea 7", out)
+
+    def test_40_nota_bajo_8_con_un_hallazgo(self):
+        """40. `ritmo` 7 con un hallazgo `quieto` (que topa `ritmo`): sin error de B1."""
+        lec = lector("r1", notas_=notas(ritmo=7), problemas=[problema(criterio="ritmo")])
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=2,
+                         hallazgos={"r1": [hallazgo(tipo="quieto", grave=False)]})
+        r, out = self.corre(ruta)
+        self.assertNotEqual(r.returncode, 2, out)
+
+    def test_41_nota_bajo_8_con_un_problema_que_sigue(self):
+        """41. `sincronia` 7 y un problema de la vuelta anterior que sigue: sin error."""
+        v1, v2 = vuelta(1, "r1"), vuelta(2, "r2", arreglos=[arreglo(1)])
+        lec1 = lector("r1", notas_=notas(), problemas=[problema(criterio="sincronia")])
+        lec2 = lector("r2", notas_=notas(sincronia=7),
+                      problemas=[problema(criterio="sincronia")],
+                      anteriores=[anterior(1, sigue=True, donde="r2/g01-g2.jpg")])
+        ruta = self.caso([v1, v2], {"r1": lec1, "r2": lec2}, reglas={"r2": 2})
+        r, out = self.corre(ruta)
+        self.assertNotEqual(r.returncode, 2, out)
+
+    def test_42_vuelta_sin_reglas_no_comprueba(self):
+        """42. La misma entrada del 38 en una vuelta que no es nueva (`reglas` ausente o
+        como texto): sin error, como hoy."""
+        for valor in (None, "2"):
+            with self.subTest(reglas=valor):
+                lec = lector("r1", notas_=notas(idea=7),
+                             problemas=[problema(criterio="idea")])
+                ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=valor)
+                r, out = self.corre(ruta)
+                self.assertNotEqual(r.returncode, 2, out)
+
+    def test_43_falla_vista_sin_archivo(self):
+        """43. Falla 6 vista con un donde que no nombra ningún archivo que exista: error."""
+        f = fallas({6: "no se ve ningún texto pegado al borde de su bloque"})
+        lec = lector("r1", fallas_=f, problemas=[problema(criterio="terminacion")])
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=2)
+        self.falla_forma(ruta, "la falla 6: el donde no nombra ningún archivo de esta "
+                               "vuelta que exista")
+
+    def test_44_falla_vista_con_archivo(self):
+        """44. Falla 18 vista con un donde que nombra un archivo que existe: sin error;
+        también sin la carpeta, y con la ruta escrita con `\\`."""
+        for donde in ("r1/telefono.jpg: el rótulo de g03 no se lee",
+                      "telefono.jpg: el rótulo de g03 no se lee",
+                      "r1\\telefono.jpg: el rótulo de g03 no se lee"):
+            with self.subTest(donde=donde):
+                self.toque("r1/telefono.jpg")
+                lec = lector("r1", fallas_=fallas({18: donde}),
+                             problemas=[problema(criterio="legibilidad")])
+                ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=2)
+                r, out = self.corre(ruta)
+                self.assertNotEqual(r.returncode, 2, out)
+
+    def test_45_falla_17_dos_graficos(self):
+        """45. La falla 17 vista tiene que nombrar la tira de un golpe de cada uno de los
+        dos gráficos que repiten; una sola tira o dos del mismo gráfico son error."""
+        gs = graficos_con_tiras(("g01", ["g01-g1.jpg", "g01-g2.jpg"]),
+                                ("g05", ["g05-g1.jpg"]))
+        malos = (("solo el teléfono", "r1/telefono.jpg", ["r1/telefono.jpg"]),
+                 ("una sola tira", "r1/g01-g1.jpg", ["r1/g01-g1.jpg"]),
+                 ("dos del mismo gráfico", "r1/g01-g1.jpg y r1/g01-g2.jpg",
+                  ["r1/g01-g1.jpg", "r1/g01-g2.jpg"]))
+        for nombre, donde, archivos in malos:
+            with self.subTest(caso=nombre):
+                self.toque(*archivos)
+                lec = lector("r1", fallas_=fallas({17: donde}),
+                             problemas=[problema(criterio="ritmo")])
+                ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=2,
+                                 graficos={"r1": gs})
+                self.falla_forma(ruta, "la falla 17: el donde tiene que nombrar la tira "
+                                       "de un golpe de cada uno de los dos gráficos que "
+                                       "repiten")
+        with self.subTest(caso="dos gráficos distintos"):
+            self.toque("r1/g01-g1.jpg", "r1/g05-g1.jpg")
+            lec = lector("r1", fallas_=fallas(
+                {17: "r1/g01-g1.jpg y r1/g05-g1.jpg: los dos arman la misma tarjeta"}),
+                problemas=[problema(criterio="ritmo")])
+            ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=2, graficos={"r1": gs})
+            r, out = self.corre(ruta)
+            self.assertNotEqual(r.returncode, 2, out)
+
+    def test_46_falla_no_vista_texto_libre(self):
+        """46. Una falla que no se ve con un donde de texto libre: sin error."""
+        f = fallas()
+        f["9"] = {"se_ve": False, "donde": "no se vio: los gráficos no se pisan la zona"}
+        ruta = self.caso([vuelta(1, "r1")], {"r1": lector("r1", fallas_=f)}, reglas=2)
+        r, out = self.corre(ruta)
+        self.assertNotEqual(r.returncode, 2, out)
+
+    def test_47_la_regla_es_por_vuelta(self):
+        """47. La vuelta que no es nueva no se comprueba; la nueva sí, y el error la nombra."""
+        def par(nueva, con_falla):
+            v1, v2 = vuelta(1, "r1"), vuelta(2, "r2", arreglos=[arreglo(1)])
+            lec1 = lector("r1", notas_=notas(idea=7), problemas=[problema(criterio="idea")])
+            f2 = fallas({7: "r2/g01-g1.jpg: no dice la idea del momento"}) if con_falla \
+                else fallas()
+            lec2 = lector("r2", fallas_=f2, notas_=notas(idea=7),
+                          problemas=[problema(criterio="idea")],
+                          anteriores=[anterior(1, sigue=False)])
+            if con_falla:
+                self.toque("r2/g01-g1.jpg")
+            return self.caso([v1, v2], {"r1": lec1, "r2": lec2},
+                             reglas={"r2": 2} if nueva else None)
+        with self.subTest(caso="la 1 no es nueva, la 2 cumple"):
+            r, out = self.corre(par(nueva=True, con_falla=True))
+            self.assertNotEqual(r.returncode, 2, out)
+        with self.subTest(caso="la 2 nueva y sin apoyo"):
+            r, out = self.corre(par(nueva=True, con_falla=False))
+            self.assertEqual(r.returncode, 2, out)
+            self.assertIn("vuelta 2", out)
+            self.assertNotIn("vuelta 1", out)
+
+    def test_48_vuelta_nueva_sin_graficos(self):
+        """48. metricas.json de una vuelta nueva sin `graficos` (y con golpes sin `tira`)
+        y la falla 17 vista: no rompe, da el error de B3."""
+        casos = (("sin la clave", None),
+                 ("golpes sin tira", {"r1": [{"id": "g01", "golpes": [{"n": 1}]}]}))
+        for nombre, gs in casos:
+            with self.subTest(caso=nombre):
+                self.toque("r1/telefono.jpg")
+                lec = lector("r1", fallas_=fallas(
+                    {17: "r1/telefono.jpg: los dos arman la misma tarjeta"}),
+                    problemas=[problema(criterio="ritmo")])
+                ruta = self.caso([vuelta(1, "r1")], {"r1": lec}, reglas=2, graficos=gs)
+                out = self.falla_forma(ruta, "la falla 17")
+                self.assertNotIn("Traceback", out)
 
 
 if __name__ == "__main__":
