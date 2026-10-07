@@ -2,15 +2,16 @@
 
 Corre, siempre en el mismo orden y parando en el primero que falla, lo que hoy se corre a
 mano cada vez que se toca un gráfico: `lint`, `check` (con su salida a `check.json`),
-`revisar_kit`, el render de la capa, `qa_graficos`, el candidato y, con `--medir <N>`, la
-medición de la vuelta N.
+`revisar_kit`, `franjas` (el control de bloques, S-093), el render de la capa,
+`qa_graficos`, el candidato y, con `--medir <N>`, la medición de la vuelta N.
 
 Uso: python vuelta_graficos.py <carpeta del video> [--medir <N>]
 
 `<carpeta del video>` es `videos/<id>`: usa su `graficos/` (el proyecto HyperFrames, con
-`paquetes.json`), su `render/persona.mp4`, y deja `graficos/capa.webm` (paso 4),
-`graficos/check.json`, `graficos/kit.json`, `graficos/qa-graficos.json` y
-`render/candidato.mp4` (paso 6). La medición escribe en `graficos/critica/r<N>`.
+`paquetes.json`), su `render/persona.mp4`, y deja `graficos/franjas.json` (paso 4),
+`graficos/capa.webm` (paso 5), `graficos/check.json`, `graficos/kit.json`,
+`graficos/qa-graficos.json` y `render/candidato.mp4` (paso 7). La medición escribe en
+`graficos/critica/r<N>`.
 
 No decide nada: no corrige, no reintenta, no salta pasos. Imprime una línea por paso, con
 sus segundos, y las líneas de la herramienta que falló (hasta 40). Sale 0 (vuelta lista),
@@ -31,7 +32,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 HERRAMIENTAS = RAIZ / "_sistema/herramientas"
 PYTHON = str(HERRAMIENTAS / ".venv/Scripts/python.exe")
 NODE = "node"
-NOMBRES = ["lint", "check", "revisar_kit", "capa", "qa_graficos", "candidato"]
+NOMBRES = ["lint", "check", "revisar_kit", "franjas", "capa", "qa_graficos", "candidato"]
 MARCA_ERROR = "✗"                       # lo que el motor le pone delante a cada error
 MAXIMO = 40                             # líneas de la herramienta que falló
 
@@ -108,6 +109,9 @@ def _comando(nombre, ctx):
     if nombre == "revisar_kit":
         return [PYTHON, str(HERRAMIENTAS / "revisar_kit.py"), str(g), "--check", str(check),
                 "--salida", str(g / "kit.json")]
+    if nombre == "franjas":
+        return [PYTHON, str(HERRAMIENTAS / "franjas.py"), str(g),
+                "--salida", str(g / "franjas.json")]
     if nombre == "capa":
         return [NODE, str(MOTOR), "render", str(g), "--format", "webm",
                 "--fps", str(ctx["fps"]), "--output", str(capa)]
@@ -123,7 +127,7 @@ def _comando(nombre, ctx):
                 "bt709", "-c:a", "copy", "-movflags", "+faststart", str(candidato)]
     return [PYTHON, str(HERRAMIENTAS / "movimiento.py"), str(capa),
             str(g / "critica" / f'r{ctx["medir"]}'), "--paquetes", str(ctx["paquetes"]),
-            "--telefono", str(candidato)]
+            "--telefono", str(candidato), "--franjas", str(g / "franjas.json")]
 
 
 def _resultado(nombre, codigo, salida, check):
@@ -138,7 +142,7 @@ def _resultado(nombre, codigo, salida, check):
         if not (_json(check.read_text(encoding="utf-8")) or {}).get("ok"):
             return False, f'check.json no trae "ok": true: {check}'
         return True, None
-    if nombre == "qa_graficos":
+    if nombre in ("franjas", "qa_graficos"):
         return codigo == 0 and _termina_en_ok(salida), None
     if nombre == "medir":
         return codigo in (0, 1), None       # el 1 son los hallazgos a corregir

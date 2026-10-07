@@ -1,0 +1,105 @@
+{
+  "duration": 55.572,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#g01-g1",
+      "bySec": 0.25
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g01-g2",
+      "bySec": 3.353
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g01-g3",
+      "bySec": 5.724
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g02-g1",
+      "bySec": 8.46
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g02-g2",
+      "bySec": 9.781
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g02-g3",
+      "bySec": 14.613
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g03-g1",
+      "bySec": 16.541
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g03-g2",
+      "bySec": 19.424
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g04-g1",
+      "bySec": 23.76
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g1",
+      "bySec": 26.131
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g2",
+      "bySec": 32.612
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g05-g3",
+      "bySec": 34.701
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g06-g1",
+      "bySec": 36.41
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g06-g2",
+      "bySec": 38.171
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g06-g3",
+      "bySec": 39.164
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g07-g1",
+      "bySec": 44.772
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g07-g2",
+      "bySec": 48.455
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g07-g3",
+      "bySec": 50.152
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g08-g1",
+      "bySec": 52.309
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#g08-g2",
+      "bySec": 53.991
+    }
+  ]
+}

@@ -1,0 +1,1471 @@
+{
+  "check_at": "0.45,3.55,5.92,7.37,8.66,9.98,14.81,15.84,16.74,19.62,22.92,23.96,25.43,26.33,32.81,34.90,35.71,36.61,38.37,39.36,44.07,44.97,48.66,50.35,51.15,52.51,54.19,55.12",
+  "video": "pbravo-ortodoncia-reel",
+  "formato": "reel",
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "duracion_s": 55.572,
+  "zona_segura": {
+    "x0": 65,
+    "x1": 1015,
+    "y0": 270,
+    "y1": 1250
+  },
+  "estilo_graficos": "estilos\\graficos\\glass-morphism\\kit",
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 1,
+      "funcion": "HOOK",
+      "texto_hablado": "Pao fue una de mis pacientes estrella porque no tiró un solo bracket durante todo el tratamiento.",
+      "idea": "Paola fue una paciente estrella porque no se le cayó ni un bracket en todo el tratamiento",
+      "forma": "cantidad",
+      "contenido": [
+        "la ficha de la paciente con su nombre",
+        "la estrella de paciente estrella al lado del nombre",
+        "un cero grande junto al pictograma del bracket: cero brackets caídos"
+      ],
+      "zona": "banda",
+      "desde_s": 0.0,
+      "hasta_s": 7.82,
+      "duracion_s": 7.82,
+      "archivo": "compositions/g01.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "Pao",
+          "que": "aparece la ficha de la paciente con su nombre completo",
+          "texto": "PAOLA",
+          "pictogramas": [
+            "user"
+          ],
+          "selector": "#g01-g1"
+        },
+        {
+          "n": 2,
+          "t": 3.103,
+          "palabra": "estrella",
+          "que": "al lado del nombre se prende la estrella",
+          "texto": "PACIENTE ESTRELLA",
+          "pictogramas": [
+            "star"
+          ],
+          "selector": "#g01-g2"
+        },
+        {
+          "n": 3,
+          "t": 5.474,
+          "palabra": "bracket",
+          "que": "debajo entra el cero grande junto al pictograma del bracket",
+          "texto": "0 BRACKETS CAÍDOS",
+          "pictogramas": [
+            "tooth"
+          ],
+          "selector": "#g01-g3"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Pao",
+          "t": 0.091,
+          "fin": 0.291
+        },
+        {
+          "texto": "fue",
+          "t": 0.481,
+          "fin": 0.762
+        },
+        {
+          "texto": "una",
+          "t": 1.062,
+          "fin": 1.202
+        },
+        {
+          "texto": "de",
+          "t": 1.262,
+          "fin": 1.342
+        },
+        {
+          "texto": "mis",
+          "t": 1.402,
+          "fin": 1.522
+        },
+        {
+          "texto": "pacientes",
+          "t": 1.582,
+          "fin": 2.162
+        },
+        {
+          "texto": "estrella",
+          "t": 3.203,
+          "fin": 3.743
+        },
+        {
+          "texto": "porque",
+          "t": 3.933,
+          "fin": 4.213
+        },
+        {
+          "texto": "no",
+          "t": 4.294,
+          "fin": 4.394
+        },
+        {
+          "texto": "tiró",
+          "t": 4.514,
+          "fin": 4.774
+        },
+        {
+          "texto": "un",
+          "t": 5.034,
+          "fin": 5.154
+        },
+        {
+          "texto": "solo",
+          "t": 5.274,
+          "fin": 5.494
+        },
+        {
+          "texto": "bracket",
+          "t": 5.574,
+          "fin": 5.954
+        },
+        {
+          "texto": "durante",
+          "t": 6.275,
+          "fin": 6.575
+        },
+        {
+          "texto": "todo",
+          "t": 6.675,
+          "fin": 6.815
+        },
+        {
+          "texto": "el",
+          "t": 6.855,
+          "fin": 6.915
+        },
+        {
+          "texto": "tratamiento.",
+          "t": 6.975,
+          "fin": 7.535
+        },
+        {
+          "texto": "Soy",
+          "t": 7.55,
+          "fin": 7.67
+        },
+        {
+          "texto": "el",
+          "t": 7.73,
+          "fin": 7.77
+        },
+        {
+          "texto": "doctor",
+          "t": 7.79,
+          "fin": 8.07
+        }
+      ],
+      "cara": {
+        "x0": 212,
+        "y0": 1542,
+        "x1": 845,
+        "y1": 1780
+      },
+      "rasgos": {
+        "x0": 247,
+        "y0": 1590,
+        "x1": 823,
+        "y1": 1744
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 1550,
+          "alto": 1280
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g02",
+      "momento": 2,
+      "funcion": "CONTEXTO",
+      "texto_hablado": "Soy el doctor Jesús Montañez, especialista en ortodoncia y de la clínica New Look Dental, tu dentista en Cancún. El día de hoy me encuentro con la paciente Paola Reyes.",
+      "idea": "quién es el doctor y quién es la paciente",
+      "forma": "jerarquia",
+      "contenido": [
+        "la ficha del doctor con el pictograma del estetoscopio",
+        "su especialidad debajo del nombre",
+        "la ficha de la paciente, que reemplaza la del doctor"
+      ],
+      "zona": "banda",
+      "desde_s": 7.82,
+      "hasta_s": 16.29,
+      "duracion_s": 8.47,
+      "archivo": "compositions/g02.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.39,
+          "palabra": "Montañez",
+          "que": "entra la ficha del doctor con el estetoscopio, cuando dice su nombre",
+          "texto": "DR. MONTAÑEZ",
+          "pictogramas": [
+            "stethoscope"
+          ],
+          "selector": "#g02-g1"
+        },
+        {
+          "n": 2,
+          "t": 1.711,
+          "palabra": "ortodoxo",
+          "que": "debajo del nombre se agrega su especialidad, cuando la nombra",
+          "texto": "ORTODONCIA",
+          "pictogramas": [],
+          "selector": "#g02-g2"
+        },
+        {
+          "n": 3,
+          "t": 6.543,
+          "palabra": "Paola",
+          "que": "la ficha del doctor se cambia por la de la paciente",
+          "texto": "PAOLA REYES, PACIENTE",
+          "pictogramas": [
+            "user"
+          ],
+          "selector": "#g02-g3"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Jesus",
+          "t": 0.27,
+          "fin": 0.47
+        },
+        {
+          "texto": "Montañez,",
+          "t": 0.49,
+          "fin": 1.05
+        },
+        {
+          "texto": "especialista",
+          "t": 1.09,
+          "fin": 1.651
+        },
+        {
+          "texto": "en",
+          "t": 1.691,
+          "fin": 1.731
+        },
+        {
+          "texto": "ortodoxo",
+          "t": 1.811,
+          "fin": 2.071
+        },
+        {
+          "texto": "y",
+          "t": 2.091,
+          "fin": 2.131
+        },
+        {
+          "texto": "de",
+          "t": 2.151,
+          "fin": 2.211
+        },
+        {
+          "texto": "la",
+          "t": 2.251,
+          "fin": 2.351
+        },
+        {
+          "texto": "tope",
+          "t": 2.471,
+          "fin": 2.731
+        },
+        {
+          "texto": "de",
+          "t": 2.771,
+          "fin": 2.891
+        },
+        {
+          "texto": "Anilutienta,",
+          "t": 2.931,
+          "fin": 3.552
+        },
+        {
+          "texto": "lo",
+          "t": 3.632,
+          "fin": 3.752
+        },
+        {
+          "texto": "dististe",
+          "t": 3.772,
+          "fin": 4.172
+        },
+        {
+          "texto": "en",
+          "t": 4.192,
+          "fin": 4.252
+        },
+        {
+          "texto": "Cancún.",
+          "t": 4.272,
+          "fin": 4.752
+        },
+        {
+          "texto": "El",
+          "t": 4.942,
+          "fin": 5.002
+        },
+        {
+          "texto": "día",
+          "t": 5.022,
+          "fin": 5.122
+        },
+        {
+          "texto": "de",
+          "t": 5.162,
+          "fin": 5.222
+        },
+        {
+          "texto": "hoy",
+          "t": 5.263,
+          "fin": 5.383
+        },
+        {
+          "texto": "me",
+          "t": 5.403,
+          "fin": 5.443
+        },
+        {
+          "texto": "encuentro",
+          "t": 5.483,
+          "fin": 5.843
+        },
+        {
+          "texto": "con",
+          "t": 5.903,
+          "fin": 6.003
+        },
+        {
+          "texto": "la",
+          "t": 6.023,
+          "fin": 6.083
+        },
+        {
+          "texto": "paciente",
+          "t": 6.203,
+          "fin": 6.623
+        },
+        {
+          "texto": "Paola",
+          "t": 6.643,
+          "fin": 7.203
+        },
+        {
+          "texto": "Reyes.",
+          "t": 7.284,
+          "fin": 7.564
+        },
+        {
+          "texto": "Pues",
+          "t": 7.59,
+          "fin": 7.751
+        },
+        {
+          "texto": "el",
+          "t": 7.811,
+          "fin": 7.911
+        },
+        {
+          "texto": "principio",
+          "t": 7.951,
+          "fin": 8.391
+        },
+        {
+          "texto": "fue",
+          "t": 8.451,
+          "fin": 8.551
+        }
+      ],
+      "cara": {
+        "x0": 230,
+        "y0": 1548,
+        "x1": 841,
+        "y1": 1767
+      },
+      "rasgos": {
+        "x0": 252,
+        "y0": 1600,
+        "x1": 828,
+        "y1": 1733
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 1560,
+          "alto": 1290
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g03",
+      "momento": 3,
+      "funcion": "PUNTO",
+      "texto_hablado": "Pues el principio fue doloroso porque nunca había tenido brackets, pero ya después lo fui acomodando el tratamiento.",
+      "idea": "el principio del tratamiento duele y después se acomoda",
+      "forma": "transformacion",
+      "contenido": [
+        "una placa con el diente y la marca de la molestia, con el estado del principio",
+        "la misma placa con el diente y el visto bueno, con el estado de después"
+      ],
+      "zona": "banda",
+      "desde_s": 16.29,
+      "hasta_s": 23.37,
+      "duracion_s": 7.08,
+      "archivo": "compositions/g03.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.001,
+          "palabra": "doloroso",
+          "que": "entra la placa del principio con la marca de la molestia",
+          "texto": "AL PRINCIPIO DUELE",
+          "pictogramas": [
+            "warning-circle"
+          ],
+          "selector": "#g03-g1"
+        },
+        {
+          "n": 2,
+          "t": 2.884,
+          "palabra": "después",
+          "que": "la placa gira al estado de después y se cierra con el check",
+          "texto": "DESPUÉS SE ACOMODA",
+          "pictogramas": [
+            "check-circle"
+          ],
+          "selector": "#g03-g2"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "doloroso",
+          "t": 0.101,
+          "fin": 0.722
+        },
+        {
+          "texto": "porque",
+          "t": 0.802,
+          "fin": 1.022
+        },
+        {
+          "texto": "nunca",
+          "t": 1.082,
+          "fin": 1.283
+        },
+        {
+          "texto": "había",
+          "t": 1.303,
+          "fin": 1.483
+        },
+        {
+          "texto": "tenido",
+          "t": 1.543,
+          "fin": 1.883
+        },
+        {
+          "texto": "brackets,",
+          "t": 1.903,
+          "fin": 2.444
+        },
+        {
+          "texto": "pero",
+          "t": 2.624,
+          "fin": 2.824
+        },
+        {
+          "texto": "ya",
+          "t": 2.864,
+          "fin": 2.964
+        },
+        {
+          "texto": "después",
+          "t": 2.984,
+          "fin": 3.605
+        },
+        {
+          "texto": "lo",
+          "t": 3.645,
+          "fin": 3.745
+        },
+        {
+          "texto": "fui",
+          "t": 3.765,
+          "fin": 4.026
+        },
+        {
+          "texto": "acomplando",
+          "t": 4.226,
+          "fin": 4.786
+        },
+        {
+          "texto": "el",
+          "t": 4.806,
+          "fin": 4.846
+        },
+        {
+          "texto": "tratamiento.",
+          "t": 4.866,
+          "fin": 5.487
+        },
+        {
+          "texto": "¿Cuéntale",
+          "t": 5.507,
+          "fin": 5.71
+        },
+        {
+          "texto": "te",
+          "t": 6.64,
+          "fin": 6.76
+        },
+        {
+          "texto": "sentiste",
+          "t": 6.78,
+          "fin": 7.24
+        }
+      ],
+      "cara": {
+        "x0": 212,
+        "y0": 1539,
+        "x1": 917,
+        "y1": 1834
+      },
+      "rasgos": {
+        "x0": 229,
+        "y0": 1591,
+        "x1": 892,
+        "y1": 1785
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 1551,
+          "alto": 1281
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g04",
+      "momento": 4,
+      "funcion": "PAYOFF",
+      "texto_hablado": "¿Cómo te sentiste durante el retiro?",
+      "idea": "el retiro es el día que le sacaron los brackets",
+      "forma": "definicion",
+      "contenido": [
+        "una placa con el texto del día del retiro",
+        "la línea escrita a mano que une el diente con el calendario marcado"
+      ],
+      "zona": "banda",
+      "desde_s": 23.37,
+      "hasta_s": 25.88,
+      "duracion_s": 2.51,
+      "archivo": "compositions/g04.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.14,
+          "palabra": "durante",
+          "que": "entra la placa del día del retiro: la línea se escribe sola y el diente y el calendario caen donde los alcanza",
+          "texto": "EL DÍA DEL RETIRO",
+          "pictogramas": [
+            "calendar-check"
+          ],
+          "selector": "#g04-g1"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "durante",
+          "t": 0.24,
+          "fin": 0.501
+        },
+        {
+          "texto": "el",
+          "t": 0.521,
+          "fin": 0.581
+        },
+        {
+          "texto": "retiro?",
+          "t": 0.601,
+          "fin": 1.041
+        },
+        {
+          "texto": "pero",
+          "t": 1.751,
+          "fin": 1.911
+        },
+        {
+          "texto": "pues",
+          "t": 2.031,
+          "fin": 2.211
+        },
+        {
+          "texto": "ya",
+          "t": 2.251,
+          "fin": 2.351
+        },
+        {
+          "texto": "el",
+          "t": 2.431,
+          "fin": 2.531
+        }
+      ],
+      "cara": {
+        "x0": 710,
+        "y0": 1572,
+        "x1": 981,
+        "y1": 1844
+      },
+      "rasgos": {
+        "x0": 708,
+        "y0": 1609,
+        "x1": 947,
+        "y1": 1793
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 1569,
+          "alto": 1299
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g05",
+      "momento": 5,
+      "funcion": "PAYOFF",
+      "texto_hablado": "Pero pues ya el resultado, la verdad, fue muy bonito. / La verdad sí, estoy muy sorprendida porque pues el antes y después de mis dientes. / La verdad el doctor hizo un muy buen trabajo.",
+      "idea": "el resultado fue muy bonito y el antes y después la sorprendió",
+      "forma": "lista",
+      "contenido": [
+        "la lista entera a la vista desde el primer golpe: el resultado, el antes y después y el doctor",
+        "el punto del resultado, con el diente",
+        "el punto del antes y después, con el interruptor que pasa de antes a después",
+        "el punto del doctor que hizo el trabajo, con el estetoscopio"
+      ],
+      "zona": "banda",
+      "desde_s": 25.88,
+      "hasta_s": 36.16,
+      "duracion_s": 10.28,
+      "archivo": "compositions/g05.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.001,
+          "palabra": "resultado",
+          "que": "entra la lista entera, escalonada, y se enciende el punto del resultado con su diente",
+          "texto": "EL RESULTADO",
+          "pictogramas": [
+            "tooth"
+          ],
+          "selector": "#g05-g1"
+        },
+        {
+          "n": 2,
+          "t": 6.482,
+          "palabra": "antes",
+          "que": "se enciende el punto del antes y después y su diente, que estaba torcido, se endereza y se enciende en el mismo lugar, justo cuando lo nombra",
+          "texto": "EL ANTES Y DESPUÉS",
+          "pictogramas": [
+            "tooth"
+          ],
+          "selector": "#g05-g2"
+        },
+        {
+          "n": 3,
+          "t": 8.571,
+          "palabra": "doctor",
+          "que": "se cierra encendiendo el punto del doctor, con su estetoscopio",
+          "texto": "EL DOCTOR MONTAÑEZ",
+          "pictogramas": [
+            "stethoscope"
+          ],
+          "selector": "#g05-g3"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "resultado",
+          "t": 0.101,
+          "fin": 0.621
+        },
+        {
+          "texto": "la",
+          "t": 0.821,
+          "fin": 0.881
+        },
+        {
+          "texto": "verdad",
+          "t": 0.921,
+          "fin": 1.141
+        },
+        {
+          "texto": "fue",
+          "t": 1.262,
+          "fin": 1.722
+        },
+        {
+          "texto": "muy",
+          "t": 1.992,
+          "fin": 2.112
+        },
+        {
+          "texto": "bonito.",
+          "t": 2.152,
+          "fin": 2.552
+        },
+        {
+          "texto": "La",
+          "t": 2.8,
+          "fin": 2.9
+        },
+        {
+          "texto": "verdad",
+          "t": 2.94,
+          "fin": 3.22
+        },
+        {
+          "texto": "sí,",
+          "t": 3.42,
+          "fin": 3.721
+        },
+        {
+          "texto": "estoy",
+          "t": 3.761,
+          "fin": 4.061
+        },
+        {
+          "texto": "muy",
+          "t": 4.101,
+          "fin": 4.221
+        },
+        {
+          "texto": "sorprendida",
+          "t": 4.361,
+          "fin": 5.061
+        },
+        {
+          "texto": "porque",
+          "t": 5.481,
+          "fin": 5.762
+        },
+        {
+          "texto": "pues",
+          "t": 5.902,
+          "fin": 6.082
+        },
+        {
+          "texto": "el",
+          "t": 6.462,
+          "fin": 6.542
+        },
+        {
+          "texto": "antes",
+          "t": 6.582,
+          "fin": 6.782
+        },
+        {
+          "texto": "y",
+          "t": 6.842,
+          "fin": 6.902
+        },
+        {
+          "texto": "después",
+          "t": 6.942,
+          "fin": 7.202
+        },
+        {
+          "texto": "de",
+          "t": 7.222,
+          "fin": 7.322
+        },
+        {
+          "texto": "mis",
+          "t": 7.382,
+          "fin": 7.482
+        },
+        {
+          "texto": "dientes",
+          "t": 7.522,
+          "fin": 7.903
+        },
+        {
+          "texto": "La",
+          "t": 8.29,
+          "fin": 8.33
+        },
+        {
+          "texto": "verdad",
+          "t": 8.35,
+          "fin": 8.53
+        },
+        {
+          "texto": "el",
+          "t": 8.57,
+          "fin": 8.61
+        },
+        {
+          "texto": "doctor",
+          "t": 8.671,
+          "fin": 8.891
+        },
+        {
+          "texto": "hizo",
+          "t": 8.911,
+          "fin": 9.051
+        },
+        {
+          "texto": "un",
+          "t": 9.091,
+          "fin": 9.231
+        },
+        {
+          "texto": "muy",
+          "t": 9.251,
+          "fin": 9.371
+        },
+        {
+          "texto": "buen",
+          "t": 9.411,
+          "fin": 9.551
+        },
+        {
+          "texto": "trabajo.",
+          "t": 9.611,
+          "fin": 10.092
+        }
+      ],
+      "cara": {
+        "x0": 269,
+        "y0": 1529,
+        "x1": 984,
+        "y1": 1863
+      },
+      "rasgos": {
+        "x0": 287,
+        "y0": 1578,
+        "x1": 946,
+        "y1": 1811
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 1538,
+          "alto": 1268
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g06",
+      "momento": 6,
+      "funcion": "PRUEBA",
+      "texto_hablado": "Nunca se le cayó un solo bracket. / Sí fue muy aplicada en todas las indicaciones que le dijeron que hiciera. / El doctor muy profesional",
+      "idea": "la mamá de Paola confirma que nunca se le cayó un bracket y que Paola fue muy aplicada",
+      "forma": "relacion",
+      "contenido": [
+        "la ficha de quien habla: la mamá de Paola",
+        "el pictograma del bracket que queda intacto",
+        "la lista de indicaciones cumplidas, con el check"
+      ],
+      "zona": "banda",
+      "desde_s": 36.16,
+      "hasta_s": 44.52,
+      "duracion_s": 8.36,
+      "archivo": "compositions/g06.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "Nunca",
+          "que": "entra la ficha de quien habla, la mamá de Paola",
+          "texto": "ELIZABETH CABRERA, MAMÁ",
+          "pictogramas": [
+            "user"
+          ],
+          "selector": "#g06-g1"
+        },
+        {
+          "n": 2,
+          "t": 1.761,
+          "palabra": "braque",
+          "que": "al lado entra el bracket entero, sin caerse",
+          "texto": "NUNCA SE LE CAYÓ",
+          "pictogramas": [
+            "tooth"
+          ],
+          "selector": "#g06-g2"
+        },
+        {
+          "n": 3,
+          "t": 2.754,
+          "palabra": "aplicada",
+          "que": "se suma la lista de indicaciones cumplidas con el check",
+          "texto": "MUY APLICADA",
+          "pictogramas": [
+            "check-circle"
+          ],
+          "selector": "#g06-g3"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Nunca",
+          "t": 0.1,
+          "fin": 0.34
+        },
+        {
+          "texto": "se",
+          "t": 0.4,
+          "fin": 0.48
+        },
+        {
+          "texto": "le",
+          "t": 0.54,
+          "fin": 0.62
+        },
+        {
+          "texto": "cayó",
+          "t": 0.68,
+          "fin": 1.121
+        },
+        {
+          "texto": "algún",
+          "t": 1.561,
+          "fin": 1.821
+        },
+        {
+          "texto": "braque.",
+          "t": 1.861,
+          "fin": 2.342
+        },
+        {
+          "texto": "si",
+          "t": 2.342,
+          "fin": 2.433
+        },
+        {
+          "texto": "fue",
+          "t": 2.493,
+          "fin": 2.613
+        },
+        {
+          "texto": "muy",
+          "t": 2.654,
+          "fin": 2.794
+        },
+        {
+          "texto": "aplicada",
+          "t": 2.854,
+          "fin": 3.296
+        },
+        {
+          "texto": "en",
+          "t": 3.336,
+          "fin": 3.396
+        },
+        {
+          "texto": "todas",
+          "t": 3.476,
+          "fin": 3.657
+        },
+        {
+          "texto": "las",
+          "t": 4.299,
+          "fin": 4.38
+        },
+        {
+          "texto": "indicaciones",
+          "t": 4.46,
+          "fin": 5.042
+        },
+        {
+          "texto": "que",
+          "t": 5.102,
+          "fin": 5.202
+        },
+        {
+          "texto": "le",
+          "t": 5.283,
+          "fin": 5.403
+        },
+        {
+          "texto": "dijeron",
+          "t": 6.226,
+          "fin": 6.607
+        },
+        {
+          "texto": "que",
+          "t": 6.687,
+          "fin": 6.748
+        },
+        {
+          "texto": "hiciera.",
+          "t": 6.768,
+          "fin": 7.109
+        },
+        {
+          "texto": "El",
+          "t": 7.482,
+          "fin": 7.622
+        },
+        {
+          "texto": "doctor",
+          "t": 7.822,
+          "fin": 8.122
+        },
+        {
+          "texto": "muy",
+          "t": 8.262,
+          "fin": 8.402
+        }
+      ],
+      "cara": {
+        "x0": 488,
+        "y0": 1517,
+        "x1": 824,
+        "y1": 1716
+      },
+      "rasgos": {
+        "x0": 492,
+        "y0": 1561,
+        "x1": 815,
+        "y1": 1683
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 1521,
+          "alto": 1251
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g07",
+      "momento": 7,
+      "funcion": "SERVICIO",
+      "texto_hablado": "El doctor muy profesional, la verdad, que son muy amables, todo muy excelente, muy recomendable, el 100 %. / ¡Oye, excelente servicio!",
+      "idea": "el servicio de la clínica: profesional, amable y 100 % recomendable",
+      "forma": "lista",
+      "contenido": [
+        "tres píldoras que se prenden una tras otra",
+        "la última, con el sello del 100 %",
+        "el remate del servicio excelente, con la cara contenta"
+      ],
+      "zona": "banda",
+      "desde_s": 44.52,
+      "hasta_s": 51.6,
+      "duracion_s": 7.08,
+      "archivo": "compositions/g07.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.002,
+          "palabra": "profesional",
+          "que": "se prende la primera píldora, la del trato profesional",
+          "texto": "MUY PROFESIONAL",
+          "pictogramas": [
+            "stethoscope"
+          ],
+          "selector": "#g07-g1"
+        },
+        {
+          "n": 2,
+          "t": 3.685,
+          "palabra": "recomendable",
+          "que": "se prende la píldora del sello del 100 %",
+          "texto": "100 % RECOMENDABLE",
+          "pictogramas": [
+            "seal-check"
+          ],
+          "selector": "#g07-g2"
+        },
+        {
+          "n": 3,
+          "t": 5.382,
+          "palabra": "excelente",
+          "que": "remata la píldora del servicio excelente",
+          "texto": "EXCELENTE SERVICIO",
+          "pictogramas": [
+            "smiley"
+          ],
+          "selector": "#g07-g3"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "profesional,",
+          "t": 0.102,
+          "fin": 0.643
+        },
+        {
+          "texto": "la",
+          "t": 0.683,
+          "fin": 0.763
+        },
+        {
+          "texto": "verdad,",
+          "t": 0.803,
+          "fin": 1.103
+        },
+        {
+          "texto": "que",
+          "t": 1.203,
+          "fin": 1.303
+        },
+        {
+          "texto": "son",
+          "t": 1.363,
+          "fin": 1.524
+        },
+        {
+          "texto": "muy",
+          "t": 1.644,
+          "fin": 1.764
+        },
+        {
+          "texto": "amables,",
+          "t": 1.844,
+          "fin": 2.284
+        },
+        {
+          "texto": "todo",
+          "t": 2.444,
+          "fin": 2.664
+        },
+        {
+          "texto": "muy",
+          "t": 2.724,
+          "fin": 2.864
+        },
+        {
+          "texto": "excelente,",
+          "t": 2.925,
+          "fin": 3.425
+        },
+        {
+          "texto": "muy",
+          "t": 3.565,
+          "fin": 3.725
+        },
+        {
+          "texto": "recomendable,",
+          "t": 3.785,
+          "fin": 4.486
+        },
+        {
+          "texto": "el",
+          "t": 4.506,
+          "fin": 4.606
+        },
+        {
+          "texto": "100%.",
+          "t": 4.626,
+          "fin": 4.806
+        },
+        {
+          "texto": "¡Oye,",
+          "t": 5.202,
+          "fin": 5.362
+        },
+        {
+          "texto": "excelente",
+          "t": 5.482,
+          "fin": 6.083
+        },
+        {
+          "texto": "servicio!",
+          "t": 6.183,
+          "fin": 6.783
+        },
+        {
+          "texto": "Los",
+          "t": 6.999,
+          "fin": 7.099
+        }
+      ],
+      "cara": {
+        "x0": 470,
+        "y0": 1528,
+        "x1": 663,
+        "y1": 1718
+      },
+      "rasgos": {
+        "x0": 470,
+        "y0": 1567,
+        "x1": 650,
+        "y1": 1677
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 1527,
+          "alto": 1257
+        }
+      ],
+      "panel": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "panel_fondo": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1080,
+        "y1": 960
+      }
+    },
+    {
+      "id": "g08",
+      "momento": 8,
+      "funcion": "CTA",
+      "texto_hablado": "Los esperamos aquí en New Look Dental, Cancún, con las puertas abiertas.",
+      "idea": "la clínica invita a venir a New Look Dental, en Cancún",
+      "forma": "cta",
+      "contenido": [
+        "el nombre de la clínica",
+        "dónde está, y que ahí atiende el doctor",
+        "el mosaico de vidrio de fondo, que se queda quieto hasta el final"
+      ],
+      "zona": "pantalla",
+      "desde_s": 51.6,
+      "hasta_s": 55.572,
+      "duracion_s": 3.972,
+      "archivo": "compositions/g08.html",
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.459,
+          "palabra": "aquí",
+          "que": "entra el nombre de la clínica sobre el mosaico",
+          "texto": "NEW LOOK DENTAL",
+          "pictogramas": [
+            "map-pin"
+          ],
+          "selector": "#g08-g1"
+        },
+        {
+          "n": 2,
+          "t": 2.141,
+          "palabra": "Cancún",
+          "que": "debajo se agrega dónde está y quién atiende",
+          "texto": "TU DENTISTA EN CANCÚN",
+          "pictogramas": [],
+          "selector": "#g08-g2"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "esperamos",
+          "t": 0.099,
+          "fin": 0.539
+        },
+        {
+          "texto": "aquí",
+          "t": 0.559,
+          "fin": 0.82
+        },
+        {
+          "texto": "en",
+          "t": 0.84,
+          "fin": 0.88
+        },
+        {
+          "texto": "New",
+          "t": 0.9,
+          "fin": 1.06
+        },
+        {
+          "texto": "York",
+          "t": 1.08,
+          "fin": 1.2
+        },
+        {
+          "texto": "Nenta",
+          "t": 1.26,
+          "fin": 1.54
+        },
+        {
+          "texto": "con",
+          "t": 1.58,
+          "fin": 1.74
+        },
+        {
+          "texto": "el",
+          "t": 1.78,
+          "fin": 1.82
+        },
+        {
+          "texto": "Pisten",
+          "t": 1.88,
+          "fin": 2.18
+        },
+        {
+          "texto": "Cancún",
+          "t": 2.241,
+          "fin": 2.721
+        },
+        {
+          "texto": "con",
+          "t": 2.921,
+          "fin": 3.021
+        },
+        {
+          "texto": "las",
+          "t": 3.081,
+          "fin": 3.161
+        },
+        {
+          "texto": "gracias",
+          "t": 3.201,
+          "fin": 3.462
+        },
+        {
+          "texto": "abiertas.",
+          "t": 3.482,
+          "fin": 3.902
+        }
+      ],
+      "cara": {
+        "x0": 279,
+        "y0": 734,
+        "x1": 843,
+        "y1": 959
+      },
+      "rasgos": {
+        "x0": 293,
+        "y0": 778,
+        "x1": 822,
+        "y1": 924
+      },
+      "libre": [
+        {
+          "nombre": "arriba",
+          "x0": 65,
+          "y0": 270,
+          "x1": 1015,
+          "y1": 738,
+          "alto": 468
+        },
+        {
+          "nombre": "abajo",
+          "x0": 65,
+          "y0": 964,
+          "x1": 1015,
+          "y1": 1250,
+          "alto": 286
+        }
+      ],
+      "panel": null,
+      "panel_fondo": null
+    }
+  ]
+}

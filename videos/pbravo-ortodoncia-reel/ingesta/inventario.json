@@ -1,0 +1,83 @@
+{
+  "carpeta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravo-ortodoncia-reel\\material",
+  "archivos": [
+    {
+      "ruta": "raw.mp4",
+      "tipo": "video",
+      "tamano_bytes": 45917639,
+      "ficha": {
+        "archivo": "raw.mp4",
+        "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravo-ortodoncia-reel\\material\\raw.mp4",
+        "tamano_bytes": 45917639,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 163.687619,
+          "bitrate_bps": 2244159,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 163.5634
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 163.687619
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 1920,
+          "alto_guardado": 1080,
+          "rotacion": 0,
+          "ancho": 1920,
+          "alto": 1080,
+          "relacion_aspecto": "16:9",
+          "fps_nominal": "30000/1001",
+          "fps_promedio": "30000/1001",
+          "fps": 29.97003,
+          "cfr": true,
+          "n_frames": 4902,
+          "duracion_s": 163.5634,
+          "bitrate_bps": 2112990
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 44100,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 127979,
+          "duracion_s": 163.687619,
+          "loudness": {
+            "integrado_lufs": -14.9,
+            "rango_lra": 5.2,
+            "pico_verdadero_dbtp": 0.1
+          }
+        },
+        "tiempo": {
+          "base": "cfr",
+          "fps": 29.97003,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    }
+  ],
+  "resumen": {
+    "video": 1,
+    "audio": 0,
+    "imagen": 0,
+    "documento": 0,
+    "otro": 0,
+    "duracion_video_s": 163.563
+  },
+  "avisos": []
+}

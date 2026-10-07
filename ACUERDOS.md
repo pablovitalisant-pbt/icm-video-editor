@@ -212,6 +212,15 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Queda anotado qué se borró (`videos/<id>/limpieza.json`). Cambiar después un video limpiado obliga a regenerar desde el material original, que vive fuera de esta carpeta: si ese material ya no está, el video se queda como está en su `FINAL.mp4`.
 - Estado: hecho el 2026-10-05 (S-092, etapa B14). Probado sobre una copia de un video entregado: 215 archivos y 671 MB borrados de 768, con `FINAL.mp4` igual byte a byte; y un agente nuevo, con el pedido de seguir ese video ya limpiado, volvió a tener su candidato desde el material original en 44 min, sin preguntas (mismos 59,90 s y 1.797 cuadros, misma sonoridad, parecido de imagen 0,996 con el candidato de antes).
 
+### Revisión de los gráficos (2026-10-07)
+
+**A-036** (2026-10-07, Pablo) — La revisión del candidato es una autoevaluación con tope de 3 pasadas; se acaban las vueltas con nota. Cambia A-033 punto 2 y A-034.
+- (Pablo) "Ese sistema de vueltas y revisiones está MALO." Pidió reemplazar el sistema de correcciones por el de un kit público de edición de video (licencia MIT): su paso de autoevaluación, y nada más. "La idea es que el ICM no se tarde más de 1 hora en completarse de punta a punta."
+- Medido el 2026-10-07 en un reel de 55,6 s con 8 gráficos: la corrida entera tardó 4 h 49 min hasta la parada de B11; las vueltas de B10c, 3 h 18 min (cinco vueltas, cerró por tope, con la nota de `idea` en 6 las cinco porque la crítica pedía algo que el material no tiene); B01 a B10, unos 34 min.
+- Se adopta, como en la fuente: (1) se mira el video renderizado, no el código, en cada borde (cada corte del montaje y la entrada y la salida de cada gráfico), ±1,5 s, con una imagen que junta tira de cuadros, onda del audio y palabras; además los primeros 2 s, los últimos 2 s y tres puntos del medio. (2) En cada borde, fallas de sí o no: salto o destello, pico en la onda, algo tapado por un gráfico, un gráfico desfasado o con cuadros que no son; en las muestras: color parejo, texto legible, coherencia. (3) Se mide, no se supone: duración contra la esperada, sonoridad integrada, pico verdadero y nivel de cada tramo. (4) Un crítico aparte, una sola vez, en la primera pasada: un veredicto y los problemas ordenados del peor al menos malo, con segundo, evidencia y arreglo; se arreglan los cinco primeros. (5) Si algo falla: arreglar, volver a renderizar, volver a evaluar. Máximo 3 pasadas; lo que quede no se sigue intentando: va a Pablo en la parada de B11.
+- Sale: las ocho notas de 1 a 10, las veinte fallas con tope, el mínimo de tres vueltas, el lector en cada vuelta y la medición del movimiento por vuelta. Lo de gusto (si el gráfico explica bien la idea) lo decide Pablo en B11.
+- Estado: hecho el 2026-10-07 (S-096 a S-099): `vista_tiempo.py`, `autoeval.py` (`--pasada` y `--veredicto`), `CRITICA.md`, el crítico (`etapas/B10c_critica/LECTOR.md`), B10c, B11 y la limpieza de B14. `critica.py` y la medición por vuelta de `movimiento.py` quedan sin uso en B10c.
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -240,3 +249,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-05 — A-033 y A-034, sin cambiar lo acordado: desenfoque con 16 subcuadros (S-089, S-091) y reglas de forma del lector (S-088: una nota bajo 8 lleva su falla; la falla 17 se dice como disposición de cada gráfico), medidas con tres lectores a la vez sobre la misma vuelta.
 - 2026-10-05 — A-035 un video entregado se limpia cuando Pablo lo pide (cambia A-020: algo se borra, y lo borra una herramienta).
 - 2026-10-05 — Pablo borra el estilo de edición de A-021 y su video de prueba, y las cuatro corridas del piloto que no se entregaron (`pbravo-cambio-paradigma-reel-2`, `-3`, `-4` y `-6`); los tres videos entregados quedan limpios (B14).
+- 2026-10-07 — A-036 la revisión del candidato es una autoevaluación con tope de 3 pasadas (cambia A-033 punto 2 y A-034).

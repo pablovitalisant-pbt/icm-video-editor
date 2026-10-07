@@ -1,0 +1,676 @@
+{
+  "archivo": "videos\\pbravo-ortodoncia-reel\\transcripcion\\raw-transcript.json",
+  "unidades": [
+    {
+      "n": 1,
+      "texto": "Pao fue una de mis pacientes",
+      "desde": 0.231,
+      "hasta": 2.632,
+      "duracion_s": 2.401,
+      "palabras": 6,
+      "desde_i": 0,
+      "hasta_i": 5,
+      "pausa_antes_s": null,
+      "pausa_despues_s": 1.041,
+      "palabras_por_s": 2.499,
+      "pausas_internas": [
+        {
+          "desde": 0.431,
+          "hasta": 0.951,
+          "duracion_s": 0.52
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "texto": "estrella porque no tiró un solo bracket durante todo el tratamiento.",
+      "desde": 3.673,
+      "hasta": 8.375,
+      "duracion_s": 4.702,
+      "palabras": 11,
+      "desde_i": 6,
+      "hasta_i": 16,
+      "pausa_antes_s": 1.041,
+      "pausa_despues_s": 0.42,
+      "palabras_por_s": 2.339,
+      "pausas_internas": [
+        {
+          "desde": 4.213,
+          "hasta": 4.773,
+          "duracion_s": 0.56
+        },
+        {
+          "desde": 6.794,
+          "hasta": 7.115,
+          "duracion_s": 0.321
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "texto": "Hola, ¿qué tal amigos?",
+      "desde": 8.795,
+      "hasta": 13.438,
+      "duracion_s": 4.643,
+      "palabras": 4,
+      "desde_i": 17,
+      "hasta_i": 20,
+      "pausa_antes_s": 0.42,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 0.862,
+      "pausas_internas": []
+    },
+    {
+      "n": 4,
+      "texto": "Soy el doctor Jesus Montañez, especialista en ortodoxo y de la tope de Anilutienta, lo dististe en Cancún.",
+      "desde": 13.458,
+      "hasta": 18.52,
+      "duracion_s": 5.062,
+      "palabras": 18,
+      "desde_i": 21,
+      "hasta_i": 38,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.38,
+      "palabras_por_s": 3.556,
+      "pausas_internas": []
+    },
+    {
+      "n": 5,
+      "texto": "El día de hoy me encuentro con la paciente Paola Reyes.",
+      "desde": 18.9,
+      "hasta": 21.522,
+      "duracion_s": 2.622,
+      "palabras": 11,
+      "desde_i": 39,
+      "hasta_i": 49,
+      "pausa_antes_s": 0.38,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 4.195,
+      "pausas_internas": []
+    },
+    {
+      "n": 6,
+      "texto": "¿Cómo estás, Pao?",
+      "desde": 21.542,
+      "hasta": 22.322,
+      "duracion_s": 0.78,
+      "palabras": 3,
+      "desde_i": 50,
+      "hasta_i": 52,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.846,
+      "pausas_internas": []
+    },
+    {
+      "n": 7,
+      "texto": "Gracias.",
+      "desde": 22.342,
+      "hasta": 23.503,
+      "duracion_s": 1.161,
+      "palabras": 1,
+      "desde_i": 53,
+      "hasta_i": 53,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 0.861,
+      "pausas_internas": []
+    },
+    {
+      "n": 8,
+      "texto": "Cuéntanos.",
+      "desde": 23.523,
+      "hasta": 24.083,
+      "duracion_s": 0.56,
+      "palabras": 1,
+      "desde_i": 54,
+      "hasta_i": 54,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.53,
+      "palabras_por_s": 1.786,
+      "pausas_internas": []
+    },
+    {
+      "n": 9,
+      "texto": "¿Cuál fue tu experiencia durante todo el tratamiento de autores?",
+      "desde": 24.613,
+      "hasta": 27.456,
+      "duracion_s": 2.843,
+      "palabras": 10,
+      "desde_i": 55,
+      "hasta_i": 64,
+      "pausa_antes_s": 0.53,
+      "pausa_despues_s": 0.32,
+      "palabras_por_s": 3.517,
+      "pausas_internas": []
+    },
+    {
+      "n": 10,
+      "texto": "Pues el principio fue doloroso porque nunca había tenido brackets, pero ya después lo fui acomplando el tratamiento.",
+      "desde": 27.776,
+      "hasta": 34.143,
+      "duracion_s": 6.367,
+      "palabras": 18,
+      "desde_i": 65,
+      "hasta_i": 82,
+      "pausa_antes_s": 0.32,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 2.827,
+      "pausas_internas": []
+    },
+    {
+      "n": 11,
+      "texto": "¿Cuéntale a nuestros amigos cómo se pillaban los ninis?",
+      "desde": 34.163,
+      "hasta": 38.247,
+      "duracion_s": 4.084,
+      "palabras": 9,
+      "desde_i": 83,
+      "hasta_i": 91,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.16,
+      "palabras_por_s": 2.204,
+      "pausas_internas": []
+    },
+    {
+      "n": 12,
+      "texto": "Con un cifillo especial para los brackets",
+      "desde": 38.407,
+      "hasta": 40.81,
+      "duracion_s": 2.403,
+      "palabras": 7,
+      "desde_i": 92,
+      "hasta_i": 98,
+      "pausa_antes_s": 0.16,
+      "pausa_despues_s": 0.921,
+      "palabras_por_s": 2.913,
+      "pausas_internas": []
+    },
+    {
+      "n": 13,
+      "texto": "y con unos cifillos más pequeños para entrar entre",
+      "desde": 41.731,
+      "hasta": 45.114,
+      "duracion_s": 3.383,
+      "palabras": 9,
+      "desde_i": 99,
+      "hasta_i": 107,
+      "pausa_antes_s": 0.921,
+      "pausa_despues_s": 1.562,
+      "palabras_por_s": 2.66,
+      "pausas_internas": []
+    },
+    {
+      "n": 14,
+      "texto": "los ninis.",
+      "desde": 46.676,
+      "hasta": 47.177,
+      "duracion_s": 0.501,
+      "palabras": 2,
+      "desde_i": 108,
+      "hasta_i": 109,
+      "pausa_antes_s": 1.562,
+      "pausa_despues_s": 0.758,
+      "palabras_por_s": 3.992,
+      "pausas_internas": []
+    },
+    {
+      "n": 15,
+      "texto": "les recuerdo que durante el tratamiento de ortodoncia nuestra técnica de cepillado cambia por lo cual es muy diferente a no traer los brackets que al traerlos la forma de cepillarnos",
+      "desde": 47.935,
+      "hasta": 59.226,
+      "duracion_s": 11.291,
+      "palabras": 31,
+      "desde_i": 110,
+      "hasta_i": 140,
+      "pausa_antes_s": 0.758,
+      "pausa_despues_s": 0.841,
+      "palabras_por_s": 2.746,
+      "pausas_internas": [
+        {
+          "desde": 52.139,
+          "hasta": 52.52,
+          "duracion_s": 0.381
+        },
+        {
+          "desde": 53.821,
+          "hasta": 54.462,
+          "duracion_s": 0.641
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "texto": "bueno y pues",
+      "desde": 60.067,
+      "hasta": 60.848,
+      "duracion_s": 0.781,
+      "palabras": 3,
+      "desde_i": 141,
+      "hasta_i": 143,
+      "pausa_antes_s": 0.841,
+      "pausa_despues_s": 0.701,
+      "palabras_por_s": 3.841,
+      "pausas_internas": []
+    },
+    {
+      "n": 17,
+      "texto": "en un momento más veremos apado y así brackets por bien",
+      "desde": 61.549,
+      "hasta": 64.812,
+      "duracion_s": 3.263,
+      "palabras": 11,
+      "desde_i": 144,
+      "hasta_i": 154,
+      "pausa_antes_s": 0.701,
+      "pausa_despues_s": 9.503,
+      "palabras_por_s": 3.371,
+      "pausas_internas": [
+        {
+          "desde": 63.25,
+          "hasta": 63.731,
+          "duracion_s": 0.481
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "texto": "pues estamos de vuelta con Pau, una sanrisa pava la cámara.",
+      "desde": 74.315,
+      "hasta": 77.657,
+      "duracion_s": 3.342,
+      "palabras": 11,
+      "desde_i": 155,
+      "hasta_i": 165,
+      "pausa_antes_s": 9.503,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.291,
+      "pausas_internas": [
+        {
+          "desde": 75.436,
+          "hasta": 75.856,
+          "duracion_s": 0.42
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "texto": "¿Cómo te sentiste durante el retiro?",
+      "desde": 77.677,
+      "hasta": 80.278,
+      "duracion_s": 2.601,
+      "palabras": 6,
+      "desde_i": 166,
+      "hasta_i": 171,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.48,
+      "palabras_por_s": 2.307,
+      "pausas_internas": []
+    },
+    {
+      "n": 20,
+      "texto": "Pues la verdad fue un poco doloroso porque mis dientes estaban muy sensibles pero pues ya el resultado la verdad fue muy bonito.",
+      "desde": 80.758,
+      "hasta": 89.482,
+      "duracion_s": 8.724,
+      "palabras": 23,
+      "desde_i": 172,
+      "hasta_i": 194,
+      "pausa_antes_s": 0.48,
+      "pausa_despues_s": 0.32,
+      "palabras_por_s": 2.636,
+      "pausas_internas": [
+        {
+          "desde": 82.059,
+          "hasta": 82.439,
+          "duracion_s": 0.38
+        },
+        {
+          "desde": 82.959,
+          "hasta": 83.559,
+          "duracion_s": 0.6
+        },
+        {
+          "desde": 85.34,
+          "hasta": 85.961,
+          "duracion_s": 0.621
+        },
+        {
+          "desde": 88.442,
+          "hasta": 88.922,
+          "duracion_s": 0.48
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "texto": "¿Ese resultado que esperabas?",
+      "desde": 89.802,
+      "hasta": 91.343,
+      "duracion_s": 1.541,
+      "palabras": 4,
+      "desde_i": 195,
+      "hasta_i": 198,
+      "pausa_antes_s": 0.32,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 2.596,
+      "pausas_internas": []
+    },
+    {
+      "n": 22,
+      "texto": "La verdad sí, estoy muy sorprendida porque pues el antes y después de mis dientes",
+      "desde": 91.363,
+      "hasta": 96.466,
+      "duracion_s": 5.103,
+      "palabras": 15,
+      "desde_i": 199,
+      "hasta_i": 213,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 1.16,
+      "palabras_por_s": 2.939,
+      "pausas_internas": [
+        {
+          "desde": 93.624,
+          "hasta": 94.044,
+          "duracion_s": 0.42
+        },
+        {
+          "desde": 94.645,
+          "hasta": 95.025,
+          "duracion_s": 0.38
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "texto": "La verdad el doctor hizo un muy buen trabajo.",
+      "desde": 97.626,
+      "hasta": 99.428,
+      "duracion_s": 1.802,
+      "palabras": 9,
+      "desde_i": 214,
+      "hasta_i": 222,
+      "pausa_antes_s": 1.16,
+      "pausa_despues_s": 0.6,
+      "palabras_por_s": 4.994,
+      "pausas_internas": []
+    },
+    {
+      "n": 24,
+      "texto": "Hola, soy Elizabeth Cabrera, la mamá de Paola Alejandra.",
+      "desde": 100.028,
+      "hasta": 103.091,
+      "duracion_s": 3.063,
+      "palabras": 9,
+      "desde_i": 223,
+      "hasta_i": 231,
+      "pausa_antes_s": 0.6,
+      "pausa_despues_s": 0.72,
+      "palabras_por_s": 2.938,
+      "pausas_internas": []
+    },
+    {
+      "n": 25,
+      "texto": "Al principio pensé que iba a ser mucho tiempo, pues porque no puede comer de todo y empezada con calditos, así.",
+      "desde": 103.811,
+      "hasta": 111.978,
+      "duracion_s": 8.167,
+      "palabras": 21,
+      "desde_i": 232,
+      "hasta_i": 252,
+      "pausa_antes_s": 0.72,
+      "pausa_despues_s": 0.541,
+      "palabras_por_s": 2.571,
+      "pausas_internas": [
+        {
+          "desde": 105.213,
+          "hasta": 105.693,
+          "duracion_s": 0.48
+        },
+        {
+          "desde": 106.414,
+          "hasta": 107.074,
+          "duracion_s": 0.66
+        },
+        {
+          "desde": 107.274,
+          "hasta": 107.835,
+          "duracion_s": 0.561
+        },
+        {
+          "desde": 108.555,
+          "hasta": 108.916,
+          "duracion_s": 0.361
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "texto": "Nunca se le cayó algún braque.",
+      "desde": 112.519,
+      "hasta": 114.761,
+      "duracion_s": 2.242,
+      "palabras": 6,
+      "desde_i": 253,
+      "hasta_i": 258,
+      "pausa_antes_s": 0.541,
+      "pausa_despues_s": 0.06,
+      "palabras_por_s": 2.676,
+      "pausas_internas": [
+        {
+          "desde": 113.54,
+          "hasta": 113.98,
+          "duracion_s": 0.44
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "texto": "Pues es que la verdad no comía cosas duras y",
+      "desde": 114.821,
+      "hasta": 117.143,
+      "duracion_s": 2.322,
+      "palabras": 10,
+      "desde_i": 259,
+      "hasta_i": 268,
+      "pausa_antes_s": 0.06,
+      "pausa_despues_s": 0.74,
+      "palabras_por_s": 4.307,
+      "pausas_internas": []
+    },
+    {
+      "n": 28,
+      "texto": "todo tratada que sea muy sabe y por pedazos muy pequeños.",
+      "desde": 117.883,
+      "hasta": 122.107,
+      "duracion_s": 4.224,
+      "palabras": 11,
+      "desde_i": 269,
+      "hasta_i": 279,
+      "pausa_antes_s": 0.74,
+      "pausa_despues_s": 0.32,
+      "palabras_por_s": 2.604,
+      "pausas_internas": [
+        {
+          "desde": 118.204,
+          "hasta": 118.724,
+          "duracion_s": 0.52
+        },
+        {
+          "desde": 119.525,
+          "hasta": 120.065,
+          "duracion_s": 0.54
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "texto": "si fue muy aplicada en todas las indicaciones que le",
+      "desde": 122.427,
+      "hasta": 125.498,
+      "duracion_s": 3.071,
+      "palabras": 10,
+      "desde_i": 280,
+      "hasta_i": 289,
+      "pausa_antes_s": 0.32,
+      "pausa_despues_s": 0.823,
+      "palabras_por_s": 3.256,
+      "pausas_internas": [
+        {
+          "desde": 123.752,
+          "hasta": 124.394,
+          "duracion_s": 0.642
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "texto": "dijeron que hiciera.",
+      "desde": 126.321,
+      "hasta": 127.204,
+      "duracion_s": 0.883,
+      "palabras": 3,
+      "desde_i": 290,
+      "hasta_i": 292,
+      "pausa_antes_s": 0.823,
+      "pausa_despues_s": 0.938,
+      "palabras_por_s": 3.398,
+      "pausas_internas": []
+    },
+    {
+      "n": 31,
+      "texto": "Todos en la clínica se portaron muy bien conmigo y siempre me trataron muy bien, incluyendo el doctor.",
+      "desde": 128.142,
+      "hasta": 134.307,
+      "duracion_s": 6.165,
+      "palabras": 18,
+      "desde_i": 293,
+      "hasta_i": 310,
+      "pausa_antes_s": 0.938,
+      "pausa_despues_s": 0.54,
+      "palabras_por_s": 2.92,
+      "pausas_internas": [
+        {
+          "desde": 130.424,
+          "hasta": 131.124,
+          "duracion_s": 0.7
+        },
+        {
+          "desde": 133.026,
+          "hasta": 133.386,
+          "duracion_s": 0.36
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "texto": "¡Oye, excelente servicio!",
+      "desde": 134.847,
+      "hasta": 136.428,
+      "duracion_s": 1.581,
+      "palabras": 3,
+      "desde_i": 311,
+      "hasta_i": 313,
+      "pausa_antes_s": 0.54,
+      "pausa_despues_s": 0.801,
+      "palabras_por_s": 1.898,
+      "pausas_internas": []
+    },
+    {
+      "n": 33,
+      "texto": "El doctor muy profesional, la verdad, que son muy amables, todo muy excelente, muy recomendable, el 100%.",
+      "desde": 137.229,
+      "hasta": 142.913,
+      "duracion_s": 5.684,
+      "palabras": 17,
+      "desde_i": 314,
+      "hasta_i": 330,
+      "pausa_antes_s": 0.801,
+      "pausa_despues_s": 0.4,
+      "palabras_por_s": 2.991,
+      "pausas_internas": []
+    },
+    {
+      "n": 34,
+      "texto": "¿Te gustaron?",
+      "desde": 143.313,
+      "hasta": 144.454,
+      "duracion_s": 1.141,
+      "palabras": 2,
+      "desde_i": 331,
+      "hasta_i": 332,
+      "pausa_antes_s": 0.4,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 1.753,
+      "pausas_internas": []
+    },
+    {
+      "n": 35,
+      "texto": "¿Te gustaron?",
+      "desde": 144.474,
+      "hasta": 144.994,
+      "duracion_s": 0.52,
+      "palabras": 2,
+      "desde_i": 333,
+      "hasta_i": 334,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.846,
+      "pausas_internas": []
+    },
+    {
+      "n": 36,
+      "texto": "Sí, la verdad, sí, muchas gracias.",
+      "desde": 145.014,
+      "hasta": 146.636,
+      "duracion_s": 1.622,
+      "palabras": 6,
+      "desde_i": 335,
+      "hasta_i": 340,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.42,
+      "palabras_por_s": 3.699,
+      "pausas_internas": []
+    },
+    {
+      "n": 37,
+      "texto": "Bueno, amigos, pues muchas gracias.",
+      "desde": 147.056,
+      "hasta": 148.377,
+      "duracion_s": 1.321,
+      "palabras": 5,
+      "desde_i": 341,
+      "hasta_i": 345,
+      "pausa_antes_s": 0.42,
+      "pausa_despues_s": 0.06,
+      "palabras_por_s": 3.785,
+      "pausas_internas": []
+    },
+    {
+      "n": 38,
+      "texto": "Los esperamos aquí en New York Nenta con el Pisten Cancún con las gracias abiertas.",
+      "desde": 148.437,
+      "hasta": 152.7,
+      "duracion_s": 4.263,
+      "palabras": 15,
+      "desde_i": 346,
+      "hasta_i": 360,
+      "pausa_antes_s": 0.06,
+      "pausa_despues_s": null,
+      "palabras_por_s": 3.519,
+      "pausas_internas": [
+        {
+          "desde": 151.239,
+          "hasta": 151.719,
+          "duracion_s": 0.48
+        }
+      ]
+    }
+  ],
+  "resumen": {
+    "unidades": 38,
+    "duracion_tramo_s": 152.469,
+    "duracion_hablada_s": 126.229,
+    "pausas_entre_s": 26.24
+  }
+}

@@ -1,0 +1,75 @@
+<template id="g08-template">
+  <div id="root" data-composition-id="g08" data-width="1080" data-height="1920" data-duration="3.972">
+    <!-- g08: la clínica invita a venir a New Look Dental, en Cancún | forma: cta -->
+    <!-- fondo a pantalla completa: darle el color de fondo del estilo -->
+    <div id="g08-fondo"></div>
+    <!-- el mosaico de vidrio de fondo: seis tarjetas que flotan despacio y se quedan hasta el final -->
+    <div class="g08-mosaico">
+      <div class="k-tarjeta g08-flota-1 g08-tarjeta" id="g08-tar-1"><div class="k-riel g08-linea"><div class="k-riel-relleno" style="width: 62%"></div></div><div class="k-riel g08-linea-corta"><div class="k-riel-relleno" style="width: 38%"></div></div></div>
+      <div class="k-tarjeta g08-flota-2 g08-tarjeta" id="g08-tar-2"><div class="k-riel g08-linea"><div class="k-riel-relleno" style="width: 46%"></div></div><div class="k-riel g08-linea-corta"><div class="k-riel-relleno" style="width: 30%"></div></div></div>
+      <div class="k-tarjeta g08-flota-1 g08-tarjeta" id="g08-tar-3"><div class="k-riel g08-linea"><div class="k-riel-relleno" style="width: 74%"></div></div><div class="k-riel g08-linea-corta"><div class="k-riel-relleno" style="width: 26%"></div></div></div>
+      <div class="k-tarjeta g08-flota-2 g08-tarjeta" id="g08-tar-4"><div class="k-riel g08-linea"><div class="k-riel-relleno" style="width: 55%"></div></div><div class="k-riel g08-linea-corta"><div class="k-riel-relleno" style="width: 41%"></div></div></div>
+      <div class="k-tarjeta g08-flota-1 g08-tarjeta" id="g08-tar-5"><div class="k-riel g08-linea"><div class="k-riel-relleno" style="width: 68%"></div></div><div class="k-riel g08-linea-corta"><div class="k-riel-relleno" style="width: 33%"></div></div></div>
+      <div class="k-tarjeta g08-flota-2 g08-tarjeta" id="g08-tar-6"><div class="k-riel g08-linea"><div class="k-riel-relleno" style="width: 50%"></div></div><div class="k-riel g08-linea-corta"><div class="k-riel-relleno" style="width: 28%"></div></div></div>
+    </div>
+    <!-- golpe 1 (t 0.459 s, "aquí"): entra el nombre de la clínica sobre el mosaico -->
+    <div id="g08-g1" class="g08-golpe">
+      <div id="g08-plato" class="k-caja g08-plato">
+        <div class="k-pictograma"><svg id="g08-pic" width="200" height="200"><use href="iconos/iconos.svg#i-map-pin"/></svg></div>
+        <div class="k-mascara"><div class="k-titulo">NEW LOOK<br>DENTAL</div></div>
+      </div>
+    </div>
+    <!-- golpe 2 (t 2.141 s, "Cancún"): debajo del plato se agrega dónde está la clínica -->
+    <div id="g08-g2" class="g08-golpe">
+      <div class="g08-rotulo"><div class="k-etiqueta">TU DENTISTA EN CANCÚN</div></div>
+    </div>
+    <style>
+    [data-composition-id="g08"] #g08-fondo { position: absolute; inset: 0; background: var(--fondo-pantalla); }
+    /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
+    [data-composition-id="g08"] .g08-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    /* la línea del rótulo: no tiene fondo, solo centra la etiqueta; ella mide lo que mide su texto */
+    [data-composition-id="g08"] .g08-rotulo { position: absolute; left: 65px; top: 1000px; width: 950px; text-align: center; }
+    /* el mosaico: seis tarjetas de vidrio; miden lo que miden sus líneas */
+    [data-composition-id="g08"] .g08-tarjeta { position: absolute; display: flex; flex-direction: column; gap: 16px; }
+    [data-composition-id="g08"] .g08-linea { width: 160px; }
+    [data-composition-id="g08"] .g08-linea-corta { width: 100px; }
+    [data-composition-id="g08"] #g08-tar-1 { left: 65px; top: 280px; }
+    [data-composition-id="g08"] #g08-tar-2 { left: 420px; top: 270px; }
+    [data-composition-id="g08"] #g08-tar-3 { left: 779px; top: 280px; }
+    [data-composition-id="g08"] #g08-tar-4 { left: 65px; top: 1105px; }
+    [data-composition-id="g08"] #g08-tar-5 { left: 420px; top: 1115px; }
+    [data-composition-id="g08"] #g08-tar-6 { left: 779px; top: 1105px; }
+    /* el plato: el nombre de la clínica, centrado, en medio de todo */
+    [data-composition-id="g08"] .g08-plato { position: absolute; left: 138px; top: 414px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    /* la máscara deja aire arriba y abajo: así el texto entra justo en su recorte */
+    [data-composition-id="g08"] .k-mascara { padding: 12px 0; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g08"] ';
+        var tl = gsap.timeline({ paused: true });
+        /* el mosaico entra de una, tarjeta por tarjeta, y queda armado antes del primer golpe: la pantalla no arranca vacía (hyperframes CONTEXT, "Entrar, salir y quedarse"); después flota despacio: la mitad sube y la otra mitad baja */
+        tl.fromTo(S + ".g08-tarjeta", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, stagger: 0.035, ease: "power2.out" }, 0);
+        tl.to(S + ".g08-flota-1", { y: -22, duration: 3.972, ease: "none" }, 0);
+        tl.to(S + ".g08-flota-2", { y: 22, duration: 3.972, ease: "none" }, 0);
+        /* golpe 1: el plato entra con el nombre de la clínica y su chincheta */
+        tl.fromTo(S + "#g08-g1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0.459);
+        tl.fromTo(S + "#g08-plato", { y: 60 }, Resortes.hacia("medio", { y: 0 }), 0.459);
+        tl.fromTo(S + "#g08-pic", { scale: 0.7 }, Resortes.hacia("medio", { scale: 1 }), 0.459);
+        tl.fromTo(S + "#g08-g1 .k-titulo", { yPercent: 110 }, Resortes.hacia("pesado", { yPercent: 0 }), 0.459);
+        /* golpe 2: debajo se agrega dónde está la clínica */
+        tl.fromTo(S + "#g08-g2", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 2.141);
+        tl.fromTo(S + "#g08-g2 .k-etiqueta", { y: 60 }, Resortes.hacia("medio", { y: 0 }), 2.141);
+        /* salida: antes del fin el plato y su rótulo bajan y recién al final se apagan; el mosaico se queda */
+        tl.to(S + "#g08-plato", { y: 80, duration: 0.25, ease: "power2.in" }, 3.622);
+        tl.to(S + "#g08-g2 .g08-rotulo", { y: 80, duration: 0.25, ease: "power2.in" }, 3.622);
+        tl.to(S + "#g08-g2", { opacity: 0, duration: 0.066 }, 3.822);
+        tl.to(S + "#g08-plato", { opacity: 0, duration: 0.066 }, 3.822);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g08"] = tl;
+      })();
+    </script>
+  </div>
+</template>

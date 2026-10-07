@@ -25,6 +25,7 @@ REGLAS = [
     ("render", True, MEDIOS, {"candidato": "B10b"}, "B10", frozenset()),
     ("montaje", True, MEDIOS, {"corte-voz": "B09", "mezcla": "B09"}, "B08", frozenset()),
     ("graficos/critica", True, MEDIOS, {}, "B10c", frozenset()),
+    ("graficos/autoeval", True, MEDIOS, {}, "B10c", frozenset()),
     ("graficos", False, {".webm", ".mp4", ".mov"}, {}, "B10b", frozenset({"capa.webm.json"})),
 ]
 

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "aprobado": "2026-10-05 (Pablo, parada de B05: eligio la opcion 1)",
+  "opcion": "opcion 1 (recomendada): sin el bloque del cepillado",
+  "duracion_estimada_s": 54.6,
+  "duracion_hablada_s": 52.37,
+  "pausa_entre_tramos_s": 0.2,
+  "fuente_del_texto": "videos/pbravo-ortodoncia-reel/transcripcion/unidades-tramo.json; dos frases de nombre propio escritas a mano porque WhisperX las destrozo (ver SCRIPT_LOCK.md)",
+  "tramos": [
+    {
+      "n": 1,
+      "funcion": "HOOK",
+      "desde": 0.231,
+      "hasta": 8.375,
+      "texto": "Pao fue una de mis pacientes estrella porque no tiró un solo bracket durante todo el tratamiento.",
+      "pausa_final": 0.2
+    },
+    {
+      "n": 2,
+      "funcion": "CONTEXTO",
+      "desde": 13.458,
+      "hasta": 21.522,
+      "texto": "Soy el doctor Jesús Montañez, especialista en ortodoncia y de la clínica New Look Dental, tu dentista en Cancún. El día de hoy me encuentro con la paciente Paola Reyes.",
+      "pausa_final": 0.2
+    },
+    {
+      "n": 3,
+      "funcion": "PUNTO",
+      "desde": 27.776,
+      "hasta": 34.143,
+      "texto": "Pues el principio fue doloroso porque nunca había tenido brackets, pero ya después lo fui acomodando el tratamiento.",
+      "pausa_final": 0.2,
+      "nota": "hasta 34,143: fin de 'tratamiento.'; '¿Cuéntale' (34,163) queda afuera"
+    },
+    {
+      "n": 4,
+      "funcion": "PAYOFF",
+      "desde": 77.677,
+      "hasta": 80.278,
+      "texto": "¿Cómo te sentiste durante el retiro?",
+      "pausa_final": 0.2
+    },
+    {
+      "n": 5,
+      "funcion": "PAYOFF",
+      "desde": 85.5,
+      "hasta": 89.482,
+      "texto": "Pero pues ya el resultado, la verdad, fue muy bonito.",
+      "pausa_final": 0.2,
+      "nota": "entra en 85,5 (borde de palabra): se corta la primera mitad de la unidad 20"
+    },
+    {
+      "n": 6,
+      "funcion": "PAYOFF",
+      "desde": 91.363,
+      "hasta": 96.466,
+      "texto": "La verdad sí, estoy muy sorprendida porque pues el antes y después de mis dientes.",
+      "pausa_final": 0.2
+    },
+    {
+      "n": 7,
+      "funcion": "PAYOFF",
+      "desde": 97.626,
+      "hasta": 99.428,
+      "texto": "La verdad el doctor hizo un muy buen trabajo.",
+      "pausa_final": 0.2
+    },
+    {
+      "n": 8,
+      "funcion": "PRUEBA",
+      "desde": 112.519,
+      "hasta": 114.761,
+      "texto": "Nunca se le cayó un solo bracket.",
+      "pausa_final": 0.2,
+      "nota": "lo dice la mamá, Elizabeth Cabrera"
+    },
+    {
+      "n": 9,
+      "funcion": "PRUEBA",
+      "desde": 122.427,
+      "hasta": 127.204,
+      "texto": "Sí fue muy aplicada en todas las indicaciones que le dijeron que hiciera.",
+      "pausa_final": 0.2,
+      "nota": "unidades 29 y 30, con la pausa de 0,82 s entre las dos recortada"
+    },
+    {
+      "n": 10,
+      "funcion": "SERVICIO",
+      "desde": 137.229,
+      "hasta": 142.913,
+      "texto": "El doctor muy profesional, la verdad, que son muy amables, todo muy excelente, muy recomendable, el 100 %.",
+      "pausa_final": 0.2
+    },
+    {
+      "n": 11,
+      "funcion": "SERVICIO",
+      "desde": 134.847,
+      "hasta": 136.428,
+      "texto": "¡Oye, excelente servicio!",
+      "pausa_final": 0.2,
+      "nota": "va despues del tramo 10 (remate), aunque en el raw esta antes"
+    },
+    {
+      "n": 12,
+      "funcion": "CTA",
+      "desde": 148.42,
+      "hasta": 152.7,
+      "texto": "Los esperamos aquí en New Look Dental, Cancún, con las puertas abiertas.",
+      "pausa_final": 0.2
+    }
+  ],
+  "sin_voz": [
+    {
+      "que": "tarjeta de cierre a pantalla completa (mosaico de tarjetas flotando despacio, sin persona) con 'NEW LOOK DENTAL — CANCÚN / TU DENTISTA EN CANCÚN'",
+      "donde": "despues del tramo 12, a partir de 152,7 s del raw; 2,0 s; cierre en seco, sin fundido",
+      "grafico": true
+    }
+  ]
+}

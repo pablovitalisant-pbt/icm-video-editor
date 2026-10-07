@@ -27,6 +27,9 @@ MIN_FONDO, MIN_FONDO_PANEL = 0.98, 0.95
 PANTALLA = (0.70, 0.75)                 # ancho y alto mínimos del contenido (zona pantalla, S-065)
 PANEL = (0.70, 0.55)                    # ídem dentro del panel
 LIBRE = (0.50, 0.50)                    # ídem dentro de cada rectángulo libre
+AGRANDAR = "agrandar los dibujos y las letras, no el bloque que los contiene"   # S-094
+AGRANDAR_ALTO = ("agrandar los dibujos y las letras y repartirlos en todo el alto de la "
+                 "zona segura; un bloque vacío más grande no lo arregla")
 
 
 class ErrorCapa(Exception):
@@ -202,7 +205,7 @@ def _provecho(caja, rect, mins, quien):
     a = (caja["x1"] - caja["x0"]) / (rect["x1"] - rect["x0"])
     h = (caja["y1"] - caja["y0"]) / (rect["y1"] - rect["y0"])
     d = (f"ocupa {a * 100:.0f} % del ancho {quien} y {h * 100:.0f} % del alto (mínimo "
-         f"{mins[0] * 100:.0f} % y {mins[1] * 100:.0f} %): agrandar")
+         f"{mins[0] * 100:.0f} % y {mins[1] * 100:.0f} %): {AGRANDAR}")
     return a >= mins[0] and h >= mins[1], {"ancho": round(a, 3), "alto": round(h, 3)}, d
 
 
@@ -218,7 +221,7 @@ def _libres(cont, libres, escala):
         medido.append({"libre": libre["nombre"], "ancho": round(a, 3), "alto": round(h, 3)})
         if a < LIBRE[0] or h < LIBRE[1]:
             fallas.append(f'la zona libre "{libre["nombre"]}" ocupa {a * 100:.0f} % del ancho y '
-                          f"{h * 100:.0f} % del alto (mínimo 50 % y 50 %): agrandar")
+                          f"{h * 100:.0f} % del alto (mínimo 50 % y 50 %): {AGRANDAR}")
     if not medido:
         return False, medido, "el gráfico no está en una zona libre: moverlo a una banda libre"
     return not fallas, medido, "; ".join(fallas) or f"aprovecha {len(medido)} zona(s) libre(s)"
@@ -286,10 +289,10 @@ def medir_grafico(leer, g, zona_segura, lienzo, cada, escala=ESCALA):
         if g["zona"] == "pantalla":
             ok, medido, detalle = _provecho(caja, zona_segura, PANTALLA, "de la zona segura")
             if not ok and caja is not None and medido["alto"] < PANTALLA[1]:
-                # S-065: el aviso por alto dice qué hacer con el alto entero, no solo cuánto mide.
+                # S-065, S-094: el aviso por alto dice qué agrandar y que un bloque vacío
+                # más grande no lo arregla.
                 detalle = (f"el contenido ocupa {medido['alto'] * 100:.0f} % del alto de la zona "
-                           f"segura (mínimo {PANTALLA[1] * 100:.0f} %): agrandar los dibujos y "
-                           "repartir el contenido en todo el alto de la zona segura")
+                           f"segura (mínimo {PANTALLA[1] * 100:.0f} %): {AGRANDAR_ALTO}")
         else:
             ok, medido, detalle = _libres(cont, g.get("libre") or [], escala)
 

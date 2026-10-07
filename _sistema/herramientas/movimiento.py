@@ -2,9 +2,10 @@
 imágenes para mirarlo (tiras de 12 cuadros seguidos en los momentos más rápidos y una
 hoja de cuadros). Con `--paquetes` (lo que se sabe de los gráficos del video: cada uno
 con su ventana y sus golpes) contesta, por golpe, si cambió algo, cuándo se lee y cómo
-entra; y por gráfico, cuánto queda quieto y cómo sale. Uso:
+entra; y por gráfico, cuánto queda quieto, cómo sale y cuál es su lugar. Uso:
 python movimiento.py <video> <carpeta> [--rapidos 2] [--hoja-max 120]
                      [--paquetes paquetes.json] [--telefono candidato.mp4]
+                     [--franjas franjas.json]
 """
 
 import argparse
@@ -343,6 +344,39 @@ def _paquetes(ruta):
     return graficos, datos.get("zona_segura")
 
 
+def _franjas(ruta):
+    """Los bloques medidos de `franjas.json` por id de gráfico. Si el archivo no existe,
+    no es JSON o no trae la lista `graficos`: el error de siempre."""
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+        graficos = datos["graficos"]
+        if not isinstance(graficos, list):
+            raise ValueError
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ErrorMovimiento(f"no se pudo leer {ruta}: le falta `graficos`") from None
+    return {str(g.get("id")): g for g in graficos if isinstance(g, dict)}
+
+
+def _bloques(entrada):
+    """Los bloques de un gráfico para `metricas.json`: `ancho` y `alto` de la caja,
+    `vacio` (la parte más vacía de sus dos ejes, 2 decimales) y `franja`. Un bloque sin
+    alto o sin ancho se salta. None si el gráfico no está en el archivo o trae `error`."""
+    if not isinstance(entrada, dict) or entrada.get("error"):
+        return None
+    salida = []
+    for b in entrada.get("bloques") or []:
+        caja = b.get("caja") or {}
+        ancho = (caja.get("x1") or 0) - (caja.get("x0") or 0)
+        alto = (caja.get("y1") or 0) - (caja.get("y0") or 0)
+        if not ancho or not alto:
+            continue
+        vacio = max((b.get("vacio_alto_px") or 0) / alto,
+                    (b.get("vacio_ancho_px") or 0) / ancho)
+        salida.append({"nombre": b.get("nombre"), "ancho": ancho, "alto": alto,
+                       "vacio": round(vacio, 2), "franja": b.get("franja")})
+    return salida
+
+
 def _texto(valor, por_defecto):
     """El texto tal como viene de `paquetes.json`, o el valor por defecto si falta."""
     return valor if isinstance(valor, str) else por_defecto
@@ -355,6 +389,12 @@ def _caja(datos, ancho, alto):
                                        for k in ("x0", "y0", "x1", "y1")):
         return datos
     return None
+
+
+def _caja_px(caja):
+    """La caja de `_lugar` con los nombres de las cajas de `paquetes.json`, o None."""
+    return None if caja is None else {"x0": caja[0], "y0": caja[1], "x1": caja[2],
+                                      "y1": caja[3]}
 
 
 def _lugar(g, zona_segura, ancho, alto, w, h):
@@ -452,7 +492,8 @@ def _traer(video, codec, fps, indices, ancho, alto):
             if k in quiero}
 
 
-def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios, vacio=None):
+def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios, vacio=None, lugar=None,
+                bloques=None):
     """Los golpes, el tramo quieto y la salida de un gráfico.
 
     `lee_ms` es el primer cuadro, después de T, en que se ve lo primero del golpe: la
@@ -519,7 +560,8 @@ def _de_grafico(g, E, fps, umbral, guardados, cuadros, cambios, vacio=None):
             "forma": _texto(g.get("forma"), ""),
             "zona": _texto(g.get("zona"), ""), "quieto_max_s": quieto,
             "quieto_desde_s": quieto_desde, "vacio_max_s": vacio_max,
-            "vacio_desde_s": vacio_desde, "salida": salida, "golpes": golpes}
+            "vacio_desde_s": vacio_desde, "salida": salida, "golpes": golpes,
+            "lugar": lugar, "bloques": bloques}
 
 
 def _hallazgos(hechos, fuentes):
@@ -581,12 +623,15 @@ def _telefono(video, ficha, graficos, carpeta):
         _armar(cuadros, etiquetas, TELEFONO_FILA, carpeta, "telefono.jpg")
 
 
-def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None):
+def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None, franjas=None):
     if telefono is not None and paquetes is None:
         raise ErrorMovimiento("--telefono necesita --paquetes")
+    if franjas is not None and paquetes is None:
+        raise ErrorMovimiento("--franjas necesita --paquetes")
     codec, ancho, alto, fps, duracion = _ficha(video)
     graficos, zona_segura = _paquetes(paquetes) if paquetes is not None else (None, None)
     ficha_telefono = _ficha(telefono) if telefono is not None else None
+    por_id = _franjas(franjas) if franjas is not None else {}
     w, h = _medida(ancho, alto, LADO)
     lugares = []
     for g in graficos or ():
@@ -642,8 +687,13 @@ def medir(video, carpeta, rapidos, hoja_max, paquetes=None, telefono=None):
               f"quieto máximo {datos['quieto_max']['segundos']} s: {carpeta}")
         return 0
 
+    datos["zona_segura"] = _caja(zona_segura, ancho, alto)
     datos["graficos"] = [_de_grafico(g, E, fps, umbral, guardados, cuadros, cambios,
-                                     vacios.get(g["id"])) for g in graficos]
+                                     vacios.get(g["id"]),
+                                     _caja_px(_lugar(g, zona_segura, ancho, alto,
+                                                     ancho, alto)),
+                                     _bloques(por_id.get(str(g["id"]))))
+                         for g in graficos]
     datos["hallazgos"] = _hallazgos(datos["graficos"], graficos)
     (carpeta / "metricas.json").write_text(
         json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -683,11 +733,13 @@ def main():
     analizador.add_argument("--hoja-max", type=int, default=120, dest="hoja_max")
     analizador.add_argument("--paquetes")
     analizador.add_argument("--telefono")
+    analizador.add_argument("--franjas")
     args = analizador.parse_args()
     try:
         return medir(Path(args.video), Path(args.carpeta), args.rapidos, args.hoja_max,
                      Path(args.paquetes) if args.paquetes else None,
-                     Path(args.telefono) if args.telefono else None)
+                     Path(args.telefono) if args.telefono else None,
+                     Path(args.franjas) if args.franjas else None)
     except ErrorMovimiento as exc:
         print(f"movimiento.py: {exc}", file=sys.stderr)
         return 2

@@ -1,0 +1,290 @@
+/* Glass Morphism — kit base (A-022, A-023)
+   Colores, tipografías, formas y clases base del estilo.
+   Nada de animaciones acá: el movimiento va en cada gráfico (GSAP). */
+
+@font-face { font-family: "Manrope"; src: url("fuentes/Manrope-wght.ttf"); font-weight: 200 800; font-display: block; }
+@font-face { font-family: "Inter"; src: url("fuentes/Inter-wght.ttf"); font-weight: 100 900; font-display: block; }
+
+:root {
+  /* --- Colores por rol (DESIGN.md §2) --- */
+  --color-vidrio-base: rgba(15, 23, 42, 0.62);   /* capa oscura: da el contraste de la tinta */
+  --color-vidrio-velo: rgba(255, 255, 255, 0.22);/* velo claro: el reflejo sobre la capa oscura */
+  --color-tinta: #FFFFFF;                        /* todo texto y todo número */
+  --color-tinta-2: rgba(226, 232, 240, 0.88);    /* texto de apoyo */
+  --color-borde: rgba(255, 255, 255, 0.38);      /* borde de vidrio */
+  --color-filo: rgba(255, 255, 255, 0.55);       /* filo de luz de arriba (inset) */
+  --color-acento-1: #8B5CF6;                     /* violeta: acento principal */
+  --color-acento-2: #22D3EE;                     /* cian: acento de apoyo */
+  --color-acento-3: #F472B6;                     /* rosa: solo manchas de fondo */
+  --color-fondo-profundo: #0B1220;               /* base de las manchas y de la pantalla oscura */
+  --color-sombra: rgba(2, 6, 23, 0.45);          /* la sombra que despega el vidrio */
+  --color-apagado: rgba(15, 23, 42, 0.4);        /* riel vacío, estados apagados */
+
+  /* --- Tipografías (§3) --- */
+  --fuente-titulos: "Manrope", "Arial", sans-serif;
+  --fuente-texto: "Inter", "Arial", sans-serif;
+  --titulo-min: 96px;
+  --texto-min: 56px;
+  --etiqueta-min: 44px;
+
+  /* --- Formas (§4) --- */
+  --radio-pildora: 999px;
+  --radio-tarjeta: 48px;
+  --radio-bloque: 64px;
+  --radio-pieza: 28px;
+  --borde-base: 2px;
+  --borde-grueso: 3px;
+  --desenfoque: blur(40px) saturate(150%);
+  --desenfoque-chico: blur(24px) saturate(150%);
+  --aire-bloque: 44px;
+  --grosor-cristal: var(--borde-base);
+  --dibujo-min: 200px;           /* §5: pictograma de una serie */
+  --dibujo-principal-min: 280px; /* §5: el pictograma que carga la idea */
+  --ancho-util: 950px;           /* §6: el ancho máximo del contenido */
+  --alto-caja-chica: 240px;      /* §3 del formato: e1, e3 y e5 caben en 240-420 */
+  --halo-texto: 0 2px 12px rgba(2, 6, 23, 0.45);  /* §3: halo, no contorno */
+
+  /* --- El vidrio (§4): las tres sombras del estilo --- */
+  --sombra-caja: inset 0 1px 0 var(--color-filo), 0 24px 60px var(--color-sombra);
+  --sombra-tarjeta: inset 0 1px 0 var(--color-filo), 0 16px 40px rgba(2, 6, 23, 0.38);
+  --sombra-pildora: inset 0 1px 0 var(--color-filo), 0 10px 24px rgba(2, 6, 23, 0.35);
+
+  /* --- Degradados del estilo (§2, §4, §6) --- */
+  --degradado-vidrio: linear-gradient(135deg, var(--color-vidrio-velo), rgba(255, 255, 255, 0.06));
+  --degradado-acento: linear-gradient(90deg, var(--color-acento-1), var(--color-acento-2));
+  --degradado-aurora-1: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(139, 92, 246, 0) 70%);
+  --degradado-aurora-2: radial-gradient(circle, rgba(34, 211, 238, 0.45), rgba(34, 211, 238, 0) 70%);
+  --degradado-aurora-3: radial-gradient(circle, rgba(244, 114, 182, 0.40), rgba(244, 114, 182, 0) 70%);
+  --fondo-panel: radial-gradient(circle at 18% 18%, rgba(139, 92, 246, 0.55), rgba(139, 92, 246, 0) 60%),
+                 radial-gradient(circle at 88% 72%, rgba(34, 211, 238, 0.45), rgba(34, 211, 238, 0) 60%),
+                 linear-gradient(160deg, #0B1220, #171033);
+  --fondo-pantalla: radial-gradient(circle at 20% 15%, rgba(139, 92, 246, 0.55), rgba(139, 92, 246, 0) 55%),
+                    radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.45), rgba(34, 211, 238, 0) 55%),
+                    radial-gradient(circle at 60% 50%, rgba(244, 114, 182, 0.35), rgba(244, 114, 182, 0) 50%),
+                    linear-gradient(200deg, #0B1220, #1A1030);
+
+  /* --- Pictogramas (§5): el vestido del estilo --- */
+  --icono-linea: var(--color-tinta);      /* la línea del pictograma es blanca */
+  --icono-relleno: var(--color-acento-1); /* el relleno, un acento del estilo */
+
+  /* --- Piezas (§5) --- */
+  --interruptor-ancho: 120px;
+  --interruptor-alto: 64px;
+  --riel-alto: 20px;
+  --trazo-ancho: 12px;   /* el trazo que se dibuja a mano (§5) */
+}
+
+/* --- Por defecto: un texto sin familia propia usa la de texto del estilo, no la del navegador --- */
+body { font-family: var(--fuente-texto); color: var(--color-tinta); }
+
+/* --- El vidrio (§4): la receta base de todo bloque --- */
+.k-vidrio {
+  background-color: var(--color-vidrio-base);
+  background-image: var(--degradado-vidrio);
+  backdrop-filter: var(--desenfoque);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+  padding: var(--aire-bloque);
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+}
+
+.k-caja {
+  background-color: var(--color-vidrio-base);
+  background-image: var(--degradado-vidrio);
+  backdrop-filter: var(--desenfoque);
+  border: var(--borde-grueso) solid var(--color-borde);
+  border-radius: var(--radio-bloque);
+  box-shadow: var(--sombra-caja);
+  padding: var(--aire-bloque);
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+}
+
+.k-panel {
+  background-color: var(--color-vidrio-base);
+  background-image: var(--degradado-vidrio);
+  backdrop-filter: var(--desenfoque);
+  border: var(--borde-grueso) solid var(--color-borde);
+  border-radius: var(--radio-bloque);
+  box-shadow: var(--sombra-caja);
+  padding: var(--aire-bloque);
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+}
+
+.k-tarjeta {
+  background-color: var(--color-vidrio-base);
+  background-image: var(--degradado-vidrio);
+  backdrop-filter: var(--desenfoque-chico);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+  padding: 36px;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+}
+
+.k-pildora {
+  display: inline-block;
+  background-color: var(--color-vidrio-base);
+  background-image: var(--degradado-vidrio);
+  backdrop-filter: var(--desenfoque-chico);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  box-shadow: var(--sombra-pildora);
+  padding: 18px 44px;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  font-size: var(--etiqueta-min);
+  text-transform: uppercase;
+  letter-spacing: 0.080em;
+}
+
+.k-etiqueta {
+  display: inline-block;
+  background-color: var(--color-vidrio-base);
+  background-image: var(--degradado-vidrio);
+  backdrop-filter: var(--desenfoque-chico);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  box-shadow: var(--sombra-pildora);
+  padding: 16px 40px;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  font-size: var(--etiqueta-min);
+  text-transform: uppercase;
+  letter-spacing: 0.080em;
+}
+
+/* --- Textos (§3) --- */
+.k-titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: var(--titulo-min);
+  line-height: 1.10;
+  letter-spacing: -0.020em;
+  color: var(--color-tinta);
+  text-shadow: var(--halo-texto);
+}
+
+.k-texto {
+  font-family: var(--fuente-texto);
+  font-weight: 500;
+  font-size: var(--texto-min);
+  line-height: 1.35;
+  letter-spacing: -0.010em;
+  color: var(--color-tinta);
+  text-shadow: var(--halo-texto);
+}
+
+.k-texto-suave {
+  font-family: var(--fuente-texto);
+  font-weight: 500;
+  font-size: var(--texto-min);
+  line-height: 1.35;
+  letter-spacing: -0.010em;
+  color: var(--color-tinta-2);
+}
+
+.k-numero {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: 160px;
+  line-height: 1;
+  letter-spacing: -0.020em;
+  color: var(--color-tinta);
+  text-shadow: var(--halo-texto);
+}
+
+/* Mascara de texto (§7): el texto sube tras ella. Adentro el texto es un bloque,
+   para que su caja sea la de su renglon y no el cuadro entero de la fuente */
+.k-mascara {
+  display: block;
+  overflow: hidden;
+}
+
+.k-mascara > * {
+  display: block;
+}
+
+/* --- Piezas (§5) --- */
+
+/* Riel de progreso: el riel y su relleno */
+.k-riel {
+  position: relative;
+  height: var(--riel-alto);
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-apagado);
+  border: var(--borde-base) solid var(--color-borde);
+  overflow: hidden;
+}
+
+.k-riel-relleno {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radio-pildora);
+  background-image: var(--degradado-acento);
+  transform-origin: 0% 50%;
+}
+
+/* Interruptor: la casilla y su perilla */
+.k-interruptor {
+  position: relative;
+  width: var(--interruptor-ancho);
+  height: var(--interruptor-alto);
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-vidrio-base);
+  background-image: var(--degradado-vidrio);
+  backdrop-filter: var(--desenfoque-chico);
+  border: var(--borde-base) solid var(--color-borde);
+  box-shadow: var(--sombra-pildora);
+}
+
+.k-perilla {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-tinta);
+  box-shadow: 0 4px 10px var(--color-sombra);
+}
+
+/* Pictograma vestido de vidrio: dentro de una pieza, nunca suelto (§5) */
+.k-pictograma {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.10);
+  border: var(--borde-base) solid var(--color-borde);
+  border-radius: var(--radio-pieza);
+  padding: 24px;
+}
+
+/* Mancha de fondo (aurora): el color del estilo vive acá (§4) */
+.k-aurora {
+  position: absolute;
+  border-radius: var(--radio-pildora);
+  filter: blur(120px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.k-aurora-1 { background-image: var(--degradado-aurora-1); }
+.k-aurora-2 { background-image: var(--degradado-aurora-2); }
+.k-aurora-3 { background-image: var(--degradado-aurora-3); }
+
+/* Trazo dibujado a mano (§5): lo único que se dibuja con línea */
+.k-trazo {
+  fill: none;
+  stroke: var(--color-acento-2);
+  stroke-width: var(--trazo-ancho);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

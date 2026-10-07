@@ -1,0 +1,48 @@
+{
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 5.474
+    },
+    {
+      "tipo": "pop",
+      "t": 8.21
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 16.291
+    },
+    {
+      "tipo": "ding",
+      "t": 19.174
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 25.881
+    },
+    {
+      "tipo": "magia",
+      "t": 32.362
+    },
+    {
+      "tipo": "pop",
+      "t": 34.451
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 36.16
+    },
+    {
+      "tipo": "pop",
+      "t": 44.522
+    },
+    {
+      "tipo": "ding",
+      "t": 48.205
+    },
+    {
+      "tipo": "magia",
+      "t": 53.741
+    }
+  ]
+}

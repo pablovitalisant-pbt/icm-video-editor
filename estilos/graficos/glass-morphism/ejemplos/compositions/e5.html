@@ -1,0 +1,53 @@
+<template id="e5-template">
+  <div id="root" data-composition-id="e5" data-width="1080" data-height="1920" data-duration="5">
+    <div id="e5-g1" class="k-caja e5-caja">
+      <span class="k-mascara"><span class="k-titulo">Publica hoy</span></span>
+
+      <div class="e5-accion">
+        <span id="e5-g2" class="k-pildora">EMPEZAR AHORA</span>
+        <svg id="e5-g3" width="200" height="200"><use href="iconos/iconos.svg#i-arrow-right"></use></svg>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="e5"] .e5-caja {
+        position: absolute; left: 110px; right: 110px; top: 640px;
+        display: flex; flex-direction: column; align-items: center; gap: 40px;
+      }
+      [data-composition-id="e5"] .e5-accion {
+        display: flex; align-items: center; gap: 40px;
+      }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 5;
+
+        function entra(sel, dureza, desde, hasta, t) {
+          tl.fromTo(sel, desde, Resortes.hacia(dureza, hasta), t);
+          tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.066 }, t);
+        }
+
+        entra("#e5-g1", "medio", { scale: 0.94, y: 28 }, { scale: 1, y: 0 }, 0);
+        entra(".k-mascara .k-titulo", "pesado", { yPercent: 110 }, { yPercent: 0 }, 0.12);
+        entra("#e5-g2", "seco", { scale: 0.90, y: 14 }, { scale: 1, y: 0 }, 0.30);
+        entra("#e5-g3", { respuesta: 0.3, amortiguacion: 0.6 }, { scale: 0.60, rotation: -6 }, { scale: 1, rotation: 0 }, 0.46);
+
+        /* un solo pulso sobre la accion cuando ya se leyo (§7: destacado) */
+        tl.to("#e5-g2", { scale: 1.02, duration: 0.15, ease: "power2.inOut" }, 1.10);
+        tl.to("#e5-g2", { scale: 1, duration: 0.15, ease: "power2.inOut" }, 1.25);
+
+        /* reposo y salida */
+        tl.to("#e5-g1", { scale: 1.015, duration: fin - 0.35 - 1.5, ease: "none" }, 1.5);
+        tl.to("#e5-g1", { y: -60, duration: 0.30, ease: "power2.in" }, fin - 0.35);
+        tl.to("#e5-g1", { opacity: 0, duration: 0.066 }, fin - 0.14);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["e5"] = tl;
+      })();
+    </script>
+  </div>
+</template>

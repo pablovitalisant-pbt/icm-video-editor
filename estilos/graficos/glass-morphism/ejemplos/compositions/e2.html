@@ -1,0 +1,63 @@
+<template id="e2-template">
+  <div id="root" data-composition-id="e2" data-width="1080" data-height="1920" data-duration="5">
+    <div id="e2-g1" class="k-tarjeta e2-paso">
+      <svg width="200" height="200"><use href="iconos/iconos.svg#i-pencil-simple"></use></svg>
+      <span class="k-texto e2-rotulo">GUION</span>
+    </div>
+
+    <div id="e2-g2" class="k-tarjeta e2-paso">
+      <svg width="200" height="200"><use href="iconos/iconos.svg#i-video-camera"></use></svg>
+      <span class="k-texto e2-rotulo">RODAJE</span>
+    </div>
+
+    <div id="e2-g3" class="k-tarjeta e2-paso">
+      <svg width="200" height="200"><use href="iconos/iconos.svg#i-upload-simple"></use></svg>
+      <span class="k-texto e2-rotulo">SUBIDA</span>
+    </div>
+
+    <style>
+      [data-composition-id="e2"] .e2-paso {
+        position: absolute; top: 620px; width: 295px;
+        display: flex; flex-direction: column; align-items: center; gap: 28px;
+      }
+      [data-composition-id="e2"] #e2-g1 { left: 65px; }
+      [data-composition-id="e2"] #e2-g2 { left: 392px; }
+      [data-composition-id="e2"] #e2-g3 { left: 719px; }
+      [data-composition-id="e2"] .e2-rotulo { text-align: center; }
+    </style>
+
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var fin = 5;
+
+        function entra(sel, dureza, desde, hasta, t) {
+          tl.fromTo(sel, desde, Resortes.hacia(dureza, hasta), t);
+          tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.066 }, t);
+        }
+
+        /* serie de tres: escalonado de 0.18 s (DESIGN.md §7) */
+        entra("#e2-g1", "medio", { scale: 0.94, y: 28 }, { scale: 1, y: 0 }, 0);
+        entra("#e2-g2", "medio", { scale: 0.94, y: 28 }, { scale: 1, y: 0 }, 0.18);
+        entra("#e2-g3", "medio", { scale: 0.94, y: 28 }, { scale: 1, y: 0 }, 0.36);
+
+        /* el pictograma es lo unico que entra torcido y se endereza (§7) */
+        entra("#e2-g1 svg", { respuesta: 0.3, amortiguacion: 0.6 }, { scale: 0.60, rotation: -6 }, { scale: 1, rotation: 0 }, 0.10);
+        entra("#e2-g2 svg", { respuesta: 0.3, amortiguacion: 0.6 }, { scale: 0.60, rotation: -6 }, { scale: 1, rotation: 0 }, 0.28);
+        entra("#e2-g3 svg", { respuesta: 0.3, amortiguacion: 0.6 }, { scale: 0.60, rotation: -6 }, { scale: 1, rotation: 0 }, 0.46);
+
+        /* reposo: el grupo entero crece muy lento, una sola vez */
+        tl.to(["#e2-g1", "#e2-g2", "#e2-g3"], { scale: 1.015, duration: fin - 0.35 - 1.5, ease: "none" }, 1.5);
+
+        /* salida */
+        tl.to(["#e2-g1", "#e2-g2", "#e2-g3"], { y: -60, duration: 0.30, ease: "power2.in" }, fin - 0.35);
+        tl.to(["#e2-g1", "#e2-g2", "#e2-g3"], { opacity: 0, duration: 0.066 }, fin - 0.14);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["e2"] = tl;
+      })();
+    </script>
+  </div>
+</template>

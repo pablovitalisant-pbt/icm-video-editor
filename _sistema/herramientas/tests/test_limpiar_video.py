@@ -327,6 +327,31 @@ class TestLimpiarVideo(Base):
         self.assertEqual(json.loads((video / "limpieza.json").read_text(encoding="utf-8"))["video"],
                          video.name)
 
+    def test_autoeval_solo_medios(self):
+        """Los medios de graficos/autoeval/ se van con B10c; los .json de adentro quedan (S-099)."""
+        entregado(self.video)
+        medios = [("graficos/autoeval/p1/bordes/01.png", 5),
+                  ("graficos/autoeval/p1/muestras/inicio.png", 5)]
+        for rel, tam in medios:
+            escribir(self.video, rel, tam)
+        for rel in ("graficos/autoeval/p1/puntos.json", "graficos/autoeval/p1/revision.json",
+                    "graficos/autoeval/p1/critico.json", "graficos/autoeval/veredicto.json"):
+            escribir_texto(self.video, rel, "{}")
+        r = self.correr()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.lineas(r),
+                         [linea_listado(rel, "B10c", tam) for rel, tam in medios] +
+                         ["SE PUEDE LIMPIAR: 2 archivos, 0.0 MB (con --aplicar)"])
+        self.assertEqual(self.correr("--aplicar").returncode, 0)
+        for rel, _tam in medios:
+            self.assertFalse((self.video / rel).exists(), rel)
+        for rel in ("graficos/autoeval/p1/puntos.json", "graficos/autoeval/p1/revision.json",
+                    "graficos/autoeval/p1/critico.json", "graficos/autoeval/veredicto.json"):
+            self.assertTrue((self.video / rel).exists(), rel)
+        self.assertEqual([(b["ruta"], b["regenera"]) for b in self.limpieza()["limpiezas"][0]["borrados"]],
+                         [(rel, "B10c") for rel, _tam in medios])
+        self.assertEqual(self.lineas(self.correr("--aplicar")), ["NADA QUE LIMPIAR"])
+
     def test_nada_que_limpiar(self):
         """Video entregado sin ninguna carpeta de la tabla: NADA QUE LIMPIAR."""
         video = self.base / "solo final"

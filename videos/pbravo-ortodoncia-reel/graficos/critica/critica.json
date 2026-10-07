@@ -1,0 +1,42 @@
+{
+  "video": "pbravo-ortodoncia-reel",
+  "vueltas": [
+    {"n": 1, "revisado": "r1", "arreglos": []},
+    {
+      "n": 2,
+      "revisado": "r2",
+      "arreglos": [
+        {"problema": 1, "que": "g05 se rehizo como lista con las tres cosas que el video dice a la vista: el punto del resultado con su diente, el del antes y despues con un interruptor que pasa la perilla de antes a despues (el antes y el despues ahora se ven, no se leen), y el del doctor con su estetoscopio; cada punto se prende cuando se dice su palabra"},
+        {"problema": 2, "que": "g02, g03 y g04 dejaron de ser la misma pieza sola: g02 son dos fichas con el pictograma al costado y el nombre tras una mascara, y la del doctor se cambia por la de la paciente en el mismo lugar; g03 son dos placas centradas que se reemplazan (la del principio sube y se va, la del despues entra desde abajo); g04 es el texto con la linea escrita a mano y los dos dibujos que caen donde la linea los alcanza. Cada una con su disposicion y su entrada"},
+        {"problema": 3, "que": "g05 entra entera en su primer golpe, con las tres filas puestas a media luz hasta que les toca su palabra: la banda queda llena desde el primer segundo; y a los ocho graficos se les dio el reposo del estilo (DESIGN.md seccion 7), que es lo que los mantiene moviendose durante los seis segundos que antes quedaban quietos"}
+      ]
+    },
+    {
+      "n": 3,
+      "revisado": "r3",
+      "arreglos": [
+        {"problema": 1, "que": "g05 dejo de decir el antes y despues con un rotulo, la flecha de intercambio y un interruptor genericos: ahora lo dice el dibujo, el propio diente del segundo punto, que entra torcido y apagado (el antes) y se endereza y se enciende en el mismo lugar justo cuando se dice la palabra (el despues); el plan se corrigio con el (visual-moments.json y paquetes.json pedian el pictograma que ya no estaba, y revisar_kit los compara)"},
+        {"problema": 2, "que": "g04 ya no es la caja con su titulo y un par de piezas en fila, que era la misma disposicion que g03: ahora es una definicion —el titulo arriba a la izquierda, la linea escrita a mano subiendo en diagonal, y los dos dibujos, el diente y el dia, saliendo cada uno de una punta de la linea donde la linea lo alcanza, uno primero y otro despues—; y g02 ya no cambia de ficha encendiendo una y apagando la otra: la del doctor se va con movimiento (su nombre se corre y sale de su recorte, la ficha entera baja y se achica) y recien cuando no queda nada de ella la de la paciente sube desde abajo y se asienta en el mismo lugar, con su nombre subiendo tras la mascara"},
+        {"problema": 3, "que": "el cruce de las dos fichas de g02 se adelanto para que el movimiento este a la vista cuando el control de movimiento mira: ese control no mira un instante cualquiera sino una grilla pareja de cuadros (paso 0,186 s sobre los 55,572 s del video), y el ultimo cuadro que cae antes del golpe de la paciente (14,613 s) es el de los 14,497 s, asi que la ficha de la paciente ya esta a media luz y ya empezo a subir en ese cuadro; ademas, al rehacer g04 con los dibujos pegados a la linea, el recorte que los destapa se puso sobre cada dibujo (clip-path) en vez de una cortina que lo tapara, porque el control de desborde mide lo que se ve, transformaciones incluidas, y un dibujo corrido dentro de una cortina que recorta siempre queda marcado"}
+      ]
+    },
+    {
+      "n": 4,
+      "revisado": "r4",
+      "arreglos": [
+        {"problema": 1, "que": "g05 no se intenta una tercera vez: para que el antes y el despues se vean de verdad hacen falta los dos estados a la vez, y el grafico ya lleva el diente enderezado y encendido del segundo punto (el despues) y el diente de 'EL RESULTADO' en el tercero; meter tambien el diente torcido del antes pide una segunda pieza de 200 px en una fila que ya mide unos 898 px de los 950 utiles con su rotulo de 621, asi que no entra sin bajar los pictogramas del minimo del kit (200 px) o el rotulo del minimo de etiqueta (44 px), y eso rompe la legibilidad y la composicion, que estan en 8. Dos arreglos distintos ya se probaron (el interruptor, y despues el diente que se endereza) y la etapa no admite un tercero: el problema va a 'Decidi yo' de B11 con esta razon"},
+        {"problema": 2, "que": "las dos salidas que el lector vio apagarse en su sitio ahora salen con movimiento a la vista: en g02 la tarjeta del doctor ya no baja 100 px encogiendo apenas a 0,96 con una curva que arranca lenta (power2.in), sino que baja 150 px y se achica a 0,84 con una curva que arranca rapida (power2.out), asi que el descenso y el encogimiento estan en los cuadros que mira el control (c430-c432); su nombre sigue saliendo de su recorte y la ficha de la paciente sigue entrando con su resorte y su mascara, en los mismos tiempos. En g07 la salida, que la medida leia como 'corte' de 33 ms porque solo se veia el ultimo cuadro de opacidad, ahora baja la caja entera y las tres filas 150 px y las achica a 0,86 con la misma curva rapida, y la opacidad baja recien en los dos ultimos cuadros: la medida la lee como 'movimiento' de 367 ms, igual que las otras siete"},
+        {"problema": 3, "que": "g07 dejo de ser una columna de piezas sueltas a la izquierda, que era la misma receta que g06: los tres puntos ahora viven adentro de una sola pieza de vidrio (#g07-caja, todo el lugar, con 18 px de aire) que entra con ellos, hace el reposo con ellos y sale con ellos, asi que el grafico es una pieza sola y no un apilado; la barra se fue (con la caja puesta no queda alto para ella, y el plan pide tres pildoras, no una barra) y el destacado que baja sigue encendiendo cada dibujo, pero ahora lo hace dentro de un marco: para decir en que se parecen g06 y g07 habria que nombrar ese marco, y la falla 17 dice que si hay que nombrar las piezas no es esa falla"}
+      ]
+    },
+    {
+      "n": 5,
+      "revisado": "r5",
+      "arreglos": [
+        {"problema": 1, "que": "g06 dejo de ser una columna como g05: la ficha de la mama queda en el borde del lugar y sus dos filas de abajo bajan un escalon cada una a la derecha (left 185 y 305), asi que los dos graficos seguidos que el lector nombro ('una columna de tres filas' en g05 y en g06) ya no tienen la misma disposicion; la falla 17 mira la disposicion de cada uno de los dos y basta con que uno cambie. No se toco g05: sus tres filas miden 684, 850 y 892 px de los 950 utiles, o sea que a la mas larga le quedan 58 px, y no puede escalonarse sin bajar los pictogramas de los 200 px del minimo del kit o los rotulos de los 44 px del minimo de etiqueta; g06 tenia 165 px libres en su segunda fila y era el que podia moverse"},
+        {"problema": 2, "que": "g05 no se intenta una tercera vez: ya se probaron dos arreglos distintos (el interruptor que pasaba la perilla de antes a despues, en la vuelta 2, y el propio diente que entra torcido y se endereza y se enciende, en la 3) y el problema del antes y despues sigue; la razon por la que no entra sin romper otra regla esta dicha en la vuelta 4 y va a 'Decidi yo' de B11"},
+        {"problema": 3, "que": "g07 dejo la caja: la tarjeta de vidrio que enmarcaba los tres puntos era el cambio de la vuelta 4 y la falla 8 que el lector marco en g07 no estaba en la vuelta 3, asi que se corrige ese cambio primero: la caja se fue, las filas vuelven al borde del lugar (left 65) y cada dibujo se enciende en su punto; la salida de la vuelta 4 se queda (baja 150 px y se achica a 0,86 con la curva que arranca rapida), que es la que la medida lee como movimiento y no como corte. Lo que queda de ese problema es del plan y no del dibujo: los tres puntos de g07 son los tres rotulos que el video dice ('muy profesional', '100 % recomendable', 'excelente servicio') y el pictograma de cada uno es el del motor mas parecido; para que cada punto fuera un dibujo propio habria que cambiar que dice cada golpe o que grafico lleva la idea, y eso no se arregla en el grafico: va por visual-moments.json (B06) y de ahi B07 en adelante, como dice el paso 3 de B11. La vuelta 5 no trajo ningun hallazgo grave en metricas.json"}
+      ]
+    }
+  ]
+}

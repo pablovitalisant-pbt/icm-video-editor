@@ -61,7 +61,7 @@ Una etapa que no aparece aquí no existe para el agente editor. Cada ruta se pue
 | Marcas (colores, tipografías, logos de cada dueño) | `marcas/<dueño>/` |
 | Análisis de cada video de referencia | `referencias/<id>/` |
 | Videos editados | `videos/<id>/` |
-| Qué gráfico necesita cada idea, cuándo está bien hecho y cómo se les pone nota a los de un video | `_sistema/graficos/DECIDIR.md`, `_sistema/graficos/REVISAR.md`, `_sistema/graficos/CRITICA.md` |
+| Qué gráfico necesita cada idea, cuándo está bien hecho y cómo se revisa el candidato antes de mostrarlo | `_sistema/graficos/DECIDIR.md`, `_sistema/graficos/REVISAR.md`, `_sistema/graficos/CRITICA.md` |
 | Motor de los gráficos (comandos, reglas, resortes, cómo entrar y salir) | `_sistema/hyperframes/CONTEXT.md` |
 | Herramientas | `_sistema/herramientas/CONTEXT.md` |
 | Perfiles de formato (reel, largo) | `_sistema/formatos/<formato>.md` |

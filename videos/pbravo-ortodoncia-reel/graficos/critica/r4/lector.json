@@ -1,0 +1,45 @@
+{
+  "quien": "aparte",
+  "fallas": {
+    "1": {"se_ve": false, "donde": "r4/metricas.json y r4/hoja.jpg: sin hallazgo 'tarde'; los 20 golpes se leen entre 4 y 40 ms (tope 150) y los inicio_ms negativos (-89 a -114 ms) son el arranque de la entrada, que llega a su palabra"},
+    "2": {"se_ve": false, "donde": "r4/g02-g3.jpg (c430-c431) y r4/g03-g1.jpg: la tarjeta 'DR. MONTAÑEZ' se achica mientras se va (c429-c431) y cada entrada trae escala o mascara; r4/metricas.json sin hallazgo 'fundido'"},
+    "3": {"se_ve": false, "donde": "r4/g03-g1.jpg y r4/g04-g1.jpg: lo que entra lo hace en su palabra o hasta 114 ms antes, dentro de la entrada; en las tiras no se ve ninguna pieza completa antes de nombrarse"},
+    "4": {"se_ve": false, "donde": "r4/g04-g1.jpg (c706) y r4/g06-g1.jpg: la placa y sus piezas llegan juntas; r4/metricas.json sin hallazgo 'vacio' y el vacio maximo es 0,1 s (g02)"},
+    "5": {"se_ve": false, "donde": "r4/hoja.jpg y r4/metricas.json: del ultimo golpe de cada grafico a su salida hay mas de un segundo (g05, ultimo golpe 34,451 s, visible hasta 36,16 s; g07, 49,902 s hasta 52,059 s)"},
+    "6": {"se_ve": false, "donde": "r4/telefono.jpg y r4/g06-g3.jpg: los textos quedan con aire dentro de sus piezas; 'PAOLA REYES' se parte en dos renglones pero el corte es entre palabras"},
+    "7": {"se_ve": true, "donde": "g05, 25,9 s (r4/g05-g1.jpg): las filas 'EL RESULTADO' y 'EL ANTES Y DESPUES' llevan el mismo pictograma de diente; tapando el rotulo no se distinguen"},
+    "8": {"se_ve": true, "donde": "g05, 25,9 s (r4/g05-g1.jpg) y g07, 44,5 s (r4/g07-g1.jpg): listas de tres rotulos con un pictograma chico al lado; el rotulo serviria igual con el texto de otra idea"},
+    "9": {"se_ve": false, "donde": "r4/metricas.json: sin hallazgo 'vacio'; el vacio maximo por grafico es 0,1 s (g02, desde 14,367 s) y 0,033 s (g03, desde 19,467 s), muy por debajo de 1 s; contra el lugar de cada grafico (x 65-1015, y 270-960) las placas lo llenan"},
+    "10": {"se_ve": false, "donde": "r4/metricas.json y r4/g04-g1.jpg: los unicos bloques con vacio 0,5 o mas son auroras del fondo (manchas sin contorno, no tarjetas ni ventanas); la placa mayor con contenido, '#g04-placa' (758 por 617), trae 0,37"},
+    "11": {"se_ve": false, "donde": "r4/g02-g3.jpg (c430) y r4/g03-g2.jpg (c577): el texto que se va ya no esta cuando llega el que entra; ningun cuadro muestra los dos textos a la vez"},
+    "12": {"se_ve": false, "donde": "r4/g02-g2.jpg (c286) y r4/g02-g3.jpg: la pildora 'ORTODONCIA' y la tarjeta entran con su contenido a la misma escala que la caja, la del DESIGN.md"},
+    "13": {"se_ve": false, "donde": "r4/metricas.json: el quieto mas largo es 0,767 s (g05, desde 29,2 s), muy por debajo de 2 s; sin hallazgo 'quieto'"},
+    "14": {"se_ve": false, "donde": "r4/g06-g3.jpg y r4/g07-g3.jpg: las piezas llevan su sombra y se despegan de la aurora y del video"},
+    "15": {"se_ve": false, "donde": "r4/hoja.jpg y r4/tira_rapido_2.jpg: entradas distintas (mascara, contador, escala, trazo), sin particulas, giros, rebote ni marcos; 'NEW LOOK DENTAL' (g08) va sobre su caja de vidrio"},
+    "16": {"se_ve": false, "donde": "r4/telefono.jpg y r4/g07-g3.jpg: los rotulos con sus tildes (CAIDOS, DESPUES, MAMA, CAYO, CANCUN, MONTAÑEZ)"},
+    "17": {"se_ve": true, "donde": "r4/g05-g1.jpg (una columna de tres filas) y r4/g06-g1.jpg (una columna de tres filas): los dos graficos seguidos apilan pictograma y rotulo a la izquierda, y g07 repite la misma columna"},
+    "18": {"se_ve": false, "donde": "r4/telefono.jpg: a 360 px se leen los rotulos y en g08 'NEW LOOK DENTAL' (r4/g08-g1.jpg) es el texto mejor leido de su pantalla"},
+    "19": {"se_ve": false, "donde": "r4/tira_rapido_2.jpg (52,0-52,4 s) y r4/g06-g3.jpg: los cambios son escalas, mascaras y el conteo de la entrada; nada salta de un cuadro al otro"},
+    "20": {"se_ve": false, "donde": "r4/hoja.jpg: solo vidrio oscuro translucido, tinta blanca y los acentos violeta y cian del DESIGN.md, dos por pantalla como maximo"}
+  },
+  "notas": {
+    "idea": {"nota": 6, "evidencia": "g05, 25,9 s (r4/g05-g1.jpg): tres filas de pictograma y rotulo y el mismo diente para 'EL RESULTADO' y 'EL ANTES Y DESPUES'; sin leer el rotulo no se distinguen"},
+    "legibilidad": {"nota": 8, "evidencia": "r4/telefono.jpg: los 20 rotulos se leen a 360 px y en g08 'NEW LOOK DENTAL' (r4/g08-g1.jpg) es lo mejor leido de su pantalla"},
+    "movimiento": {"nota": 8, "evidencia": "r4/g03-g1.jpg: la tarjeta entra con escala y el rotulo sube tras mascara; en r4/g02-g3.jpg la tarjeta 'DR. MONTAÑEZ' se achica al salir, ninguna entrada ni salida es solo opacidad"},
+    "ritmo": {"nota": 7, "evidencia": "g06 y g07, 36,2 s y 44,5 s (r4/g06-g1.jpg y r4/g07-g1.jpg): los dos seguidos son la misma columna de filas de pictograma y rotulo"},
+    "look": {"nota": 8, "evidencia": "r4/hoja.jpg y g07 a 44,5 s (r4/g07-g1.jpg): vidrio oscuro translucido, filo claro arriba, tinta blanca y los acentos violeta y cian del DESIGN.md, dos por pantalla"},
+    "sincronia": {"nota": 9, "evidencia": "r4/metricas.json: los 20 golpes se leen entre 4 y 40 ms (tope 150); el peor, g06 golpe 1 a 36,16 s"},
+    "composicion": {"nota": 8, "evidencia": "r4/metricas.json: sin hallazgo 'vacio' y ningun bloque con vacio 0,5 salvo las auroras del fondo; las piezas se despegan con su sombra (r4/g06-g3.jpg)"},
+    "terminacion": {"nota": 8, "evidencia": "r4/telefono.jpg y r4/g06-g3.jpg: los rotulos con aire dentro de sus piezas, sin palabras cortadas, y todos con tilde (CAIDOS, DESPUES, MAMA, CANCUN)"}
+  },
+  "problemas": [
+    {"grafico": "g05", "t": 25.9, "que": "las tres filas de pictograma y rotulo repiten la disposicion de g06 y g07: tres listas en columna seguidas (r4/g05-g1.jpg, r4/g06-g1.jpg, r4/g07-g1.jpg)", "causa": "el mismo armado de filas con pictograma y pildora en los tres graficos seguidos", "criterio": "ritmo"},
+    {"grafico": "g05", "t": 32.4, "que": "el 'antes y despues' es un rotulo con el mismo diente marcado que 'EL RESULTADO'; ni el antes ni el despues se ven (r4/g05-g2.jpg)", "causa": "un pictograma generico para dos ideas distintas", "criterio": "idea"},
+    {"grafico": "g07", "t": 44.5, "que": "tres rotulos de servicio ('MUY PROFESIONAL', '100 % RECOMENDABLE', 'EXCELENTE SERVICIO') con pictogramas que servirian para cualquier idea: una lista de presentacion, no un grafico (r4/g07-g1.jpg)", "causa": "cada idea se resuelve con un rotulo y el pictograma del motor mas parecido", "criterio": "idea"}
+  ],
+  "anteriores": [
+    {"problema": 1, "sigue": true, "donde": "r4/g05-g2.jpg"},
+    {"problema": 2, "sigue": false, "donde": "r4/g02-g3.jpg"},
+    {"problema": 3, "sigue": true, "donde": "r4/g07-g1.jpg"}
+  ]
+}

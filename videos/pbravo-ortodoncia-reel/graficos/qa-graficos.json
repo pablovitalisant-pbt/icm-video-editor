@@ -1,0 +1,385 @@
+{
+  "capa": "videos\\pbravo-ortodoncia-reel\\graficos\\capa.webm",
+  "paquetes": "videos\\pbravo-ortodoncia-reel\\graficos\\paquetes.json",
+  "ok": true,
+  "graficos": [
+    {
+      "id": "g01",
+      "zona": "banda",
+      "t_lleno": 6.074,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.7594,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 0.2
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 0.2 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 1.0,
+            "t": 0.05
+          },
+          "esperado": 0.95,
+          "detalle": "a los 0.1 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 0.941,
+            "alto": 0.965
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 94 % del ancho del panel y 97 % del alto (mínimo 70 % y 55 %): agrandar los dibujos y las letras, no el bloque que los contiene"
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "zona": "banda",
+      "t_lleno": 14.963,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.7594,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 8.02
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 8.0 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 1.0,
+            "t": 7.87
+          },
+          "esperado": 0.95,
+          "detalle": "a los 7.9 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 0.737,
+            "alto": 0.646
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 74 % del ancho del panel y 65 % del alto (mínimo 70 % y 55 %): agrandar los dibujos y las letras, no el bloque que los contiene"
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "zona": "banda",
+      "t_lleno": 19.774,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.7594,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 16.49
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 16.5 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 1.0,
+            "t": 16.34
+          },
+          "esperado": 0.95,
+          "detalle": "a los 16.3 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 0.76,
+            "alto": 0.62
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 76 % del ancho del panel y 62 % del alto (mínimo 70 % y 55 %): agrandar los dibujos y las letras, no el bloque que los contiene"
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "zona": "banda",
+      "t_lleno": 24.11,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.7594,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 23.57
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 23.6 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 1.0,
+            "t": 23.42
+          },
+          "esperado": 0.95,
+          "detalle": "a los 23.4 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 0.802,
+            "alto": 0.899
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 80 % del ancho del panel y 90 % del alto (mínimo 70 % y 55 %): agrandar los dibujos y las letras, no el bloque que los contiene"
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "zona": "banda",
+      "t_lleno": 35.051,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.7594,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 26.08
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 26.1 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 1.0,
+            "t": 25.93
+          },
+          "esperado": 0.95,
+          "detalle": "a los 25.9 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 0.928,
+            "alto": 0.962
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 93 % del ancho del panel y 96 % del alto (mínimo 70 % y 55 %): agrandar los dibujos y las letras, no el bloque que los contiene"
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "zona": "banda",
+      "t_lleno": 39.514,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.7594,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 36.36
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 36.4 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 1.0,
+            "t": 36.21
+          },
+          "esperado": 0.95,
+          "detalle": "a los 36.2 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 0.966,
+            "alto": 0.965
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 97 % del ancho del panel y 97 % del alto (mínimo 70 % y 55 %): agrandar los dibujos y las letras, no el bloque que los contiene"
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "zona": "banda",
+      "t_lleno": 50.502,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 0.7594,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "cara",
+          "ok": true,
+          "medido": {
+            "max": 0.0,
+            "t": 44.72
+          },
+          "esperado": 0.03,
+          "detalle": "tapa 0 % de los rasgos en 44.7 s (máximo 3 %): correr el gráfico"
+        },
+        {
+          "nombre": "fondo_panel",
+          "ok": true,
+          "medido": {
+            "min": 1.0,
+            "t": 44.57
+          },
+          "esperado": 0.95,
+          "detalle": "a los 44.6 s el fondo cubre 100 % de x 0-1080, y 0-960 (mínimo 95 %): el fondo del panel va desde el borde de arriba del lienzo, a todo el ancho, entero del primer cuadro al último"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 0.916,
+            "alto": 0.945
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.55
+          },
+          "detalle": "ocupa 92 % del ancho del panel y 94 % del alto (mínimo 70 % y 55 %): agrandar los dibujos y las letras, no el bloque que los contiene"
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "zona": "pantalla",
+      "t_lleno": 54.341,
+      "ok": true,
+      "controles": [
+        {
+          "nombre": "visible",
+          "ok": true,
+          "medido": 1.0,
+          "esperado": 0.005,
+          "detalle": "no hay nada dibujado (100.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
+        },
+        {
+          "nombre": "fondo",
+          "ok": true,
+          "medido": 1.0,
+          "esperado": 0.98,
+          "detalle": "solo 100 % del lienzo es opaco (mínimo 98 %): falta el fondo a pantalla"
+        },
+        {
+          "nombre": "zona_segura",
+          "ok": true,
+          "medido": 12,
+          "esperado": 12,
+          "detalle": "se sale de la zona segura por 12 px (tolerancia 12 px): moverlo adentro"
+        },
+        {
+          "nombre": "tamano",
+          "ok": true,
+          "medido": {
+            "ancho": 1.008,
+            "alto": 1.02
+          },
+          "esperado": {
+            "ancho": 0.7,
+            "alto": 0.75
+          },
+          "detalle": "ocupa 101 % del ancho de la zona segura y 102 % del alto (mínimo 70 % y 75 %): agrandar los dibujos y las letras, no el bloque que los contiene"
+        }
+      ]
+    }
+  ]
+}

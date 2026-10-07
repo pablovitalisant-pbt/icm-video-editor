@@ -1,0 +1,9 @@
+{
+  "quien": "aparte",
+  "veredicto": "No se le puede mostrar a un cliente exigente: a los 7,50 s, justo antes del corte, dos cuadros en blanco tapan a la persona, y el cierre del CTA arranca con casi un segundo de pantalla vacía.",
+  "problemas": [
+    {"t": 7.5, "que": "a los 7,50 s, dos cuadros seguidos (7,50 y 7,55) dejan la franja de la persona en blanco puro, justo en el corte de 7,55 s entre el hook y el doctor; es un destello que dura ~0,1 s", "evidencia": "bordes/03.png", "arreglo": "revisar el corte de 7,55 s y la transición g01 sale / g02 entra: la banda de la persona se blanquea dos cuadros antes del corte"},
+    {"t": 51.6, "que": "a los 51,6 s la pantalla final del CTA (New Look Dental) entra vacía y sin nada legible durante casi 0,8 s: solo se ven las píldoras de vidrio en blanco hasta que 'NEW LOOK DENTAL' aparece a los 52,4 s", "evidencia": "bordes/19.png", "arreglo": "adelantar el texto del nombre de la clínica para que la pantalla no quede vacía al entrar"},
+    {"t": 0.0, "que": "el primer cuadro (0,00 s) entra como imagen doble y borrosa (desenfoque de arranque) sin gráfico, y recién se enfoca a los 0,06 s", "evidencia": "muestras/inicio.png", "arreglo": "revisar el desenfoque de entrada: que el primer cuadro del reel ya sea nítido"}
+  ]
+}

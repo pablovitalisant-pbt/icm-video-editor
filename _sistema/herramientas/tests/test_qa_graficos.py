@@ -129,7 +129,8 @@ class TestTamanoPantalla(unittest.TestCase):
         self.assertLess(c["medido"]["ancho"], 0.5)
 
     def test_80_por_60_falla_por_el_alto(self):
-        """S-065: ya no pasa; el aviso dice que hay que repartir el contenido en todo el alto."""
+        """S-065, S-094: ya no pasa; el aviso dice qué agrandar y que un bloque vacío más
+        grande no lo arregla."""
         im = lienzo(alpha=255, color=(30, 30, 30))
         bloque(im, (160, 300, 160 + 760, 300 + 588), (240, 240, 240))   # 760/950, 588/980
         c = control(medir(im, grafico(zona="pantalla", libre=LIBRE)), "tamano")
@@ -137,8 +138,8 @@ class TestTamanoPantalla(unittest.TestCase):
         self.assertAlmostEqual(c["medido"]["alto"], 0.60, delta=0.01)
         self.assertEqual(c["detalle"],
                          "el contenido ocupa 60 % del alto de la zona segura (mínimo 75 %): "
-                         "agrandar los dibujos y repartir el contenido en todo el alto de la "
-                         "zona segura")
+                         "agrandar los dibujos y las letras y repartirlos en todo el alto de "
+                         "la zona segura; un bloque vacío más grande no lo arregla")
 
     def test_80_por_76_pasa(self):
         im = lienzo(alpha=255, color=(30, 30, 30))
@@ -451,6 +452,41 @@ class TestHumo(unittest.TestCase):
         )
         self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
         self.assertIn("ERROR", r.stderr)
+
+
+class TestAvisosDeTamano(unittest.TestCase):
+    """11. S-094: cuando el contenido no llena su lugar, el aviso dice qué agrandar (los
+    dibujos y las letras, no el bloque que los contiene), con los mismos números."""
+
+    PANEL = {"x0": 100, "y0": 1000, "x1": 980, "y1": 1240}   # 880 × 240
+    FINAL = "agrandar los dibujos y las letras, no el bloque que los contiene"
+    ALTO = ("agrandar los dibujos y las letras y repartirlos en todo el alto de la zona "
+            "segura; un bloque vacío más grande no lo arregla")
+
+    def test_panel_sin_llenar(self):
+        im = lienzo()
+        bloque(im, (100, 1000, 980, 1240), (30, 30, 30))                    # fondo entero
+        bloque(im, (120, 1040, 120 + 352, 1040 + 144), (240, 240, 240))     # 40 % del ancho
+        c = control(medir(im, grafico(panel=self.PANEL)), "tamano")
+        self.assertFalse(c["ok"])
+        self.assertAlmostEqual(c["medido"]["ancho"], 0.40, delta=0.01)
+        self.assertTrue(c["detalle"].endswith(self.FINAL), c["detalle"])
+
+    def test_zona_libre_sin_llenar(self):
+        im = lienzo()
+        bloque(im, (200, 1080, 200 + 190, 1080 + 108), (255, 0, 0))         # 190/950 = 20 %
+        c = control(medir(im, grafico(libre=LIBRE)), "tamano")
+        self.assertFalse(c["ok"])
+        self.assertAlmostEqual(c["medido"][0]["ancho"], 0.20, delta=0.01)
+        self.assertTrue(c["detalle"].endswith(self.FINAL), c["detalle"])
+
+    def test_pantalla_bajo_de_alto(self):
+        im = lienzo(alpha=255, color=(30, 30, 30))
+        bloque(im, (160, 300, 160 + 760, 300 + 588), (240, 240, 240))       # 760/950, 588/980
+        c = control(medir(im, grafico(zona="pantalla", libre=LIBRE)), "tamano")
+        self.assertFalse(c["ok"])
+        self.assertAlmostEqual(c["medido"]["alto"], 0.60, delta=0.01)
+        self.assertTrue(c["detalle"].endswith(self.ALTO), c["detalle"])
 
 
 if __name__ == "__main__":

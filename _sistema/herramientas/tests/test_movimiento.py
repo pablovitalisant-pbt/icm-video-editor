@@ -441,7 +441,9 @@ class TestSegundaPasada(unittest.TestCase):
 # --- S-074: por golpe y por gráfico (paquetes.json, entrada/salida, hallazgos) ---
 
 CLAVES_GRAFICO = {"id", "idea", "texto_hablado", "forma", "zona", "quieto_max_s",
-                  "quieto_desde_s", "vacio_max_s", "vacio_desde_s", "salida", "golpes"}
+                  "quieto_desde_s", "vacio_max_s", "vacio_desde_s", "salida", "golpes",
+                  "lugar",   # S-094: la caja donde el gráfico tiene que estar
+                  "bloques"}  # S-095: los bloques medidos de franjas.json, al final
 CLAVES_GOLPE = {"n", "t", "palabra", "texto", "cambio", "inicio_ms", "lee_ms", "pico_ms",
                 "dura_ms", "entrada", "tira"}
 CLAVES_SALIDA = {"tipo", "dura_ms"}
@@ -1392,6 +1394,323 @@ class TestReglasYForma(unittest.TestCase):
             self.assertNotEqual(codigo, 2, err)
             forma = {g["id"]: g.get("forma") for g in metricas(salida)["graficos"]}
             self.assertEqual(forma, {"g01": "frase", "g02": ""})
+
+
+# --- S-094: el lugar de cada gráfico (la caja donde tiene que estar) en metricas.json ---
+
+PANEL_G = {"x0": 40, "y0": 60, "x1": 280, "y1": 150}     # px del video (320x180: se mide 1 a 1)
+ZONA_G = {"x0": 30, "y0": 20, "x1": 290, "y1": 160}
+CUADRO_G = {"x0": 0, "y0": 0, "x1": ANCHO, "y1": ALTO}
+
+
+class TestLugar(unittest.TestCase):
+    """El lugar de un gráfico: su panel; si no tiene y su zona es `pantalla`, la zona
+    segura (o el cuadro entero); si no, nada (va sobre la persona). Arriba, la zona
+    segura tal como viene en `paquetes.json`. No depende de los golpes ni del vacío."""
+
+    def _video(self, carpeta):
+        video = carpeta / "capa.mp4"
+        clip_lavfi(video, f"color=c=black:s={ANCHO}x{ALTO}:rate=30", 2)
+        return video
+
+    def _medir(self, carpeta, video, graficos, zona_segura=None, nombre="paquetes.json",
+               salida="salida"):
+        paquetes = paquetes_con_zona(carpeta, graficos, zona_segura, nombre=nombre)
+        destino = carpeta / salida
+        codigo, out, err = correr(video, destino, "--paquetes", paquetes)
+        self.assertNotEqual(codigo, 2, f"{out} {err}")
+        return metricas(destino)
+
+    def test_52_humo_los_tres_lugares(self):
+        """Un gráfico con panel, uno de zona `pantalla` sin panel y una banda sin panel:
+        el panel, la zona segura y null; y arriba la zona segura del paquete, tal cual."""
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = self._video(carpeta)
+            panel = un_grafico(gid="g01", desde=0.2, hasta=1.6, golpes=((1, 0.3),),
+                               panel=PANEL_G)
+            pantalla = un_grafico(gid="g02", desde=0.2, hasta=1.6, golpes=((1, 0.3),))
+            pantalla["zona"] = "pantalla"
+            banda = un_grafico(gid="g03", desde=0.2, hasta=1.6, golpes=((1, 0.3),))
+            m = self._medir(carpeta, video, [panel, pantalla, banda], ZONA_G)
+            self.assertEqual(m["zona_segura"], ZONA_G)
+            self.assertEqual({g["id"]: g["lugar"] for g in m["graficos"]},
+                             {"g01": PANEL_G, "g02": ZONA_G, "g03": None})
+            # Las claves nuevas van al final de su nivel, sin correr las de antes.
+            claves = list(m)
+            self.assertEqual(claves[claves.index("hoja") + 1], "zona_segura")
+            self.assertEqual(claves[claves.index("zona_segura") + 1], "graficos")
+            for g in m["graficos"]:
+                # S-095: después de `lugar` van los bloques medidos
+                self.assertEqual(list(g)[-1], "bloques")
+
+    def test_53_sin_zona_segura_el_cuadro_entero(self):
+        """Sin `zona_segura` en el paquete: arriba null y el de `pantalla` tiene de lugar
+        el cuadro entero."""
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = self._video(carpeta)
+            pantalla = un_grafico(gid="g01", desde=0.2, hasta=1.6, golpes=((1, 0.3),))
+            pantalla["zona"] = "pantalla"
+            m = self._medir(carpeta, video, [pantalla])
+            self.assertIsNone(m["zona_segura"])
+            self.assertEqual(m["graficos"][0]["lugar"], CUADRO_G)
+
+    def test_54_panel_recortado_y_zona_que_no_es_caja(self):
+        """Un panel que se sale del cuadro se recorta; una `zona_segura` que no es una caja
+        (sin `y1`, o con un texto) vale como si no estuviera."""
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = self._video(carpeta)
+            grande = un_grafico(gid="g01", desde=0.2, hasta=1.6, golpes=((1, 0.3),),
+                                panel={"x0": -40, "y0": -30, "x1": 400, "y1": 260})
+            m = self._medir(carpeta, video, [grande])
+            self.assertEqual(m["graficos"][0]["lugar"], CUADRO_G)
+            pantalla = un_grafico(gid="g01", desde=0.2, hasta=1.6, golpes=((1, 0.3),))
+            pantalla["zona"] = "pantalla"
+            for i, zona in enumerate(({"x0": 30, "y0": 20, "x1": 290},
+                                      {"x0": "30", "y0": 20, "x1": 290, "y1": 160})):
+                with self.subTest(zona=zona):
+                    m = self._medir(carpeta, video, [pantalla], zona,
+                                    nombre=f"zona{i}.json", salida=f"s{i}")
+                    self.assertIsNone(m["zona_segura"])
+                    self.assertEqual(m["graficos"][0]["lugar"], CUADRO_G)
+
+    def test_55_sin_golpes_tambien_trae_lugar(self):
+        """Un gráfico sin golpes no se mide por vacío, pero igual trae su lugar."""
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = self._video(carpeta)
+            sin_golpes = un_grafico(gid="g01", desde=0.2, hasta=1.6, golpes=(),
+                                    panel=PANEL_G)
+            m = self._medir(carpeta, video, [sin_golpes])
+            g = m["graficos"][0]
+            self.assertEqual(g["golpes"], [])
+            self.assertEqual(g["lugar"], PANEL_G)
+
+    def test_56_lo_de_antes_no_cambia(self):
+        """El mismo material del test del tramo quieto: `hallazgos` y las claves de antes
+        del gráfico, con sus valores (la única nueva es `lugar`)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta, f0 = Path(tmp), 30                       # T = 1,0 s
+
+            def dibujar(k, c):
+                if f0 <= k < 150:
+                    pintar(c, -40 + min(max(k - f0, 0), 9) * 18)
+
+            video = clip_alfa(carpeta / "quieto.webm", dibujar, segundos=5.5)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(desde=0.5, hasta=5.0, golpes=((1, 0.5),))])
+            salida = carpeta / "salida"
+            codigo, out, err = correr(video, salida, "--paquetes", paquetes)
+            self.assertEqual(codigo, 0, err)
+            m = metricas(salida)
+            g = m["graficos"][0]
+            self.assertEqual(set(g), CLAVES_GRAFICO)
+            self.assertIsNone(m["zona_segura"])
+            self.assertIsNone(g["lugar"])
+            self.assertGreater(g["quieto_max_s"], 2.0)
+            desde = g["quieto_desde_s"]
+            self.assertLessEqual(abs(desde - 1.367), 2.0 / 30, f"quieto_desde_s = {desde}")
+            self.assertEqual(sorted(h["tipo"] for h in m["hallazgos"]), ["quieto"])
+            self.assertFalse(m["hallazgos"][0]["grave"])
+
+
+# --- S-095: `--franjas` lleva a metricas.json los bloques medidos de cada gráfico ---
+
+def un_bloque(nombre="#g01-tarjeta", x0=80, y0=400, x1=1000, y1=1200,
+              alto_vacio=0, ancho_vacio=0, franja=0.1):
+    """Un bloque juzgado por `franjas.py`, con su caja y sus franjas vacías."""
+    return {"nombre": nombre, "caja": {"x0": x0, "y0": y0, "x1": x1, "y1": y1},
+            "vacio_alto_px": alto_vacio, "vacio_ancho_px": ancho_vacio,
+            "franja": franja, "ok": True}
+
+
+def escribir_franjas(carpeta, graficos, nombre="franjas.json"):
+    """La salida de `franjas.py --salida`: los bloques medidos de cada gráfico."""
+    ruta = Path(carpeta) / nombre
+    ruta.write_text(json.dumps({"ok": True, "maximo": 0.15, "graficos": graficos},
+                               ensure_ascii=False), encoding="utf-8")
+    return ruta
+
+
+def graf(id, t=0.5, error=None, bloques=()):
+    """Una entrada de `franjas.json` para el gráfico `id`."""
+    return {"id": id, "t": t, "ok": error is None, "error": error, "bloques": list(bloques)}
+
+
+def clip_quieto(carpeta, nombre="v.mp4"):
+    """Un clip quieto: los bloques salen de `franjas.json`, no de los píxeles."""
+    ruta = Path(carpeta) / nombre
+    clip_lavfi(ruta, f"color=c=black:s={ANCHO}x{ALTO}:rate=30", 2)
+    return ruta
+
+
+class TestBloques(unittest.TestCase):
+    """40-47. Con `--franjas`, cada gráfico trae sus bloques medidos (`franjas.py`); sin
+    él, o si el gráfico no está o trae `error`, `bloques` es null."""
+
+    def _medir(self, carpeta, video, paquetes=None, franjas=None, salida="salida"):
+        args = [video, Path(carpeta) / salida]
+        if paquetes is not None:
+            args += ["--paquetes", paquetes]
+        if franjas is not None:
+            args += ["--franjas", franjas]
+        codigo, out, err = correr(*args)
+        return codigo, out, err, Path(carpeta) / salida
+
+    def test_40_humo_los_bloques_de_cada_grafico(self):
+        """40. Dos gráficos: el primero trae sus dos bloques medidos (ancho, alto, el eje
+        más vacío con 2 decimales y la franja del archivo), el segundo la lista vacía; y
+        `bloques` es la última clave del gráfico."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_quieto(carpeta)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(gid="g10", golpes=()), un_grafico(gid="g11", golpes=())])
+            franjas = escribir_franjas(carpeta, [
+                graf("g10", t=2.281, bloques=[
+                    un_bloque("#g10-tarjeta", 80, 400, 1000, 1200, alto_vacio=273,
+                              franja=0.1211),
+                    un_bloque("#g10-pie", 80, 1200, 1000, 1474, alto_vacio=206,
+                              ancho_vacio=78, franja=0.0914)]),
+                graf("g11", t=1.0)])
+            codigo, out, err, salida = self._medir(carpeta, video, paquetes, franjas)
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            g10, g11 = metricas(salida)["graficos"]
+            self.assertEqual(g10["bloques"], [
+                {"nombre": "#g10-tarjeta", "ancho": 920, "alto": 800, "vacio": 0.34,
+                 "franja": 0.1211},
+                {"nombre": "#g10-pie", "ancho": 920, "alto": 274, "vacio": 0.75,
+                 "franja": 0.0914}])
+            self.assertEqual(g11["bloques"], [])
+            for g in (g10, g11):
+                self.assertEqual(list(g)[-1], "bloques", list(g))
+
+    def test_41_manda_el_eje_mas_vacio(self):
+        """41. Un bloque de 400×200 con 20 px de alto y 300 de ancho vacíos: el que manda
+        es el ancho (0,75), no el alto (0,10)."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_quieto(carpeta)
+            paquetes = escribir_paquetes(carpeta, [un_grafico(golpes=())])
+            franjas = escribir_franjas(carpeta, [
+                graf("g01", bloques=[un_bloque("#g01-caja", 0, 0, 400, 200, alto_vacio=20,
+                                               ancho_vacio=300)])])
+            codigo, out, err, salida = self._medir(carpeta, video, paquetes, franjas)
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            bloque = metricas(salida)["graficos"][0]["bloques"][0]
+            self.assertEqual((bloque["ancho"], bloque["alto"]), (400, 200))
+            self.assertEqual(bloque["vacio"], 0.75)
+
+    def test_42_sin_franjas_null_y_lo_demas_igual(self):
+        """42. Sin `--franjas`: `bloques` es null en todos, y el resto de `metricas.json`
+        es igual al de la corrida con `--franjas` (mismas claves y valores)."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_quieto(carpeta)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(gid="g01", golpes=()), un_grafico(gid="g02", golpes=())])
+            franjas = escribir_franjas(carpeta, [
+                graf("g01", bloques=[un_bloque()]), graf("g02")])
+            _, _, _, con = self._medir(carpeta, video, paquetes, franjas, salida="con")
+            _, _, _, sin = self._medir(carpeta, video, paquetes, salida="sin")
+            a, b = metricas(con), metricas(sin)
+            self.assertTrue(all(g["bloques"] is None for g in b["graficos"]),
+                            [g["bloques"] for g in b["graficos"]])
+            self.assertEqual({k: v for k, v in a.items() if k != "graficos"},
+                             {k: v for k, v in b.items() if k != "graficos"})
+            for ga, gb in zip(a["graficos"], b["graficos"]):
+                self.assertEqual({k: v for k, v in ga.items() if k != "bloques"},
+                                 {k: v for k, v in gb.items() if k != "bloques"})
+
+    def test_43_grafico_ausente_o_con_error(self):
+        """43. Un gráfico que no está en el archivo, y uno que está con `error`: null los
+        dos (aunque el archivo traiga el id)."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_quieto(carpeta)
+            paquetes = escribir_paquetes(carpeta, [
+                un_grafico(gid="g01", golpes=()), un_grafico(gid="g02", golpes=())])
+            franjas = escribir_franjas(carpeta, [
+                graf("g01", error="sin timeline", bloques=[un_bloque()])])
+            codigo, out, err, salida = self._medir(carpeta, video, paquetes, franjas)
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            self.assertEqual([g["bloques"] for g in metricas(salida)["graficos"]],
+                             [None, None])
+
+    def test_44_franjas_que_no_sirve(self):
+        """44. franjas.json que no existe, que no es JSON y que no trae `graficos`: código
+        2, el mensaje de siempre y ninguna metricas.json."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_quieto(carpeta)
+            paquetes = escribir_paquetes(carpeta, [un_grafico(golpes=())])
+            roto = carpeta / "roto.json"
+            roto.write_text("no es json {", encoding="utf-8")
+            sin = carpeta / "sin.json"
+            sin.write_text('{"ok": true}', encoding="utf-8")
+            for franjas in (carpeta / "no existe.json", roto, sin):
+                salida = "salida_" + franjas.stem
+                codigo, out, err, destino = self._medir(carpeta, video, paquetes, franjas,
+                                                        salida=salida)
+                self.assertEqual(codigo, 2, f"{franjas.name}: {out} {err}")
+                self.assertTrue(error_propio(err), err)
+                self.assertIn(f"no se pudo leer {franjas}: le falta `graficos`", err)
+                self.assertFalse((destino / "metricas.json").exists(), franjas.name)
+
+    def test_45_bloque_de_alto_o_ancho_cero(self):
+        """45. Un bloque con `caja` de alto 0 (y otro de ancho 0) se salta sin caerse; los
+        demás bloques de ese gráfico quedan."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_quieto(carpeta)
+            paquetes = escribir_paquetes(carpeta, [un_grafico(golpes=())])
+            franjas = escribir_franjas(carpeta, [
+                graf("g01", bloques=[
+                    un_bloque("#g01-alto0", 0, 100, 400, 100, franja=0.0),
+                    un_bloque("#g01-ancho0", 100, 0, 100, 400, franja=0.0),
+                    un_bloque("#g01-ok", 0, 0, 400, 200, alto_vacio=20, franja=0.05)])])
+            codigo, out, err, salida = self._medir(carpeta, video, paquetes, franjas)
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            self.assertEqual([b["nombre"] for b in metricas(salida)["graficos"][0]["bloques"]],
+                             ["#g01-ok"])
+
+    def test_46_franjas_sin_paquetes(self):
+        """46. `--franjas` sin `--paquetes`: el mismo código (2) que `--telefono` sin
+        `--paquetes`, con su mensaje."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = clip_quieto(carpeta)
+            franjas = escribir_franjas(carpeta, [])
+            codigo_f, out_f, err_f = correr(video, carpeta / "sf", "--franjas", franjas)
+            codigo_t, out_t, err_t = correr(video, carpeta / "st", "--telefono", video)
+            self.assertEqual(codigo_f, codigo_t)
+            self.assertEqual(codigo_f, 2, f"{out_f} {err_f}")
+            self.assertTrue(error_propio(err_f), err_f)
+            self.assertIn("--franjas necesita --paquetes", err_f)
+
+    def test_47_ruta_con_espacios_tilde_y_ene(self):
+        """47. La ruta de franjas.json con espacios, tilde y ñ: se lee y los bloques van."""
+        self.assertIsNotNone(movimiento, "falta la herramienta movimiento.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp) / "salida con espacios y ñ" / "más tildé"
+            carpeta.mkdir(parents=True)
+            video = clip_quieto(carpeta, "clip de movimientó ñ.mp4")
+            paquetes = escribir_paquetes(carpeta, [un_grafico(golpes=())])
+            franjas = escribir_franjas(carpeta, [graf("g01", bloques=[un_bloque()])],
+                                       nombre="franjas más ñ.json")
+            codigo, out, err, salida = self._medir(carpeta, video, paquetes, franjas)
+            self.assertEqual(codigo, 0, f"{out} {err}")
+            bloques = metricas(salida)["graficos"][0]["bloques"]
+            self.assertEqual([b["nombre"] for b in bloques], ["#g01-tarjeta"])
 
 
 if __name__ == "__main__":

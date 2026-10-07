@@ -1,0 +1,87 @@
+<template id="g03-template">
+  <div id="root" data-composition-id="g03" data-width="1080" data-height="1920" data-duration="7.080">
+    <!-- g03: cómo empieza la ortodoncia y cómo termina | forma: transformacion -->
+    <!-- fondo del panel: el fondo del estilo, de borde a borde. Llega hasta y 1457, donde empieza la imagen, para que no quede a la vista el blanco del lienzo. No se anima -->
+    <div id="g03-fondo"></div>
+    <div id="g03-aurora-1" class="k-aurora k-aurora-1"></div>
+    <div id="g03-aurora-2" class="k-aurora k-aurora-2"></div>
+    <!-- golpe 1 (t 0.001 s, "duele"): el diente y la marca de la molestia -->
+    <div id="g03-g1" class="g03-golpe">
+      <div id="g03-ventana-1" class="g03-ventana">
+        <div id="g03-placa-1" class="k-caja g03-estado">
+          <div class="g03-iconos">
+            <div class="k-pictograma g03-pieza"><svg id="g03-pic-diente-1" width="200" height="200"><use href="iconos/iconos.svg#i-tooth"/></svg></div>
+            <div class="k-pictograma g03-pieza"><svg id="g03-pic-1" width="200" height="200"><use href="iconos/iconos.svg#i-warning-circle"/></svg></div>
+          </div>
+          <div class="k-mascara"><div class="k-texto">AL PRINCIPIO DUELE</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- golpe 2 (t 2.884 s, "acomoda"): la placa del principio se va con movimiento y en el mismo lugar entra la del después, con el diente y la marca de que ya está -->
+    <div id="g03-g2" class="g03-golpe">
+      <div id="g03-ventana-2" class="g03-ventana">
+        <div id="g03-placa-2" class="k-caja g03-estado">
+          <div class="g03-iconos">
+            <div class="k-pictograma g03-pieza"><svg id="g03-pic-diente-2" width="200" height="200"><use href="iconos/iconos.svg#i-tooth"/></svg></div>
+            <div class="k-pictograma g03-pieza"><svg id="g03-pic-2" width="200" height="200"><use href="iconos/iconos.svg#i-check-circle"/></svg></div>
+          </div>
+          <div class="k-mascara"><div class="k-texto">DESPUÉS SE ACOMODA</div></div>
+        </div>
+      </div>
+    </div>
+    <style>
+    [data-composition-id="g03"] #g03-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1457px; background: var(--fondo-panel); }
+    /* cada mancha mide lo que mide su resplandor: una caja de 380 px con el desenfoque del kit */
+    [data-composition-id="g03"] #g03-aurora-1 { left: 80px; top: 60px; width: 380px; height: 380px; }
+    [data-composition-id="g03"] #g03-aurora-2 { left: 660px; top: 1000px; width: 380px; height: 380px; }
+    /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
+    [data-composition-id="g03"] .g03-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    /* la ventana es la franja útil: adentro la placa se centra y mide lo que mide su contenido */
+    [data-composition-id="g03"] .g03-ventana { position: absolute; left: 65px; top: 370px; width: 950px; display: flex; flex-direction: column; align-items: center; }
+    [data-composition-id="g03"] .g03-estado { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    /* los dos dibujos forman la serie: el diente y la marca del estado, uno al lado del otro */
+    [data-composition-id="g03"] .g03-iconos { display: flex; flex-direction: row; align-items: center; gap: 32px; }
+    /* el pictograma va dentro de su pieza de vidrio, que ajusta justo a su tamaño */
+    [data-composition-id="g03"] .g03-pieza { padding: 0; }
+    /* la marca del después arranca apagada: se prende cuando le toca (el relleno, no el dibujo) */
+    [data-composition-id="g03"] #g03-pic-2 { --icono-relleno: var(--color-apagado); }
+    /* la máscara deja aire arriba y abajo: así el texto entra justo en su recorte */
+    [data-composition-id="g03"] .k-mascara { padding: 12px 0; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script src="estilo/vendor/resortes.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g03"] ';
+        var tl = gsap.timeline({ paused: true });
+        /* las manchas del fondo entran una vez y siguen moviéndose despacio todo el gráfico (el reposo del estilo) */
+        tl.fromTo(S + "#g03-aurora-1", { scale: 1.15 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0);
+        tl.fromTo(S + "#g03-aurora-2", { scale: 1.15 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0.15);
+        tl.fromTo(S + ".k-aurora", { x: -30 }, { x: 30, duration: 7.08, ease: "none" }, 0);
+        /* el reposo del estilo (DESIGN.md §7): desde el primer golpe hasta la salida, el grupo entero del gráfico crece muy lento, una sola vez, con el origen en su centro */
+        tl.fromTo(S + ".g03-golpe", { scale: 1 }, { scale: 1.015, duration: 6.729, ease: "none" }, 0.001);
+        /* nada de la placa del después se ve antes de que le toque: entra entera, con su texto adentro, así su texto nunca cuelga del recorte de su máscara en el cuadro que mira el control */
+        gsap.set(S + "#g03-ventana-2", { opacity: 0, y: 60 });
+        /* golpe 1: la placa crece, el diente cae y se pega, la marca se endereza y el texto sube tras la máscara */
+        tl.fromTo(S + "#g03-ventana-1", { opacity: 0 }, { opacity: 1, duration: 0.066 }, 0.001);
+        tl.fromTo(S + "#g03-placa-1", { scale: 0.94, y: 28 }, Resortes.hacia("medio", { scale: 1, y: 0 }), 0.001);
+        tl.fromTo(S + "#g03-pic-diente-1", { y: -60 }, Resortes.hacia("pesado", { y: 0 }), 0.02);
+        tl.fromTo(S + "#g03-pic-1", { scale: 0.6, rotation: -6 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.6 }, { scale: 1, rotation: 0 }), 0.06);
+        tl.fromTo(S + "#g03-placa-1 .k-mascara > *", { yPercent: 110 }, Resortes.hacia("pesado", { yPercent: 0 }), 0.12);
+        /* golpe 2: el texto de la primera placa sube y sale de su recorte, y su marca se achica y se va; la placa entera se corre hacia arriba y recién al final se apaga. Recién ahí entra la del después desde abajo */
+        tl.to(S + "#g03-placa-1 .k-mascara > *", { yPercent: -110, duration: 0.22, ease: "power2.out" }, 2.884);
+        tl.to(S + "#g03-pic-1", { scale: 0.6, y: 40, duration: 0.20, ease: "power2.in" }, 2.884);
+        tl.to(S + "#g03-ventana-1", { y: -50, duration: 0.30, ease: "power2.in" }, 2.884);
+        tl.to(S + "#g03-ventana-1", { opacity: 0, duration: 0.066 }, 3.118);
+        tl.fromTo(S + "#g03-ventana-2", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 3.20);
+        tl.fromTo(S + "#g03-pic-2", { scale: 0.6, rotation: -6 }, Resortes.hacia({ respuesta: 0.3, amortiguacion: 0.6 }, { scale: 1, rotation: 0 }), 3.36);
+        tl.to(S + "#g03-pic-2", { "--icono-relleno": "var(--color-acento-2)", duration: 0.5 }, 3.50);
+        /* salida: antes del fin la placa sube y recién al final se apaga */
+        tl.to(S + ".g03-golpe", { y: 80, duration: 0.25, ease: "power2.in" }, 6.73);
+        tl.to(S + ".g03-golpe", { opacity: 0, duration: 0.066 }, 6.93);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g03"] = tl;
+      })();
+    </script>
+  </div>
+</template>

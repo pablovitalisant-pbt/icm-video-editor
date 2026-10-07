@@ -1,0 +1,45 @@
+{
+  "quien": "aparte",
+  "fallas": {
+    "1": {"se_ve": false, "donde": "r2/metricas.json: ningun hallazgo 'tarde'; los golpes se leen entre 2 y 40 ms (tope 150) y los inicio_ms negativos van de -72 a -114 ms, dentro del arranque de la frase"},
+    "2": {"se_ve": true, "donde": "g02, 14,3 s (r2/g02-g3.jpg): 'DR. MONTAÑEZ' se apaga y 'PAOLA REYES' aparece subiendo la opacidad, sin que nada se mueva; lo mismo la salida de g07, 51,2 s (r2/metricas.json: salida 'corte' de 33 ms)"},
+    "3": {"se_ve": false, "donde": "r2/g01-g1.jpg y r2/g04-g1.jpg: lo que entra lo hace en su palabra o hasta 114 ms antes (g04 'durante', -110 ms), dentro de la entrada, sin un elemento visible antes de nombrarse"},
+    "4": {"se_ve": false, "donde": "r2/hoja.jpg: ningun panel queda vacio al principio ni al final de su ventana; las placas de g04 se llenan en c709-c715 (r2/g04-g1.jpg) y el resto de los graficos llevan sus piezas desde el primer golpe"},
+    "5": {"se_ve": false, "donde": "r2/metricas.json: del ultimo golpe de cada grafico a su salida hay 1,7-5,6 s (g05 34,5->36,2 s; g07 49,9->51,2 s)"},
+    "6": {"se_ve": false, "donde": "r2/telefono.jpg y r2/g02-g1.jpg: los textos quedan con aire dentro de sus piezas; 'DR. MONTAÑEZ' y 'PAOLA REYES' se parten en dos renglones pero el corte es entre palabras, con aire a los cuatro lados"},
+    "7": {"se_ve": false, "donde": "r2/hoja.jpg y las tiras: los dibujos son pictogramas del motor (diente, persona, estrella, estetoscopio, calendario, chincheta) y se reconocen sin leer su rotulo"},
+    "8": {"se_ve": true, "donde": "g05, 32,4 s (r2/g05-g2.jpg): el 'antes y despues' que dice el video es un rotulo con un pictograma de intercambio y un interruptor, que servirian igual para otra idea de cambio; el antes y el despues no se ven"},
+    "9": {"se_ve": false, "donde": "r2/metricas.json: sin hallazgo 'vacio'; el vacio maximo por grafico es 0,033 s (g02, g03) y 0,0 s en el resto"},
+    "10": {"se_ve": false, "donde": "r2/metricas.json: los unicos bloques con vacio 0,5 o mas son las auroras (manchas de fondo, no tarjetas ni ventanas); la tarjeta de g02 trae 0,2 y la de g06 0,16"},
+    "11": {"se_ve": false, "donde": "r2/g02-g3.jpg (14,3 s) y r2/g03-g2.jpg (19,2 s): en el cambio se ve el que se va apagado y recien despues el que entra; ningun cuadro muestra los dos textos a la vez"},
+    "12": {"se_ve": false, "donde": "r2/g06-g2.jpg (37,9 s): la tarjeta del nombre no cambia de tamano; las filas nuevas entran como piezas aparte debajo (c1138-c1141)"},
+    "13": {"se_ve": false, "donde": "r2/metricas.json: el quieto mas largo es 0,767 s (g05, desde 29,2 s), muy por debajo de 2 s; sin hallazgo 'quieto'"},
+    "14": {"se_ve": false, "donde": "r2/g04-g1.jpg y r2/g07-g1.jpg: las cajas llevan su sombra de contacto y se despegan de la aurora y del video"},
+    "15": {"se_ve": false, "donde": "r2/hoja.jpg y r2/tira_rapido_2.jpg: entradas distintas (mascara, contador, riel, escala), sin particulas, giros, rebote ni marcos; 'NEW LOOK DENTAL' (g08) va sobre su caja de vidrio, no suelto sobre un degradado"},
+    "16": {"se_ve": false, "donde": "r2/telefono.jpg y r2/hoja.jpg: todos los rotulos con sus tildes (CAIDOS, DESPUES, MAMA, CANCUN, MONTAÑEZ)"},
+    "17": {"se_ve": true, "donde": "r2/g03-g1.jpg (una fila de dos) y r2/g04-g1.jpg (una fila de dos): los dos graficos seguidos son una caja con su titulo y un par de piezas en fila"},
+    "18": {"se_ve": false, "donde": "r2/telefono.jpg: a 360 px se leen los rotulos y 'NEW LOOK DENTAL' (r2/tira_rapido_2.jpg) es el texto mejor leido de su pantalla"},
+    "19": {"se_ve": false, "donde": "r2/tira_rapido_2.jpg (c1563->c1570) y r2/g03-g1.jpg: los cambios son escalas y mascaras de la entrada; nada salta de un cuadro al otro"},
+    "20": {"se_ve": false, "donde": "r2/hoja.jpg: solo vidrio oscuro translucido, tinta blanca y los acentos violeta y cian del DESIGN.md, dos por pantalla como maximo"}
+  },
+  "notas": {
+    "idea": {"nota": 6, "evidencia": "g05, 32,4 s (r2/g05-g2.jpg): el 'antes y despues' es un rotulo con un pictograma de intercambio; no se ven el antes ni el despues"},
+    "legibilidad": {"nota": 8, "evidencia": "r2/telefono.jpg: los rotulos se leen a 360 px y en g08 'NEW LOOK DENTAL' (r2/tira_rapido_2.jpg) es lo mejor leido"},
+    "movimiento": {"nota": 6, "evidencia": "g02, 14,3 s (r2/g02-g3.jpg): 'DR. MONTAÑEZ' se apaga y 'PAOLA REYES' aparece por opacidad, sin movimiento que lo lleve"},
+    "ritmo": {"nota": 7, "evidencia": "g03 y g04 (r2/g03-g1.jpg, r2/g04-g1.jpg): dos graficos seguidos con la misma disposicion, una fila de dos con su titulo"},
+    "look": {"nota": 8, "evidencia": "r2/hoja.jpg y g08, 52,1 s (r2/tira_rapido_2.jpg): vidrio oscuro translucido, borde claro y los acentos violeta y cian del DESIGN.md"},
+    "sincronia": {"nota": 9, "evidencia": "r2/metricas.json: los golpes se leen entre 2 y 40 ms (tope 150); el peor, g06 golpe 1 a 36,2 s"},
+    "composicion": {"nota": 8, "evidencia": "r2/metricas.json: sin hallazgo 'vacio' y sin bloque con franja; las piezas llenan su banda (r2/g06-g3.jpg)"},
+    "terminacion": {"nota": 8, "evidencia": "r2/telefono.jpg y r2/g07-g3.jpg: los textos con aire dentro de sus piezas, sin cortes ni palabras partidas, y todos los rotulos con tilde"}
+  },
+  "problemas": [
+    {"grafico": "g05", "t": 32.4, "que": "el 'antes y despues' que dice el video es un rotulo con un pictograma de intercambio y un interruptor; ni el antes ni el despues se ven (r2/g05-g2.jpg)", "causa": "cada idea se resuelve con una etiqueta y el pictograma del motor mas parecido", "criterio": "idea"},
+    {"grafico": "g04", "t": 23.5, "que": "g03 y g04, seguidos, son la misma disposicion: una caja con su titulo y un par de piezas en fila (r2/g03-g1.jpg y r2/g04-g1.jpg)", "causa": "los graficos de dos piezas repiten la disposicion y la entrada", "criterio": "ritmo"},
+    {"grafico": "g02", "t": 14.3, "que": "el cambio de 'DR. MONTAÑEZ' a 'PAOLA REYES' se hace apagando uno y encendiendo el otro, sin movimiento que lo lleve (r2/g02-g3.jpg)", "causa": "ese cambio no usa una entrada ni una salida con el movimiento del estilo", "criterio": "movimiento"}
+  ],
+  "anteriores": [
+    {"problema": 1, "sigue": true, "donde": "r2/g05-g2.jpg"},
+    {"problema": 2, "sigue": true, "donde": "r2/g04-g1.jpg"},
+    {"problema": 3, "sigue": false, "donde": "r2/g05-g1.jpg"}
+  ]
+}

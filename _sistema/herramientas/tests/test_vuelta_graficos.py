@@ -1,8 +1,9 @@
-"""Tests de vuelta_graficos.py (S-087): una vuelta de corrección de los gráficos en un
-solo comando, en orden y parando en el primer paso que falla.
+"""Tests de vuelta_graficos.py (S-087, S-094): una vuelta de corrección de los gráficos en
+un solo comando, en orden y parando en el primer paso que falla.
 
-Los siete pasos: `lint`, `check` (con su salida a `graficos/check.json`), `revisar_kit`,
-la capa, `qa_graficos`, el candidato y la medición de la vuelta (solo con `--medir <N>`).
+Los ocho pasos: `lint`, `check` (con su salida a `graficos/check.json`), `revisar_kit`,
+`franjas` (el control de bloques, S-093), la capa, `qa_graficos`, el candidato y la
+medición de la vuelta (solo con `--medir <N>`).
 
 No se corre el motor ni FFmpeg: la función que corre un paso se reemplaza por un doble
 que anota (`nombre`, comando) y devuelve el código y la salida que cada test le dice. Los
@@ -19,10 +20,11 @@ import unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-PASOS = ["lint", "check", "revisar_kit", "capa", "qa_graficos", "candidato", "medir"]
+PASOS = ["lint", "check", "revisar_kit", "franjas", "capa", "qa_graficos", "candidato",
+         "medir"]
 CHECK_AT = "1.15,2.49"
 
-# El comando del paso 6, tal cual el paso 8 de B10b, argumento por argumento.
+# El comando del paso 7, tal cual el paso 8 de B10b, argumento por argumento.
 COMANDO_CANDIDATO = [
     "-v", "error", "-y", "-i", "<persona>", "-c:v", "libvpx-vp9", "-i", "<capa>",
     "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto:shortest=1[v]",
@@ -47,6 +49,7 @@ SALIDAS = {
     "lint": "◇  0 errors, 0 warnings\n",
     "check": json.dumps({"ok": True, "lint": {"findings": []}}, indent=2) + "\n",
     "revisar_kit": "OK 9 archivos: usan 16 variables y 3 clases del kit, 11 pictogramas\n",
+    "franjas": "OK 8 gráficos, 3 franjas\n",
     "capa": "OK 1798 cuadros: capa.webm\n",
     "qa_graficos": "OK 8 gráficos\n",
     "candidato": "",
@@ -112,17 +115,21 @@ class TestVueltaGraficos(Base):
 
     # ------------------------------------------------------------------------ el flujo
 
-    def test_1_humo_los_siete_pasos_en_orden(self):
-        """Con `--medir 2`: siete pasos, cada uno con sus rutas, y la vuelta lista."""
+    def test_1_humo_los_ocho_pasos_en_orden(self):
+        """Con `--medir 3`: ocho pasos, cada uno con sus rutas, y la vuelta lista.
+
+        `franjas` va entre `revisar_kit` y la capa, con su comando entero: es el paso que
+        se ahorra los minutos del render cuando un gráfico no llena su bloque.
+        """
         video = escribir_video(self.dir / "video humo")
         falso = Falso()
-        codigo, dicho = self.armar(video, falso, medir=2)
+        codigo, dicho = self.armar(video, falso, medir=3)
         self.assertEqual(codigo, 0)
         self.assertEqual([n for n, _ in falso.llamadas], PASOS)
         lineas = dicho.splitlines()
         for n, nombre in enumerate(PASOS, start=1):
             self.assertRegex(lineas[n - 1], rf"^PASO {n} {nombre}: OK \(\d+\.\d+ s\)$")
-        self.assertEqual(lineas[6 + 1], "OK 8 gráficos, 22 golpes")   # los hallazgos
+        self.assertEqual(lineas[7 + 1], "OK 8 gráficos, 22 golpes")   # los hallazgos
         self.assertEqual(lineas[-1], f"OK vuelta lista: {video}")
         graficos, render = video / "graficos", video / "render"
         self.assertEqual(falso.comando("lint")[-1], str(graficos))
@@ -131,6 +138,10 @@ class TestVueltaGraficos(Base):
         self.assertIn("--json", check)
         self.assertIn(str(graficos / "check.json"), falso.comando("revisar_kit"))
         self.assertIn(str(graficos / "kit.json"), falso.comando("revisar_kit"))
+        franjas = falso.comando("franjas")
+        self.assertEqual(franjas, [str(RAIZ / ".venv/Scripts/python.exe"),
+                                   str(RAIZ / "franjas.py"), str(graficos),
+                                   "--salida", str(graficos / "franjas.json")])
         capa = falso.comando("capa")
         self.assertIn(str(graficos / "capa.webm"), capa)
         self.assertEqual(capa[capa.index("--fps") + 1], "30")
@@ -140,19 +151,19 @@ class TestVueltaGraficos(Base):
         self.assertIn(str(render / "candidato.mp4"), candidato)
         medir = falso.comando("medir")
         self.assertIn(str(graficos / "capa.webm"), medir)
-        self.assertIn(str(graficos / "critica" / "r2"), medir)
+        self.assertIn(str(graficos / "critica" / "r3"), medir)
         self.assertIn(str(graficos / "paquetes.json"), medir)
         self.assertIn(str(render / "candidato.mp4"), medir)
 
     def test_2_sin_medir_no_mide(self):
-        """Sin `--medir`: seis pasos y `movimiento.py` no se llama."""
+        """Sin `--medir`: siete pasos y `movimiento.py` no se llama."""
         video = escribir_video(self.dir / "video sin medir")
         falso = Falso()
         codigo, dicho = self.armar(video, falso)
         self.assertEqual(codigo, 0)
-        self.assertEqual([n for n, _ in falso.llamadas], PASOS[:6])
+        self.assertEqual([n for n, _ in falso.llamadas], PASOS[:7])
         self.assertFalse(falso.corrio("medir"))
-        self.assertEqual(sum(1 for l in dicho.splitlines() if l.startswith("PASO ")), 6)
+        self.assertEqual(sum(1 for l in dicho.splitlines() if l.startswith("PASO ")), 7)
         self.assertEqual(dicho.splitlines()[-1], f"OK vuelta lista: {video}")
 
     # ------------------------------------------------------------ cada paso y su falla
@@ -214,7 +225,7 @@ class TestVueltaGraficos(Base):
         falso = Falso({"capa": (1, "ERROR: el motor cortó\n")})
         codigo, dicho = self.armar(video, falso, medir=2)
         self.assertEqual(codigo, 1)
-        self.assertIn("PASO 4 capa: FALLA", dicho)
+        self.assertIn("PASO 5 capa: FALLA", dicho)
         self.assertIn("ERROR: el motor cortó", dicho)
         self.assertFalse(falso.corrio("qa_graficos"))
         self.assertFalse(falso.corrio("candidato"))
@@ -226,7 +237,7 @@ class TestVueltaGraficos(Base):
         falso = Falso({"qa_graficos": (1, problema)})
         codigo, dicho = self.armar(video, falso, medir=2)
         self.assertEqual(codigo, 1)
-        self.assertIn("PASO 5 qa_graficos: FALLA", dicho)
+        self.assertIn("PASO 6 qa_graficos: FALLA", dicho)
         self.assertIn(problema.strip(), dicho)
         self.assertFalse(falso.corrio("candidato"))
 
@@ -237,13 +248,13 @@ class TestVueltaGraficos(Base):
         falso = Falso({"medir": (1, hallazgo + "3 hallazgos (2 graves)\n")})
         codigo, dicho = self.armar(video, falso, medir=2)
         self.assertEqual(codigo, 0)
-        self.assertIn("PASO 7 medir: OK", dicho)
+        self.assertIn("PASO 8 medir: OK", dicho)
         self.assertIn(hallazgo.strip(), dicho)
         self.assertIn("OK vuelta lista", dicho.splitlines()[-1])
         roto = Falso({"medir": (2, "movimiento.py: no se pudo leer la capa\n")})
         codigo, dicho = self.armar(video, roto, medir=2)
         self.assertEqual(codigo, 1)
-        self.assertIn("PASO 7 medir: FALLA", dicho)
+        self.assertIn("PASO 8 medir: FALLA", dicho)
         self.assertEqual(dicho.splitlines()[-1],
                          "FALLA en medir: se corrige y se vuelve a correr")
 
@@ -290,7 +301,7 @@ class TestVueltaGraficos(Base):
         self.assertEqual(lineas[corte + 41], "FALLA en check: se corrige y se vuelve a correr")
 
     def test_12_el_comando_del_candidato(self):
-        """El paso 6 es el comando del paso 8 de B10b, argumento por argumento."""
+        """El paso 7 es el comando del paso 8 de B10b, argumento por argumento."""
         video = escribir_video(self.dir / "video candidato")
         falso = Falso()
         self.assertEqual(self.armar(video, falso, medir=2)[0], 0)
@@ -299,6 +310,69 @@ class TestVueltaGraficos(Base):
                     else str(video / "render" / "candidato.mp4") if a == "<candidato>"
                     else a for a in COMANDO_CANDIDATO]
         self.assertEqual(falso.comando("candidato")[1:], esperado)
+
+    # --------------------------------------------------- el control de bloques (S-094)
+
+    def test_13_franjas_que_falla(self):
+        """`franjas` con dos gráficos sin llenar: falla en el paso 4, con sus líneas, y no
+        se corre la capa ni nada de lo que sigue (ahí se ahorran los minutos del render)."""
+        video = escribir_video(self.dir / "video franjas")
+        falla = ("g10: FALLA la franja de abajo queda vacía 1,4 s\n"
+                 "FALLA 1 de 8 gráficos\n")
+        falso = Falso({"franjas": (1, falla)})
+        codigo, dicho = self.armar(video, falso, medir=2)
+        self.assertEqual(codigo, 1)
+        self.assertIn("PASO 4 franjas: FALLA", dicho)
+        self.assertIn("g10: FALLA la franja de abajo queda vacía 1,4 s", dicho)
+        self.assertIn("FALLA 1 de 8 gráficos", dicho)
+        self.assertEqual(dicho.splitlines()[-1],
+                         "FALLA en franjas: se corrige y se vuelve a correr")
+        for nombre in ("capa", "qa_graficos", "candidato", "medir"):
+            self.assertFalse(falso.corrio(nombre), nombre)
+
+    def test_14_franjas_sin_ok_o_con_error(self):
+        """`franjas` con código 0 pero sin `OK` en la última línea falla igual; con código
+        2, la línea del error se imprime."""
+        video = escribir_video(self.dir / "video franjas sin ok")
+        sin_ok = Falso({"franjas": (0, "g10: revisar la franja\nFALLA 1 de 8 gráficos\n")})
+        codigo, dicho = self.armar(video, sin_ok, medir=2)
+        self.assertEqual(codigo, 1)
+        self.assertIn("PASO 4 franjas: FALLA", dicho)
+        self.assertIn("FALLA en franjas: se corrige y se vuelve a correr", dicho)
+        self.assertFalse(sin_ok.corrio("capa"))
+        roto = Falso({"franjas": (2, "ERROR: no se pudo leer paquetes.json\n")})
+        codigo, dicho = self.armar(video, roto, medir=2)
+        self.assertEqual(codigo, 1)
+        self.assertIn("PASO 4 franjas: FALLA", dicho)
+        self.assertIn("ERROR: no se pudo leer paquetes.json", dicho)
+        self.assertFalse(roto.corrio("capa"))
+
+    def test_15_franjas_con_espacios_tilde_y_ñ(self):
+        """El comando del paso 4 lleva la carpeta entera, con espacios, tilde y ñ."""
+        video = escribir_video(self.dir / "video con espacios ñ")
+        falso = Falso()
+        self.assertEqual(self.armar(video, falso, medir=2)[0], 0)
+        graficos = video / "graficos"
+        self.assertEqual(falso.comando("franjas"),
+                         [str(RAIZ / ".venv/Scripts/python.exe"), str(RAIZ / "franjas.py"),
+                          str(graficos), "--salida", str(graficos / "franjas.json")])
+
+    # ------------------------------------------ los bloques medidos (S-095)
+
+    def test_16_medir_termina_en_franjas(self):
+        """El comando del paso `medir` termina en `--franjas <graficos>/franjas.json` (el
+        archivo que dejó el paso 4), con los argumentos de antes en su orden; la ruta lleva
+        espacios, tilde y ñ."""
+        video = escribir_video(self.dir / "video medir con espacios ñ")
+        falso = Falso()
+        self.assertEqual(self.armar(video, falso, medir=4)[0], 0)
+        graficos, render = video / "graficos", video / "render"
+        self.assertEqual(falso.comando("medir"), [
+            str(RAIZ / ".venv/Scripts/python.exe"), str(RAIZ / "movimiento.py"),
+            str(graficos / "capa.webm"), str(graficos / "critica" / "r4"),
+            "--paquetes", str(graficos / "paquetes.json"),
+            "--telefono", str(render / "candidato.mp4"),
+            "--franjas", str(graficos / "franjas.json")])
 
 
 if __name__ == "__main__":

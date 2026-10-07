@@ -1,0 +1,1227 @@
+{
+  "video": "capa.webm",
+  "fps": 30.0,
+  "duracion_s": 55.6,
+  "reglas": 2,
+  "cuadros": 1668,
+  "ancho": 1080,
+  "alto": 1920,
+  "con_alfa": true,
+  "umbral": 0.105931,
+  "eventos": [
+    {
+      "t": 0.033,
+      "dura_ms": 533.333,
+      "energia": 0.694698
+    },
+    {
+      "t": 1.4,
+      "dura_ms": 33.333,
+      "energia": 0.107433
+    },
+    {
+      "t": 3.133,
+      "dura_ms": 166.667,
+      "energia": 1.311218
+    },
+    {
+      "t": 3.633,
+      "dura_ms": 33.333,
+      "energia": 0.459367
+    },
+    {
+      "t": 3.767,
+      "dura_ms": 33.333,
+      "energia": 0.131827
+    },
+    {
+      "t": 4.267,
+      "dura_ms": 33.333,
+      "energia": 0.179037
+    },
+    {
+      "t": 5.333,
+      "dura_ms": 33.333,
+      "energia": 0.135549
+    },
+    {
+      "t": 5.5,
+      "dura_ms": 700.0,
+      "energia": 1.513917
+    },
+    {
+      "t": 6.767,
+      "dura_ms": 66.667,
+      "energia": 0.152859
+    },
+    {
+      "t": 7.533,
+      "dura_ms": 433.333,
+      "energia": 6.985119
+    },
+    {
+      "t": 8.233,
+      "dura_ms": 333.333,
+      "energia": 3.677534
+    },
+    {
+      "t": 9.133,
+      "dura_ms": 33.333,
+      "energia": 0.158416
+    },
+    {
+      "t": 9.567,
+      "dura_ms": 166.667,
+      "energia": 0.889435
+    },
+    {
+      "t": 10.867,
+      "dura_ms": 33.333,
+      "energia": 0.197004
+    },
+    {
+      "t": 12.633,
+      "dura_ms": 33.333,
+      "energia": 0.158764
+    },
+    {
+      "t": 12.8,
+      "dura_ms": 33.333,
+      "energia": 0.228639
+    },
+    {
+      "t": 14.1,
+      "dura_ms": 833.333,
+      "energia": 6.237114
+    },
+    {
+      "t": 15.567,
+      "dura_ms": 33.333,
+      "energia": 0.147245
+    },
+    {
+      "t": 16.0,
+      "dura_ms": 1100.0,
+      "energia": 5.232538
+    },
+    {
+      "t": 17.233,
+      "dura_ms": 33.333,
+      "energia": 0.139941
+    },
+    {
+      "t": 18.533,
+      "dura_ms": 33.333,
+      "energia": 0.129846
+    },
+    {
+      "t": 19.033,
+      "dura_ms": 33.333,
+      "energia": 0.14873
+    },
+    {
+      "t": 19.2,
+      "dura_ms": 833.333,
+      "energia": 2.54221
+    },
+    {
+      "t": 20.3,
+      "dura_ms": 33.333,
+      "energia": 0.68054
+    },
+    {
+      "t": 20.867,
+      "dura_ms": 33.333,
+      "energia": 0.199351
+    },
+    {
+      "t": 21.333,
+      "dura_ms": 33.333,
+      "energia": 0.179051
+    },
+    {
+      "t": 22.7,
+      "dura_ms": 33.333,
+      "energia": 0.223129
+    },
+    {
+      "t": 23.067,
+      "dura_ms": 1366.667,
+      "energia": 3.916681
+    },
+    {
+      "t": 24.533,
+      "dura_ms": 166.667,
+      "energia": 0.216054
+    },
+    {
+      "t": 24.8,
+      "dura_ms": 66.667,
+      "energia": 0.225093
+    },
+    {
+      "t": 25.0,
+      "dura_ms": 100.0,
+      "energia": 0.221388
+    },
+    {
+      "t": 25.2,
+      "dura_ms": 133.333,
+      "energia": 0.238715
+    },
+    {
+      "t": 25.5,
+      "dura_ms": 1000.0,
+      "energia": 4.881344
+    },
+    {
+      "t": 26.933,
+      "dura_ms": 33.333,
+      "energia": 0.111348
+    },
+    {
+      "t": 29.867,
+      "dura_ms": 33.333,
+      "energia": 0.23695
+    },
+    {
+      "t": 32.367,
+      "dura_ms": 166.667,
+      "energia": 0.968355
+    },
+    {
+      "t": 32.7,
+      "dura_ms": 33.333,
+      "energia": 0.557152
+    },
+    {
+      "t": 32.933,
+      "dura_ms": 33.333,
+      "energia": 0.159753
+    },
+    {
+      "t": 33.6,
+      "dura_ms": 33.333,
+      "energia": 0.124868
+    },
+    {
+      "t": 34.133,
+      "dura_ms": 33.333,
+      "energia": 0.170549
+    },
+    {
+      "t": 34.467,
+      "dura_ms": 233.333,
+      "energia": 0.814933
+    },
+    {
+      "t": 34.8,
+      "dura_ms": 33.333,
+      "energia": 0.144309
+    },
+    {
+      "t": 34.933,
+      "dura_ms": 33.333,
+      "energia": 0.181488
+    },
+    {
+      "t": 35.733,
+      "dura_ms": 1000.0,
+      "energia": 6.394731
+    },
+    {
+      "t": 36.833,
+      "dura_ms": 33.333,
+      "energia": 0.174988
+    },
+    {
+      "t": 37.533,
+      "dura_ms": 33.333,
+      "energia": 0.241176
+    },
+    {
+      "t": 37.933,
+      "dura_ms": 366.667,
+      "energia": 1.308018
+    },
+    {
+      "t": 38.4,
+      "dura_ms": 66.667,
+      "energia": 0.225543
+    },
+    {
+      "t": 38.933,
+      "dura_ms": 333.333,
+      "energia": 1.138371
+    },
+    {
+      "t": 39.4,
+      "dura_ms": 33.333,
+      "energia": 0.235969
+    },
+    {
+      "t": 40.3,
+      "dura_ms": 33.333,
+      "energia": 0.198145
+    },
+    {
+      "t": 41.067,
+      "dura_ms": 33.333,
+      "energia": 0.152707
+    },
+    {
+      "t": 41.233,
+      "dura_ms": 33.333,
+      "energia": 0.15961
+    },
+    {
+      "t": 41.533,
+      "dura_ms": 33.333,
+      "energia": 0.111131
+    },
+    {
+      "t": 42.133,
+      "dura_ms": 33.333,
+      "energia": 0.198566
+    },
+    {
+      "t": 42.667,
+      "dura_ms": 33.333,
+      "energia": 0.201539
+    },
+    {
+      "t": 43.033,
+      "dura_ms": 33.333,
+      "energia": 0.27776
+    },
+    {
+      "t": 43.933,
+      "dura_ms": 33.333,
+      "energia": 0.210077
+    },
+    {
+      "t": 44.233,
+      "dura_ms": 1000.0,
+      "energia": 7.355173
+    },
+    {
+      "t": 45.333,
+      "dura_ms": 33.333,
+      "energia": 0.108123
+    },
+    {
+      "t": 45.767,
+      "dura_ms": 33.333,
+      "energia": 0.124664
+    },
+    {
+      "t": 46.5,
+      "dura_ms": 100.0,
+      "energia": 0.168145
+    },
+    {
+      "t": 46.933,
+      "dura_ms": 33.333,
+      "energia": 0.248119
+    },
+    {
+      "t": 47.4,
+      "dura_ms": 33.333,
+      "energia": 0.129978
+    },
+    {
+      "t": 47.933,
+      "dura_ms": 33.333,
+      "energia": 0.112432
+    },
+    {
+      "t": 48.2,
+      "dura_ms": 300.0,
+      "energia": 0.849539
+    },
+    {
+      "t": 48.733,
+      "dura_ms": 33.333,
+      "energia": 0.704631
+    },
+    {
+      "t": 49.0,
+      "dura_ms": 133.333,
+      "energia": 0.145706
+    },
+    {
+      "t": 49.267,
+      "dura_ms": 33.333,
+      "energia": 0.230226
+    },
+    {
+      "t": 49.8,
+      "dura_ms": 33.333,
+      "energia": 0.161533
+    },
+    {
+      "t": 49.933,
+      "dura_ms": 266.667,
+      "energia": 0.940731
+    },
+    {
+      "t": 50.4,
+      "dura_ms": 66.667,
+      "energia": 0.870434
+    },
+    {
+      "t": 50.6,
+      "dura_ms": 33.333,
+      "energia": 0.321378
+    },
+    {
+      "t": 51.067,
+      "dura_ms": 33.333,
+      "energia": 0.120838
+    },
+    {
+      "t": 51.2,
+      "dura_ms": 1566.667,
+      "energia": 81.525345
+    },
+    {
+      "t": 53.767,
+      "dura_ms": 333.333,
+      "energia": 1.302167
+    },
+    {
+      "t": 55.267,
+      "dura_ms": 266.667,
+      "energia": 5.612828
+    }
+  ],
+  "quieto_max": {
+    "segundos": 0.767,
+    "desde_s": 29.2
+  },
+  "hueco_max": {
+    "segundos": 2.934,
+    "desde_s": 26.933
+  },
+  "rapidos": [
+    14.1,
+    52.067
+  ],
+  "tiras": [
+    "tira_rapido_1.jpg",
+    "tira_rapido_2.jpg"
+  ],
+  "hoja": "hoja.jpg",
+  "zona_segura": {
+    "x0": 65,
+    "x1": 1015,
+    "y0": 270,
+    "y1": 1250
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "idea": "Paola fue una paciente estrella porque no se le cayó ni un bracket en todo el tratamiento",
+      "texto_hablado": "Pao fue una de mis pacientes estrella porque no tiró un solo bracket durante todo el tratamiento.",
+      "forma": "cantidad",
+      "zona": "banda",
+      "quieto_max_s": 0.467,
+      "quieto_desde_s": 1.433,
+      "vacio_max_s": 0.0,
+      "vacio_desde_s": 0.5,
+      "salida": {
+        "tipo": "movimiento",
+        "dura_ms": 300
+      },
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "Pao",
+          "texto": "PAOLA",
+          "cambio": true,
+          "inicio_ms": 33,
+          "lee_ms": 33,
+          "pico_ms": 33,
+          "dura_ms": 700,
+          "entrada": "movimiento",
+          "tira": "g01-g1.jpg"
+        },
+        {
+          "n": 2,
+          "t": 3.103,
+          "palabra": "estrella",
+          "texto": "PACIENTE ESTRELLA",
+          "cambio": true,
+          "inicio_ms": 30,
+          "lee_ms": 30,
+          "pico_ms": 30,
+          "dura_ms": 667,
+          "entrada": "movimiento",
+          "tira": "g01-g2.jpg"
+        },
+        {
+          "n": 3,
+          "t": 5.474,
+          "palabra": "bracket",
+          "texto": "0 BRACKETS CAÍDOS",
+          "cambio": true,
+          "inicio_ms": 26,
+          "lee_ms": 26,
+          "pico_ms": 26,
+          "dura_ms": 600,
+          "entrada": "movimiento",
+          "tira": "g01-g3.jpg"
+        }
+      ],
+      "lugar": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "bloques": [
+        {
+          "nombre": "#g01-aurora-2",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 1.0,
+          "franja": 0.0696
+        },
+        {
+          "nombre": "#g01-aurora-1",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 0.46,
+          "franja": 0.0319
+        },
+        {
+          "nombre": ".k-etiqueta",
+          "ancho": 589,
+          "alto": 91,
+          "vacio": 0.4,
+          "franja": 0.0102
+        },
+        {
+          "nombre": ".k-etiqueta",
+          "ancho": 550,
+          "alto": 91,
+          "vacio": 0.41,
+          "franja": 0.0098
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 207,
+          "alto": 206,
+          "vacio": 0.27,
+          "franja": 0.0056
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 207,
+          "alto": 206,
+          "vacio": 0.23,
+          "franja": 0.0048
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 207,
+          "alto": 206,
+          "vacio": 0.17,
+          "franja": 0.0035
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "idea": "quién es el doctor y quién es la paciente",
+      "texto_hablado": "Soy el doctor Jesús Montañez, especialista en ortodoncia y de la clínica New Look Dental, tu dentista en Cancún. El día de hoy me encuentro con la paciente Paola Reyes.",
+      "forma": "jerarquia",
+      "zona": "banda",
+      "quieto_max_s": 0.633,
+      "quieto_desde_s": 14.933,
+      "vacio_max_s": 0.1,
+      "vacio_desde_s": 14.367,
+      "salida": {
+        "tipo": "movimiento",
+        "dura_ms": 333
+      },
+      "golpes": [
+        {
+          "n": 1,
+          "t": 8.21,
+          "palabra": "Montañez",
+          "texto": "DR. MONTAÑEZ",
+          "cambio": true,
+          "inicio_ms": 23,
+          "lee_ms": 23,
+          "pico_ms": 57,
+          "dura_ms": 333,
+          "entrada": "movimiento",
+          "tira": "g02-g1.jpg"
+        },
+        {
+          "n": 2,
+          "t": 9.531,
+          "palabra": "ortodoxo",
+          "texto": "ORTODONCIA",
+          "cambio": true,
+          "inicio_ms": 2,
+          "lee_ms": 36,
+          "pico_ms": 36,
+          "dura_ms": 300,
+          "entrada": "movimiento",
+          "tira": "g02-g2.jpg"
+        },
+        {
+          "n": 3,
+          "t": 14.363,
+          "palabra": "Paola",
+          "texto": "PAOLA REYES, PACIENTE",
+          "cambio": true,
+          "inicio_ms": -96,
+          "lee_ms": 4,
+          "pico_ms": -96,
+          "dura_ms": 500,
+          "entrada": "movimiento",
+          "tira": "g02-g3.jpg"
+        }
+      ],
+      "lugar": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "bloques": [
+        {
+          "nombre": "#g02-aurora-1",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 1.0,
+          "franja": 0.0696
+        },
+        {
+          "nombre": "#g02-aurora-2",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 1.0,
+          "franja": 0.0696
+        },
+        {
+          "nombre": "#g02-t3",
+          "ancho": 716,
+          "alto": 443,
+          "vacio": 0.2,
+          "franja": 0.0304
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 288,
+          "alto": 288,
+          "vacio": 0.23,
+          "franja": 0.0092
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "idea": "el principio del tratamiento duele y después se acomoda",
+      "texto_hablado": "Pues el principio fue doloroso porque nunca había tenido brackets, pero ya después lo fui acomodando el tratamiento.",
+      "forma": "transformacion",
+      "zona": "banda",
+      "quieto_max_s": 0.467,
+      "quieto_desde_s": 18.567,
+      "vacio_max_s": 0.033,
+      "vacio_desde_s": 19.467,
+      "salida": {
+        "tipo": "movimiento",
+        "dura_ms": 333
+      },
+      "golpes": [
+        {
+          "n": 1,
+          "t": 16.291,
+          "palabra": "doloroso",
+          "texto": "AL PRINCIPIO DUELE",
+          "cambio": true,
+          "inicio_ms": -91,
+          "lee_ms": 9,
+          "pico_ms": -91,
+          "dura_ms": 900,
+          "entrada": "movimiento",
+          "tira": "g03-g1.jpg"
+        },
+        {
+          "n": 2,
+          "t": 19.174,
+          "palabra": "después",
+          "texto": "DESPUÉS SE ACOMODA",
+          "cambio": true,
+          "inicio_ms": 26,
+          "lee_ms": 26,
+          "pico_ms": 26,
+          "dura_ms": 767,
+          "entrada": "movimiento",
+          "tira": "g03-g2.jpg"
+        }
+      ],
+      "lugar": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "bloques": [
+        {
+          "nombre": "#g03-aurora-1",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 1.0,
+          "franja": 0.0696
+        },
+        {
+          "nombre": "#g03-aurora-2",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 1.0,
+          "franja": 0.0696
+        },
+        {
+          "nombre": "#g03-placa-2",
+          "ancho": 716,
+          "alto": 425,
+          "vacio": 0.36,
+          "franja": 0.0525
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 206,
+          "alto": 205,
+          "vacio": 0.26,
+          "franja": 0.0053
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 206,
+          "alto": 205,
+          "vacio": 0.21,
+          "franja": 0.0043
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "idea": "el retiro es el día que le sacaron los brackets",
+      "texto_hablado": "¿Cómo te sentiste durante el retiro?",
+      "forma": "definicion",
+      "zona": "banda",
+      "quieto_max_s": 0.133,
+      "quieto_desde_s": 24.4,
+      "vacio_max_s": 0.0,
+      "vacio_desde_s": 24.0,
+      "salida": {
+        "tipo": "movimiento",
+        "dura_ms": 333
+      },
+      "golpes": [
+        {
+          "n": 1,
+          "t": 23.51,
+          "palabra": "durante",
+          "texto": "EL DÍA DEL RETIRO",
+          "cambio": true,
+          "inicio_ms": -110,
+          "lee_ms": 23,
+          "pico_ms": -110,
+          "dura_ms": 1000,
+          "entrada": "movimiento",
+          "tira": "g04-g1.jpg"
+        }
+      ],
+      "lugar": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "bloques": [
+        {
+          "nombre": "#g04-placa",
+          "ancho": 758,
+          "alto": 617,
+          "vacio": 0.37,
+          "franja": 0.0841
+        },
+        {
+          "nombre": "#g04-aurora-2",
+          "ancho": 387,
+          "alto": 388,
+          "vacio": 1.0,
+          "franja": 0.0724
+        },
+        {
+          "nombre": "#g04-aurora-1",
+          "ancho": 383,
+          "alto": 384,
+          "vacio": 1.0,
+          "franja": 0.0709
+        },
+        {
+          "nombre": "#g04-pieza-1",
+          "ancho": 205,
+          "alto": 205,
+          "vacio": 0.26,
+          "franja": 0.0053
+        },
+        {
+          "nombre": "#g04-pieza-2",
+          "ancho": 205,
+          "alto": 205,
+          "vacio": 0.26,
+          "franja": 0.0053
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "idea": "el resultado fue muy bonito y el antes y después la sorprendió",
+      "texto_hablado": "Pero pues ya el resultado, la verdad, fue muy bonito. / La verdad sí, estoy muy sorprendida porque pues el antes y después de mis dientes. / La verdad el doctor hizo un muy buen trabajo.",
+      "forma": "lista",
+      "zona": "banda",
+      "quieto_max_s": 0.767,
+      "quieto_desde_s": 29.2,
+      "vacio_max_s": 0.0,
+      "vacio_desde_s": 26.367,
+      "salida": {
+        "tipo": "movimiento",
+        "dura_ms": 333
+      },
+      "golpes": [
+        {
+          "n": 1,
+          "t": 25.881,
+          "palabra": "resultado",
+          "texto": "EL RESULTADO",
+          "cambio": true,
+          "inicio_ms": -114,
+          "lee_ms": 19,
+          "pico_ms": -114,
+          "dura_ms": 667,
+          "entrada": "movimiento",
+          "tira": "g05-g1.jpg"
+        },
+        {
+          "n": 2,
+          "t": 32.362,
+          "palabra": "antes",
+          "texto": "EL ANTES Y DESPUÉS",
+          "cambio": true,
+          "inicio_ms": 5,
+          "lee_ms": 5,
+          "pico_ms": 38,
+          "dura_ms": 600,
+          "entrada": "movimiento",
+          "tira": "g05-g2.jpg"
+        },
+        {
+          "n": 3,
+          "t": 34.451,
+          "palabra": "doctor",
+          "texto": "EL DOCTOR MONTAÑEZ",
+          "cambio": true,
+          "inicio_ms": 16,
+          "lee_ms": 16,
+          "pico_ms": 16,
+          "dura_ms": 500,
+          "entrada": "movimiento",
+          "tira": "g05-g3.jpg"
+        }
+      ],
+      "lugar": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "bloques": [
+        {
+          "nombre": "#g05-aurora-2",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 1.0,
+          "franja": 0.0696
+        },
+        {
+          "nombre": "#g05-aurora-1",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 0.52,
+          "franja": 0.0365
+        },
+        {
+          "nombre": ".k-pildora",
+          "ancho": 663,
+          "alto": 95,
+          "vacio": 0.42,
+          "franja": 0.0128
+        },
+        {
+          "nombre": ".k-pildora",
+          "ancho": 621,
+          "alto": 95,
+          "vacio": 0.42,
+          "franja": 0.012
+        },
+        {
+          "nombre": ".k-pildora",
+          "ancho": 455,
+          "alto": 96,
+          "vacio": 0.44,
+          "franja": 0.0092
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 207,
+          "alto": 206,
+          "vacio": 0.27,
+          "franja": 0.0055
+        },
+        {
+          "nombre": "#g05-pieza-2",
+          "ancho": 207,
+          "alto": 207,
+          "vacio": 0.27,
+          "franja": 0.0055
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 207,
+          "alto": 207,
+          "vacio": 0.2,
+          "franja": 0.0042
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "idea": "la mamá de Paola confirma que nunca se le cayó un bracket y que Paola fue muy aplicada",
+      "texto_hablado": "Nunca se le cayó un solo bracket. / Sí fue muy aplicada en todas las indicaciones que le dijeron que hiciera. / El doctor muy profesional",
+      "forma": "relacion",
+      "zona": "banda",
+      "quieto_max_s": 0.4,
+      "quieto_desde_s": 40.334,
+      "vacio_max_s": 0.0,
+      "vacio_desde_s": 36.667,
+      "salida": {
+        "tipo": "movimiento",
+        "dura_ms": 367
+      },
+      "golpes": [
+        {
+          "n": 1,
+          "t": 36.16,
+          "palabra": "Nunca",
+          "texto": "ELIZABETH CABRERA, MAMÁ",
+          "cambio": true,
+          "inicio_ms": -93,
+          "lee_ms": 40,
+          "pico_ms": -93,
+          "dura_ms": 500,
+          "entrada": "movimiento",
+          "tira": "g06-g1.jpg"
+        },
+        {
+          "n": 2,
+          "t": 37.921,
+          "palabra": "braque",
+          "texto": "NUNCA SE LE CAYÓ",
+          "cambio": true,
+          "inicio_ms": 12,
+          "lee_ms": 12,
+          "pico_ms": 46,
+          "dura_ms": 533,
+          "entrada": "movimiento",
+          "tira": "g06-g2.jpg"
+        },
+        {
+          "n": 3,
+          "t": 38.914,
+          "palabra": "aplicada",
+          "texto": "MUY APLICADA",
+          "cambio": true,
+          "inicio_ms": 19,
+          "lee_ms": 19,
+          "pico_ms": 19,
+          "dura_ms": 500,
+          "entrada": "movimiento",
+          "tira": "g06-g3.jpg"
+        }
+      ],
+      "lugar": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "bloques": [
+        {
+          "nombre": "#g06-aurora-2",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 1.0,
+          "franja": 0.0696
+        },
+        {
+          "nombre": "#g06-aurora-1",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 0.57,
+          "franja": 0.0394
+        },
+        {
+          "nombre": ".k-tarjeta",
+          "ancho": 861,
+          "alto": 303,
+          "vacio": 0.16,
+          "franja": 0.0203
+        },
+        {
+          "nombre": ".k-etiqueta",
+          "ancho": 555,
+          "alto": 90,
+          "vacio": 0.4,
+          "franja": 0.0096
+        },
+        {
+          "nombre": ".k-etiqueta",
+          "ancho": 457,
+          "alto": 91,
+          "vacio": 0.4,
+          "franja": 0.0079
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 205,
+          "alto": 205,
+          "vacio": 0.26,
+          "franja": 0.0053
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 206,
+          "alto": 205,
+          "vacio": 0.23,
+          "franja": 0.0048
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 205,
+          "alto": 205,
+          "vacio": 0.2,
+          "franja": 0.0042
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "idea": "el servicio de la clínica: profesional, amable y 100 % recomendable",
+      "texto_hablado": "El doctor muy profesional, la verdad, que son muy amables, todo muy excelente, muy recomendable, el 100 %. / ¡Oye, excelente servicio!",
+      "forma": "lista",
+      "zona": "banda",
+      "quieto_max_s": 0.467,
+      "quieto_desde_s": 46.6,
+      "vacio_max_s": 0.0,
+      "vacio_desde_s": 45.033,
+      "salida": {
+        "tipo": "movimiento",
+        "dura_ms": 367
+      },
+      "golpes": [
+        {
+          "n": 1,
+          "t": 44.522,
+          "palabra": "profesional",
+          "texto": "MUY PROFESIONAL",
+          "cambio": true,
+          "inicio_ms": -89,
+          "lee_ms": 11,
+          "pico_ms": -89,
+          "dura_ms": 200,
+          "entrada": "movimiento",
+          "tira": "g07-g1.jpg"
+        },
+        {
+          "n": 2,
+          "t": 48.205,
+          "palabra": "recomendable",
+          "texto": "100 % RECOMENDABLE",
+          "cambio": true,
+          "inicio_ms": -5,
+          "lee_ms": 28,
+          "pico_ms": 28,
+          "dura_ms": 967,
+          "entrada": "movimiento",
+          "tira": "g07-g2.jpg"
+        },
+        {
+          "n": 3,
+          "t": 49.902,
+          "palabra": "excelente",
+          "texto": "EXCELENTE SERVICIO",
+          "cambio": true,
+          "inicio_ms": -102,
+          "lee_ms": 31,
+          "pico_ms": 31,
+          "dura_ms": 900,
+          "entrada": "movimiento",
+          "tira": "g07-g3.jpg"
+        }
+      ],
+      "lugar": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 960
+      },
+      "bloques": [
+        {
+          "nombre": "#g07-aurora-1",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 1.0,
+          "franja": 0.0696
+        },
+        {
+          "nombre": "#g07-aurora-2",
+          "ancho": 380,
+          "alto": 380,
+          "vacio": 0.44,
+          "franja": 0.031
+        },
+        {
+          "nombre": ".k-etiqueta",
+          "ancho": 649,
+          "alto": 91,
+          "vacio": 0.4,
+          "franja": 0.0113
+        },
+        {
+          "nombre": ".k-etiqueta",
+          "ancho": 618,
+          "alto": 91,
+          "vacio": 0.4,
+          "franja": 0.0107
+        },
+        {
+          "nombre": ".k-etiqueta",
+          "ancho": 557,
+          "alto": 91,
+          "vacio": 0.4,
+          "franja": 0.0097
+        },
+        {
+          "nombre": "#g07-caja",
+          "ancho": 962,
+          "alto": 694,
+          "vacio": 0.02,
+          "franja": 0.0051
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 211,
+          "alto": 211,
+          "vacio": 0.2,
+          "franja": 0.0044
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 211,
+          "alto": 211,
+          "vacio": 0.2,
+          "franja": 0.0044
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 211,
+          "alto": 211,
+          "vacio": 0.14,
+          "franja": 0.0031
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "idea": "la clínica invita a venir a New Look Dental, en Cancún",
+      "texto_hablado": "Los esperamos aquí en New Look Dental, Cancún, con las puertas abiertas.",
+      "forma": "cta",
+      "zona": "pantalla",
+      "quieto_max_s": 0.167,
+      "quieto_desde_s": 55.0,
+      "vacio_max_s": 0.0,
+      "vacio_desde_s": 52.567,
+      "salida": {
+        "tipo": "movimiento",
+        "dura_ms": 233
+      },
+      "golpes": [
+        {
+          "n": 1,
+          "t": 52.059,
+          "palabra": "aquí",
+          "texto": "NEW LOOK DENTAL",
+          "cambio": true,
+          "inicio_ms": 8,
+          "lee_ms": 8,
+          "pico_ms": 41,
+          "dura_ms": 500,
+          "entrada": "movimiento",
+          "tira": "g08-g1.jpg"
+        },
+        {
+          "n": 2,
+          "t": 53.741,
+          "palabra": "Cancún",
+          "texto": "TU DENTISTA EN CANCÚN",
+          "cambio": true,
+          "inicio_ms": 26,
+          "lee_ms": 26,
+          "pico_ms": 26,
+          "dura_ms": 333,
+          "entrada": "movimiento",
+          "tira": "g08-g2.jpg"
+        }
+      ],
+      "lugar": {
+        "x0": 65,
+        "y0": 270,
+        "x1": 1015,
+        "y1": 1250
+      },
+      "bloques": [
+        {
+          "nombre": "#g08-plato",
+          "ancho": 579,
+          "alto": 605,
+          "vacio": 0.19,
+          "franja": 0.0324
+        },
+        {
+          "nombre": ".k-pictograma",
+          "ancho": 252,
+          "alto": 252,
+          "vacio": 0.46,
+          "franja": 0.014
+        },
+        {
+          "nombre": ".k-etiqueta",
+          "ancho": 704,
+          "alto": 90,
+          "vacio": 0.4,
+          "franja": 0.0122
+        }
+      ]
+    }
+  ],
+  "hallazgos": []
+}

@@ -1,0 +1,112 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravo-ortodoncia-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 55.647,
+    "integrado_lufs": -13.5,
+    "rango_lra": 2.5,
+    "piso_lufs": -14.7,
+    "pico_verdadero_dbtp": -1.7
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 5.474,
+      "ganancia_db": -6.37,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 5.474
+    },
+    {
+      "tipo": "pop",
+      "t": 8.21,
+      "ganancia_db": -2.7,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 8.21
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 16.291,
+      "ganancia_db": -6.37,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 16.291
+    },
+    {
+      "tipo": "ding",
+      "t": 19.174,
+      "ganancia_db": -12.59,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 19.174
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 25.881,
+      "ganancia_db": -6.37,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 25.881
+    },
+    {
+      "tipo": "magia",
+      "t": 32.362,
+      "ganancia_db": -16.15,
+      "sonoridad_lufs": -11.35,
+      "nivel_de": "estilo",
+      "inicio_s": 32.362
+    },
+    {
+      "tipo": "pop",
+      "t": 34.451,
+      "ganancia_db": -2.7,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 34.451
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 36.16,
+      "ganancia_db": -6.37,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 36.16
+    },
+    {
+      "tipo": "pop",
+      "t": 44.522,
+      "ganancia_db": -2.7,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 44.522
+    },
+    {
+      "tipo": "ding",
+      "t": 48.205,
+      "ganancia_db": -12.59,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 48.205
+    },
+    {
+      "tipo": "magia",
+      "t": 53.741,
+      "ganancia_db": -16.15,
+      "sonoridad_lufs": -11.35,
+      "nivel_de": "estilo",
+      "inicio_s": 53.741
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -13.5,
+    "rango_lra": 2.5,
+    "piso_lufs": -14.6,
+    "pico_verdadero_dbtp": -1.7
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}
