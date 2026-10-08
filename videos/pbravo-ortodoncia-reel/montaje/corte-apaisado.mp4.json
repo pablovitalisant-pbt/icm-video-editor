@@ -1,0 +1,15 @@
+{
+  "duracion_video_s": 55.6333,
+  "duracion_audio_s": 55.647,
+  "cuadros": 1669,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 55.6,
+  "diferencia_s": 0.0333,
+  "desvio_audio_s": -0.0137,
+  "archivo": "videos\\pbravo-ortodoncia-reel\\material\\raw.mp4",
+  "cortes": "videos\\pbravo-ortodoncia-reel\\montaje\\cortes.json",
+  "salida": "videos\\pbravo-ortodoncia-reel\\montaje\\corte-apaisado.mp4",
+  "segmentos": 18
+}

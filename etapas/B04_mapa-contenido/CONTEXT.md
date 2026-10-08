@@ -4,12 +4,12 @@ Un solo trabajo: armar `videos/<id>/content-map.json`, que relaciona idea → or
 
 ## Entradas
 
-- `videos/<id>/video.md` (tramo, visual, material de apoyo) y `videos/<id>/transcripcion/` (B02).
+- `videos/<id>/video.md` (tramo, visual, material de apoyo) y `videos/<id>/transcripcion/` (B02; `unidades-tramo.json`, B03).
 - `estilos/edicion/<edicion>/EDITING_STYLE.md` §3: la lista de funciones narrativas del estilo y cómo se edita cada una.
 
 ## Proceso
 
-1. Oraciones del tramo con sus tiempos: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\unidades.py videos\<id>\transcripcion\raw-transcript.json videos\<id>\transcripcion\unidades-tramo.json --desde <inicio del tramo − 1> --hasta <fin + 1>`. Leer las unidades (texto y tiempos).
+1. Leer las oraciones del tramo con sus tiempos: `videos/<id>/transcripcion/unidades-tramo.json` (las deja B03, paso 5).
 2. Agrupar las oraciones en ideas (una idea = lo que se puede decir en un título). Cada idea con un id (I1, I2…).
 3. A cada oración: `clip`, `visual` (qué se ve en ese momento, de B03), `idea`, `funciones_posibles` (las de EDITING_STYLE §3 que la oración puede cumplir; más de una si corresponde), `notas` (por qué, y si es larga, qué parte es la fuerte) y `material_apoyo` (lámina, captura o video que la ilustra, si hay).
 4. `faltan`: funciones que el estilo usa y el tramo no trae (gancho, prueba, CTA…), dichas tal cual. No se inventan frases para cubrirlas (v2 paso 33).

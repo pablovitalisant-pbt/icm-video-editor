@@ -6,7 +6,15 @@
   "audio_archivo": "mezcla.wav",
   "adelanto": -0.1,
   "solo_persona": true,
-  "encuadre": { "origen_y": 1.0, "cortes": [ { "en": 0, "escala": 1.0 } ] },
+  "encuadre": {
+    "origen_y": 1.0,
+    "cortes": [
+      {
+        "en": 0,
+        "escala": 1.0
+      }
+    ]
+  },
   "fundido": false,
   "entrada_desenfoque": false,
   "momentos": [
@@ -18,9 +26,20 @@
       "texto_hablado": "Pao fue una de mis pacientes estrella porque no tiró un solo bracket durante todo el tratamiento.",
       "motivo": "la promesa del video en una imagen: Paola, paciente estrella, cero brackets caídos",
       "capas": [],
-      "paneles": [ { "capas": [], "persona_ojos_y": 324.0 } ],
+      "paneles": [
+        {
+          "capas": [],
+          "persona_ojos_y": 466.7
+        }
+      ],
       "efectos": [
-        { "tipo": "golpe_grave", "en": { "palabra": "bracket", "desde_s": 5.4 } }
+        {
+          "tipo": "golpe_grave",
+          "en": {
+            "palabra": "bracket",
+            "desde_s": 5.4
+          }
+        }
       ],
       "grafico": {
         "idea": "Paola fue una paciente estrella porque no se le cayó ni un bracket en todo el tratamiento",
@@ -32,9 +51,33 @@
         ],
         "zona": "banda",
         "golpes": [
-          { "en": { "palabra": "Pao", "desde_s": 0.0 }, "que": "aparece la ficha de la paciente con su nombre completo", "pictograma": "user", "texto": "PAOLA" },
-          { "en": { "palabra": "estrella", "desde_s": 3.0 }, "que": "al lado del nombre se prende la estrella", "pictograma": "star", "texto": "PACIENTE ESTRELLA" },
-          { "en": { "palabra": "bracket", "desde_s": 5.4 }, "que": "debajo entra el cero grande junto al pictograma del bracket", "pictograma": "tooth", "texto": "0 BRACKETS CAÍDOS" }
+          {
+            "en": {
+              "palabra": "Pao",
+              "desde_s": 0.0
+            },
+            "que": "aparece la ficha de la paciente con su nombre completo",
+            "pictograma": "user",
+            "texto": "PAOLA"
+          },
+          {
+            "en": {
+              "palabra": "estrella",
+              "desde_s": 3.0
+            },
+            "que": "al lado del nombre se prende la estrella",
+            "pictograma": "star",
+            "texto": "PACIENTE ESTRELLA"
+          },
+          {
+            "en": {
+              "palabra": "bracket",
+              "desde_s": 5.4
+            },
+            "que": "debajo entra el cero grande junto al pictograma del bracket",
+            "pictograma": "tooth",
+            "texto": "0 BRACKETS CAÍDOS"
+          }
         ]
       }
     },
@@ -46,9 +89,20 @@
       "texto_hablado": "Soy el doctor Jesús Montañez, especialista en ortodoncia y de la clínica New Look Dental, tu dentista en Cancún. El día de hoy me encuentro con la paciente Paola Reyes.",
       "motivo": "quién atiende y quién es la paciente, antes de que el testimonio siga",
       "capas": [],
-      "paneles": [ { "capas": [], "persona_ojos_y": 324.0 } ],
+      "paneles": [
+        {
+          "capas": [],
+          "persona_ojos_y": 466.7
+        }
+      ],
       "efectos": [
-        { "tipo": "pop", "en": { "palabra": "Montañez", "desde_s": 8.0 } }
+        {
+          "tipo": "pop",
+          "en": {
+            "palabra": "Montañez",
+            "desde_s": 8.0
+          }
+        }
       ],
       "grafico": {
         "idea": "quién es el doctor y quién es la paciente",
@@ -60,9 +114,33 @@
         ],
         "zona": "banda",
         "golpes": [
-          { "en": { "palabra": "Montañez", "desde_s": 8.0 }, "que": "entra la ficha del doctor con el estetoscopio, cuando dice su nombre", "pictograma": "stethoscope", "texto": "DR. MONTAÑEZ" },
-          { "en": { "palabra": "ortodoxo", "desde_s": 9.6 }, "que": "debajo del nombre se agrega su especialidad, cuando la nombra", "pictograma": "", "texto": "ORTODONCIA" },
-          { "en": { "palabra": "Paola", "desde_s": 14.4 }, "que": "la ficha del doctor se cambia por la de la paciente", "pictograma": "user", "texto": "PAOLA REYES, PACIENTE" }
+          {
+            "en": {
+              "palabra": "Montañez",
+              "desde_s": 8.0
+            },
+            "que": "entra la ficha del doctor con el estetoscopio, cuando dice su nombre",
+            "pictograma": "stethoscope",
+            "texto": "DR. MONTAÑEZ"
+          },
+          {
+            "en": {
+              "palabra": "ortodoxo",
+              "desde_s": 9.6
+            },
+            "que": "debajo del nombre se agrega su especialidad, cuando la nombra",
+            "pictograma": "",
+            "texto": "ORTODONCIA"
+          },
+          {
+            "en": {
+              "palabra": "Paola",
+              "desde_s": 14.4
+            },
+            "que": "la ficha del doctor se cambia por la de la paciente",
+            "pictograma": "user",
+            "texto": "PAOLA REYES, PACIENTE"
+          }
         ]
       }
     },
@@ -74,10 +152,27 @@
       "texto_hablado": "Pues el principio fue doloroso porque nunca había tenido brackets, pero ya después lo fui acomodando el tratamiento.",
       "motivo": "el contraste de la experiencia: duele al principio, después se acomoda",
       "capas": [],
-      "paneles": [ { "capas": [], "persona_ojos_y": 324.0 } ],
+      "paneles": [
+        {
+          "capas": [],
+          "persona_ojos_y": 466.7
+        }
+      ],
       "efectos": [
-        { "tipo": "golpe_grave", "en": { "palabra": "doloroso", "desde_s": 16.3 } },
-        { "tipo": "ding", "en": { "palabra": "después", "desde_s": 19.2 } }
+        {
+          "tipo": "golpe_grave",
+          "en": {
+            "palabra": "doloroso",
+            "desde_s": 16.3
+          }
+        },
+        {
+          "tipo": "ding",
+          "en": {
+            "palabra": "después",
+            "desde_s": 19.2
+          }
+        }
       ],
       "grafico": {
         "idea": "el principio del tratamiento duele y después se acomoda",
@@ -88,8 +183,24 @@
         ],
         "zona": "banda",
         "golpes": [
-          { "en": { "palabra": "doloroso", "desde_s": 16.3 }, "que": "entra la placa del principio con la marca de la molestia", "pictograma": "warning-circle", "texto": "AL PRINCIPIO DUELE" },
-          { "en": { "palabra": "después", "desde_s": 19.2 }, "que": "la placa gira al estado de después y se cierra con el check", "pictograma": "check-circle", "texto": "DESPUÉS SE ACOMODA" }
+          {
+            "en": {
+              "palabra": "doloroso",
+              "desde_s": 16.3
+            },
+            "que": "entra la placa del principio con la marca de la molestia",
+            "pictograma": "warning-circle",
+            "texto": "AL PRINCIPIO DUELE"
+          },
+          {
+            "en": {
+              "palabra": "después",
+              "desde_s": 19.2
+            },
+            "que": "la placa gira al estado de después y se cierra con el check",
+            "pictograma": "check-circle",
+            "texto": "DESPUÉS SE ACOMODA"
+          }
         ]
       }
     },
@@ -101,7 +212,12 @@
       "texto_hablado": "¿Cómo te sentiste durante el retiro?",
       "motivo": "el retiro: el día que le sacaron los brackets, que la frase deja colgando y hay que nombrar",
       "capas": [],
-      "paneles": [ { "capas": [], "persona_ojos_y": 324.0 } ],
+      "paneles": [
+        {
+          "capas": [],
+          "persona_ojos_y": 466.7
+        }
+      ],
       "efectos": [],
       "grafico": {
         "idea": "el retiro es el día que le sacaron los brackets",
@@ -112,7 +228,15 @@
         ],
         "zona": "banda",
         "golpes": [
-          { "en": { "palabra": "durante", "desde_s": 23.5 }, "que": "entra la placa del día del retiro: la línea se escribe sola y el diente y el calendario caen donde los alcanza", "pictograma": "calendar-check", "texto": "EL DÍA DEL RETIRO" }
+          {
+            "en": {
+              "palabra": "durante",
+              "desde_s": 23.5
+            },
+            "que": "entra la placa del día del retiro: la línea se escribe sola y el diente y el calendario caen donde los alcanza",
+            "pictograma": "calendar-check",
+            "texto": "EL DÍA DEL RETIRO"
+          }
         ]
       }
     },
@@ -124,11 +248,34 @@
       "texto_hablado": "Pero pues ya el resultado, la verdad, fue muy bonito. / La verdad sí, estoy muy sorprendida porque pues el antes y después de mis dientes. / La verdad el doctor hizo un muy buen trabajo.",
       "motivo": "el resultado: bonito, el antes y después, y el trabajo del doctor",
       "capas": [],
-      "paneles": [ { "capas": [], "persona_ojos_y": 324.0 } ],
+      "paneles": [
+        {
+          "capas": [],
+          "persona_ojos_y": 466.7
+        }
+      ],
       "efectos": [
-        { "tipo": "golpe_grave", "en": { "palabra": "resultado", "desde_s": 25.9 } },
-        { "tipo": "magia", "en": { "palabra": "antes", "desde_s": 32.4 } },
-        { "tipo": "pop", "en": { "palabra": "doctor", "desde_s": 34.5 } }
+        {
+          "tipo": "golpe_grave",
+          "en": {
+            "palabra": "resultado",
+            "desde_s": 25.9
+          }
+        },
+        {
+          "tipo": "magia",
+          "en": {
+            "palabra": "antes",
+            "desde_s": 32.4
+          }
+        },
+        {
+          "tipo": "pop",
+          "en": {
+            "palabra": "doctor",
+            "desde_s": 34.5
+          }
+        }
       ],
       "grafico": {
         "idea": "el resultado fue muy bonito y el antes y después la sorprendió",
@@ -141,9 +288,33 @@
         ],
         "zona": "banda",
         "golpes": [
-          { "en": { "palabra": "resultado", "desde_s": 25.9 }, "que": "entra la lista entera, escalonada, y se enciende el punto del resultado con su diente", "pictograma": "tooth", "texto": "EL RESULTADO" },
-          { "en": { "palabra": "antes", "desde_s": 32.4 }, "que": "se enciende el punto del antes y después y su diente, que estaba torcido, se endereza y se enciende en el mismo lugar, justo cuando lo nombra", "pictograma": "tooth", "texto": "EL ANTES Y DESPUÉS" },
-          { "en": { "palabra": "doctor", "desde_s": 34.5 }, "que": "se cierra encendiendo el punto del doctor, con su estetoscopio", "pictograma": "stethoscope", "texto": "EL DOCTOR MONTAÑEZ" }
+          {
+            "en": {
+              "palabra": "resultado",
+              "desde_s": 25.9
+            },
+            "que": "entra la lista entera, escalonada, y se enciende el punto del resultado con su diente",
+            "pictograma": "tooth",
+            "texto": "EL RESULTADO"
+          },
+          {
+            "en": {
+              "palabra": "antes",
+              "desde_s": 32.4
+            },
+            "que": "se enciende el punto del antes y después y su diente, que estaba torcido, se endereza y se enciende en el mismo lugar, justo cuando lo nombra",
+            "pictograma": "tooth",
+            "texto": "EL ANTES Y DESPUÉS"
+          },
+          {
+            "en": {
+              "palabra": "doctor",
+              "desde_s": 34.5
+            },
+            "que": "se cierra encendiendo el punto del doctor, con su estetoscopio",
+            "pictograma": "stethoscope",
+            "texto": "EL DOCTOR MONTAÑEZ"
+          }
         ]
       }
     },
@@ -155,9 +326,20 @@
       "texto_hablado": "Nunca se le cayó un solo bracket. / Sí fue muy aplicada en todas las indicaciones que le dijeron que hiciera. / El doctor muy profesional",
       "motivo": "la prueba de un tercero: la mamá confirma que nunca se le cayó un bracket y que Paola cumplió",
       "capas": [],
-      "paneles": [ { "capas": [], "persona_ojos_y": 324.0 } ],
+      "paneles": [
+        {
+          "capas": [],
+          "persona_ojos_y": 444.5
+        }
+      ],
       "efectos": [
-        { "tipo": "golpe_grave", "en": { "palabra": "Nunca", "desde_s": 36.2 } }
+        {
+          "tipo": "golpe_grave",
+          "en": {
+            "palabra": "Nunca",
+            "desde_s": 36.2
+          }
+        }
       ],
       "grafico": {
         "idea": "la mamá de Paola confirma que nunca se le cayó un bracket y que Paola fue muy aplicada",
@@ -169,9 +351,33 @@
         ],
         "zona": "banda",
         "golpes": [
-          { "en": { "palabra": "Nunca", "desde_s": 36.2 }, "que": "entra la ficha de quien habla, la mamá de Paola", "pictograma": "user", "texto": "ELIZABETH CABRERA, MAMÁ" },
-          { "en": { "palabra": "braque", "desde_s": 37.9 }, "que": "al lado entra el bracket entero, sin caerse", "pictograma": "tooth", "texto": "NUNCA SE LE CAYÓ" },
-          { "en": { "palabra": "aplicada", "desde_s": 39.0 }, "que": "se suma la lista de indicaciones cumplidas con el check", "pictograma": "check-circle", "texto": "MUY APLICADA" }
+          {
+            "en": {
+              "palabra": "Nunca",
+              "desde_s": 36.2
+            },
+            "que": "entra la ficha de quien habla, la mamá de Paola",
+            "pictograma": "user",
+            "texto": "ELIZABETH CABRERA, MAMÁ"
+          },
+          {
+            "en": {
+              "palabra": "braque",
+              "desde_s": 37.9
+            },
+            "que": "al lado entra el bracket entero, sin caerse",
+            "pictograma": "tooth",
+            "texto": "NUNCA SE LE CAYÓ"
+          },
+          {
+            "en": {
+              "palabra": "aplicada",
+              "desde_s": 39.0
+            },
+            "que": "se suma la lista de indicaciones cumplidas con el check",
+            "pictograma": "check-circle",
+            "texto": "MUY APLICADA"
+          }
         ]
       }
     },
@@ -183,10 +389,27 @@
       "texto_hablado": "El doctor muy profesional, la verdad, que son muy amables, todo muy excelente, muy recomendable, el 100 %. / ¡Oye, excelente servicio!",
       "motivo": "el servicio de la clínica: profesional, amables, excelente y 100 % recomendable",
       "capas": [],
-      "paneles": [ { "capas": [], "persona_ojos_y": 324.0 } ],
+      "paneles": [
+        {
+          "capas": [],
+          "persona_ojos_y": 444.5
+        }
+      ],
       "efectos": [
-        { "tipo": "pop", "en": { "palabra": "profesional", "desde_s": 44.6 } },
-        { "tipo": "ding", "en": { "palabra": "recomendable", "desde_s": 48.3 } }
+        {
+          "tipo": "pop",
+          "en": {
+            "palabra": "profesional",
+            "desde_s": 44.6
+          }
+        },
+        {
+          "tipo": "ding",
+          "en": {
+            "palabra": "recomendable",
+            "desde_s": 48.3
+          }
+        }
       ],
       "grafico": {
         "idea": "el servicio de la clínica: profesional, amable y 100 % recomendable",
@@ -198,9 +421,33 @@
         ],
         "zona": "banda",
         "golpes": [
-          { "en": { "palabra": "profesional", "desde_s": 44.6 }, "que": "se prende la primera píldora, la del trato profesional", "pictograma": "stethoscope", "texto": "MUY PROFESIONAL" },
-          { "en": { "palabra": "recomendable", "desde_s": 48.3 }, "que": "se prende la píldora del sello del 100 %", "pictograma": "seal-check", "texto": "100 % RECOMENDABLE" },
-          { "en": { "palabra": "excelente", "desde_s": 50.0 }, "que": "remata la píldora del servicio excelente", "pictograma": "smiley", "texto": "EXCELENTE SERVICIO" }
+          {
+            "en": {
+              "palabra": "profesional",
+              "desde_s": 44.6
+            },
+            "que": "se prende la primera píldora, la del trato profesional",
+            "pictograma": "stethoscope",
+            "texto": "MUY PROFESIONAL"
+          },
+          {
+            "en": {
+              "palabra": "recomendable",
+              "desde_s": 48.3
+            },
+            "que": "se prende la píldora del sello del 100 %",
+            "pictograma": "seal-check",
+            "texto": "100 % RECOMENDABLE"
+          },
+          {
+            "en": {
+              "palabra": "excelente",
+              "desde_s": 50.0
+            },
+            "que": "remata la píldora del servicio excelente",
+            "pictograma": "smiley",
+            "texto": "EXCELENTE SERVICIO"
+          }
         ]
       }
     },
@@ -213,7 +460,13 @@
       "motivo": "la invitación de la clínica, a pantalla completa, y el cierre del video",
       "capas": [],
       "efectos": [
-        { "tipo": "magia", "en": { "palabra": "Cancún", "desde_s": 53.8 } }
+        {
+          "tipo": "magia",
+          "en": {
+            "palabra": "Cancún",
+            "desde_s": 53.8
+          }
+        }
       ],
       "grafico": {
         "idea": "la clínica invita a venir a New Look Dental, en Cancún",
@@ -225,8 +478,24 @@
         ],
         "zona": "pantalla",
         "golpes": [
-          { "en": { "palabra": "aquí", "desde_s": 52.1 }, "que": "entra el nombre de la clínica sobre el mosaico", "pictograma": "map-pin", "texto": "NEW LOOK DENTAL" },
-          { "en": { "palabra": "Cancún", "desde_s": 53.8 }, "que": "debajo se agrega dónde está y quién atiende", "pictograma": "", "texto": "TU DENTISTA EN CANCÚN" }
+          {
+            "en": {
+              "palabra": "aquí",
+              "desde_s": 52.1
+            },
+            "que": "entra el nombre de la clínica sobre el mosaico",
+            "pictograma": "map-pin",
+            "texto": "NEW LOOK DENTAL"
+          },
+          {
+            "en": {
+              "palabra": "Cancún",
+              "desde_s": 53.8
+            },
+            "que": "debajo se agrega dónde está y quién atiende",
+            "pictograma": "",
+            "texto": "TU DENTISTA EN CANCÚN"
+          }
         ]
       }
     }

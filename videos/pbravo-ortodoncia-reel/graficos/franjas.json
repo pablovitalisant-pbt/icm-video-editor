@@ -12,9 +12,9 @@
           "nombre": "#g01-aurora-2",
           "caja": {
             "x0": 707,
-            "y0": 770,
+            "y0": 330,
             "x1": 1087,
-            "y1": 1150
+            "y1": 710
           },
           "vacio_alto_px": 380,
           "vacio_ancho_px": 380,
@@ -124,13 +124,13 @@
           "nombre": "#g02-aurora-2",
           "caja": {
             "x0": 51,
-            "y0": 810,
+            "y0": 330,
             "x1": 431,
-            "y1": 1190
+            "y1": 710
           },
-          "vacio_alto_px": 380,
-          "vacio_ancho_px": 380,
-          "franja": 0.0696,
+          "vacio_alto_px": 140,
+          "vacio_ancho_px": 92,
+          "franja": 0.0257,
           "ok": true
         },
         {
@@ -141,9 +141,9 @@
             "x1": 775,
             "y1": 835
           },
-          "vacio_alto_px": 88,
-          "vacio_ancho_px": 101,
-          "franja": 0.0304,
+          "vacio_alto_px": 50,
+          "vacio_ancho_px": 39,
+          "franja": 0.0173,
           "ok": true
         },
         {
@@ -184,9 +184,9 @@
           "nombre": "#g03-aurora-2",
           "caja": {
             "x0": 660,
-            "y0": 1000,
+            "y0": 330,
             "x1": 1040,
-            "y1": 1380
+            "y1": 710
           },
           "vacio_alto_px": 380,
           "vacio_ancho_px": 380,
@@ -201,9 +201,9 @@
             "x1": 898,
             "y1": 797
           },
-          "vacio_alto_px": 152,
-          "vacio_ancho_px": 94,
-          "franja": 0.0525,
+          "vacio_alto_px": 64,
+          "vacio_ancho_px": 47,
+          "franja": 0.0221,
           "ok": true
         },
         {
@@ -241,19 +241,6 @@
       "error": null,
       "bloques": [
         {
-          "nombre": "#g04-placa",
-          "caja": {
-            "x0": 161,
-            "y0": 317,
-            "x1": 919,
-            "y1": 934
-          },
-          "vacio_alto_px": 230,
-          "vacio_ancho_px": 95,
-          "franja": 0.0841,
-          "ok": true
-        },
-        {
           "nombre": "#g04-aurora-2",
           "caja": {
             "x0": 644,
@@ -267,16 +254,29 @@
           "ok": true
         },
         {
+          "nombre": "#g04-placa",
+          "caja": {
+            "x0": 161,
+            "y0": 317,
+            "x1": 919,
+            "y1": 934
+          },
+          "vacio_alto_px": 187,
+          "vacio_ancho_px": 92,
+          "franja": 0.0684,
+          "ok": true
+        },
+        {
           "nombre": "#g04-aurora-1",
           "caja": {
             "x0": 36,
-            "y0": 708,
+            "y0": 328,
             "x1": 419,
-            "y1": 1092
+            "y1": 712
           },
-          "vacio_alto_px": 384,
-          "vacio_ancho_px": 383,
-          "franja": 0.0709,
+          "vacio_alto_px": 111,
+          "vacio_ancho_px": 128,
+          "franja": 0.0237,
           "ok": true
         },
         {
@@ -317,9 +317,9 @@
           "nombre": "#g05-aurora-2",
           "caja": {
             "x0": 714,
-            "y0": 750,
+            "y0": 330,
             "x1": 1094,
-            "y1": 1130
+            "y1": 710
           },
           "vacio_alto_px": 380,
           "vacio_ancho_px": 380,
@@ -429,13 +429,13 @@
           "nombre": "#g06-aurora-2",
           "caja": {
             "x0": 714,
-            "y0": 720,
+            "y0": 330,
             "x1": 1094,
-            "y1": 1100
+            "y1": 710
           },
-          "vacio_alto_px": 289,
-          "vacio_ancho_px": 100,
-          "franja": 0.053,
+          "vacio_alto_px": 380,
+          "vacio_ancho_px": 380,
+          "franja": 0.0696,
           "ok": true
         },
         {
@@ -446,9 +446,9 @@
             "x1": 444,
             "y1": 480
           },
-          "vacio_alto_px": 215,
+          "vacio_alto_px": 213,
           "vacio_ancho_px": 174,
-          "franja": 0.0394,
+          "franja": 0.039,
           "ok": true
         },
         {
@@ -456,21 +456,21 @@
           "caja": {
             "x0": 62,
             "y0": 266,
-            "x1": 923,
-            "y1": 569
+            "x1": 919,
+            "y1": 565
           },
-          "vacio_alto_px": 49,
-          "vacio_ancho_px": 40,
-          "franja": 0.0203,
+          "vacio_alto_px": 47,
+          "vacio_ancho_px": 38,
+          "franja": 0.0194,
           "ok": true
         },
         {
           "nombre": ".k-etiqueta",
           "caja": {
             "x0": 416,
-            "y0": 625,
+            "y0": 593,
             "x1": 971,
-            "y1": 715
+            "y1": 683
           },
           "vacio_alto_px": 36,
           "vacio_ancho_px": 85,
@@ -481,35 +481,35 @@
           "nombre": ".k-etiqueta",
           "caja": {
             "x0": 537,
-            "y0": 848,
+            "y0": 804,
             "x1": 994,
-            "y1": 939
+            "y1": 895
           },
-          "vacio_alto_px": 36,
+          "vacio_alto_px": 37,
           "vacio_ancho_px": 84,
-          "franja": 0.0079,
+          "franja": 0.0082,
           "ok": true
         },
         {
           "nombre": ".k-pictograma",
           "caja": {
             "x0": 183,
-            "y0": 568,
+            "y0": 535,
             "x1": 388,
-            "y1": 773
+            "y1": 741
           },
-          "vacio_alto_px": 41,
+          "vacio_alto_px": 42,
           "vacio_ancho_px": 54,
-          "franja": 0.0053,
+          "franja": 0.0054,
           "ok": true
         },
         {
           "nombre": ".k-pictograma",
           "caja": {
-            "x0": 100,
-            "y0": 315,
-            "x1": 306,
-            "y1": 520
+            "x0": 98,
+            "y0": 313,
+            "x1": 304,
+            "y1": 518
           },
           "vacio_alto_px": 48,
           "vacio_ancho_px": 42,
@@ -520,9 +520,9 @@
           "nombre": ".k-pictograma",
           "caja": {
             "x0": 304,
-            "y0": 791,
+            "y0": 747,
             "x1": 509,
-            "y1": 996
+            "y1": 952
           },
           "vacio_alto_px": 42,
           "vacio_ancho_px": 41,
@@ -554,11 +554,11 @@
           "nombre": "#g07-aurora-2",
           "caja": {
             "x0": 71,
-            "y0": 670,
+            "y0": 330,
             "x1": 451,
-            "y1": 1050
+            "y1": 710
           },
-          "vacio_alto_px": 169,
+          "vacio_alto_px": 11,
           "vacio_ancho_px": 182,
           "franja": 0.0334,
           "ok": true

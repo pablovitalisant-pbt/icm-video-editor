@@ -1,7 +1,7 @@
 <template id="g01-template">
   <div id="root" data-composition-id="g01" data-width="1080" data-height="1920" data-duration="7.820">
     <!-- g01: Paola fue una paciente estrella porque no se le cayó ni un bracket en todo el tratamiento | forma: cantidad -->
-    <!-- fondo del panel: el fondo del estilo, de borde a borde. Llega hasta y 1457, donde empieza la imagen, para que no quede a la vista el blanco del lienzo. No se anima -->
+    <!-- fondo del panel: el fondo del estilo, de borde a borde. Cubre hasta y 960, que es donde manda el panel (panel_fondo): la imagen de la persona siempre arranca mas abajo. No se anima -->
     <div id="g01-fondo"></div>
     <div id="g01-aurora-1" class="k-aurora k-aurora-1"></div>
     <div id="g01-aurora-2" class="k-aurora k-aurora-2"></div>
@@ -28,10 +28,10 @@
       </div>
     </div>
     <style>
-    [data-composition-id="g01"] #g01-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1457px; background: var(--fondo-panel); }
+    [data-composition-id="g01"] #g01-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; background: var(--fondo-panel); }
     /* cada mancha mide lo que mide su resplandor: una caja de 380 px con el desenfoque del kit */
     [data-composition-id="g01"] #g01-aurora-1 { left: 60px; top: 120px; width: 380px; height: 380px; }
-    [data-composition-id="g01"] #g01-aurora-2 { left: 690px; top: 770px; width: 380px; height: 380px; }
+    [data-composition-id="g01"] #g01-aurora-2 { left: 690px; top: 330px; width: 380px; height: 380px; }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g01"] .g01-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
     /* la fila mide lo que mide su contenido: ni ancho ni alto fijos */

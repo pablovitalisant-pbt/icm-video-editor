@@ -22,7 +22,7 @@
 
 ## Notas para las etapas siguientes
 
-- El raw es **horizontal 16:9** y el formato es vertical 9:16: B03 mide la cara para decidir entre persona a pantalla completa (recortada a 9:16) o persona + panel (`reel.md`, "Composición").
+- El raw es **horizontal 16:9** y el formato es vertical 9:16: B08 corta y después lo pasa a vertical toma por toma con `analisis\encuadres.json` (A-037); el diseño es "Persona + panel" (`reel.md`, "Composición").
 - Música: el material no trae ninguna pista (`musica: ninguna`). El estilo la lleva (13 dB bajo la voz, sin ducking): B09 toma una de `sonidos/musica/`; si no hay, el video sale sin música y se avisa (`estilo.md` del estilo de edición, "Sonidos").
 
 ## Tramo (B02)
@@ -41,4 +41,6 @@
 - `rostro.json`: 328 muestras, 286 con cara; ojos y mediana 324,0 px (p10–p90 238,9–368,1); alto de cara mediano 311 px; movimiento de la cara 271,5 px en x y 56,6 px en y (lo mueve el cambio de persona y de plano, no la cámara).
 - `eventos.json`: 38 eventos, 26 cortes, 12 animaciones, 5,2 s quieto; mediana entre eventos 3,04 s. Cortes principales: 8,31 · 12,31 · 23,2 · 34,5 · 38,5 · 41,5 · 44,9 · 47,9 · 67,4 · 69,5 · 71,9 · 77,4 · 78,7 · 85,5 · 89,8 · 100,0 · 103,4 · 112,4 · 114,7 · 122,3 · 127,5 · 134,7 · 143,6 · 147,0 · 152,75 · 155,5 · 161,6.
 - Luz y fondo: interior de clínica, luz pareja, fondo claro con la mampara; el doctor viste uniforme blanco con tirantes rojos y Paola de rojo. Sin contraluz ni caras oscuras.
-- Consecuencia para el reel (9:16): el material es apaisado y con dos personas; un recorte vertical apretado dejaría a alguien afuera y el estilo prohíbe el zoom y el reencuadre sobre la persona (§16–17). El diseño del formato **"Persona + panel"** (`_sistema/formatos/reel.md`) es el que entra: el material ocupa la banda de abajo con las caras a y 1050–1200 y los gráficos van arriba (y 0–960), que además es el **estado base** del estilo de edición (§12, pantalla partida). Los cortes del material se usan como los cambios de plano del estado partida.
+- `encuadres.json` (A-037): **42 tomas** en 27 planos. 28 `habla` (se encuadra a quien mueve la boca), 5 `una` (una sola persona), 4 `apilado` (dos personas, sin ganador claro) y 5 `completo` (nadie en cuadro: la tarjeta del logo y la lámina dibujada del cepillado). **Ojos en el lienzo vertical** (`ojos_lienzo`, 1080 × 1920): mediana 503,1 px, mínimo 424,9, máximo 771,6 — o sea por encima de los y 560–760 que el perfil pide para "Persona", y por eso el diseño que entra es **"Persona + panel"**, que los baja a y 1050–1200 con el panel de los gráficos arriba (y 0–960), el **estado base** del estilo (§12).
+- Dos tomas dejan a la persona fuera de una ventana quieta (`se_sale`): la 19 (74,3–77,7 s, no usada) y la **20 (77,7–78,7 s, sí usada: arranque del tramo del retiro)**. En la 20 la ventana sigue a la persona y el reencuadre no avisa por ella; se mira en la parada de B11.
+- Consecuencia para el reel (9:16): el material es apaisado y con dos personas; un recorte vertical apretado dejaría a alguien afuera. Con A-037 el corte se pasa a vertical **toma por toma** (B08, `reencuadre.py`), siguiendo a quien habla, en vez de meter una banda fija en el lienzo. El estilo prohíbe el zoom y el jump cut de encuadre sobre la persona (§16–17): los cortes del material se usan como los cambios de plano del estado partida.

@@ -1,7 +1,7 @@
 <template id="g02-template">
   <div id="root" data-composition-id="g02" data-width="1080" data-height="1920" data-duration="8.470">
     <!-- g02: quién es el doctor y quién es la paciente | forma: jerarquia -->
-    <!-- fondo del panel: el fondo del estilo. Llega hasta y 1457, donde empieza la imagen, para que no quede a la vista el blanco del lienzo. No se anima -->
+    <!-- fondo del panel: el fondo del estilo. Cubre hasta y 960, que es donde manda el panel (panel_fondo): la imagen de la persona siempre arranca mas abajo. No se anima -->
     <div id="g02-fondo"></div>
     <div id="g02-aurora-1" class="k-aurora k-aurora-1"></div>
     <div id="g02-aurora-2" class="k-aurora k-aurora-2"></div>
@@ -29,10 +29,10 @@
       </div>
     </div>
     <style>
-    [data-composition-id="g02"] #g02-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1457px; background: var(--fondo-panel); }
+    [data-composition-id="g02"] #g02-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; background: var(--fondo-panel); }
     /* cada mancha mide lo que mide su resplandor: una caja de 380 px con el desenfoque del kit */
     [data-composition-id="g02"] #g02-aurora-1 { left: 630px; top: 90px; width: 380px; height: 380px; }
-    [data-composition-id="g02"] #g02-aurora-2 { left: 30px; top: 810px; width: 380px; height: 380px; }
+    [data-composition-id="g02"] #g02-aurora-2 { left: 30px; top: 330px; width: 380px; height: 380px; }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g02"] .g02-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
     /* las fichas miden lo que mide su contenido: ni ancho ni alto fijos; el muñeco va al costado y el nombre al lado */

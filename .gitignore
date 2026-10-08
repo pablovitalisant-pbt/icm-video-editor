@@ -50,3 +50,4 @@ _sistema/hyperframes/iconos/iconos.svg
 sonidos/musica/*
 !sonidos/musica/pistas.json
 sonidos/efectos/originales/
+_sistema/herramientas/modelos/*.task

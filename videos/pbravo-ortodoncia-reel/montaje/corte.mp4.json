@@ -1,15 +1,37 @@
 {
-  "duracion_video_s": 55.6333,
-  "duracion_audio_s": 55.647,
   "cuadros": 1669,
   "fps": 30.0,
-  "ancho": 1920,
-  "alto": 1080,
-  "duracion_esperada_s": 55.6,
-  "diferencia_s": 0.0333,
-  "desvio_audio_s": -0.0137,
-  "archivo": "videos\\pbravo-ortodoncia-reel\\material\\raw.mp4",
-  "cortes": "videos\\pbravo-ortodoncia-reel\\montaje\\cortes.json",
-  "salida": "videos\\pbravo-ortodoncia-reel\\montaje\\corte.mp4",
-  "segmentos": 18
+  "duracion_s": 55.633,
+  "segundos": {
+    "una": 12.9,
+    "habla": 42.3,
+    "apilado": 0.333,
+    "completo": 0.1
+  },
+  "tomas_usadas": [
+    1,
+    2,
+    4,
+    5,
+    10,
+    11,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    29,
+    32,
+    33,
+    36,
+    37,
+    35,
+    42
+  ],
+  "se_sale": [
+    20
+  ],
+  "segundos_render": 31.22
 }

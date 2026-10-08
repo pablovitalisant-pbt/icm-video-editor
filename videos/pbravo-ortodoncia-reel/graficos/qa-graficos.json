@@ -12,9 +12,9 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.7594,
+          "medido": 0.5,
           "esperado": 0.005,
-          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
         {
           "nombre": "cara",
@@ -30,7 +30,7 @@
           "nombre": "fondo_panel",
           "ok": true,
           "medido": {
-            "min": 1.0,
+            "min": 0.9979,
             "t": 0.05
           },
           "esperado": 0.95,
@@ -60,9 +60,9 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.7594,
+          "medido": 0.5,
           "esperado": 0.005,
-          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
         {
           "nombre": "cara",
@@ -78,7 +78,7 @@
           "nombre": "fondo_panel",
           "ok": true,
           "medido": {
-            "min": 1.0,
+            "min": 0.9979,
             "t": 7.87
           },
           "esperado": 0.95,
@@ -108,9 +108,9 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.7594,
+          "medido": 0.5,
           "esperado": 0.005,
-          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
         {
           "nombre": "cara",
@@ -126,7 +126,7 @@
           "nombre": "fondo_panel",
           "ok": true,
           "medido": {
-            "min": 1.0,
+            "min": 0.9979,
             "t": 16.34
           },
           "esperado": 0.95,
@@ -156,9 +156,9 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.7594,
+          "medido": 0.5031,
           "esperado": 0.005,
-          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+          "detalle": "no hay nada dibujado (50.3 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
         {
           "nombre": "cara",
@@ -174,7 +174,7 @@
           "nombre": "fondo_panel",
           "ok": true,
           "medido": {
-            "min": 1.0,
+            "min": 0.9979,
             "t": 23.42
           },
           "esperado": 0.95,
@@ -204,9 +204,9 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.7594,
+          "medido": 0.5,
           "esperado": 0.005,
-          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
         {
           "nombre": "cara",
@@ -222,7 +222,7 @@
           "nombre": "fondo_panel",
           "ok": true,
           "medido": {
-            "min": 1.0,
+            "min": 0.9979,
             "t": 25.93
           },
           "esperado": 0.95,
@@ -252,9 +252,9 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.7594,
+          "medido": 0.5,
           "esperado": 0.005,
-          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
         {
           "nombre": "cara",
@@ -270,7 +270,7 @@
           "nombre": "fondo_panel",
           "ok": true,
           "medido": {
-            "min": 1.0,
+            "min": 0.9979,
             "t": 36.21
           },
           "esperado": 0.95,
@@ -300,9 +300,9 @@
         {
           "nombre": "visible",
           "ok": true,
-          "medido": 0.7594,
+          "medido": 0.5,
           "esperado": 0.005,
-          "detalle": "no hay nada dibujado (75.9 % del lienzo, mínimo 0,5 %): revisar la pieza"
+          "detalle": "no hay nada dibujado (50.0 % del lienzo, mínimo 0,5 %): revisar la pieza"
         },
         {
           "nombre": "cara",
@@ -318,7 +318,7 @@
           "nombre": "fondo_panel",
           "ok": true,
           "medido": {
-            "min": 1.0,
+            "min": 0.9979,
             "t": 44.57
           },
           "esperado": 0.95,

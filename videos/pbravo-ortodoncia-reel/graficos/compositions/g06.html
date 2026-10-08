@@ -1,7 +1,7 @@
 <template id="g06-template">
   <div id="root" data-composition-id="g06" data-width="1080" data-height="1920" data-duration="8.360">
     <!-- g06: la mamá de Paola cuenta que a su hija nunca se le cayó un bracket | forma: relacion -->
-    <!-- fondo del panel: el fondo del estilo, de borde a borde. Llega hasta y 1457, donde empieza la imagen, para que no quede a la vista el blanco del lienzo. No se anima -->
+    <!-- fondo del panel: el fondo del estilo, de borde a borde. Cubre hasta y 960, que es donde manda el panel (panel_fondo): la imagen de la persona siempre arranca mas abajo. No se anima -->
     <div id="g06-fondo"></div>
     <div id="g06-aurora-1" class="k-aurora k-aurora-1"></div>
     <div id="g06-aurora-2" class="k-aurora k-aurora-2"></div>
@@ -30,19 +30,20 @@
       </div>
     </div>
     <style>
-    [data-composition-id="g06"] #g06-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1457px; background: var(--fondo-panel); }
+    [data-composition-id="g06"] #g06-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; background: var(--fondo-panel); }
     /* cada mancha mide lo que mide su resplandor: una caja de 380 px con el desenfoque del kit */
     [data-composition-id="g06"] #g06-aurora-1 { left: 70px; top: 100px; width: 380px; height: 380px; }
-    [data-composition-id="g06"] #g06-aurora-2 { left: 720px; top: 720px; width: 380px; height: 380px; }
+    [data-composition-id="g06"] #g06-aurora-2 { left: 720px; top: 330px; width: 380px; height: 380px; }
     /* cada golpe es un contenedor del tamaño del lienzo (el motor exige que tenga caja): adentro, cada cosa se ubica con position: absolute */
     [data-composition-id="g06"] .g06-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
     /* la ficha de la mamá mide lo que mide su contenido: ni ancho ni alto fijos */
-    [data-composition-id="g06"] .g06-ficha { position: absolute; left: 65px; top: 270px; display: flex; align-items: center; gap: 24px; }
+    /* la ficha lleva menos aire que el del kit (34 en vez de 44): con el panel de 270 a 960, la ficha más sus dos filas tienen que entrar en los 690 px del panel */
+    [data-composition-id="g06"] .g06-ficha { position: absolute; left: 65px; top: 270px; display: flex; align-items: center; gap: 24px; padding: 34px; }
     [data-composition-id="g06"] .g06-columna { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
     /* las filas de lo que ella dice también miden lo que miden su contenido, y cada una baja un escalón más a la derecha que la de arriba: así este gráfico no es una columna como el de al lado */
     [data-composition-id="g06"] .g06-fila { position: absolute; left: 65px; display: flex; align-items: center; gap: 28px; }
-    [data-composition-id="g06"] #g06-g2 .g06-fila { left: 185px; top: 570px; }
-    [data-composition-id="g06"] #g06-g3 .g06-fila { left: 305px; top: 792px; }
+    [data-composition-id="g06"] #g06-g2 .g06-fila { left: 185px; top: 538px; }
+    [data-composition-id="g06"] #g06-g3 .g06-fila { left: 305px; top: 748px; }
     /* el pictograma va dentro de su pieza de vidrio, que ajusta justo a su tamaño */
     [data-composition-id="g06"] .g06-pieza { padding: 0; }
     /* la máscara deja aire arriba y abajo: así el texto entra justo en su recorte */

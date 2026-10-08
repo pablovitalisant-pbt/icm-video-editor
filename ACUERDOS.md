@@ -221,6 +221,15 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Sale: las ocho notas de 1 a 10, las veinte fallas con tope, el mínimo de tres vueltas, el lector en cada vuelta y la medición del movimiento por vuelta. Lo de gusto (si el gráfico explica bien la idea) lo decide Pablo en B11.
 - Estado: hecho el 2026-10-07 (S-096 a S-099): `vista_tiempo.py`, `autoeval.py` (`--pasada` y `--veredicto`), `CRITICA.md`, el crítico (`etapas/B10c_critica/LECTOR.md`), B10c, B11 y la limpieza de B14. `critica.py` y la medición por vuelta de `movimiento.py` quedan sin uso en B10c.
 
+### Reencuadre del material apaisado (2026-10-07)
+
+**A-037** (2026-10-07, Pablo) — El material apaisado se pasa a vertical toma por toma, siguiendo a la persona; con dos o tres personas en cuadro se encuadra a quien habla y, si no se sabe quién habla, se apilan.
+- (Pablo) Que el agente pueda recortar bien un video cuando aparecen distintas personas en distintas tomas del material. De las dos maneras propuestas para los planos de dos o tres personas eligió "recorte a quien habla, con caída al apilado".
+- Medido el 2026-10-07 en un testimonio apaisado de 1920 × 1080 con planos de una y de dos personas: el ICM no tenía cómo pasarlo a vertical (`rostro.py` guarda la cara más grande y una mediana para todo el video; `Montaje` solo escala y mueve en Y); la persona quedó en una banda de 463 px abajo, con las cabezas cortadas. Una revisión hecha por otro programa sobre el mismo material, con una sola X fija por persona para todo el video, dejó gente fuera del cuadro y no pudo con el plano de dos.
+- Quién habla, medido ese día sobre tres tramos de ese material (10 cuadros por segundo, apertura de la mandíbula de cada cara): el que más mueve la boca de un cuadro al siguiente ganó 8 de 8, 6 de 8 y 6 de 7 ventanas de 1 s, y en los tres tramos el ganador fue quien hablaba. La apertura de los labios sola, o comparada con la onda de la voz, se equivoca cuando quien escucha sonríe.
+- Se adopta: (1) en B03 una herramienta mide, en cada toma (cada unidad del habla partida en los cortes de plano del material), cuántas personas hay, dónde está cada una cuadro a cuadro y quién mueve la boca; propone el encuadre de cada toma: una persona → esa; dos o tres → quien habla si gana dos tercios de las ventanas de 1 s, si no, apiladas; nadie → el cuadro entero sobre un fondo desenfocado. Deja una hoja con las ventanas dibujadas; el agente la mira y puede cambiar el encuadre de una toma en el archivo. (2) En B08 otra herramienta hornea el corte vertical con esos encuadres: la ventana queda quieta si la persona cabe en ella y la sigue suavemente si no; lo que se sale se avisa. (3) Si el material ya es vertical, nada de esto corre.
+- Estado: hecho el 2026-10-07 (S-100 a S-103): `encuadres.py` en B03, `reencuadre.py` en B08. Probado sobre ese testimonio: 42 tomas, quien habla encuadrado en 28, las dos personas apiladas en 5; el vertical de 55,6 s en 31 s de render, con las caras enteras.
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -250,3 +259,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-05 — A-035 un video entregado se limpia cuando Pablo lo pide (cambia A-020: algo se borra, y lo borra una herramienta).
 - 2026-10-05 — Pablo borra el estilo de edición de A-021 y su video de prueba, y las cuatro corridas del piloto que no se entregaron (`pbravo-cambio-paradigma-reel-2`, `-3`, `-4` y `-6`); los tres videos entregados quedan limpios (B14).
 - 2026-10-07 — A-036 la revisión del candidato es una autoevaluación con tope de 3 pasadas (cambia A-033 punto 2 y A-034).
+- 2026-10-07 — A-037 el material apaisado se pasa a vertical toma por toma: a quien habla, o apiladas si no se sabe.
