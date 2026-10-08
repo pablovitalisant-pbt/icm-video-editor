@@ -1,0 +1,81 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\neil-patel-diy-uzJGtkA\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 35.5,
+      "t_fin": 35.966667,
+      "suma": 6.186,
+      "n": 1,
+      "palabra_antes": "landslide,",
+      "palabra_despues": "but",
+      "delta_palabra_ms": 201
+    },
+    {
+      "tipo": "gradual",
+      "t": 36.0,
+      "t_fin": 36.466667,
+      "suma": 10.454,
+      "n": 2,
+      "palabra_antes": "made",
+      "palabra_despues": "me",
+      "delta_palabra_ms": 81
+    },
+    {
+      "tipo": "pico",
+      "t": 43.6,
+      "puntaje": 1.94,
+      "n": 3,
+      "palabra_antes": "need",
+      "palabra_despues": "is",
+      "delta_palabra_ms": -53
+    },
+    {
+      "tipo": "pico",
+      "t": 62.233333,
+      "puntaje": 2.503,
+      "n": 4,
+      "palabra_antes": "time",
+      "palabra_despues": "without",
+      "delta_palabra_ms": 90
+    },
+    {
+      "tipo": "pico",
+      "t": 67.7,
+      "puntaje": 2.149,
+      "n": 5,
+      "palabra_antes": "level.",
+      "palabra_despues": "It",
+      "delta_palabra_ms": 88
+    },
+    {
+      "tipo": "pico",
+      "t": 68.166667,
+      "puntaje": 3.895,
+      "n": 6,
+      "palabra_antes": "something",
+      "palabra_despues": "called",
+      "delta_palabra_ms": -79
+    }
+  ],
+  "resumen": {
+    "n": 6,
+    "n_picos": 4,
+    "n_graduales": 2
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

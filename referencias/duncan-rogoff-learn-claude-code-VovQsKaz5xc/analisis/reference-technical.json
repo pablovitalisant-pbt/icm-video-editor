@@ -1,0 +1,64 @@
+{
+  "archivo": "reference.mp4",
+  "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\duncan-rogoff-learn-claude-code-VovQsKaz5xc\\reference.mp4",
+  "tamano_bytes": 9880645,
+  "contenedor": {
+    "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duracion_s": 38.452245,
+    "bitrate_bps": 2055670,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "video",
+      "codec": "h264",
+      "duracion_s": 38.4
+    },
+    {
+      "index": 1,
+      "tipo": "audio",
+      "codec": "aac",
+      "duracion_s": 38.452245
+    }
+  ],
+  "video": {
+    "index": 0,
+    "codec": "h264",
+    "perfil": "High",
+    "pix_fmt": "yuv420p",
+    "ancho_guardado": 1080,
+    "alto_guardado": 1920,
+    "rotacion": 0,
+    "ancho": 1080,
+    "alto": 1920,
+    "relacion_aspecto": "9:16",
+    "fps_nominal": "30/1",
+    "fps_promedio": "30/1",
+    "fps": 30.0,
+    "cfr": true,
+    "n_frames": 1152,
+    "duracion_s": 38.4,
+    "bitrate_bps": 1921733
+  },
+  "audio": {
+    "index": 1,
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 127999,
+    "duracion_s": 38.452245,
+    "loudness": {
+      "integrado_lufs": -14.3,
+      "rango_lra": 2.3,
+      "pico_verdadero_dbtp": -2.5
+    }
+  },
+  "tiempo": {
+    "base": "cfr",
+    "fps": 30.0,
+    "regla": "cuadro = floor(t * fps)",
+    "archivo_frames": null
+  }
+}

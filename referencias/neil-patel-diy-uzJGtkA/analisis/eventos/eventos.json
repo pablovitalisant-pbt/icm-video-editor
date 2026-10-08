@@ -1,0 +1,302 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\neil-patel-diy-uzJGtkA\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 81.130522,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 2432,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 0.033333,
+      "fin_s": 0.066667,
+      "pico_s": 0.033333,
+      "pico": 10.537,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": null,
+      "palabra_despues": "The",
+      "delta_palabra_ms": 18
+    },
+    {
+      "n": 2,
+      "inicio_s": 4.3,
+      "fin_s": 4.3,
+      "pico_s": 4.3,
+      "pico": 4.291,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "uses.",
+      "palabra_despues": "We",
+      "delta_palabra_ms": 74
+    },
+    {
+      "n": 3,
+      "inicio_s": 9.166667,
+      "fin_s": 9.166667,
+      "pico_s": 9.166667,
+      "pico": 26.321,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "companies.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 51
+    },
+    {
+      "n": 4,
+      "inicio_s": 11.633333,
+      "fin_s": 11.633333,
+      "pico_s": 11.633333,
+      "pico": 41.777,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "messages.",
+      "palabra_despues": "Round",
+      "delta_palabra_ms": 107
+    },
+    {
+      "n": 5,
+      "inicio_s": 12.9,
+      "fin_s": 12.9,
+      "pico_s": 12.9,
+      "pico": 57.445,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "opens.",
+      "palabra_despues": "Email",
+      "delta_palabra_ms": 121
+    },
+    {
+      "n": 6,
+      "inicio_s": 17.9,
+      "fin_s": 17.9,
+      "pico_s": 17.9,
+      "pico": 57.795,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "rate.",
+      "palabra_despues": "Round",
+      "delta_palabra_ms": 105
+    },
+    {
+      "n": 7,
+      "inicio_s": 19.166667,
+      "fin_s": 19.166667,
+      "pico_s": 19.166667,
+      "pico": 56.861,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "clicks.",
+      "palabra_despues": "With",
+      "delta_palabra_ms": 19
+    },
+    {
+      "n": 8,
+      "inicio_s": 24.866667,
+      "fin_s": 24.866667,
+      "pico_s": 24.866667,
+      "pico": 58.24,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Round",
+      "palabra_despues": "3",
+      "delta_palabra_ms": -236
+    },
+    {
+      "n": 9,
+      "inicio_s": 26.366667,
+      "fin_s": 26.366667,
+      "pico_s": 26.366667,
+      "pico": 56.807,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "conversions.",
+      "palabra_despues": "The",
+      "delta_palabra_ms": 5
+    },
+    {
+      "n": 10,
+      "inicio_s": 33.433333,
+      "fin_s": 33.433333,
+      "pico_s": 33.433333,
+      "pico": 26.84,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Text",
+      "palabra_despues": "won",
+      "delta_palabra_ms": -34
+    },
+    {
+      "n": 11,
+      "inicio_s": 40.6,
+      "fin_s": 40.6,
+      "pico_s": 40.6,
+      "pico": 26.292,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "list?",
+      "palabra_despues": "Most",
+      "delta_palabra_ms": 85
+    },
+    {
+      "n": 12,
+      "inicio_s": 42.033333,
+      "fin_s": 42.033333,
+      "pico_s": 42.033333,
+      "pico": 7.842,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "software",
+      "palabra_despues": "as",
+      "delta_palabra_ms": 93
+    },
+    {
+      "n": 13,
+      "inicio_s": 42.933333,
+      "fin_s": 42.933333,
+      "pico_s": 42.933333,
+      "pico": 7.762,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "but",
+      "palabra_despues": "what",
+      "delta_palabra_ms": 14
+    },
+    {
+      "n": 14,
+      "inicio_s": 44.8,
+      "fin_s": 44.8,
+      "pico_s": 44.8,
+      "pico": 4.722,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "system.",
+      "palabra_despues": "Think",
+      "delta_palabra_ms": 49
+    },
+    {
+      "n": 15,
+      "inicio_s": 48.333333,
+      "fin_s": 48.333333,
+      "pico_s": 48.333333,
+      "pico": 8.593,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "emails.",
+      "palabra_despues": "So",
+      "delta_palabra_ms": 199
+    },
+    {
+      "n": 16,
+      "inicio_s": 49.6,
+      "fin_s": 49.6,
+      "pico_s": 49.6,
+      "pico": 4.809,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "use?",
+      "palabra_despues": "Answers",
+      "delta_palabra_ms": 113
+    },
+    {
+      "n": 17,
+      "inicio_s": 50.933333,
+      "fin_s": 50.933333,
+      "pico_s": 50.933333,
+      "pico": 28.041,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "both.",
+      "palabra_despues": "Email",
+      "delta_palabra_ms": 101
+    },
+    {
+      "n": 18,
+      "inicio_s": 54.533333,
+      "fin_s": 54.533333,
+      "pico_s": 54.533333,
+      "pico": 24.98,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "results.",
+      "palabra_despues": "What",
+      "delta_palabra_ms": 84
+    },
+    {
+      "n": 19,
+      "inicio_s": 63.133333,
+      "fin_s": 63.133333,
+      "pico_s": 63.133333,
+      "pico": 34.806,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "connected",
+      "palabra_despues": "because",
+      "delta_palabra_ms": -189
+    },
+    {
+      "n": 20,
+      "inicio_s": 65.366667,
+      "fin_s": 65.366667,
+      "pico_s": 65.366667,
+      "pico": 35.339,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "overwhelmed.",
+      "palabra_despues": "For",
+      "delta_palabra_ms": 39
+    },
+    {
+      "n": 21,
+      "inicio_s": 71.433333,
+      "fin_s": 71.433333,
+      "pico_s": 71.433333,
+      "pico": 8.015,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "messages.",
+      "palabra_despues": "You're",
+      "delta_palabra_ms": 43
+    },
+    {
+      "n": 22,
+      "inicio_s": 74.666667,
+      "fin_s": 74.666667,
+      "pico_s": 74.666667,
+      "pico": 16.808,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "want.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 221
+    }
+  ],
+  "quietos": [
+    {
+      "inicio_s": 12.1,
+      "fin_s": 12.866667,
+      "dur_s": 0.766667
+    },
+    {
+      "inicio_s": 18.433333,
+      "fin_s": 19.133333,
+      "dur_s": 0.7
+    },
+    {
+      "inicio_s": 25.4,
+      "fin_s": 26.333333,
+      "dur_s": 0.933333
+    }
+  ],
+  "resumen": {
+    "n_eventos": 22,
+    "n_quietos": 3,
+    "n_cortes": 21,
+    "n_animaciones": 1,
+    "eventos_por_minuto": 16.27,
+    "mediana_entre_eventos_s": 3.233,
+    "s_quietos": 2.4
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

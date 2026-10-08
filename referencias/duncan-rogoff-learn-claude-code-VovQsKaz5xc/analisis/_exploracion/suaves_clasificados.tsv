@@ -1,0 +1,11 @@
+n	t	tipo	clase	que
+1	4.167	gradual	FRASE_CRECE	el caption pasa de 'new model,' a 'announced'
+2	9.433	gradual	FRASE_CRECE	el caption pasa de 'coding' a 'coding test'
+3	11.3	pico	GRAFICO_SE_ARMA	se suma la fila del icono FINANCE a la tarjeta
+4	14.167	pico	FRASE_CRECE	el caption crece a 'Gemini 4'
+5	14.567	pico	FRASE_CRECE	el caption crece a '4 Argon'
+6	14.767	pico	FRASE_CRECE	el caption pasa a 'Argon'
+7	14.967	pico	FRASE_CRECE	el caption pasa a '4 Argon today'
+8	15.567	gradual	FRASE_CRECE	el caption pasa a 'You'
+9	19.467	gradual	GRAFICO_SE_ARMA	se suma la fila del icono GOOGLE AI ULTRA
+10	27.767	gradual	FRASE_CRECE	el caption pasa de 'if' a 'Claude'

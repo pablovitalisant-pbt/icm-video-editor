@@ -251,6 +251,10 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Se adopta: cada cosa cierra el ciclo medir → estilo → ejecutar → fidelidad. Subtítulos: el estilo de edición dice cómo son (`formatos.<formato>.subtitulos`), `subtitulos.py` arma los bloques y el motor los dibuja con `_sistema/motor/subtitulos.mjs` donde la composición de cada momento los deja. Color: `color.py` mide la imagen de la persona (A02), el estilo guarda el objetivo (`color`) y B08 lleva el corte a ese color. Velocidad y pausas: el estilo guarda `montaje` (de las medidas de las referencias) y B06 corta y acelera con `cortes.py` (el montaje de B08 aplica el mismo factor, con el tono intacto). Zooms, cámara y transiciones: B06 los pide en `visual-moments.json` y `Montaje` los dibuja (`Movimiento.tsx`, `Transicion.tsx`); A04 clasifica las transiciones de cada referencia.
 - Medido el 2026-10-08 sobre ortodoncia con el estilo de Jack Roberts: el habla se acelera ×1,15 (2,85 → 3,28 palabras/s; el tope es 1,15); el color llega al objetivo en luma, contraste, saturación y temperatura en 9 s; los subtítulos se dibujan con la letra y la caja del estilo.
 - Estado: hecho el 2026-10-08 (S-114 a S-123). Falta medir los subtítulos de una referencia con lectura de texto (hoy A07 los describe mirando) y una corrida de punta a punta.
+**A-042** (2026-10-08, Pablo) — Los estilos son del ICM, no de la marca de un cliente: el ICM los ofrece para que cualquier usuario obtenga buenos resultados de forma fácil y rápida. Van a git.
+- (Pablo) "Los estilos sí deben entrar en git. Ya no son estilos de marca del cliente, ahora son estilos que el ICM ofrece para que los usuarios obtengan excelentes resultados de manera fácil y rápida."
+- Se adopta: `estilos/` entero va a git, con las imágenes de referencia y la muestra de los estilos de gráficos (`.gitignore`); también van los análisis de texto de las referencias de cada estilo (`referencias/<id>/ingesta.json` y `analisis/`), porque con ellos se vuelve a juntar un estilo al ampliarlo. Los videos y audios de las referencias siguen fuera (se vuelven a bajar con A01).
+- Estado: hecho el 2026-10-08 para lo que hay en git. Pendiente de decidir: qué cambia en los estilos (hoy llevan `dueño` y `marca`) ahora que no son de un cliente.
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -284,3 +288,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-08 — A-039 motor de gráficos nuevo: un programa que dibuja cada cuadro, gráficos por su función, libertad de composición.
 - 2026-10-08 — A-040 creadores de estilos aparte de la edición, con varias referencias, ampliables y con control de fidelidad.
 - 2026-10-08 — A-041 subtítulos, color, zooms, cámara, transiciones, velocidad y pausas según el estilo.
+- 2026-10-08 — A-042 los estilos son del ICM y van a git.

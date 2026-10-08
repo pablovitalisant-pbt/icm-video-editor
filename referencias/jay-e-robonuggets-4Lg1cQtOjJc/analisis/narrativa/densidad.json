@@ -1,0 +1,115 @@
+{
+  "secciones": [
+    {
+      "nombre": "gancho",
+      "funcion": "HOOK",
+      "inicio_s": 0.1,
+      "fin_s": 5.1,
+      "duracion_s": 5.0,
+      "palabras": 21,
+      "palabras_por_s": 4.2,
+      "oraciones": 1,
+      "cambios": 3,
+      "cambios_por_min": 36.0,
+      "s_por_cambio": 1.25,
+      "palabras_por_plano": 5.25,
+      "cambios_por_oracion": 3.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "plugin_1",
+      "funcion": "PUNTO",
+      "inicio_s": 5.1,
+      "fin_s": 14.0,
+      "duracion_s": 8.9,
+      "palabras": 29,
+      "palabras_por_s": 3.26,
+      "oraciones": 1,
+      "cambios": 8,
+      "cambios_por_min": 53.93,
+      "s_por_cambio": 0.99,
+      "palabras_por_plano": 3.22,
+      "cambios_por_oracion": 8.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "plugin_2",
+      "funcion": "PUNTO",
+      "inicio_s": 14.0,
+      "fin_s": 23.0,
+      "duracion_s": 9.0,
+      "palabras": 31,
+      "palabras_por_s": 3.44,
+      "oraciones": 1,
+      "cambios": 8,
+      "cambios_por_min": 53.33,
+      "s_por_cambio": 1.0,
+      "palabras_por_plano": 3.44,
+      "cambios_por_oracion": 8.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "plugin_3",
+      "funcion": "PUNTO",
+      "inicio_s": 23.0,
+      "fin_s": 32.4,
+      "duracion_s": 9.4,
+      "palabras": 27,
+      "palabras_por_s": 2.87,
+      "oraciones": 1,
+      "cambios": 6,
+      "cambios_por_min": 38.3,
+      "s_por_cambio": 1.34,
+      "palabras_por_plano": 3.86,
+      "cambios_por_oracion": 6.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    }
+  ],
+  "global": {
+    "duracion_s": 32.3,
+    "palabras": 108,
+    "palabras_por_s": 3.34,
+    "oraciones": 4,
+    "cambios": 25,
+    "cambios_por_min": 46.44,
+    "s_por_cambio": 1.24,
+    "palabras_por_plano": 4.15,
+    "cambios_por_oracion": 6.25,
+    "efectos": 0,
+    "efectos_por_min": 0.0,
+    "cambios_entre_oraciones_pct": 4.0,
+    "cambios_en_enfasis_pct": 24.0
+  },
+  "criterios": {
+    "suaves_excluidos": [
+      "SIN_EDICION",
+      "MOV_3D",
+      "DESCARTE_VOZ"
+    ],
+    "efectos_incluidos": [
+      "GOLPE_GRAVE",
+      "DROP_BOOM",
+      "PING",
+      "CLICK",
+      "TICS_CONTADOR",
+      "WHOOSH",
+      "RISER",
+      "CIERRE"
+    ],
+    "fin_de_oracion": [
+      ".",
+      "?",
+      "!"
+    ],
+    "enfasis_percentil": 80,
+    "enfasis_ventana_s": [
+      -0.2,
+      0.4
+    ],
+    "palabra_en_limite": "una palabra que empieza en fin_s cuenta en la seccion siguiente (en la ultima, en la ultima)"
+  }
+}

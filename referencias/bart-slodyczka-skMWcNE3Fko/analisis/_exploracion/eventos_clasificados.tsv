@@ -1,0 +1,17 @@
+n	t	de	a	que	palabra	transicion
+1	2.936	LOGO_AE	TH_2Z	corte del logo Ae a la camara con el lienzo arriba	All	CORTE_SECO
+2	4.104	TH	TH	jump cut de acercamiento (la cara se agranda)	called	CORTE_SECO
+3	5.539	TARJETA	TARJETA	la tarjeta AFTER EFFECTS suma las etiquetas TEXT/SUBJECT/BACKGROUND y las cajas de seleccion	Give	
+4	8.141	CAPTURA	TARJETA	de la captura de pantalla a la tarjeta de fotogramas separados	find	CORTE_SECO
+5	9.843	TARJETA	TARJETA	tarjeta nueva: la persona recortada con AND CUT YOU	cut	CORTE_SECO
+6	11.011	TARJETA	TARJETA	la capa de la persona cambia de magenta a azul y suma la etiqueta YOU	And	
+7	12.813	TH	TARJETA	corte a la tarjeta TWO DISTINCT (dos capas: fondo azul y YOU magenta)	two	CORTE_SECO
+8	14.248	TARJETA	TARJETA	tarjeta nueva: la misma composicion con la etiqueta WITH	In	CORTE_SECO
+9	15.983	TH	TARJETA	corte a la tarjeta DARKEN YOUR (persona sobre fondo oscurecido)	darken	CORTE_SECO
+10	18.752	TARJETA	TARJETA	tarjeta nueva: OTHER ANIMATION	so	CORTE_SECO
+11	20.687	TH_2Z	TH_GLOW	el fondo de la camara pasa al rotulo LAYERS con resplandor dorado y RAW tachado / EDITED	highly	CORTE_SECO
+12	22.422	TH_GLOW	TH_2Z	el fondo vuelve al lienzo beige limpio	And	CORTE_SECO
+13	24.758	TH	TARJETA	corte a la tarjeta TALKING HEAD (persona recortada sobre capas azul y magenta)	talking	CORTE_SECO
+14	25.659	TARJETA	TARJETA	tarjeta nueva: A PRODUCT (un aparato sobre el lienzo)	product	CORTE_SECO
+15	25.926	TARJETA	TARJETA	el aparato queda dentro de una caja verde con la palabra UNBOXING	unboxing.	CORTE_SECO
+16	26.493	TARJETA	TH	corte de vuelta a la camara	As	CORTE_SECO

@@ -1,0 +1,22 @@
+{
+  "id": "duncan-rogoff-learn-claude-code-VovQsKaz5xc",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.youtube.com/shorts/VovQsKaz5xc",
+    "titulo": "Gemini 4 Argon: Google's new model you can't use yet",
+    "canal": "Duncan Rogoff | Learn Claude Code",
+    "fecha_publicacion": "2026-09-30",
+    "vistas_al_ingresar": 31583,
+    "duracion_informada_s": 38
+  },
+  "fecha_ingesta": "2026-10-08",
+  "archivo": "reference.mp4",
+  "formato_descargado": "137+140-18",
+  "tamano_bytes": 9880645,
+  "sha256": "42FB49D11A7D24872C60E4FE7D373F76251B959CC5FF4276CBB81DDEB0BFE7B4",
+  "duracion_medida_s": 38.452245,
+  "video": {"codec": "h264", "ancho": 1080, "alto": 1920, "fps": "30/1"},
+  "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
+  "validacion": "ok: duración medida a menos de 1 s de la informada",
+  "musica_declarada": "si"
+}

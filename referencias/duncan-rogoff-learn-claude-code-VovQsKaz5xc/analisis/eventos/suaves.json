@@ -1,0 +1,120 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\duncan-rogoff-learn-claude-code-VovQsKaz5xc\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 4.166667,
+      "t_fin": 4.633333,
+      "suma": 7.545,
+      "n": 1,
+      "palabra_antes": "new",
+      "palabra_despues": "model",
+      "delta_palabra_ms": -13
+    },
+    {
+      "tipo": "gradual",
+      "t": 9.433333,
+      "t_fin": 9.9,
+      "suma": 8.26,
+      "n": 2,
+      "palabra_antes": "world",
+      "palabra_despues": "coding",
+      "delta_palabra_ms": 64
+    },
+    {
+      "tipo": "pico",
+      "t": 11.3,
+      "puntaje": 3.776,
+      "n": 3,
+      "palabra_antes": "in",
+      "palabra_despues": "finance,",
+      "delta_palabra_ms": -62
+    },
+    {
+      "tipo": "pico",
+      "t": 14.166667,
+      "puntaje": 2.393,
+      "n": 4,
+      "palabra_antes": "Gemini",
+      "palabra_despues": "4",
+      "delta_palabra_ms": -27
+    },
+    {
+      "tipo": "pico",
+      "t": 14.566667,
+      "puntaje": 1.869,
+      "n": 5,
+      "palabra_antes": "Gemini",
+      "palabra_despues": "4",
+      "delta_palabra_ms": 54
+    },
+    {
+      "tipo": "pico",
+      "t": 14.766667,
+      "puntaje": 3.145,
+      "n": 6,
+      "palabra_antes": "4",
+      "palabra_despues": "Argon",
+      "delta_palabra_ms": 74
+    },
+    {
+      "tipo": "pico",
+      "t": 14.966667,
+      "puntaje": 2.644,
+      "n": 7,
+      "palabra_antes": "Argon",
+      "palabra_despues": "today.",
+      "delta_palabra_ms": -126
+    },
+    {
+      "tipo": "gradual",
+      "t": 15.566667,
+      "t_fin": 16.033333,
+      "suma": 9.618,
+      "n": 8,
+      "palabra_antes": "today.",
+      "palabra_despues": "You",
+      "delta_palabra_ms": 34
+    },
+    {
+      "tipo": "gradual",
+      "t": 19.466667,
+      "t_fin": 19.933333,
+      "suma": 6.286,
+      "n": 9,
+      "palabra_antes": "Google",
+      "palabra_despues": "AI",
+      "delta_palabra_ms": 197
+    },
+    {
+      "tipo": "gradual",
+      "t": 27.766667,
+      "t_fin": 28.233333,
+      "suma": 9.26,
+      "n": 10,
+      "palabra_antes": "trick",
+      "palabra_despues": "if",
+      "delta_palabra_ms": 85
+    }
+  ],
+  "resumen": {
+    "n": 10,
+    "n_picos": 5,
+    "n_graduales": 5
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

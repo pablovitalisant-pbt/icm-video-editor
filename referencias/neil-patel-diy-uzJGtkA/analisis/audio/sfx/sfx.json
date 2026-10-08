@@ -1,0 +1,133 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\neil-patel-diy-uzJGtkA\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 19.069,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 2.1,
+      "sobre_base_db": 29.45,
+      "banda": "sub",
+      "inicio_s": 1.8,
+      "dur_s": 1.1,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "marketing",
+      "palabra_despues": "just",
+      "delta_palabra_ms": 72
+    },
+    {
+      "n": 2,
+      "pico_s": 12.95,
+      "sobre_base_db": 22.346,
+      "banda": "agudo",
+      "inicio_s": 12.95,
+      "dur_s": 0.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 5,
+        "t": 12.9
+      },
+      "delta_evento_ms": -50,
+      "palabra_antes": "opens.",
+      "palabra_despues": "Email",
+      "delta_palabra_ms": 71
+    },
+    {
+      "n": 3,
+      "pico_s": 18.05,
+      "sobre_base_db": 25.816,
+      "banda": "agudo",
+      "inicio_s": 18.05,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 6,
+        "t": 17.9
+      },
+      "delta_evento_ms": -150,
+      "palabra_antes": "Round",
+      "palabra_despues": "2",
+      "delta_palabra_ms": -45
+    },
+    {
+      "n": 4,
+      "pico_s": 35.0,
+      "sobre_base_db": 19.414,
+      "banda": "sub",
+      "inicio_s": 35.0,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 1,
+        "t": 35.5
+      },
+      "delta_evento_ms": 500,
+      "palabra_antes": "a",
+      "palabra_despues": "landslide,",
+      "delta_palabra_ms": -80
+    },
+    {
+      "n": 5,
+      "pico_s": 42.1,
+      "sobre_base_db": 21.462,
+      "banda": "agudo",
+      "inicio_s": 42.1,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 12,
+        "t": 42.033333
+      },
+      "delta_evento_ms": -67,
+      "palabra_antes": "software",
+      "palabra_despues": "as",
+      "delta_palabra_ms": 26
+    },
+    {
+      "n": 6,
+      "pico_s": 49.75,
+      "sobre_base_db": 20.683,
+      "banda": "agudo",
+      "inicio_s": 49.75,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 16,
+        "t": 49.6
+      },
+      "delta_evento_ms": -150,
+      "palabra_antes": "Answers",
+      "palabra_despues": "actually",
+      "delta_palabra_ms": -37
+    }
+  ],
+  "resumen": {
+    "n": 6,
+    "por_banda": {
+      "sub": 2,
+      "medio": 0,
+      "agudo": 4
+    },
+    "con_evento_cercano": 5,
+    "en_primeros_35s": 3,
+    "mediana_delta_evento_ms": -67
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

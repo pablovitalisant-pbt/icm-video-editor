@@ -1,0 +1,111 @@
+{
+ "referencia": "nick-automates-nAK_Vr_yyqo",
+ "fecha": "2026-10-08",
+ "formato_origen": "reel 9:16, 1080x1920, 30 fps, 21,2 s",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": ["eventos/hojas/eventos_01.png"],
+  "suaves": "eventos/suaves.json",
+  "hojas_suaves": ["eventos/hojas/suaves_01.png"],
+  "secuencias": [],
+  "vista_general": "_exploracion/vista_cada2s.png"
+ },
+ "metricas": {
+  "eventos_umbral_4": {"total": 13, "cortes": 12, "animaciones": 1, "por_minuto": 36.7, "mediana_entre_eventos_s": 1.3},
+  "gancho": "13 eventos en 21,2 s: el primer segundo y medio tiene la tarjeta del gancho y corta al plano de la persona; despues baja a uno cada 2-3 s y se acelera al final (tres cortes en 1,1 s con el pie 'it's free down below check the Pin Comment')",
+  "tramos_quietos": {"n": 0, "s": 0, "que": "ninguno"},
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py: 5 candidatos (5 picos), todos mirados y clasificados",
+   "conteo": {"FRASE_CRECE": 5},
+   "lectura": "las cinco son el titulo o el pie sumando una palabra: 'Paid' tachado, 'you don't', 'need to', 'I asked it', 'from a single'. No hay ningun grafico que se arme"
+  },
+  "sincronia_palabra": {"mediana_ms": 80, "dentro_200ms": "13/13", "regla": "cada corte cae en la palabra que lo anuncia; el pie la agrega en el mismo cuadro"}
+ },
+ "estados": {
+  "PERSONA": "camara frontal, plano medio corto, la persona contra una pared clara con una puerta de vidrio; ocupa casi todo el cuadro",
+  "PIP": "la misma persona recortada al pie sobre un lienzo crema, con el contenido arriba",
+  "TARJETA": "lienzo crema con un dibujo chato o una captura en el medio y las palabras grandes en serif cursiva encima",
+  "CAPTURA": "captura de la interfaz de Replit o de un panel de correo a pantalla completa sobre lienzo claro"
+ },
+ "camara": {
+  "planos": "una sola camara fija; el recorte alterna entre el plano completo y el recorte al pie sobre lienzo",
+  "jump_cuts": "no hay: los cortes son de escena",
+  "reencuadre": "no hay cambios de angulo ni de zoom"
+ },
+ "elementos": {
+  "caption": {
+   "donde": "al pie del cuadro, centrada, sobre la remera",
+   "forma": "1 a 3 palabras en blanco con sombra dura; la palabra fuerte se pinta de naranja con un borde claro (on Replit, message, Pin Comment)",
+   "cuando": "de punta a punta",
+   "entrada": "crece palabra por palabra en su segundo",
+   "salida": "la linea se reemplaza entera"
+  },
+  "titulo_serif_cursiva": {
+   "donde": "en el medio del lienzo crema",
+   "forma": "palabras grandes en serif cursiva, en negro o naranja, repartidas en dos o tres lineas (I DID, THING, STRIPE, ONE SHOT PROMPT, PLUS, LIKE I DID)",
+   "entrada": "corte seco del lienzo; a veces la palabra entra sola sobre un lienzo vacio",
+   "uso": "es el remate del bloque, la frase que cierra la idea"
+  },
+  "tarjeta_de_gancho": {
+   "forma": "lienzo crema con el titulo 'Paid booking tools' (con la palabra Paid tachada en naranja) y una grilla de seis logos de herramientas",
+   "ejemplos": ["0-1,9 s"]
+  },
+  "dibujo_de_producto": {
+   "forma": "dos telefonos dibujados con una pantalla azul y una verde 'Approved', y abajo el dibujo de un reloj",
+   "entrada": "aparece con el corte del lienzo",
+   "ejemplos": ["4,8-7,4 s"]
+  },
+  "subtitulo_en_color": {
+   "forma": "un texto dentro del pie pintado de verde con signos de dinero alrededor ($2.85/month$), o un globo de dialogo pegado a la cara",
+   "ejemplos": ["12,5-15,5 s"]
+  },
+  "cierre": {
+   "forma": "vuelta al plano de la persona con el pie 'it's free down below check the Pin Comment'",
+   "ejemplos": ["19,3-21,2 s"]
+  }
+ },
+ "animaciones": {
+  "inicio_video": "arranca con la tarjeta del gancho ya puesta y en 1,9 s corta al plano de la persona",
+  "palabra_por_palabra": "el pie crece de a una palabra; es el movimiento continuo del video",
+  "titulo_que_entra": "las palabras en serif cursiva entran en el corte del lienzo, sin animacion propia",
+  "entre_bloques": "corte seco; ninguna transicion con movimiento",
+  "fin": "termina en el plano de la persona con el llamado al comentario fijado, sin tarjeta de cierre"
+ },
+ "colores_observados": {
+  "nota": "aproximados (cuadros de 200 px). Importa el rol.",
+  "lienzo": "#F2EDE6 crema",
+  "acento_principal": "#F2541B naranja (palabra fuerte del pie, logo de Replit, palabra tachada)",
+  "texto": "#1E1E1E casi negro de las palabras en serif",
+  "fondo_persona": "pared #D8D4CC clara con la puerta de vidrio verde",
+  "secundario": "#2ECC71 verde del signo de dinero del pie"
+ },
+ "composicion_reel": {
+  "persona": "centrada, plano medio corto",
+  "caption": "al pie, sobre la remera",
+  "graficos": "o el lienzo entero con la palabra en serif en el medio, o la captura de Replit con la persona recortada al pie",
+  "regla": "el video alterna plano de la persona y lienzo crema con una frase grande; cada bloque dura 1 a 3 s"
+ },
+ "no_observado": ["transiciones de barrido, zoom o destello", "subtitulos en el centro", "mascotas o personajes", "cambios de camara"],
+ "eventos": [
+  {"n": 1, "t": 1.933, "de": "PIP", "a": "PERSONA", "que": "corte de la tarjeta del gancho al plano de la persona con el pie 'anymore'", "palabra": "I", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 2, "t": 2.200, "de": "PERSONA", "a": "PERSONA", "que": "corte dentro del plano: el pie pasa a 'built'", "palabra": "built", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 3, "t": 3.200, "de": "PERSONA", "a": "PERSONA", "que": "el pie crece a 'I just' y 'my very own on Replit'", "palabra": "and", "delta_palabra_ms": 0, "transicion": ""},
+  {"n": 4, "t": 3.467, "de": "PERSONA", "a": "PERSONA", "que": "corte con el pie 'on Replit' en naranja", "palabra": "and", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 5, "t": 4.767, "de": "PERSONA", "a": "TARJETA", "que": "corte al lienzo con los dos telefonos dibujados, con el pie 'and it even takes payments'", "palabra": "All", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 6, "t": 7.367, "de": "TARJETA", "a": "CAPTURA", "que": "corte a la captura de Replit ('Describe your idea... I DID' / 'Build me a booking tool... THING')", "palabra": "from", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 7, "t": 10.733, "de": "CAPTURA", "a": "PIP", "que": "corte al panel de correo con la persona recortada al pie y el pie 'emails'", "palabra": "Then", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 8, "t": 12.500, "de": "PIP", "a": "PERSONA", "que": "vuelve el plano de la persona con el pie 'I asked it' y el subtitulo verde del precio", "palabra": "and", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 9, "t": 15.500, "de": "PERSONA", "a": "CAPTURA", "que": "corte al lienzo 'Replit / STRIPE / ONE SHOT PROMPT'", "palabra": "from", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 10, "t": 16.733, "de": "CAPTURA", "a": "CAPTURA", "que": "cambia a 'PLUS / LIKE I DID' con la captura del sitio", "palabra": "Plus", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 11, "t": 19.333, "de": "CAPTURA", "a": "PERSONA", "que": "vuelve el plano de la persona con el pie 'it's free'", "palabra": "It's", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 12, "t": 19.600, "de": "PERSONA", "a": "PERSONA", "que": "el pie crece a 'down below'", "palabra": "down", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 13, "t": 20.400, "de": "PERSONA", "a": "PERSONA", "que": "el pie crece a 'check the Pin Comment' con el icono de Pinterest", "palabra": "check", "delta_palabra_ms": 0, "transicion": ""}
+ ],
+ "suaves": [
+  {"n": 1, "t": 0.233, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el titulo del gancho crece a 'Paid booking tools' y el pie a 'you don't'"},
+  {"n": 2, "t": 1.400, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie crece a 'need to' y 'anymore', con la palabra 'Paid' tachada en naranja"},
+  {"n": 3, "t": 11.333, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie crece a 'I asked it'"},
+  {"n": 4, "t": 11.733, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie crece a 'a way' y 'receive'"},
+  {"n": 5, "t": 16.033, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie crece a 'from a single'"}
+ ]
+}

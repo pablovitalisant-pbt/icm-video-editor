@@ -1,0 +1,63 @@
+{
+ "referencia": "jack-roberts-AEcyhoHKuaI",
+ "fecha": "2026-10-08",
+ "fuentes": {
+  "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
+  "voz": "audio/voz.json",
+  "sfx": "audio/sfx/sfx.json",
+  "hojas_sfx": [],
+  "espectrogramas": ["audio/_exploracion/resto_espectro_completo.png", "audio/_exploracion/resto_espectro_0-30s.png"],
+  "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
+ },
+ "voz": {
+  "medidas": {
+   "voz": {"integrado_lufs": -13.6, "rango_lra": 2.0, "pico_verdadero_dbtp": -0.1},
+   "resto": {"integrado_lufs": -24.9, "rango_lra": 3.0, "pico_verdadero_dbtp": -9.9},
+   "fondo": {"resto_en_pausas_dbfs": null, "resto_con_voz_dbfs": -25.7, "voz_dbfs": -16.4, "voz_sobre_fondo_db": null},
+   "habla": {"palabras": 120, "duracion_s": 37.4, "palabras_por_s": 3.21, "tiempo_hablando_pct": 68.9},
+   "pausas": {"n_mas_03": 4, "n_mas_06": 0, "mediana_entre_palabras_s": 0.1, "p90_entre_palabras_s": 0.2, "max_s": 0.4},
+   "tono": {"mediana_hz": 118.9, "rango_p10_p90_st": 12.1, "movimiento_st_por_s": 27.7}
+  },
+  "lectura": "la voz mas fuerte de las siete (-13,6 LUFS) con el pico al limite (-0,1 dBTP) y la mas expresiva (12,1 semitonos, 27,7 st/s). Habla a 3,21 palabras/s y deja 4 pausas de mas de 0,3 s: es la referencia con mas aire entre palabras (68,9 % hablando, la mas baja) dentro del ritmo mas denso de imagen"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [
+   {"desde_s": 6.0, "hasta_s": 15.5, "nivel_dbfs": -25.3, "bajo_la_voz_db": 9.8},
+   {"desde_s": 22.5, "hasta_s": 36.0, "nivel_dbfs": -26.2, "bajo_la_voz_db": 10.7}
+  ],
+  "bajo_la_voz_db": 9.8,
+  "ducking_db": null,
+  "tempo_bpm": 109.1,
+  "medida": "dos tramos que cubren el 60,5 % del video (6,0-15,5 s a -25,3 dBFS y 22,5-36,0 s a -26,2 dBFS), 9,8 y 10,7 dB bajo la voz, con pulso a 109,1 pulsos por minuto",
+  "lectura": "hay musica, y es la que mas se oye de las cuatro: queda solo 9,8 dB bajo la voz (contra 15-20 de jay y duncan). Coincide con lo que declaro Pablo (A-030). Cubre el 60,5 %: los tramos 0-6 s (el gancho) y 15,5-22,5 s (el bloque del sello AI SLOP y la tarjeta Slop Monster) van con la voz sola. No se midio ducking: la voz no para lo suficiente dentro de los tramos",
+  "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-08)"
+ },
+ "efectos": {
+  "candidatos": {
+   "n": 0,
+   "por_banda": {"sub": 0, "medio": 0, "agudo": 0},
+   "con_evento_cercano": 0,
+   "en_primeros_35s": 0,
+   "mediana_delta_evento_ms": null
+  },
+  "clasificados": {},
+  "disenados": 0,
+  "en_gancho_0_40s": 0,
+  "despues_de_40s": 0,
+  "sincronia": {"mediana_delta_evento_ms": null, "n_con_evento": 0, "lectura": "no hay ningun efecto que sincronizar"},
+  "bajo_umbral_vistos_en_espectrograma": [
+   "todo el video: pulsos anchos y regulares de 40-100 Hz y colchon sostenido hasta ~4 kHz = la musica a 109,1 pulsos por minuto (es la pista que mas sube del resto: -25,3 dBFS)",
+   "6 s y 22,5 s: el escalon donde entra cada tramo de musica",
+   "el resto del espectro son rayas verticales anchas: residuo de la voz"
+  ],
+  "tipos": {}
+ },
+ "reglas_sincronia": [
+  "corte -> lienzo nuevo en la palabra que lo nombra (A04): 21 de 24 cortes dentro de los 200 ms",
+  "sin efectos agregados: la musica (109 pulsos por minuto) y el corte hacen el ritmo",
+  "la musica entra y sale por bloques: no esta en el gancho (0-6 s) ni en el bloque del sello (15,5-22,5 s)"
+ ],
+ "mezcla": "voz adelante y la musica mas presente de las siete (9,8 dB por debajo), sin ningun efecto agregado. El video tiene el ritmo de imagen mas alto (24 eventos en 38 s) y lo lleva el corte, no el sonido"
+}

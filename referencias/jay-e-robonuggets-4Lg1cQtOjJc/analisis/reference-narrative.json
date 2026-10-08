@@ -1,0 +1,38 @@
+{
+ "referencia": "jay-e-robonuggets-4Lg1cQtOjJc",
+ "fecha": "2026-10-08",
+ "fuentes": {"secciones": "narrativa/secciones.json", "densidad": "narrativa/densidad.json (narrativa.py)"},
+ "uso": "A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir",
+ "regla": "no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)",
+ "estructura": [
+  {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.1, "fin_s": 5.1, "que_hace": "le habla al que recien empieza y le da una lista numerada con urgencia ('antes de hacer cualquier otra cosa')", "s_por_cambio": 1.25, "palabras_por_plano": 5.25, "efectos": 0},
+  {"nombre": "plugin_1", "funcion": "PUNTO", "inicio_s": 5.1, "fin_s": 14.0, "que_hace": "primer punto numerado: el problema que resuelve contado como escena cotidiana ('sin tener que explicar todo de nuevo')", "s_por_cambio": 0.99, "palabras_por_plano": 3.22, "efectos": 0},
+  {"nombre": "plugin_2", "funcion": "PUNTO", "inicio_s": 14.0, "fin_s": 23.0, "que_hace": "segundo punto: que le pedis y que te devuelve, en una sola oracion de dos tiempos", "s_por_cambio": 1.0, "palabras_por_plano": 3.44, "efectos": 0},
+  {"nombre": "plugin_3", "funcion": "PUNTO", "inicio_s": 23.0, "fin_s": 32.4, "que_hace": "tercer punto: nombra los formatos de entrada uno por uno y termina en el para que ('para que la IA los pueda leer')", "s_por_cambio": 1.34, "palabras_por_plano": 3.86, "efectos": 0}
+ ],
+ "gramatica": {
+  "orden": "HOOK (lista numerada) -> PUNTO x3 (un plugin cada 9 s)",
+  "hitos": {"gancho_termina_s": 5.1, "arranque_pct_del_video": 15.5},
+  "peso_por_funcion_pct": {"HOOK": 15.5, "PUNTO": 84.5},
+  "gancho": "es el video mas simple de los siete: no hay promesa, prueba ni CTA. Una sola oracion de 21 palabras (5,0 s) que promete tres cosas, y despues el video ES la lista. Termina en la tercera sin cerrar: no pide nada"
+ },
+ "densidad": {
+  "global": {"duracion_s": 32.3, "palabras": 108, "palabras_por_s": 3.34, "oraciones": 4, "cambios": 25, "cambios_por_min": 46.44, "s_por_cambio": 1.24, "palabras_por_plano": 4.15, "efectos": 0, "cambios_entre_oraciones_pct": 4.0, "cambios_en_enfasis_pct": 24.0},
+  "lectura": [
+   "46 cambios por minuto con 4,15 palabras por plano, sostenidos sin bajadas: las tres secciones tienen casi la misma densidad (0,99 / 1,00 / 1,34 s por cambio)",
+   "solo 4 % de los cambios caen entre oraciones y 6,25 cambios por oracion: el video tiene cuatro oraciones largas y cada una se parte en 6-8 planos. El corte sigue el avance de la frase, no su final",
+   "24 % de los cambios caen en una palabra enfatizada, en linea con el resto",
+   "cero efectos de sonido en todo el video: el movimiento lo llevan el corte y la musica a 120 pulsos por minuto",
+   "es el unico de los siete sin CTA y sin ninguna seccion de cierre"
+  ]
+ },
+ "dispositivos_de_retencion": [
+  {"t": 0.1, "tipo": "llamado directo al que recien empieza", "ejemplo": "\"If you're new to Claude Code\""},
+  {"t": 0.8, "tipo": "numeracion con urgencia", "ejemplo": "\"these are the three free plugins that you should install before you do anything else\""},
+  {"t": 5.1, "tipo": "numeracion", "ejemplo": "\"The first is Claude Mem\""},
+  {"t": 14.0, "tipo": "numeracion", "ejemplo": "\"The second is called Find Skills\""},
+  {"t": 23.0, "tipo": "numeracion", "ejemplo": "\"The third is any doc\""},
+  {"t": 23.8, "tipo": "catalogo de formatos", "ejemplo": "\"your Word docs, your PowerPoint presentations, and your spreadsheets\""}
+ ],
+ "patron_de_retencion": "la retencion es puramente estructural: el gancho promete tres y el video entrega uno cada 9 s, siempre anunciado con 'the first/second/third'. No hay historia, dato ni CTA; el que se queda es el que quiere llegar al tercero"
+}

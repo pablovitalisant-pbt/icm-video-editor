@@ -1,0 +1,13 @@
+n	t	tipo	clase	que
+1	5.4	pico	FRASE_CRECE	el pie crece a 'it's called Submagic' con la palabra fuerte en amarillo
+2	16.7	pico	FRASE_CRECE	el pie pasa de 'channel' a 'can post'
+3	16.867	pico	FRASE_CRECE	el pie crece a 'can post'
+4	17.033	pico	FRASE_CRECE	el pie crece a 'can post every day'
+5	18.4	gradual	FRASE_CRECE	sobre el b-roll del producto el pie en serif pasa a 'SELLING'
+6	18.9	gradual	FRASE_CRECE	el pie en serif pasa a 'CAN MAKE'
+7	19.4	gradual	FRASE_CRECE	el pie en serif pasa a 'SOMETHING'
+8	19.9	gradual	FRASE_CRECE	el pie en serif pasa a 'AN AD' y despues 'WITHOUT' y 'A CREATOR'
+9	21.833	pico	FRASE_CRECE	el pie pasa de 'stuck' a 'one face'
+10	26.8	pico	FRASE_CRECE	el pie pasa a 'the words'
+11	27.3	pico	FRASE_CRECE	el pie pasa a 'and it'
+12	27.467	pico	FRASE_CRECE	el pie pasa a 'films'

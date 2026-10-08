@@ -1,0 +1,120 @@
+{
+ "referencia": "jay-e-robonuggets-4Lg1cQtOjJc",
+ "fecha": "2026-10-08",
+ "formato_origen": "reel 9:16, 1080x1920, 30 fps, 32,4 s",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": ["eventos/hojas/eventos_01.png"],
+  "suaves": "eventos/suaves.json",
+  "hojas_suaves": ["eventos/hojas/suaves_01.png"],
+  "secuencias": ["secuencias/s1_transicion_desenfoque.png", "secuencias/s2_pildora_crece.png"],
+  "vista_general": "_exploracion/vista_cada2s.png"
+ },
+ "metricas": {
+  "eventos_umbral_4": {"total": 5, "cortes": 1, "animaciones": 4, "por_minuto": 9.25, "mediana_entre_eventos_s": 8.9},
+  "gancho": "solo 5 eventos de umbral: el video no cambia de cuadro por corte, cambia por transiciones con desenfoque, que eventos.py no ve",
+  "tramos_quietos": {"n": 0, "s": 0, "que": "ninguno"},
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py: 20 candidatos (1 pico, 19 graduales), todos mirados y clasificados",
+   "conteo": {"FRASE_CRECE": 14, "GRAFICO_SE_ARMA": 6},
+   "lectura": "el movimiento del video es la pildora del pie creciendo palabra por palabra y las tarjetas apareciendo; es un video de 5 bloques largos, no de cortes rapidos"
+  },
+  "sincronia_palabra": {"mediana_ms": 70, "dentro_200ms": "5/5", "regla": "cada tarjeta entra cuando se nombra el bloque ('The first is', 'The second is', 'The third is')"}
+ },
+ "estados": {
+  "TARJETA_PERSONA": "lienzo crema a pantalla completa con la persona recortada al pie; arriba el titulo del bloque y en el medio una tarjeta o ventana con la captura",
+  "TARJETA_PERSONA_CIRCULO": "igual, con la persona recortada dentro de un circulo chico al pie",
+  "BROLL": "otra filmacion a pantalla completa (la persona en un escritorio con notebook y plantas, sin recorte)",
+  "PANEL": "lienzo crema con un panel de tres columnas de documentos y sus etiquetas"
+ },
+ "camara": {
+  "planos": "una sola filmacion (persona recortada al pie); un solo b-roll de escritorio a los 5 s; sin cambios de angulo",
+  "jump_cuts": "ninguno",
+  "reencuadre": "el recorte de la persona cambia de tamano entre bloques (grande, chico en circulo, mediano)"
+ },
+ "elementos": {
+  "pildora_pie": {
+   "donde": "al pie, centrada, sobre la persona",
+   "forma": "una pildora oscura (esquina bien redondeada) con el texto de lo que se dice; el sustantivo fuerte va en naranja",
+   "cuando": "de punta a punta",
+   "entrada": "la pildora crece palabra por palabra en su segundo; la pildora entera se reemplaza cuando cambia la idea",
+   "ejemplos": ["5,7-8,7 s 'Mem, which'", "15,0-17,5 s 'Find Skills'", "23,8-25,8 s 'is AnyDoc,'"]
+  },
+  "titulo_de_bloque": {
+   "donde": "arriba, dos lineas",
+   "forma": "linea chica en mayusculas y linea grande: la palabra fuerte en sans muy pesada (Claude Mem, Find Skills, AnyDoc); a veces una palabra en cursiva serif y otra en cursiva",
+   "entrada": "aparece con el bloque, con un deslizamiento corto"
+  },
+  "ventana_de_producto": {
+   "forma": "una ventana o tarjeta clara en el medio con la captura del producto, una leyenda y un enlace subrayado; a veces con un recuadro de color alrededor",
+   "entrada": "entra deslizando y se va con un desenfoque",
+   "duracion": "2 a 4 s por ventana"
+  },
+  "dato_con_icono": {
+   "forma": "estrella de GitHub + numero (94.438, 32.213, 21.915) debajo de la ventana, en naranja",
+   "entrada": "aparece con la ventana"
+  },
+  "panel_de_documentos": {
+   "forma": "tres columnas con hojas y su etiqueta arriba (Session 1, Session 2, Session 3) o una fila de documentos con una sola elegida",
+   "entrada": "aparece con el bloque",
+   "ejemplos": ["8,7 s", "20,6 s"]
+  },
+  "broll_escritorio": {
+   "forma": "la persona en un escritorio con notebook, plantas y una ciudad de fondo; entra a los 5,1 s y sale a los 5,3 s"
+  }
+ },
+ "animaciones": {
+  "inicio_video": "empieza en la tarjeta con el titulo 'New to Claude Code? 3 free plugins'",
+  "pildora_crece": "las palabras del pie se agregan una por una, sin mover el resto de la linea",
+  "transicion_desenfoque": "entre bloques el cuadro entero se desenfoca ~2-3 cuadros y el nuevo se enfoca (0,2 s); es la transicion del video",
+  "deslizamiento": "las ventanas y los paneles entran con un desplazamiento corto (20-40 px) mientras se enfocan",
+  "corte_seco": "el unico corte es al b-roll del escritorio",
+  "fin": "termina en la tarjeta 'Clean markdown your AI' sin cierre especial"
+ },
+ "colores_observados": {
+  "nota": "aproximados (cuadros de 200 px). Importa el rol.",
+  "lienzo": "#EAE3D6 crema",
+  "acento_principal": "#E07B39 naranja (palabras clave del titulo, del pie y los datos)",
+  "pildora": "#2B2B2B casi negro con texto blanco",
+  "texto": "#1E1E1E casi negro",
+  "ventana": "#FFFFFF blanca con borde muy suave",
+  "verde": "#6BBF59 del isotipo de GitHub"
+ },
+ "composicion_reel": {
+  "persona": "recortada al pie, centrada, 25-35 % del alto",
+  "titulo": "arriba, con margen",
+  "ventana": "en el medio, el ancho util casi completo",
+  "pildora": "al pie, encima de la persona",
+  "regla": "tres franjas: titulo arriba, contenido en el medio, persona y pie abajo"
+ },
+ "no_observado": ["cambios de camara", "subtitulos en el centro", "destellos o barridos", "texto sobre la cara"],
+ "eventos": [
+  {"n": 1, "t": 2.867, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "el titulo '3 free plugins' se pinta de naranja y aparece la pildora 'that you'", "palabra": "should", "delta_palabra_ms": 0, "transicion": ""},
+  {"n": 2, "t": 5.067, "de": "TARJETA_PERSONA", "a": "BROLL", "que": "corte al b-roll del escritorio con la pildora 'should install'", "palabra": "The", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 3, "t": 11.533, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "transicion con desenfoque: de la tarjeta del panel a la tarjeta 'Without explaining all over again'", "palabra": "you", "delta_palabra_ms": 0, "transicion": "TRANS_DESENFOQUE"},
+  {"n": 4, "t": 14.400, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA_CIRCULO", "que": "transicion con desenfoque a la tarjeta 'The second is Find Skills', con la persona en un circulo", "palabra": "second", "delta_palabra_ms": 0, "transicion": "TRANS_DESENFOQUE"},
+  {"n": 5, "t": 23.200, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "transicion con desenfoque a la tarjeta 'The third is AnyDoc'", "palabra": "is", "delta_palabra_ms": 0, "transicion": "TRANS_DESENFOQUE"}
+ ],
+ "suaves": [
+  {"n": 1, "t": 0.400, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el titulo se pinta de naranja palabra por palabra"},
+  {"n": 2, "t": 5.667, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "aparece la ventana de la skill Claude Mem con su dato de GitHub"},
+  {"n": 3, "t": 6.167, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 4, "t": 6.667, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 5, "t": 7.167, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 6, "t": 7.667, "tipo": "gradual", "clase": "FRASE_SALE", "que": "la ventana se va con desenfoque"},
+  {"n": 7, "t": 8.167, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "entra el panel de documentos (Session 1, 2, 3)"},
+  {"n": 8, "t": 8.667, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 9, "t": 15.033, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "aparece la ventana de Find Skills con su dato"},
+  {"n": 10, "t": 15.533, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 11, "t": 16.033, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 12, "t": 16.533, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 13, "t": 17.033, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 14, "t": 17.533, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 15, "t": 20.600, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "aparece el panel del directorio de skills con los documentos"},
+  {"n": 16, "t": 23.800, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "aparece la ventana de AnyDoc con su dato"},
+  {"n": 17, "t": 24.300, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 18, "t": 24.800, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 19, "t": 25.300, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"},
+  {"n": 20, "t": 25.800, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "la pildora del pie crece"}
+ ]
+}

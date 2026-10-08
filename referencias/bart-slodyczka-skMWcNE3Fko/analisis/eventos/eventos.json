@@ -1,0 +1,220 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\bart-slodyczka-skMWcNE3Fko\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 32.159637,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 962,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 2.936267,
+      "fin_s": 2.936267,
+      "pico_s": 2.936267,
+      "pico": 24.655,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "free.",
+      "palabra_despues": "All",
+      "delta_palabra_ms": 57
+    },
+    {
+      "n": 2,
+      "inicio_s": 4.1041,
+      "fin_s": 4.1041,
+      "pico_s": 4.1041,
+      "pico": 34.671,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "skill",
+      "palabra_despues": "called",
+      "delta_palabra_ms": -71
+    },
+    {
+      "n": 3,
+      "inicio_s": 5.538867,
+      "fin_s": 5.638967,
+      "pico_s": 5.538867,
+      "pico": 15.533,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "Separation.",
+      "palabra_despues": "Give",
+      "delta_palabra_ms": 55
+    },
+    {
+      "n": 4,
+      "inicio_s": 8.141467,
+      "fin_s": 8.141467,
+      "pico_s": 8.141467,
+      "pico": 28.48,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "will",
+      "palabra_despues": "find",
+      "delta_palabra_ms": -45
+    },
+    {
+      "n": 5,
+      "inicio_s": 9.843167,
+      "fin_s": 9.843167,
+      "pico_s": 9.843167,
+      "pico": 7.972,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "and",
+      "palabra_despues": "cut",
+      "delta_palabra_ms": 74
+    },
+    {
+      "n": 6,
+      "inicio_s": 11.011,
+      "fin_s": 11.044367,
+      "pico_s": 11.011,
+      "pico": 36.508,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "background.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 86
+    },
+    {
+      "n": 7,
+      "inicio_s": 12.8128,
+      "fin_s": 12.8128,
+      "pico_s": 12.8128,
+      "pico": 38.53,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "have",
+      "palabra_despues": "two",
+      "delta_palabra_ms": -55
+    },
+    {
+      "n": 8,
+      "inicio_s": 14.247567,
+      "fin_s": 14.247567,
+      "pico_s": 14.247567,
+      "pico": 36.357,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "with.",
+      "palabra_despues": "In",
+      "delta_palabra_ms": 71
+    },
+    {
+      "n": 9,
+      "inicio_s": 15.982633,
+      "fin_s": 15.982633,
+      "pico_s": 15.982633,
+      "pico": 34.911,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "like",
+      "palabra_despues": "darken",
+      "delta_palabra_ms": -23
+    },
+    {
+      "n": 10,
+      "inicio_s": 18.752067,
+      "fin_s": 18.752067,
+      "pico_s": 18.752067,
+      "pico": 35.134,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "animation,",
+      "palabra_despues": "so",
+      "delta_palabra_ms": 130
+    },
+    {
+      "n": 11,
+      "inicio_s": 20.687333,
+      "fin_s": 20.7207,
+      "pico_s": 20.687333,
+      "pico": 23.763,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "to",
+      "palabra_despues": "highly",
+      "delta_palabra_ms": -64
+    },
+    {
+      "n": 12,
+      "inicio_s": 22.4224,
+      "fin_s": 22.4224,
+      "pico_s": 22.4224,
+      "pico": 24.428,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "this.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 42
+    },
+    {
+      "n": 13,
+      "inicio_s": 24.758067,
+      "fin_s": 24.791433,
+      "pico_s": 24.758067,
+      "pico": 36.008,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "a",
+      "palabra_despues": "talking",
+      "delta_palabra_ms": 54
+    },
+    {
+      "n": 14,
+      "inicio_s": 25.658967,
+      "fin_s": 25.658967,
+      "pico_s": 25.658967,
+      "pico": 20.478,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "a",
+      "palabra_despues": "product",
+      "delta_palabra_ms": -44
+    },
+    {
+      "n": 15,
+      "inicio_s": 25.9259,
+      "fin_s": 25.9259,
+      "pico_s": 25.9259,
+      "pico": 8.43,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "product",
+      "palabra_despues": "unboxing.",
+      "delta_palabra_ms": 91
+    },
+    {
+      "n": 16,
+      "inicio_s": 26.493133,
+      "fin_s": 26.493133,
+      "pico_s": 26.493133,
+      "pico": 17.666,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "unboxing.",
+      "palabra_despues": "As",
+      "delta_palabra_ms": 65
+    }
+  ],
+  "quietos": [
+    {
+      "inicio_s": 5.005,
+      "fin_s": 5.5055,
+      "dur_s": 0.5005
+    }
+  ],
+  "resumen": {
+    "n_eventos": 16,
+    "n_quietos": 1,
+    "n_cortes": 12,
+    "n_animaciones": 4,
+    "eventos_por_minuto": 29.851,
+    "mediana_entre_eventos_s": 1.702,
+    "s_quietos": 0.5
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

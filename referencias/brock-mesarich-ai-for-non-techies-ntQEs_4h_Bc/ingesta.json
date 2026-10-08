@@ -1,0 +1,22 @@
+{
+  "id": "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.youtube.com/shorts/ntQEs_4h_Bc",
+    "titulo": "This AI Creates Talking-Head Videos Without a Camera",
+    "canal": "Brock Mesarich | AI for Non Techies",
+    "fecha_publicacion": "2026-10-02",
+    "vistas_al_ingresar": 4221,
+    "duracion_informada_s": 30
+  },
+  "fecha_ingesta": "2026-10-08",
+  "archivo": "reference.mp4",
+  "formato_descargado": "137+140-20",
+  "tamano_bytes": 7784895,
+  "sha256": "BD60FDE4381CBD5F37794528E0413D63005A20F675B909908AFE7BC4CE4E96BA",
+  "duracion_medida_s": 30.325261,
+  "video": {"codec": "h264", "ancho": 1080, "alto": 1920, "fps": "30/1"},
+  "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
+  "validacion": "ok: duración medida a menos de 1 s de la informada",
+  "musica_declarada": "no"
+}

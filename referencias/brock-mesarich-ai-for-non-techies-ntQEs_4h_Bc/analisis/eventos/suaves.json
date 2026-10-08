@@ -1,0 +1,137 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "pico",
+      "t": 5.4,
+      "puntaje": 1.554,
+      "n": 1,
+      "palabra_antes": "called",
+      "palabra_despues": "Submagic,",
+      "delta_palabra_ms": 78
+    },
+    {
+      "tipo": "pico",
+      "t": 16.7,
+      "puntaje": 1.792,
+      "n": 2,
+      "palabra_antes": "channel",
+      "palabra_despues": "can",
+      "delta_palabra_ms": 76
+    },
+    {
+      "tipo": "pico",
+      "t": 16.866667,
+      "puntaje": 2.063,
+      "n": 3,
+      "palabra_antes": "can",
+      "palabra_despues": "post",
+      "delta_palabra_ms": 69
+    },
+    {
+      "tipo": "pico",
+      "t": 17.033333,
+      "puntaje": 1.867,
+      "n": 4,
+      "palabra_antes": "post",
+      "palabra_despues": "every",
+      "delta_palabra_ms": -97
+    },
+    {
+      "tipo": "gradual",
+      "t": 18.4,
+      "t_fin": 18.866667,
+      "suma": 6.151,
+      "n": 5,
+      "palabra_antes": "selling",
+      "palabra_despues": "something",
+      "delta_palabra_ms": -20
+    },
+    {
+      "tipo": "gradual",
+      "t": 18.9,
+      "t_fin": 19.366667,
+      "suma": 6.688,
+      "n": 6,
+      "palabra_antes": "something",
+      "palabra_despues": "can",
+      "delta_palabra_ms": 102
+    },
+    {
+      "tipo": "gradual",
+      "t": 19.4,
+      "t_fin": 19.866667,
+      "suma": 8.38,
+      "n": 7,
+      "palabra_antes": "an",
+      "palabra_despues": "ad",
+      "delta_palabra_ms": -57
+    },
+    {
+      "tipo": "gradual",
+      "t": 19.9,
+      "t_fin": 20.366667,
+      "suma": 6.711,
+      "n": 8,
+      "palabra_antes": "without",
+      "palabra_despues": "hiring",
+      "delta_palabra_ms": 145
+    },
+    {
+      "tipo": "pico",
+      "t": 21.833333,
+      "puntaje": 2.296,
+      "n": 9,
+      "palabra_antes": "with",
+      "palabra_despues": "one",
+      "delta_palabra_ms": -23
+    },
+    {
+      "tipo": "pico",
+      "t": 26.8,
+      "puntaje": 1.612,
+      "n": 10,
+      "palabra_antes": "the",
+      "palabra_despues": "words",
+      "delta_palabra_ms": 45
+    },
+    {
+      "tipo": "pico",
+      "t": 27.3,
+      "puntaje": 3.722,
+      "n": 11,
+      "palabra_antes": "and",
+      "palabra_despues": "it",
+      "delta_palabra_ms": 26
+    },
+    {
+      "tipo": "pico",
+      "t": 27.466667,
+      "puntaje": 3.27,
+      "n": 12,
+      "palabra_antes": "it",
+      "palabra_despues": "films",
+      "delta_palabra_ms": 20
+    }
+  ],
+  "resumen": {
+    "n": 12,
+    "n_picos": 8,
+    "n_graduales": 4
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

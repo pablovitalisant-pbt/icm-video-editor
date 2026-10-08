@@ -1,0 +1,25 @@
+n	t	de	a	que	palabra	transicion
+1	1.568	TH	TARJETA_PERSONA	corte del plano de la persona al lienzo con la mascota y los globos	deletes	CORTE_SECO
+2	3.504	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta rosa 'Slop Monster deletes AI slop'	AI	CORTE_SECO
+3	4.271	TARJETA_PERSONA	TARJETA_PERSONA	corte a la mascota morada con el cartel 'AI SLOP'	from	CORTE_SECO
+4	5.439	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta lavanda con la ventana	and	CORTE_SECO
+5	7.341	TARJETA_PERSONA	CAPTURA	corte a la grabacion de pantalla (flujo de n8n)	It's	CORTE_SECO
+6	9.109	CAPTURA	TARJETA_PERSONA	corte a la tarjeta blanca del sitio Tidy	and	CORTE_SECO
+7	10.944	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta con el texto y el recuadro de la lupa	people	CORTE_SECO
+8	12.679	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta menta con el panel	as	CORTE_SECO
+9	13.914	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta del sello 'AI SLOP'	Just	CORTE_SECO
+10	17.351	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta blanca 'Slop Monster' con el texto	And	CORTE_SECO
+11	18.919	TARJETA_PERSONA	CAPTURA	corte a la pantalla oscura del flujo dentro de la ventana	for	CORTE_SECO
+12	19.486	CAPTURA	TARJETA_PERSONA	corte a la tarjeta menta 'giveaways for you'	And	CORTE_SECO
+13	20.888	TARJETA_PERSONA	BROLL	corte al b-roll de la persona con las manos	it	CORTE_SECO
+14	22.723	BROLL	TARJETA_PERSONA	corte a la tarjeta menta con la mascota ('It actually')	And	CORTE_SECO
+15	23.056	TARJETA_PERSONA	TARJETA_PERSONA	corte a la persona sobre el lienzo gris ('And this repo')	repo	CORTE_SECO
+16	23.891	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta amarilla con 'Slop Monster best parts of every'	best	CORTE_SECO
+17	25.659	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta lavanda con la mascota y los globos	anti-AI	CORTE_SECO
+18	27.661	TARJETA_PERSONA	CAPTURA	corte a la tarjeta oscura 'and add' con el logotipo	and	CORTE_SECO
+19	29.73	CAPTURA	TARJETA_PERSONA	corte a la tarjeta blanca con los tildes verdes (Vocabulary, Punctuation...)	Marketing	CORTE_SECO
+20	31.431	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta durazno con la pildora 'Stop guessing, copy trained'	trained	
+21	33.901	TARJETA_PERSONA	TARJETA_PERSONA	corte a la tarjeta menta con las carpetas Krug / out there	If	
+22	35.502	TARJETA_PERSONA	COLLAGE	corte al muro oscuro de miniaturas ('the cutting edge of AI')	hit	CORTE_SECO
+23	35.836	COLLAGE	COLLAGE	se suma la pieza 'subscribe'	subscribe	
+24	37.137	COLLAGE	COLLAGE	se suma el logo de OpenAI y el cierre 'like this'	like	

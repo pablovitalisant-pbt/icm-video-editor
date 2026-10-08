@@ -1,0 +1,43 @@
+{
+ "referencia": "jack-roberts-AEcyhoHKuaI",
+ "fecha": "2026-10-08",
+ "fuentes": {"secciones": "narrativa/secciones.json", "densidad": "narrativa/densidad.json (narrativa.py)"},
+ "uso": "A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir",
+ "regla": "no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)",
+ "estructura": [
+  {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.1, "fin_s": 7.4, "que_hace": "anuncia algo que ya esta hecho y disponible: la herramienta que borra un problema que el espectador reconoce al instante", "s_por_cambio": 1.04, "palabras_por_plano": 3.43, "efectos": 0},
+  {"nombre": "que_es", "funcion": "PROMESA", "inicio_s": 7.4, "fin_s": 14.0, "que_hace": "le pone nombre y dice que revisa: el objeto de la promesa, con el criterio que usa", "s_por_cambio": 0.94, "palabras_por_plano": 2.43, "efectos": 0},
+  {"nombre": "demostracion", "funcion": "DEMOSTRACION", "inicio_s": 14.0, "fin_s": 19.5, "que_hace": "dice donde pegarlo y que encuentra: los dos tiempos del uso, uno detras del otro", "s_por_cambio": 1.1, "palabras_por_plano": 3.4, "efectos": 0},
+  {"nombre": "no_solo_marca", "funcion": "PUNTO", "inicio_s": 19.5, "fin_s": 22.8, "que_hace": "agrega el segundo trabajo que hace mejor que lo esperado: no solo senala, reescribe", "s_por_cambio": 1.1, "palabras_por_plano": 3.33, "efectos": 0},
+  {"nombre": "de_donde_sale", "funcion": "REVELACION", "inicio_s": 22.8, "fin_s": 29.9, "que_hace": "explica el armado: junto lo mejor de todos los proyectos parecidos y le agrego lo que faltaba", "s_por_cambio": 0.89, "palabras_por_plano": 2.75, "efectos": 0},
+  {"nombre": "remate", "funcion": "PAYOFF", "inicio_s": 29.9, "fin_s": 34.1, "que_hace": "el diferencial que queda en pie: lo entrenaron con los mejores ejemplos de escritura de ese rubro", "s_por_cambio": 1.4, "palabras_por_plano": 4.33, "efectos": 0},
+  {"nombre": "cta", "funcion": "CTA", "inicio_s": 34.1, "fin_s": 38.0, "que_hace": "pide seguir la cuenta para el que quiera estar al dia, en lugar de pedir un comentario", "s_por_cambio": 0.78, "palabras_por_plano": 3.4, "efectos": 0}
+ ],
+ "gramatica": {
+  "orden": "HOOK (ya esta hecho) -> PROMESA (nombre y que hace) -> DEMOSTRACION (uso) -> PUNTO (hace mas) -> REVELACION (como se armo) -> PAYOFF (el diferencial) -> CTA (seguir)",
+  "hitos": {"gancho_termina_s": 7.4, "promesa_termina_s": 14.0, "arranque_pct_del_video": 36.9, "cta_pct": 89.7},
+  "peso_por_funcion_pct": {"HOOK": 19.3, "PROMESA": 17.4, "DEMOSTRACION": 14.5, "PUNTO": 8.7, "REVELACION": 18.7, "PAYOFF": 11.1, "CTA": 10.3},
+  "gancho": "una oracion de 24 palabras (7,3 s) que ya contiene todo: que lo hizo, que hace, y que es gratis y abierto. Es el gancho mas largo de las siete referencias (19 % del video) y ya viene con 6 cambios de imagen: la energia la pone el montaje, no la promesa"
+ },
+ "densidad": {
+  "global": {"duracion_s": 37.9, "palabras": 120, "palabras_por_s": 3.17, "oraciones": 8, "cambios": 31, "cambios_por_min": 49.08, "s_por_cambio": 1.18, "palabras_por_plano": 3.75, "efectos": 0, "cambios_entre_oraciones_pct": 19.35, "cambios_en_enfasis_pct": 29.03},
+  "lectura": [
+   "el ritmo mas alto de imagen de los videos cortos: 49 cambios por minuto, 1,18 s por cambio, 3,75 palabras por plano",
+   "las tres secciones centrales van casi a la par (0,94 / 1,10 / 1,10 s por cambio) y el CTA es la mas rapida de todas (0,78 s): el video no baja nunca",
+   "solo 19,4 % de los cambios caen entre oraciones: las ocho oraciones se parten en 31 planos, casi cuatro cortes por oracion",
+   "cero efectos de sonido: el ritmo lo hacen el corte y la musica (la pista mas audible de las siete, 9,8 dB bajo la voz)",
+   "la seccion del nombre del producto es la mas fragmentada (2,43 palabras por plano): el promedio de un plano es una palabra y media"
+  ]
+ },
+ "dispositivos_de_retencion": [
+  {"t": 0.1, "tipo": "ya esta hecho y es gratis", "ejemplo": "\"I just built a free tool that deletes every trace of AI slop from any text\""},
+  {"t": 5.6, "tipo": "prueba de transparencia", "ejemplo": "\"it's open source on GitHub right now\""},
+  {"t": 7.4, "tipo": "concepto con nombre propio", "ejemplo": "\"It's called Slop Monster\""},
+  {"t": 14.0, "tipo": "llamado directo", "ejemplo": "\"Just paste in your landing page, your email, anything\""},
+  {"t": 19.5, "tipo": "anticipacion", "ejemplo": "\"And it doesn't just flag them, it actually rewrites them\""},
+  {"t": 22.8, "tipo": "loop abierto", "ejemplo": "\"this repo took the best parts of every anti-AI slop repo out there and add something that they all miss\""},
+  {"t": 29.9, "tipo": "diferencial con nombre", "ejemplo": "\"Marketing and sales copy trained on the best examples that are out there\""},
+  {"t": 34.1, "tipo": "CTA", "ejemplo": "\"hit subscribe for more content like this\""}
+ ],
+ "patron_de_retencion": "los dispositivos van cada 3-7 s y el video deja un loop abierto al 60 % ('algo que a todos les falta') que cierra 7 s despues. Es el unico de los siete que pide seguir en lugar de comentar: la retencion se apoya en que el objeto ya existe y es gratis"
+}

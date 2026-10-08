@@ -1,0 +1,149 @@
+{
+  "secciones": [
+    {
+      "nombre": "gancho",
+      "funcion": "HOOK",
+      "inicio_s": 0.0,
+      "fin_s": 2.0,
+      "duracion_s": 2.0,
+      "palabras": 11,
+      "palabras_por_s": 5.5,
+      "oraciones": 2,
+      "cambios": 3,
+      "cambios_por_min": 90.0,
+      "s_por_cambio": 0.5,
+      "palabras_por_plano": 2.75,
+      "cambios_por_oracion": 1.5,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "lo_construi",
+      "funcion": "PROMESA",
+      "inicio_s": 2.0,
+      "fin_s": 4.8,
+      "duracion_s": 2.8,
+      "palabras": 12,
+      "palabras_por_s": 4.29,
+      "oraciones": 0,
+      "cambios": 4,
+      "cambios_por_min": 85.71,
+      "s_por_cambio": 0.56,
+      "palabras_por_plano": 2.4,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "como_lo_hice",
+      "funcion": "DEMOSTRACION",
+      "inicio_s": 4.8,
+      "fin_s": 10.9,
+      "duracion_s": 6.1,
+      "palabras": 24,
+      "palabras_por_s": 3.93,
+      "oraciones": 2,
+      "cambios": 2,
+      "cambios_por_min": 19.67,
+      "s_por_cambio": 2.03,
+      "palabras_por_plano": 8.0,
+      "cambios_por_oracion": 1.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "pagos",
+      "funcion": "DEMOSTRACION",
+      "inicio_s": 10.9,
+      "fin_s": 16.8,
+      "duracion_s": 5.9,
+      "palabras": 26,
+      "palabras_por_s": 4.41,
+      "oraciones": 0,
+      "cambios": 6,
+      "cambios_por_min": 61.02,
+      "s_por_cambio": 0.84,
+      "palabras_por_plano": 3.71,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "extra_dominio",
+      "funcion": "EXTRA",
+      "inicio_s": 16.8,
+      "fin_s": 19.4,
+      "duracion_s": 2.6,
+      "palabras": 14,
+      "palabras_por_s": 5.38,
+      "oraciones": 1,
+      "cambios": 1,
+      "cambios_por_min": 23.08,
+      "s_por_cambio": 1.3,
+      "palabras_por_plano": 7.0,
+      "cambios_por_oracion": 1.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "cta",
+      "funcion": "CTA",
+      "inicio_s": 19.4,
+      "fin_s": 21.2,
+      "duracion_s": 1.8,
+      "palabras": 9,
+      "palabras_por_s": 5.0,
+      "oraciones": 1,
+      "cambios": 2,
+      "cambios_por_min": 66.67,
+      "s_por_cambio": 0.6,
+      "palabras_por_plano": 3.0,
+      "cambios_por_oracion": 2.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    }
+  ],
+  "global": {
+    "duracion_s": 21.2,
+    "palabras": 96,
+    "palabras_por_s": 4.53,
+    "oraciones": 6,
+    "cambios": 18,
+    "cambios_por_min": 50.94,
+    "s_por_cambio": 1.12,
+    "palabras_por_plano": 5.05,
+    "cambios_por_oracion": 3.0,
+    "efectos": 0,
+    "efectos_por_min": 0.0,
+    "cambios_entre_oraciones_pct": 22.22,
+    "cambios_en_enfasis_pct": 27.78
+  },
+  "criterios": {
+    "suaves_excluidos": [
+      "SIN_EDICION",
+      "MOV_3D",
+      "DESCARTE_VOZ"
+    ],
+    "efectos_incluidos": [
+      "GOLPE_GRAVE",
+      "DROP_BOOM",
+      "PING",
+      "CLICK",
+      "TICS_CONTADOR",
+      "WHOOSH",
+      "RISER",
+      "CIERRE"
+    ],
+    "fin_de_oracion": [
+      ".",
+      "?",
+      "!"
+    ],
+    "enfasis_percentil": 80,
+    "enfasis_ventana_s": [
+      -0.2,
+      0.4
+    ],
+    "palabra_en_limite": "una palabra que empieza en fin_s cuenta en la seccion siguiente (en la ultima, en la ultima)"
+  }
+}

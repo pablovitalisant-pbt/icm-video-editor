@@ -1,0 +1,52 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\bart-slodyczka-skMWcNE3Fko\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 18.526,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 5.8,
+      "sobre_base_db": 18.364,
+      "banda": "agudo",
+      "inicio_s": 5.8,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 3,
+        "t": 5.538867
+      },
+      "delta_evento_ms": -261,
+      "palabra_antes": "the",
+      "palabra_despues": "skill",
+      "delta_palabra_ms": -46
+    }
+  ],
+  "resumen": {
+    "n": 1,
+    "por_banda": {
+      "sub": 0,
+      "medio": 0,
+      "agudo": 1
+    },
+    "con_evento_cercano": 1,
+    "en_primeros_35s": 1,
+    "mediana_delta_evento_ms": -261
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

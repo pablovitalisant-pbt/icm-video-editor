@@ -1,0 +1,58 @@
+{
+ "referencia": "jay-e-robonuggets-4Lg1cQtOjJc",
+ "fecha": "2026-10-08",
+ "fuentes": {
+  "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
+  "voz": "audio/voz.json",
+  "sfx": "audio/sfx/sfx.json",
+  "hojas_sfx": [],
+  "espectrogramas": ["audio/_exploracion/resto_espectro_completo.png", "audio/_exploracion/resto_espectro_0-30s.png"],
+  "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
+ },
+ "voz": {
+  "medidas": {
+   "voz": {"integrado_lufs": -16.9, "rango_lra": 1.7, "pico_verdadero_dbtp": -1.7},
+   "resto": {"integrado_lufs": -33.5, "rango_lra": 7.5, "pico_verdadero_dbtp": -11.8},
+   "fondo": {"resto_en_pausas_dbfs": null, "resto_con_voz_dbfs": -35.0, "voz_dbfs": -19.9, "voz_sobre_fondo_db": null},
+   "habla": {"palabras": 109, "duracion_s": 32.1, "palabras_por_s": 3.4, "tiempo_hablando_pct": 72.6},
+   "pausas": {"n_mas_03": 4, "n_mas_06": 0, "mediana_entre_palabras_s": 0.1, "p90_entre_palabras_s": 0.2, "max_s": 0.4},
+   "tono": {"mediana_hz": 94.6, "rango_p10_p90_st": 7.7, "movimiento_st_por_s": 24.6}
+  },
+  "lectura": "voz la mas grave de las siete (94,6 Hz de mediana) y tambien la mas pareja (1,7 LU), a -16,9 LUFS. Habla a 3,4 palabras/s con cuatro pausas de mas de 0,3 s: el ritmo lo lleva la voz, tranquila y corrida, mientras el video cambia por transiciones suaves"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [{"desde_s": 3.5, "hasta_s": 32.0, "nivel_dbfs": -34.5, "bajo_la_voz_db": 15.4}],
+  "bajo_la_voz_db": 15.4,
+  "ducking_db": null,
+  "tempo_bpm": 120.0,
+  "medida": "un tramo de 3,5 a 32,0 s (cobertura 87,9 %) a -34,5 dBFS, 15,4 dB bajo la voz, con pulso claro a 120 pulsos por minuto",
+  "lectura": "hay musica de punta a punta menos los primeros 3,5 s (el gancho va con la voz sola); coincide con lo que declaro Pablo (A-030). El tempo redondo (120) y el pulso sostenido confirman que es una pista, no una cama. No se midio ducking: la voz no para lo suficiente dentro del tramo",
+  "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-08)"
+ },
+ "efectos": {
+  "candidatos": {
+   "n": 0,
+   "por_banda": {"sub": 0, "medio": 0, "agudo": 0},
+   "con_evento_cercano": 0,
+   "en_primeros_35s": 0,
+   "mediana_delta_evento_ms": null
+  },
+  "clasificados": {},
+  "disenados": 0,
+  "en_gancho_0_40s": 0,
+  "despues_de_40s": 0,
+  "sincronia": {"mediana_delta_evento_ms": null, "n_con_evento": 0, "lectura": "no hay ningun efecto que sincronizar"},
+  "bajo_umbral_vistos_en_espectrograma": [
+   "todo el video: la musica ocupa la banda de 40-500 Hz de forma continua (el fondo ancho y sostenido del espectro)",
+   "3,5 s: cuando entra la musica, sube de golpe el fondo grave: ese escalon es la entrada de la pista, no un efecto"
+  ],
+  "tipos": {}
+ },
+ "reglas_sincronia": [
+  "corte -> tarjeta nueva en la palabra que la nombra (A04)",
+  "sin efectos agregados: el video se sostiene con la voz, la musica y las transiciones con desenfoque"
+ ],
+ "mezcla": "voz adelante, musica 15,4 dB por debajo y sin ningun efecto agregado. El movimiento del audio es la musica a 120 pulsos por minuto, que empieza a los 3,5 s (el gancho suena con la voz sola)"
+}

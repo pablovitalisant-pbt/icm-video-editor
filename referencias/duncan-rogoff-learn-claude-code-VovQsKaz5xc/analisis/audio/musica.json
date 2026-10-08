@@ -1,0 +1,35 @@
+{
+  "resto": "referencias\\duncan-rogoff-learn-claude-code-VovQsKaz5xc\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "voz": "referencias\\duncan-rogoff-learn-claude-code-VovQsKaz5xc\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "duracion_s": 38.452,
+  "voz_ref_dbfs": -16.2,
+  "tramos": [
+    {
+      "desde_s": 1.0,
+      "tonal": 0.69,
+      "hasta_s": 22.0,
+      "pulso": 0.45,
+      "nivel_dbfs": -36.1,
+      "bajo_la_voz_db": 19.9
+    },
+    {
+      "desde_s": 23.5,
+      "tonal": 0.66,
+      "hasta_s": 37.0,
+      "pulso": 0.39,
+      "nivel_dbfs": -34.0,
+      "bajo_la_voz_db": 17.9
+    }
+  ],
+  "tempo_bpm": 176.5,
+  "cobertura": 0.897,
+  "hay_musica": true,
+  "bajo_la_voz": null,
+  "constantes": {
+    "nivel_bajo_voz_ref_db": 26,
+    "nivel_bajo_voz_ventana_db": 22,
+    "tonal_min": 0.45,
+    "pulso_min": 0.5,
+    "cobertura_min": 0.25
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "archivo": "reference.mp4",
+  "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\jack-roberts-AEcyhoHKuaI\\reference.mp4",
+  "tamano_bytes": 12796514,
+  "contenedor": {
+    "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duracion_s": 38.011066,
+    "bitrate_bps": 2693218,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "video",
+      "codec": "h264",
+      "duracion_s": 37.971267
+    },
+    {
+      "index": 1,
+      "tipo": "audio",
+      "codec": "aac",
+      "duracion_s": 38.011066
+    }
+  ],
+  "video": {
+    "index": 0,
+    "codec": "h264",
+    "perfil": "High",
+    "pix_fmt": "yuv420p",
+    "ancho_guardado": 1080,
+    "alto_guardado": 1920,
+    "rotacion": 0,
+    "ancho": 1080,
+    "alto": 1920,
+    "relacion_aspecto": "9:16",
+    "fps_nominal": "30000/1001",
+    "fps_promedio": "30000/1001",
+    "fps": 29.97003,
+    "cfr": true,
+    "n_frames": 1138,
+    "duracion_s": 37.971267,
+    "bitrate_bps": 2559935
+  },
+  "audio": {
+    "index": 1,
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 128010,
+    "duracion_s": 38.011066,
+    "loudness": {
+      "integrado_lufs": -11.7,
+      "rango_lra": 1.7,
+      "pico_verdadero_dbtp": 0.4
+    }
+  },
+  "tiempo": {
+    "base": "cfr",
+    "fps": 29.97003,
+    "regla": "cuadro = floor(t * fps)",
+    "archivo_frames": null
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "referencia": "duncan-rogoff-learn-claude-code-VovQsKaz5xc",
+ "fecha": "2026-10-08",
+ "fuentes": {
+  "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
+  "voz": "audio/voz.json",
+  "sfx": "audio/sfx/sfx.json",
+  "hojas_sfx": ["audio/sfx/hojas/sfx_01.png"],
+  "espectrogramas": ["audio/_exploracion/resto_espectro_completo.png", "audio/_exploracion/resto_espectro_0-30s.png"],
+  "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
+ },
+ "voz": {
+  "medidas": {
+   "voz": {"integrado_lufs": -14.4, "rango_lra": 2.5, "pico_verdadero_dbtp": -2.6},
+   "resto": {"integrado_lufs": -30.9, "rango_lra": 8.4, "pico_verdadero_dbtp": -6.5},
+   "fondo": {"resto_en_pausas_dbfs": null, "resto_con_voz_dbfs": -32.6, "voz_dbfs": -17.2, "voz_sobre_fondo_db": null},
+   "habla": {"palabras": 127, "duracion_s": 38.3, "palabras_por_s": 3.31, "tiempo_hablando_pct": 74.6},
+   "pausas": {"n_mas_03": 3, "n_mas_06": 0, "mediana_entre_palabras_s": 0.0, "p90_entre_palabras_s": 0.2, "max_s": 0.4},
+   "tono": {"mediana_hz": 118.2, "rango_p10_p90_st": 12.5, "movimiento_st_por_s": 26.1}
+  },
+  "lectura": "voz muy pareja (-14,4 LUFS, 2,5 LU) y la mas expresiva de las siete junto con jack (12,5 semitonos de rango, 26,1 st/s). Habla a 3,31 palabras/s con tres pausas de mas de 0,3 s: el ritmo lo lleva la musica, no la voz"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [
+   {"desde_s": 1.0, "hasta_s": 22.0, "nivel_dbfs": -36.1, "bajo_la_voz_db": 19.9},
+   {"desde_s": 23.5, "hasta_s": 37.0, "nivel_dbfs": -34.0, "bajo_la_voz_db": 17.9}
+  ],
+  "bajo_la_voz_db": 19.9,
+  "ducking_db": null,
+  "tempo_bpm": 176.5,
+  "medida": "dos tramos que cubren el 89,7 % del video (1,0-22,0 s a -36,1 dBFS y 23,5-37,0 s a -34,0 dBFS), 19,9 y 17,9 dB bajo la voz, con pulso marcado a 176,5 pulsos por minuto",
+  "lectura": "hay musica casi de punta a punta; coincide con lo que declaro Pablo (A-030). Es la pista mas rapida de las cuatro (176,5 pulsos por minuto, casi el doble que jack): el corte cada 2 s cae dentro de un pulso que va a 2,9 por segundo. No se midio ducking: la voz no para lo suficiente dentro de los tramos",
+  "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-08)"
+ },
+ "efectos": {
+  "candidatos": {
+   "n": 7,
+   "por_banda": {"sub": 0, "medio": 6, "agudo": 1},
+   "con_evento_cercano": 7,
+   "en_primeros_35s": 7,
+   "mediana_delta_evento_ms": 283
+  },
+  "clasificados": {"MUSICA": 1, "DESCARTE_VOZ": 6},
+  "disenados": 0,
+  "en_gancho_0_40s": 0,
+  "despues_de_40s": 0,
+  "sincronia": {"mediana_delta_evento_ms": null, "n_con_evento": 0, "lectura": "no hay efectos que sincronizar: los siete candidatos caen en el ataque de una palabra y son residuo de la voz"},
+  "bajo_umbral_vistos_en_espectrograma": [
+   "todo el video: pulsos anchos y regulares en la banda de 40-100 Hz y armonicos sostenidos hasta ~4 kHz = la musica a 176,5 pulsos por minuto",
+   "0,05 s: el primer pulso de la pista, lo unico que paso el umbral de sfx.py",
+   "10,8 / 13,75 / 17,3 / 22,15 / 23,15 / 27,85 s: rayas anchas de 150-3000 Hz pegadas al ataque de una palabra: residuo de la voz, no efectos"
+  ],
+  "tipos": {
+   "MUSICA": "el pulso de arranque de la pista en 0,05 s (agudo, +21,5 dB sobre la base): es la musica, no un efecto",
+   "DESCARTE_VOZ": "seis rayas de 0,15-0,25 s en la banda de la voz, cada una dentro de los 120 ms del ataque de una palabra: lo que dejo Demucs, no un sonido agregado"
+  }
+ },
+ "reglas_sincronia": [
+  "corte -> lienzo nuevo en la palabra que lo nombra (A04): 16 de 18 cortes dentro de los 200 ms",
+  "sin efectos agregados: la musica y el corte hacen el ritmo",
+  "la musica no tiene ducking medible (la voz casi no para)"
+ ],
+ "mezcla": "voz adelante, musica 18-20 dB por debajo y sin ningun efecto agregado. El ritmo del video es la pista a 176,5 pulsos por minuto; la voz va encima sin pausas"
+}

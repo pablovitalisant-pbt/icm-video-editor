@@ -1,0 +1,32 @@
+{
+ "referencia": "jack-roberts-wSZOGKzo3qE",
+ "fuente": "narrativa/secciones.json, narrativa/densidad.json, reference-transcript.json (A06, 2026-10-03)",
+ "regla": "No se copia el contenido del referente. El orden y las proporciones de aqui son un ejemplo que B05 puede consultar, no seguir (A-015).",
+ "estructura": [
+  {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.0, "fin_s": 4.03, "que_hace": "promete un resultado concreto, con poco esfuerzo y gratis, en una sola oracion", "s_por_cambio": 0.58, "palabras_por_plano": 1.57, "efectos": 0},
+  {"nombre": "que_es", "funcion": "CONTEXTO", "inicio_s": 4.03, "fin_s": 7.43, "que_hace": "le pone nombre a la cosa y dice que trae", "s_por_cambio": 1.13, "palabras_por_plano": 3.67, "efectos": 0},
+  {"nombre": "como_se_usa", "funcion": "PASOS", "inicio_s": 7.43, "fin_s": 13.89, "que_hace": "dos acciones y el resultado, en dos oraciones", "s_por_cambio": 0.72, "palabras_por_plano": 2.22, "efectos": 0},
+  {"nombre": "segundo_punto", "funcion": "PUNTO", "inicio_s": 13.89, "fin_s": 21.12, "que_hace": "'y no es solo eso': agrega una segunda capacidad y como se usa", "s_por_cambio": 1.03, "palabras_por_plano": 3.57, "efectos": 0},
+  {"nombre": "remate", "funcion": "PAYOFF", "inicio_s": 21.12, "fin_s": 25.60, "que_hace": "contraste final: en vez de pagar lo caro, hazlo con esto", "s_por_cambio": 1.12, "palabras_por_plano": 4.25, "efectos": 0},
+  {"nombre": "cierre", "funcion": "CTA", "inicio_s": 25.60, "fin_s": 29.56, "que_hace": "pide suscribirse con una razon de identidad", "s_por_cambio": 0.79, "palabras_por_plano": 3.6, "efectos": 0}
+ ],
+ "gramatica": {
+  "orden": ["HOOK", "CONTEXTO", "PASOS", "PUNTO", "PAYOFF", "CTA"],
+  "hitos": {"fin_del_gancho": {"s": 4.03, "pct": 14}, "remate": {"s": 21.12, "pct": 71}, "cta": {"s": 25.6, "pct": 87}},
+  "peso_pct": {"HOOK": 14, "CONTEXTO": 11, "PASOS": 22, "PUNTO": 24, "PAYOFF": 15, "CTA": 13},
+  "gancho": "una sola oracion de 11 palabras dicha en 3,9 s (la mas lenta del video: 2,7 palabras/s), con 5 cambios de imagen: cada sustantivo de la promesa tiene su imagen"
+ },
+ "densidad": {
+  "global": {"palabras_por_s": 3.45, "cambios": 29, "cambios_por_min": 58.9, "s_por_cambio": 0.99, "palabras_por_plano": 3.4, "cambios_por_oracion": 3.2, "cambios_entre_oraciones_pct": 27.6, "cambios_en_enfasis_pct": 24.1, "efectos": 0},
+  "lectura": "un cambio de imagen por segundo de principio a fin, 3 por oracion; el 72 % cae dentro de una oracion (sigue lo que se nombra, no la puntuacion). El gancho es el doble de denso (0,58 s) y se dice mas lento; el remate y el CTA se dicen mas rapido (3,8-4,5 palabras/s)."
+ },
+ "dispositivos_de_retencion": [
+  {"t_s": 0.09, "tipo": "promesa de resultado", "frase": "You can now make ... completely free."},
+  {"t_s": 4.03, "tipo": "concepto con nombre propio", "frase": "It's called ..."},
+  {"t_s": 7.43, "tipo": "pasos minimos ('just')", "frase": "Just pick ... and drop ..."},
+  {"t_s": 13.89, "tipo": "anticipacion ('y no es solo eso')", "frase": "And it's not just ... either."},
+  {"t_s": 21.12, "tipo": "contraste con la alternativa cara", "frase": "So instead of paying ..., just get it done ..."},
+  {"t_s": 25.6, "tipo": "llamado directo", "frase": "If you want to ..., hit subscribe ..."}
+ ],
+ "patron_de_retencion": "un dispositivo cada 3-7 s: cada oracion abre con uno. Nunca hay dos oraciones seguidas que solo describan."
+}

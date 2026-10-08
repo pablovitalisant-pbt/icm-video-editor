@@ -1,0 +1,43 @@
+{
+ "referencia": "bart-slodyczka-skMWcNE3Fko",
+ "fecha": "2026-10-08",
+ "fuentes": {"secciones": "narrativa/secciones.json", "densidad": "narrativa/densidad.json (narrativa.py)"},
+ "uso": "A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir",
+ "regla": "no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)",
+ "estructura": [
+  {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.1, "fin_s": 3.0, "que_hace": "una sola oracion que promete lo imposible y gratis: el resultado que da una herramienta cara, sin costo", "s_por_cambio": 1.45, "palabras_por_plano": 6.5, "efectos": 0},
+  {"nombre": "anuncio_skill", "funcion": "PROMESA", "inicio_s": 3.0, "fin_s": 5.6, "que_hace": "nombra el requisito unico que hace falta y le pone nombre propio: agarra el gancho y lo vuelve accionable", "s_por_cambio": 0.87, "palabras_por_plano": 4.0, "efectos": 0},
+  {"nombre": "como_funciona", "funcion": "DEMOSTRACION", "inicio_s": 5.6, "fin_s": 11.2, "que_hace": "los tres pasos de entrada y el resultado que devuelve: se muestra el proceso con la materia prima del espectador", "s_por_cambio": 1.4, "palabras_por_plano": 7.5, "efectos": 0},
+  {"nombre": "dos_capas", "funcion": "PUNTO", "inicio_s": 11.2, "fin_s": 14.3, "que_hace": "nombra el concepto que explica por que funciona: el resultado separado del fondo", "s_por_cambio": 1.03, "palabras_por_plano": 4.67, "efectos": 0},
+  {"nombre": "antes_y_despues", "funcion": "DEMOSTRACION", "inicio_s": 14.3, "fin_s": 22.5, "que_hace": "lista lo que se puede hacer en el medio de esas dos capas y lo compara contra el punto de partida", "s_por_cambio": 1.64, "palabras_por_plano": 7.0, "efectos": 0},
+  {"nombre": "alcance", "funcion": "MATIZ", "inicio_s": 22.5, "fin_s": 26.6, "que_hace": "responde el reparo de siempre ('esto debe servir solo para lo tuyo'): da dos casos opuestos y deja la puerta abierta", "s_por_cambio": 0.82, "palabras_por_plano": 4.2, "efectos": 0},
+  {"nombre": "remate", "funcion": "PAYOFF", "inicio_s": 26.6, "fin_s": 28.4, "que_hace": "cierra el alcance con una sola frase, sin limite: si se te ocurre, se puede", "s_por_cambio": 0.9, "palabras_por_plano": 5.0, "efectos": 0},
+  {"nombre": "cta", "funcion": "CTA", "inicio_s": 28.4, "fin_s": 32.1, "que_hace": "pide una palabra en los comentarios a cambio de un recurso ('la guia completa')", "s_por_cambio": 3.7, "palabras_por_plano": 22.0, "efectos": 0}
+ ],
+ "gramatica": {
+  "orden": "HOOK -> PROMESA (con nombre propio) -> DEMOSTRACION (como funciona) -> PUNTO (concepto) -> DEMOSTRACION (antes y despues) -> MATIZ (alcance) -> PAYOFF -> CTA",
+  "hitos": {"gancho_termina_s": 3.0, "promesa_termina_s": 5.6, "arranque_pct_del_video": 17.5, "cta_pct": 88.8},
+  "peso_por_funcion_pct": {"HOOK": 9.1, "PROMESA": 8.1, "DEMOSTRACION": 43.1, "PUNTO": 9.7, "MATIZ": 12.8, "PAYOFF": 5.6, "CTA": 11.6},
+  "gancho": "una sola oracion de 13 palabras (2,9 s) con la palabra 'gratis' al final: no hay pregunta ni historia, va directo al resultado imposible. El arranque entero (gancho + nombre de la skill) dura 5,6 s = 17,5 % del video, y ahi no hay ningun efecto de sonido"
+ },
+ "densidad": {
+  "global": {"duracion_s": 32.0, "palabras": 157, "palabras_por_s": 4.91, "oraciones": 8, "cambios": 17, "cambios_por_min": 31.88, "s_por_cambio": 1.78, "palabras_por_plano": 8.72, "efectos": 0, "cambios_entre_oraciones_pct": 41.18, "cambios_en_enfasis_pct": 17.65},
+  "lectura": [
+   "es el video mas denso en palabras (4,91 por segundo, casi una palabra por cuadro y medio) y el menos denso en efectos: cero en 32 s",
+   "el ritmo de imagen es parejo, sin arranque mas rapido: entre 0,82 y 1,64 s por cambio en todas las secciones menos el CTA (3,7 s, donde ya no hay nada que mostrar)",
+   "la seccion de alcance es la mas cortada (0,82 s por cambio) y la de antes y despues la mas quieta (1,64 s): el corte se acelera cuando la idea es 'esto sirve para todo'",
+   "41 % de los cambios caen dentro de una oracion; solo 18 % en una palabra enfatizada, el mas bajo de las siete referencias: aca el corte sigue el catalogo de ejemplos, no el enfasis",
+   "la seccion mas densa en palabras por plano es el CTA (22 palabras en un solo plano)"
+  ]
+ },
+ "dispositivos_de_retencion": [
+  {"t": 0.1, "tipo": "promesa de resultado imposible", "ejemplo": "\"Claude can now edit your videos like After Effects, but completely for free\""},
+  {"t": 3.0, "tipo": "concepto con nombre propio", "ejemplo": "\"this free skill called Object Separation\""},
+  {"t": 5.6, "tipo": "anticipacion", "ejemplo": "\"Claude will find you in every frame and cut you out of the background\""},
+  {"t": 14.3, "tipo": "antes y despues", "ejemplo": "\"go from raw footage like this to highly engaging edits like this\""},
+  {"t": 22.5, "tipo": "universalidad", "ejemplo": "\"works on pretty much any video\""},
+  {"t": 26.6, "tipo": "remate en tres golpes", "ejemplo": "\"As long as you can imagine that you can do it\""},
+  {"t": 28.4, "tipo": "CTA con palabra clave", "ejemplo": "\"comment layers and I'll send you a link\""}
+ ],
+ "patron_de_retencion": "un dispositivo cada 3-4 s dentro de un video de 32 s: promesa, nombre propio, anticipacion, antes y despues, universalidad, remate y CTA. No hay loop abierto ni historia: la retencion la hace el ida y vuelta entre lo que se puede hacer y lo que se mostraba en pantalla"
+}

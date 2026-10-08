@@ -1,0 +1,130 @@
+{
+ "referencia": "jack-roberts-AEcyhoHKuaI",
+ "fecha": "2026-10-08",
+ "formato_origen": "reel 9:16, 1080x1920, 29,97 fps, 38,0 s",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": ["eventos/hojas/eventos_01.png"],
+  "suaves": "eventos/suaves.json",
+  "hojas_suaves": ["eventos/hojas/suaves_01.png"],
+  "secuencias": ["secuencias/s1_tarjeta_cambia.png"],
+  "vista_general": "_exploracion/vista_cada2s.png"
+ },
+ "metricas": {
+  "eventos_umbral_4": {"total": 24, "cortes": 20, "animaciones": 4, "por_minuto": 37.9, "mediana_entre_eventos_s": 1.1},
+  "gancho": "24 eventos en 38 s: es el ritmo mas alto de las siete referencias, uno cada 1,1 s de punta a punta, sin valle",
+  "tramos_quietos": {"n": 0, "s": 0, "que": "ninguno"},
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py: 8 candidatos (2 picos, 6 graduales), todos mirados y clasificados",
+   "conteo": {"GRAFICO_SE_ARMA": 6, "FRASE_CRECE": 2},
+   "lectura": "lo que se suma bajo el umbral son piezas de los graficos: la mascota con sus globos, el recuadro de la lupa, las teclas, el collage de productos"
+  },
+  "sincronia_palabra": {"mediana_ms": 75, "dentro_200ms": "21/24", "regla": "cada tarjeta entra en la palabra que la nombra; el corte va pegado al sustantivo"}
+ },
+ "estados": {
+  "TH": "camara frontal, plano medio corto, la persona con auriculares y un microfono, fondo con luces de colores y estanterias",
+  "TARJETA_PERSONA": "lienzo de color plano a pantalla completa con la persona recortada al pie y el texto o el dibujo arriba",
+  "CAPTURA": "captura de un sitio o de una aplicacion a pantalla completa, en una tarjeta blanca",
+  "BROLL": "otra filmacion (manos con un producto) a pantalla completa",
+  "COLLAGE": "muro de miniaturas y capturas sobre fondo oscuro"
+ },
+ "camara": {
+  "planos": "una sola camara fija; el recorte de la persona cambia de tamano (grande cuando habla solo, chico sobre el lienzo de color)",
+  "jump_cuts": "varios cortes entre el plano completo y el recorte sobre el lienzo (los saltos de tamano de la persona son el equivalente al jump cut)",
+  "reencuadre": "no hay cambios de angulo"
+ },
+ "elementos": {
+  "caption": {
+   "donde": "al pie, centrada, sobre la persona",
+   "forma": "un par de palabras por linea; la palabra fuerte en un tono mas saturado de la tarjeta (violeta, celeste, verde)",
+   "cuando": "de punta a punta",
+   "entrada": "crece palabra por palabra en su segundo",
+   "salida": "la linea se reemplaza entera"
+  },
+  "mascota": {
+   "forma": "un dibujo chato de un monstruo (o un libro, un robot) con ojos y boca, siempre sobre el lienzo de color",
+   "entrada": "aparece con la tarjeta; a veces le brotan globos de pensamiento con palabras",
+   "uso": "es el personaje que explica la idea del bloque"
+  },
+  "globos_de_pensamiento": {
+   "forma": "etiquetas oscuras con esquina redondeada alrededor de la mascota, con una palabra en blanco cada una (unlock, synergy, empower, AI slop, GPT wrapper)",
+   "entrada": "aparecen de a una, en el momento en que se dicen"
+  },
+  "tarjeta_de_sitio": {
+   "forma": "una captura de sitio web en tarjeta blanca con su captura, el nombre y un boton de color",
+   "entrada": "corte seco; la captura se desliza"
+  },
+  "recuadro_de_lupa": {
+   "forma": "un circulo con borde azul que resalta un par de renglones de un texto",
+   "entrada": "se mueve de un renglon al otro"
+  },
+  "etiqueta_pegatina": {
+   "forma": "una pegatina amarilla con texto negro en negrita y rotacion leve (FREE), o un sello rojo inclinado (AI SLOP)",
+   "entrada": "aparece de golpe, girada"
+  },
+  "collage_final": {
+   "forma": "un muro de miniaturas de videos y capturas con el logo de OpenAI y el libro 'Claude Code'",
+   "ejemplos": ["34,5-38 s"]
+  }
+ },
+ "animaciones": {
+  "inicio_video": "arranca sobre el lienzo oscuro con la mascota y sus globos",
+  "pegatina": "las pegatinas y los sellos entran de golpe con una rotacion chica",
+  "globos_escalonados": "una etiqueta por vez, sincronizada con la palabra",
+  "etiquetas_llenan": "en el collage final las miniaturas se van sumando",
+  "transicion_collage": "corte seco al muro oscuro y ahi las piezas entran de a una",
+  "entre_bloques": "corte seco; no hay barridos ni desenfoques"
+ },
+ "colores_observados": {
+  "nota": "aproximados (cuadros de 200 px). Importa el rol.",
+  "lienzos": "rosa #F5C3D8, menta #CFE8D8, lavanda #D6D3EF, amarillo #F2E0B0, durazno #F5D8C0, crema #F0EDE4 (uno por bloque)",
+  "acento_principal": "el tono saturado del mismo color del lienzo (violeta, celeste, verde) en la palabra fuerte del pie",
+  "texto": "#1E1E1E casi negro",
+  "etiqueta": "#2B2B2B oscura con texto blanco",
+  "verde_marca": "#7CD44F de la mascota",
+  "confeti": "puntos de color repartidos por el lienzo"
+ },
+ "composicion_reel": {
+  "persona": "recortada al pie, centrada, 30-45 % del alto",
+  "graficos": "arriba, centrados, con mucho aire y confeti de fondo",
+  "caption": "al pie sobre la persona",
+  "regla": "un color de lienzo distinto por bloque; el texto y la mascota viven arriba"
+ },
+ "no_observado": ["cambios de camara", "subtitulos palabra por palabra en el centro", "destellos o barridos", "texto sobre la cara"],
+ "eventos": [
+  {"n": 1, "t": 1.568, "de": "TH", "a": "TARJETA_PERSONA", "que": "corte del plano de la persona al lienzo con la mascota y los globos", "palabra": "deletes", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 2, "t": 3.504, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta rosa 'Slop Monster deletes AI slop'", "palabra": "AI", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 3, "t": 4.271, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la mascota morada con el cartel 'AI SLOP'", "palabra": "from", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 4, "t": 5.439, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta lavanda con la ventana", "palabra": "and", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 5, "t": 7.341, "de": "TARJETA_PERSONA", "a": "CAPTURA", "que": "corte a la grabacion de pantalla (flujo de n8n)", "palabra": "It's", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 6, "t": 9.109, "de": "CAPTURA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta blanca del sitio Tidy", "palabra": "and", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 7, "t": 10.944, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta con el texto y el recuadro de la lupa", "palabra": "people", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 8, "t": 12.679, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta menta con el panel", "palabra": "as", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 9, "t": 13.914, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta del sello 'AI SLOP'", "palabra": "Just", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 10, "t": 17.351, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta blanca 'Slop Monster' con el texto", "palabra": "And", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 11, "t": 18.919, "de": "TARJETA_PERSONA", "a": "CAPTURA", "que": "corte a la pantalla oscura del flujo dentro de la ventana", "palabra": "for", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 12, "t": 19.486, "de": "CAPTURA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta menta 'giveaways for you'", "palabra": "And", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 13, "t": 20.888, "de": "TARJETA_PERSONA", "a": "BROLL", "que": "corte al b-roll de la persona con las manos", "palabra": "it", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 14, "t": 22.723, "de": "BROLL", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta menta con la mascota ('It actually')", "palabra": "And", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 15, "t": 23.056, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la persona sobre el lienzo gris ('And this repo')", "palabra": "repo", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 16, "t": 23.891, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta amarilla con 'Slop Monster best parts of every'", "palabra": "best", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 17, "t": 25.659, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta lavanda con la mascota y los globos", "palabra": "anti-AI", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 18, "t": 27.661, "de": "TARJETA_PERSONA", "a": "CAPTURA", "que": "corte a la tarjeta oscura 'and add' con el logotipo", "palabra": "and", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 19, "t": 29.730, "de": "CAPTURA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta blanca con los tildes verdes (Vocabulary, Punctuation...)", "palabra": "Marketing", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 20, "t": 31.431, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta durazno con la pildora 'Stop guessing, copy trained'", "palabra": "trained", "delta_palabra_ms": 0, "transicion": ""},
+  {"n": 21, "t": 33.901, "de": "TARJETA_PERSONA", "a": "TARJETA_PERSONA", "que": "corte a la tarjeta menta con las carpetas Krug / out there", "palabra": "If", "delta_palabra_ms": 0, "transicion": ""},
+  {"n": 22, "t": 35.502, "de": "TARJETA_PERSONA", "a": "COLLAGE", "que": "corte al muro oscuro de miniaturas ('the cutting edge of AI')", "palabra": "hit", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 23, "t": 35.836, "de": "COLLAGE", "a": "COLLAGE", "que": "se suma la pieza 'subscribe'", "palabra": "subscribe", "delta_palabra_ms": 0, "transicion": ""},
+  {"n": 24, "t": 37.137, "de": "COLLAGE", "a": "COLLAGE", "que": "se suma el logo de OpenAI y el cierre 'like this'", "palabra": "like", "delta_palabra_ms": 0, "transicion": ""}
+ ],
+ "suaves": [
+  {"n": 1, "t": 0.000, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "aparece la mascota con sus globos de palabras"},
+  {"n": 2, "t": 0.500, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "se suman palabras a los globos"},
+  {"n": 3, "t": 8.075, "tipo": "pico", "clase": "GRAFICO_SE_ARMA", "que": "cambia la captura de la tarjeta del sitio Tidy"},
+  {"n": 4, "t": 9.710, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "el recuadro de la lupa se mueve sobre los renglones"},
+  {"n": 5, "t": 14.481, "tipo": "pico", "clase": "GRAFICO_SE_ARMA", "que": "la tarjeta suma las teclas y despues el panel de color"},
+  {"n": 6, "t": 26.260, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "aparece la mascota con los globos en el lienzo lavanda"},
+  {"n": 7, "t": 26.760, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "se suman palabras a los globos ('slop', 'repo algo')"},
+  {"n": 8, "t": 34.501, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "se llena el muro de miniaturas del collage final"}
+ ]
+}

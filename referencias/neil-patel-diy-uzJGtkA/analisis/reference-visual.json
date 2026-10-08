@@ -1,0 +1,129 @@
+{
+ "referencia": "neil-patel-diy-uzJGtkA",
+ "fecha": "2026-10-08",
+ "formato_origen": "reel 9:16, 1080x1920, 30 fps, 81,1 s",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": ["eventos/hojas/eventos_01.png"],
+  "suaves": "eventos/suaves.json",
+  "hojas_suaves": ["eventos/hojas/suaves_01.png"],
+  "secuencias": ["secuencias/s1_tarjeta_entra.png", "secuencias/s2_objeto_aparece.png"],
+  "vista_general": "_exploracion/vista_cada2s.png"
+ },
+ "metricas": {
+  "eventos_umbral_4": {"total": 22, "cortes": 21, "animaciones": 1, "por_minuto": 16.27, "mediana_entre_eventos_s": 2.4},
+  "gancho": "los primeros 15 s tienen 5 eventos (uno cada 3 s) y el medio del video se acelera: entre 40 y 55 s hay 8 (uno cada 1,8 s)",
+  "tramos_quietos": {"n": 3, "s": 2.4, "que": "tres pausas de menos de 1 s sobre una tarjeta ya puesta (12,1-12,9 s, 18,4-19,1 s, 25,4-26,3 s)"},
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py: 6 candidatos (4 picos, 2 graduales), todos mirados y clasificados",
+   "conteo": {"GRAFICO_SE_ARMA": 4, "FRASE_CRECE": 2},
+   "lectura": "el video suma piezas a la tarjeta de arriba en el momento en que se nombran (el grafico de barras, la pantalla del telefono, la placa de HighLevel, la tarjeta de texto) y ademas el pie crece palabra por palabra"
+  },
+  "sincronia_palabra": {"mediana_ms": 85, "dentro_200ms": "19/22", "regla": "cada tarjeta entra ~0,1 s antes o despues de la palabra que la nombra"}
+ },
+ "estados": {
+  "PERSONA": "camara frontal, plano medio, la persona sentada a una mesa de madera con un ventanal detras; ocupa el tercio inferior",
+  "PERSONA_TARJETA": "la misma camara con una tarjeta blanca ocupando los dos tercios de arriba",
+  "PERSONA_TARJETA_OBJETO": "la camara con un objeto 3d sobre la mesa (un parlante) y la tarjeta arriba",
+  "TARJETA_NEGRA": "tarjeta a pantalla completa casi negra con un titulo en naranja y el dibujo de tres productos",
+  "BROLL": "otra filmacion a pantalla completa (manos en blanco y negro)",
+  "GRAFICO_FLOTANTE": "un diagrama de telefono y sobre con flechas, flotando sobre la escena"
+ },
+ "camara": {
+  "planos": "una sola camara fija; la persona siempre en el mismo lugar, la mitad inferior del cuadro",
+  "jump_cuts": "ninguno: no hay cortes dentro de la persona",
+  "reencuadre": "no hay: la camara no se mueve; lo que cambia es la tarjeta de arriba"
+ },
+ "elementos": {
+  "caption": {
+   "donde": "al pie, en una banda semitransparente sobre la mesa",
+   "forma": "2 a 5 palabras en blanco (a veces una en negrita), una sola linea",
+   "cuando": "de punta a punta",
+   "entrada": "crece palabra por palabra en su segundo",
+   "salida": "la linea se reemplaza al cambiar la frase"
+  },
+  "tarjeta_de_arriba": {
+   "donde": "los dos tercios superiores",
+   "forma": "tarjeta blanca hueso con borde muy suave; adentro una captura (telefono, sitio), un par de paneles comparados con 'VS' en el medio, o un grafico",
+   "cuando": "casi todo el video",
+   "entrada": "corte seco de la tarjeta; el contenido de adentro se enfoca y sube al entrar",
+   "duracion": "2 a 4 s por tarjeta"
+  },
+  "tarjeta_negra_de_ronda": {
+   "forma": "tarjeta casi negra a pantalla completa, titulo en naranja ('Round 01 Open Rate'), tres productos dibujados abajo y un resplandor naranja",
+   "uso": "separa las rondas del video",
+   "ejemplos": ["11,6 s Round 01", "17,9 s Round 02", "24,9 s Round 03"]
+  },
+  "comparacion_vs": {
+   "forma": "dos paneles iguales (email y SMS) con un 'VS' grande en el medio y los porcentajes de cada uno abajo",
+   "entrada": "los porcentajes aparecen uno por vez"
+  },
+  "numero_grande": {
+   "forma": "una cifra enorme en naranja sobre la tarjeta (2,731)",
+   "entrada": "aparece con el corte de la tarjeta"
+  },
+  "objeto_3d": {
+   "forma": "un parlante sobre la mesa, en 3d, con sombra; la persona sigue detras",
+   "ejemplos": ["40,6-42,0 s", "42,9-44,8 s"]
+  },
+  "rotulo_de_enlace": {
+   "forma": "una banda naranja con texto blanco ('Follow for what's actually working'), abajo a la izquierda",
+   "ejemplo": "71,4 s y el cierre"
+  }
+ },
+ "animaciones": {
+  "inicio_video": "empieza con la tarjeta 'Your Inbox VS Your Lockscreen' ya puesta",
+  "contenido_enfoca": "el contenido de la tarjeta entra subiendo unos pixeles mientras se enfoca (~0,2 s)",
+  "palabra_por_palabra": "el caption crece de a una palabra; la tarjeta de arriba lo acompana",
+  "entre_bloques": "corte seco; ninguna transicion con movimiento",
+  "resplandor": "las tarjetas negras de ronda tienen un resplandor naranja que late",
+  "fin": "termina con la banda naranja de llamado a la accion"
+ },
+ "colores_observados": {
+  "nota": "aproximados (cuadros de 200 px). Importa el rol.",
+  "lienzo": "#F2EDE6 hueso y #FFFFFF blanco de las tarjetas",
+  "acento_principal": "#E8590C naranja (titulos de ronda, cifras, banda final)",
+  "fondo_negro": "#1A1208 de las tarjetas de ronda",
+  "texto": "#1E1E1E sobre tarjeta; blanco sobre negro",
+  "secundario": "azul y celeste de los paneles email/SMS; verde #4CAF50 de los diagramas"
+ },
+ "composicion_reel": {
+  "persona": "mitad inferior, centrada, plano medio",
+  "tarjeta": "dos tercios de arriba, de borde a borde",
+  "caption": "al pie sobre la banda",
+  "regla": "la persona nunca se tapa: todo lo que se muestra va arriba"
+ },
+ "no_observado": ["cambios de camara", "subtitulos palabra por palabra en el centro", "destellos o barridos entre bloques", "texto sobre la cara"],
+ "eventos": [
+  {"n": 1, "t": 0.033, "de": "TH", "a": "PERSONA_TARJETA", "que": "se arma el cuadro con la tarjeta 'Your Inbox VS Your Lockscreen'", "palabra": "The", "delta_palabra_ms": 0, "transicion": ""},
+  {"n": 2, "t": 4.300, "de": "PERSONA_TARJETA", "a": "PERSONA_TARJETA", "que": "cambia la captura de la tarjeta (aplicacion de correo)", "palabra": "We", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 3, "t": 9.167, "de": "PERSONA_TARJETA", "a": "PERSONA_TARJETA", "que": "cambia a un formulario en blanco (Info / Name / Company website / Role)", "palabra": "And", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 4, "t": 11.633, "de": "PERSONA_TARJETA", "a": "TARJETA_NEGRA", "que": "corte a 'Round 01 Open Rate'", "palabra": "Round", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 5, "t": 12.900, "de": "TARJETA_NEGRA", "a": "PERSONA_TARJETA", "que": "vuelta a la tarjeta de comparacion", "palabra": "Email", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 6, "t": 17.900, "de": "PERSONA_TARJETA", "a": "TARJETA_NEGRA", "que": "corte a 'Round 02 Click Through Rate'", "palabra": "Round", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 7, "t": 19.167, "de": "TARJETA_NEGRA", "a": "PERSONA_TARJETA", "que": "vuelta a la tarjeta de comparacion", "palabra": "With", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 8, "t": 24.867, "de": "PERSONA_TARJETA", "a": "TARJETA_NEGRA", "que": "corte a 'Round 03 Conversion Rate'", "palabra": "Round", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 9, "t": 26.367, "de": "TARJETA_NEGRA", "a": "PERSONA_TARJETA", "que": "vuelta a la tarjeta de comparacion", "palabra": "The", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 10, "t": 33.433, "de": "PERSONA_TARJETA", "a": "PERSONA_TARJETA", "que": "cambia a la tarjeta del grafico de barras 'Email Vs. SMS Marketing'", "palabra": "won", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 11, "t": 40.600, "de": "PERSONA_TARJETA", "a": "PERSONA_TARJETA_OBJETO", "que": "el grafico se achica y aparece el parlante 3d sobre la mesa", "palabra": "Most", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 12, "t": 42.033, "de": "PERSONA_TARJETA_OBJETO", "a": "PERSONA", "que": "sale el objeto y la tarjeta: solo la persona", "palabra": "as", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 13, "t": 42.933, "de": "PERSONA", "a": "PERSONA_TARJETA_OBJETO", "que": "vuelve el objeto 3d con la tarjeta", "palabra": "what", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 14, "t": 44.800, "de": "PERSONA_TARJETA_OBJETO", "a": "GRAFICO_FLOTANTE", "que": "aparece el diagrama de telefono y sobre con flechas circulares", "palabra": "Think", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 15, "t": 48.333, "de": "GRAFICO_FLOTANTE", "a": "PERSONA", "que": "sale todo, solo la persona", "palabra": "So", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 16, "t": 49.600, "de": "PERSONA", "a": "PERSONA_TARJETA", "que": "entra la tarjeta con el sobre y el telefono", "palabra": "Answers", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 17, "t": 50.933, "de": "PERSONA_TARJETA", "a": "PERSONA_TARJETA", "que": "cambia a la tarjeta del grafico con una barra resaltada en naranja", "palabra": "Email", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 18, "t": 54.533, "de": "PERSONA_TARJETA", "a": "PERSONA", "que": "sale la tarjeta, solo la persona", "palabra": "What", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 19, "t": 63.133, "de": "PERSONA", "a": "PERSONA_TARJETA", "que": "entra el diagrama de sobre y telefono con el anillo de flechas", "palabra": "because", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 20, "t": 65.367, "de": "PERSONA_TARJETA", "a": "BROLL", "que": "corte al b-roll en blanco y negro (manos en el pasto)", "palabra": "For", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 21, "t": 71.433, "de": "BROLL", "a": "PERSONA_TARJETA", "que": "vuelve a la persona con una tarjeta de texto y el telefono", "palabra": "You're", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 22, "t": 74.667, "de": "PERSONA_TARJETA", "a": "PERSONA_TARJETA", "que": "cambia la captura de la tarjeta a una pantalla de telefono con un recuadro naranja", "palabra": "And", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"}
+ ],
+ "suaves": [
+  {"n": 1, "t": 35.500, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "el caption pasa de 'landslide,' a 'But it made'"},
+  {"n": 2, "t": 36.000, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "el grafico de barras se enfoca y aparece dentro de la tarjeta"},
+  {"n": 3, "t": 43.600, "tipo": "pico", "clase": "GRAFICO_SE_ARMA", "que": "aparece la pantalla verde del telefono con el sobre detras de la persona"},
+  {"n": 4, "t": 62.233, "tipo": "pico", "clase": "GRAFICO_SE_ARMA", "que": "aparece el anillo de flechas entre el sobre y el telefono"},
+  {"n": 5, "t": 67.700, "tipo": "pico", "clase": "GRAFICO_SE_ARMA", "que": "aparece la placa 'highlevel' con las flechas"},
+  {"n": 6, "t": 68.167, "tipo": "pico", "clase": "GRAFICO_SE_ARMA", "que": "aparece la tarjeta de texto 'What is RCS?' arriba"}
+ ]
+}

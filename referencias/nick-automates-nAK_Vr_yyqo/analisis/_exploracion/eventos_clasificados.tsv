@@ -1,0 +1,14 @@
+n	t	de	a	que	palabra	transicion
+1	1.933	PIP	PERSONA	corte de la tarjeta del gancho al plano de la persona con el pie 'anymore'	I	CORTE_SECO
+2	2.2	PERSONA	PERSONA	corte dentro del plano: el pie pasa a 'built'	built	CORTE_SECO
+3	3.2	PERSONA	PERSONA	el pie crece a 'I just' y 'my very own on Replit'	and	
+4	3.467	PERSONA	PERSONA	corte con el pie 'on Replit' en naranja	and	CORTE_SECO
+5	4.767	PERSONA	TARJETA	corte al lienzo con los dos telefonos dibujados, con el pie 'and it even takes payments'	All	CORTE_SECO
+6	7.367	TARJETA	CAPTURA	corte a la captura de Replit ('Describe your idea... I DID' / 'Build me a booking tool... THING')	from	CORTE_SECO
+7	10.733	CAPTURA	PIP	corte al panel de correo con la persona recortada al pie y el pie 'emails'	Then	CORTE_SECO
+8	12.5	PIP	PERSONA	vuelve el plano de la persona con el pie 'I asked it' y el subtitulo verde del precio	and	CORTE_SECO
+9	15.5	PERSONA	CAPTURA	corte al lienzo 'Replit / STRIPE / ONE SHOT PROMPT'	from	CORTE_SECO
+10	16.733	CAPTURA	CAPTURA	cambia a 'PLUS / LIKE I DID' con la captura del sitio	Plus	CORTE_SECO
+11	19.333	CAPTURA	PERSONA	vuelve el plano de la persona con el pie 'it's free'	It's	CORTE_SECO
+12	19.6	PERSONA	PERSONA	el pie crece a 'down below'	down	CORTE_SECO
+13	20.4	PERSONA	PERSONA	el pie crece a 'check the Pin Comment' con el icono de Pinterest	check	

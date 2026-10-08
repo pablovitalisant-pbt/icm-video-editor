@@ -1,0 +1,18 @@
+n	t	de	a	que	palabra	transicion
+1	0.033	PORTADA	PORTADA	arranca en la miniatura del video (lienzo oscuro con el titulo y los iconos)	This	
+2	1.1	PORTADA	PIP	corte al lienzo claro con la persona recortada al pie y un recuadro naranja arriba	talking	CORTE_SECO
+3	2.5	PIP	TARJETA_TITULO	corte al lienzo naranja 'WITHOUT A CAMERA'	without	CORTE_SECO
+4	4.833	TARJETA_TITULO	TARJETA_TITULO	corte al lienzo naranja 'WITHOUT A STUDIO'	It's	CORTE_SECO
+5	6.2	TARJETA_TITULO	PERSONA	corte al plano de la persona con el pie 'it's called Submagic'	and	CORTE_SECO
+6	8.3	PERSONA	CAPTURA	corte a la captura del sitio 'AI Avatar Video Generator' con la persona al pie	You	CORTE_SECO
+7	11.2	CAPTURA	CAPTURA	cambia a la captura de la descripcion del video, con el pie 'a voice'	Then	CORTE_SECO
+8	15.467	CAPTURA	TARJETA_COMPARACION	corte a la tarjeta con los dos recuadros THEN / TRY IT NOW y el video vertical	So	CORTE_SECO
+9	17.7	TARJETA_COMPARACION	PERSONA	corte al plano de la persona con el pie 'so a' y despues 'can post every day'	And	CORTE_SECO
+10	20.933	PERSONA	BROLL	corte al b-roll de la mujer filmando el producto, con el pie 'A CREATOR' en serif	You're	CORTE_SECO
+11	22.833	BROLL	PERSONA	vuelve el plano de la persona con el pie 'not just either'	There's	CORTE_SECO
+12	23.6	PERSONA	TARJETA_AVATARES	corte a la grilla de avatares con 'THERE'S A WHOLE LINEUP'	so	CORTE_SECO
+13	24.233	TARJETA_AVATARES	TARJETA_AVATARES	cambian las tarjetas de avatares con 'SO YOU MATCH'	match	CORTE_SECO
+14	25	TARJETA_AVATARES	TARJETA_AVATARES	cambian las tarjetas con 'PRESENTER TO WHATEVER'	to	CORTE_SECO
+15	25.7	TARJETA_AVATARES	TARJETA_AVATARES	cambia la ultima tarjeta (Lea) con 'YOU'RE'	you're	CORTE_SECO
+16	26.233	TARJETA_AVATARES	PERSONA	vuelve el plano de la persona con el pie 'MAKING' y despues 'you for you'	you	CORTE_SECO
+17	28.3	PERSONA	TARJETA_TITULO	corte a la tarjeta de cierre con el recuadro del icono y el pie 'COMMENT'	Just	CORTE_SECO

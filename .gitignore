@@ -51,3 +51,9 @@ sonidos/musica/*
 !sonidos/musica/pistas.json
 sonidos/efectos/originales/
 _sistema/herramientas/modelos/*.task
+
+# Estilos que ofrece el ICM (A-042): sus imagenes de referencia y su muestra si van a git
+!estilos/graficos/*/referencia/**/*.png
+!estilos/graficos/*/referencia/**/*.jpg
+!estilos/graficos/*/referencia/**/*.jpeg
+!estilos/graficos/*/muestra/*.png

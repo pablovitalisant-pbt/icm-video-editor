@@ -1,0 +1,178 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\nick-automates-nAK_Vr_yyqo\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 21.292698,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 637,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 1.933333,
+      "fin_s": 1.933333,
+      "pico_s": 1.933333,
+      "pico": 32.697,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "anymore.",
+      "palabra_despues": "I",
+      "delta_palabra_ms": 62
+    },
+    {
+      "n": 2,
+      "inicio_s": 2.2,
+      "fin_s": 2.2,
+      "pico_s": 2.2,
+      "pico": 5.021,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "just",
+      "palabra_despues": "built",
+      "delta_palabra_ms": 55
+    },
+    {
+      "n": 3,
+      "inicio_s": 3.2,
+      "fin_s": 3.2,
+      "pico_s": 3.2,
+      "pico": 5.239,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Replet,",
+      "palabra_despues": "and",
+      "delta_palabra_ms": -3
+    },
+    {
+      "n": 4,
+      "inicio_s": 3.466667,
+      "fin_s": 3.466667,
+      "pico_s": 3.466667,
+      "pico": 42.11,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Replet,",
+      "palabra_despues": "and",
+      "delta_palabra_ms": 191
+    },
+    {
+      "n": 5,
+      "inicio_s": 4.766667,
+      "fin_s": 4.766667,
+      "pico_s": 4.766667,
+      "pico": 10.452,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "payments.",
+      "palabra_despues": "All",
+      "delta_palabra_ms": 73
+    },
+    {
+      "n": 6,
+      "inicio_s": 7.366667,
+      "fin_s": 7.366667,
+      "pico_s": 7.366667,
+      "pico": 19.987,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "thing,",
+      "palabra_despues": "from",
+      "delta_palabra_ms": 98
+    },
+    {
+      "n": 7,
+      "inicio_s": 10.733333,
+      "fin_s": 10.733333,
+      "pico_s": 10.733333,
+      "pico": 33.435,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "emails.",
+      "palabra_despues": "Then",
+      "delta_palabra_ms": 118
+    },
+    {
+      "n": 8,
+      "inicio_s": 12.5,
+      "fin_s": 12.5,
+      "pico_s": 12.5,
+      "pico": 43.571,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "payment,",
+      "palabra_despues": "and",
+      "delta_palabra_ms": 54
+    },
+    {
+      "n": 9,
+      "inicio_s": 15.5,
+      "fin_s": 15.5,
+      "pico_s": 15.5,
+      "pico": 43.92,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "prompt",
+      "palabra_despues": "from",
+      "delta_palabra_ms": 59
+    },
+    {
+      "n": 10,
+      "inicio_s": 16.733333,
+      "fin_s": 16.733333,
+      "pico_s": 16.733333,
+      "pico": 44.449,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "message.",
+      "palabra_despues": "Plus,",
+      "delta_palabra_ms": 69
+    },
+    {
+      "n": 11,
+      "inicio_s": 19.333333,
+      "fin_s": 19.333333,
+      "pico_s": 19.333333,
+      "pico": 44.094,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "did.",
+      "palabra_despues": "It's",
+      "delta_palabra_ms": 94
+    },
+    {
+      "n": 12,
+      "inicio_s": 19.6,
+      "fin_s": 19.733333,
+      "pico_s": 19.733333,
+      "pico": 5.838,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "free",
+      "palabra_despues": "down",
+      "delta_palabra_ms": -13
+    },
+    {
+      "n": 13,
+      "inicio_s": 20.4,
+      "fin_s": 20.4,
+      "pico_s": 20.4,
+      "pico": 4.034,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "just",
+      "palabra_despues": "check",
+      "delta_palabra_ms": 28
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 13,
+    "n_quietos": 0,
+    "n_cortes": 12,
+    "n_animaciones": 1,
+    "eventos_por_minuto": 36.632,
+    "mediana_entre_eventos_s": 1.267,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

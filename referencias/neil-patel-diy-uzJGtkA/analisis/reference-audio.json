@@ -1,0 +1,66 @@
+{
+ "referencia": "neil-patel-diy-uzJGtkA",
+ "fecha": "2026-10-08",
+ "fuentes": {
+  "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
+  "voz": "audio/voz.json",
+  "sfx": "audio/sfx/sfx.json",
+  "hojas_sfx": ["audio/sfx/hojas/sfx_01.png"],
+  "espectrogramas": ["audio/_exploracion/resto_espectro_completo.png", "audio/_exploracion/resto_espectro_0-30s.png"],
+  "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
+ },
+ "voz": {
+  "medidas": {
+   "voz": {"integrado_lufs": -15.7, "rango_lra": 3.3, "pico_verdadero_dbtp": -0.1},
+   "resto": {"integrado_lufs": -47.5, "rango_lra": 12.7, "pico_verdadero_dbtp": -18.4},
+   "fondo": {"resto_en_pausas_dbfs": -62.0, "resto_con_voz_dbfs": -48.5, "voz_dbfs": -18.3, "voz_sobre_fondo_db": 43.7},
+   "habla": {"palabras": 266, "duracion_s": 81.1, "palabras_por_s": 3.28, "tiempo_hablando_pct": 72.8},
+   "pausas": {"n_mas_03": 6, "n_mas_06": 1, "mediana_entre_palabras_s": 0.1, "p90_entre_palabras_s": 0.2, "max_s": 0.9},
+   "tono": {"mediana_hz": 130.5, "rango_p10_p90_st": 8.4, "movimiento_st_por_s": 25.2}
+  },
+  "lectura": "voz pareja y a buen nivel (-15,7 LUFS, 3,3 LU) y la mas limpia de las siete: el fondo queda 43,7 dB abajo (-62,0 dBFS en las pausas contra -18,3 de la voz). Habla a 3,28 palabras/s con seis pausas de mas de 0,3 s y una de 0,9 s: el unico de los siete que se toma un respiro, y lo usa para las tarjetas de ronda"
+ },
+ "musica": {
+  "hay": false,
+  "declarada": "no",
+  "tramos": [],
+  "bajo_la_voz_db": null,
+  "ducking_db": null,
+  "tempo_bpm": null,
+  "medida": "el resto queda 43,7 dB bajo la voz y su espectro no tiene ni notas sostenidas ni pulso: solo el barrido grave del gancho y rayas sueltas",
+  "lectura": "no hay musica: coincide con lo que declaro Pablo (A-030). El video va con voz y unos pocos golpes sueltos",
+  "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-08)"
+ },
+ "efectos": {
+  "candidatos": {
+   "n": 6,
+   "por_banda": {"sub": 2, "medio": 0, "agudo": 4},
+   "con_evento_cercano": 5,
+   "en_primeros_35s": 3,
+   "mediana_delta_evento_ms": -67
+  },
+  "clasificados": {"DROP_BOOM": 1, "CLICK": 4, "INCIERTO": 1, "DESCARTE_VOZ": 0},
+  "disenados": 5,
+  "en_gancho_0_40s": 4,
+  "despues_de_40s": 1,
+  "sincronia": {"mediana_delta_evento_ms": -67, "n_con_evento": 5, "lectura": "los clicks caen junto con el corte de cada tarjeta de ronda (mediana -67 ms: el corte arranca apenas antes que el sonido): 12,95 s (salida de Round 01), 18,05 s (Round 02), 42,10 s (el objeto 3d), 49,75 s (vuelve la tarjeta)"},
+  "bajo_umbral_vistos_en_espectrograma": [
+   "1,8-2,9 s: barrido grave que baja y queda retumbando (el golpe mas fuerte del resto, +29,4 dB sobre la base): es el boom del gancho",
+   "6-7 s: tics agudos finos a ~5 kHz (bajo el umbral de sfx.py)",
+   "todo el video: cama grave de 100-200 Hz, sin notas"
+  ],
+  "tipos": {
+   "DROP_BOOM": "barrido que cae de agudo a grave y queda retumbando ~1,1 s en el arranque (1,8-2,9 s, sobre la tarjeta 'Your Inbox VS Your Lockscreen')",
+   "CLICK": "raya aguda de 0,05-0,15 s en cada cambio de tarjeta de ronda y en la entrada del objeto 3d (12,95 / 18,05 / 42,10 / 49,75 s)",
+   "INCIERTO": "35,00 s: golpe grave corto en la entrada del grafico de barras; se confunde con el ataque de la palabra 'landslide'"
+  }
+ },
+ "reglas_sincronia": [
+  "corte -> tarjeta nueva en la palabra que la nombra (A04)",
+  "cambio de tarjeta de ronda -> click agudo junto al corte (mediana -67 ms)",
+  "grafico de barras que entra -> golpe grave corto",
+  "gancho -> boom grave al arranque",
+  "despues de 40 s casi no hay efectos: 1 en 40 s; la voz queda sola"
+ ],
+ "mezcla": "voz sola y adelante, sin musica; cinco efectos sueltos, todos por debajo de la voz. El fondo es el mas limpio de las siete referencias"
+}

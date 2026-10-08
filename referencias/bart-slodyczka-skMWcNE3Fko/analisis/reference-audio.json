@@ -1,0 +1,58 @@
+{
+ "referencia": "bart-slodyczka-skMWcNE3Fko",
+ "fecha": "2026-10-08",
+ "fuentes": {
+  "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
+  "voz": "audio/voz.json",
+  "sfx": "audio/sfx/sfx.json",
+  "hojas_sfx": ["audio/sfx/hojas/sfx_01.png"],
+  "espectrogramas": ["audio/_exploracion/resto_espectro_completo.png", "audio/_exploracion/resto_espectro_0-30s.png"],
+  "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
+ },
+ "voz": {
+  "medidas": {
+   "voz": {"integrado_lufs": -14.0, "rango_lra": 1.6, "pico_verdadero_dbtp": -1.0},
+   "resto": {"integrado_lufs": -57.6, "rango_lra": 2.7, "pico_verdadero_dbtp": -29.8},
+   "fondo": {"resto_en_pausas_dbfs": null, "resto_con_voz_dbfs": -60.5, "voz_dbfs": -17.3, "voz_sobre_fondo_db": null},
+   "habla": {"palabras": 158, "duracion_s": 31.9, "palabras_por_s": 4.95, "tiempo_hablando_pct": 76.7},
+   "pausas": {"n_mas_03": 0, "n_mas_06": 0, "mediana_entre_palabras_s": 0.0, "p90_entre_palabras_s": 0.1, "max_s": 0.3},
+   "tono": {"mediana_hz": 143.5, "rango_p10_p90_st": 9.1, "movimiento_st_por_s": 23.6}
+  },
+  "lectura": "la voz mas rapida y mas comprimida de las siete referencias: 4,95 palabras/s y rango de solo 1,6 LU, a -14,0 LUFS con el pico en -1,0 dBTP. No hay ni una pausa de mas de 0,3 s (el maximo es 0,3 s): es un relato de una sola tirada, sin aire, y el montaje corta encima de las palabras"
+ },
+ "musica": {
+  "hay": false,
+  "declarada": "no",
+  "tramos": [],
+  "bajo_la_voz_db": null,
+  "ducking_db": null,
+  "tempo_bpm": null,
+  "medida": "el resto queda 43,2 dB bajo la voz (-60,5 dBFS con voz contra -17,3 de la voz) y su espectro es una cama ancha sin notas ni pulso",
+  "lectura": "no hay musica: coincide con lo que declaro Pablo (A-030). El resto es el residuo que deja Demucs (sibilantes y graves de la propia voz), no una pista",
+  "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-08)"
+ },
+ "efectos": {
+  "candidatos": {
+   "n": 1,
+   "por_banda": {"sub": 0, "medio": 0, "agudo": 1},
+   "con_evento_cercano": 1,
+   "en_primeros_35s": 1,
+   "mediana_delta_evento_ms": -261
+  },
+  "clasificados": {"DESCARTE_VOZ": 1},
+  "disenados": 0,
+  "en_gancho_0_40s": 0,
+  "despues_de_40s": 0,
+  "sincronia": {"mediana_delta_evento_ms": -261, "n_con_evento": 0, "lectura": "no hay efectos que sincronizar"},
+  "bajo_umbral_vistos_en_espectrograma": [
+   "todo el video: la cama de 300-1000 Hz es residuo de la voz, no un sonido aparte",
+   "5,80 s: raya vertical fina (lo unico que paso el umbral; el ataque de 'skill')"
+  ],
+  "tipos": {}
+ },
+ "reglas_sincronia": [
+  "corte -> tarjeta nueva en la palabra que la nombra (A04)",
+  "sin efectos agregados: el video se sostiene con la voz y el corte"
+ ],
+ "mezcla": "voz sola, muy comprimida y muy rapida; no hay musica ni efectos por debajo. El unico movimiento del audio es la propia voz"
+}

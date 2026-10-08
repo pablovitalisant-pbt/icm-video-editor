@@ -1,0 +1,64 @@
+{
+  "archivo": "reference.mp4",
+  "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\bart-slodyczka-skMWcNE3Fko\\reference.mp4",
+  "tamano_bytes": 7997358,
+  "contenedor": {
+    "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duracion_s": 32.159637,
+    "bitrate_bps": 1989414,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "video",
+      "codec": "h264",
+      "duracion_s": 32.098733
+    },
+    {
+      "index": 1,
+      "tipo": "audio",
+      "codec": "aac",
+      "duracion_s": 32.159637
+    }
+  ],
+  "video": {
+    "index": 0,
+    "codec": "h264",
+    "perfil": "High",
+    "pix_fmt": "yuv420p",
+    "ancho_guardado": 1080,
+    "alto_guardado": 1920,
+    "rotacion": 0,
+    "ancho": 1080,
+    "alto": 1920,
+    "relacion_aspecto": "9:16",
+    "fps_nominal": "30000/1001",
+    "fps_promedio": "30000/1001",
+    "fps": 29.97003,
+    "cfr": true,
+    "n_frames": 962,
+    "duracion_s": 32.098733,
+    "bitrate_bps": 1856826
+  },
+  "audio": {
+    "index": 1,
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 127999,
+    "duracion_s": 32.159637,
+    "loudness": {
+      "integrado_lufs": -14.0,
+      "rango_lra": 1.6,
+      "pico_verdadero_dbtp": -1.0
+    }
+  },
+  "tiempo": {
+    "base": "cfr",
+    "fps": 29.97003,
+    "regla": "cuadro = floor(t * fps)",
+    "archivo_frames": null
+  }
+}

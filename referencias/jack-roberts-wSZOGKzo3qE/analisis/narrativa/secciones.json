@@ -1,0 +1,38 @@
+[
+ {
+  "nombre": "gancho",
+  "funcion": "HOOK",
+  "inicio_s": 0.0,
+  "fin_s": 4.032
+ },
+ {
+  "nombre": "que_es",
+  "funcion": "CONTEXTO",
+  "inicio_s": 4.032,
+  "fin_s": 7.433
+ },
+ {
+  "nombre": "como_se_usa",
+  "funcion": "PASOS",
+  "inicio_s": 7.433,
+  "fin_s": 13.894
+ },
+ {
+  "nombre": "segundo_punto",
+  "funcion": "PUNTO",
+  "inicio_s": 13.894,
+  "fin_s": 21.116
+ },
+ {
+  "nombre": "remate",
+  "funcion": "PAYOFF",
+  "inicio_s": 21.116,
+  "fin_s": 25.597
+ },
+ {
+  "nombre": "cierre",
+  "funcion": "CTA",
+  "inicio_s": 25.597,
+  "fin_s": 29.559
+ }
+]

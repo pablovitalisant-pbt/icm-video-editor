@@ -1,0 +1,126 @@
+{
+ "referencia": "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc",
+ "fecha": "2026-10-08",
+ "formato_origen": "reel 9:16, 1080x1920, 30 fps, 30,3 s",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": ["eventos/hojas/eventos_01.png"],
+  "suaves": "eventos/suaves.json",
+  "hojas_suaves": ["eventos/hojas/suaves_01.png"],
+  "secuencias": [],
+  "vista_general": "_exploracion/vista_cada2s.png"
+ },
+ "metricas": {
+  "eventos_umbral_4": {"total": 17, "cortes": 17, "animaciones": 0, "por_minuto": 33.7, "mediana_entre_eventos_s": 1.8},
+  "gancho": "17 eventos en 30,3 s, todos cortes secos: uno cada 1,8 s de punta a punta, con el tramo mas denso entre 22,8 y 26,2 s (cinco cortes en 3,4 s al encadenar los avatares)",
+  "tramos_quietos": {"n": 0, "s": 0, "que": "ninguno"},
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py: 12 candidatos (8 picos, 4 graduales), todos mirados y clasificados",
+   "conteo": {"FRASE_CRECE": 12},
+   "lectura": "todo lo que se suma bajo el umbral es el pie creciendo palabra por palabra; ni un grafico se arma entre cortes"
+  },
+  "sincronia_palabra": {"mediana_ms": 90, "dentro_200ms": "17/17", "regla": "el corte cae ~0,1 s antes de la palabra que abre la idea; el pie la agrega en el mismo cuadro"}
+ },
+ "estados": {
+  "PERSONA": "camara frontal, plano medio corto, la persona sentada en una silla gamer contra un fondo oscuro con paneles acusticos; ocupa casi todo el cuadro",
+  "PIP": "la misma persona recortada al pie sobre un lienzo claro, con el contenido arriba (captura o tarjeta)",
+  "TARJETA_TITULO": "lienzo naranja a pantalla completa con iconos de linea repartidos (camara, claqueta, actor, estudio) y el titulo en dos lineas, la ultima en un recuadro claro",
+  "TARJETA_AVATARES": "lienzo claro con una grilla de tarjetas de personas (cada una con su nombre debajo) y las palabras en serif cursiva encima",
+  "TARJETA_COMPARACION": "lienzo claro con dos recuadros rotulados (THEN / TRY IT NOW) y una captura de video vertical entre ellos",
+  "CAPTURA": "captura de sitio o de aplicacion a pantalla completa sobre lienzo claro (Submagic, panel de video, Stripe)",
+  "BROLL": "otra filmacion (una mujer con el celular filmando un producto) a pantalla completa",
+  "PORTADA": "el primer cuadro, que es la miniatura del video: lienzo oscuro con el titulo y los iconos"
+ },
+ "camara": {
+  "planos": "una sola camara fija; el recorte cambia entre el plano completo (sentado) y el recorte al pie sobre lienzo",
+  "jump_cuts": "no hay: los cortes son de escena, no dentro de la persona",
+  "reencuadre": "no hay cambios de angulo"
+ },
+ "elementos": {
+  "caption": {
+   "donde": "al pie del cuadro, centrada, sobre la remera",
+   "forma": "1 a 3 palabras en blanco con sombra dura; la palabra fuerte se pinta de amarillo (Submagic, Submagic, every day); en el b-roll del tramo 18-20 s el pie va en serif mayusculas blancas sobre el producto",
+   "cuando": "de punta a punta",
+   "entrada": "crece palabra por palabra en su segundo",
+   "salida": "la linea se reemplaza entera"
+  },
+  "tarjeta_de_titulo": {
+   "forma": "lienzo de color con iconos de linea en cajas oscuras y el titulo en mayusculas dentro de un recuadro claro (WITHOUT A CAMERA, WITHOUT A STUDIO)",
+   "entrada": "corte seco",
+   "duracion": "1,5 a 2,5 s",
+   "ejemplos": ["2,5-4,8 s WITHOUT A CAMERA", "4,8-6,2 s WITHOUT A STUDIO"]
+  },
+  "grilla_de_avatares": {
+   "forma": "filas de tarjetas verticales con la cara de la persona y su nombre debajo (Anais, Araj, Cotton, Daran, Lea), las palabras en serif cursiva encima (THERE'S A WHOLE LINEUP / SO YOU MATCH PRESENTER TO WHATEVER YOU'RE)",
+   "entrada": "una palabra y una fila por corte",
+   "ejemplos": ["23,6-26,2 s"]
+  },
+  "comparacion_then_now": {
+   "forma": "dos recuadros claros rotulados THEN / TRY IT NOW con dos videos de la misma persona, y entre ellos la captura del video vertical",
+   "ejemplos": ["15,5-17,7 s"]
+  },
+  "rotulo_de_marca": {
+   "forma": "una barra con el logo y el nombre de la herramienta en el medio del cuadro (Submagic, en negro con el icono naranja)",
+   "ejemplos": ["2,5 s", "6,2 s"]
+  },
+  "cierre_llamado": {
+   "forma": "lienzo crema con un recuadro blanco y el icono naranja en el medio, la persona recortada al pie y el pie 'COMMENT'",
+   "ejemplos": ["28,3-30,3 s"]
+  }
+ },
+ "animaciones": {
+  "inicio_video": "arranca en la miniatura del video (lienzo oscuro con el titulo) y corta en el primer segundo al plano de la persona",
+  "palabra_por_palabra": "el pie crece de a una palabra; es el unico movimiento continuo del video",
+  "rotulo_que_entra": "en 2,5 s aparece la barra de la marca con un deslizamiento corto sobre un lienzo blanco",
+  "entre_bloques": "corte seco; ninguna transicion con movimiento",
+  "fin": "termina en la tarjeta del comentario con el pie 'COMMENT'"
+ },
+ "colores_observados": {
+  "nota": "aproximados (cuadros de 200 px). Importa el rol.",
+  "lienzo_alterno": "#F5F3EF hueso y #FFFFFF blanco de las tarjetas",
+  "acento_principal": "#E8500F naranja (lienzos de titulo, palabra fuerte del pie, iconos de la marca)",
+  "fondo_persona": "#1B2430 azul muy oscuro con paneles acusticos",
+  "texto": "#1E1E1E sobre lienzo claro; blanco con sombra sobre la persona",
+  "secundario": "negro #111 de las palabra en serif cursiva de la grilla de avatares"
+ },
+ "composicion_reel": {
+  "persona": "centrada, plano medio corto cuando habla; recortada al pie cuando hay contenido",
+  "caption": "al pie, sobre la remera",
+  "graficos": "o bien el lienzo entero, o bien la franja de arriba con la persona recortada abajo",
+  "regla": "los bloques de grafico son lienzos completos de 1,5 a 2,5 s, con vuelta a la persona entre medio"
+ },
+ "no_observado": ["transiciones de barrido, zoom o destello", "subtitulos en el centro", "mascotas o personajes", "texto sobre la cara"],
+ "eventos": [
+  {"n": 1, "t": 0.033, "de": "PORTADA", "a": "PORTADA", "que": "arranca en la miniatura del video (lienzo oscuro con el titulo y los iconos)", "palabra": "This", "delta_palabra_ms": 0, "transicion": ""},
+  {"n": 2, "t": 1.100, "de": "PORTADA", "a": "PIP", "que": "corte al lienzo claro con la persona recortada al pie y un recuadro naranja arriba", "palabra": "talking", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 3, "t": 2.500, "de": "PIP", "a": "TARJETA_TITULO", "que": "corte al lienzo naranja 'WITHOUT A CAMERA'", "palabra": "without", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 4, "t": 4.833, "de": "TARJETA_TITULO", "a": "TARJETA_TITULO", "que": "corte al lienzo naranja 'WITHOUT A STUDIO'", "palabra": "It's", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 5, "t": 6.200, "de": "TARJETA_TITULO", "a": "PERSONA", "que": "corte al plano de la persona con el pie 'it's called Submagic'", "palabra": "and", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 6, "t": 8.300, "de": "PERSONA", "a": "CAPTURA", "que": "corte a la captura del sitio 'AI Avatar Video Generator' con la persona al pie", "palabra": "You", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 7, "t": 11.200, "de": "CAPTURA", "a": "CAPTURA", "que": "cambia a la captura de la descripcion del video, con el pie 'a voice'", "palabra": "Then", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 8, "t": 15.467, "de": "CAPTURA", "a": "TARJETA_COMPARACION", "que": "corte a la tarjeta con los dos recuadros THEN / TRY IT NOW y el video vertical", "palabra": "So", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 9, "t": 17.700, "de": "TARJETA_COMPARACION", "a": "PERSONA", "que": "corte al plano de la persona con el pie 'so a' y despues 'can post every day'", "palabra": "And", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 10, "t": 20.933, "de": "PERSONA", "a": "BROLL", "que": "corte al b-roll de la mujer filmando el producto, con el pie 'A CREATOR' en serif", "palabra": "You're", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 11, "t": 22.833, "de": "BROLL", "a": "PERSONA", "que": "vuelve el plano de la persona con el pie 'not just either'", "palabra": "There's", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 12, "t": 23.600, "de": "PERSONA", "a": "TARJETA_AVATARES", "que": "corte a la grilla de avatares con 'THERE'S A WHOLE LINEUP'", "palabra": "so", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 13, "t": 24.233, "de": "TARJETA_AVATARES", "a": "TARJETA_AVATARES", "que": "cambian las tarjetas de avatares con 'SO YOU MATCH'", "palabra": "match", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 14, "t": 25.000, "de": "TARJETA_AVATARES", "a": "TARJETA_AVATARES", "que": "cambian las tarjetas con 'PRESENTER TO WHATEVER'", "palabra": "to", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 15, "t": 25.700, "de": "TARJETA_AVATARES", "a": "TARJETA_AVATARES", "que": "cambia la ultima tarjeta (Lea) con 'YOU'RE'", "palabra": "you're", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 16, "t": 26.233, "de": "TARJETA_AVATARES", "a": "PERSONA", "que": "vuelve el plano de la persona con el pie 'MAKING' y despues 'you for you'", "palabra": "you", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 17, "t": 28.300, "de": "PERSONA", "a": "TARJETA_TITULO", "que": "corte a la tarjeta de cierre con el recuadro del icono y el pie 'COMMENT'", "palabra": "Just", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"}
+ ],
+ "suaves": [
+  {"n": 1, "t": 5.400, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie crece a 'it's called Submagic' con la palabra fuerte en amarillo"},
+  {"n": 2, "t": 16.700, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie pasa de 'channel' a 'can post'"},
+  {"n": 3, "t": 16.867, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie crece a 'can post'"},
+  {"n": 4, "t": 17.033, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie crece a 'can post every day'"},
+  {"n": 5, "t": 18.400, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "sobre el b-roll del producto el pie en serif pasa a 'SELLING'"},
+  {"n": 6, "t": 18.900, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "el pie en serif pasa a 'CAN MAKE'"},
+  {"n": 7, "t": 19.400, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "el pie en serif pasa a 'SOMETHING'"},
+  {"n": 8, "t": 19.900, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "el pie en serif pasa a 'AN AD' y despues 'WITHOUT' y 'A CREATOR'"},
+  {"n": 9, "t": 21.833, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie pasa de 'stuck' a 'one face'"},
+  {"n": 10, "t": 26.800, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie pasa a 'the words'"},
+  {"n": 11, "t": 27.300, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie pasa a 'and it'"},
+  {"n": 12, "t": 27.467, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el pie pasa a 'films'"}
+ ]
+}

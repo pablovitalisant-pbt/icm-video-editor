@@ -1,0 +1,18 @@
+{
+  "resto": "referencias\\neil-patel-diy-uzJGtkA\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "voz": "referencias\\neil-patel-diy-uzJGtkA\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "duracion_s": 81.131,
+  "voz_ref_dbfs": -17.4,
+  "tramos": [],
+  "tempo_bpm": null,
+  "cobertura": 0.0,
+  "hay_musica": false,
+  "bajo_la_voz": null,
+  "constantes": {
+    "nivel_bajo_voz_ref_db": 26,
+    "nivel_bajo_voz_ventana_db": 22,
+    "tonal_min": 0.45,
+    "pulso_min": 0.5,
+    "cobertura_min": 0.25
+  }
+}

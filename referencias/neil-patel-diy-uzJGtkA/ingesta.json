@@ -1,0 +1,22 @@
+{
+  "id": "neil-patel-diy-uzJGtkA",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.youtube.com/shorts/diy-uzJGtkA",
+    "titulo": "Your Text Messages Can Do More Than This #shorts",
+    "canal": "Neil Patel",
+    "fecha_publicacion": "2026-10-05",
+    "vistas_al_ingresar": 3850,
+    "duracion_informada_s": 81
+  },
+  "fecha_ingesta": "2026-10-08",
+  "archivo": "reference.mp4",
+  "formato_descargado": "137+140-19",
+  "tamano_bytes": 19057064,
+  "sha256": "6D22A27490F5AD68516E66EAE9DA34B4E6B7DAC6C510098C2596DD91476C9979",
+  "duracion_medida_s": 81.130522,
+  "video": {"codec": "h264", "ancho": 1080, "alto": 1920, "fps": "30/1"},
+  "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
+  "validacion": "ok: duración medida a menos de 1 s de la informada",
+  "musica_declarada": "no"
+}

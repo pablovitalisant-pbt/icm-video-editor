@@ -1,0 +1,154 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 21.842,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 0.4,
+      "sobre_base_db": 18.989,
+      "banda": "sub",
+      "inicio_s": 0.1,
+      "dur_s": 1.9,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 1,
+        "t": 0.033333
+      },
+      "delta_evento_ms": -67,
+      "palabra_antes": null,
+      "palabra_despues": "This",
+      "delta_palabra_ms": 11
+    },
+    {
+      "n": 2,
+      "pico_s": 1.4,
+      "sobre_base_db": 18.474,
+      "banda": "sub",
+      "inicio_s": 1.1,
+      "dur_s": 0.9,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 2,
+        "t": 1.1
+      },
+      "delta_evento_ms": 0,
+      "palabra_antes": "makes",
+      "palabra_despues": "talking",
+      "delta_palabra_ms": 32
+    },
+    {
+      "n": 3,
+      "pico_s": 23.05,
+      "sobre_base_db": 23.826,
+      "banda": "agudo",
+      "inicio_s": 23.05,
+      "dur_s": 0.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 11,
+        "t": 22.833333
+      },
+      "delta_evento_ms": -217,
+      "palabra_antes": "There's",
+      "palabra_despues": "a",
+      "delta_palabra_ms": 44
+    },
+    {
+      "n": 4,
+      "pico_s": 23.7,
+      "sobre_base_db": 18.249,
+      "banda": "agudo",
+      "inicio_s": 23.7,
+      "dur_s": 0.2,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 12,
+        "t": 23.6
+      },
+      "delta_evento_ms": -100,
+      "palabra_antes": "lineup",
+      "palabra_despues": "so",
+      "delta_palabra_ms": -245
+    },
+    {
+      "n": 5,
+      "pico_s": 24.45,
+      "sobre_base_db": 20.827,
+      "banda": "agudo",
+      "inicio_s": 24.35,
+      "dur_s": 0.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 13,
+        "t": 24.233333
+      },
+      "delta_evento_ms": -117,
+      "palabra_antes": "you",
+      "palabra_despues": "match",
+      "delta_palabra_ms": 108
+    },
+    {
+      "n": 6,
+      "pico_s": 25.1,
+      "sobre_base_db": 19.3,
+      "banda": "agudo",
+      "inicio_s": 25.1,
+      "dur_s": 0.2,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 14,
+        "t": 25.0
+      },
+      "delta_evento_ms": -100,
+      "palabra_antes": "presenter",
+      "palabra_despues": "to",
+      "delta_palabra_ms": 220
+    },
+    {
+      "n": 7,
+      "pico_s": 25.8,
+      "sobre_base_db": 19.703,
+      "banda": "agudo",
+      "inicio_s": 25.8,
+      "dur_s": 0.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 15,
+        "t": 25.7
+      },
+      "delta_evento_ms": -100,
+      "palabra_antes": "whatever",
+      "palabra_despues": "you're",
+      "delta_palabra_ms": 2
+    }
+  ],
+  "resumen": {
+    "n": 7,
+    "por_banda": {
+      "sub": 2,
+      "medio": 0,
+      "agudo": 5
+    },
+    "con_evento_cercano": 7,
+    "en_primeros_35s": 7,
+    "mediana_delta_evento_ms": -100
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

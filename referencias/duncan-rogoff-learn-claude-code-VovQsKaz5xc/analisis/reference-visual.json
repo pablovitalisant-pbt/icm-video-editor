@@ -1,0 +1,122 @@
+{
+ "referencia": "duncan-rogoff-learn-claude-code-VovQsKaz5xc",
+ "fecha": "2026-10-08",
+ "formato_origen": "reel 9:16, 1080x1920, 30 fps, 38,5 s",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": ["eventos/hojas/eventos_01.png"],
+  "suaves": "eventos/suaves.json",
+  "hojas_suaves": ["eventos/hojas/suaves_01.png"],
+  "secuencias": ["secuencias/s1_entrada_tarjeta.png", "secuencias/s2_caption_crece.png"],
+  "vista_general": "_exploracion/vista_cada2s.png"
+ },
+ "metricas": {
+  "eventos_umbral_4": {"total": 18, "cortes": 18, "animaciones": 0, "por_minuto": 28.08, "mediana_entre_eventos_s": 1.8},
+  "gancho": "18 eventos en 38,5 s: uno cada 2,1 s de punta a punta, sin arranque mas denso; el ritmo es constante",
+  "tramos_quietos": {"n": 0, "s": 0, "que": "ninguno: siempre hay algo cambiando"},
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py: 10 candidatos (5 picos, 5 graduales), todos mirados y clasificados",
+   "conteo": {"FRASE_CRECE": 8, "GRAFICO_SE_ARMA": 2},
+   "lectura": "casi todos son el texto del pie creciendo palabra por palabra; los otros dos, iconos que se suman a una tarjeta ya puesta"
+  },
+  "sincronia_palabra": {"mediana_ms": 95, "dentro_200ms": "16/18", "regla": "cada corte cae ~0,1 s antes o despues de la palabra que abre la idea"}
+ },
+ "estados": {
+  "PIP": "la persona recortada (sin fondo) en una franja al pie del cuadro, centrada, ~1/5 del alto; el pie tiene su propio fondo",
+  "PIP_TITULO": "la misma franja al pie con el bloque de titulo creciendo encima",
+  "LIENZO_VERDE": "lienzo a pantalla completa con degradado verde oscuro a verde brillante y resplandor en el centro",
+  "LIENZO_CREMA": "lienzo a pantalla completa crema hueso, sin textura",
+  "CAPTURA": "captura de navegador o de articulo a pantalla completa sobre el lienzo",
+  "TARJETA_ICONOS": "lienzo crema con filas de iconos en cuadrado con esquina redondeada y su etiqueta en mayusculas"
+ },
+ "camara": {
+  "planos": "una sola filmacion, sin cambios de camara ni de angulo; la persona siempre entra recortada al pie",
+  "jump_cuts": "ninguno: la persona nunca se corta, se le cambia el fondo por detras",
+  "reencuadre": "el recorte de la persona crece y se achica entre tramos (mas chico en las tarjetas de texto, mas alto cuando solo habla)"
+ },
+ "elementos": {
+  "caption": {
+   "donde": "al pie del cuadro, sobre el fondo de la franja de la persona",
+   "forma": "1 a 4 palabras en blanco con una sombra marcada; el sustantivo fuerte del bloque va en negrita",
+   "cuando": "de punta a punta",
+   "entrada": "palabra por palabra, en el momento en que se dice (a veces alarga la linea hacia los costados)",
+   "salida": "la linea se reemplaza entera cuando cambia la frase"
+  },
+  "titulo_mixto": {
+   "donde": "centro del lienzo, tipografia grande (ocupa ~10 % del alto)",
+   "forma": "dos o tres lineas con tipografias mezcladas dentro de la misma frase: una sans muy pesada y una serif en cursiva; los colores son los de la marca que se nombra (los cuatro de Google, o verde fosforescente)",
+   "entrada": "corte seco del lienzo entero",
+   "duracion": "1,5 a 2,5 s"
+  },
+  "tarjeta_de_iconos": {
+   "forma": "filas de cuadrados crema con un icono de linea adentro y la palabra en mayusculas al lado (FINANCE, LEGAL, TAX, PAID API)",
+   "entrada": "una fila por vez, cuando se la nombra",
+   "ejemplos": ["16,5-17,9 s", "21,5 s"]
+  },
+  "captura_articulo": {
+   "forma": "captura de una pagina o de un articulo, con un recuadro y la leyenda 'Announced today'",
+   "entrada": "entra deslizando desde arriba y el titulo crece encima",
+   "ejemplos": ["3,6-5,5 s"]
+  },
+  "icono_marca": {
+   "forma": "el logo de la marca de la que se habla, grande y centrado (Google, Gemini)",
+   "entrada": "aparece con el corte del lienzo"
+  }
+ },
+ "animaciones": {
+  "inicio_video": "corte seco del plano de la persona al lienzo verde con el titulo",
+  "palabra_por_palabra": "el caption crece de a una palabra en su segundo, el bloque ya esta centrado",
+  "zoom_lento": "el texto grande respira: crece ~3 % durante su bloque y vuelve",
+  "resplandor": "el fondo verde tiene un resplandor que late detras del texto (verde a negro)",
+  "entre_bloques": "corte seco; no hay barridos, desenfoques ni destellos",
+  "fin": "corte seco al ultimo lienzo de comentario"
+ },
+ "colores_observados": {
+  "nota": "aproximados (cuadros de 200 px). Importa el rol.",
+  "lienzo_alterno": "#EDE9DE crema hueso",
+  "fondo_verde": "#0B2B12 a #2E7D32 con resplandor #7CFC00",
+  "acento_principal": "#7CFC00 verde fosforescente (la palabra clave del titulo)",
+  "marca_google": "azul #4285F4, rojo #EA4335, amarillo #FBBC05, verde #34A853",
+  "texto": "#1A1A1A casi negro sobre crema; blanco sobre el verde",
+  "secundario": "#C0392B rojo de las palabras en cursiva sobre crema"
+ },
+ "composicion_reel": {
+  "persona": "franja al pie, centrada, ~20 % del alto; nunca tapa el texto",
+  "caption": "al pie, sobre la franja de la persona",
+  "graficos": "el lienzo ocupa los 4/5 de arriba; el texto grande va centrado y con mucho aire",
+  "regla": "el cuadro se lee de arriba abajo: marca o titulo arriba, caption abajo"
+ },
+ "no_observado": ["transiciones de barrido, zoom o destello", "subtitulos palabra por palabra en el centro", "cambios de camara", "texto sobre la cara"],
+ "eventos": [
+  {"n": 1, "t": 0.067, "de": "TH", "a": "PIP+LIENZO_VERDE", "que": "corte al lienzo verde con la persona al pie, entra el titulo 'Gemini'", "palabra": "4", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 2, "t": 3.567, "de": "LIENZO_VERDE", "a": "CAPTURA", "que": "entra la captura del articulo con el recuadro y la leyenda", "palabra": "That's", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 3, "t": 5.533, "de": "CAPTURA", "a": "LIENZO_VERDE", "que": "corte al logo de Google con 'new model' en verde", "palabra": "It", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 4, "t": 8.800, "de": "LIENZO_VERDE", "a": "LIENZO_VERDE", "que": "corte al '77.9% DEEPSWE' con resplandor", "palabra": "a", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 5, "t": 10.167, "de": "LIENZO_VERDE", "a": "LIENZO_VERDE", "que": "corte al icono de Gemini con 'Real-world coding'", "palabra": "It", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 6, "t": 13.033, "de": "LIENZO_VERDE", "a": "LIENZO_CREMA", "que": "corte al lienzo crema con 'GOOGLE SAYS / Also leads'", "palabra": "So", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 7, "t": 16.533, "de": "LIENZO_CREMA", "a": "TARJETA_ICONOS", "que": "aparecen las filas FINANCE / LEGAL / TAX", "palabra": "to", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 8, "t": 17.900, "de": "TARJETA_ICONOS", "a": "LIENZO_CREMA", "que": "corte a 'ACCESS / Cyber defenders'", "palabra": "API", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 9, "t": 21.500, "de": "LIENZO_CREMA", "a": "TARJETA_ICONOS", "que": "aparecen las filas PAID API / GOOGLE AI ULTRA", "palabra": "here's", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 10, "t": 22.433, "de": "TARJETA_ICONOS", "a": "LIENZO_VERDE", "que": "corte al icono de Google con 'Argon agents'", "palabra": "Google's", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 11, "t": 24.400, "de": "LIENZO_VERDE", "a": "LIENZO_CREMA", "que": "corte a '800,000 LINES TO RUST' en rojo", "palabra": "800,000", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 12, "t": 26.400, "de": "LIENZO_CREMA", "a": "LIENZO_CREMA", "que": "corte a 'MIGRATING TO Rust' en serif cursiva", "palabra": "the", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 13, "t": 27.167, "de": "LIENZO_CREMA", "a": "TH", "que": "vuelta al plano de la persona (con el bloque 'Rust language' encima)", "palabra": "But", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 14, "t": 29.067, "de": "TH", "a": "LIENZO_VERDE", "que": "corte al icono de Claude con 'jump ship' tachado", "palabra": "Don't", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 15, "t": 29.733, "de": "LIENZO_VERDE", "a": "LIENZO_VERDE", "que": "corte a 'Test Argon' en verde", "palabra": "Instead,", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 16, "t": 31.200, "de": "LIENZO_VERDE", "a": "LIENZO_VERDE", "que": "corte a 'One real job' con la marca en naranja", "palabra": "one", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 17, "t": 32.900, "de": "LIENZO_VERDE", "a": "CAPTURA", "que": "entra la captura del articulo 'against Claude'", "palabra": "I", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"},
+  {"n": 18, "t": 36.367, "de": "CAPTURA", "a": "LIENZO_VERDE", "que": "corte final a la tarjeta 'Comment' con el enlace", "palabra": "If", "delta_palabra_ms": 0, "transicion": "CORTE_SECO"}
+ ],
+ "suaves": [
+  {"n": 1, "t": 4.167, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "el caption pasa de 'new model,' a 'announced'"},
+  {"n": 2, "t": 9.433, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "el caption pasa de 'coding' a 'coding test'"},
+  {"n": 3, "t": 11.300, "tipo": "pico", "clase": "GRAFICO_SE_ARMA", "que": "se suma la fila del icono FINANCE a la tarjeta"},
+  {"n": 4, "t": 14.167, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el caption crece a 'Gemini 4'"},
+  {"n": 5, "t": 14.567, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el caption crece a '4 Argon'"},
+  {"n": 6, "t": 14.767, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el caption pasa a 'Argon'"},
+  {"n": 7, "t": 14.967, "tipo": "pico", "clase": "FRASE_CRECE", "que": "el caption pasa a '4 Argon today'"},
+  {"n": 8, "t": 15.567, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "el caption pasa a 'You'"},
+  {"n": 9, "t": 19.467, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "se suma la fila del icono GOOGLE AI ULTRA"},
+  {"n": 10, "t": 27.767, "tipo": "gradual", "clase": "FRASE_CRECE", "que": "el caption pasa de 'if' a 'Claude'"}
+ ]
+}

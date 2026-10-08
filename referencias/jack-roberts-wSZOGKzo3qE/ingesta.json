@@ -1,0 +1,21 @@
+{
+  "id": "jack-roberts-wSZOGKzo3qE",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.youtube.com/shorts/wSZOGKzo3qE",
+    "titulo": "Turn Any Screenshot into a Video with AI",
+    "canal": "Jack Roberts",
+    "fecha_publicacion": "2026-10-03",
+    "vistas_al_ingresar": 2690,
+    "duracion_informada_s": 30
+  },
+  "fecha_ingesta": "2026-10-03",
+  "archivo": "reference.mp4",
+  "formato_descargado": "137+140-20",
+  "tamano_bytes": 7574117,
+  "sha256": "77D973B4C97E80E666707E90B81C055213C8372AF3962DCFC60827BAB5F55072",
+  "duracion_medida_s": 29.559002,
+  "video": {"codec": "h264", "ancho": 1080, "alto": 1920, "fps": "30000/1001"},
+  "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
+  "validacion": "ok: duración medida a menos de 1 s de la informada"
+}

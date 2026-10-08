@@ -1,0 +1,45 @@
+{
+ "referencia": "duncan-rogoff-learn-claude-code-VovQsKaz5xc",
+ "fecha": "2026-10-08",
+ "fuentes": {"secciones": "narrativa/secciones.json", "densidad": "narrativa/densidad.json (narrativa.py)"},
+ "uso": "A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir",
+ "regla": "no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)",
+ "estructura": [
+  {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.1, "fin_s": 3.6, "que_hace": "abre con el anuncio en boca de la marca: frase de lanzamiento dicha como la diria la empresa", "s_por_cambio": 1.75, "palabras_por_plano": 4.5, "efectos": 0},
+  {"nombre": "es_de_google", "funcion": "PRUEBA", "inicio_s": 3.6, "fin_s": 5.6, "que_hace": "atribuye el anuncio a una marca grande y lo fecha: la autoridad la pone el nombre, no el autor", "s_por_cambio": 0.67, "palabras_por_plano": 2.0, "efectos": 0},
+  {"nombre": "resultados", "funcion": "DEMOSTRACION", "inicio_s": 5.6, "fin_s": 13.1, "que_hace": "las cifras del anuncio en pantalla, una por plano, con el area donde gana: el dato primero, la explicacion despues", "s_por_cambio": 1.25, "palabras_por_plano": 3.33, "efectos": 0},
+  {"nombre": "no_podes_probarlo", "funcion": "CONTRASTE", "inicio_s": 13.1, "fin_s": 17.9, "que_hace": "arma la expectativa ('vas a poder probarlo hoy') y la tira abajo en la palabra siguiente; el corte mas rapido del video cae justo ahi", "s_por_cambio": 0.69, "palabras_por_plano": 2.86, "efectos": 0},
+  {"nombre": "quien_lo_tiene", "funcion": "MATIZ", "inicio_s": 17.9, "fin_s": 21.5, "que_hace": "aclara a quien si le llega y en que orden: convierte la mala noticia en una lista de acceso", "s_por_cambio": 1.2, "palabras_por_plano": 3.33, "efectos": 0},
+  {"nombre": "lo_que_hicieron", "funcion": "REVELACION", "inicio_s": 21.5, "fin_s": 27.2, "que_hace": "el dato que reencuadra todo: la propia marca ya esta migrando, con la cifra enorme en pantalla", "s_por_cambio": 0.95, "palabras_por_plano": 3.33, "efectos": 0},
+  {"nombre": "que_hacer", "funcion": "PUNTO", "inicio_s": 27.2, "fin_s": 33.0, "que_hace": "habla directo al que ya usa la herramienta rival: no te cambies, probalo en un trabajo real", "s_por_cambio": 0.97, "palabras_por_plano": 3.67, "efectos": 0},
+  {"nombre": "cta", "funcion": "CTA", "inicio_s": 33.0, "fin_s": 38.5, "que_hace": "ofrece la guia de comparacion a cambio de una palabra en los comentarios", "s_por_cambio": 2.75, "palabras_por_plano": 9.5, "efectos": 0}
+ ],
+ "gramatica": {
+  "orden": "HOOK (anuncio en boca de la marca) -> PRUEBA (de quien es) -> DEMOSTRACION (cifras) -> CONTRASTE (no lo podes probar) -> MATIZ (quien si) -> REVELACION (lo que la marca ya hace) -> PUNTO (que hacer) -> CTA",
+  "hitos": {"gancho_termina_s": 3.6, "prueba_termina_s": 5.6, "arranque_pct_del_video": 14.6, "cta_pct": 85.9},
+  "peso_por_funcion_pct": {"HOOK": 9.1, "PRUEBA": 5.2, "DEMOSTRACION": 19.5, "CONTRASTE": 12.5, "MATIZ": 9.4, "REVELACION": 14.8, "PUNTO": 15.1, "CTA": 14.3},
+  "gancho": "un solo plano de 3,5 s: la frase de lanzamiento del producto leida como noticia. El golpe no esta en el gancho sino en el CONTRASTE del segundo 13 ('pensarias que podes probarlo hoy' / 'no podes'): ese tramo es el mas cortado del video (0,69 s por cambio) y ahi esta la retencion"
+ },
+ "densidad": {
+  "global": {"duracion_s": 38.4, "palabras": 126, "palabras_por_s": 3.28, "oraciones": 14, "cambios": 27, "cambios_por_min": 42.19, "s_por_cambio": 1.37, "palabras_por_plano": 4.5, "efectos": 0, "cambios_entre_oraciones_pct": 44.44, "cambios_en_enfasis_pct": 40.74},
+  "lectura": [
+   "42 cambios por minuto con 4,5 palabras por plano: el corte es tan rapido como el habla y no hay ningun efecto de sonido en todo el video (la musica hace ese trabajo)",
+   "el tramo mas rapido es el contraste del segundo 13 (0,69 s por cambio, 2,86 palabras por plano): el video acelera justo cuando quiere que el espectador sienta el giro",
+   "el CTA es lo mas quieto (2,75 s por cambio, 9,5 palabras por plano): baja el ritmo cuando ya no hay que convencer",
+   "40,7 % de los cambios caen en una palabra enfatizada y 44,4 % dentro de una oracion: el corte sigue el enfasis de la voz y no espera el punto",
+   "los planos de una sola palabra son la norma en las secciones de cifras (2,0 palabras por plano en la presentacion de la marca)"
+  ]
+ },
+ "dispositivos_de_retencion": [
+  {"t": 0.1, "tipo": "anuncio citado", "ejemplo": "\"Gemini 4 Argon, our next era of frontier intelligence\""},
+  {"t": 3.6, "tipo": "autoridad por marca", "ejemplo": "\"That's Google's new model announced today\""},
+  {"t": 5.6, "tipo": "promesa de dato", "ejemplo": "\"It hit 77.9% on deep SWE, a real world coding test\""},
+  {"t": 13.1, "tipo": "contradiccion", "ejemplo": "\"So you'd think you can try Gemini 4 Argon today. You can't.\""},
+  {"t": 21.5, "tipo": "anticipacion", "ejemplo": "\"But here's the best part\""},
+  {"t": 22.5, "tipo": "cifra que reencuadra", "ejemplo": "\"Google's own Argon agents are moving over 800,000 lines of code to the Rust language\""},
+  {"t": 27.2, "tipo": "llamado directo", "ejemplo": "\"But here's the trick if you build with Claude Code\""},
+  {"t": 29.1, "tipo": "consejo negativo", "ejemplo": "\"Don't jump ship\""},
+  {"t": 33.0, "tipo": "CTA con palabra clave", "ejemplo": "\"comment Galaxy\""}
+ ],
+ "patron_de_retencion": "los dispositivos van cada 3-6 s: anuncio, autoridad, cifra, contradiccion, anticipacion, cifra que reencuadra y consejo. No hay historia ni loop abierto: la retencion la hace la contradiccion del segundo 13, que abre una pregunta ('entonces como lo pruebo?') que se responde 8 s despues"
+}

@@ -1,0 +1,59 @@
+{
+ "referencia": "nick-automates-nAK_Vr_yyqo",
+ "fecha": "2026-10-08",
+ "fuentes": {
+  "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
+  "voz": "audio/voz.json",
+  "sfx": "audio/sfx/sfx.json",
+  "hojas_sfx": [],
+  "espectrogramas": ["audio/_exploracion/resto_espectro_completo.png", "audio/_exploracion/resto_espectro_0-30s.png"],
+  "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
+ },
+ "voz": {
+  "medidas": {
+   "voz": {"integrado_lufs": -15.9, "rango_lra": 1.9, "pico_verdadero_dbtp": -1.2},
+   "resto": {"integrado_lufs": -38.9, "rango_lra": 5.0, "pico_verdadero_dbtp": -13.6},
+   "fondo": {"resto_en_pausas_dbfs": null, "resto_con_voz_dbfs": -43.9, "voz_dbfs": -18.8, "voz_sobre_fondo_db": null},
+   "habla": {"palabras": 96, "duracion_s": 21.2, "palabras_por_s": 4.53, "tiempo_hablando_pct": 76.8},
+   "pausas": {"n_mas_03": 0, "n_mas_06": 0, "mediana_entre_palabras_s": 0.0, "p90_entre_palabras_s": 0.1, "max_s": 0.3},
+   "tono": {"mediana_hz": 106.6, "rango_p10_p90_st": 8.5, "movimiento_st_por_s": 29.1}
+  },
+  "lectura": "voz pareja (-15,9 LUFS, 1,9 LU) que habla a 4,53 palabras/s: la segunda mas rapida de las siete, y sin ninguna pausa de mas de 0,3 s. El movimiento de tono es el mas alto (29,1 st/s) dentro de un rango chico (8,5 semitonos): cambia de tono muy seguido pero sin escaparse del registro"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [],
+  "bajo_la_voz_db": 25.1,
+  "ducking_db": null,
+  "tempo_bpm": null,
+  "medida": "musica.py no marco ningun tramo (cobertura 0 %): el video dura 21 s y los tramos necesitan ventanas sostenidas que aca no llegan al minimo. El nivel se estimo con voz.json: el resto queda 25,1 dB bajo la voz (-43,9 dBFS con voz contra -18,8 de la voz). El espectrograma muestra pulsos anchos y regulares de 40-100 Hz de punta a punta, con la forma de una pista y no de una cama: hay musica",
+  "lectura": "Pablo declaro que esta referencia lleva musica y manda sobre la herramienta (A-030), asi que hay musica aunque musica.py no la haya marcado. La diferencia se anota en ejecucion.md. Es la pista mas discreta de las cuatro: 25,1 dB bajo la voz, contra 9,8 de jack, 15,4 de jay y 17,9 de duncan. El tempo no se pudo medir (no hay tramo del que sacarlo) y no hay ducking medible (la voz no para en ningun momento)",
+  "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-08) + voz.json para el nivel"
+ },
+ "efectos": {
+  "candidatos": {
+   "n": 0,
+   "por_banda": {"sub": 0, "medio": 0, "agudo": 0},
+   "con_evento_cercano": 0,
+   "en_primeros_35s": 0,
+   "mediana_delta_evento_ms": null
+  },
+  "clasificados": {},
+  "disenados": 0,
+  "en_gancho_0_40s": 0,
+  "despues_de_40s": 0,
+  "sincronia": {"mediana_delta_evento_ms": null, "n_con_evento": 0, "lectura": "no hay ningun efecto que sincronizar"},
+  "bajo_umbral_vistos_en_espectrograma": [
+   "todo el video: pulsos anchos y regulares en la banda de 40-100 Hz = la musica, sin notas visibles arriba",
+   "el resto del espectro son rayas verticales de 150-3000 Hz: residuo de la voz, sin ningun golpe suelto"
+  ],
+  "tipos": {}
+ },
+ "reglas_sincronia": [
+  "corte -> lienzo nuevo en la palabra que lo nombra (A04): los 13 eventos dentro de los 200 ms",
+  "sin efectos agregados: la musica y el corte hacen el ritmo",
+  "la musica no se corta en ningun momento del video"
+ ],
+ "mezcla": "voz adelante, musica a 25,1 dB por debajo y sin ningun efecto agregado. Es la mezcla mas simple de las siete: la voz rapida y el corte sostienen los 21 s"
+}

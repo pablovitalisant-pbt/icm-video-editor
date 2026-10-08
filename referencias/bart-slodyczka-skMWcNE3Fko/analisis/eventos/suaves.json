@@ -1,0 +1,44 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\bart-slodyczka-skMWcNE3Fko\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 0.0,
+      "t_fin": 0.467133,
+      "suma": 7.67,
+      "n": 1,
+      "palabra_antes": null,
+      "palabra_despues": "Claude",
+      "delta_palabra_ms": 91
+    },
+    {
+      "tipo": "pico",
+      "t": 28.361667,
+      "puntaje": 3.213,
+      "n": 2,
+      "palabra_antes": "it.",
+      "palabra_despues": "If",
+      "delta_palabra_ms": 83
+    }
+  ],
+  "resumen": {
+    "n": 2,
+    "n_picos": 1,
+    "n_graduales": 1
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

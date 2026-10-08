@@ -1,0 +1,224 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\jay-e-robonuggets-4Lg1cQtOjJc\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "pico",
+      "t": 0.4,
+      "puntaje": 1.711,
+      "n": 1,
+      "palabra_antes": "new",
+      "palabra_despues": "to",
+      "delta_palabra_ms": 51
+    },
+    {
+      "tipo": "gradual",
+      "t": 5.666667,
+      "t_fin": 6.133333,
+      "suma": 8.463,
+      "n": 2,
+      "palabra_antes": "Cloud",
+      "palabra_despues": "Memo,",
+      "delta_palabra_ms": -53
+    },
+    {
+      "tipo": "gradual",
+      "t": 6.166667,
+      "t_fin": 6.633333,
+      "suma": 7.706,
+      "n": 3,
+      "palabra_antes": "Memo,",
+      "palabra_despues": "which",
+      "delta_palabra_ms": 148
+    },
+    {
+      "tipo": "gradual",
+      "t": 6.666667,
+      "t_fin": 7.133333,
+      "suma": 10.369,
+      "n": 4,
+      "palabra_antes": "gives",
+      "palabra_despues": "Cloud",
+      "delta_palabra_ms": 88
+    },
+    {
+      "tipo": "gradual",
+      "t": 7.166667,
+      "t_fin": 7.633333,
+      "suma": 8.734,
+      "n": 5,
+      "palabra_antes": "memory",
+      "palabra_despues": "across",
+      "delta_palabra_ms": -152
+    },
+    {
+      "tipo": "gradual",
+      "t": 7.666667,
+      "t_fin": 8.133333,
+      "suma": 10.106,
+      "n": 6,
+      "palabra_antes": "across",
+      "palabra_despues": "every",
+      "delta_palabra_ms": 228
+    },
+    {
+      "tipo": "gradual",
+      "t": 8.166667,
+      "t_fin": 8.633333,
+      "suma": 10.199,
+      "n": 7,
+      "palabra_antes": "every",
+      "palabra_despues": "session,",
+      "delta_palabra_ms": 9
+    },
+    {
+      "tipo": "gradual",
+      "t": 8.666667,
+      "t_fin": 9.133333,
+      "suma": 8.784,
+      "n": 8,
+      "palabra_antes": "so",
+      "palabra_despues": "it'll",
+      "delta_palabra_ms": -31
+    },
+    {
+      "tipo": "gradual",
+      "t": 15.033333,
+      "t_fin": 15.5,
+      "suma": 9.866,
+      "n": 9,
+      "palabra_antes": "called",
+      "palabra_despues": "Find",
+      "delta_palabra_ms": -114
+    },
+    {
+      "tipo": "gradual",
+      "t": 15.533333,
+      "t_fin": 16.0,
+      "suma": 12.37,
+      "n": 10,
+      "palabra_antes": "Find",
+      "palabra_despues": "Skills.",
+      "delta_palabra_ms": -173
+    },
+    {
+      "tipo": "gradual",
+      "t": 16.033333,
+      "t_fin": 16.5,
+      "suma": 11.866,
+      "n": 11,
+      "palabra_antes": "Skills.",
+      "palabra_despues": "You",
+      "delta_palabra_ms": -213
+    },
+    {
+      "tipo": "gradual",
+      "t": 16.533333,
+      "t_fin": 17.0,
+      "suma": 14.195,
+      "n": 12,
+      "palabra_antes": "just",
+      "palabra_despues": "tell",
+      "delta_palabra_ms": -53
+    },
+    {
+      "tipo": "gradual",
+      "t": 17.033333,
+      "t_fin": 17.5,
+      "suma": 11.364,
+      "n": 13,
+      "palabra_antes": "what",
+      "palabra_despues": "you're",
+      "delta_palabra_ms": -32
+    },
+    {
+      "tipo": "gradual",
+      "t": 17.533333,
+      "t_fin": 18.0,
+      "suma": 12.259,
+      "n": 14,
+      "palabra_antes": "building",
+      "palabra_despues": "and",
+      "delta_palabra_ms": -252
+    },
+    {
+      "tipo": "gradual",
+      "t": 20.6,
+      "t_fin": 21.066667,
+      "suma": 6.192,
+      "n": 15,
+      "palabra_antes": "Cloud,",
+      "palabra_despues": "pick",
+      "delta_palabra_ms": 23
+    },
+    {
+      "tipo": "gradual",
+      "t": 23.8,
+      "t_fin": 24.266667,
+      "suma": 10.197,
+      "n": 16,
+      "palabra_antes": "any",
+      "palabra_despues": "doc,",
+      "delta_palabra_ms": -113
+    },
+    {
+      "tipo": "gradual",
+      "t": 24.3,
+      "t_fin": 24.766667,
+      "suma": 9.505,
+      "n": 17,
+      "palabra_antes": "doc,",
+      "palabra_despues": "which",
+      "delta_palabra_ms": 90
+    },
+    {
+      "tipo": "gradual",
+      "t": 24.8,
+      "t_fin": 25.266667,
+      "suma": 11.337,
+      "n": 18,
+      "palabra_antes": "turns",
+      "palabra_despues": "your",
+      "delta_palabra_ms": 92
+    },
+    {
+      "tipo": "gradual",
+      "t": 25.3,
+      "t_fin": 25.766667,
+      "suma": 9.648,
+      "n": 19,
+      "palabra_antes": "Word",
+      "palabra_despues": "docs,",
+      "delta_palabra_ms": 14
+    },
+    {
+      "tipo": "gradual",
+      "t": 25.8,
+      "t_fin": 26.266667,
+      "suma": 7.252,
+      "n": 20,
+      "palabra_antes": "your",
+      "palabra_despues": "PowerPoint",
+      "delta_palabra_ms": 97
+    }
+  ],
+  "resumen": {
+    "n": 20,
+    "n_picos": 1,
+    "n_graduales": 19
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

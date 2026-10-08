@@ -1,0 +1,46 @@
+{
+ "referencia": "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc",
+ "fecha": "2026-10-08",
+ "fuentes": {"secciones": "narrativa/secciones.json", "densidad": "narrativa/densidad.json (narrativa.py)"},
+ "uso": "A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir",
+ "regla": "no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)",
+ "estructura": [
+  {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.1, "fin_s": 4.9, "que_hace": "enumera lo que NO hace falta (camara, actor, estudio): despeja los tres obstaculos antes de decir que es", "s_por_cambio": 1.2, "palabras_por_plano": 4.0, "efectos": 1},
+  {"nombre": "que_es", "funcion": "PROMESA", "inicio_s": 4.9, "fin_s": 8.4, "que_hace": "nombra la herramienta y el modulo: el objeto con nombre propio, apenas 4 s despues de la promesa", "s_por_cambio": 0.88, "palabras_por_plano": 2.75, "efectos": 0},
+  {"nombre": "como_funciona", "funcion": "DEMOSTRACION", "inicio_s": 8.4, "fin_s": 15.6, "que_hace": "los tres pasos que hace el usuario y el resultado: la receta completa, sin pantalla de producto", "s_por_cambio": 2.4, "palabras_por_plano": 7.67, "efectos": 0},
+  {"nombre": "para_quien", "funcion": "DEMOSTRACION", "inicio_s": 15.6, "fin_s": 21.0, "que_hace": "dos casos de uso opuestos (el canal sin cara y el que vende algo): para que sirve, mostrado con la palabra de cada uno", "s_por_cambio": 0.54, "palabras_por_plano": 2.0, "efectos": 0},
+  {"nombre": "no_una_sola_cara", "funcion": "MATIZ", "inicio_s": 21.0, "fin_s": 26.3, "que_hace": "responde la objecion obvia ('va a quedar siempre la misma cara') con la grilla de personas y su nombre", "s_por_cambio": 0.66, "palabras_por_plano": 2.5, "efectos": 5},
+  {"nombre": "remate", "funcion": "PAYOFF", "inicio_s": 26.3, "fin_s": 28.4, "que_hace": "cierra con la inversion de roles: vos pones las palabras y el otro las filma", "s_por_cambio": 0.42, "palabras_por_plano": 2.2, "efectos": 0},
+  {"nombre": "cta", "funcion": "CTA", "inicio_s": 28.4, "fin_s": 30.3, "que_hace": "pide una palabra en los comentarios a cambio del enlace", "s_por_cambio": 1.9, "palabras_por_plano": 8.0, "efectos": 0}
+ ],
+ "gramatica": {
+  "orden": "HOOK (lo que no hace falta) -> PROMESA (nombre) -> DEMOSTRACION (como funciona) -> DEMOSTRACION (para quien) -> MATIZ (no una sola cara) -> PAYOFF -> CTA",
+  "hitos": {"gancho_termina_s": 4.9, "promesa_termina_s": 8.4, "arranque_pct_del_video": 27.8, "cta_pct": 94.0},
+  "peso_por_funcion_pct": {"HOOK": 15.9, "PROMESA": 11.6, "DEMOSTRACION": 41.7, "MATIZ": 17.5, "PAYOFF": 7.0, "CTA": 6.3},
+  "gancho": "no promete un resultado: saca de encima tres excusas ('sin camara, sin actor, sin estudio') en una oracion de 16 palabras. El nombre del producto aparece a los 4,9 s, el mas temprano de los siete junto con jay: el video no hace esperar para decir que es"
+ },
+ "densidad": {
+  "global": {"duracion_s": 30.2, "palabras": 109, "palabras_por_s": 3.61, "oraciones": 10, "cambios": 28, "cambios_por_min": 55.63, "s_por_cambio": 1.04, "palabras_por_plano": 3.76, "efectos": 6, "cambios_entre_oraciones_pct": 17.86, "cambios_en_enfasis_pct": 17.86},
+  "lectura": [
+   "el ritmo mas alto de los siete: 55,6 cambios por minuto con solo 3,76 palabras por plano, en apenas 30 s",
+   "tiene dos picos muy marcados: la seccion de casos de uso (0,54 s por cambio, 9 cambios en 5,4 s) y la grilla de avatares (0,66 s por cambio, 7 cambios en 5,3 s, con 5 de los 6 efectos del video)",
+   "el remate es la seccion mas cortada de todas las referencias (0,42 s por cambio): 4 planos en 2,1 s",
+   "entre el gancho y el remate hay un valle en el medio (2,4 s por cambio en la receta): el video respira antes de la racha de avatares",
+   "17,9 % de los cambios caen entre oraciones y 17,9 % en palabra enfatizada: el corte sigue el catalogo de ejemplos, no la voz",
+   "los 6 efectos se concentran en dos puntos: el boom del arranque y los 5 clicks de la racha de avatares (23-26 s)"
+  ]
+ },
+ "dispositivos_de_retencion": [
+  {"t": 0.1, "tipo": "despeja obstaculos", "ejemplo": "\"without a camera, an actor, or a studio\""},
+  {"t": 4.9, "tipo": "concepto con nombre propio", "ejemplo": "\"It's called Submagic, and this is their AI Actors Studio\""},
+  {"t": 8.4, "tipo": "pasos con el usuario como sujeto", "ejemplo": "\"You pick a presenter, type your script, and choose a voice\""},
+  {"t": 11.2, "tipo": "anticipacion", "ejemplo": "\"it generates a real-looking person on camera actually saying your words\""},
+  {"t": 15.6, "tipo": "caso de uso", "ejemplo": "\"a faceless channel can post every day\""},
+  {"t": 17.8, "tipo": "caso de uso opuesto", "ejemplo": "\"anyone selling something can make an ad without hiring a creator\""},
+  {"t": 21.0, "tipo": "objeccion respondida", "ejemplo": "\"You're not just stuck with one face either\""},
+  {"t": 22.9, "tipo": "catalogo que se ve", "ejemplo": "\"There's a whole lineup so you match the presenter to whatever you're making\""},
+  {"t": 26.3, "tipo": "remate invertido", "ejemplo": "\"You write the words and it films them for you\""},
+  {"t": 28.4, "tipo": "CTA con palabra clave", "ejemplo": "\"comment actors and I'll send you the link\""}
+ ],
+ "patron_de_retencion": "un dispositivo cada 2-3 s, el mas apretado de los siete. La estructura es la de una ficha tecnica contada rapido: que no hace falta, como se llama, que hace el usuario, para quien sirve, la objeccion y el remate. La racha final de avatares (5 cortes y 5 clicks en 3 s) es el pico de retencion, justo antes del CTA"
+}

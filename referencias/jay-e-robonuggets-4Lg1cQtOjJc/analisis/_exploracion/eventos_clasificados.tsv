@@ -1,0 +1,6 @@
+n	t	de	a	que	palabra	transicion
+1	2.867	TARJETA_PERSONA	TARJETA_PERSONA	el titulo '3 free plugins' se pinta de naranja y aparece la pildora 'that you'	should	
+2	5.067	TARJETA_PERSONA	BROLL	corte al b-roll del escritorio con la pildora 'should install'	The	CORTE_SECO
+3	11.533	TARJETA_PERSONA	TARJETA_PERSONA	transicion con desenfoque: de la tarjeta del panel a la tarjeta 'Without explaining all over again'	you	TRANS_DESENFOQUE
+4	14.4	TARJETA_PERSONA	TARJETA_PERSONA_CIRCULO	transicion con desenfoque a la tarjeta 'The second is Find Skills', con la persona en un circulo	second	TRANS_DESENFOQUE
+5	23.2	TARJETA_PERSONA	TARJETA_PERSONA	transicion con desenfoque a la tarjeta 'The third is AnyDoc'	is	TRANS_DESENFOQUE

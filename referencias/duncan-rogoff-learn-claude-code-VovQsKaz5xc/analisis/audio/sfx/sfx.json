@@ -1,0 +1,154 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\duncan-rogoff-learn-claude-code-VovQsKaz5xc\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 36.343,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 0.05,
+      "sobre_base_db": 21.528,
+      "banda": "agudo",
+      "inicio_s": 0.05,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 1,
+        "t": 0.066667
+      },
+      "delta_evento_ms": 17,
+      "palabra_antes": null,
+      "palabra_despues": "Gemini",
+      "delta_palabra_ms": 1
+    },
+    {
+      "n": 2,
+      "pico_s": 10.95,
+      "sobre_base_db": 19.681,
+      "banda": "medio",
+      "inicio_s": 10.8,
+      "dur_s": 0.25,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 3,
+        "t": 11.3
+      },
+      "delta_evento_ms": 500,
+      "palabra_antes": "leads",
+      "palabra_despues": "tests",
+      "delta_palabra_ms": 118
+    },
+    {
+      "n": 3,
+      "pico_s": 13.85,
+      "sobre_base_db": 23.196,
+      "banda": "medio",
+      "inicio_s": 13.75,
+      "dur_s": 0.2,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 4,
+        "t": 14.166667
+      },
+      "delta_evento_ms": 417,
+      "palabra_antes": "can",
+      "palabra_despues": "try",
+      "delta_palabra_ms": -30
+    },
+    {
+      "n": 4,
+      "pico_s": 17.35,
+      "sobre_base_db": 22.826,
+      "banda": "medio",
+      "inicio_s": 17.3,
+      "dur_s": 0.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 8,
+        "t": 17.9
+      },
+      "delta_evento_ms": 600,
+      "palabra_antes": "cyber",
+      "palabra_despues": "defenders.",
+      "delta_palabra_ms": -118
+    },
+    {
+      "n": 5,
+      "pico_s": 22.3,
+      "sobre_base_db": 21.904,
+      "banda": "medio",
+      "inicio_s": 22.15,
+      "dur_s": 0.25,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 10,
+        "t": 22.433333
+      },
+      "delta_evento_ms": 283,
+      "palabra_antes": "part.",
+      "palabra_despues": "Google's",
+      "delta_palabra_ms": -4
+    },
+    {
+      "n": 6,
+      "pico_s": 23.2,
+      "sobre_base_db": 20.069,
+      "banda": "medio",
+      "inicio_s": 23.15,
+      "dur_s": 0.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 10,
+        "t": 22.433333
+      },
+      "delta_evento_ms": -717,
+      "palabra_antes": "own",
+      "palabra_despues": "Argon",
+      "delta_palabra_ms": 56
+    },
+    {
+      "n": 7,
+      "pico_s": 27.95,
+      "sobre_base_db": 21.823,
+      "banda": "medio",
+      "inicio_s": 27.85,
+      "dur_s": 0.2,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 10,
+        "t": 27.766667
+      },
+      "delta_evento_ms": -83,
+      "palabra_antes": "trick",
+      "palabra_despues": "if",
+      "delta_palabra_ms": 2
+    }
+  ],
+  "resumen": {
+    "n": 7,
+    "por_banda": {
+      "sub": 0,
+      "medio": 6,
+      "agudo": 1
+    },
+    "con_evento_cercano": 7,
+    "en_primeros_35s": 7,
+    "mediana_delta_evento_ms": 283
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

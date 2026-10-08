@@ -1,0 +1,22 @@
+{
+  "id": "nick-automates-nAK_Vr_yyqo",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.youtube.com/shorts/nAK_Vr_yyqo",
+    "titulo": "You Don't Need to Pay for Booking Tools Anymore, Instead use Replit AI to Build Your Own",
+    "canal": "Nick Automates",
+    "fecha_publicacion": "2026-10-07",
+    "vistas_al_ingresar": 2532,
+    "duracion_informada_s": 21
+  },
+  "fecha_ingesta": "2026-10-08",
+  "archivo": "reference.mp4",
+  "formato_descargado": "137+140-7",
+  "tamano_bytes": 5122311,
+  "sha256": "389D78ABE362EE0BB8CF33A97C21AC131AA5894741A962C0AC2EFC12FE439ACA",
+  "duracion_medida_s": 21.292698,
+  "video": {"codec": "h264", "ancho": 1080, "alto": 1920, "fps": "30/1"},
+  "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
+  "validacion": "ok: duración medida a menos de 1 s de la informada",
+  "musica_declarada": "si"
+}

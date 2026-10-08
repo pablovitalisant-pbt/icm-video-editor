@@ -1,0 +1,7 @@
+n	t	tipo	clase	que
+1	35.5	gradual	FRASE_CRECE	el caption pasa de 'landslide,' a 'But it made'
+2	36	gradual	GRAFICO_SE_ARMA	el grafico de barras se enfoca y aparece dentro de la tarjeta
+3	43.6	pico	GRAFICO_SE_ARMA	aparece la pantalla verde del telefono con el sobre detras de la persona
+4	62.233	pico	GRAFICO_SE_ARMA	aparece el anillo de flechas entre el sobre y el telefono
+5	67.7	pico	GRAFICO_SE_ARMA	aparece la placa 'highlevel' con las flechas
+6	68.167	pico	GRAFICO_SE_ARMA	aparece la tarjeta de texto 'What is RCS?' arriba

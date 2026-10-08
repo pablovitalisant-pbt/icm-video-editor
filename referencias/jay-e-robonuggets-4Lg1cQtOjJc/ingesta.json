@@ -1,0 +1,22 @@
+{
+  "id": "jay-e-robonuggets-4Lg1cQtOjJc",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.youtube.com/shorts/4Lg1cQtOjJc",
+    "titulo": "3 free Claude Code plugins to install first #shorts",
+    "canal": "Jay E | RoboNuggets",
+    "fecha_publicacion": "2026-09-25",
+    "vistas_al_ingresar": 18278,
+    "duracion_informada_s": 32
+  },
+  "fecha_ingesta": "2026-10-08",
+  "archivo": "reference.mp4",
+  "formato_descargado": "137+140-20",
+  "tamano_bytes": 8079792,
+  "sha256": "C2CDD84C48F2A25C84ADA740D3354084D7D12E9909C2316536225347E86D9177",
+  "duracion_medida_s": 32.438277,
+  "video": {"codec": "h264", "ancho": 1080, "alto": 1920, "fps": "30/1"},
+  "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
+  "validacion": "ok: duración medida a menos de 1 s de la informada",
+  "musica_declarada": "si"
+}

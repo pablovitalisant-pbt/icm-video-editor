@@ -1,0 +1,43 @@
+{
+ "referencia": "nick-automates-nAK_Vr_yyqo",
+ "fecha": "2026-10-08",
+ "fuentes": {"secciones": "narrativa/secciones.json", "densidad": "narrativa/densidad.json (narrativa.py)"},
+ "uso": "A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir",
+ "regla": "no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)",
+ "estructura": [
+  {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.0, "fin_s": 2.0, "que_hace": "arranca por la conclusion: ya no hace falta pagar por eso, dicho como si fuera una noticia", "s_por_cambio": 0.5, "palabras_por_plano": 2.75, "efectos": 0},
+  {"nombre": "lo_construi", "funcion": "PROMESA", "inicio_s": 2.0, "fin_s": 4.8, "que_hace": "dice que lo hizo el mismo y agrega el extra que lo hace util: ademas cobra", "s_por_cambio": 0.56, "palabras_por_plano": 2.4, "efectos": 0},
+  {"nombre": "como_lo_hice", "funcion": "DEMOSTRACION", "inicio_s": 4.8, "fin_s": 10.9, "que_hace": "una sola accion y el listado de lo que salio armado solo: la entrada minima y la salida maxima", "s_por_cambio": 2.03, "palabras_por_plano": 8.0, "efectos": 0},
+  {"nombre": "pagos", "funcion": "DEMOSTRACION", "inicio_s": 10.9, "fin_s": 16.8, "que_hace": "la segunda peticion y por que salio en un solo intento: la facilidad la explica un detalle tecnico", "s_por_cambio": 0.84, "palabras_por_plano": 3.71, "efectos": 0},
+  {"nombre": "extra_dominio", "funcion": "EXTRA", "inicio_s": 16.8, "fin_s": 19.4, "que_hace": "suma una posibilidad mas con el ejemplo propio: 'como hice yo'", "s_por_cambio": 1.3, "palabras_por_plano": 7.0, "efectos": 0},
+  {"nombre": "cta", "funcion": "CTA", "inicio_s": 19.4, "fin_s": 21.2, "que_hace": "dice que es gratis y manda al comentario fijado, sin nombrar un enlace", "s_por_cambio": 0.6, "palabras_por_plano": 3.0, "efectos": 0}
+ ],
+ "gramatica": {
+  "orden": "HOOK (ya no hace falta pagar) -> PROMESA (lo hice y cobra) -> DEMOSTRACION (una instruccion) -> DEMOSTRACION (segunda peticion) -> EXTRA (dominio propio) -> CTA",
+  "hitos": {"gancho_termina_s": 2.0, "promesa_termina_s": 4.8, "arranque_pct_del_video": 22.6, "cta_pct": 91.5},
+  "peso_por_funcion_pct": {"HOOK": 9.4, "PROMESA": 13.2, "DEMOSTRACION": 56.6, "EXTRA": 12.3, "CTA": 8.5},
+  "gancho": "11 palabras en 2,0 s (el gancho mas corto y mas rapido de los siete, 5,5 palabras/s): no hay pregunta ni contexto, directamente el resultado y el ahorro. La promesa llega a los 2 s y el video dura 21"
+ },
+ "densidad": {
+  "global": {"duracion_s": 21.2, "palabras": 96, "palabras_por_s": 4.53, "oraciones": 6, "cambios": 18, "cambios_por_min": 50.94, "s_por_cambio": 1.12, "palabras_por_plano": 5.05, "efectos": 0, "cambios_entre_oraciones_pct": 22.22, "cambios_en_enfasis_pct": 27.78},
+  "lectura": [
+   "el video mas corto de los siete (21 s) y el segundo mas denso en palabras (4,53 por segundo): cuenta lo mismo que los otros en la mitad del tiempo",
+   "la densidad va en U: el gancho y la promesa son los tramos mas cortados de todas las referencias (0,5 y 0,56 s por cambio, con 7 cortes en 4,8 s), el medio baja a 2,03 s y vuelve a subir al final (0,84 y 0,6 s)",
+   "22 % de los cambios caen entre oraciones y 28 % en palabra enfatizada: los cortes siguen el listado de lo que se armo solo",
+   "cero efectos de sonido: la musica va 25,1 dB bajo la voz y no se corta en todo el video",
+   "el tramo mas quieto es el de la primera instruccion (2,03 s por cambio, 8 palabras por plano): ahi el video deja leer la captura"
+  ]
+ },
+ "dispositivos_de_retencion": [
+  {"t": 0.1, "tipo": "arranca por la conclusion", "ejemplo": "\"They don't need to pay for a booking tool anymore\""},
+  {"t": 2.0, "tipo": "hecho por el autor", "ejemplo": "\"I just built my very own on Replit\""},
+  {"t": 3.0, "tipo": "extra inesperado", "ejemplo": "\"and it even takes payments\""},
+  {"t": 4.8, "tipo": "entrada minima, salida maxima", "ejemplo": "\"All I did was describe what I wanted, and it built the entire thing\""},
+  {"t": 6.4, "tipo": "catalogo de lo automatico", "ejemplo": "\"from calendar structure, availability rules, and even confirmation emails\""},
+  {"t": 10.9, "tipo": "segunda peticion", "ejemplo": "\"Then I asked it to add a way to receive payment\""},
+  {"t": 14.0, "tipo": "detalle tecnico que explica la facilidad", "ejemplo": "\"since Stripe was already built in, it was complete one-shot prompt from a single message\""},
+  {"t": 16.8, "tipo": "ejemplo propio", "ejemplo": "\"you can also add it live on your own domain, like I did\""},
+  {"t": 19.4, "tipo": "CTA al comentario fijado", "ejemplo": "\"It's free down below, just check the pinned comment\""}
+ ],
+ "patron_de_retencion": "un dispositivo cada 2 s en el arranque y cada 3-6 s despues: conclusion, autor, extra, entrada minima y catalogo. Todo el video es una sucesion de 'y ademas': cada tramo agrega una capacidad mas (pagos, dominio) sobre el mismo objeto, y cierra con el recurso gratis en el comentario fijado"
+}

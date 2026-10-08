@@ -1,0 +1,23 @@
+n	t	de	a	que	palabra	transicion
+1	0.033	TH	PERSONA_TARJETA	se arma el cuadro con la tarjeta 'Your Inbox VS Your Lockscreen'	The	
+2	4.3	PERSONA_TARJETA	PERSONA_TARJETA	cambia la captura de la tarjeta (aplicacion de correo)	We	CORTE_SECO
+3	9.167	PERSONA_TARJETA	PERSONA_TARJETA	cambia a un formulario en blanco (Info / Name / Company website / Role)	And	CORTE_SECO
+4	11.633	PERSONA_TARJETA	TARJETA_NEGRA	corte a 'Round 01 Open Rate'	Round	CORTE_SECO
+5	12.9	TARJETA_NEGRA	PERSONA_TARJETA	vuelta a la tarjeta de comparacion	Email	CORTE_SECO
+6	17.9	PERSONA_TARJETA	TARJETA_NEGRA	corte a 'Round 02 Click Through Rate'	Round	CORTE_SECO
+7	19.167	TARJETA_NEGRA	PERSONA_TARJETA	vuelta a la tarjeta de comparacion	With	CORTE_SECO
+8	24.867	PERSONA_TARJETA	TARJETA_NEGRA	corte a 'Round 03 Conversion Rate'	Round	CORTE_SECO
+9	26.367	TARJETA_NEGRA	PERSONA_TARJETA	vuelta a la tarjeta de comparacion	The	CORTE_SECO
+10	33.433	PERSONA_TARJETA	PERSONA_TARJETA	cambia a la tarjeta del grafico de barras 'Email Vs. SMS Marketing'	won	CORTE_SECO
+11	40.6	PERSONA_TARJETA	PERSONA_TARJETA_OBJETO	el grafico se achica y aparece el parlante 3d sobre la mesa	Most	CORTE_SECO
+12	42.033	PERSONA_TARJETA_OBJETO	PERSONA	sale el objeto y la tarjeta: solo la persona	as	CORTE_SECO
+13	42.933	PERSONA	PERSONA_TARJETA_OBJETO	vuelve el objeto 3d con la tarjeta	what	CORTE_SECO
+14	44.8	PERSONA_TARJETA_OBJETO	GRAFICO_FLOTANTE	aparece el diagrama de telefono y sobre con flechas circulares	Think	CORTE_SECO
+15	48.333	GRAFICO_FLOTANTE	PERSONA	sale todo, solo la persona	So	CORTE_SECO
+16	49.6	PERSONA	PERSONA_TARJETA	entra la tarjeta con el sobre y el telefono	Answers	CORTE_SECO
+17	50.933	PERSONA_TARJETA	PERSONA_TARJETA	cambia a la tarjeta del grafico con una barra resaltada en naranja	Email	CORTE_SECO
+18	54.533	PERSONA_TARJETA	PERSONA	sale la tarjeta, solo la persona	What	CORTE_SECO
+19	63.133	PERSONA	PERSONA_TARJETA	entra el diagrama de sobre y telefono con el anillo de flechas	because	CORTE_SECO
+20	65.367	PERSONA_TARJETA	BROLL	corte al b-roll en blanco y negro (manos en el pasto)	For	CORTE_SECO
+21	71.433	BROLL	PERSONA_TARJETA	vuelve a la persona con una tarjeta de texto y el telefono	You're	CORTE_SECO
+22	74.667	PERSONA_TARJETA	PERSONA_TARJETA	cambia la captura de la tarjeta a una pantalla de telefono con un recuadro naranja	And	CORTE_SECO

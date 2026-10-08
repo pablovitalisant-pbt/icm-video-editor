@@ -1,0 +1,82 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\jay-e-robonuggets-4Lg1cQtOjJc\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 32.438277,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 971,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 2.866667,
+      "fin_s": 3.066667,
+      "pico_s": 2.933333,
+      "pico": 14.798,
+      "n_cuadros": 4,
+      "clase": "animacion",
+      "palabra_antes": "you",
+      "palabra_despues": "should",
+      "delta_palabra_ms": -54
+    },
+    {
+      "n": 2,
+      "inicio_s": 5.066667,
+      "fin_s": 5.066667,
+      "pico_s": 5.066667,
+      "pico": 25.25,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "else.",
+      "palabra_despues": "The",
+      "delta_palabra_ms": 27
+    },
+    {
+      "n": 3,
+      "inicio_s": 11.533333,
+      "fin_s": 11.566667,
+      "pico_s": 11.566667,
+      "pico": 4.719,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "without",
+      "palabra_despues": "you",
+      "delta_palabra_ms": 85
+    },
+    {
+      "n": 4,
+      "inicio_s": 14.4,
+      "fin_s": 14.466667,
+      "pico_s": 14.466667,
+      "pico": 6.09,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "The",
+      "palabra_despues": "second",
+      "delta_palabra_ms": 19
+    },
+    {
+      "n": 5,
+      "inicio_s": 23.2,
+      "fin_s": 23.233333,
+      "pico_s": 23.2,
+      "pico": 4.586,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "third",
+      "palabra_despues": "is",
+      "delta_palabra_ms": -75
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 5,
+    "n_quietos": 0,
+    "n_cortes": 1,
+    "n_animaciones": 4,
+    "eventos_por_minuto": 9.248,
+    "mediana_entre_eventos_s": 4.667,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

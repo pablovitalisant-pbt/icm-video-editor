@@ -1,0 +1,65 @@
+{
+ "referencia": "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc",
+ "fecha": "2026-10-08",
+ "fuentes": {
+  "separacion": "audio/demucs/htdemucs/reference/ (vocals.wav, no_vocals.wav; no van a git)",
+  "voz": "audio/voz.json",
+  "sfx": "audio/sfx/sfx.json",
+  "hojas_sfx": ["audio/sfx/hojas/sfx_01.png"],
+  "espectrogramas": ["audio/_exploracion/resto_espectro_completo.png", "audio/_exploracion/resto_espectro_0-30s.png"],
+  "clasificacion": "audio/_exploracion/sfx_clasificados.tsv"
+ },
+ "voz": {
+  "medidas": {
+   "voz": {"integrado_lufs": -15.7, "rango_lra": 2.1, "pico_verdadero_dbtp": -1.2},
+   "resto": {"integrado_lufs": -36.8, "rango_lra": 13.0, "pico_verdadero_dbtp": -17.1},
+   "fondo": {"resto_en_pausas_dbfs": null, "resto_con_voz_dbfs": -38.0, "voz_dbfs": -18.7, "voz_sobre_fondo_db": null},
+   "habla": {"palabras": 109, "duracion_s": 30.1, "palabras_por_s": 3.63, "tiempo_hablando_pct": 75.9},
+   "pausas": {"n_mas_03": 0, "n_mas_06": 0, "mediana_entre_palabras_s": 0.0, "p90_entre_palabras_s": 0.1, "max_s": 0.2},
+   "tono": {"mediana_hz": 155.0, "rango_p10_p90_st": 8.5, "movimiento_st_por_s": 22.3}
+  },
+  "lectura": "voz pareja (-15,7 LUFS, 2,1 LU) y la mas aguda de las siete (155 Hz de mediana). Habla a 3,63 palabras/s y no hace ni una pausa de mas de 0,2 s: es un relato corrido, encadenado, sin respirar"
+ },
+ "musica": {
+  "hay": false,
+  "declarada": "no",
+  "tramos": [],
+  "bajo_la_voz_db": null,
+  "ducking_db": null,
+  "tempo_bpm": null,
+  "medida": "el resto queda 19,3 dB bajo la voz (-38,0 dBFS con voz contra -18,7 de la voz) y su espectro no tiene notas sostenidas ni pulso: hay una mancha grave solo en los primeros 2 s",
+  "lectura": "no hay musica: coincide con lo que declaro Pablo (A-030). El resto es el residuo de la voz y el boom del arranque",
+  "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-08)"
+ },
+ "efectos": {
+  "candidatos": {
+   "n": 7,
+   "por_banda": {"sub": 2, "medio": 0, "agudo": 5},
+   "con_evento_cercano": 7,
+   "en_primeros_35s": 7,
+   "mediana_delta_evento_ms": -100
+  },
+  "clasificados": {"DROP_BOOM": 1, "COLA": 1, "CLICK": 5},
+  "disenados": 6,
+  "en_gancho_0_40s": 6,
+  "despues_de_40s": 0,
+  "sincronia": {"mediana_delta_evento_ms": -100, "n_con_evento": 6, "lectura": "los cinco clicks caen pegados al corte de la grilla de avatares (23,05 / 23,70 / 24,35 / 25,10 / 25,80 s, mediana -100 ms por delante del corte): es la racha mas densa del video y el sonido la marca"},
+  "bajo_umbral_vistos_en_espectrograma": [
+   "0-2 s: mancha grave (20-150 Hz) que baja y queda: es el boom del arranque",
+   "14-15 s: dos lineas horizontales sostenidas a ~5 y ~6 kHz (un tono fijo, bajo el umbral)",
+   "todo el video: rayas verticales anchas = residuo de la voz, no efectos"
+  ],
+  "tipos": {
+   "DROP_BOOM": "barrido grave que baja y queda retumbando ~1,9 s en el arranque (0,1-2,0 s, sobre la miniatura del video)",
+   "CLICK": "raya aguda de 0,15-0,2 s en cada corte de la grilla de avatares (23,05 / 23,70 / 24,35 / 25,10 / 25,80 s)",
+   "COLA": "1,10-2,00 s: la cola del mismo boom del arranque, no un sonido aparte"
+  }
+ },
+ "reglas_sincronia": [
+  "corte -> tarjeta nueva en la palabra que la nombra (A04)",
+  "corte de la grilla de avatares -> click agudo junto al corte (mediana -100 ms)",
+  "arranque -> boom grave que retumba 2 s",
+  "despues de 26 s no hay ningun efecto: 0 en 4 s"
+ ],
+ "mezcla": "voz sola y adelante, sin musica; el resto son seis efectos: un boom de arranque y cinco clicks en la racha de avatares. La voz va corrida y sin pausas, asi que el corte es lo unico que marca el ritmo"
+}

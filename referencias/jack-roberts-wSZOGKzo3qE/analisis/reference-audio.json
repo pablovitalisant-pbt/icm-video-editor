@@ -1,0 +1,77 @@
+{
+  "referencia": "jack-roberts-wSZOGKzo3qE",
+  "fuente": "audio/voz.json, audio/sfx/sfx.json, audio/_exploracion/resto_espectro_completo.png, reference-technical.json (A05, 2026-10-03)",
+  "voz": {
+    "integrado_lufs": -13.5,
+    "rango_lra": 2.9,
+    "pico_verdadero_dbtp": -0.1,
+    "palabras_por_s": 3.52,
+    "tiempo_hablando_pct": 74.7,
+    "pausas": {
+      "mas_de_03_s": 1,
+      "mas_de_06_s": 0,
+      "maxima_s": 0.3,
+      "p90_entre_palabras_s": 0.2
+    },
+    "tono": {
+      "mediana_hz": 117.5,
+      "rango_semitonos": 12.3
+    },
+    "lectura": "voz fuerte y muy comprimida, pegada: no queda ninguna pausa de mas de 0,3 s en 29 s. La mezcla completa mide -12,6 LUFS, 2,9 LU, +0,2 dBTP."
+  },
+  "musica": {
+    "hay": true,
+    "medida": "el resto (todo lo que no es voz) mide -26,8 LUFS con rango 5,1 LU: 13,3 dB bajo la voz, de principio a fin. En el espectrograma: bajo sostenido de 30-150 Hz casi continuo y notas sueltas (lineas horizontales entre 500 Hz y 3 kHz).",
+    "lectura": "cama de musica electronica suave y continua, sin cambios de intensidad marcados; no baja bajo la voz porque la voz nunca para. Tres huecos cortos del bajo (~2,2 s, ~7,0 s, ~10,5 s) que coinciden a menos de 0,5 s con cortes de estado [2,64 / 7,34 / 9,88 s]: pueden ser parte de la musica o un corte de edicion; no se pudo distinguir.",
+    "tempo": "no medido: el pulso no se distingue en el espectrograma",
+    "declarada": "no dicho",
+    "tramos": [
+      {
+        "desde_s": 0.5,
+        "hasta_s": 29.5,
+        "bajo_la_voz_db": 11.2
+      }
+    ],
+    "bajo_la_voz_db": 11.2,
+    "ducking_db": null,
+    "tempo_bpm": 109.1,
+    "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-04)"
+  },
+  "efectos": {
+    "candidatos": 0,
+    "clasificados": 0,
+    "disenados": 0,
+    "bajo_el_umbral": [
+      {
+        "t_s": [
+          9.4,
+          10.2
+        ],
+        "que": "barrido que sube de ~600 Hz a ~1,6 kHz: riser o whoosh ascendente justo antes del corte de 9,88 s",
+        "clase": "RISER"
+      }
+    ],
+    "lectura": "sfx.py no encontro ningun sonido 18 dB sobre la mediana: los efectos, si los hay, estan mezclados dentro de la cama de musica y no sobresalen. No hay golpes graves ni drops sueltos."
+  },
+  "reglas_sincronia": [
+    {
+      "regla": "la voz no deja pausas de mas de 0,3 s",
+      "medida": "1 pausa > 0,3 s, 0 > 0,6 s en 29 s"
+    },
+    {
+      "regla": "la musica acompana todo el video a nivel constante",
+      "medida": "resto -26,8 LUFS, 13,3 dB bajo la voz"
+    },
+    {
+      "regla": "los cortes de imagen no llevan un efecto que sobresalga",
+      "medida": "0 candidatos en 26 eventos"
+    }
+  ],
+  "mezcla": {
+    "voz_lufs": -13.5,
+    "resto_lufs": -26.8,
+    "voz_sobre_resto_db": 13.3,
+    "total_lufs": -12.6,
+    "total_tp_dbtp": 0.2
+  }
+}

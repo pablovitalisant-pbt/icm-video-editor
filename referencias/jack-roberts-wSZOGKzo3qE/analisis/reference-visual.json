@@ -1,0 +1,91 @@
+{
+ "referencia": "jack-roberts-wSZOGKzo3qE",
+ "fuente": "eventos/eventos.json, eventos/suaves.json, _exploracion/eventos_clasificados.tsv, _exploracion/suaves_clasificados.tsv, secuencias/*.jpg (A04, 2026-10-03)",
+ "metricas": {
+  "duracion_s": 29.56,
+  "eventos": {"n": 26, "cortes": 18, "animaciones": 8, "por_minuto": 52.8, "mediana_entre_eventos_s": 1.10},
+  "gancho": {"tramo_s": [0, 4.03], "eventos": 5, "s_por_cambio": 0.58, "lectura": "el video entero es arranque: el gancho es el tramo mas denso, el resto baja a un cambio cada 0,7-1,1 s"},
+  "tramos_quietos": {"n": 0, "s": 0, "lectura": "nunca hay una imagen fija: lo que no cambia por corte se esta armando o moviendo"},
+  "cambios_bajo_umbral": {"n": 3, "clases": {"GRAFICO_SE_ARMA": 3}},
+  "sincronia_con_palabras": {"mediana_delta_ms": 69, "dentro_de_200_ms": "24 de 26", "antes_de_la_palabra": "19 de 26", "lectura": "el cambio cae ~0,07 s antes de la palabra que nombra lo que se ve"},
+  "tiempo_por_estado_s": {"PARTIDA": 12.57, "COMPLETA_CLARA": 7.78, "COMPLETA_OSCURA": 4.34, "PERSONA": 0.67, "MOSAICO_CTA": 4.13},
+  "tiempo_por_estado_pct": {"PARTIDA": 43, "COMPLETA_CLARA": 26, "COMPLETA_OSCURA": 15, "PERSONA": 2, "MOSAICO_CTA": 14},
+  "duracion_de_cada_estado_s": {"minimo": 0.67, "maximo": 2.77, "tipico": "1,0-2,4"}
+ },
+ "estados": {
+  "PARTIDA": "pantalla partida en dos mitades: grafico arriba (y 0-955 de 1920, de borde a borde, incluido el borde de arriba) y la persona abajo (y 955-1920), encuadrada de pecho hacia arriba con la cara hacia y 1150-1350; subtitulo sobre la costura",
+  "COMPLETA_CLARA": "grafico a pantalla completa sobre fondo claro con degradado suave; el contenido ocupa el tercio de arriba y el centro; subtitulo hacia y 1250",
+  "COMPLETA_OSCURA": "grafico a pantalla completa sobre fondo oscuro con un resplandor de color detras del objeto; subtitulo hacia y 1250",
+  "PERSONA": "la persona a pantalla completa, cerrada (la cara ocupa ~60 % del ancho), sin grafico; solo el subtitulo",
+  "MOSAICO_CTA": "cierre: mosaico de tarjetas (miniaturas de otros videos del canal) sobre gris claro, flotando despacio; subtitulo al centro"
+ },
+ "camara": {
+  "camaras": 1,
+  "encuadres": ["medio (pecho hacia arriba) dentro de la mitad de abajo", "cerrado a pantalla completa, una sola vez [13,81-14,48 s]"],
+  "movimiento": "ninguno: camara fija; no hay zoom animado ni jump cut de encuadre sobre la persona",
+  "lectura": "la persona nunca queda mas de 2,8 s seguidos en pantalla con el mismo grafico; el interes lo lleva el grafico, no el encuadre"
+ },
+ "elementos": {
+  "subtitulos": {
+   "donde": "PARTIDA: centrados sobre la costura (y ~955); COMPLETA y PERSONA: centrados hacia y 1250 (65 % del alto)",
+   "forma": "1 a 3 palabras por vez (mediana 2), una sola linea, blanco, sans gruesa, tipo oracion, con caja o contorno gris oscuro semitransparente pegado al texto; alto de letra ~60-65 px en 1080 x 1920",
+   "cuando": "siempre: de la primera a la ultima palabra, sin huecos (100 % del tiempo hablado)",
+   "entrada": "sin animacion: el grupo de palabras reemplaza al anterior de golpe, al empezar su primera palabra",
+   "salida": "reemplazo seco por el grupo siguiente",
+   "ejemplos": [[0.09, "You can"], [2.13, "screenshot"], [2.75, "completely"], [3.67, "free."], [13.89, "and it's not"]]
+  },
+  "grafico_en_mitad_de_arriba": {
+   "donde": "PARTIDA, y 0-955, de borde a borde",
+   "forma": "una tarjeta o ventana de bordes redondeados y sombra suave sobre el fondo del estado (claro u oscuro), o el fondo mismo lleno de tarjetas",
+   "cuando": "mientras la persona explica algo que se puede mostrar a medida que lo dice",
+   "entrada": "aparece con el corte, ya en su lugar; sus partes internas entran de a una con la voz (vinetas, cifras, barra, texto que se escribe)",
+   "salida": "corte seco",
+   "ejemplos": [[2.64, "tarjeta de precio: contador que baja a 0 y 3 vinetas, una cada ~0,15 s"], [9.88, "panel con 5 interruptores que se prenden de a uno"], [13.08, "barra de progreso que se llena"], [17.52, "caja donde se escribe el pedido letra por letra"], [21.05, "foto con marco y contador de dinero que sube en 3 saltos"]]
+  },
+  "grafico_a_pantalla_completa": {
+   "donde": "COMPLETA_CLARA y COMPLETA_OSCURA; contenido en y 250-1150",
+   "forma": "un objeto protagonista (dispositivo, ventana, grilla o diagrama) centrado, grande, con mucho aire alrededor",
+   "cuando": "cuando lo que se nombra es lo importante y la cara no agrega nada: el producto, el resultado, el diagrama",
+   "entrada": "el objeto crece de ~40 % a 100 % en 4 cuadros (0,13 s) con freno, o el diagrama se arma por partes en 1-1,5 s",
+   "salida": "corte seco",
+   "ejemplos": [[1.67, "telefono que crece en 0,13 s"], [5.04, "carrusel de objetos que gira"], [15.45, "diagrama de 4 barras que se arma en ~1,5 s"], [19.02, "grilla de 4 que se llena"]]
+  },
+  "contador": {
+   "donde": "dentro de un grafico (tarjeta de precio, pie de foto)",
+   "forma": "cifra grande que cambia rapido hasta el valor dicho",
+   "cuando": "cuando se dice un precio o una cantidad",
+   "ejemplos": [[2.67, "$3 > $1 > $0 en ~0,25 s"], [21.4, "$108 > $3.324 > $7.032 > $10.000 en ~2,5 s"]]
+  },
+  "cursor": {"donde": "sobre graficos que muestran una herramienta", "forma": "flecha de cursor que se mueve y hace clic", "cuando": "cuando se dice una accion (elegir, soltar)", "ejemplos": [[7.5, "clic en una plantilla"], [3.2, "sobre el boton"]]},
+  "mosaico_cta": {"donde": "MOSAICO_CTA", "forma": "8-10 tarjetas verticales con miniaturas, flotando y cambiando", "cuando": "llamado a suscribirse", "ejemplos": [[25.43, "entra con corte seco"]]}
+ },
+ "animaciones": {
+  "corte": "siempre seco entre estados: 0 fundidos, 0 barridos, 0 deslizamientos en 26 eventos",
+  "pop_de_escala": {"de": 0.4, "a": 1.0, "s": 0.13, "curva": "freno, sin rebote", "ejemplo_s": [1.67, 1.80]},
+  "armado_por_partes": {"entre_partes_s": [0.15, 0.4], "ejemplos_s": [[2.67, 3.0], [15.45, 16.9]]},
+  "escritura": {"caracteres_por_s": "~30", "ejemplo_s": [17.55, 18.6]},
+  "barra_de_progreso": {"s": 0.7, "ejemplo_s": [13.08, 13.8]},
+  "deriva": "los fondos llenos de tarjetas se deslizan despacio (mosaico inicial 0-1,6 s, mosaico final)"
+ },
+ "colores_observados": {
+  "nota": "aproximados (cuadros chicos); importa el rol",
+  "fondo_claro": "#DCE8FA a #F4F8FF (celeste muy claro, degradado)",
+  "fondo_vivo": "#5B7BFF a #8FA8FF (azul-violeta, solo en el gancho)",
+  "fondo_oscuro": "#0A0F1E (azul casi negro) con resplandor de color",
+  "tarjeta_clara": "#FFFFFF",
+  "tarjeta_oscura": "#14171F",
+  "acento": "#2F8BFF (azul) y degradados azul-violeta-rosa en barras y bordes",
+  "texto_subtitulo": "#FFFFFF sobre caja #3A3A3A semitransparente",
+  "positivo": "verde #3DDC84 (una barra)"
+ },
+ "composicion_reel": {
+  "costura_y": 955,
+  "grafico_partida_y": [0, 955],
+  "persona_partida": "la toma se reencuadra para que cabeza y hombros entren en y 955-1920; ojos hacia y 1200",
+  "subtitulo_y": {"PARTIDA": 955, "COMPLETA": 1250, "PERSONA": 1250},
+  "contenido_grafico_completo_y": [250, 1150]
+ },
+ "no_observado": ["frases clave grandes aparte de los subtitulos", "transiciones animadas entre estados", "zoom animado o jump cut de encuadre", "persona recortada sobre fondo", "b-roll filmado (todo es grafico o captura animada)", "marca de agua o logo permanente", "emojis"],
+ "eventos": "ver _exploracion/eventos_clasificados.tsv (26, todos clasificados)",
+ "suaves": "ver _exploracion/suaves_clasificados.tsv (3, todos GRAFICO_SE_ARMA)"
+}

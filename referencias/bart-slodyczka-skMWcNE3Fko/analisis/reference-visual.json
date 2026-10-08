@@ -1,0 +1,136 @@
+{
+ "referencia": "bart-slodyczka-skMWcNE3Fko",
+ "fecha": "2026-10-08",
+ "formato_origen": "reel 9:16, 1080x1920, 29,97 fps, 32,2 s",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": ["eventos/hojas/eventos_01.png"],
+  "suaves": "eventos/suaves.json",
+  "hojas_suaves": ["eventos/hojas/suaves_01.png"],
+  "secuencias": [
+   "secuencias/s1_logo_aparece.png",
+   "secuencias/s2_tarjeta_se_arma.png",
+   "secuencias/s3_rotulo_layers.png",
+   "secuencias/s4_entrada_tarjeta.png"
+  ],
+  "vista_general": "_exploracion/vista_cada2s.png"
+ },
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 16,
+   "cortes": 12,
+   "animaciones": 4,
+   "por_minuto": 29.85,
+   "mediana_entre_eventos_s": 1.7
+  },
+  "gancho": "los primeros 10 s tienen 6 eventos (uno cada ~1,7 s) y el resto 10 en 22 s (uno cada ~2,2 s): el arranque es levemente mas denso, la densidad es alta de punta a punta",
+  "tramos_quietos": {"n": 1, "s": 0.5, "que": "un unico tramo de medio segundo; el video no se detiene nunca"},
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py: 2 candidatos (1 pico, 1 gradual), todos mirados",
+   "conteo": {"GRAFICO_SE_ARMA": 1, "JUMP_CUT": 1}
+  },
+  "sincronia_palabra": {
+   "mediana_ms": 60,
+   "dentro_200ms": "14/16",
+   "cambio_antes_de_la_palabra": "9/16",
+   "regla": "cada corte cae a menos de 0,1 s de la palabra que abre la idea; la mitad de las veces entra un pelo antes de la palabra y la mitad un pelo despues"
+  }
+ },
+ "estados": {
+  "TH": "camara frontal, plano medio corto, persona con auriculares y un microfono de pie delante, fondo de estantes de madera con objetos (living)",
+  "TH_2Z": "la misma camara con la persona anclada abajo (cabeza y hombros en el tercio inferior) y arriba un lienzo de color liso",
+  "TH_GLOW": "la camara con el fondo cambiado por un grafico a pantalla completa (resplandor dorado, texto grande)",
+  "TARJETA": "tarjeta a pantalla completa sobre un lienzo beige, con un panel o composicion dibujada (estilo After Effects: etiquetas, cajas de seleccion con tiradores verdes) y una palabra grande",
+  "CAPTURA": "grabacion de pantalla a pantalla completa (Claude Code, terminal, escritorio) dentro del mismo lienzo beige",
+  "LOGO_AE": "logo de After Effects (cuadrado azul oscuro con Ae) sobre el lienzo beige"
+ },
+ "camara": {
+  "planos": "un unico plano de camara fija (persona centrada, plano medio corto) durante todo el video: no hay cambios de camara ni de angulo",
+  "jump_cuts": "1 en 32 s (28,4 s): el unico movimiento de camara es un jump cut de acercamiento",
+  "reencuadre": "la persona se mueve de plano completo (talking head) a anclada abajo mientras arriba hay un lienzo; el corte entre los dos es duro"
+ },
+ "elementos": {
+  "caption": {
+   "donde": "abajo al centro, justo encima de la cabeza de la persona (o abajo del cuadro cuando la persona no esta)",
+   "forma": "linea corta en cursiva serif (2 a 4 palabras), blanca con una sombra suave; se lee como subtitulo continuo, no como rotulo",
+   "cuando": "durante todo el video, incluidos los tramos de tarjeta",
+   "entrada": "el bloque cambia entero de golpe en el corte; nunca aparece palabra por palabra",
+   "salida": "desaparece con el corte siguiente"
+  },
+  "tarjeta_after_effects": {
+   "donde": "a pantalla completa sobre el lienzo beige",
+   "forma": "la interfaz de After Effects o de un editor: un panel con la palabra grande en serif (AFTER EFFECTS, SEPARATION, LAYERS, UNBOXING), etiquetas chicas en mayusculas (BACKGROUND, TEXT, SUBJECT) y cajas de seleccion con tiradores verdes",
+   "animacion": "las etiquetas y las cajas entran de a una sobre el panel ya puesto; ninguna tarjeta aparece completa",
+   "duracion": "1 a 2,5 s por tarjeta; ~8 tarjetas en 32 s"
+  },
+  "captura_pantalla": {
+   "forma": "escritorio o terminal a pantalla completa sobre el lienzo; el cursor se mueve de verdad",
+   "entrada": "fundido de ~1 cuadro desde la tarjeta anterior",
+   "duracion": "2,7 s (5,7-8,1 s)"
+  },
+  "mockup_del_video": {
+   "forma": "el propio video de la persona incrustado dentro de la composicion de After Effects (una capa con su video) y separado en capas: la silueta sobre un fondo azul o magenta con la etiqueta YOU",
+   "uso": "explica la separacion de fondo y capas mostrandose a si mismo como material"
+  },
+  "rotulo_con_resplandor": {
+   "donde": "arriba del cuadro, sobre el fondo cambiado",
+   "forma": "palabra grande blanca en sans (LAYERS) sobre un resplandor dorado radial; debajo, en cursiva serif, la palabra vieja tachada (RAW) y la nueva (EDITED)",
+   "entrada": "el fondo entero cambia en 1 cuadro; el resplandor respira despues"
+  },
+  "logo_app": {
+   "forma": "icono de aplicacion (cuadrado redondeado, Ae) sobre el lienzo",
+   "entrada": "aparece de golpe con un crecimiento chico en ~2 cuadros (0-0,9 s)"
+  }
+ },
+ "animaciones": {
+  "inicio_video": "arranca con el logo Ae sobre el lienzo y la persona abajo; a los 2,9 s corta al talking head completo",
+  "entrada_grafico": "aparece de golpe en 1-2 cuadros con un crecimiento chico (no hay desenfoque ni rebote)",
+  "etiquetas_escalonadas": "las etiquetas y las cajas de seleccion de una tarjeta entran despues del panel, de a una, sin pausa entre ellas",
+  "cambio_de_fondo": "el lienzo de arriba cambia de color o de grafico en 1 cuadro, con la persona ya en su lugar (se lee como un cambio de fondo, no como un corte)",
+  "resplandor": "un resplandor radial dorado detras del texto grande, con una respiracion lenta",
+  "entre_planos": "corte seco de punta a punta; hay 1 fundido de un cuadro del lienzo hacia la captura (5,5-5,7 s)"
+ },
+ "colores_observados": {
+  "nota": "medidos en cuadros de 150-200 px: aproximados. Importa el rol de cada color.",
+  "lienzo": "#E3DCCB beige crema (fondo de todas las tarjetas)",
+  "acento_principal": "#1F1B4B azul marino del logo Ae y de las cajas de texto",
+  "seleccion": "#4CE07A verde de las cajas de seleccion y los tiradores",
+  "texto": "blanco (rotulo grande) y casi negro #2A2A2A (titulos de tarjeta en serif)",
+  "secundario": "magenta #E0489A y azul #4A9BE8 (capas de la persona en el mockup)",
+  "calido": "#C8892E dorado del resplandor del rotulo"
+ },
+ "composicion_reel": {
+  "persona": "plano completo cuando habla; anclada abajo (tercio inferior, cabeza y hombros) cuando arriba hay lienzo",
+  "caption": "abajo al centro, pegado al borde inferior cuando la persona no esta",
+  "graficos": "a pantalla completa, margenes amplios, mucho aire; el texto grande vive en el tercio superior",
+  "regla": "nunca hay dos cosas compitiendo: o se ve la persona entera, o se ve el lienzo con la persona abajo"
+ },
+ "no_observado": [
+  "cambios de camara o de angulo",
+  "subtitulos palabra por palabra",
+  "transiciones de barrido, zoom o destello",
+  "texto sobre la cara de la persona"
+ ],
+ "eventos": [
+  {"n": 1, "t": 2.936, "de": "LOGO_AE", "a": "TH_2Z", "que": "corte del logo Ae a la camara con el lienzo arriba", "palabra": "All", "delta_palabra_ms": 57, "transicion": "CORTE_SECO"},
+  {"n": 2, "t": 4.104, "de": "TH", "a": "TH", "que": "jump cut de acercamiento (la cara se agranda)", "palabra": "called", "delta_palabra_ms": -71, "transicion": "CORTE_SECO"},
+  {"n": 3, "t": 5.539, "de": "TARJETA", "a": "TARJETA", "que": "la tarjeta AFTER EFFECTS suma las etiquetas TEXT/SUBJECT/BACKGROUND y las cajas de seleccion", "palabra": "Give", "delta_palabra_ms": 55, "transicion": ""},
+  {"n": 4, "t": 8.141, "de": "CAPTURA", "a": "TARJETA", "que": "de la captura de pantalla a la tarjeta de fotogramas separados", "palabra": "find", "delta_palabra_ms": -45, "transicion": "CORTE_SECO"},
+  {"n": 5, "t": 9.843, "de": "TARJETA", "a": "TARJETA", "que": "tarjeta nueva: la persona recortada con AND CUT YOU", "palabra": "cut", "delta_palabra_ms": 74, "transicion": "CORTE_SECO"},
+  {"n": 6, "t": 11.011, "de": "TARJETA", "a": "TARJETA", "que": "la capa de la persona cambia de magenta a azul y suma la etiqueta YOU", "palabra": "And", "delta_palabra_ms": 86, "transicion": ""},
+  {"n": 7, "t": 12.813, "de": "TH", "a": "TARJETA", "que": "corte a la tarjeta TWO DISTINCT (dos capas: fondo azul y YOU magenta)", "palabra": "two", "delta_palabra_ms": -55, "transicion": "CORTE_SECO"},
+  {"n": 8, "t": 14.248, "de": "TARJETA", "a": "TARJETA", "que": "tarjeta nueva: la misma composicion con la etiqueta WITH", "palabra": "In", "delta_palabra_ms": 71, "transicion": "CORTE_SECO"},
+  {"n": 9, "t": 15.983, "de": "TH", "a": "TARJETA", "que": "corte a la tarjeta DARKEN YOUR (persona sobre fondo oscurecido)", "palabra": "darken", "delta_palabra_ms": -23, "transicion": "CORTE_SECO"},
+  {"n": 10, "t": 18.752, "de": "TARJETA", "a": "TARJETA", "que": "tarjeta nueva: OTHER ANIMATION", "palabra": "so", "delta_palabra_ms": 130, "transicion": "CORTE_SECO"},
+  {"n": 11, "t": 20.687, "de": "TH_2Z", "a": "TH_GLOW", "que": "el fondo de la camara pasa al rotulo LAYERS con resplandor dorado y RAW tachado / EDITED", "palabra": "highly", "delta_palabra_ms": -64, "transicion": "CORTE_SECO"},
+  {"n": 12, "t": 22.422, "de": "TH_GLOW", "a": "TH_2Z", "que": "el fondo vuelve al lienzo beige limpio", "palabra": "And", "delta_palabra_ms": 42, "transicion": "CORTE_SECO"},
+  {"n": 13, "t": 24.758, "de": "TH", "a": "TARJETA", "que": "corte a la tarjeta TALKING HEAD (persona recortada sobre capas azul y magenta)", "palabra": "talking", "delta_palabra_ms": 54, "transicion": "CORTE_SECO"},
+  {"n": 14, "t": 25.659, "de": "TARJETA", "a": "TARJETA", "que": "tarjeta nueva: A PRODUCT (un aparato sobre el lienzo)", "palabra": "product", "delta_palabra_ms": -44, "transicion": "CORTE_SECO"},
+  {"n": 15, "t": 25.926, "de": "TARJETA", "a": "TARJETA", "que": "el aparato queda dentro de una caja verde con la palabra UNBOXING", "palabra": "unboxing.", "delta_palabra_ms": 91, "transicion": "CORTE_SECO"},
+  {"n": 16, "t": 26.493, "de": "TARJETA", "a": "TH", "que": "corte de vuelta a la camara", "palabra": "As", "delta_palabra_ms": 65, "transicion": "CORTE_SECO"}
+ ],
+ "suaves": [
+  {"n": 1, "t": 0.0, "tipo": "gradual", "clase": "GRAFICO_SE_ARMA", "que": "el logo Ae aparece de golpe y crece en ~2 cuadros"},
+  {"n": 2, "t": 28.362, "tipo": "pico", "clase": "JUMP_CUT", "que": "jump cut de acercamiento en la camara"}
+ ]
+}

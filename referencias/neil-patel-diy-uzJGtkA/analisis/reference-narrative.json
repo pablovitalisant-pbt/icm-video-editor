@@ -1,0 +1,51 @@
+{
+ "referencia": "neil-patel-diy-uzJGtkA",
+ "fecha": "2026-10-08",
+ "fuentes": {"secciones": "narrativa/secciones.json", "densidad": "narrativa/densidad.json (narrativa.py)"},
+ "uso": "A-015: el estilo toma de aqui como se edita cada funcion (densidad, elementos, efectos, recursos de retencion); el orden y las proporciones son solo un ejemplo que B05 puede consultar, no seguir",
+ "regla": "no se copia el contenido (temas, cifras, historias): se extrae la gramatica (que funcion cumple cada tramo, en que orden, con que ritmo)",
+ "estructura": [
+  {"nombre": "gancho", "funcion": "HOOK", "inicio_s": 0.1, "fin_s": 4.4, "que_hace": "plantea un resultado que va contra la intuicion: el que casi nadie usa le gana al que todos usan", "s_por_cambio": 2.15, "palabras_por_plano": 7.5, "efectos": 1},
+  {"nombre": "metodo", "funcion": "PRUEBA", "inicio_s": 4.4, "fin_s": 11.7, "que_hace": "pone el numero grande del estudio antes de cualquier conclusion: el tamano de la muestra es la credencial", "s_por_cambio": 2.43, "palabras_por_plano": 5.0, "efectos": 0},
+  {"nombre": "round_1", "funcion": "DEMOSTRACION", "inicio_s": 11.7, "fin_s": 18.0, "que_hace": "primera ronda del ranking: el numero de cada uno en pantalla, en el orden que arma suspenso (primero el que pierde)", "s_por_cambio": 2.1, "palabras_por_plano": 6.67, "efectos": 1},
+  {"nombre": "round_2", "funcion": "DEMOSTRACION", "inicio_s": 18.0, "fin_s": 24.6, "que_hace": "segunda ronda con la metrica cambiada: repite la forma y sube el marcador", "s_por_cambio": 3.3, "palabras_por_plano": 9.5, "efectos": 1},
+  {"nombre": "round_3", "funcion": "DEMOSTRACION", "inicio_s": 24.6, "fin_s": 33.4, "que_hace": "tercera ronda y la unica que importa ('el dato que mas importaba'): cierra el ranking y declara el ganador", "s_por_cambio": 2.93, "palabras_por_plano": 8.33, "efectos": 0},
+  {"nombre": "pregunta", "funcion": "REVELACION", "inicio_s": 33.4, "fin_s": 40.7, "que_hace": "da el resultado y de ahi saca la pregunta que reencuadra todo ('por que casi nadie tiene el canal que gana?')", "s_por_cambio": 1.46, "palabras_por_plano": 5.8, "efectos": 0},
+  {"nombre": "contraste", "funcion": "CONTRASTE", "inicio_s": 40.7, "fin_s": 44.8, "que_hace": "nombra la diferencia central: lo que usan es una herramienta de envio, lo que necesitan es un sistema de mensajeria", "s_por_cambio": 1.02, "palabras_por_plano": 4.25, "efectos": 1},
+  {"nombre": "matiz", "funcion": "MATIZ", "inicio_s": 44.8, "fin_s": 54.6, "que_hace": "responde la pregunta del titulo con 'los dos' y muestra por que uno solo no alcanza", "s_por_cambio": 1.63, "palabras_por_plano": 5.17, "efectos": 1},
+  {"nombre": "conexion", "funcion": "MATIZ", "inicio_s": 54.6, "fin_s": 65.4, "que_hace": "el riesgo de no tenerlos conectados, contado desde el que recibe: la saturacion", "s_por_cambio": 2.7, "palabras_por_plano": 10.0, "efectos": 0},
+  {"nombre": "practica", "funcion": "DEMOSTRACION", "inicio_s": 65.4, "fin_s": 81.1, "que_hace": "muestra con que lo hace: nombra la herramienta, la funcion nueva y la ventaja (saber quien abre en los dos canales)", "s_por_cambio": 3.14, "palabras_por_plano": 10.8, "efectos": 0}
+ ],
+ "gramatica": {
+  "orden": "HOOK (contradiccion) -> PRUEBA (tamano del estudio) -> DEMOSTRACION x3 (el ranking en rondas) -> REVELACION (pregunta) -> CONTRASTE -> MATIZ x2 -> DEMOSTRACION (con que se hace)",
+  "hitos": {"gancho_termina_s": 4.4, "prueba_termina_s": 11.7, "rondas_terminan_s": 33.4, "pregunta_termina_s": 40.7, "arranque_pct_del_video": 14.4},
+  "peso_por_funcion_pct": {"HOOK": 5.3, "PRUEBA": 9.0, "DEMOSTRACION": 46.2, "REVELACION": 9.0, "CONTRASTE": 5.1, "MATIZ": 25.4},
+  "gancho": "una oracion de 15 palabras (4,3 s) que ya contiene el resultado y el misterio: 'el que casi nadie usa gano'. No dice de que habla hasta el segundo 9, y ahi entra el numero que lo respalda (2.731 campañas). Sin CTA final, la unica mencion de producto cae al 81 %"
+ },
+ "densidad": {
+  "global": {"duracion_s": 81.0, "palabras": 265, "palabras_por_s": 3.27, "oraciones": 23, "cambios": 27, "cambios_por_min": 20.0, "s_por_cambio": 2.89, "palabras_por_plano": 9.46, "efectos": 5, "cambios_entre_oraciones_pct": 55.56, "cambios_en_enfasis_pct": 40.74},
+  "lectura": [
+   "es el video mas largo de los siete (81 s) y el mas lento en imagen: 2,89 s por cambio y 9,46 palabras por plano, casi el triple de palabras por plano que bart",
+   "tiene una forma de campana: el gancho y el metodo van lentos (2,15 y 2,43 s por cambio), el medio se acelera (contraste a 1,02 s y la pregunta a 1,46 s) y la practica vuelve a bajar (3,14 s, 10,8 palabras por plano)",
+   "las tres rondas son lo mas parejo: 2,1 / 3,3 / 2,93 s por cambio, con los datos entrando de a uno sobre la tarjeta",
+   "55,6 % de los cambios caen dentro de una oracion y 40,7 % en una palabra enfatizada: el corte sigue el numero que se esta diciendo, no la puntuacion",
+   "5 efectos en 81 s (3,7 por minuto), todos en la primera mitad: el boom del gancho y un click en cada cambio de ronda"
+  ]
+ },
+ "dispositivos_de_retencion": [
+  {"t": 0.1, "tipo": "contradiccion", "ejemplo": "\"The most popular channel in marketing just lost to the one that almost nobody uses\""},
+  {"t": 4.4, "tipo": "promesa de dato con tamano", "ejemplo": "\"We analyzed 2,731 campaigns across 57 companies\""},
+  {"t": 11.7, "tipo": "numeracion", "ejemplo": "\"Round one opens\""},
+  {"t": 18.0, "tipo": "numeracion", "ejemplo": "\"Round 2 clicks\""},
+  {"t": 24.6, "tipo": "numeracion", "ejemplo": "\"Round 3 conversions\""},
+  {"t": 26.4, "tipo": "enfasis", "ejemplo": "\"The one data point that mattered the most\""},
+  {"t": 33.4, "tipo": "loop abierto", "ejemplo": "\"Text won the fight by a landslide, but it made me think\""},
+  {"t": 33.4, "tipo": "pregunta que reencuadra", "ejemplo": "\"why do most businesses have an email list, but very few to none have a text list?\""},
+  {"t": 40.7, "tipo": "contraste con nombre", "ejemplo": "\"a mailing tool, but what they really need is a messaging system\""},
+  {"t": 44.8, "tipo": "llamado directo", "ejemplo": "\"Think about it\""},
+  {"t": 48.5, "tipo": "pregunta y respuesta", "ejemplo": "\"So what one should you use? Answers actually both\""},
+  {"t": 54.6, "tipo": "anticipacion del riesgo", "ejemplo": "\"the last thing you want to do is email people and message them (...) without them being connected\""},
+  {"t": 67.8, "tipo": "concepto con nombre propio", "ejemplo": "\"It has something called RCS\""}
+ ],
+ "patron_de_retencion": "un dispositivo cada 5-7 s. El video abre un loop con la contradiccion del segundo 1 y otro con la pregunta del 33, y los cierra a los 44 ('los dos'). La forma de ronda, anunciada con el rotulo en pantalla, es lo que sostiene los 20 s del medio. El producto no aparece hasta el 81 % del video: hasta ahi el video es el estudio, no la oferta"
+}

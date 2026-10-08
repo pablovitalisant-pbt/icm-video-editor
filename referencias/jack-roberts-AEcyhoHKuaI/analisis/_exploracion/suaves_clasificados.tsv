@@ -1,0 +1,9 @@
+n	t	tipo	clase	que
+1	0	gradual	GRAFICO_SE_ARMA	aparece la mascota con sus globos de palabras
+2	0.5	gradual	FRASE_CRECE	se suman palabras a los globos
+3	8.075	pico	GRAFICO_SE_ARMA	cambia la captura de la tarjeta del sitio Tidy
+4	9.71	gradual	GRAFICO_SE_ARMA	el recuadro de la lupa se mueve sobre los renglones
+5	14.481	pico	GRAFICO_SE_ARMA	la tarjeta suma las teclas y despues el panel de color
+6	26.26	gradual	GRAFICO_SE_ARMA	aparece la mascota con los globos en el lienzo lavanda
+7	26.76	gradual	FRASE_CRECE	se suman palabras a los globos ('slop', 'repo algo')
+8	34.501	gradual	GRAFICO_SE_ARMA	se llena el muro de miniaturas del collage final

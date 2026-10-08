@@ -1,0 +1,19 @@
+n	t	de	a	que	palabra	transicion
+1	0.067	TH	PIP+LIENZO_VERDE	corte al lienzo verde con la persona al pie, entra el titulo 'Gemini'	4	CORTE_SECO
+2	3.567	LIENZO_VERDE	CAPTURA	entra la captura del articulo con el recuadro y la leyenda	That's	CORTE_SECO
+3	5.533	CAPTURA	LIENZO_VERDE	corte al logo de Google con 'new model' en verde	It	CORTE_SECO
+4	8.8	LIENZO_VERDE	LIENZO_VERDE	corte al '77.9% DEEPSWE' con resplandor	a	CORTE_SECO
+5	10.167	LIENZO_VERDE	LIENZO_VERDE	corte al icono de Gemini con 'Real-world coding'	It	CORTE_SECO
+6	13.033	LIENZO_VERDE	LIENZO_CREMA	corte al lienzo crema con 'GOOGLE SAYS / Also leads'	So	CORTE_SECO
+7	16.533	LIENZO_CREMA	TARJETA_ICONOS	aparecen las filas FINANCE / LEGAL / TAX	to	CORTE_SECO
+8	17.9	TARJETA_ICONOS	LIENZO_CREMA	corte a 'ACCESS / Cyber defenders'	API	CORTE_SECO
+9	21.5	LIENZO_CREMA	TARJETA_ICONOS	aparecen las filas PAID API / GOOGLE AI ULTRA	here's	CORTE_SECO
+10	22.433	TARJETA_ICONOS	LIENZO_VERDE	corte al icono de Google con 'Argon agents'	Google's	CORTE_SECO
+11	24.4	LIENZO_VERDE	LIENZO_CREMA	corte a '800,000 LINES TO RUST' en rojo	800,000	CORTE_SECO
+12	26.4	LIENZO_CREMA	LIENZO_CREMA	corte a 'MIGRATING TO Rust' en serif cursiva	the	CORTE_SECO
+13	27.167	LIENZO_CREMA	TH	vuelta al plano de la persona (con el bloque 'Rust language' encima)	But	CORTE_SECO
+14	29.067	TH	LIENZO_VERDE	corte al icono de Claude con 'jump ship' tachado	Don't	CORTE_SECO
+15	29.733	LIENZO_VERDE	LIENZO_VERDE	corte a 'Test Argon' en verde	Instead,	CORTE_SECO
+16	31.2	LIENZO_VERDE	LIENZO_VERDE	corte a 'One real job' con la marca en naranja	one	CORTE_SECO
+17	32.9	LIENZO_VERDE	CAPTURA	entra la captura del articulo 'against Claude'	I	CORTE_SECO
+18	36.367	CAPTURA	LIENZO_VERDE	corte final a la tarjeta 'Comment' con el enlace	If	CORTE_SECO

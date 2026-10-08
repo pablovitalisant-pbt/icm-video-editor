@@ -1,0 +1,103 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\jack-roberts-AEcyhoHKuaI\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 0.0,
+      "t_fin": 0.467133,
+      "suma": 9.098,
+      "n": 1,
+      "palabra_antes": null,
+      "palabra_despues": "I",
+      "delta_palabra_ms": 111
+    },
+    {
+      "tipo": "gradual",
+      "t": 0.5005,
+      "t_fin": 0.967633,
+      "suma": 7.815,
+      "n": 2,
+      "palabra_antes": "built",
+      "palabra_despues": "a",
+      "delta_palabra_ms": -109
+    },
+    {
+      "tipo": "pico",
+      "t": 8.074733,
+      "puntaje": 2.129,
+      "n": 3,
+      "palabra_antes": "Slop",
+      "palabra_despues": "Monster,",
+      "delta_palabra_ms": -21
+    },
+    {
+      "tipo": "gradual",
+      "t": 9.7097,
+      "t_fin": 10.176833,
+      "suma": 6.134,
+      "n": 4,
+      "palabra_antes": "checks",
+      "palabra_despues": "your",
+      "delta_palabra_ms": 105
+    },
+    {
+      "tipo": "pico",
+      "t": 14.481133,
+      "puntaje": 1.803,
+      "n": 5,
+      "palabra_antes": "paste",
+      "palabra_despues": "in",
+      "delta_palabra_ms": 135
+    },
+    {
+      "tipo": "gradual",
+      "t": 26.259567,
+      "t_fin": 26.7267,
+      "suma": 8.293,
+      "n": 6,
+      "palabra_antes": "anti-AI",
+      "palabra_despues": "slop",
+      "delta_palabra_ms": -397
+    },
+    {
+      "tipo": "gradual",
+      "t": 26.760067,
+      "t_fin": 27.2272,
+      "suma": 8.955,
+      "n": 7,
+      "palabra_antes": "slop",
+      "palabra_despues": "repo",
+      "delta_palabra_ms": -56
+    },
+    {
+      "tipo": "gradual",
+      "t": 34.501133,
+      "t_fin": 34.968267,
+      "suma": 10.779,
+      "n": 8,
+      "palabra_antes": "stay",
+      "palabra_despues": "at",
+      "delta_palabra_ms": -44
+    }
+  ],
+  "resumen": {
+    "n": 8,
+    "n_picos": 2,
+    "n_graduales": 6
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}
