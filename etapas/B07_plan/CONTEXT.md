@@ -9,7 +9,7 @@ Un solo trabajo: resolver cada ancla de `visual-moments.json` con los tiempos re
 
 ## Proceso
 
-1. `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\armar_plan.py videos\<id>\visual-moments.json videos\<id>\montaje\cortes.json estilos\edicion\<edicion>\style-system.json videos\<id>\plan`. Si sale con error, trae todos los problemas juntos (ancla que no se encuentra, tiempos al revés, capas fuera del video, momentos que se pisan): corregir `visual-moments.json` y repetir. La clave `grafico` de cada momento no la usa esta herramienta (la usa B10b). Como `visual-moments.json` trae `"solo_persona": true`, el plan sale con esa clave y `Montaje` renderiza solo a la persona.
+1. `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\armar_plan.py videos\<id>\visual-moments.json videos\<id>\montaje\cortes.json estilos\edicion\<edicion>\style-system.json videos\<id>\plan --marca marcas\<dueño>\marca.json` (la marca de `video.md`, A-043: sus colores por rol y sus letras van sobre los del estilo; si `video.md` dice `marca: ninguna`, sin `--marca`). Si sale con error, trae todos los problemas juntos (ancla que no se encuentra, tiempos al revés, capas fuera del video, momentos que se pisan): corregir `visual-moments.json` y repetir. La clave `grafico` de cada momento no la usa esta herramienta (la usa B10b). Como `visual-moments.json` trae `"solo_persona": true`, el plan sale con esa clave y `Montaje` renderiza solo a la persona.
 2. Leer `videos/<id>/plan/EDIT_PLAN.md`: una fila por momento con sus efectos. Contar la densidad a mano (el resumen no suma los cortes de encuadre ni los golpes de los gráficos): en reel, un cambio cada 0,9-2,5 s.
 
 ## Salidas

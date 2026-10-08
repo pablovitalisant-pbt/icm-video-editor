@@ -1,0 +1,1 @@
+Enlace: https://www.antidoto56.com/en/blog/15-types-of-animated-motion-graphics-videos-that-will-make-your-brands-content-take-off (Antidoto 56). Bajado y capturado el 2026-10-08 (`pagina.html`, `pagina.png`). Su punto 1 (Whiteboard Videos) y su punto 7 (Infographic Animation Videos) son los que muestran este tipo.

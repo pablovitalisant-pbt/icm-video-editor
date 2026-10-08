@@ -1,6 +1,6 @@
 # M01_marca — la marca de un dueño: colores, tipografías, logos
 
-Un solo trabajo: dejar la identidad de marca de un dueño (Pablo o un cliente) en `marcas/<dueño>/`, una sola vez, para que la usen sus estilos y sus videos (A-022). La marca no vive dentro de ningún estilo.
+Un solo trabajo: dejar la identidad de marca de un dueño (Pablo o un cliente) en `marcas/<dueño>/`, una sola vez, para que la usen sus videos (A-022, A-043). La marca no vive dentro de ningún estilo: cada video elige la suya y sus colores y letras van sobre los del estilo.
 
 ## Entradas
 
@@ -16,7 +16,7 @@ Un solo trabajo: dejar la identidad de marca de un dueño (Pablo o un cliente) e
    - HTML y CSS con `Invoke-WebRequest -UseBasicParsing -UserAgent <navegador> -Uri <URL>` (y cada `.css` enlazado): familias de Google Fonts (`family=` en los enlaces), colores con nombre (configuración de Tailwind o variables CSS `--<nombre>: #rrggbb`) y cuántas veces se usa cada clase de color: el color con nombre más usado en botones y títulos es el acento.
    - Lo que la captura y el CSS no confirman, se pregunta a Pablo en la parada.
 4. Bajar los logos y la foto del dueño a `marcas/<dueño>/` (`Invoke-WebRequest -Uri <url> -OutFile marcas\<dueño>\<archivo> -UseBasicParsing`).
-5. Fuentes como archivos, en `marcas/<dueño>/fuentes/`, con su licencia al lado. De Google Fonts: listado `https://api.github.com/repos/google/fonts/contents/ofl/<familia en minúsculas sin espacios>` y archivo `https://raw.githubusercontent.com/google/fonts/main/ofl/<familia>/<Archivo>%5Bwght%5D.ttf`. Renombrar sin corchetes (`<Familia>-wght.ttf`). Medir el rango de peso con Pillow (`ImageFont.truetype(archivo, 20).get_variation_axes()`).
+5. Fuentes como archivos, en `marcas/<dueño>/fuentes/`, con su licencia al lado. De Google Fonts: listado `https://api.github.com/repos/google/fonts/contents/ofl/<familia en minúsculas sin espacios>` y archivo `https://raw.githubusercontent.com/google/fonts/main/ofl/<familia>/<Archivo>%5Bwght%5D.ttf`. Renombrar sin corchetes (`<Familia>-wght.ttf`). Medir el rango de peso con Pillow (`ImageFont.truetype(archivo, 20).get_variation_axes()`). En `marca.json`, cada tipografía lleva `archivo` (`fuentes/<archivo>`) y `rango_peso` (A-043: con eso el video la pone sobre la del estilo).
 6. Escribir `marcas/<dueño>/marca.json` con la forma del modelo: cada color con su ROL (acento_principal, fondo_oscuro, fondo_claro, textos, acento_secundario, linea, positivo, negativo) y qué es en la web; tipografías con su archivo, pesos y uso; el botón de la web; logos. Si a un rol no le corresponde ningún color de la marca, se elige uno que combine y se dice en el archivo.
 
 ## Salidas

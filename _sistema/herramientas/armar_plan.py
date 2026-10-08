@@ -6,6 +6,7 @@ salen las props de `Montaje` (S-029), los efectos que come `mezclar.py` (S-035) 
 `EDIT_PLAN.md` para leerlo. NO renderiza.
 
 Uso: python armar_plan.py <visual-moments.json> <cortes.json> <style-system.json> <carpeta>
+     [--marca <marca.json>]: colores y letras de la marca encima del estilo (S-127).
 Escribe plan.json, efectos.json y EDIT_PLAN.md. Sale 1, sin escribir nada, si el plan no
 cierra (y los dice todos juntos).
 """
@@ -202,11 +203,35 @@ def _edit_plan(datos, momentos, cambios, efectos_total):
     return "\n".join(lineas) + "\n"
 
 
-def armar(datos, cortes, estilo):
+def _con_marca(estilo, marca):
+    # S-127: copia del estilo con los colores por rol y las letras de la marca encima. Cada
+    # color es {"hex": ...} o un texto; de una tipografía con familia y archivo se toman
+    # familia, archivo y rango_peso; peso/pesos/mayusculas quedan los del estilo.
+    nuevo = json.loads(json.dumps(estilo))
+    for rol, valor in (marca.get("colores") or {}).items():
+        hex_ = valor.get("hex") if isinstance(valor, dict) else valor
+        if hex_:
+            nuevo.setdefault("colores", {})[rol] = hex_
+    for cual in ("titulos", "texto"):
+        tip = (marca.get("tipografias") or {}).get(cual)
+        if not (isinstance(tip, dict) and tip.get("familia")):
+            continue
+        if not tip.get("archivo"):
+            print(f"AVISO marca: {cual} sin archivo; queda la del estilo", file=sys.stderr)
+            continue
+        destino = (nuevo.get("tipografias") or {}).get(cual) or {}
+        destino.update({k: tip[k] for k in ("familia", "archivo", "rango_peso") if k in tip})
+        nuevo.setdefault("tipografias", {})[cual] = destino
+    return nuevo
+
+
+def armar(datos, cortes, estilo, marca=None):
     """Los tres archivos de salida: (plan de Montaje, efectos de mezclar, EDIT_PLAN.md)."""
     if not isinstance(datos.get("momentos"), list) or not datos["momentos"]:
         raise ErrorPlan("visual-moments.json no tiene 'momentos'")
     momentos = datos["momentos"]
+    if marca:
+        estilo = _con_marca(estilo, marca[0])
     duracion = float(cortes["resumen"]["duracion_s"])
     datos["_duracion"] = duracion
     res = Resolutor(cortes.get("palabras") or [], float(datos.get("adelanto", ADELANTO_S)))
@@ -357,6 +382,8 @@ def armar(datos, cortes, estilo):
             "entrada_desenfoque": bool(datos.get("entrada_desenfoque", False))}
     if solo_persona:
         plan["solo_persona"] = True
+    if marca:
+        plan["marca"] = marca[1]
     return plan, {"efectos": efectos}, _edit_plan(datos, momentos, len(encuadre["cortes"]),
                                                   len(efectos))
 
@@ -376,11 +403,22 @@ def main(argv=None):
     p.add_argument("cortes")
     p.add_argument("estilo")
     p.add_argument("salida")
+    p.add_argument("--marca", help="marca.json de la marca del video (S-127)")
     args = p.parse_args(argv)
+    marca = None
+    if args.marca:                                  # S-127: ilegible o no objeto → 2, sin plan
+        try:
+            datos_marca = json.loads(Path(args.marca).read_text(encoding="utf-8"))
+            if not isinstance(datos_marca, dict):
+                raise ValueError("no es un objeto JSON")
+        except (OSError, ValueError) as exc:
+            print(f"ERROR marca: {args.marca}: {exc}", file=sys.stderr)
+            return 2
+        marca = (datos_marca, str(Path(args.marca).parent))
     try:
         plan, efectos, edit = armar(_leer(args.momentos, "los momentos visuales"),
                                     _leer(args.cortes, "los cortes"),
-                                    _leer(args.estilo, "el estilo"))
+                                    _leer(args.estilo, "el estilo"), marca)
     except (ErrorPlan, KeyError, TypeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

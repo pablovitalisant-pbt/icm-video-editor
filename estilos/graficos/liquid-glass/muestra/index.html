@@ -1,0 +1,235 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Hanken';src:url('../../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'ArchivoN';src:url('../../../../_sistema/fuentes/ArchivoNarrow-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+
+const g = document.getElementById('c').getContext('2d');
+const AN = 1080, AL = 1920;
+const letras = Promise.all([
+  ...[400, 700].map(w => document.fonts.load(`${w} 64px "Hanken"`)),
+  ...[500, 700].map(w => document.fonts.load(`${w} 64px "ArchivoN"`)),
+]);
+let persona = null;
+
+const NARANJA = '#FFB21A', MAGENTA = '#FF2E9A', VIOLETA = '#8A3CFF';
+const BLANCO = '#FFFFFF', TENUE = 'rgba(255,255,255,0.82)';
+const TOPE = 269, PISO = 1248, MX = 65;
+const PUNTOS = [[38, 322, 5], [1034, 508, 4], [30, 902, 4], [1042, 1180, 5], [52, 1656, 4], [1026, 1738, 4]];
+const e = (t, d, tipo) => clamp(springDe(t - d, tipo === undefined ? 'ui' : tipo));
+
+const rgba = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+function redondo(x, y, w, h, r) {
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function texto(s, x, y, peso, tam, color, extra) {
+  const o = extra || {};
+  g.font = `${peso} ${tam}px "${o.fuente || 'Hanken'}"`;
+  g.fillStyle = color;
+  g.textAlign = o.alineado || 'left';
+  g.textBaseline = 'alphabetic';
+  g.letterSpacing = `${o.track || 0}px`;
+  g.fillText(s, x, y);
+  g.letterSpacing = '0px';
+}
+function mancha(cx, cy, r, color, a) {
+  const gl = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+  gl.addColorStop(0, rgba(color, a)); gl.addColorStop(1, rgba(color, 0));
+  g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+}
+// el fondo vivo: violeta profundo con manchas que derivan lento, y puntos solo en los margenes
+function fondoVivo(t, fase) {
+  const gl = g.createLinearGradient(0, 0, 0, AL);
+  gl.addColorStop(0, '#2A0A5E'); gl.addColorStop(1, '#4A0E8F');
+  g.fillStyle = gl; g.fillRect(0, 0, AN, AL);
+  g.save();
+  g.globalCompositeOperation = 'screen';
+  mancha(250 + 130 * Math.sin(t * 0.50 + fase), 430, 520, MAGENTA, 0.60);
+  mancha(880 + 110 * Math.sin(t * 0.37 + 1.7 + fase), 780, 470, NARANJA, 0.45);
+  mancha(520 + 140 * Math.sin(t * 0.29 + 3.1 + fase), 1440, 580, VIOLETA, 0.55);
+  g.restore();
+  puntos();
+}
+function puntos() {
+  g.fillStyle = 'rgba(255,255,255,0.55)';
+  for (const p of PUNTOS) { g.beginPath(); g.arc(p[0], p[1], p[2], 0, 7); g.fill(); }
+}
+// vidrio esmerilado: la persona de atras desenfocada, tinte violeta, brillo liquido y borde claro
+function vidrio(x, y, w, h, r, brillo, cuerpo) {
+  g.save();
+  g.beginPath(); redondo(x, y, w, h, r); g.clip();
+  g.filter = 'blur(26px)';
+  g.drawImage(persona, -60, -60, AN + 120, AL + 120);
+  g.filter = 'none';
+  g.fillStyle = 'rgba(24,6,56,0.66)';
+  g.fillRect(x, y, w, h);
+  const gl = g.createLinearGradient(x, y, x + w, y + h);
+  gl.addColorStop(0, 'rgba(255,255,255,0.16)');
+  gl.addColorStop(0.5, 'rgba(255,255,255,0.04)');
+  gl.addColorStop(1, 'rgba(255,255,255,0.12)');
+  g.fillStyle = gl; g.fillRect(x, y, w, h);
+  if (cuerpo) cuerpo();
+  if (brillo !== undefined) {
+    g.save();
+    g.translate(x + brillo * (w + 440) - 220, y + h / 2);
+    g.rotate(-0.35);
+    const gb = g.createLinearGradient(-150, 0, 150, 0);
+    gb.addColorStop(0, 'rgba(255,255,255,0)');
+    gb.addColorStop(0.5, 'rgba(255,255,255,0.30)');
+    gb.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gb; g.fillRect(-150, -h, 300, h * 2);
+    g.restore();
+  }
+  g.restore();
+  g.save();
+  g.beginPath(); redondo(x, y, w, h, r);
+  g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 2; g.stroke();
+  g.restore();
+  g.save();
+  g.beginPath(); redondo(x, y, w, h, r); g.clip();
+  const glo = g.createLinearGradient(x + 40, 0, x + 40 + w * 0.6, 0);
+  glo.addColorStop(0, 'rgba(255,255,255,0)');
+  glo.addColorStop(0.5, 'rgba(255,255,255,0.95)');
+  glo.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = glo; g.fillRect(x + 40, y + 1, w * 0.6, 3);
+  g.restore();
+}
+// el acento: degradado naranja -> magenta
+function acento(x0, y0, x1, y1) {
+  const gl = g.createLinearGradient(x0, y0, x1, y1);
+  gl.addColorStop(0, NARANJA); gl.addColorStop(1, MAGENTA);
+  return gl;
+}
+function pildora(x, y, w, h, r, a, conBorde) {
+  g.save();
+  g.globalAlpha = a;
+  g.beginPath(); redondo(x, y, w, h, r);
+  g.fillStyle = acento(x, y, x + w, y + h); g.fill();
+  if (conBorde) { g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 2; g.stroke(); }
+  g.restore();
+}
+function aro(cx, cy, r, a, color) {
+  g.save();
+  g.globalAlpha = a;
+  g.beginPath(); g.arc(cx, cy, r, 0, 7);
+  g.strokeStyle = color; g.lineWidth = 3; g.stroke();
+  g.restore();
+}
+// la persona recortada en su ventana redondeada
+function ventana(x, y, w, h, r, sx, sy, sw, sh, a) {
+  g.save();
+  g.globalAlpha = a;
+  g.beginPath(); redondo(x, y, w, h, r); g.clip();
+  g.drawImage(persona, sx, sy, sw, sh, x, y, w, h);
+  g.restore();
+  g.save();
+  g.globalAlpha = a;
+  g.beginPath(); redondo(x, y, w, h, r);
+  g.strokeStyle = 'rgba(255,255,255,0.65)'; g.lineWidth = 3; g.stroke();
+  g.restore();
+}
+
+// Pieza 1 (0-2 s): una palabra clave. Tarjeta de vidrio arriba, la persona entera debajo.
+// La tarjeta queda sobre el pelo y la frente: nunca sobre los ojos ni la boca, y fuera del 14 % de arriba.
+function pieza1(t) {
+  g.drawImage(persona, 0, 0, AN, AL);
+  g.save();
+  g.globalCompositeOperation = 'screen';
+  mancha(180 + 90 * Math.sin(t * 0.6), 1520, 520, MAGENTA, 0.30);
+  mancha(950 + 70 * Math.sin(t * 0.45 + 2), 1300, 430, NARANJA, 0.22);
+  g.restore();
+  puntos();
+  const dy = 90 * (1 - e(t, 0, 'ui'));
+  const x = MX, y = 300 + dy, w = AN - 2 * MX, h = 330;
+  vidrio(x, y, w, h, 48, e(t, 0.05, 'ui'), () => {
+    texto('IDEA CLAVE', x + 48, y + 116, 500, 40, TENUE, { fuente: 'ArchivoN', track: 10 });
+    texto('ENFOQUE', x + 48, y + 262, 700, 104, BLANCO);
+    g.save();
+    g.globalAlpha = e(t, 0.25, 'ui');
+    g.beginPath(); redondo(x + 48, y + 286, 260, 14, 7);
+    g.fillStyle = acento(x + 48, 0, x + 308, 0); g.fill();
+    g.restore();
+  });
+}
+
+// Pieza 2 (2-4 s): un dato con su numero. La persona, recortada en su ventana a la derecha;
+// el dato, en una tarjeta de vidrio a la izquierda con una pildora del acento.
+function pieza2(t) {
+  fondoVivo(t, 0.4);
+  const dy = 80 * (1 - e(t, 0, 'ui'));
+  const x = MX, y = 600 + dy, w = 500, h = 620;
+  vidrio(x, y, w, h, 48, e(t, 0.05, 'ui'), () => {
+    texto('CONVERSIÓN', x + 44, y + 112, 500, 40, TENUE, { fuente: 'ArchivoN', track: 9 });
+    pildora(x + 44, y + 176, 412, 182, 91, e(t, 0.15, 'ui'), true);
+    texto('87%', x + 250, y + 308, 700, 122, BLANCO, { alineado: 'center' });
+    texto('MÁS VENTAS', x + 44, y + 452, 700, 56, BLANCO);
+    for (let i = 0; i < 3; i++) {
+      const l = e(t, 0.40 + i * 0.12, 'ui');
+      g.fillStyle = i === 2 ? MAGENTA : 'rgba(255,255,255,0.85)';
+      g.fillRect(x + 44 + i * 74, y + 572 - 80 * l, 50, 80 * l);
+    }
+  });
+  ventana(620, 340, 395, 908, 52, 210, 330, 590, 1356, e(t, 0.10, 'ui'));
+}
+
+// Pieza 3 (4-6 s): quien habla. La pantalla es del estilo; la persona va recortada en un medallon
+// con los aros y botones del acento, y su nombre en una tarjeta de vidrio abajo.
+function pieza3(t) {
+  fondoVivo(t, 2.3);
+  const cx = 540, cy = 560, r = 300;
+  const ea = e(t, 0.10, 'ui');
+  g.save();
+  g.globalAlpha = ea;
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip();
+  g.drawImage(persona, 140, 250, 760, 760, cx - 300, cy - 300, 600, 600);
+  g.restore();
+  aro(cx, cy, r, ea, 'rgba(255,255,255,0.75)');
+  aro(cx, cy, r - 26, ea * 0.5, 'rgba(255,255,255,0.45)');
+  g.save();
+  g.globalAlpha = ea;
+  g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 2;
+  for (const lado of [-1, 1]) {
+    const kx = cx + lado * (r + 92);
+    g.beginPath(); g.moveTo(cx + lado * r, cy); g.lineTo(kx - lado * 28, cy); g.stroke();
+    g.beginPath(); g.arc(kx, cy, 26, 0, 7);
+    g.fillStyle = acento(kx - 26, cy - 26, kx + 26, cy + 26); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 2; g.stroke();
+  }
+  g.restore();
+  const dy = 80 * (1 - e(t, 0, 'ui'));
+  const x = MX, y = 930 + dy, w = AN - 2 * MX, h = 280;
+  vidrio(x, y, w, h, 48, e(t, 0.06, 'ui'), () => {
+    const ix = x + 118, iy = y + 140;
+    g.save();
+    g.globalAlpha = e(t, 0.20, 'ui');
+    g.beginPath(); g.arc(ix, iy, 72, 0, 7);
+    g.fillStyle = acento(ix - 72, iy - 72, ix + 72, iy + 72); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 2; g.stroke();
+    texto('MG', ix, iy + 20, 700, 56, BLANCO, { alineado: 'center' });
+    g.restore();
+    texto('MARÍA GÓMEZ', x + 226, y + 152, 700, 84, BLANCO);
+    texto('PERIODISTA', x + 226, y + 220, 500, 40, TENUE, { fuente: 'ArchivoN', track: 9 });
+  });
+}
+
+window.seek = async (t) => {
+  await letras;
+  persona = await fondo(t);
+  g.clearRect(0, 0, AN, AL);
+  if (t < 2) pieza1(t);
+  else if (t < 4) pieza2(t - 2);
+  else pieza3(t - 4);
+};
+</script>

@@ -1,0 +1,1 @@
+Enlace: https://jitter.video/templates/. Bajado el 2026-10-08 (`pagina.html`): su catálogo de plantillas nombra los "Charts" (barras, tortas, líneas) como piezas del género. La captura de pantalla no se pudo sacar (Chrome sin pantalla no termina de cargar esa página). No se usó como fuente del look.

@@ -6,8 +6,8 @@ Un solo trabajo: con las ideas, funciones y golpes que planificó B06, decidir y
 
 - `videos/<id>/visual-moments.json` (B06: la clave `grafico` de cada momento) y `videos/<id>/montaje/cortes.json`.
 - `videos/<id>/render/persona.mp4` (B10: el video de la persona, sin gráficos).
-- `videos/<id>/video.md`: `estilo_graficos` y el dueño de la marca.
-- Del estilo de gráficos, `estilos/graficos/<graficos>/`: `guia.md` entera y las imágenes de `referencia/` (se miran antes de escribir nada). Las letras: las que nombra su `estilo.md` (`fuentes`).
+- `videos/<id>/video.md`: `estilo_graficos` y `marca` (A-043: la marca del video, no la del estilo). Con marca: `marcas/<dueño>/marca.json` y sus logos; su acento y sus letras reemplazan los de la guía en todas las piezas (también en los subtítulos: la familia de `tipografias.texto`), su logo va donde la pieza identifica a quien habla o cierra. La gramática (material, formas, movimiento) sigue siendo la de la guía.
+- Del estilo de gráficos, `estilos/graficos/<graficos>/`: `guia.md` entera y las imágenes de `referencia/` (se miran antes de escribir nada). Las letras: las que nombra su `estilo.md` (`letras`), en `_sistema/fuentes/`.
 - `_sistema/graficos/FUNCIONES.md`, `_sistema/graficos/DIRIGIR.md` y `_sistema/motor/CONTEXT.md`, enteros.
 - NO cargar: `EDITING_STYLE.md` (el plan de B06 ya lo usó), `_sistema/hyperframes/`, `_sistema/graficos/DECIDIR.md`, `REVISAR.md`, gráficos de otros videos.
 

@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Hanken';src:url('../../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+
+const g = document.getElementById('c').getContext('2d');
+const letras = Promise.all([400, 700].map(w => document.fonts.load(`${w} 64px "Hanken"`)));
+
+const CREMA = '#FBF6F0', CORAL = '#FF4400', TINTA = '#1D2A4C';
+const X = 72, DER = 1015;           // margen de 65 px o más a los lados
+const TOPE = 288, PISO = 1248;      // fuera del 14 % de arriba y del 35 % de abajo
+
+const e = (t, d, tipo) => clamp(springDe(t - d, tipo));
+
+function panel(x, y, an, alto, color, dy) {
+  g.fillStyle = color;
+  g.beginPath();
+  g.roundRect(x, y + dy, an, alto, 8);
+  g.fill();
+}
+
+function palabra(texto, x, y, tam, peso, color, dx, tracking) {
+  g.font = `${peso} ${tam}px "Hanken"`;
+  g.fillStyle = color;
+  g.textAlign = 'left';
+  g.textBaseline = 'alphabetic';
+  g.letterSpacing = (tracking || 0) + 'px';
+  g.fillText(texto, x + dx, y);
+  g.letterSpacing = '0px';
+}
+
+// Pieza 1 (0-2 s): una palabra clave. Banda de arriba: la palabra y su barra.
+function p1(t) {
+  const dy = 60 * (1 - e(t, 0, 'ui'));
+  panel(X, TOPE, DER - X, 312, CREMA, dy);
+  palabra('RÁPIDO', X + 48, TOPE + 252 + dy, 200, 700, TINTA, -60 * (1 - e(t, 0.1, 'pesado')), 0);
+  g.fillStyle = CORAL;
+  g.fillRect(X + 48, TOPE + 274 + dy, 240 * e(t, 0.3, 'ui'), 16);
+}
+
+// Pieza 2 (2-4 s): un dato con su número. Banda de abajo.
+function p2(t) {
+  const dy = 60 * (1 - e(t, 0, 'ui'));
+  const y = PISO - 204;
+  panel(X, y, DER - X, 204, TINTA, dy);
+  const esc = 0.86 + 0.14 * e(t, 0.1, 'pesado');
+  const n = '3×';
+  g.font = `700 ${130 * esc}px "Hanken"`;
+  const an = g.measureText(n).width;
+  palabra(n, X + 56, y + 152 + dy, 130 * esc, 700, CORAL, 0, 0);
+  palabra('MÁS RÁPIDO', X + 56 + an + 40, y + 140 + dy, 44, 400, CREMA, 0, 3);
+  g.fillStyle = CORAL;
+  for (let i = 0; i < 3; i++) {
+    const l = e(t, 0.28 + i * 0.1, 'ui');
+    g.fillRect(700 + i * 86, y + 180 + dy - 96 * l, 64, 96 * l);
+  }
+}
+
+// Pieza 3 (4-6 s): quién habla. Columna de la izquierda.
+function p3(t) {
+  const dy = 60 * (1 - e(t, 0, 'ui'));
+  const x = X, an = 300, y = 560, alto = 688;
+  panel(x, y, an, alto, CREMA, dy);
+  const cx = x + an / 2, cy = y + 150 + dy;
+  g.fillStyle = CORAL;
+  g.beginPath(); g.arc(cx, cy, 78 * e(t, 0.06, 'ui'), 0, 7); g.fill();
+  g.font = '700 56px "Hanken"';
+  palabra('AT', cx - g.measureText('AT').width / 2, cy + 20, 56, 700, CREMA, 0, 0);
+  palabra('ANA', x + 36, cy + 174, 64, 700, TINTA, -40 * (1 - e(t, 0.15, 'pesado')), 0);
+  palabra('TORRES', x + 36, cy + 250, 64, 700, TINTA, -40 * (1 - e(t, 0.2, 'pesado')), 0);
+  palabra('FUNDADORA,', x + 36, cy + 326, 38, 400, TINTA, 0, 1);
+  palabra('PULSO', x + 36, cy + 378, 38, 400, TINTA, 0, 1);
+  g.fillStyle = CORAL;
+  g.fillRect(x, y + 616 + dy, an * e(t, 0.35, 'ui'), 72);
+}
+
+window.seek = async (t) => {
+  await letras;
+  const persona = await fondo(t);
+  g.clearRect(0, 0, 1080, 1920);
+  g.drawImage(persona, 0, 0, 1080, 1920);
+  const i = Math.min(2, Math.floor(t / 2));
+  if (i === 0) p1(t);
+  else if (i === 1) p2(t - 2);
+  else p3(t - 4);
+};
+</script>

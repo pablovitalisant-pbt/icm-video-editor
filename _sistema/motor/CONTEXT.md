@@ -16,7 +16,7 @@ Un video de gráficos es un programa: una página `index.html` con un canvas y u
 ```html
 <!doctype html><meta charset="utf-8">
 <style>
-  @font-face{font-family:'Hanken';src:url('../../../marcas/<dueño>/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'Hanken';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
   html,body{margin:0;background:transparent}
 </style>
 <canvas id="c" width="1080" height="1920"></canvas>
@@ -37,7 +37,7 @@ window.seek = async (t) => {
 - Reglas del render (no se discuten): nada de transiciones de CSS, `setTimeout`, `requestAnimationFrame`, estado que pase de un cuadro al otro ni `Math.random` (para azar, `rng(semilla)`). Todo lo que se mueve es un resorte de `anima.mjs`, nunca una curva a mano.
 - `anima.mjs`: `spring(t, k, d)` (de 0 a 1; `t` ≤ 0 da 0), `springDe(t, tipo)` con `tipo` `'ui'` (interfaz, rápido), `'normal'`, `'pesado'` (títulos y números grandes) o `'jugueton'` (con sobrepaso visible); `track(t, [[t0, v0], [t1, v1], ...])` para un valor que cambia de destino varias veces sin cortarse; `swapAlpha(t, tEntra, tSale)` para el texto dentro de una caja que cambia; `rng(semilla)`; `clamp`.
 - La persona: `await fondo(t)` da el cuadro de `render/persona.mp4` de ese segundo; `fondoInfo` = `{ancho, alto, fps}`. Se dibuja donde y como se quiera: a pantalla completa, achicada, recortada, en dos ventanas, desenfocada (`g.filter = 'blur(28px)'` antes de `drawImage`, y `g.filter = 'none'` después). El vidrio esmerilado es eso: la persona desenfocada recortada a la forma del panel (`g.save(); g.clip(forma); g.filter = ...; g.drawImage(...); g.restore()`).
-- Letras: `@font-face` con las de la marca o del estilo; se esperan con `document.fonts.load` antes de dibujar texto. Para que un texto no se salga de su panel, se mide con `g.measureText` y se achica o se parte en renglones.
+- Letras: `@font-face` con las del estilo (`_sistema/fuentes/`) o, si el video tiene marca, las de `marcas/<dueño>/fuentes/` (A-043); se esperan con `document.fonts.load` antes de dibujar texto. Para que un texto no se salga de su panel, se mide con `g.measureText` y se achica o se parte en renglones.
 - Imágenes que no se dibujan (el logo): se cargan con `new Image()` + `await img.decode()` una sola vez, fuera de `seek`, desde una ruta relativa.
 
 ## Subtítulos
@@ -51,7 +51,7 @@ const subs = await cargarSubtitulos('subtitulos.json');   // fuera de seek, una 
 dibujarSubtitulo(g, t, subs, { y: <la altura de esta toma> });
 ```
 
-- La letra es `subs.estilo.fuente` con `subs.estilo.peso`: se declara con `@font-face` con ese mismo nombre de familia (el archivo, de `marcas/<dueño>/fuentes/`) y se espera con `document.fonts.load` como las demás.
+- La letra es `subs.estilo.fuente` con `subs.estilo.peso`: se declara con `@font-face` con ese mismo nombre de familia (el archivo, de `_sistema/fuentes/` o de la marca del video) y se espera con `document.fonts.load` como las demás.
 - Tamaño, color, palabra activa, palabras fuertes, si aparecen palabra por palabra, caja, contorno o sombra, animación y ancho máximo vienen del estilo dentro de `subtitulos.json`: no se cambian en la página. Lo único que decide la página es la altura (`y`) de cada momento; sin `y`, `centro_y_completa` del estilo.
 - `dibujarSubtitulo` devuelve la caja que ocupó (`{x, y, ancho, alto}`) o `null`: sirve para que ningún gráfico se dibuje encima.
 ## Comandos (desde la raíz del ICM)

@@ -45,9 +45,9 @@ Vale para cualquier agente. No se usa: borrar (salvo la herramienta de B14), `gi
 | Si el pedido no dice... | Se hace |
 |---|---|
 | qué estilo de edición | el 1 de la lista de edición de `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista` (el de `aprobado` más reciente), solo si Pablo no lo nombra al responder la parada de inicio. Editar un video nunca crea un estilo (A-040) |
-| nombre del estilo de edición nuevo | `<marca> <canal de la primera referencia>` (slug: por ejemplo `servicios-digitales-pbt-alex-hormozi`) |
+| nombre del estilo de edición nuevo | `<canal de la primera referencia>` (slug: por ejemplo `alex-hormozi`) |
 | qué estilo de gráficos | el 1 de la lista de gráficos de `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista` (solo los del motor de A-039, `motor: seek`), solo si Pablo no lo nombra al responder la parada de inicio. Si la lista está vacía: el bloqueo de inicio (`CONTEXT.md`) |
-| dueño y marca | Pablo, Servicios Digitales PBT: `marcas/servicios-digitales-pbt/` |
+| marca del video | Servicios Digitales PBT: `marcas/servicios-digitales-pbt/`. Los estilos no tienen marca: son del ICM (A-042, A-043); la marca la elige cada video (`video.md` → `marca`; `ninguna` si va sin marca) |
 | formato | `reel` |
 | idioma del raw | español (`es`), salvo que el guion o los nombres del material digan otro |
 | video principal | B01 paso 3 |

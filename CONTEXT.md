@@ -73,7 +73,8 @@ La respuesta se guarda en A01 (`musica_declarada` de cada referencia) y la usa A
 | Estilos de edición (de un video de referencia) | `estilos/edicion/<slug>/` (`estilo.md`, `EDITING_STYLE.md`, `style-system.json`, `CAMBIOS.md`) |
 | Sonidos: efectos y música, los mismos para cualquier estilo | `sonidos/CONTEXT.md` (`sonidos/efectos/kit.json`, `sonidos/musica/pistas.json`) |
 | Estilos de gráficos (el look) | `estilos/graficos/<slug>/` (`estilo.md`, `guia.md`, `referencia/`, `muestra/`, `CAMBIOS.md`) |
-| Marcas (colores, tipografías, logos de cada dueño) | `marcas/<dueño>/` |
+| Marcas (colores, tipografías, logos de cada dueño; la elige cada video, A-043) | `marcas/<dueño>/` |
+| Letras de los estilos | `_sistema/fuentes/CONTEXT.md` |
 | Análisis de cada video de referencia | `referencias/<id>/` |
 | Videos editados | `videos/<id>/` |
 | Para qué está un gráfico, cómo se decide y se revisa el tratamiento gráfico y cómo se revisa el candidato antes de mostrarlo | `_sistema/graficos/FUNCIONES.md`, `_sistema/graficos/DIRIGIR.md`, `_sistema/graficos/CRITICA.md` |

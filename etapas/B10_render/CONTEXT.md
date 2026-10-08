@@ -9,7 +9,7 @@ Un solo trabajo: renderizar el video SIN gráficos: la persona con sus encuadres
 
 ## Proceso
 
-1. Carpeta pública del render (no va a git): `New-Item -ItemType Directory -Force videos\<id>\render\publico`; `Copy-Item marcas\<dueño>\* videos\<id>\render\publico\ -Recurse -Force` (fuentes, logo, foto) y `Copy-Item videos\<id>\montaje\corte-voz.mp4, videos\<id>\montaje\mezcla.wav videos\<id>\render\publico\` (el plan los nombra así).
+1. Carpeta pública del render (no va a git): `New-Item -ItemType Directory -Force videos\<id>\render\publico`; `New-Item -ItemType Directory -Force videos\<id>\render\publico\fuentes`; `Copy-Item _sistema\fuentes\*.ttf videos\<id>\render\publico\fuentes\` (las letras de los estilos, A-043) y `Copy-Item marcas\<dueño>\* videos\<id>\render\publico\ -Recurse -Force` (fuentes, logo y foto de la marca del video; sin marca, este paso no va) y `Copy-Item videos\<id>\montaje\corte-voz.mp4, videos\<id>\montaje\mezcla.wav videos\<id>\render\publico\` (el plan los nombra así).
 2. En segundo plano con `_sistema\herramientas\fondo.ps1`, llamado desde la raíz del ICM, log `videos\<id>\render\render.log`, con este comando (entra a `_sistema\remotion` y renderiza): `Set-Location _sistema\remotion; npx remotion render Montaje ..\..\videos\<id>\render\persona.mp4 --props=..\..\videos\<id>\plan\plan.json --public-dir=..\..\videos\<id>\render\publico --pixel-format yuv420p --color-space bt709` (sin `--color-space bt709` sale `yuvj420p`). 60 s de reel ≈ 2 min; el log trae una línea por cuadro: leerlo solo con `-Esperar` (últimas 5 líneas).
 
 ## Salidas

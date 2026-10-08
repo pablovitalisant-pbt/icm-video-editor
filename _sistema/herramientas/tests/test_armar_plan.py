@@ -65,7 +65,7 @@ class ArmarPlan(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def correr(self, vm, palabras=None, salida=None):
+    def correr(self, vm, palabras=None, salida=None, marca=None):
         vm_path = self.tmp / "visual-moments.json"
         vm_path.write_text(json.dumps(vm, ensure_ascii=False, indent=2), encoding="utf-8")
         cortes = self.cortes
@@ -75,10 +75,26 @@ class ArmarPlan(unittest.TestCase):
                                           "resumen": {"duracion_s": DURACION}},
                                          ensure_ascii=False), encoding="utf-8")
         salida = salida or (self.tmp / "salida")
-        r = subprocess.run([sys.executable, str(ARMAR), str(vm_path), str(cortes),
-                            str(ESTILO), str(salida)],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        cmd = [sys.executable, str(ARMAR), str(vm_path), str(cortes), str(ESTILO), str(salida)]
+        if marca is not None:
+            cmd += ["--marca", str(marca)]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
         return r, salida
+
+    def marca_json(self, datos, nombre="marca"):
+        """Una `marca.json` en su carpeta; devuelve la ruta del archivo."""
+        carpeta = self.tmp / nombre
+        carpeta.mkdir(parents=True, exist_ok=True)
+        archivo = carpeta / "marca.json"
+        archivo.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+        return archivo
+
+    @staticmethod
+    def un_momento():
+        return {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                "texto_hablado": "-", "motivo": "-",
+                "capas": [{"componente": "MaquinaEscribir", "props": {"texto": "X"}}]}
 
     def test_1_frase_clave_con_las_palabras_dichas(self):
         capa = {"componente": "FraseClave",
@@ -443,6 +459,94 @@ class ArmarPlan(unittest.TestCase):
         for nombre in ("plan.json", "efectos.json", "EDIT_PLAN.md"):
             self.assertEqual((salida / nombre).read_bytes(), (salida2 / nombre).read_bytes(),
                              nombre)
+
+
+    def test_19_sin_marca_el_plan_no_cambia(self):
+        """S-127: sin `--marca` el plan no lleva la clave `marca` y el `estilo` es el archivo
+        del estilo tal cual (nada de la marca se cuela)."""
+        r, salida = self.correr(base(momentos=[self.un_momento()]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        original = json.loads(ESTILO.read_text(encoding="utf-8"))
+        self.assertNotIn("marca", plan)
+        self.assertEqual(plan["estilo"], original)
+
+    def test_20_marca_pone_sus_colores_y_sus_letras_y_deja_la_gramatica(self):
+        """S-127: los colores por rol y las letras de la marca reemplazan a los del estilo;
+        los demas colores, `texto`, `animacion`, `formatos` y `audio` quedan iguales; la ruta
+        de la carpeta de la marca sale en `plan["marca"]`."""
+        archivo = self.marca_json({
+            "colores": {"acento_principal": {"hex": "#ABCDEF"}, "fondo_oscuro": "#010203"},
+            "tipografias": {"titulos": {"familia": "Nueva Titulos", "archivo": "fuentes/n.ttf",
+                                        "rango_peso": "100 700"}}})
+        r, salida = self.correr(base(momentos=[self.un_momento()]), marca=archivo)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        original = json.loads(ESTILO.read_text(encoding="utf-8"))
+        self.assertEqual(plan["marca"], str(archivo.parent))
+        estilo = plan["estilo"]
+        self.assertEqual(estilo["colores"]["acento_principal"], "#ABCDEF")
+        self.assertEqual(estilo["colores"]["fondo_oscuro"], "#010203")
+        self.assertEqual(estilo["colores"]["texto_secundario"],
+                         original["colores"]["texto_secundario"])
+        self.assertEqual(estilo["tipografias"]["titulos"]["familia"], "Nueva Titulos")
+        self.assertEqual(estilo["tipografias"]["titulos"]["archivo"], "fuentes/n.ttf")
+        self.assertEqual(estilo["tipografias"]["titulos"]["rango_peso"], "100 700")
+        self.assertEqual(estilo["tipografias"]["titulos"]["peso"],
+                         original["tipografias"]["titulos"]["peso"])
+        self.assertEqual(estilo["tipografias"]["titulos"]["mayusculas"],
+                         original["tipografias"]["titulos"]["mayusculas"])
+        self.assertEqual(estilo["tipografias"]["texto"], original["tipografias"]["texto"])
+        self.assertEqual(estilo["animacion"], original["animacion"])
+        self.assertEqual(estilo["formatos"], original["formatos"])
+        self.assertEqual(estilo["audio"], original["audio"])
+
+    def test_21_marca_con_familia_sin_archivo_avisa_y_deja_la_del_estilo(self):
+        """S-127: `texto` con familia pero sin `archivo` no se cambia y sale el AVISO."""
+        archivo = self.marca_json({"tipografias": {"texto": {"familia": "Otra"}}})
+        r, salida = self.correr(base(momentos=[self.un_momento()]), marca=archivo)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        original = json.loads(ESTILO.read_text(encoding="utf-8"))
+        self.assertEqual(plan["estilo"]["tipografias"]["texto"], original["tipografias"]["texto"])
+        self.assertIn("AVISO", r.stderr)
+        self.assertIn("texto", r.stderr)
+
+    def test_22_rol_de_la_marca_que_el_estilo_no_tiene_se_agrega(self):
+        """S-127: un rol nuevo de la marca entra a `colores` sin sacar los del estilo."""
+        archivo = self.marca_json({"colores": {"nuevo_rol": "#123456"}})
+        r, salida = self.correr(base(momentos=[self.un_momento()]), marca=archivo)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        original = json.loads(ESTILO.read_text(encoding="utf-8"))
+        self.assertEqual(plan["estilo"]["colores"]["nuevo_rol"], "#123456")
+        for rol, hex_ in original["colores"].items():
+            self.assertEqual(plan["estilo"]["colores"][rol], hex_, rol)
+
+    def test_23_marca_que_no_existe_codigo_dos_y_nada_escrito(self):
+        """S-127: `--marca` a un archivo que no existe deja salir con 2 y no escribe el plan;
+        con una marca buena, en cambio, sale bien."""
+        buena = self.marca_json({"colores": {"acento_principal": "#000000"}}, nombre="marca-ok")
+        r_ok, _ = self.correr(base(momentos=[self.un_momento()]), marca=buena,
+                              salida=self.tmp / "salida-ok")
+        self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+        falta = self.tmp / "no-existe" / "marca.json"
+        salida = self.tmp / "salida-marca-falta"
+        r, _ = self.correr(base(momentos=[self.un_momento()]), marca=falta, salida=salida)
+        self.assertEqual(r.returncode, 2, r.stdout)
+        self.assertFalse((salida / "plan.json").exists())
+        self.assertFalse((salida / "efectos.json").exists())
+        self.assertFalse((salida / "EDIT_PLAN.md").exists())
+
+    def test_24_marca_en_carpeta_con_espacio_tilde_y_ene(self):
+        """S-127: la ruta de la marca con espacio, tilde y ñ funciona igual."""
+        archivo = self.marca_json({"colores": {"acento_principal": "#FEDCBA"}},
+                                  nombre="marca ñ á")
+        r, salida = self.correr(base(momentos=[self.un_momento()]), marca=archivo)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["estilo"]["colores"]["acento_principal"], "#FEDCBA")
+        self.assertEqual(plan["marca"], str(archivo.parent))
 
 
 def plan_efectos(salida):

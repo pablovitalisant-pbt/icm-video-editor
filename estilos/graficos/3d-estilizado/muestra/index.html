@@ -1,0 +1,263 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Hanken';src:url('../../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+
+const g = document.getElementById('c').getContext('2d');
+const AN = 1080, AL = 1920;
+const letras = Promise.all([500, 900].map((w) => document.fonts.load(`${w} 64px "Hanken"`)));
+let persona = null;
+
+const TINTA = '#F2F5FA', TENUE = 'rgba(242,245,250,0.62)';
+const NARANJA = '#FF8A2B', AZUL = '#4C9BFF';
+const CERAMICA = ['#E9EEF6', '#FFFFFF', '#7E8899'];
+const GEL = ['#C9E3FF', '#EAF4FF', '#5E93C9'];
+const ACERO = [['#B7C1CF', '#E4EAF2', '#5B6675'], ['#9AA5B5', '#DCE4EE', '#4C5666'], ['#7C8899', '#C3CDDA', '#3E4756']];
+
+const rgba = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+
+// el fondo del cuadro: el estudio oscuro por debajo de todo (nunca queda vacio)
+function base() {
+  const gl = g.createLinearGradient(0, 0, 0, AL);
+  gl.addColorStop(0, '#111419'); gl.addColorStop(1, '#05070A');
+  g.fillStyle = gl; g.fillRect(0, 0, AN, AL);
+}
+
+// la persona: un recorte de su cuadro, sin deformar (misma proporcion)
+function personaEn(sx, sy, sw, sh, dx, dy) {
+  g.drawImage(persona, sx, sy, sw, sh, dx, dy, sw, sh);
+}
+
+function rectRedondo(x, y, w, h, r) {
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+// el recuadro del estudio: el look de la pieza, con el borde tenue
+function panel(x, y, w, h, r, fn) {
+  g.save();
+  g.beginPath(); rectRedondo(x, y, w, h, r); g.clip();
+  fn();
+  g.restore();
+  g.save();
+  g.beginPath(); rectRedondo(x, y, w, h, r);
+  g.strokeStyle = 'rgba(242,245,250,0.12)'; g.lineWidth = 2; g.stroke();
+  g.restore();
+}
+
+// la ventana de la persona (la usa la pieza que ocupa la pantalla entera)
+function ventana(x, y, w, h, r, sx, sy) {
+  g.save();
+  g.beginPath(); rectRedondo(x, y, w, h, r); g.clip();
+  personaEn(sx, sy, w, h, x, y);
+  g.restore();
+  g.save();
+  g.beginPath(); rectRedondo(x, y, w, h, r);
+  g.strokeStyle = 'rgba(242,245,250,0.18)'; g.lineWidth = 3; g.stroke();
+  g.restore();
+}
+
+// el estudio: pozo oscuro con el halo del acento, se apaga hacia los bordes
+function estudio(cx, cy, r, acento) {
+  let gl = g.createRadialGradient(cx, cy, r * 0.1, cx, cy, r * 2.2);
+  gl.addColorStop(0, 'rgba(9,11,16,0.94)');
+  gl.addColorStop(0.55, 'rgba(9,11,16,0.74)');
+  gl.addColorStop(1, 'rgba(9,11,16,0)');
+  g.fillStyle = gl;
+  g.fillRect(0, 0, AN, AL);
+  gl = g.createRadialGradient(cx - r * 0.3, cy - r * 0.45, r * 0.05, cx - r * 0.3, cy - r * 0.45, r * 1.5);
+  gl.addColorStop(0, rgba(acento, 0.16));
+  gl.addColorStop(1, rgba(acento, 0));
+  g.fillStyle = gl;
+  g.fillRect(0, 0, AN, AL);
+}
+
+// sombra de contacto: corta, oscura y pegada a la pieza
+function apoyo(cx, cy, rx, ry = rx * 0.18) {
+  const gl = g.createRadialGradient(cx, cy, 0, cx, cy, rx);
+  gl.addColorStop(0, 'rgba(3,4,7,0.75)');
+  gl.addColorStop(0.6, 'rgba(3,4,7,0.35)');
+  gl.addColorStop(1, 'rgba(3,4,7,0)');
+  g.save();
+  g.translate(cx, cy); g.scale(1, ry / rx); g.translate(-cx, -cy);
+  g.fillStyle = gl;
+  g.beginPath(); g.arc(cx, cy, rx, 0, 7); g.fill();
+  g.restore();
+}
+
+// el reflejo: la misma pieza espejada en el piso, borrosa, apagada y solo una franja
+function reflejo(ysuelo, fn, banda = 110) {
+  g.save();
+  g.beginPath(); g.rect(0, ysuelo, AN, banda); g.clip();
+  g.translate(0, ysuelo * 2); g.scale(1, -1);
+  g.globalAlpha *= 0.22;
+  g.filter = 'blur(9px)';
+  fn();
+  g.restore();
+}
+
+// lo que esta lejos: mas chico, apagado y fuera de foco
+function lejos(x, y, esc, fn) {
+  g.save();
+  g.globalAlpha = 0.5;
+  g.filter = 'blur(7px)';
+  g.translate(x, y); g.scale(esc, esc); g.translate(-x, -y);
+  fn();
+  g.restore();
+}
+
+// la pieza viene desde el fondo hacia la camara: chica, apagada y fuera de foco
+function profundo(t, cx, cy, fn) {
+  const p = clamp(springDe(t, 'pesado'));
+  g.save();
+  g.globalAlpha = p;
+  g.filter = `blur(${(1 - p) * 7}px)`;
+  g.translate(cx, cy); g.scale(0.74 + 0.26 * p, 0.74 + 0.26 * p); g.translate(-cx, -cy);
+  fn(p);
+  g.restore();
+}
+
+// esfera: el volumen lo pone el degradado y el borde de luz frio
+function esfera(cx, cy, r, col, rim = AZUL) {
+  const gl = g.createRadialGradient(cx - r * 0.38, cy - r * 0.45, r * 0.05, cx, cy, r * 1.2);
+  gl.addColorStop(0, col[1]); gl.addColorStop(0.45, col[0]); gl.addColorStop(1, col[2]);
+  g.fillStyle = gl;
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+
+  g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip();
+  const gl2 = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  gl2.addColorStop(0, rgba(rim, 0)); gl2.addColorStop(0.8, rgba(rim, 0)); gl2.addColorStop(1, rgba(rim, 0.9));
+  g.fillStyle = gl2; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  const gl3 = g.createRadialGradient(cx - r * 0.36, cy - r * 0.46, 0, cx - r * 0.36, cy - r * 0.46, r * 0.62);
+  gl3.addColorStop(0, 'rgba(255,255,255,0.34)'); gl3.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gl3; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  g.restore();
+}
+
+// cilindro: cuerpo con luz a la izquierda, tapa con el degradado del metal cepillado
+function cilindro(cx, cyTop, w, h, col) {
+  const r = w / 2, ry = r * 0.26;
+  const gl = g.createLinearGradient(cx - r, 0, cx + r, 0);
+  gl.addColorStop(0, col[2]); gl.addColorStop(0.34, col[1]); gl.addColorStop(0.6, col[0]); gl.addColorStop(1, col[2]);
+  g.fillStyle = gl;
+  g.beginPath();
+  g.moveTo(cx - r, cyTop);
+  g.lineTo(cx - r, cyTop + h);
+  g.ellipse(cx, cyTop + h, r, ry, 0, Math.PI, 0, true);
+  g.lineTo(cx + r, cyTop);
+  g.closePath(); g.fill();
+
+  g.fillStyle = col[1];
+  g.beginPath(); g.ellipse(cx, cyTop, r, ry, 0, 0, 7); g.fill();
+  const gl2 = g.createLinearGradient(cx - r, cyTop, cx + r, cyTop);
+  gl2.addColorStop(0, col[2]); gl2.addColorStop(0.4, '#FFFFFF'); gl2.addColorStop(1, rgba('#FFFFFF', 0));
+  g.fillStyle = gl2;
+  g.beginPath(); g.ellipse(cx, cyTop, r * 0.9, ry * 0.85, 0, 0, 7); g.fill();
+}
+
+// aro de gel: se ve el fondo a traves y el borde se enciende
+function aro(cx, cy, r, grosor, color) {
+  const gl = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  gl.addColorStop(0, rgba(color, 0.85)); gl.addColorStop(0.5, rgba(color, 0.32)); gl.addColorStop(1, rgba(color, 0.9));
+  g.strokeStyle = gl; g.lineWidth = grosor;
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
+  g.strokeStyle = 'rgba(190,220,255,0.55)'; g.lineWidth = 4;
+  g.beginPath(); g.arc(cx, cy, r - grosor / 2 - 3, 0, 7); g.stroke();
+  g.beginPath(); g.arc(cx, cy, r + grosor / 2 + 3, 0, 7); g.stroke();
+}
+
+function texto(s, x, y, peso, tam, color = TINTA, track = 0, alineado = 'left') {
+  g.fillStyle = color;
+  g.letterSpacing = `${track}px`;
+  g.font = `${peso} ${tam}px "Hanken"`;
+  g.textAlign = alineado;
+  g.textBaseline = 'alphabetic';
+  g.fillText(s, x, y);
+  g.letterSpacing = '0px';
+}
+
+// pieza 1 (0-2 s): una palabra clave. El estudio va en su recuadro, la persona a la derecha
+function pieza1(t, a) {
+  base();
+  personaEn(180, 0, 540, 1920, 540, 0);
+  panel(60, 300, 500, 980, 44, () => {
+    estudio(320, 800, 260, NARANJA);
+    lejos(150, 550, 0.55, () => esfera(150, 550, 115, GEL, NARANJA));
+    profundo(t, 320, 680, () => {
+      apoyo(320, 905, 175);
+      reflejo(905, () => { esfera(320, 680, 175, CERAMICA); esfera(460, 785, 70, GEL, NARANJA); }, 90);
+      esfera(320, 680, 175, CERAMICA);
+      esfera(460, 785, 70, GEL, NARANJA);
+      g.globalAlpha = a * clamp(springDe(t, 'ui') * 1.6);
+      texto('IDEA CLAVE', 145, 1045, 500, 44, TENUE, 8);
+      texto('ENFOCA', 145, 1155, 900, 96);
+      g.globalAlpha = 1;
+    });
+  });
+}
+
+// pieza 2 (2-4 s): un dato con su numero, una torre de discos de acero. La persona a la izquierda
+function pieza2(t, a) {
+  base();
+  personaEn(180, 0, 540, 1920, 0, 0);
+  panel(520, 300, 500, 980, 44, () => {
+    estudio(780, 800, 260, AZUL);
+    lejos(950, 540, 0.55, () => { cilindro(950, 480, 200, 58, ACERO[0]); cilindro(950, 412, 200, 58, ACERO[0]); });
+    profundo(t, 780, 820, (p) => {
+      const alto = 0.25 + 0.75 * p;
+      apoyo(780, 990, 180);
+      reflejo(990, () => discos(alto), 90);
+      discos(alto);
+      g.globalAlpha = a * clamp(springDe(t, 'ui') * 1.6);
+      texto('MÁS ALCANCE', 650, 1115, 500, 40, TENUE, 8);
+      texto('87%', 650, 1240, 900, 110);
+      g.globalAlpha = 1;
+    });
+  });
+  function discos(alto) {
+    for (let i = 0; i < 3; i++) {
+      const c = i === 2 ? [NARANJA, '#FFC078', '#A34A0E'] : ACERO[i];
+      const h = (i === 2 ? 58 : 74) * alto;
+      cilindro(780, 920 - i * 84, 260, h, c);
+    }
+  }
+}
+
+// pieza 3 (4-6 s): quien habla. El estudio ocupa la pantalla y la persona va en su ventana
+function pieza3(t, a) {
+  base();
+  estudio(360, 690, 400, AZUL);
+  lejos(140, 540, 0.55, () => aro(140, 540, 150, 38, NARANJA));
+  profundo(t, 340, 690, () => {
+    apoyo(340, 950, 200);
+    reflejo(960, () => { aro(340, 690, 190, 46, AZUL); esfera(340, 690, 96, GEL, NARANJA); }, 100);
+    aro(340, 690, 190, 46, AZUL);
+    esfera(340, 690, 96, GEL, NARANJA);
+  });
+  ventana(600, 300, 440, 782, 32, 205, 390);
+  g.globalAlpha = a * clamp(springDe(t, 'ui') * 1.6);
+  texto('MARÍA GÓMEZ', 150, 1165, 900, 84);
+  texto('CLIENTA', 150, 1230, 500, 44, NARANJA, 8);
+  g.globalAlpha = 1;
+}
+
+window.seek = async (t) => {
+  await letras;
+  persona = await fondo(t);
+  g.clearRect(0, 0, AN, AL);
+  if (t < 2) pieza1(t, springDe(t, 'ui'));
+  else if (t < 4) pieza2(t - 2, springDe(t - 2, 'ui'));
+  else pieza3(t - 4, springDe(t - 4, 'ui'));
+};
+</script>

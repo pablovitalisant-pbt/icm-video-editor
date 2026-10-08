@@ -14,8 +14,8 @@
   "negativo": {"hex": "#D7263D", "en_la_web": "no existe en la web: elegido por delegación de Pablo para la X y la flecha abajo (A-008)", "reemplaza_en_referencia": "rojo (X, flecha abajo)"}
  },
  "tipografias": {
-  "titulos": {"familia": "Archivo Narrow", "pesos": [600, 700], "origen": "Google Fonts (la web la usa en h1/h2, 700)", "uso_en_video": "línea grande de la frase clave, contadores, títulos de gráficos: 700, MAYÚSCULAS"},
-  "texto": {"familia": "Hanken Grotesk", "pesos": [400, 700], "origen": "Google Fonts (la web la usa en el cuerpo)", "uso_en_video": "línea chica de la frase clave (400, tipo oración), textos de diagramas y listas (400/700), rótulo de enlace (700, MAYÚSCULAS, espaciado 1,4 px a 14 px = 0,1 em)"},
+  "titulos": {"familia": "Archivo Narrow", "archivo": "fuentes/ArchivoNarrow-wght.ttf", "rango_peso": "400 700", "pesos": [600, 700], "origen": "Google Fonts (la web la usa en h1/h2, 700)", "uso_en_video": "línea grande de la frase clave, contadores, títulos de gráficos: 700, MAYÚSCULAS"},
+  "texto": {"familia": "Hanken Grotesk", "archivo": "fuentes/HankenGrotesk-wght.ttf", "rango_peso": "100 900", "pesos": [400, 700], "origen": "Google Fonts (la web la usa en el cuerpo)", "uso_en_video": "línea chica de la frase clave (400, tipo oración), textos de diagramas y listas (400/700), rótulo de enlace (700, MAYÚSCULAS, espaciado 1,4 px a 14 px = 0,1 em)"},
   "iconos": {"familia": "Material Symbols Outlined", "origen": "Google Fonts (la web la usa)", "uso_en_video": "íconos de línea de los diagramas"}
  },
  "boton_web": {"fondo": "#F26522", "texto": "#FFFFFF, Hanken Grotesk 700, MAYÚSCULAS, espaciado 0,1 em", "radio": "4 px", "uso_en_video": "modelo del rótulo de enlace (CTA)"},

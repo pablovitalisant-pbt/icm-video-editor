@@ -1,0 +1,3 @@
+https://www.antidoto56.com/en/blog/15-types-of-animated-motion-graphics-videos-that-will-make-your-brands-content-take-off — 2026-10-08
+
+`pagina.png`: captura de la página (portada del artículo) con el Chrome sin pantalla. Lo de isométrico está en el punto 11 de la lista (solo texto, sin imagen): lo llama "Isometric Animation Videos", "as if we were looking out on a balcony looking down", deja ver "3 dimensions (X, Y, Z)" a la vez, el nombre viene de la geometría ("2 figures are isometric when they are similar or congruent") y de la proyección isométrica del dibujo técnico; sirve para dar contexto a una situación compleja (ciudades, procesos) y puede ser 2D, 3D o mezcla.

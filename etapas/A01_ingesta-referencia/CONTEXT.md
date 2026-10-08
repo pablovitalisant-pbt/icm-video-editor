@@ -4,7 +4,7 @@ Un solo trabajo: dejar una copia de trabajo del video de referencia en `referenc
 
 ## Entradas
 
-- Del pedido de Pablo: la referencia (URL o ruta de un archivo local) y, si los dice, nombre del estilo, dueño y su marca (URL o archivos). Lo que no diga: valores por defecto (modo de ejecución de CLAUDE.md, A-020).
+- Del pedido de Pablo: la referencia (URL o ruta de un archivo local) y, si lo dice, el nombre del estilo. Los estilos no tienen dueño ni marca: son del ICM (A-042, A-043). Lo que no diga: valores por defecto (modo de ejecución de CLAUDE.md, A-020).
 - Si la referencia lleva música de fondo: sí o no, dicho por Pablo en el pedido o en la parada de inicio de `CONTEXT.md` (A-030). Es lo único de esta etapa que no tiene valor por defecto.
 - Referencia: `_sistema/herramientas/CONTEXT.md` (yt-dlp y FFmpeg).
 - No cargar: nada más. Esta etapa no mira el contenido del video.
@@ -18,7 +18,7 @@ Todo desde la raíz del ICM, en PowerShell. `$Y` = `_sistema\herramientas\.venv\
    - Referencia por URL: `<id>` = `<slug-del-canal>-<id-del-video>` (ej. `alex-hormozi-21flGkcZO3A`). Archivo local: `<slug-del-nombre-del-archivo>-<primeros 8 caracteres del sha256>`.
    - Si `referencias/<id>/ingesta.json` ya existe, la referencia ya está: no se baja de nuevo (un estilo nuevo puede reutilizar una referencia, A-011).
 2. El estilo:
-   - Estilo nuevo (no existe `estilos/edicion/<slug>/estilo.md`): crearlo con frontmatter `nombre`, `slug`, `dueño`, `marca`, `referencias` (lista, una línea `- referencias/<id>` por referencia, sin sangría), `creado`, y una línea que diga de dónde sale la gramática y de dónde la marca. Modelo: `estilos/edicion/servicios-digitales-pbt/estilo.md`.
+   - Estilo nuevo (no existe `estilos/edicion/<slug>/estilo.md`): crearlo con frontmatter `nombre`, `slug`, `referencias` (lista, una línea `- referencias/<id>` por referencia, sin sangría), `creado`, y una línea que diga de dónde sale la gramática. Modelo: `estilos/edicion/servicios-digitales-pbt/estilo.md`.
    - Agregar a un estilo (ya existe): agregar la línea `- referencias/<id>` a `referencias` si no está (si el estilo trae `referencia:` sola, pasa a la lista con las dos). `aprobado` no se toca: el estilo se sigue usando como estaba hasta que A08 lo apruebe de nuevo con todas sus referencias. Nada más del estilo se toca aquí.
 3. Referencia por URL:
    - Datos: `& $Y --js-runtimes node --skip-download --print "%(id)s|%(title)s|%(channel)s|%(upload_date)s|%(duration)s|%(width)sx%(height)s|%(view_count)s" <URL>`

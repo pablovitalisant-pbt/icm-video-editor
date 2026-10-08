@@ -1,0 +1,1 @@
+Enlace: https://cl.pinterest.com/ideas/motion-graphics/920554202104/. Bajado el 2026-10-08 (`pagina.html`): la página solo trae el encabezado ("Discover Pinterest's best ideas and inspiration for Motion graphics") y carga sus imágenes por JavaScript; la captura de pantalla no se pudo sacar. No se usó.

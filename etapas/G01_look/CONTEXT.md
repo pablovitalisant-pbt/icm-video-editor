@@ -6,7 +6,7 @@ Un solo trabajo: con las fuentes del look que da Pablo (una o más: imágenes, v
 
 - Las fuentes del pedido.
 - `estilos/graficos/<slug>/ajustes.md`, si existe: los cambios que pidió Pablo con U02; mandan sobre lo que digan las fuentes.
-- `marcas/<dueño>/marca.json` y `marcas/<dueño>/fuentes/` (letras disponibles).
+- `_sistema/fuentes/CONTEXT.md`: las letras disponibles y cómo agregar una de Google Fonts. El estilo no tiene marca (A-043): sus colores y letras son los suyos y la marca de cada video los reemplaza en B10b.
 - `estilos/graficos/liquid-glass/guia.md`: cómo se escribe una guía (forma, no contenido).
 - `_sistema/motor/CONTEXT.md`: qué puede dibujar el motor (la persona entera, desenfocada, recortada; texto, formas, imágenes).
 
@@ -15,10 +15,10 @@ Un solo trabajo: con las fuentes del look que da Pablo (una o más: imágenes, v
 1. Nombre y carpeta: slug en minúsculas con guiones; `New-Item -ItemType Directory -Force estilos\graficos\<slug>\referencia`.
 2. Cada fuente en su carpeta `referencia\f<N>\` (N = 1, 2, 3... el siguiente libre): una imagen se copia; de un video, un cuadro cada 0,5 s en una hoja (`ffmpeg -v error -y -i <video> -vf "fps=2,scale=270:-2,tile=6x5" -frames:v 1 estilos\graficos\<slug>\referencia\f<N>\hoja.png`) y los cuadros que mejor muestran el look; de un enlace, la imagen o la captura de la página (`Invoke-WebRequest -UseBasicParsing -Uri <url> -OutFile ...`); de una descripción, el texto en `referencia\f<N>\pedido.md`. En `origen.md` de esa carpeta, una línea: de dónde salió (ruta, enlace o "descripción de Pablo") y la fecha.
 3. Mirar todas las fuentes enteras.
-4. `estilos/graficos/<slug>/guia.md`: la gramática en 8 puntos como máximo (la forma de la de `liquid-glass`): el material de las piezas, el fondo, el acento con sus colores en hex sacados de las fuentes, las letras (de la marca si las fuentes no dicen otras), cómo se arma una pieza, los íconos, el aire y el movimiento con resortes.
+4. `estilos/graficos/<slug>/guia.md`: la gramática en 8 puntos como máximo (la forma de la de `liquid-glass`): el material de las piezas, el fondo, el acento con sus colores en hex sacados de las fuentes, las letras (de `_sistema/fuentes/`: las que más se parezcan a las de las fuentes; si no hay ninguna parecida, se agrega una de Google Fonts como dice `_sistema/fuentes/CONTEXT.md`), cómo se arma una pieza, los íconos, el aire y el movimiento con resortes.
    - Varias fuentes: la guía es lo que comparten. Si se contradicen (por ejemplo, dos paletas), manda lo que hacen más fuentes; con empate, la primera. Cada punto termina con las fuentes de donde sale, por su ruta: `(referencia/f1, referencia/f3)`. Cada fuente se nombra al menos una vez (lo comprueba `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --estado <slug>`); una fuente que no aporta nada se nombra en una línea final "No usado: referencia/fN — por qué".
    - Al final, `ajustes.md` (si existe): cada línea se aplica encima, en el punto que toca, con "(ajuste de Pablo, <fecha>)".
-5. `estilos/graficos/<slug>/estilo.md` (la forma del de `liquid-glass`: `nombre`, `slug`, `origen`, `motor: seek`, `fuentes` (las letras), `referencias` (lista, una línea `- referencia/f<N>` por fuente, sin sangría), `creado`; `aprobado` lo pone G02) y `CAMBIOS.md` con la línea de creación.
+5. `estilos/graficos/<slug>/estilo.md` (la forma del de `liquid-glass`: `nombre`, `slug`, `origen`, `motor: seek`, `letras` (las familias, de `_sistema/fuentes/`), `referencias` (lista, una línea `- referencia/f<N>` por fuente, sin sangría), `creado`; `aprobado` lo pone G02) y `CAMBIOS.md` con la línea de creación.
 
 ## Agregar fuentes
 
@@ -31,7 +31,7 @@ Un estilo que ya existe: paso 2 con las fuentes nuevas (N sigue la numeración) 
 
 ## Revisión
 
-Sin parada (A-027). Chequeo propio: `guia.md` tiene colores en hex, letras que existen en la carpeta de fuentes, cada fuente nombrada y nada copiado del contenido de las fuentes; `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --estado <slug>` dice `SIGUIENTE: G02`.
+Sin parada (A-027). Chequeo propio: `guia.md` tiene colores en hex, letras que existen en `_sistema/fuentes/`, cada fuente nombrada y nada copiado del contenido de las fuentes; `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --estado <slug>` dice `SIGUIENTE: G02`.
 
 ## Medido
 

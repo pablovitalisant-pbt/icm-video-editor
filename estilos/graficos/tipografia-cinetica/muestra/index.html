@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tipografía Cinética — muestra del estilo</title>
+<style>
+  @font-face{font-family:"Anton";src:url("../../../../_sistema/fuentes/Anton-Regular.ttf") format("truetype");font-weight:400}
+  @font-face{font-family:"Archivo Narrow";src:url("../../../../_sistema/fuentes/ArchivoNarrow-wght.ttf") format("truetype");font-weight:100 900}
+  html,body{margin:0;background:transparent;overflow:hidden}
+  canvas{display:block}
+  .carga{position:absolute;left:-4000px;top:0;font-size:64px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="carga" style='font-family:"Anton"'>IDEA 87% PAOLA REYES</div>
+<div class="carga" style='font-family:"Archivo Narrow";font-weight:700'>LO QUE SE DICE RETENCIÓN DEL MENSAJE PACIENTE</div>
+<script type="module">
+import { springDe, clamp } from "../../../../_sistema/motor/anima.mjs";
+
+const g = document.getElementById("c").getContext("2d");
+const W = 1080, H = 1920;
+const NEGRO = "#0B0B0F", BLANCO = "#FFFFFF", GOLD = "#FFD700", ROJO = "#F64300";
+const ANTON = "Anton", NARROW = "Archivo Narrow";
+
+// aparece en el golpe y se va antes del siguiente
+const entra = (t, a, b) => clamp(springDe(t - a, "ui")) * clamp(1 - springDe(t - b, "ui"));
+
+// una palabra dibujada letra por letra: el tracking se anima, y con `sx` se estira a lo ancho
+// alinea "centro" (por defecto, cx es el centro) o "izquierda" (cx es el borde izquierdo)
+function palabra(s, cx, cy, px, color, a, esp, sx = 1, sy = 1, alinea = "centro") {
+  g.save();
+  g.globalAlpha = a; g.fillStyle = color;
+  g.font = `400 ${px}px "${ANTON}"`;
+  g.textAlign = "left"; g.textBaseline = "middle";
+  const anchos = [...s].map((ch) => g.measureText(ch).width);
+  const total = anchos.reduce((x, y) => x + y, 0) + esp * (s.length - 1);
+  g.translate(cx, cy); g.scale(sx, sy);
+  let x = alinea === "izquierda" ? 0 : -total / 2;
+  [...s].forEach((ch, i) => { g.fillText(ch, x, 0); x += anchos[i] + esp; });
+  g.restore();
+}
+
+function etiqueta(s, cx, cy, px, color, a, esp, alinea = "centro") {
+  g.save();
+  g.globalAlpha = a; g.fillStyle = color;
+  g.font = `700 ${px}px "${NARROW}"`;
+  g.textAlign = "left"; g.textBaseline = "middle";
+  const anchos = [...s].map((ch) => g.measureText(ch).width);
+  const total = anchos.reduce((x, y) => x + y, 0) + esp * (s.length - 1);
+  let x = alinea === "izquierda" ? cx : cx - total / 2;
+  [...s].forEach((ch, i) => { g.fillText(ch, x, cy); x += anchos[i] + esp; });
+  g.restore();
+}
+
+// ── 1 · 0,00–2,00 — la palabra clave, sobre la ropa oscura de la persona (ahí se lee sin base) ──
+function p1(t) {
+  const a = entra(t, 0.00, 2.00);
+  if (a < 0.004) return;
+  const e = clamp(springDe(t, "jugueton"));
+  const estira = clamp(springDe(t - 1.55, "normal"));
+  const sx = (0.62 + 0.38 * e) * (1 + 0.30 * estira);
+  const esp = 40 - 38 * e;
+  palabra("IDEA", 540, 1145, 200, GOLD, a, esp, sx, 1);
+}
+
+// ── 2 · 2,00–4,00 — el dato: la franja negra arriba (sobre el librero) con el número y su barra ──
+function p2(t) {
+  const a = entra(t, 2.00, 4.00);
+  if (a < 0.004) return;
+  const e = clamp(springDe(t - 2.00, "pesado"));
+  const pv = clamp(springDe(t - 2.35, "normal"));
+
+  g.globalAlpha = a; g.fillStyle = NEGRO; g.fillRect(0, 280, W, 400); g.globalAlpha = 1;
+  etiqueta("RETENCIÓN DEL MENSAJE", 110, 330, 40, BLANCO, a * pv, 12, "izquierda");
+  palabra("87%", 110, 500, 250, GOLD, a, 4, 0.72 + 0.28 * e, 1, "izquierda");
+  g.globalAlpha = a * pv; g.fillStyle = ROJO;
+  g.fillRect(110, 650, 520 * pv, 12);
+}
+
+// ── 3 · 4,00–6,00 — quién habla: negro, la persona recortada en una ventana a la izquierda, el nombre a la derecha ──
+function p3(t, persona) {
+  const a = entra(t, 4.00, 6.00);
+  if (a < 0.004) return;
+  const e = clamp(springDe(t - 4.00, "ui"));
+
+  g.globalAlpha = a; g.fillStyle = NEGRO; g.fillRect(0, 0, W, H); g.globalAlpha = a;
+  g.save();
+  g.beginPath(); g.rect(0, 0, 540, H); g.clip();
+  g.drawImage(persona, 270, 0, 540, H, 0, 0, 540, H);
+  g.restore();
+
+  const sx = 0.62 + 0.38 * e;
+  palabra("PAOLA", 810, 720, 130, BLANCO, a, 2, sx, 1);
+  palabra("REYES", 810, 870, 130, BLANCO, a, 2, sx, 1);
+  etiqueta("PACIENTE", 810, 970, 44, GOLD, a * clamp(springDe(t - 4.30, "ui")), 10);
+}
+
+// sin esperar esto, el primer cuadro sale con otra letra (medido en A-039)
+const letras = Promise.all([
+  document.fonts.load('400 320px "Anton"'),
+  document.fonts.load('700 46px "Archivo Narrow"'),
+]);
+
+window.seek = async (t) => {
+  await letras;
+  const persona = await fondo(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, W, H);
+  g.drawImage(persona, 0, 0, W, H);   // la persona entera de fondo
+  p1(t); p2(t); p3(t, persona);
+};
+</script>
+</body>
+</html>

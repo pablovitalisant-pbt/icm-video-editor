@@ -6,17 +6,16 @@ El estilo de edición manda sobre el montaje: ritmo, cortes, jump cuts, zoom, tr
 
 ## Entradas
 
-- `estilos/edicion/<slug>/estilo.md` (A01: nombre, dueño, marca y la lista `referencias`).
+- `estilos/edicion/<slug>/estilo.md` (A01: nombre y la lista `referencias`).
 - `estilos/edicion/<slug>/medidas.json` (paso 1): las medidas de todas las referencias juntas, con su rango, y lo que no coincide entre ellas.
 - `estilos/edicion/<slug>/ajustes.md`, si existe: los cambios que pidió Pablo con U01; mandan sobre lo que digan las referencias.
 - De cada referencia de la lista: `referencias/<id>/analisis/reference-visual.json`, `reference-audio.json`, `reference-narrative.json` y `reference-technical.json` (A02-A06). No hace falta volver a mirar hojas ni espectrogramas: si una regla necesita un dato que no está en esos JSON, se vuelve a la etapa que lo mide.
-- La marca del dueño: `marcas/<dueño>/marca.json` (por defecto Pablo: `marcas/servicios-digitales-pbt/`, A-020). Si no existe, primero `etapas/M01_marca/CONTEXT.md`.
 - Perfil de cada formato que se vaya a usar: `_sistema/formatos/reel.md` (el de largo, cuando exista).
 - Modelo: `estilos/edicion/servicios-digitales-pbt/` (`EDITING_STYLE.md`, `estilo.md`).
 
 ## Proceso
 
-1. Juntar las medidas: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\juntar.py estilos\edicion\<slug>\medidas.json <cada referencia de la lista, en su orden>` (por ejemplo `referencias\alex-hormozi-21flGkcZO3A`). Si sale con código 1, a esa referencia le falta la etapa que dice la línea: se hace y se vuelve aquí. Comprobar que `marcas/<dueño>/marca.json` existe; si falta, hacer M01 y volver.
+1. Juntar las medidas: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\juntar.py estilos\edicion\<slug>\medidas.json <cada referencia de la lista, en su orden>` (por ejemplo `referencias\alex-hormozi-21flGkcZO3A`). Si sale con código 1, a esa referencia le falta la etapa que dice la línea: se hace y se vuelve aquí.
 2. Si el formato no tiene perfil en `_sistema/formatos/`, escribirlo (técnico, zonas seguras verificadas en la web con fuente, composición, ritmo, entregables). Datos de plataformas: buscarlos, citarlos y fecharlos.
 3. Escribir `estilos/edicion/<slug>/EDITING_STYLE.md` con estas 21 secciones: identidad visual, ritmo, tratamiento por función narrativa, reglas de edición, frases clave, texto en pantalla, motion graphics y animación, transiciones, diseño sonoro, música, voz, paneles y pantalla dividida, quitar el fondo, b-roll, color, composición, zoom y punch-in, qué NO hacer, excepciones, traducción del referente a cada formato, referencias y diferencias. Cada regla: general y condicional ("cuando pasa X, se hace Y"), con el ejemplo de una referencia entre corchetes, con su id y su segundo (`[jack-roberts-wSZOGKzo3qE 12,3 s]`). La estructura narrativa del referente no pasa al estilo (A-015). Los tamaños en píxeles que no se midieron se marcan "(ajustar en el primer render)".
    - Las secciones que hablan de textos y gráficos (1, 5, 6, 7, 12 y 15) se escriben como lo que hace el referente: de ellas, al editar un video se usa cuándo y cuánto apoyo visual lleva cada función (con la sección 2 y la 3), no cómo se ve. El look lo da el estilo de gráficos.
@@ -27,7 +26,7 @@ El estilo de edición manda sobre el montaje: ritmo, cortes, jump cuts, zoom, tr
    - Varias referencias (A-040): lo que hacen todas es regla; un número es su rango de `medidas.json` (mínimo–máximo) con la mediana como valor a buscar. Lo que no coincide (`contradicciones` de `medidas.json`): manda lo que hace la mayoría; con empate, la primera referencia de la lista. Una clase que aparece solo en algunas referencias es una regla condicional ("cuando pasa X") si se ve a qué responde; si no, se deja fuera. No son del estilo y no se usan como regla: las clases `DESCARTE_VOZ`, `INCIERTO`, `COLA`, `FOLEY`, `SIN_EDICION` y las de música (`MUSICA`, `MUSICA_*`).
    - La sección 21 lista las referencias (id y de dónde salió cada una), las contradicciones con lo que se decidió en cada una y, si las referencias no se parecen en ritmo (más de la mitad de las medidas `ritmo.*` con "varía mucho"), lo dice en la primera línea.
    - Al final, `ajustes.md` (si existe): cada línea se aplica encima de lo que dicen las referencias, en la sección que toca, con la marca "(ajuste de Pablo, <fecha>)". Si un ajuste choca con una referencia nueva, manda el ajuste.
-4. Completar `estilos/edicion/<slug>/estilo.md`: `marca: marcas/<dueño>` y cómo reutilizar el estilo (copiar la carpeta con otro nombre; la marca no se copia).
+4. Completar `estilos/edicion/<slug>/estilo.md`: cómo reutilizar el estilo (copiar la carpeta con otro nombre). El estilo no tiene marca (A-043): la pone cada video.
 
 ## Salidas
 

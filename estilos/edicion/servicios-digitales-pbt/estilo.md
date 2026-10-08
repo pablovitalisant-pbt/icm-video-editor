@@ -1,8 +1,6 @@
 ---
 nombre: Servicios Digitales PBT
 slug: servicios-digitales-pbt
-dueño: Servicios Digitales PBT (Pablo)
-marca: marcas/servicios-digitales-pbt
 referencias:
 - referencias/alex-hormozi-21flGkcZO3A
 creado: 2026-09-30
@@ -11,13 +9,13 @@ aprobado: 2026-09-30 (A-016)
 
 # Estilo "Servicios Digitales PBT"
 
-Estilo de edición (A-022): la gramática de montaje tomada de la referencia (Alex Hormozi, "How to become rich with social media (my exact playbook)"): ritmo, cortes, zoom, transiciones, sonido. La marca del dueño está en `marcas/servicios-digitales-pbt/`. El look de los gráficos no es de este estilo: cada video lo combina con un estilo de gráficos de `estilos/graficos/`.
+Estilo de edición (A-022): la gramática de montaje tomada de la referencia (Alex Hormozi, "How to become rich with social media (my exact playbook)"): ritmo, cortes, zoom, transiciones, sonido. No tiene marca: la elige cada video (A-043). El look de los gráficos no es de este estilo: cada video lo combina con un estilo de gráficos de `estilos/graficos/`.
 
 Qué hay en esta carpeta: `EDITING_STYLE.md` (A07), `style-system.json` (A08), `CAMBIOS.md` (U01). `GRAPHICS_GUIDE.md` es historia: cómo se usaban los componentes de gráficos de Remotion en los videos anteriores al 2026-10-03 (A-023); ninguna etapa lo lee.
 
 ## Reutilizar
 
-- La misma gramática para otro dueño: copiar esta carpeta a `estilos/edicion/<slug-nuevo>/`, cambiar `estilo.md` (nombre, `marca: marcas/<dueño>`) y, en `style-system.json`, `colores` y `tipografias` con los de esa marca. La gramática no se vuelve a analizar (A-011).
+- El estilo es del ICM y no tiene marca (A-042, A-043): la marca la elige cada video al editarse. Para un estilo parecido, se copia esta carpeta con otro `slug` y otro `nombre`.
 
 ## Sonidos
 

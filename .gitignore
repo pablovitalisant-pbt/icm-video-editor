@@ -57,3 +57,5 @@ _sistema/herramientas/modelos/*.task
 !estilos/graficos/*/referencia/**/*.jpg
 !estilos/graficos/*/referencia/**/*.jpeg
 !estilos/graficos/*/muestra/*.png
+# La persona de muestra para las muestras de los estilos de graficos (G02; Pablo lo autorizo el 2026-10-08)
+!_sistema/muestras/persona.mp4

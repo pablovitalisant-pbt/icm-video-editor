@@ -255,6 +255,10 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - (Pablo) "Los estilos sí deben entrar en git. Ya no son estilos de marca del cliente, ahora son estilos que el ICM ofrece para que los usuarios obtengan excelentes resultados de manera fácil y rápida."
 - Se adopta: `estilos/` entero va a git, con las imágenes de referencia y la muestra de los estilos de gráficos (`.gitignore`); también van los análisis de texto de las referencias de cada estilo (`referencias/<id>/ingesta.json` y `analisis/`), porque con ellos se vuelve a juntar un estilo al ampliarlo. Los videos y audios de las referencias siguen fuera (se vuelven a bajar con A01).
 - Estado: hecho el 2026-10-08 para lo que hay en git. Pendiente de decidir: qué cambia en los estilos (hoy llevan `dueño` y `marca`) ahora que no son de un cliente.
+**A-043** (2026-10-08, Pablo) — La marca la pone cada video, no el estilo.
+- (Pablo, sobre la propuesta: "si los estilos son del ICM, lo lógico es que la marca la ponga cada video y no el estilo") "Tienes toda la razón. Apruebo ese cambio."
+- Se adopta: los estilos (de edición y de gráficos) no tienen `dueño` ni `marca`; traen sus colores por rol y sus letras, que viven en `_sistema/fuentes/`. Cada video elige su marca (`video.md` → `marca`, por defecto la de Pablo; `ninguna` si va sin marca). Con marca, sus colores por rol y sus letras reemplazan a los del estilo (`armar_plan.py --marca` en B07; B10b en los gráficos y los subtítulos) y su logo va donde una pieza identifica a quien habla o cierra; la gramática sigue siendo la del estilo.
+- Estado: hecho el 2026-10-08 (S-127; A01, A07, A08, B01, B07, B10, B10b, G01, M01, el motor y los estilos que había).
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -289,3 +293,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-08 — A-040 creadores de estilos aparte de la edición, con varias referencias, ampliables y con control de fidelidad.
 - 2026-10-08 — A-041 subtítulos, color, zooms, cámara, transiciones, velocidad y pausas según el estilo.
 - 2026-10-08 — A-042 los estilos son del ICM y van a git.
+- 2026-10-08 — A-043 la marca la elige cada video; los estilos traen sus propios colores y letras.
