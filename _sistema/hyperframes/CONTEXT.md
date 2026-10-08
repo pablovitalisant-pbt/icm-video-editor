@@ -1,5 +1,7 @@
 # HyperFrames — motor de los gráficos (A-022, A-023)
 
+> Motor de los gráficos hasta el 2026-10-08. Desde A-039 las etapas usan `_sistema/motor/` (`_sistema/motor/CONTEXT.md`); esta carpeta queda para reproducir los videos hechos antes y su Chrome sin pantalla lo usa el motor nuevo.
+
 Convierte páginas HTML animadas con GSAP en video, cuadro a cuadro, con Chrome sin pantalla y FFmpeg. En este ICM renderiza los gráficos de un video como UNA capa transparente que después se pone sobre el video de la persona. Los gráficos de las demos de un estilo de gráficos se renderizan igual.
 
 Quién lo usa: las etapas que escriben gráficos (el catálogo de un estilo y los gráficos de un video). Este archivo es la referencia común: cómo es un proyecto, cómo se escribe un gráfico y con qué comandos se controla y se renderiza.

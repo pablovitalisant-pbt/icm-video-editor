@@ -26,7 +26,9 @@ REGLAS = [
     ("montaje", True, MEDIOS, {"corte-voz": "B09", "mezcla": "B09"}, "B08", frozenset()),
     ("graficos/critica", True, MEDIOS, {}, "B10c", frozenset()),
     ("graficos/autoeval", True, MEDIOS, {}, "B10c", frozenset()),
-    ("graficos", False, {".webm", ".mp4", ".mov"}, {}, "B10b", frozenset({"capa.webm.json"})),
+    ("graficos/.fondo", True, None, {}, "B10b", frozenset()),
+    ("graficos", False, {".webm", ".mp4", ".mov", ".png", ".jpg"}, {}, "B10b",
+     frozenset({"capa.webm.json"})),
 ]
 
 
@@ -80,10 +82,10 @@ def recorrer(carpeta):
     return sorted(hallados), sorted(saltados)
 
 
-def podar_publico(carpeta):
-    """De `render/publico/`, las carpetas que quedaron vacías y ella misma."""
-    publico = carpeta / "render" / "publico"
-    if not publico.is_dir() or es_enlace(publico):
+def podar(carpeta, rel):
+    """De `rel` dentro del video, las carpetas que quedaron vacías y ella misma."""
+    raiz = carpeta / rel
+    if not raiz.is_dir() or es_enlace(raiz):
         return
 
     def vaciar(d):
@@ -94,9 +96,9 @@ def podar_publico(carpeta):
             except OSError:
                 pass
 
-    vaciar(publico)
+    vaciar(raiz)
     try:
-        publico.rmdir()
+        raiz.rmdir()
     except OSError:
         pass
 
@@ -181,7 +183,8 @@ def main(argv=None):
             continue
         borrados.append({"ruta": rel, "bytes": tam, "regenera": etapa})
         total += tam
-    podar_publico(carpeta)
+    for rel in ("render/publico", "graficos/.fondo"):
+        podar(carpeta, rel)
     if borrados:
         anotar(carpeta, borrados, total)
     if fallos:

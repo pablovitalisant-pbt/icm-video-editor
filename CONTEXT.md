@@ -57,12 +57,12 @@ Una etapa que no aparece aquí no existe para el agente editor. Cada ruta se pue
 | Etapas | `etapas/<ID>_<nombre>/CONTEXT.md` (bloques: A estilo de edición, M marca, G estilo de gráficos, U actualizar un estilo, B editar un video) |
 | Estilos de edición (de un video de referencia) | `estilos/edicion/<slug>/` (`estilo.md`, `EDITING_STYLE.md`, `style-system.json`, `CAMBIOS.md`) |
 | Sonidos: efectos y música, los mismos para cualquier estilo | `sonidos/CONTEXT.md` (`sonidos/efectos/kit.json`, `sonidos/musica/pistas.json`) |
-| Estilos de gráficos (el look) | `estilos/graficos/<slug>/` (`estilo.md`, `DESIGN.md`, `kit/`, `ejemplos/`, `catalogo/`, `CAMBIOS.md`) |
+| Estilos de gráficos (el look) | `estilos/graficos/<slug>/` (`estilo.md`, `guia.md`, `referencia/`, `muestra/`, `CAMBIOS.md`) |
 | Marcas (colores, tipografías, logos de cada dueño) | `marcas/<dueño>/` |
 | Análisis de cada video de referencia | `referencias/<id>/` |
 | Videos editados | `videos/<id>/` |
-| Qué gráfico necesita cada idea, cuándo está bien hecho y cómo se revisa el candidato antes de mostrarlo | `_sistema/graficos/DECIDIR.md`, `_sistema/graficos/REVISAR.md`, `_sistema/graficos/CRITICA.md` |
-| Motor de los gráficos (comandos, reglas, resortes, cómo entrar y salir) | `_sistema/hyperframes/CONTEXT.md` |
+| Para qué está un gráfico, cómo se decide y se revisa el tratamiento gráfico y cómo se revisa el candidato antes de mostrarlo | `_sistema/graficos/FUNCIONES.md`, `_sistema/graficos/DIRIGIR.md`, `_sistema/graficos/CRITICA.md` |
+| Motor de los gráficos (cómo se escribe el programa, resortes, comandos de render) | `_sistema/motor/CONTEXT.md` |
 | Herramientas | `_sistema/herramientas/CONTEXT.md` |
 | Perfiles de formato (reel, largo) | `_sistema/formatos/<formato>.md` |
 

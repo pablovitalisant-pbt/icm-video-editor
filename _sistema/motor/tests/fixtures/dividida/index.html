@@ -1,0 +1,11 @@
+<meta charset="utf-8"><body style="margin:0"><canvas id="c" width="360" height="640"></canvas>
+<script>
+const g = document.getElementById("c").getContext("2d");
+window.seek = async (t) => {
+  const img = await window.fondo(t);
+  g.clearRect(0, 0, 360, 640);
+  g.drawImage(img, 0, 320, 360, 320);
+  g.fillStyle = "#0000ff";
+  g.fillRect(0, 0, 360, 320);
+};
+</script>

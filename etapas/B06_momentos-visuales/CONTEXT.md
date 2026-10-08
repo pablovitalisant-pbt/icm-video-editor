@@ -2,8 +2,8 @@
 
 Un solo trabajo: con el script bloqueado y los tiempos reales del corte, decidir cada cambio visual del video y anclarlo a la palabra dicha (v2 §33-34, §39; A-023). Son dos decisiones distintas, cada una con su fuente:
 
-- el montaje (encuadres, zoom, luz, paneles, efectos de sonido): lo manda el estilo de edición;
-- qué gráfico necesita cada idea: se decide idea por idea con `_sistema/graficos/DECIDIR.md`. Aquí se decide QUÉ gráfico; se dibuja en B10b.
+- el montaje (encuadres, zoom, luz, efectos de sonido): lo manda el estilo de edición;
+- qué ideas llevan gráfico, para qué y en qué palabras pasa algo: se decide idea por idea con `_sistema/graficos/FUNCIONES.md`. Aquí se decide QUÉ idea y PARA QUÉ; cómo se ve (qué se escribe, qué se dibuja, dónde está la persona) lo decide B10b (A-039).
 
 Sale `videos/<id>/visual-moments.json`.
 
@@ -11,24 +11,24 @@ Sale `videos/<id>/visual-moments.json`.
 
 - `videos/<id>/script-lock.json` y `SCRIPT_LOCK.md` (B05), `content-map.json` (B04), `video.md` (B03: dónde están los ojos, material de apoyo).
 - `estilos/edicion/<edicion>/EDITING_STYLE.md`: §2 (ritmo y densidad), §3 (qué funciones llevan apoyo visual), §4, §8, §9 y §17 (cortes, transiciones, efectos, zoom).
-- `_sistema/graficos/DECIDIR.md` (entero).
+- `_sistema/graficos/FUNCIONES.md` (entero).
 - `_sistema/hyperframes/iconos/CATALOGO.txt`: los pictogramas con que se dibuja cada cosa (`nombre | categorías | tags`, en inglés). Solo con Grep, por palabra; no se lee entero (1.512 líneas).
-- Forma de `visual-moments.json`: la sección "armar_plan.py" de `_sistema/herramientas/CONTEXT.md` (solo esa sección) y, para la clave `grafico`, `_sistema/graficos/DECIDIR.md` §7. No hace falta leer el código de las herramientas para confirmar la forma: si algo está mal escrito, el paso 7 lo dice con el momento y la clave.
+- Forma de `visual-moments.json`: la sección "armar_plan.py" de `_sistema/herramientas/CONTEXT.md` (solo esa sección) y, para la clave `grafico`, el paso 4 de este archivo. No hace falta leer el código de las herramientas para confirmar la forma: si algo está mal escrito, el paso 7 lo dice con el momento y la clave.
 - NO cargar: el `visual-moments.json` de otro video (la forma está en las dos referencias de arriba; los gráficos de otro video no son modelo de nada), el estilo de gráficos (el look no cambia qué gráfico hace falta), `_sistema/remotion/COMPONENTES.md` (esos componentes ya no se usan en los videos).
 
 ## Proceso
 
 1. Lista de cortes con el audio real: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\cortes.py "<raw>" videos\<id>\script-lock.json videos\<id>\transcripcion\raw-transcript.json videos\<id>\montaje\cortes.json`. Leer el resumen y los avisos; mirar `palabras` (texto y `montaje_inicio`) y los `segmentos` (cada `corte_antes` "pausa_interna" o "entre_tramos" es un salto de la persona que hay que cubrir).
 2. Montaje, por cada fila del script: su función (la de B05) y lo que el estilo de edición hace con ella (encuadre, zoom, efecto). Cada cambio tiene un motivo; nada se agrega solo para mover la pantalla (v2 §33.4).
-3. Gráficos, idea por idea, con el método de `_sistema/graficos/DECIDIR.md`: cuáles ideas llevan gráfico, la oración de cada idea, su contenido concreto, su forma, sus golpes y las tres pruebas. Revisar la lista completa del video con su §6 (variedad): si dos gráficos seguidos quedaron con la misma forma, o más de un tercio son `frase`, se replantean.
+3. Gráficos, idea por idea, con `_sistema/graficos/FUNCIONES.md`: cuáles ideas llevan gráfico (solo las que, con un gráfico, se entienden mejor: un dato, algo que no se ve, una palabra clave, quién habla, un cambio de bloque, la marca al cerrar), la función que cumple cada uno y los golpes (las palabras en que pasa algo). Las ideas que el estilo de edición marca con apoyo visual (§3) se miran primero. No se decide el texto en pantalla ni la forma.
 4. Escribir `visual-moments.json`:
    - arriba: `video`, `estilo` (el slug del estilo de edición), `formato`, `video_archivo` (`corte-voz.mp4`), `audio_archivo` (`mezcla.wav`), `adelanto`, `"solo_persona": true` (el render de `Montaje` sale sin gráficos; los pone B10b), `encuadre`, `zoom`, `luz`, `fundido`, `entrada_desenfoque`;
-   - un momento por idea: `n`, `desde`, `hasta`, `funcion`, `texto_hablado`, `motivo`, `capas: []` (siempre vacío), `efectos` y, si la idea lleva gráfico, `grafico` (DECIDIR §7);
-   - si el gráfico necesita espacio y la persona tiene que seguir a la vista: `"paneles": [{"capas": [], "persona_ojos_y": <altura de los ojos medida en B03, con el encuadre en 1,0 durante el panel; con material apaisado, la mediana de los `ojos_lienzo` de las tomas del momento en `analisis/encuadres.json`>}]` en ese momento (la persona baja al empezar el momento y sube al terminar, con corte seco: el momento empieza en la palabra del primer golpe del gráfico y el gráfico no lleva `desde` ni `hasta` propios);
+   - un momento por idea: `n`, `desde`, `hasta`, `funcion`, `texto_hablado`, `motivo`, `capas: []` (siempre vacío), `efectos` y, si la idea lleva gráfico, `grafico`: `{"idea": <la idea en una oración>, "funcion_grafico": <una de las funciones de FUNCIONES.md>, "golpes": [{"en": {"palabra", "desde_s"}, "que": <qué se entiende en ese momento, sin decir cómo se ve>}]}`;
+   - sin `paneles`: dónde va la persona mientras hay un gráfico (achicada, corrida, dividida) lo decide B10b, que dibuja el cuadro entero;
    - toda aparición anclada a una palabra (`{palabra, desde_s}`) y no a un segundo; los efectos de sonido, anclados a la misma palabra que el golpe que acompañan.
-5. Reglas generales: cada salto de la persona (corte de pausa o entre tramos) cae en un cambio de encuadre (alternando, nunca dos seguidos en el mismo sentido) o bajo un gráfico de zona `pantalla` o un panel; densidad del formato (reel: un cambio cada 0,9-2,5 s, contando encuadres y golpes de gráficos; se cumple con cambios de encuadre, nunca haciendo entrar un gráfico antes de que se diga lo que muestra); como máximo un zoom de énfasis (con su fin) y una transición de luz; dos gráficos no se pisan en el tiempo; entre un gráfico y el siguiente quedan al menos 0,3 s.
-6. La cara no se tapa nunca (Pablo, 2026-10-01): si el estilo no reencuadra a la persona (jump cut con escala 1) y así no queda lugar para los gráficos de zona `banda`, se la sube igual con el encuadre del perfil (escala 1,2 anclada abajo) y se anota en `ejecucion.md`. Dónde está la cara en cada gráfico lo mide B10b sobre el video ya renderizado, y B11 lo controla con números (`_sistema\herramientas\qa_cara.py`).
-7. Revisar el plan de gráficos antes de seguir (sin render): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\armar_graficos.py --revisar videos\<id>\visual-moments.json videos\<id>\montaje\cortes.json estilos\edicion\<edicion>\style-system.json --estilo estilos\graficos\<graficos>` (la carpeta del estilo de gráficos va solo como argumento, para saber si ese estilo pide pictogramas; no se lee). Imprime cada gráfico con sus golpes (segundo, palabra del ancla, texto, pictograma, qué aparece) y los problemas: un golpe sin `texto`, un pictograma que no existe, menos pictogramas de los que pide el estilo, más golpes de los que entran en su zona, un texto que entra antes de que se diga, un primer golpe tarde, un último golpe a menos de 1,5 s del fin, una ventana propia en un gráfico con panel, gráficos que se pisan. Cada mensaje trae los segundos y qué hacer. Se corrige `visual-moments.json` y se repite hasta `OK`. Después, leer la tabla golpe por golpe: lo que aparece en cada uno, ¿ya se está diciendo en ese segundo? (también los dibujos sin texto: la herramienta solo puede controlar las palabras).
+5. Reglas generales: cada salto de la persona (corte de pausa o entre tramos) cae en un cambio de encuadre (alternando, nunca dos seguidos en el mismo sentido) o bajo un gráfico; densidad del formato (reel: un cambio cada 0,9-2,5 s, contando encuadres y golpes de gráficos; se cumple con cambios de encuadre, nunca haciendo entrar un gráfico antes de que se diga lo que muestra); como máximo un zoom de énfasis (con su fin) y una transición de luz; dos gráficos no se pisan en el tiempo; entre un gráfico y el siguiente quedan al menos 0,3 s.
+6. La cara no se tapa nunca (Pablo, 2026-10-01): lo cumple B10b y lo controla la autoevaluación de B10c.
+7. Revisar el plan de gráficos antes de seguir (sin render): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\momentos_graficos.py --revisar videos\<id>\visual-moments.json videos\<id>\montaje\cortes.json`. Imprime cada gráfico con su ventana, su función y sus golpes, y los errores (un ancla que no se encuentra, un golpe fuera de su momento, dos gráficos que se pisan o a menos de 0,3 s, un gráfico sin idea, función o golpes): se corrigen y se repite hasta `OK`.
 
 ## Salidas
 
@@ -37,7 +37,7 @@ Sale `videos/<id>/visual-moments.json`.
 
 ## Revisión
 
-Sin parada de Pablo (lo ve en el candidato de B11). Chequeo propio: `_sistema\herramientas\armar_graficos.py --revisar` dice `OK` (paso 7), cada `grafico` pasa las tres pruebas de `_sistema/graficos/DECIDIR.md` §5, y la lista del video cumple su §6.
+Sin parada de Pablo (lo ve en el candidato de B11). Chequeo propio: `_sistema\herramientas\momentos_graficos.py --revisar` dice `OK` (paso 7) y cada `grafico` dice qué se entiende mejor gracias a él (`FUNCIONES.md`).
 
 ## Medido
 

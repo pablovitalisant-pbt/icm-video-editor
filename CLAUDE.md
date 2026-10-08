@@ -1,6 +1,6 @@
 # ICM Video Editor
 
-Edita videos profesionales, en formato Reel o largo (A-013), combinando dos estilos de la biblioteca (A-022): un estilo de edición (se aprende una vez de un video de referencia: ritmo, cortes, zoom, transiciones, sonido) y un estilo de gráficos (el look de los gráficos). Cada gráfico se dibuja para la idea que apoya; no hay plantillas (A-023). Remotion + FFmpeg + HyperFrames. Sale `FINAL.mp4`.
+Edita videos profesionales, en formato Reel o largo (A-013), combinando dos estilos de la biblioteca (A-022): un estilo de edición (se aprende una vez de un video de referencia: ritmo, cortes, zoom, transiciones, sonido) y un estilo de gráficos (el look de los gráficos). Cada gráfico está para que se entienda mejor lo que se dice y se dibuja para esa idea; no hay plantillas (A-023, A-039). Remotion + FFmpeg + un motor de gráficos propio que dibuja cada cuadro (`_sistema/motor/`). Sale `FINAL.mp4`.
 
 Esta carpeta solo ejecuta: aquí se edita un video, se crea un estilo o se actualiza un estilo, y nada más (A-032). Construir, seguir construyendo, programar, arreglar o cambiar el ICM mismo no se hace desde aquí: si te lo piden, no revises la carpeta ni propongas nada; responde solo el mensaje de `CONTEXT.md`, "Si te piden construir o cambiar el ICM mismo".
 
@@ -46,7 +46,7 @@ Vale para cualquier agente. No se usa: borrar (salvo la herramienta de B14), `gi
 |---|---|
 | qué estilo de edición | el que ya se hizo con esa referencia (un `estilos/edicion/*/estilo.md` cuyo `referencia` es `referencias/<id>`; el `<id>` sale como en A01 paso 1) y se salta el bloque A; si no hay, uno nuevo (bloque A). Si el pedido no trae referencia: el estilo de edición con la fecha más reciente en el campo `aprobado` de su `estilo.md` (un estilo sin esa fecha no está terminado: le falta el chequeo de A08) |
 | nombre del estilo de edición nuevo | `<marca> <canal de la referencia>` (slug: por ejemplo `servicios-digitales-pbt-alex-hormozi`) |
-| qué estilo de gráficos | el de fecha más reciente en el campo `aprobado` entre los `estilos/graficos/*/estilo.md`. Si no hay ninguno con esa fecha: bloqueo; se le pide a Pablo la fuente del look (un enlace de Refero Styles, un video o una descripción) |
+| qué estilo de gráficos | el de fecha más reciente en el campo `aprobado` entre los `estilos/graficos/*/estilo.md` que dicen `motor: seek` (los demás son del motor anterior a A-039). Si no hay ninguno con esa fecha: bloqueo; se le pide a Pablo la fuente del look (un enlace de Refero Styles, un video o una descripción) |
 | dueño y marca | Pablo, Servicios Digitales PBT: `marcas/servicios-digitales-pbt/` |
 | formato | `reel` |
 | idioma del raw | español (`es`), salvo que el guion o los nombres del material digan otro |

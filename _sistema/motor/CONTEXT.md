@@ -1,0 +1,53 @@
+# Motor de gráficos (`_sistema/motor/`)
+
+Un video de gráficos es un programa: una página `index.html` con un canvas y una función `window.seek(t)` que dibuja el cuadro exacto del segundo `t`. El render la abre en el Chrome sin pantalla, la llama cuadro a cuadro y le pasa los cuadros a FFmpeg. Como cada cuadro es función del tiempo, el render da siempre lo mismo y un arreglo es editar el archivo y volver a renderizar (A-039). Qué dibujar y cómo se decide en `_sistema/graficos/DIRIGIR.md`; esto es cómo se escribe y se renderiza.
+
+## Archivos
+
+| Qué | Dónde |
+|---|---|
+| Resortes y ruido | `_sistema/motor/anima.mjs` (módulo ES, sin dependencias) |
+| Render | `_sistema/motor/render.mjs` (Node; usa `puppeteer-core` y el Chrome sin pantalla de `_sistema/hyperframes`) |
+| Tests | `_sistema/motor/tests/*.test.mjs` (`node --test _sistema/motor/tests/*.test.mjs`) |
+
+## Cómo se escribe `index.html` (en `videos/<id>/graficos/`)
+
+```html
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Hanken';src:url('../../../marcas/<dueño>/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { spring, springDe, track, swapAlpha, rng, clamp } from '../../../_sistema/motor/anima.mjs';
+const g = document.getElementById('c').getContext('2d');
+const letras = Promise.all([400, 700].map(w => document.fonts.load(`${w} 64px "Hanken"`)));
+window.seek = async (t) => {
+  await letras;                       // sin esto, el primer cuadro sale con otra letra
+  const persona = await fondo(t);     // el cuadro de la persona de ese segundo
+  g.clearRect(0, 0, 1080, 1920);
+  g.drawImage(persona, 0, 0, 1080, 1920);
+  // ... lo que corresponda a t
+};
+</script>
+```
+
+- Reglas del render (no se discuten): nada de transiciones de CSS, `setTimeout`, `requestAnimationFrame`, estado que pase de un cuadro al otro ni `Math.random` (para azar, `rng(semilla)`). Todo lo que se mueve es un resorte de `anima.mjs`, nunca una curva a mano.
+- `anima.mjs`: `spring(t, k, d)` (de 0 a 1; `t` ≤ 0 da 0), `springDe(t, tipo)` con `tipo` `'ui'` (interfaz, rápido), `'normal'`, `'pesado'` (títulos y números grandes) o `'jugueton'` (con sobrepaso visible); `track(t, [[t0, v0], [t1, v1], ...])` para un valor que cambia de destino varias veces sin cortarse; `swapAlpha(t, tEntra, tSale)` para el texto dentro de una caja que cambia; `rng(semilla)`; `clamp`.
+- La persona: `await fondo(t)` da el cuadro de `render/persona.mp4` de ese segundo; `fondoInfo` = `{ancho, alto, fps}`. Se dibuja donde y como se quiera: a pantalla completa, achicada, recortada, en dos ventanas, desenfocada (`g.filter = 'blur(28px)'` antes de `drawImage`, y `g.filter = 'none'` después). El vidrio esmerilado es eso: la persona desenfocada recortada a la forma del panel (`g.save(); g.clip(forma); g.filter = ...; g.drawImage(...); g.restore()`).
+- Letras: `@font-face` con las de la marca o del estilo; se esperan con `document.fonts.load` antes de dibujar texto. Para que un texto no se salga de su panel, se mide con `g.measureText` y se achica o se parte en renglones.
+- Imágenes que no se dibujan (el logo): se cargan con `new Image()` + `await img.decode()` una sola vez, fuera de `seek`, desde una ruta relativa.
+
+## Comandos (desde la raíz del ICM)
+
+- Cuadros sueltos y hoja, sin render completo: `node _sistema\motor\render.mjs videos\<id>\graficos --fondo videos\<id>\render\persona.mp4 --cuadros <t1,t2,...> --hoja videos\<id>\graficos\hoja-<n>.png [--columnas 6]`. Deja cada cuadro en `graficos\cuadros\` y la hoja con el segundo debajo de cada uno.
+- Render del candidato: `node _sistema\motor\render.mjs videos\<id>\graficos --fondo videos\<id>\render\persona.mp4 --dur <duracion_s de paquetes.json> --compuesto videos\<id>\render\candidato.mp4`. Cada cuadro del canvas es el cuadro final; el audio es el de `persona.mp4`. Al lado deja `candidato.mp4.json` (`cuadros`, `ms_por_cuadro`, `segundos`, `segundos_fondo`). Los cuadros de la persona quedan en `graficos\.fondo\<fps>\` y no se vuelven a sacar si el video no cambió.
+- Una tira de 12 cuadros seguidos, para ver cómo entra algo: `ffmpeg -v error -y -ss <t − 0,2> -i videos\<id>\render\candidato.mp4 -vf "scale=270:-2,tile=12x1" -frames:v 1 videos\<id>\graficos\tira-<t>.png`.
+- El render tiene además un modo de capa transparente (`--dur` sin `--fondo`, con `--sobre` y `--candidato`, y un canvas `#vidrio` para el esmerilado): las etapas usan el de `--fondo`.
+
+## Medido
+
+- 2026-10-08, PC de Pablo (sin GPU): leer un cuadro del canvas, 12 a 14 ms; con la persona dibujada y vidrio, 77 a 155 ms por cuadro según lo que se dibuje: un reel de 55 s, entre 1 y 4,5 min de render. Sacar los cuadros de la persona: unos 2 s por cada 23 s de video.
+- 2026-10-08, cuatro pruebas sobre los primeros 23,4 s de un testimonio: un agente hizo el tratamiento gráfico entero (plan, código, hojas, crítica, render) en 6 a 11 min.
+- 2026-10-08: sin `await document.fonts.load(...)` en `seek`, el primer cuadro salía con otra letra.

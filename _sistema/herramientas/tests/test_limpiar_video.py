@@ -352,6 +352,33 @@ class TestLimpiarVideo(Base):
                          [(rel, "B10c") for rel, _tam in medios])
         self.assertEqual(self.lineas(self.correr("--aplicar")), ["NADA QUE LIMPIAR"])
 
+    def test_fondo_y_sueltos_del_motor(self):
+        """S-109: los cuadros de la persona (graficos/.fondo/) y las hojas y tiras sueltas
+        de graficos/ se borran con B10b; los .md y .json de graficos/ y index.html quedan."""
+        entregado(self.video)
+        jpg = [("graficos/.fondo/30/00001.jpg", 5), ("graficos/.fondo/30/00002.jpg", 5)]
+        for rel, tam in jpg:
+            escribir(self.video, rel, tam)
+        escribir_texto(self.video, "graficos/.fondo/30/fondo.json", "{}")
+        png = [("graficos/hoja-1.png", 7), ("graficos/tira-3.2.png", 7)]
+        for rel, tam in png:
+            escribir(self.video, rel, tam)
+        escribir_texto(self.video, "graficos/index.html", "<html>")
+        escribir_texto(self.video, "graficos/tomas.md", "# tomas\n")
+        escribir_texto(self.video, "graficos/paquetes.json", "{}")
+        r = self.correr("--aplicar")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for rel, _tam in jpg + png:
+            self.assertFalse((self.video / rel).exists(), rel)
+        self.assertFalse((self.video / "graficos" / ".fondo").exists())
+        for rel in ("graficos/index.html", "graficos/tomas.md", "graficos/paquetes.json"):
+            self.assertTrue((self.video / rel).exists(), rel)
+        self.assertEqual(
+            [(b["ruta"], b["regenera"]) for b in self.limpieza()["limpiezas"][0]["borrados"]],
+            [(rel, "B10b") for rel, _tam in sorted(
+                jpg + png + [("graficos/.fondo/30/fondo.json", 0)])])
+        self.assertEqual(self.lineas(self.correr("--aplicar")), ["NADA QUE LIMPIAR"])
+
     def test_nada_que_limpiar(self):
         """Video entregado sin ninguna carpeta de la tabla: NADA QUE LIMPIAR."""
         video = self.base / "solo final"

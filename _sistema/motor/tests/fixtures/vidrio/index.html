@@ -1,0 +1,21 @@
+<meta charset="utf-8"><body style="margin:0">
+<canvas id="c" width="360" height="640"></canvas>
+<canvas id="vidrio" width="360" height="640"></canvas>
+<script>
+// #c: solo el borde blanco del rectangulo (x 60-300, y 200-440): es la capa de color.
+const gc = document.getElementById("c").getContext("2d");
+// #vidrio: ese rectangulo lleno de blanco opaco: es la mascara del esmerilado.
+// El codigo va guardado para que un index.html sin el canvas siga sirviendo.
+const cv = document.getElementById("vidrio");
+const gv = cv ? cv.getContext("2d") : null;
+window.seek = (t) => {
+  gc.clearRect(0, 0, 360, 640);
+  gc.strokeStyle = "#ffffff";
+  gc.lineWidth = 8;
+  gc.strokeRect(64, 204, 232, 232);
+  if (!gv) return;
+  gv.clearRect(0, 0, 360, 640);
+  gv.fillStyle = "#ffffff";
+  gv.fillRect(60, 200, 240, 240);
+};
+</script>

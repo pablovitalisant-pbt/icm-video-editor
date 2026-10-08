@@ -1,5 +1,7 @@
 # REVISAR — cuándo un gráfico está bien hecho
 
+> Del motor anterior a A-039 (2026-10-08). Las etapas usan `_sistema/graficos/FUNCIONES.md` y `_sistema/graficos/DIRIGIR.md`; este archivo queda para leer los videos hechos antes.
+
 Lo usa quien escribe un gráfico, antes de darlo por terminado, y quien revisa el video. Se revisa mirando cuadros del gráfico (hoja de cuadros), no leyendo el código. El movimiento (puntos 7, 8, 13 y 15) se mira en tiras de cuadros seguidos, no en cuadros sueltos: las deja `movimiento.py` (`_sistema/herramientas/CONTEXT.md`). Cómo se revisa el candidato ya renderizado antes de mostrárselo a Pablo: `_sistema/graficos/CRITICA.md`.
 
 Un gráfico pasa si cumple TODO:

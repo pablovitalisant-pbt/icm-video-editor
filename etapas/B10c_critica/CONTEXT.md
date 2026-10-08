@@ -1,13 +1,13 @@
 # B10c_critica — autoevaluación del candidato, como máximo 3 pasadas
 
-Un solo trabajo: antes de que Pablo vea el candidato, mirarlo ya renderizado en cada borde, arreglar lo que falle y volver a mirar, con un tope de 3 pasadas (A-036). Lo que quede después de la tercera no se sigue intentando: va a la parada de B11. Sale el candidato revisado y la capa de gráficos con desenfoque de movimiento.
+Un solo trabajo: antes de que Pablo vea el candidato, mirarlo ya renderizado en cada borde, arreglar lo que falle y volver a mirar, con un tope de 3 pasadas (A-036). Lo que quede después de la tercera no se sigue intentando: va a la parada de B11. Sale el candidato revisado.
 
 ## Entradas
 
 - `videos/<id>/render/candidato.mp4` y `videos/<id>/graficos/paquetes.json` (B10b), `videos/<id>/montaje/cortes.json` (B08).
 - `_sistema/graficos/CRITICA.md`: qué se mira, qué cuenta como falla, la forma de `revision.json` y de `critico.json`, y el veredicto.
 - `etapas/B10c_critica/LECTOR.md`: el contrato del crítico aparte (se le pasa por su ruta; se lee entero solo si no se puede abrir un crítico aparte).
-- Para arreglar (paso 6): el `videos/<id>/graficos/compositions/<grafico>.html` que se corrige, `estilos/graficos/<graficos>/DESIGN.md` y `_sistema/hyperframes/CONTEXT.md`.
+- Para arreglar (paso 6): `videos/<id>/graficos/index.html` y `tomas.md`, `estilos/graficos/<graficos>/guia.md`, `_sistema/graficos/DIRIGIR.md` y `_sistema/motor/CONTEXT.md`.
 - NO cargar: `graficos/critica/` (vueltas con nota de antes de A-036), el `metricas.json` de `movimiento.py`, ni el código de los gráficos para revisar (se revisa lo que se ve).
 
 ## Proceso
@@ -23,21 +23,21 @@ La primera pasada es la 1 (`p1`). Una pasada son los pasos 1 a 5, en orden.
    - `LISTO` o `TOPE` (código 0): paso 7.
    - `ARREGLAR` (código 1): paso 6.
 6. Arreglar todas las fallas que lista el veredicto, cada una donde nace:
-   - de un gráfico (`tapado`, `desfasado`, `legibilidad`, un problema del crítico sobre un gráfico) → su archivo, con las reglas del paso 4 de `etapas/B10b_graficos/CONTEXT.md`. Si para arreglarlo hay que mover un golpe a otra palabra o cambiar qué gráfico lleva una idea: `visual-moments.json` (B06) y de ahí B07 en adelante, como dice el paso 3 de `etapas/B11_revision/CONTEXT.md`;
-   - del corte, del audio o de la persona (`salto` de la persona, `pico_audio`, una falla medida de duración, pico o nivel) → la etapa que lo produce (B08, B09 o B10), con su comando, y después el paso 5 de B10b;
+   - de un gráfico (`tapado`, `desfasado`, `legibilidad`, un problema del crítico sobre un gráfico) → `videos/<id>/graficos/index.html`, con las reglas de `_sistema/graficos/DIRIGIR.md`. Si para arreglarlo hay que mover un golpe a otra palabra o cambiar qué gráfico lleva una idea: `visual-moments.json` (B06) y de ahí B07 en adelante, como dice el paso 3 de `etapas/B11_revision/CONTEXT.md`;
+   - del corte, del audio o de la persona (`salto` de la persona, `pico_audio`, una falla medida de duración, pico o nivel) → la etapa que lo produce (B08, B09 o B10), con su comando, y después el paso 6 de B10b;
    - lo que pide algo que el material no tiene, o que no se puede arreglar sin romper una regla del estilo: no se intenta; se anota en `ejecucion.md` y va a "Decidí yo" de B11.
-   Con lo arreglable arreglado, volver a renderizar con un solo comando, en segundo plano con `_sistema\herramientas\fondo.ps1` (log `videos\<id>\graficos\vuelta.log`; 5 a 7 min): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\vuelta_graficos.py videos\<id>`. Si termina en `FALLA en <nombre>`, se corrige lo que dice y se vuelve a correr. Con `OK vuelta lista`, paso 1 con la pasada N + 1. Si en esta pasada no había nada arreglable, no se renderiza: paso 7.
-7. Render final de la capa, con desenfoque de movimiento (una sola vez, al final). En segundo plano con `_sistema\herramientas\fondo.ps1` (log `videos\<id>\graficos\capa-final.log`): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\capa_final.py videos\<id>\graficos videos\<id>\graficos\capa.webm`. Renderiza cada gráfico por separado con 16 subcuadros por cuadro y sobrescribe `capa.webm`; deja a su lado `capa.webm.json` (si existe y es más nuevo que el `veredicto.json`, este paso ya se hizo). Unos 30 min para un video de 60 s con 8 gráficos; el log trae una línea por gráfico y al final `OK <N> cuadros: <salida>`. Después, `qa_graficos.py` y el candidato, con los comandos de los pasos 7 y 8 de `etapas/B10b_graficos/CONTEXT.md`. Si `capa_final.py` falla (el log termina en `FIN` con un código distinto de 0), el candidato queda con la capa sin desenfoque y se dice en "Decidí yo" de B11.
+   Con lo arreglable arreglado, volver a renderizar el candidato con el comando de render de `_sistema/motor/CONTEXT.md` (en segundo plano con `_sistema\herramientas\fondo.ps1` si tu consola corta antes; log `videos\<id>\graficos\render.log`). Con `OK`, paso 1 con la pasada N + 1. Si en esta pasada no había nada arreglable, no se renderiza: paso 7.
+7. Listo: el candidato de la última pasada es el que va a B11.
 
 ## Salidas
 
 - `videos/<id>/graficos/autoeval/p<N>/` por pasada (imágenes, `puntos.json`, `revision.json`; en la 1, `critico.json`) y `videos/<id>/graficos/autoeval/veredicto.json`.
-- `videos/<id>/graficos/capa.webm` (con desenfoque) y `videos/<id>/render/candidato.mp4`.
+- `videos/<id>/render/candidato.mp4`.
 - Sigue B11 (revisión). Van en "Decidí yo" de su parada: si el veredicto fue `TOPE`, las fallas que quedaron (de `veredicto.json`); lo que no se intentó en el paso 6; y si el crítico fue el mismo agente (la línea `AVISO`).
 
 ## Revisión
 
-Sin parada de Pablo (la parada es B11). Chequeo propio antes de seguir: `autoeval.py --veredicto` da `LISTO` o `TOPE`; `qa_graficos.py` da `OK` con la capa final.
+Sin parada de Pablo (la parada es B11). Chequeo propio antes de seguir: `autoeval.py --veredicto` da `LISTO` o `TOPE`.
 
 ## Medido
 

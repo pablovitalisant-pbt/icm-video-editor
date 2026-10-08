@@ -1,0 +1,11 @@
+---
+nombre: Liquid Glass
+slug: liquid-glass
+origen: imagen de referencia de Pablo (referencia/referencia.jpg), "liquid glass morphism"
+motor: seek (programa de gráficos que dibuja el cuadro entero: _sistema/motor/CONTEXT.md)
+fuentes: marcas/servicios-digitales-pbt/fuentes/
+creado: 2026-10-08
+aprobado: 2026-10-08 (Pablo eligió la referencia)
+---
+
+Vidrio líquido sobre la persona: paneles translúcidos muy redondeados con borde claro fino que dejan ver detrás a la persona desenfocada, acentos con degradado del naranja al magenta y manchas de color que derivan lento. La gramática está en `guia.md`; la imagen de referencia, en `referencia/`.

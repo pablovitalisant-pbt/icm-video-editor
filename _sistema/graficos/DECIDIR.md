@@ -1,5 +1,7 @@
 # DECIDIR — qué gráfico necesita cada idea
 
+> Del motor anterior a A-039 (2026-10-08). Las etapas usan `_sistema/graficos/FUNCIONES.md` y `_sistema/graficos/DIRIGIR.md`; este archivo queda para leer los videos hechos antes.
+
 Lo lee la etapa que planifica los momentos visuales de un video (B06). Vale para cualquier video y cualquier estilo. El estilo de gráficos dice cómo se ve un gráfico; este archivo dice QUÉ gráfico hacer.
 
 ## Principio
