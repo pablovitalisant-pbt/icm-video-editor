@@ -212,6 +212,60 @@
       "min": -16.6,
       "max": -16.6,
       "mediana": -16.6
+    },
+    "color.luma_media": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 0.293
+      },
+      "n": 1,
+      "min": 0.293,
+      "max": 0.293,
+      "mediana": 0.293
+    },
+    "color.contraste": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 0.677
+      },
+      "n": 1,
+      "min": 0.677,
+      "max": 0.677,
+      "mediana": 0.677
+    },
+    "color.saturacion": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 0.354
+      },
+      "n": 1,
+      "min": 0.354,
+      "max": 0.354,
+      "mediana": 0.354
+    },
+    "color.temperatura": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": -0.039
+      },
+      "n": 1,
+      "min": -0.039,
+      "max": -0.039,
+      "mediana": -0.039
+    },
+    "color.tinte": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": -0.03
+      },
+      "n": 1,
+      "min": -0.03,
+      "max": -0.03,
+      "mediana": -0.03
+    },
+    "color.vineta": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
     }
   },
   "clases": {
@@ -416,7 +470,8 @@
         "max": 0.097,
         "mediana": 0.097
       }
-    }
+    },
+    "transicion": {}
   },
   "musica": {
     "votos": {

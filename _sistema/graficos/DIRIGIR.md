@@ -15,6 +15,7 @@ Quien hace los gráficos decide qué se ve en cada momento: qué se escribe (o s
 - Se lee en un teléfono: el texto principal de 56 px o más, y ningún texto de menos de 36 px (nada de etiquetas diminutas: si no se lee, no va).
 - La pantalla no queda medio vacía: si la persona se achica o se corre, lo que se libera lo ocupa el gráfico o la persona; no queda media pantalla de solo fondo.
 - El material puede traer rótulos o logos quemados: no se repiten con otro igual; si estorban, se tapan o se recorta la persona para sacarlos.
+- Si el estilo de edición lleva subtítulos (`graficos/subtitulos.json`), se ven siempre que hay un bloque: ningún gráfico les pasa por encima ni los tapa, y la persona no queda debajo de ellos con la boca tapada. Su altura en cada toma la decide la composición y se escribe en `tomas.md` (por defecto, `centro_y_completa` del estilo; en pantalla partida, sobre la costura).
 - Dos momentos seguidos no tienen la misma composición (dónde está la persona y qué ocupa la pantalla).
 - Prohibido: título centrado sobre un degradado, todo entrando con un fundido, rótulos en las esquinas, marcos alrededor del cuadro, explosiones de partículas.
 

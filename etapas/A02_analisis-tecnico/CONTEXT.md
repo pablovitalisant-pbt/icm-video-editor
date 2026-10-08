@@ -15,11 +15,13 @@ Desde la raíz del ICM, en PowerShell:
 1. `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\tecnico.py referencias\<id>\reference.mp4 referencias\<id>\analisis\reference-technical.json`
    Un video de 10 min tarda ~5 s; uno de 30 min con frame rate variable, ~40 s: si puede pasar del tiempo máximo de una llamada a la consola, en segundo plano con `_sistema\herramientas\fondo.ps1` (`_sistema/herramientas/CONTEXT.md`).
 2. Leer `tiempo` en la ficha: con `base` "cfr", las etapas siguientes pasan de segundos a cuadro con `cuadro = floor(t * fps)`; con "vfr", usan `reference-technical.frames.csv`.
+3. El color de la imagen de la persona (A-041; ~20 s): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\color.py --medir referencias\<id>\reference.mp4 referencias\<id>\analisis\color.json`. Si dice `SIN PERSONA`, el estilo no tendrá objetivo de color (se anota en `ejecucion.md`).
 
 ## Salidas
 
 - `referencias/<id>/analisis/reference-technical.json` (formato: `_sistema/herramientas/CONTEXT.md` → tecnico.py).
 - Si el video es VFR: `referencias/<id>/analisis/reference-technical.frames.csv` (`cuadro,t_s`).
+- `referencias/<id>/analisis/color.json` (paso 3).
 - Sigue A03.
 
 ## Revisión

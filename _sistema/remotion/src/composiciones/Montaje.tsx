@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, OffthreadVideo, staticFile, useCurrentFrame, useVid
 import {type Estilo, usarFuentes} from '../estilo';
 import {Encuadre} from '../componentes/persona/Encuadre';
 import {ZoomEnfasis} from '../componentes/persona/ZoomEnfasis';
+import {Movimiento} from '../componentes/persona/Movimiento';
 import {DisenoPanel} from '../componentes/DisenoPanel';
 import {FraseClave} from '../componentes/FraseClave';
 import {Contador} from '../componentes/Contador';
@@ -11,6 +12,7 @@ import {RotuloEnlace} from '../componentes/RotuloEnlace';
 import {EntradaDesenfoque} from '../componentes/transiciones/EntradaDesenfoque';
 import {FundidoNegro} from '../componentes/transiciones/FundidoNegro';
 import {TransicionLuz} from '../componentes/transiciones/TransicionLuz';
+import {Transicion} from '../componentes/transiciones/Transicion';
 import {Lienzo} from '../componentes/graficos/Lienzo';
 import {MaquinaEscribir} from '../componentes/graficos/MaquinaEscribir';
 import {Pop} from '../componentes/graficos/Pop';
@@ -132,7 +134,14 @@ const Persona = ({plan, ctx}: {plan: Plan; ctx: Ctx}) => {
       video
     );
   const capa = (
-    <Encuadre estilo={ctx.estilo} cortes={plan.encuadre.cortes} origen_y={plan.encuadre.origen_y} hijos={conZoom} />
+    <Encuadre
+      estilo={ctx.estilo}
+      cortes={plan.encuadre.cortes}
+      origen_y={plan.encuadre.origen_y}
+      hijos={
+        <Movimiento estilo={ctx.estilo} zooms={plan.zooms} camara={plan.camara} hijos={conZoom} />
+      }
+    />
   );
   return plan.entrada_desenfoque ? <EntradaDesenfoque estilo={ctx.estilo} hijos={capa} /> : capa;
 };
@@ -156,20 +165,24 @@ export const Montaje = (plan: Plan) => {
 
   return (
     <AbsoluteFill style={{backgroundColor: plan.estilo.colores.fondo_oscuro}}>
-      {panel ? (
-        <DisenoPanel
-          estilo={plan.estilo}
-          formato={plan.formato}
-          inicio_s={panel.desde_s}
-          persona={<Persona plan={plan} ctx={ctx} />}
-          panel={solo ? null : dibujarCapas(panel.capas, ctx)}
-          persona_ojos_y={panel.persona_ojos_y}
-          solo_persona={solo}
-        />
-      ) : (
-        <Persona plan={plan} ctx={ctx} />
-      )}
-      {solo ? null : dibujarCapas(plan.capas, ctx)}
+      {/* S-120: las transiciones envuelven el cuadro (persona, paneles y capas); la luz
+          y el fundido final van aparte, por encima y sin cambiar. */}
+      <Transicion transiciones={plan.transiciones}>
+        {panel ? (
+          <DisenoPanel
+            estilo={plan.estilo}
+            formato={plan.formato}
+            inicio_s={panel.desde_s}
+            persona={<Persona plan={plan} ctx={ctx} />}
+            panel={solo ? null : dibujarCapas(panel.capas, ctx)}
+            persona_ojos_y={panel.persona_ojos_y}
+            solo_persona={solo}
+          />
+        ) : (
+          <Persona plan={plan} ctx={ctx} />
+        )}
+        {solo ? null : dibujarCapas(plan.capas, ctx)}
+      </Transicion>
       {plan.luz ? (
         // Solo la luz: sin `antes`/`despues` (la pila del plan no corta imagen, la pone el montaje).
         <TransicionLuz estilo={plan.estilo} centro_s={plan.luz.centro_s} antes={null} despues={null} />

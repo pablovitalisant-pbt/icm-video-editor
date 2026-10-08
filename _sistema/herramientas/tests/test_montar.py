@@ -228,5 +228,102 @@ class TestMontar(Base):
             self.assertFalse(salida.exists(), nombre)
 
 
+def dominante(x, sr):
+    """La frecuencia dominante del audio, en Hz."""
+    x = x - x.mean()
+    if x.size == 0:
+        return 0.0
+    esp = np.abs(np.fft.rfft(x * np.hanning(x.size)))
+    f = np.fft.rfftfreq(x.size, 1.0 / sr)
+    return float(f[int(np.argmax(esp))])
+
+
+def _cargar_montar():
+    """montar.py como módulo, para capturar el filtro sin renderizar."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("montar_velocidad", MONTAR)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class TestMontarVelocidad(unittest.TestCase):
+    """S-116: `montar.py` acelera el video y el audio con `resumen.velocidad`."""
+
+    SEGMENTOS = [(0.5, 1.5), (2.0, 3.0)]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = Path(tempfile.mkdtemp(prefix="montar velocidad ~ ñ "))
+        cls.raw = cls.dir / "raw tono.mp4"
+        ffmpeg(["-f", "lavfi", "-i", "testsrc2=s=320x240:r=%d:d=4.0" % FPS,
+                "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=%d:duration=4.0" % SR,
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                "-shortest", str(cls.raw)])
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.dir, ignore_errors=True)
+
+    def _cortes(self, nombre, resumen):
+        ruta = self.dir / (nombre + ".cortes.json")
+        escritos, montaje = [], 0.0
+        for a, b in self.SEGMENTOS:
+            escritos.append({"raw_desde": a, "raw_hasta": b, "montaje_desde": round(montaje, 3),
+                             "montaje_hasta": round(montaje + (b - a), 3), "tramo": 1,
+                             "corte_antes": "inicio"})
+            montaje += b - a
+        ruta.write_text(json.dumps({"archivo": "raw.mp4", "segmentos": escritos,
+                                    "palabras": [], "resumen": resumen}, ensure_ascii=False),
+                        encoding="utf-8")
+        return ruta
+
+    def _correr(self, nombre, resumen):
+        salida = self.dir / (nombre + ".mp4")
+        if salida.exists():
+            salida.unlink()
+        r = subprocess.run([sys.executable, str(MONTAR), str(self.raw),
+                            str(self._cortes(nombre, resumen)), str(salida)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return r, salida
+
+    def test_6_velocidad_en_el_montaje(self):
+        """Con `resumen.velocidad` 1.25 la duración de video y audio queda a menos de un
+        cuadro de la suma de segmentos / 1,25, y el tono sigue en 440 Hz (atempo conserva
+        el tono)."""
+        r, salida = self._correr("vel125", {"velocidad": 1.25})
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        esperada = sum(b - a for a, b in self.SEGMENTOS) / 1.25
+        v, a = sonda(salida)["streams"]
+        self.assertAlmostEqual(float(v["duration"]), esperada, delta=1.0 / FPS)
+        self.assertAlmostEqual(float(a["duration"]), esperada, delta=1.0 / FPS)
+        self.assertAlmostEqual(dominante(audio(salida), SR), 440.0, delta=10.0)
+        datos = json.loads(Path(str(salida) + ".json").read_text(encoding="utf-8"))
+        self.assertEqual(datos["velocidad"], 1.25)
+
+    def test_7_sin_velocidad_mismo_filtro(self):
+        """Sin `velocidad` (o con 1,0) el filtro es el de hoy; con 1,25 acelera video y
+        audio."""
+        mod = _cargar_montar()
+        capt = {}
+
+        def falso(raw, salida, filtro, crf, en_archivo):
+            capt["filtro"] = filtro
+
+        mod._render = falso
+
+        def filtro_de(nombre, resumen):
+            mod.main([str(self.raw), str(self._cortes(nombre, resumen)),
+                      str(self.dir / (nombre + ".mp4"))])
+            return capt.pop("filtro")
+
+        sin_clave = filtro_de("sin-velocidad", {})
+        self.assertEqual(sin_clave, filtro_de("vel-uno", {"velocidad": 1.0}))
+        self.assertNotIn("atempo", sin_clave)
+        con_125 = filtro_de("vel-125", {"velocidad": 1.25})
+        self.assertIn("atempo=1.25", con_125)
+        self.assertIn("PTS/1.25", con_125)
+
+
 if __name__ == "__main__":
     unittest.main()

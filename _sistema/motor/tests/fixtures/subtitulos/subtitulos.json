@@ -1,0 +1,29 @@
+{
+  "activo": true,
+  "estilo": {
+    "fuente": "sans-serif",
+    "peso": 800,
+    "letra_px": 62,
+    "color": "#FFFFFF",
+    "color_activa": null,
+    "caja": null,
+    "contorno": null,
+    "animacion": "corte",
+    "ancho_max": 900,
+    "centro_y_completa": 1190
+  },
+  "bloques": [
+    {
+      "texto": "HOLA",
+      "desde_s": 1.0,
+      "hasta_s": 2.0,
+      "palabras": [{ "texto": "HOLA", "desde_s": 1.0, "hasta_s": 2.0 }]
+    },
+    {
+      "texto": "MUNDO",
+      "desde_s": 2.5,
+      "hasta_s": 3.5,
+      "palabras": [{ "texto": "MUNDO", "desde_s": 2.5, "hasta_s": 3.5 }]
+    }
+  ]
+}

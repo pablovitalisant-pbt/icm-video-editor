@@ -5,7 +5,7 @@ al habla real, cada pausa larga se acorta y cada palabra sale con su tiempo en e
 en el montaje (lo usan las frases clave y los gráficos). NO renderiza (eso es S-028).
 Uso: python cortes.py <video_o_audio> <script-lock.json> <whisperx.json> <salida.json>
      [--pausa_max 0.3] [--pausa_deja 0.15] [--margen_db 10] [--pre 0.05] [--post 0.08]
-     [--silencio_min 0.12]"""
+     [--silencio_min 0.12] [--velocidad F | --pps_objetivo X [--velocidad_max 1.15]]"""
 
 import argparse
 import json
@@ -267,6 +267,24 @@ def _tramos(datos):
     return tramos
 
 
+def _pps(palabras):
+    """Palabras por segundo sobre los tiempos de montaje actuales (S-116)."""
+    from voz import _habla  # import perezoso: parselmouth/soundfile solo si se acelera
+    return _habla([(p["montaje_inicio"], p["montaje_fin"]) for p in palabras])["palabras_por_s"]
+
+
+def _dividir(resultado, factor):
+    """Pasa los tiempos de montaje al ritmo acelerado: todo lo de después (B07-B10c) los
+    lee como si fueran los reales, así que no cambia nada más (S-116)."""
+    for segmento in resultado["segmentos"]:
+        segmento["montaje_desde"] = round(segmento["montaje_desde"] / factor, 3)
+        segmento["montaje_hasta"] = round(segmento["montaje_hasta"] / factor, 3)
+    for palabra in resultado["palabras"]:
+        palabra["montaje_inicio"] = round(palabra["montaje_inicio"] / factor, 3)
+        palabra["montaje_fin"] = round(palabra["montaje_fin"] / factor, 3)
+    resultado["resumen"]["duracion_s"] = round(resultado["resumen"]["duracion_s"] / factor, 3)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Lista de cortes del montaje con el audio real (B08).")
@@ -280,9 +298,23 @@ def main(argv=None):
     parser.add_argument("--pre", type=float, default=0.05)
     parser.add_argument("--post", type=float, default=0.08)
     parser.add_argument("--silencio_min", type=float, default=0.12)
+    parser.add_argument("--velocidad", type=float, default=None,
+                        help="factor de velocidad fijo, entre 0,5 y 2,0 (S-116)")
+    parser.add_argument("--pps_objetivo", type=float, default=None,
+                        help="palabras por segundo a los que apunta el montaje (S-116)")
+    parser.add_argument("--velocidad_max", type=float, default=1.15,
+                        help="tope del factor con --pps_objetivo (S-116)")
     args = parser.parse_args(argv)
 
+    if args.velocidad is not None and args.pps_objetivo is not None:
+        parser.error("--velocidad y --pps_objetivo no se usan juntos")
+    if args.velocidad is not None and not 0.5 <= args.velocidad <= 2.0:
+        parser.error(f"--velocidad tiene que estar entre 0,5 y 2,0: {args.velocidad}")
+    if args.velocidad_max < 1.0:
+        parser.error(f"--velocidad_max no puede ser menor que 1: {args.velocidad_max}")
+
     video, salida = Path(args.video), Path(args.salida)
+    aplicar, factor, natural = False, 1.0, None
     try:
         if not video.is_file():
             raise ErrorCortes(f"no existe el archivo: {video}")
@@ -294,6 +326,24 @@ def main(argv=None):
         crudas = [p for segmento in transcripcion["segments"]
                   for p in (segmento.get("words") or [])]
         resultado = analizar(video, tramos, crudas, args)
+
+        if args.pps_objetivo is not None:
+            natural = _pps(resultado["palabras"])
+            if not natural:
+                raise ErrorCortes("no se pudo medir el ritmo del habla para --pps_objetivo")
+            factor = round(min(max(args.pps_objetivo / natural, 1.0), args.velocidad_max), 3)
+            aplicar = True
+        elif args.velocidad is not None:
+            factor = args.velocidad
+            aplicar = factor != 1.0
+
+        if aplicar:
+            if natural is None:
+                natural = _pps(resultado["palabras"])
+            _dividir(resultado, factor)
+            resultado["resumen"]["velocidad"] = factor
+            resultado["resumen"]["pps_natural"] = natural
+            resultado["resumen"]["pps_resultante"] = _pps(resultado["palabras"])
     except ErrorCortes as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -304,6 +354,9 @@ def main(argv=None):
     salida.write_text(json.dumps(resultado, indent=2, ensure_ascii=False) + "\n",
                       encoding="utf-8")
     print(f"OK {args.salida}")
+    if aplicar:
+        print(f"velocidad ×{factor} · {natural} → "
+              f"{resultado['resumen']['pps_resultante']} palabras/s")
     print(json.dumps(resultado["resumen"], ensure_ascii=False))
     return 0
 

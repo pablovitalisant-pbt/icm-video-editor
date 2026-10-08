@@ -88,9 +88,13 @@ def candidato_ffmpeg(ruta):
 def armar_video(carpeta, D=DURACION, palabras=PALABRAS, n_efectos=3, voz_lufs=-15.0,
                 final_lufs=-14.0, eventos_ppm=5.0, mediana_eventos=2.0,
                 eventos_json=True, eventos_fresco=True, musica=None, hay_voz=True,
-                omitir=(), candidato=False):
+                omitir=(), candidato=False, corte_voz=False, subtitulos=None, formato=None):
     """Carpeta de video completa: montaje/, render/candidato.mp4 y, si toca,
-    fidelidad/eventos/eventos.json con su fecha respecto de la del candidato."""
+    fidelidad/eventos/eventos.json con su fecha respecto de la del candidato.
+
+    S-121: `corte_voz` agrega `montaje/corte-voz.mp4` (3 s gris, sin cara);
+    `subtitulos` = N escribe `graficos/subtitulos.json` con N bloques; `formato`
+    escribe `video.md` con la línea de formato `Formato: <formato>`."""
     escribir_json(carpeta / "montaje" / "cortes.json", {
         "resumen": {"duracion_s": D},
         "segmentos": [{"montaje_desde": 0.0, "montaje_hasta": D}],
@@ -103,6 +107,20 @@ def armar_video(carpeta, D=DURACION, palabras=PALABRAS, n_efectos=3, voz_lufs=-1
         "musica": musica})
     candidato_ruta = carpeta / "render" / "candidato.mp4"
     (candidato_ffmpeg if candidato else candidato_dummy)(candidato_ruta)
+    if corte_voz:
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                            "color=c=gray:s=360x640:r=24:d=3", "-c:v", "libx264",
+                            "-pix_fmt", "yuv420p", str(carpeta / "montaje" / "corte-voz.mp4")],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            raise RuntimeError("ffmpeg falló armando el corte-voz: " + r.stderr)
+    if subtitulos is not None:
+        escribir_json(carpeta / "graficos" / "subtitulos.json",
+                      {"activo": True, "formato": "reel",
+                       "bloques": [{"n": i, "texto": f"bloque {i}"} for i in range(subtitulos)]})
+    if formato is not None:
+        (carpeta / "video.md").write_text(f"- Formato: `{formato}` (`_sistema/formatos/`).\n",
+                                          encoding="utf-8")
     if eventos_json:
         eventos = carpeta / "fidelidad" / "eventos" / "eventos.json"
         escribir_json(eventos, {"resumen": {"eventos_por_minuto": eventos_ppm,
@@ -115,14 +133,28 @@ def armar_video(carpeta, D=DURACION, palabras=PALABRAS, n_efectos=3, voz_lufs=-1
     return carpeta
 
 
-def medidas_json(ruta, valores, n=2, n_cero=(), musica=False):
-    """medidas.json como lo escribe juntar.py: banda min/max/mediana y `n` por medida."""
+def medidas_json(ruta, valores, n=2, n_cero=(), musica=False, color=None):
+    """medidas.json como lo escribe juntar.py: banda min/max/mediana y `n` por medida.
+    `color` (S-121): dict `{clave: valor}` que agrega `color.<clave>` con esa banda."""
     metricas = {nombre: {"min": v, "max": v, "mediana": v, "n": n}
                 for nombre, v in valores.items()}
+    for nombre, v in (color or {}).items():
+        metricas[f"color.{nombre}"] = {"min": v, "max": v, "mediana": v, "n": n}
     for nombre in n_cero:
         metricas[nombre] = {"min": None, "max": None, "mediana": None, "n": 0}
     escribir_json(ruta, {"referencias": ["r1", "r2"], "metricas": metricas,
                          "musica": {"hay": musica}})
+    return ruta
+
+
+# S-121: las seis medidas de color que fidelidad.py compara (color.py --medir).
+COLORES = ["color.luma_media", "color.contraste", "color.saturacion",
+           "color.temperatura", "color.tinte", "color.vineta"]
+
+
+def escribir_estilo(ruta, formatos):
+    """style-system.json con solo los `formatos` que el test necesita."""
+    escribir_json(ruta, {"formatos": formatos})
     return ruta
 
 
@@ -139,11 +171,13 @@ def tolerancia_esperada(nombre, mediana):
     return round(max(0.15 * abs(mediana), minimo), 3)
 
 
-def correr(carpeta, medidas):
+def correr(carpeta, medidas, estilo=None):
     if not FIDELIDAD.exists():
         raise AssertionError("todavía no existe fidelidad.py")
-    return subprocess.run([sys.executable, str(FIDELIDAD), str(carpeta), str(medidas)],
-                          capture_output=True, text=True, encoding="utf-8",
+    args = [sys.executable, str(FIDELIDAD), str(carpeta), str(medidas)]
+    if estilo is not None:
+        args += ["--estilo", str(estilo)]
+    return subprocess.run(args, capture_output=True, text=True, encoding="utf-8",
                           errors="replace")
 
 
@@ -322,6 +356,100 @@ class TestFidelidad(unittest.TestCase):
         d = leer(carpeta)
         self.assertEqual(d["medidas"], str(medidas))
         self.assertEqual(d["fuera"], [])
+
+    def test_14_color_sin_persona(self):
+        # S-121: con `color.*` en el estilo, fidelidad mide `montaje/corte-voz.mp4` con
+        # color.py; un corte gris no tiene cara → SIN PERSONA → sin_dato_video.
+        bandas = {"luma_media": 0.5, "contraste": 0.2, "saturacion": 0.3,
+                  "temperatura": 0.05, "tinte": 0.0, "vineta": 1.0}
+        carpeta = armar_video(self.raiz / "c1", corte_voz=True)
+        medidas_json(self.medidas, valores_video(), color=bandas)
+        res = correr(carpeta, self.medidas)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        m = leer(carpeta)["metricas"]
+        for nombre in COLORES:
+            self.assertEqual(m[nombre]["estado"], "sin_dato_video", nombre)
+            self.assertIsNone(m[nombre]["video"], nombre)
+        self.assertEqual(leer(carpeta)["fuera"], [])
+        # color.py dejó su medición en fidelidad/color.json (medidas null sin persona)
+        medido = json.loads((carpeta / "fidelidad" / "color.json").read_text(encoding="utf-8"))
+        self.assertIsNone(medido["medidas"])
+        # sin corte-voz.mp4 también es sin_dato_video (y no corre color.py)
+        carpeta = armar_video(self.raiz / "c2")
+        res = correr(carpeta, self.medidas)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        m = leer(carpeta)["metricas"]
+        for nombre in COLORES:
+            self.assertEqual(m[nombre]["estado"], "sin_dato_video", nombre)
+        self.assertFalse((carpeta / "fidelidad" / "color.json").exists())
+
+    def test_15_color_medido(self):
+        # S-121: si `fidelidad/color.json` es más nuevo que el corte, se usa lo medido.
+        bandas = {"luma_media": 0.5, "contraste": 0.2, "saturacion": 0.3,
+                  "temperatura": 0.05, "tinte": 0.0, "vineta": 1.0}
+        carpeta = armar_video(self.raiz / "cm", corte_voz=True)
+        medidas_json(self.medidas, valores_video(), color=bandas)
+        corte = carpeta / "montaje" / "corte-voz.mp4"
+        color = carpeta / "fidelidad" / "color.json"
+        escribir_json(color, {"medidas": {"luma_media": 0.60, "contraste": 0.2,
+                                          "saturacion": 0.3, "temperatura": 0.05,
+                                          "tinte": 0.02, "vineta": 1.0}})
+        sello = corte.stat().st_mtime + 60
+        os.utime(color, (sello, sello))
+        res = correr(carpeta, self.medidas)
+        self.assertEqual(res.returncode, 1, res.stderr)
+        m = leer(carpeta)["metricas"]
+        self.assertEqual(m["color.luma_media"]["video"], 0.6)
+        self.assertEqual(m["color.luma_media"]["estado"], "sobre")     # 0.60 > 0.5 + 0.075
+        self.assertEqual(m["color.luma_media"]["banda"], [0.425, 0.575])
+        # la tolerancia mínima de color es 0,03 (tinte: mediana 0 → 0,03 manda)
+        self.assertEqual(m["color.tinte"]["tolerancia"], 0.03)
+        self.assertEqual(m["color.tinte"]["estado"], "dentro")         # 0.02 ≤ 0.03
+        for nombre in ("color.contraste", "color.saturacion", "color.temperatura",
+                       "color.vineta"):
+            self.assertEqual(m[nombre]["estado"], "dentro", nombre)
+        self.assertIn("color.luma_media: 0.600 sobre la banda", leer(carpeta)["fuera"][0])
+
+    def test_16_subtitulos(self):
+        # S-121: `--estilo` y si el video lleva los subtítulos que el estilo pide.
+        activo = escribir_estilo(self.raiz / "e_activo.json",
+                                 {"reel": {"subtitulos": {"palabras_max": 3}}})
+        apagado = escribir_estilo(self.raiz / "e_apagado.json",
+                                  {"reel": {"subtitulos": {"activo": False}}})
+        # 1) el estilo los lleva y el video no los tiene
+        carpeta = armar_video(self.raiz / "s1")
+        medidas_json(self.medidas, valores_video())
+        res = correr(carpeta, self.medidas, activo)
+        self.assertEqual(res.returncode, 1, res.stderr)
+        d = leer(carpeta)
+        self.assertEqual(d["subtitulos"], {"estilo": True, "video": None, "estado": "fuera"})
+        self.assertIn("subtitulos: el estilo los lleva y el video no", d["fuera"])
+        # 2) con 3 bloques: dentro
+        carpeta = armar_video(self.raiz / "s2", subtitulos=3)
+        res = correr(carpeta, self.medidas, activo)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(leer(carpeta)["subtitulos"],
+                         {"estilo": True, "video": 3, "estado": "dentro"})
+        # 3) `activo: false`: dentro sin mirar el archivo
+        carpeta = armar_video(self.raiz / "s3")
+        res = correr(carpeta, self.medidas, apagado)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(leer(carpeta)["subtitulos"],
+                         {"estilo": False, "video": None, "estado": "dentro"})
+        # 4) sin --estilo: sin_comparar
+        carpeta = armar_video(self.raiz / "s4")
+        res = correr(carpeta, self.medidas)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(leer(carpeta)["subtitulos"]["estado"], "sin_comparar")
+        # 5) el formato sale de video.md: `largo` mira formatos.largo, no reel
+        carpeta = armar_video(self.raiz / "s5", formato="largo")
+        largo = escribir_estilo(self.raiz / "e_largo.json",
+                                {"reel": {"subtitulos": {"activo": False}},
+                                 "largo": {"subtitulos": {"palabras_max": 6}}})
+        res = correr(carpeta, self.medidas, largo)
+        self.assertEqual(res.returncode, 1, res.stderr)
+        self.assertEqual(leer(carpeta)["subtitulos"],
+                         {"estilo": True, "video": None, "estado": "fuera"})
 
 
 class TestToleranciaMinima(unittest.TestCase):

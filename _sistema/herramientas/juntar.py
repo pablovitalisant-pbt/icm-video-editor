@@ -13,7 +13,10 @@ REQUERIDOS = [("analisis/reference-technical.json", "A02"), ("analisis/eventos/e
               ("analisis/audio/voz.json", "A05"), ("analisis/audio/musica.json", "A05"),
               ("analisis/audio/sfx/sfx.json", "A05"), ("analisis/narrativa/densidad.json", "A06")]
 GRUPOS = [("sonido", "analisis/audio/_exploracion/sfx_clasificados.tsv"),
-          ("visual", "analisis/_exploracion/suaves_clasificados.tsv")]
+          ("visual", "analisis/_exploracion/suaves_clasificados.tsv"),
+          ("transicion", "analisis/_exploracion/eventos_clasificados.tsv")]
+# S-121: las medidas de color de la persona (color.py --medir), al final de la tabla.
+COLOR = ("luma_media", "contraste", "saturacion", "temperatura", "tinte", "vineta")
 
 
 def dato(obj, *claves):
@@ -51,6 +54,24 @@ def leer_clases(ruta):
         encabezado = primera and linea.startswith("n\t")
         primera = False
         clase = linea.split("\t")[-1].strip()
+        if not encabezado and clase:
+            conteo[clase] = conteo.get(clase, 0) + 1
+    return conteo
+
+
+def leer_transiciones(ruta):
+    """S-121: la sexta columna (transición) de `eventos_clasificados.tsv`."""
+    p = Path(ruta)
+    if not p.is_file():
+        return {}
+    conteo, primera = {}, True
+    for linea in p.read_text(encoding="utf-8").splitlines():
+        if not linea.strip():
+            continue
+        encabezado = primera and linea.startswith("n\t")
+        primera = False
+        campos = linea.split("\t")
+        clase = campos[5].strip() if len(campos) > 5 else ""
         if not encabezado and clase:
             conteo[clase] = conteo.get(clase, 0) + 1
     return conteo
@@ -94,6 +115,9 @@ MEDIDAS = [
     ("musica.tempo_bpm", lambda d: dato(d["mu"], "tempo_bpm")),
     ("final.lufs", lambda d: dato(d["te"], "audio", "loudness", "integrado_lufs")),
 ]
+# S-121: `analisis/color.json` (color.py --medir); sin archivo o con `medidas` null, null.
+MEDIDAS += [(f"color.{m}", (lambda k: lambda d: dato(d.get("co"), "medidas", k))(m))
+            for m in COLOR]
 
 
 def num(x):
@@ -112,13 +136,17 @@ def cargar(carpeta):
     d = {"te": leer("reference-technical.json"), "ev": leer("eventos/eventos.json"),
          "vz": leer("audio/voz.json"), "mu": leer("audio/musica.json"),
          "sf": leer("audio/sfx/sfx.json"), "de": leer("narrativa/densidad.json")}
+    d["co"] = leer("color.json") if (raiz / "color.json").is_file() else None
     d["dur"] = dato(d["te"], "video", "duracion_s")
     return None, d
 
 
 def clases_de(carpeta, dur):
-    return {g: {cl: por_minuto(dur, n, 60.0) for cl, n in leer_clases(carpeta / rel).items()}
-            for g, rel in GRUPOS}
+    salida = {}
+    for grupo, rel in GRUPOS:
+        leer = leer_transiciones if grupo == "transicion" else leer_clases
+        salida[grupo] = {cl: por_minuto(dur, n, 60.0) for cl, n in leer(carpeta / rel).items()}
+    return salida
 
 
 def voto_musica(carpeta, d):

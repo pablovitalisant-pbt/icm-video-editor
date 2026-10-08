@@ -30,12 +30,14 @@ def _cuadros(desde, hasta, fps):
     return inicio, max(round(hasta * fps), inicio + 1)
 
 
-def _filtro(segmentos, fps, fundido_ms):
+def _filtro(segmentos, fps, fundido_ms, velocidad=1.0):
     """Una sola pasada: el raw a --fps constantes (y ya rotado: la rotación es metadata y
     FFmpeg la aplica al decodificar), cada segmento recortado por tiempo con sus tiempos en
-    0, y el `concat` de todos. El `fps` va dos veces a propósito: el primero pone al raw en
-    la rejilla de los segmentos, y el del final limpia la duración que arrastran los cuadros
-    que `concat` clona (con --fps distinto del raw la salida salía con cuadros irregulares)."""
+    0, los `concat` de todos y, con velocidad ≠ 1, el video acelerado con `setpts` y el
+    audio con `atempo` (que conserva el tono). El `fps` va dos veces a propósito: el primero
+    pone al raw en la rejilla de los segmentos, y el del final limpia la duración que
+    arrastran los cuadros que `concat` clona (con --fps distinto del raw la salida salía con
+    cuadros irregulares)."""
     partes = ["[0:v]fps=%d[cfr]" % fps]
     for i, (desde, hasta) in enumerate(segmentos):
         f0, f1 = _cuadros(desde, hasta, fps)
@@ -47,8 +49,16 @@ def _filtro(segmentos, fps, fundido_ms):
                                         % (fundido, duracion - fundido, fundido))
         partes.append("[0:a]atrim=start=%.6f:end=%.6f,asetpts=PTS-STARTPTS%s[a%d]"
                       % (a, b, cola, i))
+    # La etiqueta del audio cambia con la velocidad para poder insertar el `atempo` y seguir
+    # dejando el audio final en [outa] (el mapa de `_render` no cambia).
+    etiqueta_a = "ca" if velocidad != 1.0 else "outa"
     partes.append("".join("[v%d][a%d]" % (i, i) for i in range(len(segmentos)))
-                  + "concat=n=%d:v=1:a=1[cv][outa];[cv]fps=%d[outv]" % (len(segmentos), fps))
+                  + "concat=n=%d:v=1:a=1[cv][%s]" % (len(segmentos), etiqueta_a))
+    if velocidad != 1.0:
+        partes.append("[cv]setpts=PTS/%s,fps=%d[outv]" % ("%g" % velocidad, fps))
+        partes.append("[ca]atempo=%s[outa]" % ("%g" % velocidad))
+    else:
+        partes.append("[cv]fps=%d[outv]" % fps)
     return ";".join(partes)
 
 
@@ -155,17 +165,21 @@ def main(argv=None):
         except (OSError, ValueError) as exc:
             raise ErrorMontar(f"no se pudo leer la lista de cortes: {cortes}: {exc}") from exc
         segmentos = _segmentos(datos)
+        velocidad = float((datos.get("resumen") or {}).get("velocidad") or 1.0)
         salida.parent.mkdir(parents=True, exist_ok=True)
-        _render(raw, salida, _filtro(segmentos, args.fps, args.fundido_ms), args.crf,
+        _render(raw, salida, _filtro(segmentos, args.fps, args.fundido_ms, velocidad), args.crf,
                 len(segmentos) > MAX_EN_LINEA)
-        # Lo que se corta: la suma de los segmentos, ya en la rejilla de cuadros.
+        # Lo que se corta: la suma de los segmentos, ya en la rejilla de cuadros y al ritmo
+        # del montaje (dividida por la velocidad, S-116).
         cortado = sum(f1 - f0 for f0, f1 in
-                      (_cuadros(a, b, args.fps) for a, b in segmentos)) / args.fps
+                      (_cuadros(a, b, args.fps) for a, b in segmentos)) / args.fps / velocidad
         medidas = _medir(salida, cortado, args.fps)
     except ErrorMontar as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
+    if velocidad != 1.0:
+        medidas["velocidad"] = velocidad
     medidas["archivo"] = str(raw)
     medidas["cortes"] = args.cortes
     medidas["salida"] = args.salida

@@ -312,5 +312,92 @@ class TestCortesHablaContinua(Base):
         self.assertAlmostEqual(palabras[0]["montaje_inicio"], 0.0, delta=0.001)
 
 
+class TestCortesVelocidad(Base):
+    """S-116: el factor de velocidad divide los tiempos del montaje."""
+
+    TRAMOS = [(1, 0.9, 4.1)]
+    PALABRAS = [("uno", 0.95, 1.4), ("dos", 3.0, 3.4)]
+
+    def _base(self):
+        r, j, s = self.correr(self.a, self.TRAMOS, self.PALABRAS, "vel-base")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return j, s
+
+    def test_12_sin_velocidad_igual_que_hoy(self):
+        """Sin argumentos nuevos el JSON no tiene claves nuevas y es byte a byte el de
+        hoy; `--velocidad 1.0` (F = 1) tampoco agrega nada."""
+        j0, s0 = self._base()
+        self.assertNotIn("velocidad", j0["resumen"])
+        self.assertNotIn("pps_natural", j0["resumen"])
+        self.assertNotIn("pps_resultante", j0["resumen"])
+        antes = s0.read_bytes()
+        # El mismo nombre de salida: el JSON lleva adentro la ruta del script, así que dos
+        # nombres distintos no darían el mismo texto por ese campo.
+        r, _, s1 = self.correr(self.a, self.TRAMOS, self.PALABRAS, "vel-base",
+                               "--velocidad", "1.0")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(s1.read_bytes(), antes)
+        # La consola tampoco suma la línea de velocidad.
+        self.assertEqual(len(r.stdout.strip().splitlines()), 2, r.stdout)
+
+    def test_13_velocidad_fija(self):
+        """`--velocidad 1.25`: cada tiempo de montaje es el de sin velocidad / 1,25; los
+        raw_* no cambian y el resumen lo dice."""
+        j0, _ = self._base()
+        r, j, _ = self.correr(self.a, self.TRAMOS, self.PALABRAS, "vel-125",
+                              "--velocidad", "1.25")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        f = 1.25
+        for seg0, seg in zip(j0["segmentos"], j["segmentos"]):
+            self.assertAlmostEqual(seg["raw_desde"], seg0["raw_desde"], places=3)
+            self.assertAlmostEqual(seg["raw_hasta"], seg0["raw_hasta"], places=3)
+            self.assertAlmostEqual(seg["montaje_desde"], seg0["montaje_desde"] / f, delta=0.001)
+            self.assertAlmostEqual(seg["montaje_hasta"], seg0["montaje_hasta"] / f, delta=0.001)
+        for p0, p in zip(j0["palabras"], j["palabras"]):
+            self.assertAlmostEqual(p["raw_inicio"], p0["raw_inicio"], places=3)
+            self.assertAlmostEqual(p["raw_fin"], p0["raw_fin"], places=3)
+            self.assertAlmostEqual(p["montaje_inicio"], p0["montaje_inicio"] / f, delta=0.001)
+            self.assertAlmostEqual(p["montaje_fin"], p0["montaje_fin"] / f, delta=0.001)
+        self.assertEqual(j["resumen"]["velocidad"], 1.25)
+        self.assertAlmostEqual(j["resumen"]["duracion_s"], j0["resumen"]["duracion_s"] / f,
+                               delta=0.001)
+
+    def test_14_pps_objetivo(self):
+        """Con `--pps_objetivo` F = objetivo / natural, con tope en --velocidad_max y sin
+        bajar de 1,0."""
+        j0, _ = self._base()
+        pal = sorted(j0["palabras"], key=lambda p: p["montaje_inicio"])
+        natural = round(len(pal) / (pal[-1]["montaje_fin"] - pal[0]["montaje_inicio"]), 2)
+        self.assertGreater(natural, 0)
+
+        obj = round(natural * 1.1, 2)
+        r, j, _ = self.correr(self.a, self.TRAMOS, self.PALABRAS, "pps-alto",
+                              "--pps_objetivo", str(obj))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(j["resumen"]["pps_natural"], natural)
+        self.assertEqual(j["resumen"]["velocidad"],
+                         round(min(max(obj / natural, 1.0), 1.15), 3))
+
+        _, j2, _ = self.correr(self.a, self.TRAMOS, self.PALABRAS, "pps-tope",
+                               "--pps_objetivo", str(round(natural * 5, 2)))
+        self.assertEqual(j2["resumen"]["velocidad"], 1.15)
+
+        _, j3, _ = self.correr(self.a, self.TRAMOS, self.PALABRAS, "pps-bajo",
+                               "--pps_objetivo", str(round(natural * 0.5, 2)))
+        self.assertEqual(j3["resumen"]["velocidad"], 1.0)
+        self.assertEqual(j3["segmentos"][0]["montaje_desde"],
+                         j0["segmentos"][0]["montaje_desde"])
+
+    def test_15_combinaciones_invalidas(self):
+        """`--velocidad` con `--pps_objetivo`, o F fuera de [0,5; 2,0]: código 2 con el
+        motivo (no un argumento desconocido), sin escribir la salida."""
+        for nombre, opts in (("vel-juntos", ["--velocidad", "1.25", "--pps_objetivo", "3.0"]),
+                             ("vel-alta", ["--velocidad", "3"])):
+            r, j, _ = self.correr(self.a, self.TRAMOS, self.PALABRAS, nombre, *opts)
+            self.assertEqual(r.returncode, 2, f"{nombre}: {r.stdout}{r.stderr}")
+            self.assertNotIn("unrecognized", r.stderr.lower(), nombre)
+            self.assertIsNone(j, nombre)
+
+
 if __name__ == "__main__":
     unittest.main()

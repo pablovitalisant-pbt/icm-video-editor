@@ -1,12 +1,13 @@
 """S-112: el video editado medido contra los rangos del estilo de edición.
 
-Uso: python fidelidad.py <carpeta del video> <medidas.json>
+Uso: python fidelidad.py <carpeta del video> <medidas.json> [--estilo <style-system.json>]
 La carpeta es la del video (con `render/candidato.mp4`, `montaje/cortes.json` y
 `montaje/mezcla.wav.json`); `medidas.json` es el del estilo de edición del video.
 Escribe `fidelidad/fidelidad.json` y sale con 0 si todo está dentro de la banda.
 """
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +16,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from voz import _habla, _huecos, _pausas  # noqa: E402  (misma definición que las referencias)
 
 EVENTOS = Path(__file__).resolve().parent / "eventos.py"
+# S-121: el color de la persona lo mide color.py (proceso aparte, misma línea de comandos).
+COLOR_PY = Path(__file__).resolve().parent / "color.py"
+COLOR = ("luma_media", "contraste", "saturacion", "temperatura", "tinte", "vineta")
+TOLERANCIA_COLOR = 0.03
 TOLERANCIA_REL, TOLERANCIA_DB = 0.15, 1.5
 # S-113: con una sola referencia la banda es un punto; cada unidad tiene un mínimo.
 MINIMOS = {"_s": 0.1, "_pct": 3.0, "_por_min": 1.0, "habla.palabras_por_s": 0.1}
@@ -105,9 +110,12 @@ def medidas_video(carpeta, cortes, mezcla):
 
 
 def _tolerancia(nombre, mediana):
-    """S-113: el 15 % de la mediana, nunca por debajo del mínimo de su unidad."""
+    """S-113: el 15 % de la mediana, nunca por debajo del mínimo de su unidad.
+    S-121: las `color.*` tienen además un mínimo de 0,03."""
     if nombre in DB:
         return TOLERANCIA_DB
+    if nombre.startswith("color."):
+        return _r3(max(TOLERANCIA_REL * abs(mediana), TOLERANCIA_COLOR))
     minimo = max((v for c, v in MINIMOS.items() if nombre.endswith(c)
                   or nombre.endswith(c.lstrip("_"))), default=0.0)
     return _r3(max(TOLERANCIA_REL * abs(mediana), minimo))
@@ -143,7 +151,57 @@ def _musica(medidas, mezcla):
     return hay, video, "dentro" if hay in (True, False) else "sin_comparar", None
 
 
-def medir(carpeta, medidas_ruta):
+def _color(carpeta, medidas):
+    """S-121: las `color.*` del corte, medidas con color.py (o reusando su color.json).
+    Solo cuando el estilo trae alguna `color.*` con dato; sin corte-voz.mp4, todas null."""
+    if not any(_dato(medidas, "metricas", f"color.{n}", "n") for n in COLOR):
+        return {}
+    corte = (carpeta / "montaje" / "corte-voz.mp4").resolve()
+    if not corte.is_file():
+        return {f"color.{n}": None for n in COLOR}
+    salida = carpeta / "fidelidad" / "color.json"
+    if not (salida.is_file() and salida.stat().st_mtime > corte.stat().st_mtime):
+        r = subprocess.run([sys.executable, str(COLOR_PY), "--medir", str(corte), str(salida)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            lineas = [ln for ln in r.stderr.splitlines() if ln.strip()]
+            raise ErrorFidelidad(f"color.py falló: {lineas[-1] if lineas else 'sin salida'}")
+    medido = _json(salida, "el color del corte").get("medidas") or {}
+    return {f"color.{n}": medido.get(n) for n in COLOR}
+
+
+def _formato(carpeta):
+    """El formato del video (`video.md`); `reel` salvo que diga `largo`."""
+    v = carpeta / "video.md"
+    if v.is_file():
+        for linea in v.read_text(encoding="utf-8", errors="replace").splitlines():
+            if re.search(r"formato\s*:\s*`?largo", linea, re.I):
+                return "largo"
+    return "reel"
+
+
+def _subtitulos(carpeta, estilo):
+    """S-121: si el estilo pide subtítulos y el video los trae (`graficos/subtitulos.json`)."""
+    if estilo is None:
+        return {"estilo": False, "video": None, "estado": "sin_comparar"}, None
+    sub = _dato(estilo, "formatos", _formato(carpeta), "subtitulos")
+    if not isinstance(sub, dict) or sub.get("activo") is False:
+        return {"estilo": False, "video": None, "estado": "dentro"}, None
+    ruta = carpeta / "graficos" / "subtitulos.json"
+    bloques = 0
+    if ruta.is_file():
+        try:
+            lista = _json(ruta, "los subtítulos del video").get("bloques")
+            bloques = len(lista) if isinstance(lista, list) else 0
+        except ErrorFidelidad:
+            bloques = 0
+    if not bloques:
+        return {"estilo": True, "video": None, "estado": "fuera"}, \
+            "subtitulos: el estilo los lleva y el video no"
+    return {"estilo": True, "video": bloques, "estado": "dentro"}, None
+
+
+def medir(carpeta, medidas_ruta, estilo_ruta=None):
     if not carpeta.is_dir():
         raise ErrorFidelidad(f"no existe la carpeta del video: {carpeta}")
     candidato = (carpeta / "render" / "candidato.mp4").resolve()
@@ -152,11 +210,14 @@ def medir(carpeta, medidas_ruta):
     cortes = _json(carpeta / "montaje" / "cortes.json", "el cortes.json")
     mezcla = _json(carpeta / "montaje" / "mezcla.wav.json", "el mezcla.wav.json")
     medidas = _json(medidas_ruta, "el medidas.json")
+    estilo = _json(estilo_ruta, "el style-system.json") if estilo_ruta else None
 
     dur, valores = medidas_video(carpeta, cortes, mezcla)
+    valores.update(_color(carpeta, medidas))
+    orden = ORDEN + [n for n in valores if n.startswith("color.")]
 
     metricas, fuera = {}, []
-    for nombre in ORDEN:
+    for nombre in orden:
         banda, minimo, maximo, tolerancia, estado = _comparar(
             valores.get(nombre), _dato(medidas, "metricas", nombre), nombre)
         metricas[nombre] = {"video": _r3(valores.get(nombre)), "min": _r3(minimo),
@@ -170,7 +231,11 @@ def medir(carpeta, medidas_ruta):
     if texto:
         fuera.append(texto)
 
-    for nombre in ORDEN:
+    subtitulos, texto_sub = _subtitulos(carpeta, estilo)
+    if texto_sub:
+        fuera.append(texto_sub)
+
+    for nombre in orden:
         m = metricas[nombre]
         if m["estado"] == "sin_dato_estilo":
             print(f"{nombre} sin dato del estilo")
@@ -182,6 +247,9 @@ def medir(carpeta, medidas_ruta):
                   f"{m['estado'] if m['estado'] == 'dentro' else m['estado'].upper()}")
     print(f"musica: estilo {hay} · video {'con musica' if video_musica else 'sin musica'}"
           f" · {estado_musica.upper() if estado_musica != 'dentro' else 'dentro'}")
+    print(f"subtitulos: estilo {subtitulos['estilo']} · "
+          f"{subtitulos['video'] if subtitulos['video'] is not None else 'sin bloques'}"
+          f" · {subtitulos['estado'].upper() if subtitulos['estado'] != 'dentro' else 'dentro'}")
 
     salida = carpeta / "fidelidad" / "fidelidad.json"
     salida.parent.mkdir(parents=True, exist_ok=True)
@@ -191,6 +259,7 @@ def medir(carpeta, medidas_ruta):
                        "minimos": MINIMOS},
         "metricas": metricas,
         "musica": {"estilo": hay, "video": video_musica, "estado": estado_musica},
+        "subtitulos": subtitulos,
         "fuera": fuera}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if fuera:
@@ -202,11 +271,21 @@ def medir(carpeta, medidas_ruta):
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    estilo = None
+    if "--estilo" in args:
+        i = args.index("--estilo")
+        if i + 1 >= len(args):
+            print("uso: fidelidad.py <carpeta del video> <medidas.json> "
+                  "[--estilo <style-system.json>]", file=sys.stderr)
+            return 2
+        estilo = Path(args[i + 1])
+        args = args[:i] + args[i + 2:]
     if len(args) != 2:
-        print("uso: fidelidad.py <carpeta del video> <medidas.json>", file=sys.stderr)
+        print("uso: fidelidad.py <carpeta del video> <medidas.json> "
+              "[--estilo <style-system.json>]", file=sys.stderr)
         return 2
     try:
-        return medir(Path(args[0]), Path(args[1]))
+        return medir(Path(args[0]), Path(args[1]), estilo)
     except ErrorFidelidad as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

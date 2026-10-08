@@ -37,6 +37,13 @@ ORDEN = [
     "musica.ducking_db",
     "musica.tempo_bpm",
     "final.lufs",
+    # S-121: color de la persona medido con color.py --medir.
+    "color.luma_media",
+    "color.contraste",
+    "color.saturacion",
+    "color.temperatura",
+    "color.tinte",
+    "color.vineta",
 ]
 
 _DEF = object()
@@ -61,9 +68,12 @@ def armar_ref(raiz, id_, duracion=60.0, *, eventos_por_minuto=6.0, mediana_entre
               hay_musica=True, musica_declarada=None,
               suaves="n\tt\tclase\n1\t1\tJUMP_CUT\n",
               sfx_tsv="n\tinicio\tclase\n1\t1\tCLICK\n",
+              eventos_tsv=None, color=_DEF,
               omitir=(), romper=()):
     """Arma una carpeta de referencia completa. `_DEF` deja el valor por defecto;
-    None escribe null."""
+    None escribe null. `eventos_tsv` (o None) es la sexta columna de transición;
+    `color` es el `medidas` de `analisis/color.json` (`_DEF` = sin archivo,
+    None = `medidas: null`, un dict = esas medidas)."""
     if tramos is _DEF:
         tramos = [{"bajo_la_voz_db": 10.0}]
     if bajo_la_voz is _DEF:
@@ -101,6 +111,10 @@ def armar_ref(raiz, id_, duracion=60.0, *, eventos_por_minuto=6.0, mediana_entre
         escribir_json(carpeta / "ingesta.json", {"musica_declarada": musica_declarada})
     escribir_texto(a / "_exploracion" / "suaves_clasificados.tsv", suaves)
     escribir_texto(a / "audio" / "_exploracion" / "sfx_clasificados.tsv", sfx_tsv)
+    if eventos_tsv is not None:
+        escribir_texto(a / "_exploracion" / "eventos_clasificados.tsv", eventos_tsv)
+    if color is not _DEF:
+        escribir_json(a / "color.json", {"medidas": color})
     for rel in omitir:
         (carpeta / rel).unlink()
     for rel in romper:
@@ -188,7 +202,7 @@ class TestJuntar(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stderr)
         d = json.loads(salida.read_text(encoding="utf-8"))
         cl = d["clases"]
-        self.assertEqual(list(cl.keys()), ["sonido", "visual"])
+        self.assertEqual(list(cl.keys()), ["sonido", "visual", "transicion"])
         jc = cl["visual"]["JUMP_CUT"]
         self.assertEqual(jc["por_min"], {"r1": 1.2, "r2": 0.6, "r3": 0.0})
         self.assertEqual((jc["presente_en"], jc["min"], jc["max"], jc["mediana"]),
@@ -307,6 +321,65 @@ class TestJuntar(unittest.TestCase):
         self.assertIn("OK 3 referencias", res.stdout)
         self.assertIn("ritmo.eventos_por_min", res.stdout)
         self.assertIn("! sonido CLICK", res.stdout)
+
+    def test_12_color(self):
+        # S-121: el color de la persona sale de `analisis/color.json` de color.py --medir.
+        ca = {"luma_media": 0.42, "contraste": 0.20, "saturacion": 0.31,
+              "temperatura": 0.04, "tinte": -0.01, "vineta": 1.02}
+        cb = {"luma_media": 0.58, "contraste": 0.30, "saturacion": 0.25,
+              "temperatura": 0.06, "tinte": 0.02, "vineta": 0.98}
+        r1 = armar_ref(self.raiz, "ca", 100.0, color=ca)
+        r2 = armar_ref(self.raiz, "cb", 200.0, color=cb)
+        r3 = armar_ref(self.raiz, "sin")
+        salida = self.raiz / "col.json"
+        res = correr(salida, r1, r2, r3)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        m = json.loads(salida.read_text(encoding="utf-8"))["metricas"]
+        lm = m["color.luma_media"]
+        self.assertEqual(lm["valores"], {"ca": 0.42, "cb": 0.58, "sin": None})
+        self.assertEqual((lm["n"], lm["min"], lm["max"], lm["mediana"]),
+                         (2, 0.42, 0.58, 0.5))
+        self.assertIsNone(m["color.vineta"]["valores"]["sin"])
+        self.assertEqual(m["color.vineta"]["n"], 2)
+        # `medidas: null` (referencia analizada antes: SIN PERSONA) también vale null.
+        r4 = armar_ref(self.raiz, "nula", 120.0, color=None)
+        res = correr(self.raiz / "col2.json", r1, r4)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        m2 = json.loads((self.raiz / "col2.json").read_text(encoding="utf-8"))["metricas"]
+        self.assertEqual(m2["color.luma_media"]["valores"], {"ca": 0.42, "nula": None})
+        self.assertEqual(m2["color.luma_media"]["n"], 1)
+
+    def test_13_transiciones(self):
+        # S-121: la sexta columna de `eventos_clasificados.tsv` es la transición.
+        tsv = ("n\tt\tantes\tdespues\tque\ttransicion\n"
+               "1\t1\tA\tB\tcambio\tTRANS_DESTELLO\n"
+               "2\t2\tB\tC\tcambio\tCORTE_SECO\n"
+               "3\t3\tC\tD\tcambio\t\n")   # vacía: no cuenta
+        r1 = armar_ref(self.raiz, "t1", 100.0, eventos_tsv=tsv)
+        r2 = armar_ref(self.raiz, "t2", 200.0,
+                       eventos_tsv="1\t1\tA\tB\tcambio\n2\t2\tB\tC\tcambio\n")  # sin 6.ª
+        salida = self.raiz / "tr.json"
+        res = correr(salida, r1, r2)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(list(d["clases"].keys()), ["sonido", "visual", "transicion"])
+        tr = d["clases"]["transicion"]
+        self.assertEqual(sorted(tr), ["CORTE_SECO", "TRANS_DESTELLO"])
+        self.assertEqual(tr["TRANS_DESTELLO"]["por_min"], {"t1": 0.6, "t2": 0.0})
+        self.assertEqual((tr["TRANS_DESTELLO"]["presente_en"], tr["TRANS_DESTELLO"]["min"],
+                          tr["TRANS_DESTELLO"]["max"], tr["TRANS_DESTELLO"]["mediana"]),
+                         (1, 0.0, 0.6, 0.3))
+        self.assertEqual(tr["CORTE_SECO"]["por_min"], {"t1": 0.6, "t2": 0.0})
+        self.assertIn("transicion TRANS_DESTELLO: solo en 1 de 2 referencias",
+                      d["contradicciones"])
+        self.assertIn("transicion CORTE_SECO: solo en 1 de 2 referencias",
+                      d["contradicciones"])
+        # sin sexta columna en ninguna: grupo vacío, sin contradicciones de transición
+        r3 = armar_ref(self.raiz, "t3", 60.0, eventos_tsv="1\t1\tA\tB\tcambio\n")
+        res = correr(self.raiz / "tr2.json", r3)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d2 = json.loads((self.raiz / "tr2.json").read_text(encoding="utf-8"))
+        self.assertEqual(d2["clases"]["transicion"], {})
 
 
 if __name__ == "__main__":

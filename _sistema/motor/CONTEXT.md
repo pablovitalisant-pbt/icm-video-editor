@@ -8,6 +8,7 @@ Un video de gráficos es un programa: una página `index.html` con un canvas y u
 |---|---|
 | Resortes y ruido | `_sistema/motor/anima.mjs` (módulo ES, sin dependencias) |
 | Render | `_sistema/motor/render.mjs` (Node; usa `puppeteer-core` y el Chrome sin pantalla de `_sistema/hyperframes`) |
+| Subtítulos del estilo de edición | `_sistema/motor/subtitulos.mjs` (lee `graficos/subtitulos.json` de `_sistema/herramientas/subtitulos.py`) |
 | Tests | `_sistema/motor/tests/*.test.mjs` (`node --test _sistema/motor/tests/*.test.mjs`) |
 
 ## Cómo se escribe `index.html` (en `videos/<id>/graficos/`)
@@ -39,6 +40,20 @@ window.seek = async (t) => {
 - Letras: `@font-face` con las de la marca o del estilo; se esperan con `document.fonts.load` antes de dibujar texto. Para que un texto no se salga de su panel, se mide con `g.measureText` y se achica o se parte en renglones.
 - Imágenes que no se dibujan (el logo): se cargan con `new Image()` + `await img.decode()` una sola vez, fuera de `seek`, desde una ruta relativa.
 
+## Subtítulos
+
+Si el video tiene `graficos/subtitulos.json` (B10b paso 1), la página los dibuja siempre igual con el módulo común, después de todo lo demás:
+
+```js
+import { cargarSubtitulos, dibujarSubtitulo } from '../../../_sistema/motor/subtitulos.mjs';
+const subs = await cargarSubtitulos('subtitulos.json');   // fuera de seek, una vez
+// al final de seek:
+dibujarSubtitulo(g, t, subs, { y: <la altura de esta toma> });
+```
+
+- La letra es `subs.estilo.fuente` con `subs.estilo.peso`: se declara con `@font-face` con ese mismo nombre de familia (el archivo, de `marcas/<dueño>/fuentes/`) y se espera con `document.fonts.load` como las demás.
+- Tamaño, color, palabra activa, caja o contorno, animación y ancho máximo vienen del estilo dentro de `subtitulos.json`: no se cambian en la página. Lo único que decide la página es la altura (`y`) de cada momento; sin `y`, `centro_y_completa` del estilo.
+- `dibujarSubtitulo` devuelve la caja que ocupó (`{x, y, ancho, alto}`) o `null`: sirve para que ningún gráfico se dibuje encima.
 ## Comandos (desde la raíz del ICM)
 
 - Cuadros sueltos y hoja, sin render completo: `node _sistema\motor\render.mjs videos\<id>\graficos --fondo videos\<id>\render\persona.mp4 --cuadros <t1,t2,...> --hoja videos\<id>\graficos\hoja-<n>.png [--columnas 6]`. Deja cada cuadro en `graficos\cuadros\` y la hoja con el segundo debajo de cada uno.
@@ -51,3 +66,4 @@ window.seek = async (t) => {
 - 2026-10-08, PC de Pablo (sin GPU): leer un cuadro del canvas, 12 a 14 ms; con la persona dibujada y vidrio, 77 a 155 ms por cuadro según lo que se dibuje: un reel de 55 s, entre 1 y 4,5 min de render. Sacar los cuadros de la persona: unos 2 s por cada 23 s de video.
 - 2026-10-08, cuatro pruebas sobre los primeros 23,4 s de un testimonio: un agente hizo el tratamiento gráfico entero (plan, código, hojas, crítica, render) en 6 a 11 min.
 - 2026-10-08: sin `await document.fonts.load(...)` en `seek`, el primer cuadro salía con otra letra.
+- 2026-10-08, subtítulos (A-041) sobre la persona de `pbravo-ortodoncia-reel` con el estilo `servicios-digitales-pbt-jack-roberts`: 61 bloques de 2,6 palabras de promedio; se dibujan con la letra y la caja del estilo. Con `y` = 1190 (`centro_y_completa`) el subtítulo cae sobre la boca en esa toma: la altura se elige mirando `hoja-persona.jpg`.

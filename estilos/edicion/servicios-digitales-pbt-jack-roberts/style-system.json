@@ -107,11 +107,31 @@
     "nota": "perfil reel: ojos de la persona a pantalla completa"
    },
    "subtitulos": {
+    "activo": true,
     "palabras_max": 3,
+    "caracteres_max": 22,
+    "pausa_corte_s": 0.35,
+    "mayusculas": false,
+    "quitar_puntuacion": false,
+    "sostener_s": 0.3,
+    "fuente": "Hanken Grotesk",
+    "peso": 800,
     "letra_px": 62,
+    "color": "#FFFFFF",
+    "color_activa": null,
+    "caja": {
+     "color": "#1E1E1E",
+     "opacidad": 0.55,
+     "relleno_x": 22,
+     "relleno_y": 10,
+     "radio": 14
+    },
+    "contorno": null,
+    "animacion": "corte",
+    "ancho_max": 900,
     "centro_y_partida": 960,
     "centro_y_completa": 1190,
-    "nota": "EDITING_STYLE §5 y §16. letra_px: ajustar en el primer render."
+    "nota": "EDITING_STYLE §5 y §16 (A-041: claves de subtitulos.py y _sistema/motor/subtitulos.mjs). letra_px: ajustar en el primer render."
    },
    "tarjeta": {
     "centro_y": 380,
@@ -257,5 +277,24 @@
    "nota": "EDITING_STYLE §9 (U01, 2026-10-04): la pauta de efectos de Pablo, todos bajo la voz. Valores iniciales: ajustar al oir el primer render. pop, ding, teclado, obturador, magia, riser, error y dinero son sonidos de archivo de la biblioteca (sonidos/efectos/ en la raiz del ICM); ping, tics y cierre no estan en la pauta y no se usan.",
    "sincronia_s": 0.0
   }
+ },
+ "montaje": {
+  "pausa_max_s": 0.2,
+  "pausa_deja_s": 0.15,
+  "pps_objetivo": 3.52,
+  "velocidad_max": 1.15,
+  "nota": "A-041: de medidas.json (mediana de habla.pausa_p90_s y habla.palabras_por_s)"
+ },
+ "color": {
+  "objetivo": {
+   "luma_media": 0.393,
+   "contraste": 0.89,
+   "saturacion": 0.433,
+   "temperatura": 0.016,
+   "tinte": -0.006,
+   "vineta": 1.213
+  },
+  "fuerza": 0.8,
+  "nota": "A-041: mediana de color.* de medidas.json"
  }
 }

@@ -246,6 +246,11 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Medido el 2026-10-08: las medidas que dejan las herramientas tienen la misma forma en todas las referencias; los JSON escritos a mano en A04-A06 no (por eso `juntar.py` lee solo las primeras). Ver el inventario de lo que se mide y se ejecuta: falta ejecutar subtítulos palabra por palabra, color del video, más de un zoom, otras transiciones, movimiento de cámara y cambios de velocidad.
 - Estado: hecho el 2026-10-08 (S-110 a S-113; inicio de `CONTEXT.md`, `CLAUDE.md`, A01, A07, A08, U01, G01, G02, U02, B01, B10c). Falta crear un estilo con varias referencias de punta a punta con un agente nuevo.
 
+**A-041** (2026-10-08, Pablo) — Lo que el ICM medía pero no ejecutaba se ejecuta: subtítulos palabra por palabra, color del video, varios zooms, movimientos de cámara, más transiciones, velocidad del habla y pausas según el estilo.
+- (Pablo) "subtítulos palabra por palabra, color del video, más de un zoom, otras transiciones, movimiento de cámara, cambios de velocidad y pausas según el estilo."
+- Se adopta: cada cosa cierra el ciclo medir → estilo → ejecutar → fidelidad. Subtítulos: el estilo de edición dice cómo son (`formatos.<formato>.subtitulos`), `subtitulos.py` arma los bloques y el motor los dibuja con `_sistema/motor/subtitulos.mjs` donde la composición de cada momento los deja. Color: `color.py` mide la imagen de la persona (A02), el estilo guarda el objetivo (`color`) y B08 lleva el corte a ese color. Velocidad y pausas: el estilo guarda `montaje` (de las medidas de las referencias) y B06 corta y acelera con `cortes.py` (el montaje de B08 aplica el mismo factor, con el tono intacto). Zooms, cámara y transiciones: B06 los pide en `visual-moments.json` y `Montaje` los dibuja (`Movimiento.tsx`, `Transicion.tsx`); A04 clasifica las transiciones de cada referencia.
+- Medido el 2026-10-08 sobre ortodoncia con el estilo de Jack Roberts: el habla se acelera ×1,15 (2,85 → 3,28 palabras/s; el tope es 1,15); el color llega al objetivo en luma, contraste, saturación y temperatura en 9 s; los subtítulos se dibujan con la letra y la caja del estilo.
+- Estado: hecho el 2026-10-08 (S-114 a S-123). Falta medir los subtítulos de una referencia con lectura de texto (hoy A07 los describe mirando) y una corrida de punta a punta.
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -278,3 +283,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-07 — A-037 el material apaisado se pasa a vertical toma por toma: a quien habla, o apiladas si no se sabe.
 - 2026-10-08 — A-039 motor de gráficos nuevo: un programa que dibuja cada cuadro, gráficos por su función, libertad de composición.
 - 2026-10-08 — A-040 creadores de estilos aparte de la edición, con varias referencias, ampliables y con control de fidelidad.
+- 2026-10-08 — A-041 subtítulos, color, zooms, cámara, transiciones, velocidad y pausas según el estilo.

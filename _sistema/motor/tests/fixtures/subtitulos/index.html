@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<body style="margin:0">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { cargarSubtitulos, dibujarSubtitulo } from "../../../subtitulos.mjs";
+const g = document.getElementById("c").getContext("2d");
+// se pide una sola vez, fuera de seek; window.seek queda definido sin esperar
+const listo = cargarSubtitulos("./subtitulos.json");
+window.seek = async (t) => {
+  g.clearRect(0, 0, 1080, 1920);
+  const caja = dibujarSubtitulo(g, t, await listo, { y: 1190 });
+  // control: la caja que devuelve el modulo se dibuja en verde para que el test la mida
+  if (caja) {
+    g.save();
+    g.strokeStyle = "#00FF00";
+    g.lineWidth = 2;
+    g.strokeRect(caja.x, caja.y, caja.ancho, caja.alto);
+    g.restore();
+  }
+};
+</script>

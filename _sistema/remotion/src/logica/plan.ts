@@ -40,6 +40,40 @@ export type Panel = {
 
 export type Zoom = {inicio_s: number; hasta_s: number; origen_y: number};
 
+/** S-119: un zoom repetido (A-041); `escala` ya resuelta por el plan, no es un token. */
+export type ZoomN = {
+  inicio_s: number;
+  hasta_s: number;
+  origen_y: number;
+  escala: number;
+  tipo: 'suave' | 'golpe';
+};
+
+/** S-119: un movimiento de camara sobre la persona. */
+export type Camara = {
+  tipo: 'empuje' | 'paneo' | 'temblor';
+  desde_s: number;
+  hasta_s: number;
+  intensidad: number;
+  direccion: 'izquierda' | 'derecha';
+  origen_y: number;
+};
+
+/** S-120: una transición entre bloques; su centro es el corte que tapa (A-041). */
+export type Transicion = {
+  tipo: 'destello' | 'fundido_negro' | 'desenfoque' | 'zoom' | 'barrido';
+  centro_s: number;
+  dur_s: number;
+  direccion: 'izquierda' | 'derecha';
+};
+
+export const TIPOS_ZOOM = new Set(['suave', 'golpe']);
+export const TIPOS_CAMARA = new Set(['empuje', 'paneo', 'temblor']);
+export const DIRECCIONES = new Set(['izquierda', 'derecha']);
+export const TIPOS_TRANSICION = new Set(['destello', 'fundido_negro', 'desenfoque', 'zoom', 'barrido']);
+/** La luz ocupa `centro_s ± esto` para el piso de pisados (S-120). */
+const LUZ_VENTANA_S = 0.3;
+
 export type Plan = {
   estilo: Estilo;
   formato: 'reel';
@@ -49,6 +83,11 @@ export type Plan = {
   encuadre: {origen_y: number; cortes: Corte[]};
   /** Zoom de enfasis que vuelve seco en `hasta_s` (es un corte, no un desfase). */
   zoom: Zoom | null;
+  /** S-119: zooms repetidos y movimientos de camara; sin ellos el plan viejo vale igual. */
+  zooms?: ZoomN[];
+  camara?: Camara[];
+  /** S-120: transiciones entre bloques; sin la clave, ninguna. */
+  transiciones?: Transicion[];
   paneles: Panel[];
   capas: Capa[];
   luz: {centro_s: number} | null;
@@ -125,6 +164,86 @@ export const validarCapa = (capa: Capa, i: number, duracion: number, donde = 'ca
   }
 };
 
+/** Un numero dentro de [bajo, alto], o error nombrando la regla (S-119). */
+const enRango = (v: unknown, bajo: number, alto: number, quien: string, que: string): void => {
+  if (typeof v !== 'number' || Number.isNaN(v) || v < bajo || v > alto) {
+    throw new Error(`plan: ${quien}: ${que} ${v} fuera de [${bajo}, ${alto}]`);
+  }
+};
+
+/** Dos ventanas que se solapan no tienen sentido: la de arriba gana y esto avisa (S-119). */
+const pisados = (ventanas: [string, number, number][], quien: string): void => {
+  const orden = [...ventanas].sort((a, b) => a[1] - b[1]);
+  for (let i = 1; i < orden.length; i++) {
+    const [antes, ahora] = [orden[i - 1], orden[i]];
+    if (ahora[1] < antes[2]) {
+      throw new Error(`plan: los ${quien} se pisan (${antes[1]}-${antes[2]} y ${ahora[1]}-${ahora[2]})`);
+    }
+  }
+};
+
+/** Valida los zooms de `plan.zooms` y los movimientos de `plan.camara` (S-119). */
+export const validarMovimientos = (plan: Plan): void => {
+  (plan.zooms ?? []).forEach((z, i) => {
+    const quien = `zoom ${i}`;
+    if (!TIPOS_ZOOM.has(z.tipo)) {
+      throw new Error(`plan: ${quien}: tipo desconocido (${z.tipo})`);
+    }
+    enRango(z.escala, 1, 1.6, quien, 'escala');
+    enRango(z.origen_y, 0, 1, quien, 'origen_y');
+    if (!(z.hasta_s > z.inicio_s)) {
+      throw new Error(`plan: ${quien}: hasta_s (${z.hasta_s}) no es mayor que inicio_s (${z.inicio_s})`);
+    }
+  });
+  (plan.camara ?? []).forEach((c, i) => {
+    const quien = `camara ${i}`;
+    if (!TIPOS_CAMARA.has(c.tipo)) {
+      throw new Error(`plan: ${quien}: tipo desconocido (${c.tipo})`);
+    }
+    if (!DIRECCIONES.has(c.direccion)) {
+      throw new Error(`plan: ${quien}: direccion desconocida (${c.direccion})`);
+    }
+    enRango(c.intensidad, 0, 1, quien, 'intensidad');
+    enRango(c.origen_y, 0, 1, quien, 'origen_y');
+    if (!(c.hasta_s > c.desde_s)) {
+      throw new Error(`plan: ${quien}: hasta_s (${c.hasta_s}) no es mayor que desde_s (${c.desde_s})`);
+    }
+  });
+  // El `zoom` de siempre cuenta para el piso: dos zooms vigentes a la vez no tienen sentido.
+  const ventanas: [string, number, number][] = (plan.zooms ?? []).map(
+    (z, i) => [`zoom ${i}`, z.inicio_s, z.hasta_s],
+  );
+  if (plan.zoom) ventanas.push(['zoom', plan.zoom.inicio_s, plan.zoom.hasta_s]);
+  pisados(ventanas, 'zooms');
+  pisados((plan.camara ?? []).map((c, i) => [`camara ${i}`, c.desde_s, c.hasta_s]), 'camaras');
+};
+
+/** Valida las transiciones de `plan.transiciones` (S-120), contando la luz. */
+export const validarTransiciones = (plan: Plan): void => {
+  const duracion = plan.video.duracion_s;
+  (plan.transiciones ?? []).forEach((tr, i) => {
+    const quien = `transicion ${i}`;
+    if (!TIPOS_TRANSICION.has(tr.tipo)) {
+      throw new Error(`plan: ${quien}: tipo desconocido (${tr.tipo})`);
+    }
+    if (!DIRECCIONES.has(tr.direccion)) {
+      throw new Error(`plan: ${quien}: direccion desconocida (${tr.direccion})`);
+    }
+    enRango(tr.dur_s, 0.1, 1, quien, 'dur_s');
+    const d = tr.dur_s / 2;
+    if (tr.centro_s - d < 0 || tr.centro_s + d > duracion) {
+      throw new Error(`plan: ${quien}: ventana [${tr.centro_s - d}, ${tr.centro_s + d}] fuera de [0, ${duracion}]`);
+    }
+  });
+  const ventanas: [string, number, number][] = (plan.transiciones ?? []).map((tr, i) => [
+    `transicion ${i}`,
+    tr.centro_s - tr.dur_s / 2,
+    tr.centro_s + tr.dur_s / 2,
+  ]);
+  if (plan.luz) ventanas.push(['luz', plan.luz.centro_s - LUZ_VENTANA_S, plan.luz.centro_s + LUZ_VENTANA_S]);
+  pisados(ventanas, 'transiciones');
+};
+
 /** Valida el plan entero antes de dibujar. La llama el Montaje; si falla, el render no sale. */
 export const validar = (plan: Plan): void => {
   const duracion = plan.video.duracion_s;
@@ -145,4 +264,6 @@ export const validar = (plan: Plan): void => {
   if (cuantos(plan.luz) > 1) {
     throw new Error(`plan: mas de una luz (${cuantos(plan.luz)})`);
   }
+  validarMovimientos(plan);
+  validarTransiciones(plan);
 };

@@ -394,5 +394,39 @@ class TestLimpiarVideo(Base):
         self.assertEqual(foto(video), antes)
 
 
+class TestFidelidad(Base):
+    def test_hojas_y_cuadros_se_borran(self):
+        """S-123: los medios de fidelidad/eventos/ se van con B10c; los .json quedan."""
+        entregado(self.video)
+        medios = [("fidelidad/eventos/cuadros/0001.jpg", 5),
+                  ("fidelidad/eventos/hojas/eventos_01.png", 5)]
+        for rel, tam in medios:
+            escribir(self.video, rel, tam)
+        for rel in ("fidelidad/fidelidad.json", "fidelidad/eventos/eventos.json"):
+            escribir_texto(self.video, rel, "{}")
+        r = self.correr()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.lineas(r),
+                         [linea_listado(rel, "B10c", tam) for rel, tam in medios] +
+                         ["SE PUEDE LIMPIAR: 2 archivos, 0.0 MB (con --aplicar)"])
+        self.assertEqual(self.correr("--aplicar").returncode, 0)
+        for rel, _tam in medios:
+            self.assertFalse((self.video / rel).exists(), rel)
+        for rel in ("fidelidad/fidelidad.json", "fidelidad/eventos/eventos.json"):
+            self.assertTrue((self.video / rel).exists(), rel)
+        self.assertEqual([(b["ruta"], b["regenera"])
+                          for b in self.limpieza()["limpiezas"][0]["borrados"]],
+                         [(rel, "B10c") for rel, _tam in medios])
+
+    def test_corte_sin_color_es_b08(self):
+        """S-123: montaje/corte-sin-color.mp4 entra por la regla de montaje, etapa B08."""
+        entregado(self.video)
+        escribir(self.video, "montaje/corte-sin-color.mp4", 5)
+        r = self.correr()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.lineas(r)[0],
+                         linea_listado("montaje/corte-sin-color.mp4", "B08", 5))
+
+
 if __name__ == "__main__":
     unittest.main()

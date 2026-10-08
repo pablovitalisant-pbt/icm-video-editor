@@ -26,6 +26,7 @@ REGLAS = [
     ("montaje", True, MEDIOS, {"corte-voz": "B09", "mezcla": "B09"}, "B08", frozenset()),
     ("graficos/critica", True, MEDIOS, {}, "B10c", frozenset()),
     ("graficos/autoeval", True, MEDIOS, {}, "B10c", frozenset()),
+    ("fidelidad", True, MEDIOS, {}, "B10c", frozenset()),
     ("graficos/.fondo", True, None, {}, "B10b", frozenset()),
     ("graficos", False, {".webm", ".mp4", ".mov", ".png", ".jpg"}, {}, "B10b",
      frozenset({"capa.webm.json"})),

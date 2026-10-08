@@ -25,6 +25,44 @@ CON_SALIDA_S = {"Contador", "FraseClave", "RotuloEnlace", "TarjetaTitulo"}
 CON_HIJOS = {"Lienzo", "Pop", "Escalonado"}     # llevan capas anidadas en `props.hijos`
 REGISTRO = CON_INICIO_S | CON_SALIDA_S | CON_HIJOS | {"Lista", "Flujo", "DosColumnas"}
 
+# S-119: los movimientos de la persona (A-041).
+TIPOS_ZOOM = {"suave", "golpe"}
+TIPOS_CAMARA = {"empuje", "paneo", "temblor"}
+DIRECCIONES = {"izquierda", "derecha"}
+ORIGEN_Y_POR_DEFECTO = 0.35     # la altura de los ojos en reel
+
+# S-120: las transiciones entre bloques (A-041).
+TIPOS_TRANSICION = {"destello", "fundido_negro", "desenfoque", "zoom", "barrido"}
+DUR_TRANSICION = {"destello": 0.2, "fundido_negro": 0.4, "desenfoque": 0.3,
+                  "zoom": 0.3, "barrido": 0.25}
+LUZ_VENTANA_S = 0.3             # la luz ocupa centro ± esto (S-120)
+
+
+def _rango(valor, bajo, alto, defecto, contexto, que, res):
+    """Un numero dentro de [bajo, alto]; si no, error (y el valor por defecto)."""
+    if not isinstance(valor, (int, float)) or isinstance(valor, bool):
+        res.errores.append(f"{contexto}: {que} no es un numero: {valor!r}")
+        return defecto
+    if not bajo <= valor <= alto:
+        res.errores.append(f"{contexto}: {que} {valor:g} fuera de [{bajo:g}, {alto:g}]")
+    return float(valor)
+
+
+def _pisados(ventanas, res, quien):
+    """`ventanas` son (etiqueta, inicio_s, hasta_s): dos que se solapan son un error."""
+    orden = sorted(ventanas, key=lambda v: v[1])
+    for anterior, actual in zip(orden, orden[1:]):
+        if actual[1] < anterior[2]:
+            res.errores.append(f"{quien} {actual[0]}: se pisa con el {anterior[0]} "
+                               f"({anterior[1]:g}-{anterior[2]:g} y {actual[1]:g}-{actual[2]:g})")
+
+
+def _fin(ventana, clave, contexto, res):
+    """La ventana tiene que durar algo: `hasta_s` despues de su inicio."""
+    if ventana["hasta_s"] <= ventana[clave]:
+        res.errores.append(f"{contexto}: 'hasta_s' ({ventana['hasta_s']:g}) no es mayor "
+                           f"que '{clave}' ({ventana[clave]:g})")
+
 
 class ErrorPlan(Exception):
     pass
@@ -218,6 +256,80 @@ def armar(datos, cortes, estilo):
     luz = {"centro_s": res.tiempo(datos["luz"]["en"], "luz", 0.0, "en")} \
         if datos.get("luz") else None
 
+    # 3b) S-119: los zooms repetidos y los movimientos de camara (anclas como la del zoom).
+    escala_enfasis = estilo["animacion"]["zoom_enfasis"]["escala_final"]
+    zooms = []
+    for i, z in enumerate(datos.get("zooms") or []):
+        ctx = f"zoom {i}"
+        tipo = z.get("tipo", "suave")
+        if tipo not in TIPOS_ZOOM:
+            res.errores.append(f"{ctx}: tipo desconocido: {tipo!r}")
+        zz = {"inicio_s": res.tiempo(z["en"], ctx, 0.0, "en"),
+              "hasta_s": res.tiempo(z["hasta"], ctx, 0.0, "hasta"),
+              "origen_y": _rango(z.get("origen_y", ORIGEN_Y_POR_DEFECTO), 0, 1,
+                                 ORIGEN_Y_POR_DEFECTO, ctx, "origen_y", res),
+              "escala": _rango(z.get("escala", escala_enfasis), 1.0, 1.6,
+                               escala_enfasis, ctx, "escala", res),
+              "tipo": tipo}
+        _fin(zz, "inicio_s", ctx, res)
+        zooms.append(zz)
+    camara = []
+    for i, c in enumerate(datos.get("camara") or []):
+        ctx = f"camara {i}"
+        tipo = c.get("tipo")
+        if tipo not in TIPOS_CAMARA:
+            res.errores.append(f"{ctx}: tipo desconocido: {tipo!r}")
+        direccion = c.get("direccion", "derecha")
+        if direccion not in DIRECCIONES:
+            res.errores.append(f"{ctx}: direccion desconocida: {direccion!r}")
+        cc = {"tipo": tipo,
+              "desde_s": res.tiempo(c["desde"], ctx, 0.0, "desde"),
+              "hasta_s": res.tiempo(c["hasta"], ctx, 0.0, "hasta"),
+              "intensidad": _rango(c.get("intensidad", 0.5), 0, 1, 0.5, ctx, "intensidad", res),
+              "direccion": direccion,
+              "origen_y": _rango(c.get("origen_y", ORIGEN_Y_POR_DEFECTO), 0, 1,
+                                 ORIGEN_Y_POR_DEFECTO, ctx, "origen_y", res)}
+        _fin(cc, "desde_s", ctx, res)
+        camara.append(cc)
+    # El `zoom` de siempre cuenta para el piso: dos vigentes a la vez no tienen sentido.
+    _pisados([("zoom", zoom["inicio_s"], zoom["hasta_s"])] if zoom else [], res, "zoom")
+    _pisados([(f"zoom {i}", z["inicio_s"], z["hasta_s"]) for i, z in enumerate(zooms)], res, "zoom")
+    _pisados([(f"camara {i}", c["desde_s"], c["hasta_s"]) for i, c in enumerate(camara)],
+             res, "camara")
+    zooms.sort(key=lambda z: z["inicio_s"])
+    camara.sort(key=lambda c: c["desde_s"])
+
+    # 3c) S-120: las transiciones entre bloques; su centro es el corte.
+    transiciones = []
+    for i, tr in enumerate(datos.get("transiciones") or []):
+        ctx = f"transicion {i}"
+        tipo = tr.get("tipo")
+        if tipo not in TIPOS_TRANSICION:
+            res.errores.append(f"{ctx}: tipo desconocido: {tipo!r}")
+        direccion = tr.get("direccion", "izquierda")
+        if direccion not in DIRECCIONES:
+            res.errores.append(f"{ctx}: direccion desconocida: {direccion!r}")
+        transiciones.append({"tipo": tipo,
+                             "centro_s": res.tiempo(tr["en"], ctx, 0.0, "en"),
+                             "dur_s": _rango(tr.get("dur_s", DUR_TRANSICION.get(tipo, 0.3)),
+                                             0.1, 1.0, DUR_TRANSICION.get(tipo, 0.3),
+                                             ctx, "dur_s", res),
+                             "direccion": direccion})
+    transiciones.sort(key=lambda tr: tr["centro_s"])
+    ventanas_tr = [(f"transicion {i}", tr["centro_s"] - tr["dur_s"] / 2,
+                    tr["centro_s"] + tr["dur_s"] / 2)
+                   for i, tr in enumerate(transiciones)]
+    if luz:
+        ventanas_tr.append(("luz", luz["centro_s"] - LUZ_VENTANA_S,
+                            luz["centro_s"] + LUZ_VENTANA_S))
+    _pisados(ventanas_tr, res, "transicion")
+    for i, tr in enumerate(transiciones):
+        if tr["centro_s"] - tr["dur_s"] / 2 < 0 or tr["centro_s"] + tr["dur_s"] / 2 > duracion:
+            res.errores.append(f"transicion {i}: la ventana "
+                               f"[{tr['centro_s'] - tr['dur_s'] / 2:g}, "
+                               f"{tr['centro_s'] + tr['dur_s'] / 2:g}] se sale "
+                               f"de [0, {duracion:g}] s")
+
     # 4) validación: todos los errores juntos, y sin escribir nada.
     for i, m in enumerate(momentos[1:], start=1):
         if m["_desde"] < momentos[i - 1]["_hasta"]:
@@ -237,7 +349,8 @@ def armar(datos, cortes, estilo):
     plan = {"estilo": estilo, "formato": datos["formato"],
             "video": {"archivo": datos["video_archivo"], "duracion_s": duracion},
             "audio": {"archivo": datos["audio_archivo"]} if datos.get("audio_archivo") else None,
-            "encuadre": encuadre, "zoom": zoom, "paneles": paneles, "capas": capas,
+            "encuadre": encuadre, "zoom": zoom, "zooms": zooms, "camara": camara,
+            "transiciones": transiciones, "paneles": paneles, "capas": capas,
             "luz": luz,
             # ponytail: el fundido es el cierre del reel (v2 §15); `true` = al final.
             "fundido": {"fin_s": duracion} if datos.get("fundido") else None,

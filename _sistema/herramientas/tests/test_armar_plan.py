@@ -312,6 +312,139 @@ class ArmarPlan(unittest.TestCase):
                 self.assertFalse(salida.exists())
 
 
+    def test_13_zooms_y_camara_a_segundos_ordenados_y_con_sus_por_defecto(self):
+        """S-119: `zooms` y `camara` se resuelven como el `zoom` viejo y salen ordenados por
+        tiempo; lo que no viene se completa con el estilo (`escala`) o el valor por defecto."""
+        escala = json.loads(ESTILO.read_text(encoding="utf-8"))["animacion"]["zoom_enfasis"]["escala_final"]
+        zooms = [  # el de mas adelante primero: la salida va ordenada
+            {"en": {"palabra": "cambia", "desde_s": 5.0},
+             "hasta": {"palabra": "equipo", "desde_s": 7.5}, "origen_y": 0.3},
+            {"en": {"palabra": "inteligencia", "desde_s": 0.3},
+             "hasta": {"palabra": "NO", "desde_s": 1.0}, "origen_y": 0.4,
+             "escala": 1.4, "tipo": "golpe"},
+        ]
+        camara = [{"tipo": "empuje", "desde": {"palabra": "pues"},
+                   "hasta": {"palabra": "artificial", "desde_s": 0.9}}]
+        vm = base(zooms=zooms, camara=camara, momentos=[
+            {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+             "texto_hablado": "-", "motivo": "-"}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["zooms"], [
+            {"inicio_s": 0.5, "hasta_s": 1.5, "origen_y": 0.4, "escala": 1.4, "tipo": "golpe"},
+            {"inicio_s": 5.3, "hasta_s": 7.9, "origen_y": 0.3, "escala": escala, "tipo": "suave"},
+        ])
+        self.assertEqual(plan["camara"], [
+            {"tipo": "empuje", "desde_s": 0.0, "hasta_s": 1.0,
+             "intensidad": 0.5, "direccion": "derecha", "origen_y": 0.35}])
+
+    def test_14_zooms_pisados_y_valores_malos_son_error_sin_escribir(self):
+        """S-119: los errores de `zooms` y `camara` salen con los demas y no se escribe nada."""
+        momento = {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                   "texto_hablado": "-", "motivo": "-"}
+        pisados = [{"en": {"palabra": "inteligencia", "desde_s": 0.3},
+                    "hasta": {"palabra": "necesidad", "desde_s": 2.4}, "origen_y": 0.35},
+                   {"en": {"palabra": "NO"},
+                    "hasta": {"palabra": "necesidad", "desde_s": 2.4}, "origen_y": 0.35}]
+        casos = [
+            ("pisados", base(zooms=pisados, momentos=[momento]), ("1.5", "2.4")),
+            ("escala", base(zooms=[{"en": 0.5, "hasta": 1.5, "origen_y": 0.35, "escala": 2}],
+                            momentos=[momento]), ("escala",)),
+            ("tipo", base(camara=[{"tipo": "zoom-in", "desde": 0, "hasta": 2}],
+                          momentos=[momento]), ("camara",)),
+        ]
+        for nombre, vm, esperados in casos:
+            with self.subTest(caso=nombre):
+                salida = self.tmp / ("salida-" + nombre)
+                r, _ = self.correr(vm, salida=salida)
+                self.assertEqual(r.returncode, 1, r.stdout)
+                for texto in esperados:
+                    self.assertIn(texto, r.stderr)
+                self.assertFalse((salida / "plan.json").exists())
+                self.assertFalse((salida / "efectos.json").exists())
+
+    def test_15_un_plan_de_hoy_solo_suma_las_dos_listas_vacias(self):
+        """S-119: un `visual-moments.json` con el `zoom` de siempre da el plan de hoy mas
+        `zooms: []` y `camara: []` (los planes viejos se dibujan igual)."""
+        zoom = {"en": {"palabra": "inteligencia", "desde_s": 0.3},
+                "hasta": {"palabra": "NO", "desde_s": 1.0}, "origen_y": 0.35}
+        momento = {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                   "texto_hablado": "-", "motivo": "-"}
+        r, salida = self.correr(base(zoom=zoom, momentos=[momento]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["zoom"], {"inicio_s": 0.5, "hasta_s": 1.5, "origen_y": 0.35})
+        self.assertEqual(plan["zooms"], [])
+        self.assertEqual(plan["camara"], [])
+        r2, salida2 = self.correr(base(zoom=zoom, zooms=[], camara=[], momentos=[momento]),
+                                  salida=self.tmp / "salida-explicita")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        for nombre in ("plan.json", "efectos.json", "EDIT_PLAN.md"):
+            self.assertEqual((salida / nombre).read_bytes(), (salida2 / nombre).read_bytes(), nombre)
+
+
+    def test_16_transiciones_resueltas_ordenadas_y_con_sus_por_defecto(self):
+        """S-120: `transiciones` se resuelve como los demas anclas; salen ordenadas por su
+        centro y lo que no viene se completa con el `dur_s` por defecto de cada tipo."""
+        trans = [  # la de mas adelante primero: la salida va ordenada
+            {"tipo": "destello", "en": {"palabra": "cambia", "desde_s": 5.0}},
+            {"tipo": "barrido", "en": {"palabra": "artificial", "desde_s": 0.9},
+             "dur_s": 0.4, "direccion": "derecha"},
+            {"tipo": "zoom", "en": {"palabra": "necesidad"}},
+        ]
+        vm = base(transiciones=trans, momentos=[
+            {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+             "texto_hablado": "-", "motivo": "-"}])
+        r, salida = self.correr(vm)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["transiciones"], [
+            {"tipo": "barrido", "centro_s": 1.0, "dur_s": 0.4, "direccion": "derecha"},
+            {"tipo": "zoom", "centro_s": 2.4, "dur_s": 0.3, "direccion": "izquierda"},
+            {"tipo": "destello", "centro_s": 5.3, "dur_s": 0.2, "direccion": "izquierda"},
+        ])
+
+    def test_17_transiciones_que_se_pisan_o_mal_son_error_sin_escribir(self):
+        """S-120: dos que se pisan, una que pisa la `luz`, `dur_s` fuera de [0,1; 1,0] y un
+        `tipo` desconocido salen juntos y no se escribe nada."""
+        momento = {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                   "texto_hablado": "-", "motivo": "-"}
+        trans = [
+            {"tipo": "destello", "en": 2.4},                    # [2,3; 2,5]
+            {"tipo": "fundido_negro", "en": 2.5, "dur_s": 0.4},  # [2,3; 2,7] se pisa
+            {"tipo": "zoom", "en": 5.3},                         # [5,15; 5,45] pisa la luz
+            {"tipo": "desenfoque", "en": 7.0, "dur_s": 2},       # fuera de [0,1; 1,0]
+            {"tipo": "giro", "en": 8.0},                         # tipo desconocido
+        ]
+        vm = base(transiciones=trans, luz={"en": {"palabra": "cambia", "desde_s": 5.0}},
+                  momentos=[momento])
+        salida = self.tmp / "salida-trans-malas"
+        r, _ = self.correr(vm, salida=salida)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        for texto in ("transici", "pisa", "luz", "dur_s", "giro"):
+            self.assertIn(texto, r.stderr)
+        self.assertFalse((salida / "plan.json").exists())
+        self.assertFalse((salida / "efectos.json").exists())
+        self.assertFalse((salida / "EDIT_PLAN.md").exists())
+
+    def test_18_sin_transiciones_el_plan_de_hoy_solo_suma_la_lista_vacia(self):
+        """S-120: un `visual-moments.json` sin `transiciones` da el plan de hoy mas
+        `transiciones: []` (y lo mismo que con la clave explicita vacia)."""
+        momento = {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                   "texto_hablado": "-", "motivo": "-"}
+        r, salida = self.correr(base(momentos=[momento]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["transiciones"], [])
+        r2, salida2 = self.correr(base(transiciones=[], momentos=[momento]),
+                                  salida=self.tmp / "salida-explicita-n")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        for nombre in ("plan.json", "efectos.json", "EDIT_PLAN.md"):
+            self.assertEqual((salida / nombre).read_bytes(), (salida2 / nombre).read_bytes(),
+                             nombre)
+
+
 def plan_efectos(salida):
     return json.loads((salida / "efectos.json").read_text(encoding="utf-8"))["efectos"]
 
