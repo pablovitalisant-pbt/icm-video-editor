@@ -77,7 +77,7 @@ def armar_bloques(palabras, sub, aislar):
     return bloques
 
 
-def tiempos(bloques, sub, D):
+def tiempos(bloques, sub, D, resaltar=frozenset()):
     pausa = sub.get("pausa_corte_s", 0.35)
     sostener = sub.get("sostener_s", 0.3)
     salida = []
@@ -97,10 +97,29 @@ def tiempos(bloques, sub, D):
             "desde_s": round(desde, 3),
             "hasta_s": round(hasta, 3),
             "texto": " ".join(x["texto"] for x in grupo),
-            "palabras": [{"i": x["i"], "texto": x["texto"],
-                          "desde_s": round(x["ini"], 3),
-                          "hasta_s": round(x["fin"], 3)} for x in grupo],
+            "palabras": [{**{"i": x["i"], "texto": x["texto"], "desde_s": round(x["ini"], 3),
+                             "hasta_s": round(x["fin"], 3)},
+                          **({"fuerte": True} if x["i"] in resaltar else {})}
+                         for x in grupo],
         })
+    return salida
+
+
+def indices(txt, nombre, palabras, con_tiempos=False):
+    """Los índices de una lista `i,i,...`; error si no existen o (opcional) no traen tiempos."""
+    salida = set()
+    for trozo in txt.split(","):
+        trozo = trozo.strip()
+        try:
+            idx = int(trozo)
+        except ValueError:
+            raise ValueError(f"{nombre}: {trozo!r} no es un índice")
+        if idx < 0 or idx >= len(palabras):
+            raise ValueError(f"{nombre}: {idx} no es un índice válido")
+        if con_tiempos and ("montaje_inicio" not in palabras[idx]
+                            or "montaje_fin" not in palabras[idx]):
+            raise ValueError(f"{nombre}: {idx} es una palabra sin tiempos")
+        salida.add(idx)
     return salida
 
 
@@ -111,6 +130,7 @@ def main(argv=None):
         pass
     argv = list(sys.argv[1:] if argv is None else argv)
     aislar_txt = None
+    resaltar_txt = None
     args = []
     k = 0
     while k < len(argv):
@@ -120,11 +140,18 @@ def main(argv=None):
             aislar_txt = argv[k + 1]
             k += 2
             continue
+        if argv[k] == "--resaltar":
+            if k + 1 >= len(argv):
+                return error("--resaltar sin valor")
+            resaltar_txt = argv[k + 1]
+            k += 2
+            continue
         args.append(argv[k])
         k += 1
     if len(args) != 4:
         return error("uso: subtitulos.py <cortes.json> <style-system.json> "
-                     "<formato> <subtitulos.json> [--aislar <i,i,...>]")
+                     "<formato> <subtitulos.json> [--aislar <i,i,...>] "
+                     "[--resaltar <i,i,...>]")
     ruta_cortes, ruta_estilo, formato, ruta_salida = args
 
     try:
@@ -146,17 +173,12 @@ def main(argv=None):
     else:
         estilo_copia = dict(sub)
 
-    aislar = set()
-    if aislar_txt is not None:
-        for trozo in aislar_txt.split(","):
-            trozo = trozo.strip()
-            try:
-                idx = int(trozo)
-            except ValueError:
-                return error(f"--aislar: {trozo!r} no es un índice")
-            if idx < 0 or idx >= len(palabras):
-                return error(f"--aislar: {idx} no es un índice válido")
-            aislar.add(idx)
+    try:
+        aislar = indices(aislar_txt, "--aislar", palabras) if aislar_txt is not None else set()
+        resaltar = (indices(resaltar_txt, "--resaltar", palabras, True)
+                    if resaltar_txt is not None else set())
+    except ValueError as e:
+        return error(str(e))
 
     if not sub.get("activo", True):
         dato = {"activo": False, "formato": formato, "estilo": estilo_copia, "bloques": []}
@@ -167,7 +189,7 @@ def main(argv=None):
         print("OK sin subtítulos")
         return 0
 
-    bloques = tiempos(armar_bloques(palabras, sub, aislar), sub, D)
+    bloques = tiempos(armar_bloques(palabras, sub, aislar), sub, D, resaltar)
     dato = {"activo": True, "formato": formato, "estilo": estilo_copia, "bloques": bloques}
     try:
         escribir(ruta_salida, dato)
@@ -176,8 +198,9 @@ def main(argv=None):
 
     total_pal = sum(len(b["palabras"]) for b in bloques)
     promedio = total_pal / len(bloques) if bloques else 0.0
+    extra = f" · {len(resaltar)} fuertes" if resaltar_txt is not None else ""
     print(f"OK {len(bloques)} bloques · {total_pal} palabras · {promedio:.1f} "
-          "palabras por bloque de promedio")
+          "palabras por bloque de promedio" + extra)
     return 0
 
 

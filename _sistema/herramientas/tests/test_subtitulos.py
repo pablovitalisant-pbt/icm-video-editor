@@ -43,7 +43,7 @@ def secuencia(n, dur=0.2, hueco=0.05):
     return [pal(f"w{j}", (dur + hueco) * j, dur + (dur + hueco) * j) for j in range(n)]
 
 
-def correr(cj, ej, formato="reel", salida=None, aislar=None):
+def correr(cj, ej, formato="reel", salida=None, aislar=None, resaltar=None):
     """Corre la herramienta y devuelve (codigo, lo impreso, ruta de la salida)."""
     carpeta = Path(tempfile.mkdtemp(prefix="subtitulos "))
     pc = carpeta / "cortes.json"
@@ -54,6 +54,8 @@ def correr(cj, ej, formato="reel", salida=None, aislar=None):
     args = [str(pc), str(pe), formato, str(ps)]
     if aislar is not None:
         args += ["--aislar", aislar]
+    if resaltar is not None:
+        args += ["--resaltar", resaltar]
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         codigo = subtitulos.main(args)
@@ -201,6 +203,67 @@ class TestSalida(unittest.TestCase):
         h2 = hashlib.sha256(sal.read_bytes()).hexdigest()
         self.assertEqual(h1, h2)
         self.assertTrue(t1.startswith("OK "), t1)
+
+
+class TestResaltar(unittest.TestCase):
+
+    def test_11_fuertes_marcadas(self):
+        """--resaltar 1,4: solo esas dos palabras llevan 'fuerte': true."""
+        cj = cortes(secuencia(7))
+        c0, t0, s0 = correr(cj, estilo({"palabras_max": 3}))
+        self.assertEqual(c0, 0, t0)
+        c1, t1, s1 = correr(cj, estilo({"palabras_max": 3}), resaltar="1,4")
+        self.assertEqual(c1, 0, t1)
+        b = bloques_de(leer(s1))
+        fuertes = [p["i"] for x in b for p in x["palabras"] if p.get("fuerte")]
+        self.assertEqual(sorted(fuertes), [1, 4])
+        con_clave = [p["i"] for x in b for p in x["palabras"] if "fuerte" in p]
+        self.assertEqual(sorted(con_clave), [1, 4])
+        self.assertTrue(all(p["fuerte"] is True for x in b for p in x["palabras"]
+                            if "fuerte" in p))
+        # los bloques son los mismos que sin --resaltar
+        sin = bloques_de(leer(s0))
+        self.assertEqual([len(x["palabras"]) for x in b], [len(x["palabras"]) for x in sin])
+        self.assertEqual([x["texto"] for x in b], [x["texto"] for x in sin])
+        self.assertIn("2 fuertes", t1)
+
+    def test_12_sin_resaltar_igual(self):
+        """Sin --resaltar no aparece la clave 'fuerte' y no se menciona en la consola."""
+        c, t, s = correr(cortes(secuencia(6)), estilo({"palabras_max": 3}))
+        self.assertEqual(c, 0, t)
+        self.assertNotIn('"fuerte"', s.read_text(encoding="utf-8"))
+        self.assertNotIn("fuertes", t)
+        claves = {k for x in bloques_de(leer(s)) for p in x["palabras"] for k in p}
+        self.assertEqual(claves, {"i", "texto", "desde_s", "hasta_s"})
+
+    def test_13_indices_invalidos(self):
+        """Índice inexistente o de una palabra saltada: código 2 y sin archivo."""
+        sal = Path(tempfile.mkdtemp(prefix="subtitulos crudo ")) / "no.json"
+        c, t, _ = correr(cortes(secuencia(4)), estilo({}), resaltar="99", salida=sal)
+        self.assertEqual(c, 2, t)
+        self.assertFalse(sal.exists())
+
+        cj = cortes([pal("uno", 0.0, 0.2), {"texto": "fantasma"}, pal("dos", 0.5, 0.7)])
+        c, t, _ = correr(cj, estilo({}), resaltar="1", salida=sal)
+        self.assertEqual(c, 2, t)
+        self.assertFalse(sal.exists())
+
+        # repetidos se aceptan una vez
+        c, t, s = correr(cortes(secuencia(4)), estilo({}), resaltar="0,0,2")
+        self.assertEqual(c, 0, t)
+        fuertes = [p["i"] for x in bloques_de(leer(s)) for p in x["palabras"] if p.get("fuerte")]
+        self.assertEqual(sorted(fuertes), [0, 2])
+        self.assertIn("2 fuertes", t)
+
+    def test_14_resaltar_y_aislar(self):
+        """--resaltar 2 --aislar 2: la palabra va sola y fuerte."""
+        c, t, s = correr(cortes(secuencia(8)), estilo({"palabras_max": 3}),
+                         aislar="2", resaltar="2")
+        self.assertEqual(c, 0, t)
+        b = bloques_de(leer(s))
+        solo = [x for x in b if [p["i"] for p in x["palabras"]] == [2]]
+        self.assertEqual(len(solo), 1)
+        self.assertTrue(solo[0]["palabras"][0]["fuerte"])
 
 
 if __name__ == "__main__":

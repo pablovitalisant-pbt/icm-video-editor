@@ -382,5 +382,119 @@ class TestJuntar(unittest.TestCase):
         self.assertEqual(d2["clases"]["transicion"], {})
 
 
+    def test_14_transicion_por_nombre_de_columna(self):
+        # S-124: con encabezado, la transición sale de la columna `transicion`
+        # (la 7.ª aquí), no de la 6.ª (`palabra`, que es habla).
+        tsv = ("n\tt\tde\ta\tque\tpalabra\ttransicion\n"
+               "1\t1\tA\tB\tcambio\tAnd\tZOOM_OUT\n"
+               "2\t2\tB\tC\tcambio\tIt's\tSLIDE\n"
+               "3\t3\tC\tD\tcambio\tthe\tZOOM_OUT\n")
+        r1 = armar_ref(self.raiz, "en", 60.0, eventos_tsv=tsv)
+        salida = self.raiz / "en.json"
+        res = correr(salida, r1)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        tr = json.loads(salida.read_text(encoding="utf-8"))["clases"]["transicion"]
+        self.assertEqual(sorted(tr), ["SLIDE", "ZOOM_OUT"])
+        self.assertNotIn("And", tr)
+        self.assertNotIn("It's", tr)
+        self.assertNotIn("the", tr)
+        self.assertEqual(tr["ZOOM_OUT"]["por_min"], {"en": 2.0})
+        self.assertEqual(tr["SLIDE"]["por_min"], {"en": 1.0})
+
+    def test_15_suaves_por_nombre_de_columna(self):
+        # S-124: con encabezado, la clase del suave sale de `clase`, no de la
+        # última columna (`que`, una descripción en prosa).
+        tsv = ("n\tt\ttipo\tclase\tque\n"
+               "1\t1\tX\tJUMP_CUT\taparece la mascota con sus globos de palabras\n"
+               "2\t2\tX\tZOOM_IN\notra frase larga\n"
+               "3\t3\tX\tJUMP_CUT\notra más\n")
+        r1 = armar_ref(self.raiz, "sv", 60.0, suaves=tsv)
+        salida = self.raiz / "sv.json"
+        res = correr(salida, r1)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        v = json.loads(salida.read_text(encoding="utf-8"))["clases"]["visual"]
+        self.assertEqual(sorted(v), ["JUMP_CUT", "ZOOM_IN"])
+        self.assertEqual(v["JUMP_CUT"]["por_min"], {"sv": 2.0})
+
+    def test_16_solo_codigos_y_aviso(self):
+        # S-124: solo cuenta un código `^[A-Z][A-Z0-9_]+$`; `C`, `d`, el vacío
+        # y las frases no cuentan y se cuentan como descartados.
+        suaves = ("n\tt\ttipo\tclase\tque\n"
+                  "1\t1\tX\tC\tdesc\n"
+                  "2\t2\tX\td\tdesc\n"
+                  "3\t3\tX\t\taparece la mascota\n"
+                  "4\t4\tX\tJUMP_CUT\tbuena\n")
+        r1 = armar_ref(self.raiz, "cd", 60.0, suaves=suaves)
+        salida = self.raiz / "cd.json"
+        res = correr(salida, r1)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(d["clases"]["visual"]), ["JUMP_CUT"])
+        av = d["avisos"]
+        self.assertEqual(len(av), 1, av)
+        self.assertIn("cd: visual: 3 valores que no son código", av[0])
+        self.assertIn("C", av[0])
+        self.assertIn("d", av[0])
+        self.assertIn("AVISO", res.stdout)
+
+    def test_17_encabezado_sin_la_columna(self):
+        # S-124: encabezado sin la columna pedida → cero clases para ese grupo
+        # y un aviso; el código de salida no cambia.
+        tsv = ("n\tt\tde\ta\tque\tpalabra\n"
+               "1\t1\tA\tB\tcambio\tAnd\n"
+               "2\t2\tB\tC\tcambio\tIt's\n")
+        r1 = armar_ref(self.raiz, "sc", 60.0, eventos_tsv=tsv)
+        salida = self.raiz / "sc.json"
+        res = correr(salida, r1)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(d["clases"]["transicion"], {})
+        self.assertEqual(d["avisos"], ["sc: eventos_clasificados.tsv sin columna transicion"])
+
+    def test_18_sin_encabezado_como_hoy(self):
+        # S-124: sin encabezado (primera celda distinta de `n`), como hoy:
+        # suaves y sfx, la última columna; eventos, la sexta.
+        r1 = armar_ref(self.raiz, "sh", 60.0,
+                       suaves="1\t1\tX\tJUMP_CUT\n2\t2\tX\tZOOM_IN\n",
+                       sfx_tsv="1\t1\tX\tCLICK\n",
+                       eventos_tsv="1\t1\tA\tB\tcambio\tTRANS\n2\t2\tB\tC\tcambio\tCORTE\n")
+        salida = self.raiz / "sh.json"
+        res = correr(salida, r1)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(d["clases"]["visual"]), ["JUMP_CUT", "ZOOM_IN"])
+        self.assertEqual(sorted(d["clases"]["sonido"]), ["CLICK"])
+        self.assertEqual(sorted(d["clases"]["transicion"]), ["CORTE", "TRANS"])
+        self.assertEqual(d["avisos"], [])
+
+    def test_19_avisos_en_orden_de_referencias(self):
+        # S-124: los avisos van en el orden de las referencias.
+        r1 = armar_ref(self.raiz, "a1", 60.0,
+                       suaves="n\tt\ttipo\tclase\tque\n1\t1\tX\td\td\n")
+        r2 = armar_ref(self.raiz, "a2", 60.0,
+                       eventos_tsv="n\tt\tde\ta\tque\tpalabra\n1\t1\tA\tB\tx\tAnd\n")
+        salida = self.raiz / "av.json"
+        res = correr(salida, r1, r2)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(d["avisos"], [
+            "a1: visual: 1 valores que no son código (ej.: d)",
+            "a2: eventos_clasificados.tsv sin columna transicion"])
+
+    def test_20_referencia_vieja_sin_encabezado_sigue_igual(self):
+        # S-124: una referencia con el formato de antes da lo mismo que hoy,
+        # salvo los valores que no son código.
+        r1 = armar_ref(self.raiz, "old", 60.0,
+                       suaves="1\t1\tCLASE_VIEJA\n2\t2\tCLASE_VIEJA\n",
+                       sfx_tsv="1\t1\tCLICK\n")
+        salida = self.raiz / "old.json"
+        res = correr(salida, r1)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(d["clases"]["visual"], {"CLASE_VIEJA": {
+            "por_min": {"old": 2.0}, "presente_en": 1, "min": 2.0, "max": 2.0, "mediana": 2.0}})
+        self.assertEqual(d["avisos"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

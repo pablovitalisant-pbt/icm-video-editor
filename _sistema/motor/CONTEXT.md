@@ -52,7 +52,7 @@ dibujarSubtitulo(g, t, subs, { y: <la altura de esta toma> });
 ```
 
 - La letra es `subs.estilo.fuente` con `subs.estilo.peso`: se declara con `@font-face` con ese mismo nombre de familia (el archivo, de `marcas/<dueño>/fuentes/`) y se espera con `document.fonts.load` como las demás.
-- Tamaño, color, palabra activa, caja o contorno, animación y ancho máximo vienen del estilo dentro de `subtitulos.json`: no se cambian en la página. Lo único que decide la página es la altura (`y`) de cada momento; sin `y`, `centro_y_completa` del estilo.
+- Tamaño, color, palabra activa, palabras fuertes, si aparecen palabra por palabra, caja, contorno o sombra, animación y ancho máximo vienen del estilo dentro de `subtitulos.json`: no se cambian en la página. Lo único que decide la página es la altura (`y`) de cada momento; sin `y`, `centro_y_completa` del estilo.
 - `dibujarSubtitulo` devuelve la caja que ocupó (`{x, y, ancho, alto}`) o `null`: sirve para que ningún gráfico se dibuje encima.
 ## Comandos (desde la raíz del ICM)
 

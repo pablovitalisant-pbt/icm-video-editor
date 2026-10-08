@@ -5,6 +5,7 @@ import { springDe } from "./anima.mjs";
 
 const CAJA = { color: "#1E1E1E", opacidad: 0.55, relleno_x: 22, relleno_y: 10, radio: 14 };
 const CONTORNO = { color: "#000000", px: 6 };
+const SOMBRA = { color: "rgba(0,0,0,0.85)", blur: 6, dx: 0, dy: 4 };
 
 export function bloqueEn(datos, t) {
   if (!datos || datos.activo === false) return null;
@@ -35,6 +36,14 @@ function indiceActiva(bloque, palabras, t) {
     }
   }
   return -1;
+}
+
+// la palabra con tiempos de `bloque.palabras` que corresponde a `palabras[i]`
+// (los dos textos pueden no coincidir palabra por palabra, S-115)
+function palabraDe(bloque, palabras, i) {
+  const ps = bloque.palabras ?? [];
+  if (ps.length === palabras.length) return ps[i] ?? null;
+  return ps.find((p) => p.texto === palabras[i]) ?? null;
 }
 
 function familia(nombre) {
@@ -70,7 +79,7 @@ export function dibujarSubtitulo(g, t, datos, opciones = {}) {
   const contorno = e.contorno ? { ...CONTORNO, ...e.contorno } : null;
   // lo que rodea al texto: la caja o, sin caja, el contorno
   const extra = caja ? caja.relleno_x : contorno ? contorno.px : 0;
-  const fuente = (px) => `${peso} ${px}px ${fam}`;
+  const fuente = (px, w = peso) => `${w} ${px}px ${fam}`;
 
   const todos = palabras.map((_, i) => i);
   const anchoDe = (px, idxs) => {
@@ -123,7 +132,15 @@ export function dibujarSubtitulo(g, t, datos, opciones = {}) {
   const cajaX = cx - anchoCaja / 2;
   const cajaY = cy - altoCaja / 2;
   const topTexto = cy - altoTexto / 2;
-  const esc = e.animacion === "pop" ? 0.8 + 0.2 * springDe(t - bloque.desde_s, "ui") : 1;
+  // S-125: por palabra = cada palabra entra al decirse (y ocupa su lugar sin dibujarse);
+  // sin la clave, el bloque entero como siempre
+  const porPalabra = e.aparicion === "palabra";
+  const pop = e.animacion === "pop";
+  const sombra = e.sombra ? { ...SOMBRA, ...e.sombra } : null;
+  const colorFuerte = e.color_fuerte ?? null;
+  const pesoFuerte = e.peso_fuerte ?? null;
+  const fuertes = new Set(palabras.flatMap((_, i) => (palabraDe(bloque, palabras, i)?.fuerte ? [i] : [])));
+  const esc = pop && !porPalabra ? 0.8 + 0.2 * springDe(t - bloque.desde_s, "ui") : 1;
   const idxActiva = activa ? indiceActiva(bloque, palabras, t) : -1;
 
   g.save();
@@ -153,10 +170,32 @@ export function dibujarSubtitulo(g, t, datos, opciones = {}) {
     const sp = g.measureText(" ").width;
     let x = cx - anchoDe(letra, lineas[j]) / 2;
     for (const i of lineas[j]) {
+      const p = palabraDe(bloque, palabras, i);
+      const esFuerte = fuertes.has(i) && pesoFuerte;
+      g.font = fuente(letra, esFuerte ? pesoFuerte : peso);
+      const anchoPalabra = g.measureText(palabras[i]).width;
+      if (porPalabra && p && p.desde_s > t) { x += anchoPalabra + sp; continue; }
+      const escP = porPalabra && pop && p ? 0.8 + 0.2 * springDe(t - p.desde_s, "ui") : 1;
+      let tinta = color;
+      if (i === idxActiva && activa) tinta = activa;
+      if (fuertes.has(i) && colorFuerte) tinta = colorFuerte;
+      g.save();
+      if (escP !== 1) {
+        g.translate(x + anchoPalabra / 2, cy);
+        g.scale(escP, escP);
+        g.translate(-(x + anchoPalabra / 2), -cy);
+      }
       if (contorno) g.strokeText(palabras[i], x, base);
-      g.fillStyle = i === idxActiva ? activa : color;
+      if (sombra) {
+        g.shadowColor = sombra.color;
+        g.shadowBlur = sombra.blur;
+        g.shadowOffsetX = sombra.dx;
+        g.shadowOffsetY = sombra.dy;
+      }
+      g.fillStyle = tinta;
       g.fillText(palabras[i], x, base);
-      x += g.measureText(palabras[i]).width + sp;
+      g.restore();
+      x += anchoPalabra + sp;
     }
   }
   g.restore();

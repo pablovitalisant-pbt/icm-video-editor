@@ -82,6 +82,7 @@ const blanco = (r, g, b, a) => r >= 230 && g >= 230 && b >= 230 && a >= 200;
 const amarillo = (r, g, b, a) => r >= 230 && g >= 170 && g <= 245 && b <= 80 && a >= 180;
 const verde = (r, g, b, a) => r <= 80 && g >= 200 && b <= 80 && a >= 180;
 const cajaOscura = (r, g, b, a) => a >= 90 && a <= 200 && r <= 60 && g <= 60 && b <= 60;
+const naranja = (r, g, b, a) => a >= 180 && r >= 200 && g >= 60 && g <= 150 && b <= 90;
 
 before(() => {
   raiz = mkdtempSync(join(tmpdir(), "s115-subs-"));
@@ -217,4 +218,119 @@ test("una carpeta con espacio, tilde y ñ se renderiza igual", () => {
 
   const b = pixeles(png(dir, 1.5));
   assert.ok(busca(b, blanco, { y0: Y - 40, y1: Y + 40 }).length > 0, "debe dibujar el subtitulo igual");
+});
+
+// --- 8. S-125: palabra por palabra ---------------------------------------
+
+const TRES = [{ texto: "SOL MARIPOSA BICICLETA", desde_s: 1.0, hasta_s: 3.0,
+  palabras: [
+    { texto: "SOL", desde_s: 1.0, hasta_s: 1.6 },
+    { texto: "MARIPOSA", desde_s: 1.6, hasta_s: 2.0 },
+    { texto: "BICICLETA", desde_s: 2.0, hasta_s: 3.0 },
+  ] }];
+
+test("aparicion palabra: se ven las palabras ya dichas y la linea no se mueve", () => {
+  const dir = armaFixture("palabra", { estilo: { aparicion: "palabra" }, bloques: TRES });
+  const r = render(dir, "1.2,2.5");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+
+  const franja = { y0: Y - 70, y1: Y + 70 };
+  const pocas = busca(pixeles(png(dir, 1.2)), blanco, franja);
+  const todas = busca(pixeles(png(dir, 2.5)), blanco, franja);
+  assert.ok(pocas.length > 0 && todas.length > 0, "debe haber texto en los dos cuadros");
+
+  const x0 = Math.min(...todas.map((p) => p.x));
+  const anchoTexto = Math.max(...todas.map((p) => p.x)) - x0;
+  const x0p = Math.min(...pocas.map((p) => p.x));
+  const x1p = Math.max(...pocas.map((p) => p.x));
+  assert.ok(x1p <= x0 + anchoTexto / 3,
+    `en 1.2 solo se dijo SOL: el texto no debe pasar del tercio izquierdo (${x1p} vs ${x0 + anchoTexto / 3})`);
+  assert.ok(x1p - x0p < (2 * anchoTexto) / 3,
+    `en 1.2 el texto debe ocupar menos de dos tercios (${x1p - x0p} vs ${(2 * anchoTexto) / 3})`);
+  assert.ok(Math.abs(x0p - x0) <= 2, `la primera palabra no se mueve: ${x0p} vs ${x0}`);
+});
+
+// --- 9. S-125: sombra -----------------------------------------------------
+
+// los pixeles del canvas sobre un fondo claro (el canvas va transparente)
+function oscurosSobreClaro(buf) {
+  const out = [];
+  for (let y = 0; y < ALTO; y++) {
+    for (let x = 0; x < ANCHO; x++) {
+      const i = (y * ANCHO + x) * 4;
+      const a = buf[i + 3] / 255;
+      const r = buf[i] * a + 255 * (1 - a);
+      const g = buf[i + 1] * a + 255 * (1 - a);
+      const b = buf[i + 2] * a + 255 * (1 - a);
+      if (r <= 150 && g <= 150 && b <= 150) out.push({ x, y });
+    }
+  }
+  return out;
+}
+
+test("sombra: hay pixeles oscuros por debajo del texto que sin sombra no estan", () => {
+  const sin = armaFixture("sin-sombra");
+  const con = armaFixture("con-sombra", { estilo: { sombra: {} } });
+  const r1 = render(sin, "1.5");
+  const r2 = render(con, "1.5");
+  assert.equal(r1.status, 0, r1.stdout + r1.stderr);
+  assert.equal(r2.status, 0, r2.stdout + r2.stderr);
+
+  const bSin = pixeles(png(sin, 1.5));
+  const bCon = pixeles(png(con, 1.5));
+  assert.equal(oscurosSobreClaro(bSin).length, 0, "sin sombra no debe haber pixeles oscuros");
+
+  const oscuros = oscurosSobreClaro(bCon);
+  assert.ok(oscuros.length > 0, "con sombra deben aparecer pixeles oscuros");
+  const abajo = Math.max(...busca(bCon, blanco, { y0: Y - 70, y1: Y + 70 }).map((p) => p.y));
+  assert.ok(Math.max(...oscuros.map((p) => p.y)) > abajo,
+    "la sombra debe caer por debajo del texto");
+});
+
+// --- 10. S-125: palabra fuerte --------------------------------------------
+
+test("color_fuerte pinta solo la palabra que lo es", () => {
+  const bloques = [{ texto: "CASA PATO LUNA", desde_s: 1.0, hasta_s: 3.0,
+    palabras: [
+      { texto: "CASA", desde_s: 1.0, hasta_s: 1.5 },
+      { texto: "PATO", desde_s: 1.5, hasta_s: 2.0, fuerte: true },
+      { texto: "LUNA", desde_s: 2.0, hasta_s: 3.0 },
+    ] }];
+  const dir = armaFixture("fuerte", { estilo: { color_fuerte: "#F26522" }, bloques });
+  const r = render(dir, "1.2");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+
+  const b = pixeles(png(dir, 1.2));
+  const franja = { y0: Y - 60, y1: Y + 60 };
+  const blancos = busca(b, blanco, franja);
+  const fuertes = busca(b, naranja, franja);
+  assert.ok(blancos.length > 0, "las palabras no fuertes van blancas");
+  assert.ok(fuertes.length > 0, "la palabra fuerte va en #F26522");
+
+  const x0 = Math.min(...blancos.map((p) => p.x));
+  const x1 = Math.max(...blancos.map((p) => p.x));
+  const cuarto = (x1 - x0) / 4;
+  assert.ok(fuertes.every((p) => p.x > x0 + cuarto && p.x < x1 - cuarto),
+    "el color fuerte solo debe caer en la palabra del medio");
+  assert.ok(blancos.some((p) => p.x < x0 + cuarto), "CASA, a la izquierda, sigue blanca");
+  assert.ok(blancos.some((p) => p.x > x1 - cuarto), "LUNA, a la derecha, sigue blanca");
+});
+
+// --- 11. S-125: pop palabra por palabra -----------------------------------
+
+test("con aparicion palabra, la palabra recien aparecida esta mas angosta", () => {
+  const bloques = [{ texto: "HOLA EXTRAORDINARIO", desde_s: 1.0, hasta_s: 3.0,
+    palabras: [
+      { texto: "HOLA", desde_s: 1.0, hasta_s: 2.0 },
+      { texto: "EXTRAORDINARIO", desde_s: 2.0, hasta_s: 3.0 },
+    ] }];
+  const dir = armaFixture("pop-palabra", { estilo: { aparicion: "palabra", animacion: "pop" }, bloques });
+  const r = render(dir, "2.02,2.5");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+
+  const franja = { y0: Y - 60, y1: Y + 60 };
+  const recien = anchoDe(busca(pixeles(png(dir, 2.02)), blanco, franja));
+  const despues = anchoDe(busca(pixeles(png(dir, 2.5)), blanco, franja));
+  assert.ok(recien > 0, "en 2.02 la palabra recien aparecida debe verse");
+  assert.ok(despues > recien + 20, `en 2.02 debe ser mas angosta: ${recien} vs ${despues}`);
 });

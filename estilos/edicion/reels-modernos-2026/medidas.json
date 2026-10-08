@@ -1,0 +1,700 @@
+{
+  "referencias": [
+    "bart-slodyczka-skMWcNE3Fko",
+    "duncan-rogoff-learn-claude-code-VovQsKaz5xc",
+    "jay-e-robonuggets-4Lg1cQtOjJc",
+    "neil-patel-diy-uzJGtkA",
+    "jack-roberts-AEcyhoHKuaI",
+    "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc",
+    "nick-automates-nAK_Vr_yyqo"
+  ],
+  "duracion_s": {
+    "bart-slodyczka-skMWcNE3Fko": 32.099,
+    "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 38.4,
+    "jay-e-robonuggets-4Lg1cQtOjJc": 32.367,
+    "neil-patel-diy-uzJGtkA": 81.067,
+    "jack-roberts-AEcyhoHKuaI": 37.971,
+    "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 30.267,
+    "nick-automates-nAK_Vr_yyqo": 21.233
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 29.851,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 28.087,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 9.248,
+        "neil-patel-diy-uzJGtkA": 16.27,
+        "jack-roberts-AEcyhoHKuaI": 37.884,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 33.635,
+        "nick-automates-nAK_Vr_yyqo": 36.632
+      },
+      "n": 7,
+      "min": 9.248,
+      "max": 37.884,
+      "mediana": 29.851
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 1.702,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 1.967,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 4.667,
+        "neil-patel-diy-uzJGtkA": 3.233,
+        "jack-roberts-AEcyhoHKuaI": 1.702,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 1.65,
+        "nick-automates-nAK_Vr_yyqo": 1.267
+      },
+      "n": 7,
+      "min": 1.267,
+      "max": 4.667,
+      "mediana": 1.702
+    },
+    "ritmo.quieto_pct": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 1.558,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+        "neil-patel-diy-uzJGtkA": 2.961,
+        "jack-roberts-AEcyhoHKuaI": 0.0,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+        "nick-automates-nAK_Vr_yyqo": 0.0
+      },
+      "n": 7,
+      "min": 0.0,
+      "max": 2.961,
+      "mediana": 0.0
+    },
+    "ritmo.cambios_por_min": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 31.88,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 42.19,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 46.44,
+        "neil-patel-diy-uzJGtkA": 20.0,
+        "jack-roberts-AEcyhoHKuaI": 49.08,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 55.63,
+        "nick-automates-nAK_Vr_yyqo": 50.94
+      },
+      "n": 7,
+      "min": 20.0,
+      "max": 55.63,
+      "mediana": 46.44
+    },
+    "ritmo.s_por_cambio": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 1.78,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 1.37,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 1.24,
+        "neil-patel-diy-uzJGtkA": 2.89,
+        "jack-roberts-AEcyhoHKuaI": 1.18,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 1.04,
+        "nick-automates-nAK_Vr_yyqo": 1.12
+      },
+      "n": 7,
+      "min": 1.04,
+      "max": 2.89,
+      "mediana": 1.24
+    },
+    "ritmo.palabras_por_plano": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 8.72,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 4.5,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 4.15,
+        "neil-patel-diy-uzJGtkA": 9.46,
+        "jack-roberts-AEcyhoHKuaI": 3.75,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 3.76,
+        "nick-automates-nAK_Vr_yyqo": 5.05
+      },
+      "n": 7,
+      "min": 3.75,
+      "max": 9.46,
+      "mediana": 4.5
+    },
+    "ritmo.cambios_entre_oraciones_pct": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 41.18,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 44.44,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 4.0,
+        "neil-patel-diy-uzJGtkA": 55.56,
+        "jack-roberts-AEcyhoHKuaI": 19.35,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 17.86,
+        "nick-automates-nAK_Vr_yyqo": 22.22
+      },
+      "n": 7,
+      "min": 4.0,
+      "max": 55.56,
+      "mediana": 22.22
+    },
+    "ritmo.cambios_en_enfasis_pct": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 17.65,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 40.74,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 24.0,
+        "neil-patel-diy-uzJGtkA": 40.74,
+        "jack-roberts-AEcyhoHKuaI": 29.03,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 17.86,
+        "nick-automates-nAK_Vr_yyqo": 27.78
+      },
+      "n": 7,
+      "min": 17.65,
+      "max": 40.74,
+      "mediana": 27.78
+    },
+    "habla.palabras_por_s": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 4.95,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 3.31,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 3.4,
+        "neil-patel-diy-uzJGtkA": 3.28,
+        "jack-roberts-AEcyhoHKuaI": 3.21,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 3.63,
+        "nick-automates-nAK_Vr_yyqo": 4.53
+      },
+      "n": 7,
+      "min": 3.21,
+      "max": 4.95,
+      "mediana": 3.4
+    },
+    "habla.tiempo_hablando_pct": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 76.7,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 74.6,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 72.6,
+        "neil-patel-diy-uzJGtkA": 72.8,
+        "jack-roberts-AEcyhoHKuaI": 68.9,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 75.9,
+        "nick-automates-nAK_Vr_yyqo": 76.8
+      },
+      "n": 7,
+      "min": 68.9,
+      "max": 76.8,
+      "mediana": 74.6
+    },
+    "habla.pausa_mediana_s": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.0,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.1,
+        "neil-patel-diy-uzJGtkA": 0.1,
+        "jack-roberts-AEcyhoHKuaI": 0.1,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+        "nick-automates-nAK_Vr_yyqo": 0.0
+      },
+      "n": 7,
+      "min": 0.0,
+      "max": 0.1,
+      "mediana": 0.0
+    },
+    "habla.pausa_p90_s": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.1,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.2,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.2,
+        "neil-patel-diy-uzJGtkA": 0.2,
+        "jack-roberts-AEcyhoHKuaI": 0.2,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.1,
+        "nick-automates-nAK_Vr_yyqo": 0.1
+      },
+      "n": 7,
+      "min": 0.1,
+      "max": 0.2,
+      "mediana": 0.2
+    },
+    "habla.pausas_mas_03_por_min": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.0,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 4.688,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 7.415,
+        "neil-patel-diy-uzJGtkA": 4.441,
+        "jack-roberts-AEcyhoHKuaI": 6.321,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+        "nick-automates-nAK_Vr_yyqo": 0.0
+      },
+      "n": 7,
+      "min": 0.0,
+      "max": 7.415,
+      "mediana": 4.441
+    },
+    "voz.lufs": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": -14.0,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": -14.4,
+        "jay-e-robonuggets-4Lg1cQtOjJc": -16.9,
+        "neil-patel-diy-uzJGtkA": -15.7,
+        "jack-roberts-AEcyhoHKuaI": -13.6,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": -15.7,
+        "nick-automates-nAK_Vr_yyqo": -15.9
+      },
+      "n": 7,
+      "min": -16.9,
+      "max": -13.6,
+      "mediana": -15.7
+    },
+    "voz.lra": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 1.6,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 2.5,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 1.7,
+        "neil-patel-diy-uzJGtkA": 3.3,
+        "jack-roberts-AEcyhoHKuaI": 2.0,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 2.1,
+        "nick-automates-nAK_Vr_yyqo": 1.9
+      },
+      "n": 7,
+      "min": 1.6,
+      "max": 3.3,
+      "mediana": 2.0
+    },
+    "voz.sobre_fondo_db": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": null,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": null,
+        "jay-e-robonuggets-4Lg1cQtOjJc": null,
+        "neil-patel-diy-uzJGtkA": 43.7,
+        "jack-roberts-AEcyhoHKuaI": null,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": null,
+        "nick-automates-nAK_Vr_yyqo": null
+      },
+      "n": 1,
+      "min": 43.7,
+      "max": 43.7,
+      "mediana": 43.7
+    },
+    "efectos.por_min": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.0,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+        "neil-patel-diy-uzJGtkA": 3.7,
+        "jack-roberts-AEcyhoHKuaI": 0.0,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 11.92,
+        "nick-automates-nAK_Vr_yyqo": 0.0
+      },
+      "n": 7,
+      "min": 0.0,
+      "max": 11.92,
+      "mediana": 0.0
+    },
+    "efectos.detectados_por_min": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 1.869,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 10.938,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+        "neil-patel-diy-uzJGtkA": 4.441,
+        "jack-roberts-AEcyhoHKuaI": 0.0,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 13.877,
+        "nick-automates-nAK_Vr_yyqo": 0.0
+      },
+      "n": 7,
+      "min": 0.0,
+      "max": 13.877,
+      "mediana": 1.869
+    },
+    "musica.cobertura": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.0,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.897,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.879,
+        "neil-patel-diy-uzJGtkA": 0.0,
+        "jack-roberts-AEcyhoHKuaI": 0.605,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+        "nick-automates-nAK_Vr_yyqo": 0.0
+      },
+      "n": 7,
+      "min": 0.0,
+      "max": 0.897,
+      "mediana": 0.0
+    },
+    "musica.bajo_la_voz_db": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": null,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 18.9,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 15.4,
+        "neil-patel-diy-uzJGtkA": null,
+        "jack-roberts-AEcyhoHKuaI": 10.25,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": null,
+        "nick-automates-nAK_Vr_yyqo": null
+      },
+      "n": 3,
+      "min": 10.25,
+      "max": 18.9,
+      "mediana": 15.4
+    },
+    "musica.ducking_db": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": null,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": null,
+        "jay-e-robonuggets-4Lg1cQtOjJc": null,
+        "neil-patel-diy-uzJGtkA": null,
+        "jack-roberts-AEcyhoHKuaI": null,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": null,
+        "nick-automates-nAK_Vr_yyqo": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "musica.tempo_bpm": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": null,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 176.5,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 120.0,
+        "neil-patel-diy-uzJGtkA": null,
+        "jack-roberts-AEcyhoHKuaI": 109.1,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": null,
+        "nick-automates-nAK_Vr_yyqo": null
+      },
+      "n": 3,
+      "min": 109.1,
+      "max": 176.5,
+      "mediana": 120.0
+    },
+    "final.lufs": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": -14.0,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": -14.3,
+        "jay-e-robonuggets-4Lg1cQtOjJc": -16.8,
+        "neil-patel-diy-uzJGtkA": -14.8,
+        "jack-roberts-AEcyhoHKuaI": -11.7,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": -15.7,
+        "nick-automates-nAK_Vr_yyqo": -15.9
+      },
+      "n": 7,
+      "min": -16.8,
+      "max": -11.7,
+      "mediana": -14.8
+    },
+    "color.luma_media": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.461,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.403,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.698,
+        "neil-patel-diy-uzJGtkA": 0.558,
+        "jack-roberts-AEcyhoHKuaI": 0.462,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.442,
+        "nick-automates-nAK_Vr_yyqo": 0.459
+      },
+      "n": 7,
+      "min": 0.403,
+      "max": 0.698,
+      "mediana": 0.461
+    },
+    "color.contraste": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.765,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.751,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.782,
+        "neil-patel-diy-uzJGtkA": 0.932,
+        "jack-roberts-AEcyhoHKuaI": 0.859,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.824,
+        "nick-automates-nAK_Vr_yyqo": 0.728
+      },
+      "n": 7,
+      "min": 0.728,
+      "max": 0.932,
+      "mediana": 0.782
+    },
+    "color.saturacion": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.371,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.362,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.125,
+        "neil-patel-diy-uzJGtkA": 0.232,
+        "jack-roberts-AEcyhoHKuaI": 0.432,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.258,
+        "nick-automates-nAK_Vr_yyqo": 0.213
+      },
+      "n": 7,
+      "min": 0.125,
+      "max": 0.432,
+      "mediana": 0.258
+    },
+    "color.temperatura": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.032,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.022,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.073,
+        "neil-patel-diy-uzJGtkA": 0.018,
+        "jack-roberts-AEcyhoHKuaI": 0.087,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.049,
+        "nick-automates-nAK_Vr_yyqo": 0.053
+      },
+      "n": 7,
+      "min": 0.018,
+      "max": 0.087,
+      "mediana": 0.049
+    },
+    "color.tinte": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.011,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.012,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 0.01,
+        "neil-patel-diy-uzJGtkA": -0.025,
+        "jack-roberts-AEcyhoHKuaI": -0.005,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": -0.012,
+        "nick-automates-nAK_Vr_yyqo": 0.001
+      },
+      "n": 7,
+      "min": -0.025,
+      "max": 0.012,
+      "mediana": 0.001
+    },
+    "color.vineta": {
+      "valores": {
+        "bart-slodyczka-skMWcNE3Fko": 0.817,
+        "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 1.104,
+        "jay-e-robonuggets-4Lg1cQtOjJc": 1.254,
+        "neil-patel-diy-uzJGtkA": 1.249,
+        "jack-roberts-AEcyhoHKuaI": 1.022,
+        "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.405,
+        "nick-automates-nAK_Vr_yyqo": 0.862
+      },
+      "n": 7,
+      "min": 0.405,
+      "max": 1.254,
+      "mediana": 1.022
+    }
+  },
+  "clases": {
+    "sonido": {
+      "CLICK": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+          "neil-patel-diy-uzJGtkA": 2.961,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 9.912,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 2,
+        "min": 0.0,
+        "max": 9.912,
+        "mediana": 0.0
+      },
+      "COLA": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+          "neil-patel-diy-uzJGtkA": 0.0,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 1.982,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 1,
+        "min": 0.0,
+        "max": 1.982,
+        "mediana": 0.0
+      },
+      "DESCARTE_VOZ": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 9.375,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+          "neil-patel-diy-uzJGtkA": 0.0,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 1,
+        "min": 0.0,
+        "max": 9.375,
+        "mediana": 0.0
+      },
+      "DROP_BOOM": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+          "neil-patel-diy-uzJGtkA": 0.74,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 1.982,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 2,
+        "min": 0.0,
+        "max": 1.982,
+        "mediana": 0.0
+      },
+      "INCIERTO": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+          "neil-patel-diy-uzJGtkA": 0.74,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 1,
+        "min": 0.0,
+        "max": 0.74,
+        "mediana": 0.0
+      },
+      "MUSICA": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 1.562,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+          "neil-patel-diy-uzJGtkA": 0.0,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 1,
+        "min": 0.0,
+        "max": 1.562,
+        "mediana": 0.0
+      }
+    },
+    "visual": {
+      "FRASE_CRECE": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 12.5,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 25.953,
+          "neil-patel-diy-uzJGtkA": 0.74,
+          "jack-roberts-AEcyhoHKuaI": 3.16,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 23.789,
+          "nick-automates-nAK_Vr_yyqo": 14.129
+        },
+        "presente_en": 6,
+        "min": 0.0,
+        "max": 25.953,
+        "mediana": 12.5
+      },
+      "FRASE_SALE": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 1.854,
+          "neil-patel-diy-uzJGtkA": 0.0,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 1,
+        "min": 0.0,
+        "max": 1.854,
+        "mediana": 0.0
+      },
+      "GRAFICO_SE_ARMA": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 1.869,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 3.125,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 9.269,
+          "neil-patel-diy-uzJGtkA": 3.701,
+          "jack-roberts-AEcyhoHKuaI": 9.481,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 5,
+        "min": 0.0,
+        "max": 9.481,
+        "mediana": 3.125
+      },
+      "JUMP_CUT": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 1.869,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 0.0,
+          "neil-patel-diy-uzJGtkA": 0.0,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 1,
+        "min": 0.0,
+        "max": 1.869,
+        "mediana": 0.0
+      }
+    },
+    "transicion": {
+      "CORTE_SECO": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 26.169,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 28.125,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 1.854,
+          "neil-patel-diy-uzJGtkA": 15.543,
+          "jack-roberts-AEcyhoHKuaI": 31.603,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 31.718,
+          "nick-automates-nAK_Vr_yyqo": 31.083
+        },
+        "presente_en": 7,
+        "min": 1.854,
+        "max": 31.718,
+        "mediana": 28.125
+      },
+      "TRANS_DESENFOQUE": {
+        "por_min": {
+          "bart-slodyczka-skMWcNE3Fko": 0.0,
+          "duncan-rogoff-learn-claude-code-VovQsKaz5xc": 0.0,
+          "jay-e-robonuggets-4Lg1cQtOjJc": 5.561,
+          "neil-patel-diy-uzJGtkA": 0.0,
+          "jack-roberts-AEcyhoHKuaI": 0.0,
+          "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": 0.0,
+          "nick-automates-nAK_Vr_yyqo": 0.0
+        },
+        "presente_en": 1,
+        "min": 0.0,
+        "max": 5.561,
+        "mediana": 0.0
+      }
+    }
+  },
+  "musica": {
+    "votos": {
+      "bart-slodyczka-skMWcNE3Fko": false,
+      "duncan-rogoff-learn-claude-code-VovQsKaz5xc": true,
+      "jay-e-robonuggets-4Lg1cQtOjJc": true,
+      "neil-patel-diy-uzJGtkA": false,
+      "jack-roberts-AEcyhoHKuaI": true,
+      "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": false,
+      "nick-automates-nAK_Vr_yyqo": true
+    },
+    "fuente": {
+      "bart-slodyczka-skMWcNE3Fko": "declarada",
+      "duncan-rogoff-learn-claude-code-VovQsKaz5xc": "declarada",
+      "jay-e-robonuggets-4Lg1cQtOjJc": "declarada",
+      "neil-patel-diy-uzJGtkA": "declarada",
+      "jack-roberts-AEcyhoHKuaI": "declarada",
+      "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc": "declarada",
+      "nick-automates-nAK_Vr_yyqo": "declarada"
+    },
+    "hay": true
+  },
+  "contradicciones": [
+    "musica: duncan-rogoff-learn-claude-code-VovQsKaz5xc, jay-e-robonuggets-4Lg1cQtOjJc, jack-roberts-AEcyhoHKuaI, nick-automates-nAK_Vr_yyqo si; bart-slodyczka-skMWcNE3Fko, neil-patel-diy-uzJGtkA, brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc no",
+    "ritmo.eventos_por_min: varía mucho (9.248–37.884)",
+    "ritmo.mediana_entre_eventos_s: varía mucho (1.267–4.667)",
+    "ritmo.cambios_por_min: varía mucho (20.0–55.63)",
+    "ritmo.s_por_cambio: varía mucho (1.04–2.89)",
+    "ritmo.palabras_por_plano: varía mucho (3.75–9.46)",
+    "ritmo.cambios_entre_oraciones_pct: varía mucho (4.0–55.56)",
+    "ritmo.cambios_en_enfasis_pct: varía mucho (17.65–40.74)",
+    "voz.lra: varía mucho (1.6–3.3)",
+    "color.saturacion: varía mucho (0.125–0.432)",
+    "color.temperatura: varía mucho (0.018–0.087)",
+    "color.vineta: varía mucho (0.405–1.254)",
+    "sonido CLICK: solo en 2 de 7 referencias",
+    "sonido COLA: solo en 1 de 7 referencias",
+    "sonido DESCARTE_VOZ: solo en 1 de 7 referencias",
+    "sonido DROP_BOOM: solo en 2 de 7 referencias",
+    "sonido INCIERTO: solo en 1 de 7 referencias",
+    "sonido MUSICA: solo en 1 de 7 referencias",
+    "visual FRASE_CRECE: solo en 6 de 7 referencias",
+    "visual FRASE_SALE: solo en 1 de 7 referencias",
+    "visual GRAFICO_SE_ARMA: solo en 5 de 7 referencias",
+    "visual JUMP_CUT: solo en 1 de 7 referencias",
+    "transicion TRANS_DESENFOQUE: solo en 1 de 7 referencias"
+  ],
+  "avisos": [
+    "bart-slodyczka-skMWcNE3Fko: sonido: 4 valores que no son código (ej.: (vacío), (vacío), d)",
+    "bart-slodyczka-skMWcNE3Fko: transicion: 2 valores que no son código (ej.: (vacío), (vacío))",
+    "jay-e-robonuggets-4Lg1cQtOjJc: transicion: 1 valores que no son código (ej.: (vacío))",
+    "neil-patel-diy-uzJGtkA: transicion: 1 valores que no son código (ej.: (vacío))",
+    "jack-roberts-AEcyhoHKuaI: transicion: 4 valores que no son código (ej.: (vacío), (vacío), (vacío))",
+    "brock-mesarich-ai-for-non-techies-ntQEs_4h_Bc: transicion: 1 valores que no son código (ej.: (vacío))",
+    "nick-automates-nAK_Vr_yyqo: transicion: 2 valores que no son código (ej.: (vacío), (vacío))"
+  ]
+}

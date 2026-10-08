@@ -4,6 +4,7 @@ Uso: python juntar.py <medidas.json> <carpeta de referencia> [<carpeta> ...]
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -15,6 +16,10 @@ REQUERIDOS = [("analisis/reference-technical.json", "A02"), ("analisis/eventos/e
 GRUPOS = [("sonido", "analisis/audio/_exploracion/sfx_clasificados.tsv"),
           ("visual", "analisis/_exploracion/suaves_clasificados.tsv"),
           ("transicion", "analisis/_exploracion/eventos_clasificados.tsv")]
+# S-124: con encabezado, la clase se lee por el nombre de su columna; sin
+# encabezado, por la posición de siempre (`-1` = última).
+COLUMNAS = {"sonido": ("clase", -1), "visual": ("clase", -1), "transicion": ("transicion", 5)}
+CODIGO = re.compile(r"^[A-Z][A-Z0-9_]+$")
 # S-121: las medidas de color de la persona (color.py --medir), al final de la tabla.
 COLOR = ("luma_media", "contraste", "saturacion", "temperatura", "tinte", "vineta")
 
@@ -43,38 +48,39 @@ def por_minuto(dur, valor, factor):
     return None if dur is None or valor is None else valor / dur * factor
 
 
-def leer_clases(ruta):
+def leer_tsv(ruta, columna, indice):
+    """S-124: (clases, descartados, sin_columna) de un TSV clasificado.
+
+    Con encabezado (primera celda `n`) lee por el nombre de la columna; si
+    falta esa columna, el archivo vale cero clases. Sin encabezado, por
+    `indice` (`-1` = última columna). Solo cuenta como clase un código
+    (`CODIGO`); el resto se descarta.
+    """
     p = Path(ruta)
     if not p.is_file():
-        return {}
-    conteo, primera = {}, True
+        return {}, [], False
+    conteo, descartes, primera = {}, [], True
     for linea in p.read_text(encoding="utf-8").splitlines():
         if not linea.strip():
             continue
-        encabezado = primera and linea.startswith("n\t")
-        primera = False
-        clase = linea.split("\t")[-1].strip()
-        if not encabezado and clase:
-            conteo[clase] = conteo.get(clase, 0) + 1
-    return conteo
-
-
-def leer_transiciones(ruta):
-    """S-121: la sexta columna (transición) de `eventos_clasificados.tsv`."""
-    p = Path(ruta)
-    if not p.is_file():
-        return {}
-    conteo, primera = {}, True
-    for linea in p.read_text(encoding="utf-8").splitlines():
-        if not linea.strip():
-            continue
-        encabezado = primera and linea.startswith("n\t")
-        primera = False
         campos = linea.split("\t")
-        clase = campos[5].strip() if len(campos) > 5 else ""
-        if not encabezado and clase:
-            conteo[clase] = conteo.get(clase, 0) + 1
-    return conteo
+        if primera:
+            primera = False
+            if campos[0].strip() == "n":
+                enc = [c.strip() for c in campos]
+                if columna not in enc:
+                    return {}, [], True
+                indice = enc.index(columna)
+                continue
+        if indice >= 0:
+            valor = campos[indice].strip() if len(campos) > indice else ""
+        else:
+            valor = campos[-1].strip()
+        if CODIGO.match(valor):
+            conteo[valor] = conteo.get(valor, 0) + 1
+        else:
+            descartes.append(valor)
+    return conteo, descartes, False
 
 
 def _bajo_la_voz(mu):
@@ -142,11 +148,29 @@ def cargar(carpeta):
 
 
 def clases_de(carpeta, dur):
-    salida = {}
+    """S-124: (clases por grupo, descartados por grupo, sin-columna por grupo)."""
+    salida, descartes, sin_col = {}, {}, {}
     for grupo, rel in GRUPOS:
-        leer = leer_transiciones if grupo == "transicion" else leer_clases
-        salida[grupo] = {cl: por_minuto(dur, n, 60.0) for cl, n in leer(carpeta / rel).items()}
-    return salida
+        columna, indice = COLUMNAS[grupo]
+        conteo, desc, sin = leer_tsv(carpeta / rel, columna, indice)
+        salida[grupo] = {cl: por_minuto(dur, n, 60.0) for cl, n in conteo.items()}
+        descartes[grupo], sin_col[grupo] = desc, sin
+    return salida, descartes, sin_col
+
+
+def avisos_de(por_ref):
+    """S-124: los avisos de las clases, por referencia y en su orden."""
+    avisos = []
+    for id_, _, descartes, sin_col in por_ref:
+        for grupo, rel in GRUPOS:
+            if sin_col[grupo]:
+                avisos.append(f"{id_}: {Path(rel).name} sin columna {COLUMNAS[grupo][0]}")
+        for grupo, _ in GRUPOS:
+            if descartes[grupo]:
+                ej = ", ".join(v or "(vacío)" for v in descartes[grupo][:3])
+                avisos.append(f"{id_}: {grupo}: {len(descartes[grupo])} valores que no son código"
+                              f" (ej.: {ej})")
+    return avisos
 
 
 def voto_musica(carpeta, d):
@@ -196,15 +220,17 @@ def main(argv):
         metricas[nombre] = {"valores": vals, "n": len(nn), "min": min(nn) if nn else None,
                             "max": max(nn) if nn else None, "mediana": r3(mediana(nn))}
 
-    por_ref = [(id_, clases_de(c, d["dur"])) for id_, c, d in zip(refs, carpetas, datos)]
+    por_ref = [(id_,) + clases_de(c, d["dur"]) for id_, c, d in zip(refs, carpetas, datos)]
+    avisos = avisos_de(por_ref)
     clases = {}
     for grupo, _ in GRUPOS:
         clases[grupo] = {}
-        for clase in sorted({cl for _, g in por_ref for cl in g[grupo]}):
-            pm = {id_: r3(g[grupo].get(clase, 0.0)) for id_, g in por_ref}
+        for clase in sorted({cl for _, g, _, _ in por_ref for cl in g[grupo]}):
+            pm = {id_: r3(g[grupo].get(clase, 0.0)) for id_, g, _, _ in por_ref}
             vals = list(pm.values())
             clases[grupo][clase] = {
-                "por_min": pm, "presente_en": sum(1 for _, g in por_ref if g[grupo].get(clase)),
+                "por_min": pm,
+                "presente_en": sum(1 for _, g, _, _ in por_ref if g[grupo].get(clase)),
                 "min": min(vals), "max": max(vals), "mediana": r3(mediana(vals))}
 
     votos, fuentes = {}, {}
@@ -230,7 +256,8 @@ def main(argv):
         "duracion_s": {id_: r3(d["dur"]) for id_, d in zip(refs, datos)},
         "metricas": metricas, "clases": clases,
         "musica": {"votos": votos, "fuente": fuentes, "hay": hay},
-        "contradicciones": contras}, ensure_ascii=False, indent=2), encoding="utf-8")
+        "contradicciones": contras, "avisos": avisos}, ensure_ascii=False, indent=2),
+        encoding="utf-8")
 
     for nombre, _ in MEDIDAS:
         m = metricas[nombre]
@@ -243,6 +270,8 @@ def main(argv):
             print(f"{grupo} {clase} {num(v['min'])}–{num(v['max'])}/min · en {v['presente_en']} de {n}")
     for c in contras:
         print(f"! {c}")
+    for a in avisos:
+        print(f"AVISO {a}")
     print(f"OK {n} referencias")
     return 0
 
