@@ -1,0 +1,431 @@
+{
+  "referencias": [
+    "alex-hormozi-21flGkcZO3A"
+  ],
+  "duracion_s": {
+    "alex-hormozi-21flGkcZO3A": 620.854
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 6.764
+      },
+      "n": 1,
+      "min": 6.764,
+      "max": 6.764,
+      "mediana": 6.764
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 5.739
+      },
+      "n": 1,
+      "min": 5.739,
+      "max": 5.739,
+      "mediana": 5.739
+    },
+    "ritmo.quieto_pct": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 7.223
+      },
+      "n": 1,
+      "min": 7.223,
+      "max": 7.223,
+      "mediana": 7.223
+    },
+    "ritmo.cambios_por_min": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 9.47
+      },
+      "n": 1,
+      "min": 9.47,
+      "max": 9.47,
+      "mediana": 9.47
+    },
+    "ritmo.s_por_cambio": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 6.27
+      },
+      "n": 1,
+      "min": 6.27,
+      "max": 6.27,
+      "mediana": 6.27
+    },
+    "ritmo.palabras_por_plano": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 23.82
+      },
+      "n": 1,
+      "min": 23.82,
+      "max": 23.82,
+      "mediana": 23.82
+    },
+    "ritmo.cambios_entre_oraciones_pct": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 37.76
+      },
+      "n": 1,
+      "min": 37.76,
+      "max": 37.76,
+      "mediana": 37.76
+    },
+    "ritmo.cambios_en_enfasis_pct": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 28.57
+      },
+      "n": 1,
+      "min": 28.57,
+      "max": 28.57,
+      "mediana": 28.57
+    },
+    "habla.palabras_por_s": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 3.8
+      },
+      "n": 1,
+      "min": 3.8,
+      "max": 3.8,
+      "mediana": 3.8
+    },
+    "habla.tiempo_hablando_pct": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 65.1
+      },
+      "n": 1,
+      "min": 65.1,
+      "max": 65.1,
+      "mediana": 65.1
+    },
+    "habla.pausa_mediana_s": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "habla.pausa_p90_s": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 0.2
+      },
+      "n": 1,
+      "min": 0.2,
+      "max": 0.2,
+      "mediana": 0.2
+    },
+    "habla.pausas_mas_03_por_min": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 18.265
+      },
+      "n": 1,
+      "min": 18.265,
+      "max": 18.265,
+      "mediana": 18.265
+    },
+    "voz.lufs": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": -16.7
+      },
+      "n": 1,
+      "min": -16.7,
+      "max": -16.7,
+      "mediana": -16.7
+    },
+    "voz.lra": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 3.5
+      },
+      "n": 1,
+      "min": 3.5,
+      "max": 3.5,
+      "mediana": 3.5
+    },
+    "voz.sobre_fondo_db": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 35.6
+      },
+      "n": 1,
+      "min": 35.6,
+      "max": 35.6,
+      "mediana": 35.6
+    },
+    "efectos.por_min": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 1.45
+      },
+      "n": 1,
+      "min": 1.45,
+      "max": 1.45,
+      "mediana": 1.45
+    },
+    "efectos.detectados_por_min": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 2.996
+      },
+      "n": 1,
+      "min": 2.996,
+      "max": 2.996,
+      "mediana": 2.996
+    },
+    "musica.cobertura": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "musica.bajo_la_voz_db": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "musica.ducking_db": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "musica.tempo_bpm": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "final.lufs": {
+      "valores": {
+        "alex-hormozi-21flGkcZO3A": -16.6
+      },
+      "n": 1,
+      "min": -16.6,
+      "max": -16.6,
+      "mediana": -16.6
+    }
+  },
+  "clases": {
+    "sonido": {
+      "CIERRE": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.097
+        },
+        "presente_en": 1,
+        "min": 0.097,
+        "max": 0.097,
+        "mediana": 0.097
+      },
+      "CLICK": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.29
+        },
+        "presente_en": 1,
+        "min": 0.29,
+        "max": 0.29,
+        "mediana": 0.29
+      },
+      "COLA": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.387
+        },
+        "presente_en": 1,
+        "min": 0.387,
+        "max": 0.387,
+        "mediana": 0.387
+      },
+      "DESCARTE_VOZ": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.29
+        },
+        "presente_en": 1,
+        "min": 0.29,
+        "max": 0.29,
+        "mediana": 0.29
+      },
+      "DROP_BOOM": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.097
+        },
+        "presente_en": 1,
+        "min": 0.097,
+        "max": 0.097,
+        "mediana": 0.097
+      },
+      "FOLEY": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.676
+        },
+        "presente_en": 1,
+        "min": 0.676,
+        "max": 0.676,
+        "mediana": 0.676
+      },
+      "GOLPE_GRAVE": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.58
+        },
+        "presente_en": 1,
+        "min": 0.58,
+        "max": 0.58,
+        "mediana": 0.58
+      },
+      "INCIERTO": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.193
+        },
+        "presente_en": 1,
+        "min": 0.193,
+        "max": 0.193,
+        "mediana": 0.193
+      },
+      "PING": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.193
+        },
+        "presente_en": 1,
+        "min": 0.193,
+        "max": 0.193,
+        "mediana": 0.193
+      },
+      "WHOOSH": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.193
+        },
+        "presente_en": 1,
+        "min": 0.193,
+        "max": 0.193,
+        "mediana": 0.193
+      }
+    },
+    "visual": {
+      "BRILLO": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.193
+        },
+        "presente_en": 1,
+        "min": 0.193,
+        "max": 0.193,
+        "mediana": 0.193
+      },
+      "CONTADOR": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.58
+        },
+        "presente_en": 1,
+        "min": 0.58,
+        "max": 0.58,
+        "mediana": 0.58
+      },
+      "FRASE_CRECE": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.387
+        },
+        "presente_en": 1,
+        "min": 0.387,
+        "max": 0.387,
+        "mediana": 0.387
+      },
+      "FRASE_NUEVA": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.193
+        },
+        "presente_en": 1,
+        "min": 0.193,
+        "max": 0.193,
+        "mediana": 0.193
+      },
+      "FRASE_SALE": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.193
+        },
+        "presente_en": 1,
+        "min": 0.193,
+        "max": 0.193,
+        "mediana": 0.193
+      },
+      "GRAFICO_SE_ARMA": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.097
+        },
+        "presente_en": 1,
+        "min": 0.097,
+        "max": 0.097,
+        "mediana": 0.097
+      },
+      "JUMP_CUT": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.58
+        },
+        "presente_en": 1,
+        "min": 0.58,
+        "max": 0.58,
+        "mediana": 0.58
+      },
+      "MOV_3D": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.966
+        },
+        "presente_en": 1,
+        "min": 0.966,
+        "max": 0.966,
+        "mediana": 0.966
+      },
+      "PANEL_SE_ARMA": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.097
+        },
+        "presente_en": 1,
+        "min": 0.097,
+        "max": 0.097,
+        "mediana": 0.097
+      },
+      "ROTULO_ENLACE": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.29
+        },
+        "presente_en": 1,
+        "min": 0.29,
+        "max": 0.29,
+        "mediana": 0.29
+      },
+      "SIN_EDICION": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.966
+        },
+        "presente_en": 1,
+        "min": 0.966,
+        "max": 0.966,
+        "mediana": 0.966
+      },
+      "ZOOM_ANIMADO": {
+        "por_min": {
+          "alex-hormozi-21flGkcZO3A": 0.097
+        },
+        "presente_en": 1,
+        "min": 0.097,
+        "max": 0.097,
+        "mediana": 0.097
+      }
+    }
+  },
+  "musica": {
+    "votos": {
+      "alex-hormozi-21flGkcZO3A": false
+    },
+    "fuente": {
+      "alex-hormozi-21flGkcZO3A": "medida"
+    },
+    "hay": false
+  },
+  "contradicciones": []
+}

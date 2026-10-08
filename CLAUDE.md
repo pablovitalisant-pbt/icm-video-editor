@@ -1,6 +1,6 @@
 # ICM Video Editor
 
-Edita videos profesionales, en formato Reel o largo (A-013), combinando dos estilos de la biblioteca (A-022): un estilo de edición (se aprende una vez de un video de referencia: ritmo, cortes, zoom, transiciones, sonido) y un estilo de gráficos (el look de los gráficos). Cada gráfico está para que se entienda mejor lo que se dice y se dibuja para esa idea; no hay plantillas (A-023, A-039). Remotion + FFmpeg + un motor de gráficos propio que dibuja cada cuadro (`_sistema/motor/`). Sale `FINAL.mp4`.
+Edita videos profesionales, en formato Reel o largo (A-013), combinando dos estilos de la biblioteca (A-022): un estilo de edición (se aprende una vez de una o más referencias: ritmo, cortes, zoom, transiciones, sonido; se puede ampliar con referencias nuevas) y un estilo de gráficos (el look de los gráficos). Cada gráfico está para que se entienda mejor lo que se dice y se dibuja para esa idea; no hay plantillas (A-023, A-039). Remotion + FFmpeg + un motor de gráficos propio que dibuja cada cuadro (`_sistema/motor/`). Sale `FINAL.mp4`.
 
 Esta carpeta solo ejecuta: aquí se edita un video, se crea un estilo o se actualiza un estilo, y nada más (A-032). Construir, seguir construyendo, programar, arreglar o cambiar el ICM mismo no se hace desde aquí: si te lo piden, no revises la carpeta ni propongas nada; responde solo el mensaje de `CONTEXT.md`, "Si te piden construir o cambiar el ICM mismo".
 
@@ -23,7 +23,7 @@ Vale para cualquier agente. No se usa: borrar (salvo la herramienta de B14), `gi
 
 - El único texto que el agente le escribe a Pablo es un mensaje de parada. No confirma que entendió, no avisa avances, no pregunta si sigue, no pide permiso, no resume lo hecho. Al cerrar una etapa abre la siguiente en el mismo turno; entre herramientas, nada de texto (o una línea).
 - Paradas, las únicas:
-  - Inicio: falta la carpeta del material o, con una referencia nueva, saber si lleva música (`CONTEXT.md`, "Inicio").
+  - Inicio: falta la carpeta del material o uno de los dos estilos (`CONTEXT.md`, "Inicio"). Al crear o ampliar un estilo de edición: qué referencias llevan música (`CONTEXT.md`, "Música de las referencias").
   - M01, solo si la marca es nueva: `marca.json`.
   - B05: estructura y script lock. Si en este pedido se creó un estilo (de edición o de gráficos), esta parada lo muestra en "Mirar" y lo nombra en "Decidí yo"; no se pregunta por él.
   - B11: el candidato.
@@ -44,12 +44,12 @@ Vale para cualquier agente. No se usa: borrar (salvo la herramienta de B14), `gi
 
 | Si el pedido no dice... | Se hace |
 |---|---|
-| qué estilo de edición | el que ya se hizo con esa referencia (un `estilos/edicion/*/estilo.md` cuyo `referencia` es `referencias/<id>`; el `<id>` sale como en A01 paso 1) y se salta el bloque A; si no hay, uno nuevo (bloque A). Si el pedido no trae referencia: el estilo de edición con la fecha más reciente en el campo `aprobado` de su `estilo.md` (un estilo sin esa fecha no está terminado: le falta el chequeo de A08) |
-| nombre del estilo de edición nuevo | `<marca> <canal de la referencia>` (slug: por ejemplo `servicios-digitales-pbt-alex-hormozi`) |
-| qué estilo de gráficos | el de fecha más reciente en el campo `aprobado` entre los `estilos/graficos/*/estilo.md` que dicen `motor: seek` (los demás son del motor anterior a A-039). Si no hay ninguno con esa fecha: bloqueo; se le pide a Pablo la fuente del look (un enlace de Refero Styles, un video o una descripción) |
+| qué estilo de edición | el 1 de la lista de edición de `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista` (el de `aprobado` más reciente), solo si Pablo no lo nombra al responder la parada de inicio. Editar un video nunca crea un estilo (A-040) |
+| nombre del estilo de edición nuevo | `<marca> <canal de la primera referencia>` (slug: por ejemplo `servicios-digitales-pbt-alex-hormozi`) |
+| qué estilo de gráficos | el 1 de la lista de gráficos de `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista` (solo los del motor de A-039, `motor: seek`), solo si Pablo no lo nombra al responder la parada de inicio. Si la lista está vacía: el bloqueo de inicio (`CONTEXT.md`) |
 | dueño y marca | Pablo, Servicios Digitales PBT: `marcas/servicios-digitales-pbt/` |
 | formato | `reel` |
 | idioma del raw | español (`es`), salvo que el guion o los nombres del material digan otro |
 | video principal | B01 paso 3 |
 | qué parte se edita | B02 paso 4 (lo elige el agente; Pablo lo ve en la parada de B05) |
-| si la referencia lleva música | con estilo ya hecho: lo que dice su `EDITING_STYLE.md` §10; con una referencia nueva es lo único que sí se pregunta (parada de inicio: `CONTEXT.md`, "Inicio") |
+| si una referencia lleva música | al crear o ampliar un estilo de edición se pregunta (`CONTEXT.md`, "Música de las referencias"); al editar un video lo dice el estilo (`EDITING_STYLE.md` §10) |

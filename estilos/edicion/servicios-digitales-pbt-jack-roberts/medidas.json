@@ -1,0 +1,241 @@
+{
+  "referencias": [
+    "jack-roberts-wSZOGKzo3qE"
+  ],
+  "duracion_s": {
+    "jack-roberts-wSZOGKzo3qE": 29.496
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 52.776
+      },
+      "n": 1,
+      "min": 52.776,
+      "max": 52.776,
+      "mediana": 52.776
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 1.101
+      },
+      "n": 1,
+      "min": 1.101,
+      "max": 1.101,
+      "mediana": 1.101
+    },
+    "ritmo.quieto_pct": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "ritmo.cambios_por_min": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 58.87
+      },
+      "n": 1,
+      "min": 58.87,
+      "max": 58.87,
+      "mediana": 58.87
+    },
+    "ritmo.s_por_cambio": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 0.99
+      },
+      "n": 1,
+      "min": 0.99,
+      "max": 0.99,
+      "mediana": 0.99
+    },
+    "ritmo.palabras_por_plano": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 3.4
+      },
+      "n": 1,
+      "min": 3.4,
+      "max": 3.4,
+      "mediana": 3.4
+    },
+    "ritmo.cambios_entre_oraciones_pct": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 27.59
+      },
+      "n": 1,
+      "min": 27.59,
+      "max": 27.59,
+      "mediana": 27.59
+    },
+    "ritmo.cambios_en_enfasis_pct": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 24.14
+      },
+      "n": 1,
+      "min": 24.14,
+      "max": 24.14,
+      "mediana": 24.14
+    },
+    "habla.palabras_por_s": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 3.52
+      },
+      "n": 1,
+      "min": 3.52,
+      "max": 3.52,
+      "mediana": 3.52
+    },
+    "habla.tiempo_hablando_pct": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 74.7
+      },
+      "n": 1,
+      "min": 74.7,
+      "max": 74.7,
+      "mediana": 74.7
+    },
+    "habla.pausa_mediana_s": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "habla.pausa_p90_s": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 0.2
+      },
+      "n": 1,
+      "min": 0.2,
+      "max": 0.2,
+      "mediana": 0.2
+    },
+    "habla.pausas_mas_03_por_min": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 2.034
+      },
+      "n": 1,
+      "min": 2.034,
+      "max": 2.034,
+      "mediana": 2.034
+    },
+    "voz.lufs": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": -13.5
+      },
+      "n": 1,
+      "min": -13.5,
+      "max": -13.5,
+      "mediana": -13.5
+    },
+    "voz.lra": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 2.9
+      },
+      "n": 1,
+      "min": 2.9,
+      "max": 2.9,
+      "mediana": 2.9
+    },
+    "voz.sobre_fondo_db": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "efectos.por_min": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "efectos.detectados_por_min": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "musica.cobertura": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 0.981
+      },
+      "n": 1,
+      "min": 0.981,
+      "max": 0.981,
+      "mediana": 0.981
+    },
+    "musica.bajo_la_voz_db": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 11.2
+      },
+      "n": 1,
+      "min": 11.2,
+      "max": 11.2,
+      "mediana": 11.2
+    },
+    "musica.ducking_db": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "musica.tempo_bpm": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": 109.1
+      },
+      "n": 1,
+      "min": 109.1,
+      "max": 109.1,
+      "mediana": 109.1
+    },
+    "final.lufs": {
+      "valores": {
+        "jack-roberts-wSZOGKzo3qE": -12.6
+      },
+      "n": 1,
+      "min": -12.6,
+      "max": -12.6,
+      "mediana": -12.6
+    }
+  },
+  "clases": {
+    "sonido": {},
+    "visual": {
+      "GRAFICO_SE_ARMA": {
+        "por_min": {
+          "jack-roberts-wSZOGKzo3qE": 6.102
+        },
+        "presente_en": 1,
+        "min": 6.102,
+        "max": 6.102,
+        "mediana": 6.102
+      }
+    }
+  },
+  "musica": {
+    "votos": {
+      "jack-roberts-wSZOGKzo3qE": true
+    },
+    "fuente": {
+      "jack-roberts-wSZOGKzo3qE": "medida"
+    },
+    "hay": true
+  },
+  "contradicciones": []
+}

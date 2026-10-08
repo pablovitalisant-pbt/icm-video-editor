@@ -1,26 +1,31 @@
 # ICM Video Editor — a dónde ir
 
-Entra un pedido de Pablo: una carpeta con el material grabado y, si quiere, un video de referencia. Sale `videos/<id>/final/FINAL.mp4` con su `REPORTE.md`; si el pedido era un estilo, sale el estilo en `estilos/`.
+Entra un pedido de Pablo: una carpeta con el material grabado y los dos estilos con que se edita (uno de edición y uno de gráficos), o el pedido de crear o ampliar un estilo. Sale `videos/<id>/final/FINAL.mp4` con su `REPORTE.md`; si el pedido era un estilo, sale el estilo en `estilos/`.
 
 Las reglas que valen en todas las rutas están en `CLAUDE.md`. Este archivo solo dice a dónde ir.
 
 ## Inicio: si te piden iniciar, ejecutar o comenzar el ICM
 
-Es para editar un video: la ruta "editar con una referencia y una carpeta de material" de "Rutas del agente editor", más abajo, ejecutada por ti. No es para informar el estado del proyecto ni para retomar un video anterior (eso se hace solo si Pablo nombra ese video).
+Es para editar un video: la ruta "editar un video" de "Rutas del agente editor", más abajo, ejecutada por ti. No es para informar el estado del proyecto ni para retomar un video anterior (eso se hace solo si Pablo nombra ese video). Editar un video no crea estilos (A-040): los estilos se crean y se amplían con sus propias rutas, antes y aparte.
 
-- Si el pedido trae la carpeta del material: empieza por la primera etapa de la ruta, sin anunciarlo (única excepción: la pregunta por la música, más abajo).
-- Si no la trae, un solo mensaje y nada más (sin opciones, sin resumen, sin leer más archivos):
-  ```
-  PARADA inicio: falta el material del video
-  Pregunta: ¿en qué carpeta está el material (el video grabado y, si hay, el guion y el material de apoyo)? Si quieres el estilo de edición de otro video, dame también esa referencia (URL o archivo) y dime si ese video lleva música de fondo (sí o no).
-  ```
-- Si trae la carpeta y una referencia con la que todavía no hay estilo de edición, pero no dice si esa referencia lleva música: un solo mensaje y nada más (A-030):
-  ```
-  PARADA inicio: falta saber si la referencia lleva música
-  Pregunta: ¿el video de referencia lleva música de fondo? (sí o no)
-  ```
-  La respuesta se guarda en A01 (`musica_declarada`) y la usa A05. Si ya hay estilo de edición con esa referencia, o el pedido no trae referencia, no se pregunta: lo dice el estilo.
-
+1. La lista de estilos listos: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista`.
+2. Si el pedido trae la carpeta del material y nombra los dos estilos (por nombre, slug o número de la lista), empieza por la primera etapa de la ruta, sin anunciarlo.
+3. Si falta la carpeta o falta algún estilo, un solo mensaje y nada más (sin opciones aparte, sin resumen, sin leer más archivos), con las dos listas tal como las da la herramienta (solo las secciones de edición y de gráficos):
+   ```
+   PARADA inicio: falta <la carpeta del material | el estilo de edición | el estilo de gráficos>
+   Estilos de edición:
+   <lista>
+   Estilos de gráficos:
+   <lista>
+   Pregunta: ¿<en qué carpeta está el material (el video grabado y, si hay, el guion y el material de apoyo) y> qué estilo de edición y qué estilo de gráficos uso? (número o nombre; si no dices, el 1 de cada lista)
+   ```
+   Lo que el pedido ya trae no se vuelve a preguntar (se saca de la línea 1 y de la pregunta). Si Pablo responde sin nombrar un estilo, se usa el 1 de esa lista y se anota en el "Decidí yo" de B05.
+4. Si un grupo dice `(ninguno)`, o el pedido nombra un estilo que no está en la lista, o trae una referencia (un video o un enlace) en vez de un estilo: un solo mensaje y nada más:
+   ```
+   BLOQUEO inicio: <el estilo X no existe | no hay estilos de edición | no hay estilos de gráficos | una referencia no es un estilo>
+   Pregunta: ¿creo primero el estilo con esas referencias (dime el nombre y las referencias) y después edito el video?
+   ```
+   Con su sí, se hace la ruta de crear el estilo y, cuando termina, la de editar el video, en el mismo pedido.
 ## Si te piden construir o cambiar el ICM mismo
 
 Vale para cualquier pedido de construir, seguir construyendo, terminar, programar, arreglar, mejorar o cambiar el ICM: sus etapas, sus herramientas, sus reglas o estos archivos de entrada. Ese trabajo no se hace desde esta carpeta (A-032): aquí solo se editan videos y se crean o actualizan estilos. Un solo mensaje y nada más (sin leer más archivos, sin correr comandos, sin informar el estado de la carpeta, sin proponer pendientes):
@@ -36,17 +41,27 @@ Una etapa que no aparece aquí no existe para el agente editor. Cada ruta se pue
 
 | Si Pablo pide | Ir a |
 |---|---|
-| editar con una referencia y una carpeta de material (lo normal; modo de ejecución de `CLAUDE.md`) | si ya hay estilo de edición con esa referencia, directo a "editar un video"; si no, primero "crear un estilo de edición" y después "editar un video", en el mismo pedido |
 | cambiar, agregar o quitar algo de un estilo de gráficos (el look: colores, letras, formas, movimiento) | `etapas/U02_actualizar-graficos/CONTEXT.md`, y nada más |
 | cambiar, agregar o quitar algo de un estilo de edición (cortes, ritmo, zoom, transiciones, sonidos) | `etapas/U01_actualizar-edicion/CONTEXT.md`, y nada más |
-| crear un estilo de gráficos (desde un enlace de Refero Styles, un video o una descripción) | `etapas/G01_look/CONTEXT.md` y después `etapas/G02_kit-y-catalogo/CONTEXT.md` (sin parada: A-027) |
-| crear un estilo de edición (nombre + video de referencia) | `etapas/A01_ingesta-referencia/CONTEXT.md`; después, en orden: `etapas/A02_analisis-tecnico/CONTEXT.md`, `etapas/A03_transcripcion-referencia/CONTEXT.md`, `etapas/A04_visual/CONTEXT.md`, `etapas/A05_audio/CONTEXT.md`, `etapas/A06_narrativa/CONTEXT.md`, `etapas/A07_estilo/CONTEXT.md`, `etapas/A08_sistema-de-estilo/CONTEXT.md` (sin parada: A-027) |
+| crear un estilo de gráficos (nombre + una o más fuentes: imágenes, videos, enlaces de Refero Styles o una descripción) | `etapas/G01_look/CONTEXT.md` y después `etapas/G02_kit-y-catalogo/CONTEXT.md` (sin parada: A-027) |
+| agregar fuentes a un estilo de gráficos que ya existe | `etapas/G01_look/CONTEXT.md` ("Agregar fuentes") y después `etapas/G02_kit-y-catalogo/CONTEXT.md` |
+| crear un estilo de edición (nombre + una o más referencias: videos o enlaces) | si Pablo no dijo qué referencias llevan música de fondo, primero la parada de abajo ("Música de las referencias"); después, por cada referencia, en orden: `etapas/A01_ingesta-referencia/CONTEXT.md`, `etapas/A02_analisis-tecnico/CONTEXT.md`, `etapas/A03_transcripcion-referencia/CONTEXT.md`, `etapas/A04_visual/CONTEXT.md`, `etapas/A05_audio/CONTEXT.md` y `etapas/A06_narrativa/CONTEXT.md`; con todas analizadas, `etapas/A07_estilo/CONTEXT.md` y `etapas/A08_sistema-de-estilo/CONTEXT.md` (sin parada: A-027) |
+| agregar referencias a un estilo de edición que ya existe | lo mismo que crear, solo con las referencias nuevas: A01 ("Agregar a un estilo") a A06 para cada una, y después A07 y A08 de nuevo con todas. Lo que Pablo cambió a mano (`ajustes.md`) se conserva |
 | la marca de un dueño nuevo | `etapas/M01_marca/CONTEXT.md` (parada de Pablo) |
-| seguir un estilo a medias | ver qué salidas ya existen en `referencias/<id>/`, `estilos/edicion/<slug>/` o `estilos/graficos/<slug>/` (cada CONTEXT.md dice las suyas) y seguir con la primera etapa sin salida |
+| seguir un estilo a medias | `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --estado <slug>`: su línea `SIGUIENTE` dice la etapa (y la referencia) con que se sigue |
 | editar un video (estilo de edición + estilo de gráficos + formato + material) | `etapas/B01_ingesta-video/CONTEXT.md`; después `etapas/B02_transcripcion-raw/CONTEXT.md`, `etapas/B03_visual-raw/CONTEXT.md`, `etapas/B04_mapa-contenido/CONTEXT.md`, `etapas/B05_estructura/CONTEXT.md` (parada de Pablo), `etapas/B06_momentos-visuales/CONTEXT.md`, `etapas/B07_plan/CONTEXT.md`, `etapas/B08_corte/CONTEXT.md`, `etapas/B09_voz-y-mezcla/CONTEXT.md`, `etapas/B10_render/CONTEXT.md`, `etapas/B10b_graficos/CONTEXT.md`, `etapas/B10c_critica/CONTEXT.md` y `etapas/B11_revision/CONTEXT.md` (parada de Pablo), `etapas/B12_entrega/CONTEXT.md`. B13 (portada y textos de publicación) todavía no está documentada: si Pablo la pide, parar y avisar |
 | seguir un video a medias (Pablo lo nombra) | `videos/<id>/ejecucion.md` (qué etapas se hicieron) y las salidas que ya existen en `videos/<id>/` (cada CONTEXT.md de la ruta "editar un video" dice las suyas): seguir con la primera etapa de esa ruta que no tiene sus salidas, y de ahí en orden. Si el video trae `limpieza.json`, fue limpiado después de entregarse: cómo se vuelve a tener su candidato está en `etapas/B14_limpieza/CONTEXT.md`, "Reabrir un video limpiado" |
 | limpiar un video entregado, liberar su espacio (Pablo lo nombra, o dice todos los entregados) | `etapas/B14_limpieza/CONTEXT.md`, y nada más |
 | construir, seguir construyendo, programar, arreglar o cambiar el ICM mismo | no es una ruta: el mensaje de "Si te piden construir o cambiar el ICM mismo", más arriba, y nada más |
+
+### Música de las referencias (crear o ampliar un estilo de edición)
+
+Si el pedido no dice qué referencias llevan música de fondo, un solo mensaje y nada más (A-030):
+```
+PARADA crear-estilo: falta saber qué referencias llevan música
+Pregunta: ¿cuáles de estas referencias llevan música de fondo? <lista numerada de las referencias> (números, "todas" o "ninguna")
+```
+La respuesta se guarda en A01 (`musica_declarada` de cada referencia) y la usa A05. Una referencia ya analizada no se pregunta.
 
 ## Dónde está cada cosa
 

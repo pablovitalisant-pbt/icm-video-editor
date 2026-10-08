@@ -3,7 +3,8 @@ nombre: Servicios Digitales PBT
 slug: servicios-digitales-pbt
 dueño: Servicios Digitales PBT (Pablo)
 marca: marcas/servicios-digitales-pbt
-referencia: referencias/alex-hormozi-21flGkcZO3A
+referencias:
+- referencias/alex-hormozi-21flGkcZO3A
 creado: 2026-09-30
 aprobado: 2026-09-30 (A-016)
 ---

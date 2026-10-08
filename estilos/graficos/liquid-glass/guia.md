@@ -1,6 +1,6 @@
 # Liquid Glass — gramática del look
 
-Sale de `referencia/referencia.jpg`. Se toma su gramática, nunca su contenido (no se copian sus pantallas, textos ni íconos).
+Sale de `referencia/f1` (todos los puntos). Se toma su gramática, nunca su contenido (no se copian sus pantallas, textos ni íconos).
 
 1. Vidrio real: esquinas muy redondeadas (radio 40 a 60 px), relleno claro translúcido, borde blanco fino de 2 px; detrás, la persona misma desenfocada (`ctx.filter = 'blur(...)'` sobre su cuadro, recortado a la forma del panel): vidrio esmerilado, nunca una caja opaca.
 2. Fondo vivo: manchas radiales magenta → naranja → violeta que derivan lento; sobre la persona, en modo `screen` y suaves: tiñen, nunca tapan. Donde no está la persona, el violeta profundo de la referencia (#2A0A5E a #4A0E8F).

@@ -3,7 +3,8 @@ nombre: Servicios Digitales PBT Jack Roberts
 slug: servicios-digitales-pbt-jack-roberts
 dueño: Servicios Digitales PBT (Pablo)
 marca: marcas/servicios-digitales-pbt
-referencia: referencias/jack-roberts-wSZOGKzo3qE
+referencias:
+- referencias/jack-roberts-wSZOGKzo3qE
 creado: 2026-10-03
 aprobado: 2026-10-03 (Pablo, parada A07)
 ---

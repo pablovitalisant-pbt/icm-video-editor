@@ -1,0 +1,313 @@
+"""S-111: juntar.py — las medidas de varias referencias en un solo archivo.
+
+Referencias sintéticas armadas a mano (JSON y TSV), sin medios reales.
+"""
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERRAMIENTAS = Path(__file__).resolve().parents[1]
+JUNTAR = HERRAMIENTAS / "juntar.py"
+
+ORDEN = [
+    "ritmo.eventos_por_min",
+    "ritmo.mediana_entre_eventos_s",
+    "ritmo.quieto_pct",
+    "ritmo.cambios_por_min",
+    "ritmo.s_por_cambio",
+    "ritmo.palabras_por_plano",
+    "ritmo.cambios_entre_oraciones_pct",
+    "ritmo.cambios_en_enfasis_pct",
+    "habla.palabras_por_s",
+    "habla.tiempo_hablando_pct",
+    "habla.pausa_mediana_s",
+    "habla.pausa_p90_s",
+    "habla.pausas_mas_03_por_min",
+    "voz.lufs",
+    "voz.lra",
+    "voz.sobre_fondo_db",
+    "efectos.por_min",
+    "efectos.detectados_por_min",
+    "musica.cobertura",
+    "musica.bajo_la_voz_db",
+    "musica.ducking_db",
+    "musica.tempo_bpm",
+    "final.lufs",
+]
+
+_DEF = object()
+
+
+def escribir_json(ruta, obj):
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def escribir_texto(ruta, texto):
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(texto, encoding="utf-8")
+
+
+def armar_ref(raiz, id_, duracion=60.0, *, eventos_por_minuto=6.0, mediana_entre_eventos_s=10.0,
+              s_quietos=6.0, cambios_por_min=6.0, s_por_cambio=10.0, palabras_por_plano=40.0,
+              entre_oraciones=50.0, enfasis=25.0, efectos_por_min=3.0, palabras_por_s=3.0,
+              tiempo_hablando_pct=60.0, pausa_mediana_s=0.2, pausa_p90_s=0.8, n_mas_03=6,
+              lufs_voz=-15.0, lra=4.0, sobre_fondo=20.0, final_lufs=-14.0,
+              cobertura=0.5, tramos=_DEF, bajo_la_voz=_DEF, tempo=_DEF, sonidos=3,
+              hay_musica=True, musica_declarada=None,
+              suaves="n\tt\tclase\n1\t1\tJUMP_CUT\n",
+              sfx_tsv="n\tinicio\tclase\n1\t1\tCLICK\n",
+              omitir=(), romper=()):
+    """Arma una carpeta de referencia completa. `_DEF` deja el valor por defecto;
+    None escribe null."""
+    if tramos is _DEF:
+        tramos = [{"bajo_la_voz_db": 10.0}]
+    if bajo_la_voz is _DEF:
+        bajo_la_voz = {"ducking_db": -6.0}
+    if tempo is _DEF:
+        tempo = 120.0
+    carpeta = raiz / id_
+    a = carpeta / "analisis"
+    escribir_json(a / "reference-technical.json",
+                  {"video": {"duracion_s": duracion},
+                   "audio": {"loudness": {"integrado_lufs": final_lufs}}})
+    escribir_json(a / "eventos" / "eventos.json",
+                  {"resumen": {"eventos_por_minuto": eventos_por_minuto,
+                               "mediana_entre_eventos_s": mediana_entre_eventos_s,
+                               "s_quietos": s_quietos}})
+    escribir_json(a / "narrativa" / "densidad.json",
+                  {"global": {"cambios_por_min": cambios_por_min,
+                              "s_por_cambio": s_por_cambio,
+                              "palabras_por_plano": palabras_por_plano,
+                              "cambios_entre_oraciones_pct": entre_oraciones,
+                              "cambios_en_enfasis_pct": enfasis,
+                              "efectos_por_min": efectos_por_min}})
+    escribir_json(a / "audio" / "voz.json",
+                  {"habla": {"palabras_por_s": palabras_por_s,
+                             "tiempo_hablando_pct": tiempo_hablando_pct},
+                   "pausas": {"mediana_entre_palabras_s": pausa_mediana_s,
+                              "p90_entre_palabras_s": pausa_p90_s, "n_mas_03": n_mas_03},
+                   "voz": {"integrado_lufs": lufs_voz, "rango_lra": lra},
+                   "fondo": {"voz_sobre_fondo_db": sobre_fondo}})
+    escribir_json(a / "audio" / "musica.json",
+                  {"cobertura": cobertura, "tramos": tramos, "bajo_la_voz": bajo_la_voz,
+                   "tempo_bpm": tempo, "hay_musica": hay_musica})
+    escribir_json(a / "audio" / "sfx" / "sfx.json", {"resumen": {"n": sonidos}})
+    if musica_declarada is not None:
+        escribir_json(carpeta / "ingesta.json", {"musica_declarada": musica_declarada})
+    escribir_texto(a / "_exploracion" / "suaves_clasificados.tsv", suaves)
+    escribir_texto(a / "audio" / "_exploracion" / "sfx_clasificados.tsv", sfx_tsv)
+    for rel in omitir:
+        (carpeta / rel).unlink()
+    for rel in romper:
+        (carpeta / rel).write_text("{ roto", encoding="utf-8")
+    return carpeta
+
+
+def correr(salida, *carpetas):
+    if not JUNTAR.exists():
+        raise AssertionError("todavía no existe juntar.py")
+    return subprocess.run([sys.executable, str(JUNTAR), str(salida)]
+                          + [str(c) for c in carpetas],
+                          capture_output=True, text=True, encoding="utf-8")
+
+
+class TestJuntar(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def base(self):
+        r1 = armar_ref(self.raiz, "r1", 100.0, eventos_por_minuto=6.0, mediana_entre_eventos_s=10.0,
+                       s_quietos=20.0, cambios_por_min=12.0, s_por_cambio=5.0,
+                       palabras_por_plano=40.0, entre_oraciones=50.0, enfasis=25.0,
+                       efectos_por_min=3.0, palabras_por_s=3.0, tiempo_hablando_pct=70.0,
+                       pausa_mediana_s=0.2, pausa_p90_s=0.8, n_mas_03=30, lufs_voz=-15.0,
+                       lra=4.0, sobre_fondo=20.0, final_lufs=-14.0, cobertura=0.5,
+                       tramos=[{"bajo_la_voz_db": 10.0}, {"bajo_la_voz_db": 12.0}],
+                       bajo_la_voz={"ducking_db": -6.0}, tempo=120.0, sonidos=5,
+                       hay_musica=True, musica_declarada="si",
+                       suaves="n\tt\tclase\n1\t1\tJUMP_CUT\n2\t2\tJUMP_CUT\n",
+                       sfx_tsv="n\tinicio\tclase\n1\t1\tCLICK\n")
+        r2 = armar_ref(self.raiz, "r2", 200.0, eventos_por_minuto=5.0, mediana_entre_eventos_s=11.0,
+                       s_quietos=40.0, cambios_por_min=10.0, s_por_cambio=6.0,
+                       palabras_por_plano=45.0, entre_oraciones=45.0, enfasis=30.0,
+                       efectos_por_min=3.0, palabras_por_s=3.5, tiempo_hablando_pct=65.0,
+                       pausa_mediana_s=0.25, pausa_p90_s=0.9, n_mas_03=40, lufs_voz=-16.0,
+                       lra=4.0, sobre_fondo=22.0, final_lufs=-16.0, cobertura=0.4,
+                       tramos=[{"bajo_la_voz_db": None}], bajo_la_voz=None, tempo=None,
+                       sonidos=10, hay_musica=True, musica_declarada="si",
+                       suaves="1\t1\tJUMP_CUT\n\n2\t2\tJUMP_CUT\n", sfx_tsv="")
+        r3 = armar_ref(self.raiz, "r3", 300.0, eventos_por_minuto=4.0, mediana_entre_eventos_s=12.0,
+                       s_quietos=60.0, cambios_por_min=8.0, s_por_cambio=7.0,
+                       palabras_por_plano=50.0, entre_oraciones=40.0, enfasis=20.0,
+                       efectos_por_min=3.0, palabras_por_s=4.0, tiempo_hablando_pct=60.0,
+                       pausa_mediana_s=0.3, pausa_p90_s=1.0, n_mas_03=45, lufs_voz=-14.0,
+                       lra=4.0, sobre_fondo=None, final_lufs=-18.0, cobertura=0.3,
+                       tramos=[{"bajo_la_voz_db": 8.0}], bajo_la_voz=None, tempo=100.0,
+                       sonidos=15, hay_musica=True, suaves="", sfx_tsv="")
+        return r1, r2, r3
+
+    def test_01_metricas(self):
+        r1, r2, r3 = self.base()
+        salida = self.raiz / "medidas.json"
+        res = correr(salida, r1, r2, r3)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(d["referencias"], ["r1", "r2", "r3"])
+        self.assertEqual(d["duracion_s"], {"r1": 100.0, "r2": 200.0, "r3": 300.0})
+        self.assertEqual(list(d["metricas"].keys()), ORDEN)
+        m = d["metricas"]
+        ev = m["ritmo.eventos_por_min"]
+        self.assertEqual(ev["valores"], {"r1": 6.0, "r2": 5.0, "r3": 4.0})
+        self.assertEqual((ev["n"], ev["min"], ev["max"], ev["mediana"]), (3, 4.0, 6.0, 5.0))
+        # cantidad par de valores no nulos
+        sf = m["voz.sobre_fondo_db"]
+        self.assertEqual(sf["valores"], {"r1": 20.0, "r2": 22.0, "r3": None})
+        self.assertEqual((sf["n"], sf["min"], sf["max"], sf["mediana"]), (2, 20.0, 22.0, 21.0))
+        # calculadas con la duración
+        self.assertEqual(m["ritmo.quieto_pct"]["valores"], {"r1": 20.0, "r2": 20.0, "r3": 20.0})
+        self.assertEqual(m["habla.pausas_mas_03_por_min"]["valores"],
+                         {"r1": 18.0, "r2": 12.0, "r3": 9.0})
+        self.assertEqual(m["efectos.detectados_por_min"]["valores"], {"r1": 3.0, "r2": 3.0, "r3": 3.0})
+        self.assertEqual(m["final.lufs"]["valores"], {"r1": -14.0, "r2": -16.0, "r3": -18.0})
+        self.assertEqual(m["ritmo.cambios_en_enfasis_pct"]["valores"],
+                         {"r1": 25.0, "r2": 30.0, "r3": 20.0})
+
+    def test_02_clases(self):
+        r1, r2, r3 = self.base()
+        salida = self.raiz / "medidas.json"
+        res = correr(salida, r1, r2, r3)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        cl = d["clases"]
+        self.assertEqual(list(cl.keys()), ["sonido", "visual"])
+        jc = cl["visual"]["JUMP_CUT"]
+        self.assertEqual(jc["por_min"], {"r1": 1.2, "r2": 0.6, "r3": 0.0})
+        self.assertEqual((jc["presente_en"], jc["min"], jc["max"], jc["mediana"]),
+                         (2, 0.0, 1.2, 0.6))
+        ck = cl["sonido"]["CLICK"]
+        self.assertEqual(ck["por_min"], {"r1": 0.6, "r2": 0.0, "r3": 0.0})
+        self.assertEqual((ck["presente_en"], ck["min"], ck["max"], ck["mediana"]),
+                         (1, 0.0, 0.6, 0.0))
+        self.assertIn("sonido CLICK: solo en 1 de 3 referencias", d["contradicciones"])
+        self.assertIn("visual JUMP_CUT: solo en 2 de 3 referencias", d["contradicciones"])
+
+    def test_03_musica(self):
+        a = armar_ref(self.raiz, "ma")
+        b = armar_ref(self.raiz, "mb")
+        c = armar_ref(self.raiz, "mc", hay_musica=False)
+        salida = self.raiz / "m1.json"
+        res = correr(salida, a, b, c)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(d["musica"]["votos"], {"ma": True, "mb": True, "mc": False})
+        self.assertEqual(d["musica"]["fuente"], {"ma": "medida", "mb": "medida", "mc": "medida"})
+        self.assertEqual(d["musica"]["hay"], True)
+        self.assertIn("musica: ma, mb si; mc no", d["contradicciones"])
+        # lo declarado manda sobre lo medido
+        md = armar_ref(self.raiz, "md", hay_musica=True, musica_declarada="no")
+        salida2 = self.raiz / "m2.json"
+        res2 = correr(salida2, md)
+        self.assertEqual(res2.returncode, 0, res2.stderr)
+        e = json.loads(salida2.read_text(encoding="utf-8"))
+        self.assertEqual(e["musica"]["votos"], {"md": False})
+        self.assertEqual(e["musica"]["fuente"], {"md": "declarada"})
+        # empate
+        me = armar_ref(self.raiz, "me", hay_musica=True, musica_declarada="si")
+        mf = armar_ref(self.raiz, "mf", hay_musica=False, musica_declarada="no")
+        salida3 = self.raiz / "m3.json"
+        res3 = correr(salida3, me, mf)
+        self.assertEqual(res3.returncode, 0, res3.stderr)
+        f = json.loads(salida3.read_text(encoding="utf-8"))
+        self.assertEqual(f["musica"]["hay"], "empate")
+        self.assertIn("musica: me si; mf no", f["contradicciones"])
+
+    def test_04_nulos(self):
+        r1, r2, r3 = self.base()
+        salida = self.raiz / "medidas.json"
+        res = correr(salida, r1, r2, r3)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        m = json.loads(salida.read_text(encoding="utf-8"))["metricas"]
+        self.assertEqual(m["musica.tempo_bpm"]["n"], 2)
+        self.assertIsNone(m["musica.tempo_bpm"]["valores"]["r2"])
+        self.assertEqual(m["musica.bajo_la_voz_db"]["valores"], {"r1": 11.0, "r2": None, "r3": 8.0})
+        self.assertEqual(m["musica.bajo_la_voz_db"]["mediana"], 9.5)
+        self.assertEqual(m["musica.ducking_db"]["valores"], {"r1": -6.0, "r2": None, "r3": None})
+
+    def test_05_varia_mucho(self):
+        a = armar_ref(self.raiz, "va", eventos_por_minuto=1.0, cambios_por_min=0.0)
+        b = armar_ref(self.raiz, "vb", eventos_por_minuto=2.5, cambios_por_min=3.0)
+        salida = self.raiz / "v.json"
+        res = correr(salida, a, b)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(d["contradicciones"], ["ritmo.eventos_por_min: varía mucho (1.0–2.5)"])
+
+    def test_06_una_referencia(self):
+        r1, _, _ = self.base()
+        salida = self.raiz / "uno.json"
+        res = correr(salida, r1)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(d["contradicciones"], [])
+        s = d["metricas"]["voz.sobre_fondo_db"]
+        self.assertEqual((s["n"], s["min"], s["max"], s["mediana"]), (1, 20.0, 20.0, 20.0))
+        jc = d["clases"]["visual"]["JUMP_CUT"]
+        self.assertEqual((jc["presente_en"], jc["min"], jc["max"], jc["mediana"]),
+                         (1, 1.2, 1.2, 1.2))
+
+    def test_07_falta_archivo(self):
+        r1 = armar_ref(self.raiz, "fx", omitir=["analisis/audio/voz.json"])
+        salida = self.raiz / "x.json"
+        res = correr(salida, r1)
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("fx:", res.stdout)
+        self.assertIn("(A05)", res.stdout)
+        self.assertFalse(salida.exists())
+
+    def test_08_estable(self):
+        r1, r2, r3 = self.base()
+        a = self.raiz / "a.json"
+        b = self.raiz / "b.json"
+        self.assertEqual(correr(a, r1, r2, r3).returncode, 0)
+        self.assertEqual(correr(b, r1, r2, r3).returncode, 0)
+        self.assertEqual(a.read_bytes(), b.read_bytes())
+
+    def test_09_rutas(self):
+        base = self.raiz / "refe rencias ñ esp acio"
+        r1 = armar_ref(base, "uño ref")
+        r2 = armar_ref(base, "otra ñ", duracion=120.0)
+        salida = base / "medi das.json"
+        res = correr(salida, r1, r2)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        self.assertEqual(d["referencias"], ["uño ref", "otra ñ"])
+
+    def test_10_errores(self):
+        salida = self.raiz / "e.json"
+        self.assertEqual(correr(salida).returncode, 2)
+        self.assertEqual(correr(salida, self.raiz / "no-existe").returncode, 2)
+        roto = armar_ref(self.raiz, "rota", romper=["analisis/audio/musica.json"])
+        self.assertEqual(correr(salida, roto).returncode, 2)
+        self.assertFalse(salida.exists())
+
+    def test_11_consola(self):
+        r1, r2, r3 = self.base()
+        salida = self.raiz / "c.json"
+        res = correr(salida, r1, r2, r3)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("OK 3 referencias", res.stdout)
+        self.assertIn("ritmo.eventos_por_min", res.stdout)
+        self.assertIn("! sonido CLICK", res.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

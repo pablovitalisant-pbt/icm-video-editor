@@ -6,7 +6,7 @@ Los gráficos no salen de aquí: los escribe B10b con el estilo de gráficos del
 
 ## Entradas
 
-- `estilos/edicion/<slug>/EDITING_STYLE.md` (A07).
+- `estilos/edicion/<slug>/EDITING_STYLE.md` y `medidas.json` (A07); `ajustes.md` si existe (cambios de Pablo con U01).
 - `marcas/<dueño>/marca.json` y `marcas/<dueño>/fuentes/` (M01).
 - Perfil de cada formato: `_sistema/formatos/<formato>.md`.
 - `sonidos/efectos/kit.json`: solo los nombres de los efectos que existen.
@@ -20,10 +20,10 @@ Los gráficos no salen de aquí: los escribe B10b con el estilo de gráficos del
    - `animacion`: tiempos medidos en el referente (EDITING_STYLE §7, §8, §17; si da un rango, el valor del medio; `jump_cut` con mínimo, máximo y escala cerrada). Las claves del modelo que el referente no tiene (por ejemplo `palabra`, `contador`, `brillo`, `maquina_de_escribir`) se copian del modelo tal cual: las leen componentes de Remotion que el editor ya no usa, pero la forma tiene que estar completa.
    - `numeros` (separadores del público del dueño) y `audio` (`voz` con `lufs`, `lra_min`, `lra_max`, `tp_max` de EDITING_STYLE §11; `sfx.niveles_db` por tipo respecto de la voz, §9: solo los sonidos que el estilo usa, con sus nombres de `sonidos/efectos/kit.json`; `musica`: `null` si EDITING_STYLE §10 dice que el estilo no lleva música y, si la lleva, {`nivel_db`: los dB bajo la voz de §10, en negativo; `ducking_db`: lo que dice §10, o 0; `entra_s`: 0.0; `fundido_entrada_s`: 0.5; `fundido_salida_s`: 1.5}).
    - `tratamiento_graficos`: el del modelo (lo leen los componentes de gráficos de Remotion, que el editor ya no usa).
-   - Ningún valor inventado: cada uno sale de EDITING_STYLE, `marca.json` o el perfil; los que son iniciales se marcan "ajustar al ver/oír el primer render".
+   - Ningún valor inventado: cada uno sale de EDITING_STYLE, `medidas.json` (la mediana de su medida: `voz.lufs` y `voz.lra` para `audio.voz`, `musica.bajo_la_voz_db` en negativo para `audio.musica.nivel_db`), `marca.json` o el perfil; un valor que trae `ajustes.md` manda sobre los demás; los que son iniciales se marcan "ajustar al ver/oír el primer render".
 2. Sonidos del estilo: no se genera nada (la biblioteca ya los tiene). Comprobar que cada sonido de EDITING_STYLE §9 existe: `(Get-Content sonidos\efectos\kit.json -Raw | ConvertFrom-Json).archivos.PSObject.Properties.Name`. Si el estilo pide uno que no está, se usa el más cercano y se anota en `ejecucion.md` (agregar uno es de `etapas/U01_actualizar-edicion/CONTEXT.md`). En `estilo.md`, sección Sonidos: qué sonidos de la biblioteca usa el estilo y si lleva música.
 3. Crear `estilos/edicion/<slug>/CAMBIOS.md` con el encabezado `# CAMBIOS — <nombre del estilo>` y la línea `Un renglón por cambio: fecha · qué pidió Pablo · qué se cambió · por qué.`
-4. Con el chequeo de "Revisión" en verde, escribir en el frontmatter de `estilos/edicion/<slug>/estilo.md`: `aprobado: <AAAA-MM-DD> (chequeo de A08, sin parada: A-027)`. Esa fecha es la que hace elegible al estilo (tabla de valores por defecto de CLAUDE.md).
+4. Con el chequeo de "Revisión" en verde, escribir en el frontmatter de `estilos/edicion/<slug>/estilo.md`: `aprobado: <AAAA-MM-DD> (chequeo de A08, sin parada: A-027)`. Esa fecha es la que hace elegible al estilo (`_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista`). Al ampliar un estilo con referencias nuevas, la fecha se reemplaza por la nueva y `CAMBIOS.md` lleva una línea con las referencias agregadas; si `CAMBIOS.md` ya existe, no se vuelve a crear (paso 3).
 
 ## Salidas
 
@@ -32,7 +32,7 @@ Los gráficos no salen de aquí: los escribe B10b con el estilo de gráficos del
 
 ## Revisión
 
-Sin parada de Pablo (A-027). Chequeo propio, antes del paso 4: cada nombre de `audio.sfx.niveles_db` existe en `sonidos/efectos/kit.json`; `audio.musica` dice lo mismo que EDITING_STYLE §10; cada valor de `style-system.json` se puede rastrear a EDITING_STYLE, `marca.json` o el perfil, y el JSON tiene las mismas claves que el modelo en el primer nivel, en `formatos.<formato>` y en `animacion`. `Montaje` recién lo valida al renderizar el primer video (B10). Si el pedido era solo crear el estilo: mensaje `FIN` (formato de CLAUDE.md) con las rutas de `EDITING_STYLE.md` y `style-system.json`. Si era editar un video, se sigue con B01 sin parar.
+Sin parada de Pablo (A-027). Chequeo propio, antes del paso 4: cada nombre de `audio.sfx.niveles_db` existe en `sonidos/efectos/kit.json`; `audio.musica` dice lo mismo que EDITING_STYLE §10; cada valor de `style-system.json` se puede rastrear a EDITING_STYLE, `marca.json` o el perfil, y el JSON tiene las mismas claves que el modelo en el primer nivel, en `formatos.<formato>` y en `animacion`. `Montaje` recién lo valida al renderizar el primer video (B10). Si el pedido era solo crear el estilo: mensaje `FIN` (formato de CLAUDE.md) con las rutas de `EDITING_STYLE.md` y `style-system.json` y, en "Decidí yo", lo que se decidió en la sección 21 de `EDITING_STYLE.md` donde las referencias no coincidían (máximo 3 líneas). Si era editar un video, se sigue con B01 sin parar.
 
 ## Medido
 

@@ -5,8 +5,8 @@ Un solo trabajo: dejar armada la carpeta de un video nuevo con su identificador,
 ## Entradas
 
 - Lo que pide Pablo: carpeta (o archivos) del material y, si los dice, estilo de edición, estilo de gráficos, formato (`reel` o `largo`) y qué parte se edita (todo, un tramo descrito o un tramo del guion). Lo que no diga: valores por defecto (modo de ejecución de CLAUDE.md, A-020).
-- El estilo de edición: `estilos/edicion/<edicion>/` con `style-system.json` (A08 hecho). Si no existe o le falta A08, se crea o se termina primero (bloque A).
-- El estilo de gráficos: `estilos/graficos/<graficos>/` con `DESIGN.md`, `kit/` y fecha en `aprobado` de su `estilo.md` (G02 hecho). Si no existe, se crea primero (bloque G).
+- El estilo de edición: `estilos/edicion/<edicion>/`, uno de la lista de edición de `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista` (A08 hecho). Editar un video no crea ni termina estilos (A-040): si no está en la lista, es el bloqueo de inicio de `CONTEXT.md`.
+- El estilo de gráficos: `estilos/graficos/<graficos>/`, uno de la lista de gráficos de `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista` (`guia.md`, `motor: seek` y G02 hecho). Si no está en la lista, es el bloqueo de inicio de `CONTEXT.md`.
 - El perfil del formato: `_sistema/formatos/<formato>.md`. Si no existe, se escribe antes (como en A07 paso 4).
 
 ## Proceso

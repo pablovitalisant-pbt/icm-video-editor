@@ -10,14 +10,14 @@ Un solo trabajo: aplicar al estilo de gráficos el cambio que pide Pablo (colore
 
 ## Proceso
 
-1. Cambiar `guia.md` (y la referencia, si Pablo trae una nueva) para que diga lo que pide Pablo, sin tocar lo que no pidió.
+1. Cambiar `guia.md` para que diga lo que pide Pablo, sin tocar lo que no pidió, con "(ajuste de Pablo, <fecha>)" en el punto cambiado. Si Pablo trae una fuente nueva (una imagen, un video, un enlace), no es de aquí: `etapas/G01_look/CONTEXT.md`, "Agregar fuentes".
 2. Ajustar `muestra/index.html` al cambio y sacar la hoja: el paso 2 de `etapas/G02_kit-y-catalogo/CONTEXT.md`.
 3. Parada de Pablo (mensaje de parada de `CLAUDE.md`): "Mirar" la hoja de la muestra y `guia.md`; pregunta si queda así.
-4. Con su sí: una línea en `CAMBIOS.md` (fecha, qué, por qué) y `aprobado` con la fecha en `estilo.md`.
+4. Con su sí: una línea en `ajustes.md` (A-040; si no existe, se crea con el encabezado `# Ajustes de Pablo — <nombre del estilo>` y la línea `Mandan sobre lo que digan las fuentes. G01 los vuelve a aplicar cuando se agregan fuentes.`): `AAAA-MM-DD · punto <n> de guia.md · <lo que dice ahora>`; si reemplaza a un ajuste anterior sobre lo mismo, se reemplaza esa línea. Y una línea en `CAMBIOS.md` (fecha, qué, por qué) y `aprobado` con la fecha en `estilo.md`.
 
 ## Salidas
 
-- `estilos/graficos/<slug>/guia.md`, `muestra/`, `CAMBIOS.md`, `estilo.md`.
+- `estilos/graficos/<slug>/guia.md`, `muestra/`, `ajustes.md`, `CAMBIOS.md`, `estilo.md`.
 - Los videos ya hechos no cambian; el siguiente video usa el estilo nuevo.
 
 ## Revisión

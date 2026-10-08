@@ -1,9 +1,11 @@
 ---
 nombre: Liquid Glass
 slug: liquid-glass
-origen: imagen de referencia de Pablo (referencia/referencia.jpg), "liquid glass morphism"
+origen: imagen de referencia de Pablo (referencia/f1/referencia.jpg), "liquid glass morphism"
 motor: seek (programa de gráficos que dibuja el cuadro entero: _sistema/motor/CONTEXT.md)
 fuentes: marcas/servicios-digitales-pbt/fuentes/
+referencias:
+- referencia/f1
 creado: 2026-10-08
 aprobado: 2026-10-08 (Pablo eligió la referencia)
 ---
