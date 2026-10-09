@@ -7,6 +7,7 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
 import { springDe, clamp, rng } from '../../../../_sistema/motor/anima.mjs';
+import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
 
 const g = document.getElementById('c').getContext('2d');
 const AN = 1080, AL = 1920;
@@ -18,6 +19,9 @@ const letras = Promise.all([
   ...[400, 700, 900].map((w) => document.fonts.load(`${w} 64px "Hanken"`)),
   ...[400, 700].map((w) => document.fonts.load(`${w} 64px "ArchivoNarrow"`)),
 ]);
+// los pictogramas del motor, una sola vez fuera de seek (guia.md 9)
+const picsProm = cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-fill.svg');
+let pics;
 
 // ---------- papel: grano fino y alguna mancha de tinta clara (guia.md 1) ----------
 const papelCapa = document.createElement('canvas');
@@ -176,12 +180,14 @@ function pieza2(t, persona) {
   etiqueta('DE LOS CASOS', cx, cy + 300, 54, TINTA);
   g.restore();
   trazo([[cx - 200, cy - 200], [cx + 200, cy - 240]], clamp(e * 1.2), 8, TINTA, 7, 11);
-  // una hoja ilustrada pegada sobre la esquina del bloque
-  g.save(); girado(cx + 300, cy - 300, -30);
-  pegar(manchon(cx + 300, cy - 300, 66, 118, 44, 9), e, () => {
-    g.fillStyle = OCRE; g.fillRect(cx + 200, cy - 460, 240, 380);
-    trazo([[cx + 300, cy - 400], [cx + 295, cy - 140]], 1, 7, PAPEL, 4, 45);
+  // una hoja pegada sobre la esquina del bloque: pictograma del motor, no un trazo a mano (guia.md 3, 9)
+  const hx = cx - 60, hy = cy - 420 + (1 - e) * 60;
+  const hoja = pics.imagen('leaf', {
+    px: 260, silueta: OCRE, temblor: { amplitud: 3 },
+    recorte: { borde: 12, color: BORDE, sombra: { x: 12, y: 16, blur: 0, color: 'rgba(13,13,13,0.22)' } },
   });
+  g.save(); girado(hx, hy, -25 + (1 - e) * 8);
+  g.drawImage(hoja, hx - hoja.width / 2, hy - hoja.height / 2);
   g.restore();
 }
 
@@ -200,6 +206,7 @@ function pieza3(t, persona) {
 
 window.seek = async (t) => {
   await letras;
+  pics = pics || await picsProm;
   const persona = await fondo(t);
   g.clearRect(0, 0, AN, AL);
   g.drawImage(papelCapa, 0, 0);

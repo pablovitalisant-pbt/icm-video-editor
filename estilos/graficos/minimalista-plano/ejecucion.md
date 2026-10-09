@@ -43,6 +43,22 @@ Pedido de Pablo (2026-10-08): crear un estilo de gráficos "Minimalista Plano" c
 - Chequeo del paso 4 sobre la hoja: los tres textos se leen sobre el crema y sobre la persona, el texto más chico es la etiqueta a 38 px (mínimo 36), el principal va de 130 a 200 px; la persona se ve hablando en las tres piezas y ninguna pieza la tapa; nada se dibuja en el 14 % de arriba ni en el 35 % de abajo, ni a menos de 65 px de los lados; el look es el de `referencia/f2` (geometría plana, paleta corta, aire) y no hay nada de lo prohibido en `DIRIGIR.md`. La regla de la guía no falló: no se tocó `guia.md` ni `CAMBIOS.md`.
 - `aprobado` de `estilo.md`: se reemplazó la fecha por la de hoy.
 
+## G01 (punto "Pictogramas") + G02, 2026-10-09
+
+- Pedido de Pablo: agregar a `guia.md` el punto de Pictogramas que pide el paso 4 de G01 (A-047), mirando las fuentes de `referencia/`, sin cambiar los demás puntos salvo para que no contradigan al nuevo, y una línea en `CAMBIOS.md`; después rehacer la muestra con G02 desde su paso 1. Ninguna otra etapa.
+- Fuentes miradas enteras (paso 3): `f1/pedido.md` (la descripción) y las seis capturas de `f2/`. La única que muestra figuras planas es `moonb.png` (su ilustración: cuadro, círculo, triángulo y cápsula de relleno liso y un solo color cada uno, sin trazo ni borde); `medium.png` sigue siendo la pantalla de bloqueo de Cloudflare. La gramática del pictograma sale de ahí y del punto 1 de la guía (relleno liso, sin volumen).
+- Decisión por defecto: peso `fill` (la figura entera en un solo color liso), no `bold` ni `regular`: las figuras de `moonb.png` son masas lisas de un color, sin trazo, y `fill` es el único peso del motor que dibuja así. `duotone` queda descartado por el punto de íconos (nunca relleno y borde a la vez).
+- Decisión por defecto: color único del pictograma: tinta #1D2A4C cuando acompaña a un texto o a un número, y uno de los acentos cuando el pictograma manda; sin `temblor` (la geometría del estilo es limpia), sin `recorte` (nada de papel ni sombra) y sin `parte`; `silueta` no se pide porque con `fill` da el mismo dibujo.
+- Cambio obligado en otro punto (lo pedía el pedido): el punto de íconos decía que los íconos se dibujan con las formas del motor, que contradice al nuevo punto de pictogramas; pasa a ser el punto 7 y queda para lo que no es una cosa (flecha, subrayado, marco, cifra). Los puntos de aire y movimiento pasan a 8 y 9 (la guía queda en 9, el máximo). Se corrigió en el código de la muestra la referencia al punto de movimiento (`§8` → `§9`).
+- Chequeo de G01: `estilos.py --estado minimalista-plano` nombra las dos fuentes y dice `SIGUIENTE: nada, el estilo está listo` (estaba aprobado de antes); `guia.md` sigue con los colores en hex y con Hanken Grotesk de `_sistema/fuentes/`.
+- G02 paso 1: `recorte.py _sistema\muestras\persona.mp4 _sistema\muestras\recorte` → `OK ya estaba`.
+- G02 paso 2: a la pieza 1 (la palabra clave) se le agregó el pictograma `lightning` (del `CATALOGO.txt`) en coral a 170 px, arriba de la palabra, con el resorte `ui`; es la pieza que pide la etapa ("al menos una con un pictograma"). Las piezas 2 y 3 quedaron como estaban, así que siguen valiendo las decisiones de la corrida de ayer (fondo crema liso, persona recortada adelante, 0 tapadas y 0 cortes).
+- Anotado: el pictograma va detrás de la persona (se dibuja antes que ella, como todas las piezas), así que el control de A-045 no cambia.
+- Chequeo del paso 4 sobre la hoja: el pictograma sale liso y de un solo color, sin borde ni detalle adentro, como pide el punto nuevo; los tres textos se leen sobre el crema y sobre la persona; el look es el de las fuentes; nada en el 14 % de arriba ni en el 35 % de abajo. No hizo falta tocar `guia.md` ni la muestra en una segunda vuelta: la regla nueva se dibuja tal como quedó escrita.
+- Control de la persona (A-045): 13 cuadros, 0 tapadas y 0 cortes; código 0.
+- `aprobado` de `estilo.md`: se reemplazó por la fecha de hoy, que es la misma que ya tenía (2026-10-09).
+- Anotado (no se resolvió: es del ICM, no de este pedido): las etapas, `DIRIGIR.md` y el motor nombran A-047, pero `ACUERDOS.md` no tiene esa entrada (la última es A-046).
+
 ## Estado
 
-Estilo aprobado por G02 el 2026-10-09 (muestra rehecha sobre la persona de muestra, con el control de la persona en 0 tapadas y 0 cortes). No hay parada de Pablo (A-027).
+Estilo aprobado por G02 el 2026-10-09 (muestra rehecha sobre la persona de muestra, con la pieza 1 con pictograma del punto nuevo; control de la persona en 0 tapadas y 0 cortes). No hay parada de Pablo (A-027).

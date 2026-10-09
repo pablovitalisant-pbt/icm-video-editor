@@ -6,16 +6,19 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
 import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
 
 const g = document.getElementById('c').getContext('2d');
 const AN = 1080, AL = 1920;
 const letras = Promise.all([500, 900].map((w) => document.fonts.load(`${w} 64px "Hanken"`)));
+const pics = cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-fill.svg');
 
 const TINTA = '#F2F5FA', TENUE = 'rgba(242,245,250,0.62)';
 const NARANJA = '#FF8A2B', AZUL = '#4C9BFF';
 const CERAMICA = ['#E9EEF6', '#FFFFFF', '#7E8899'];
 const GEL = ['#C9E3FF', '#EAF4FF', '#5E93C9'];
 const ACERO = [['#B7C1CF', '#E4EAF2', '#5B6675'], ['#9AA5B5', '#DCE4EE', '#4C5666'], ['#7C8899', '#C3CDDA', '#3E4756']];
+const ACERO_LUZ = '#E4EAF2';       // la luz del acero (guia 6): el tono claro del pictograma
 const NARANJA_CLARO = ['#FF8A2B', '#FFC078', '#A34A0E'];
 
 const rgba = (hex, a) => {
@@ -187,6 +190,15 @@ function cilindro(cx, cyTop, w, h, col) {
   g.beginPath(); g.ellipse(cx, cyTop, r * 0.9, ry * 0.85, 0, 0, 7); g.fill();
 }
 
+// La cosa, con el pictograma del motor (guia 9): peso fill con silueta, macizo, nunca de
+// linea. El volumen lo da la luz: la silueta en el tono de sombra y encima la misma al 92 %
+// pegada arriba a la izquierda, asi el borde oscuro queda abajo a la derecha.
+function pictograma(P, nombre, cx, cy, px, claro, oscuro) {
+  const x = cx - px / 2, y = cy - px / 2;
+  g.drawImage(P.imagen(nombre, { px, silueta: oscuro }), x, y);
+  g.drawImage(P.imagen(nombre, { px: px * 0.92, silueta: claro }), x, y);
+}
+
 function texto(s, x, y, peso, tam, color = TINTA, track = 0) {
   g.fillStyle = color;
   g.letterSpacing = `${track}px`;
@@ -232,12 +244,19 @@ function pieza1(t) {
 }
 
 // Pieza 2 (2-4 s): el dato con su numero, una torre de discos de acero que crece (guia 7).
-function pieza2(t) {
+// A la izquierda, el objeto que dice la idea: el blanco que se alcanza (guia 9).
+function pieza2(t, P) {
   const Y = 950, CX = 890;
   base();
   estudio(CX, Y - 170, 320, AZUL);
   piso(Y, NARANJA);
   lejos(1000, 470, 0.45, () => cilindro(1000, 400, 190, 96, ACERO[2]));
+  profundo(t, 118, 850, () => {
+    apoyo(118, Y - 2, 126);
+    proyeccion(240, Y - 10, 180, 46);
+    reflejo(Y, () => pictograma(P, 'target', 118, 850, 200, ACERO_LUZ, ACERO[2]), 96);
+    pictograma(P, 'target', 118, 850, 200, ACERO_LUZ, ACERO[2]);
+  });
   profundo(t, CX, Y - 140, (p) => {
     const alto = 0.2 + 0.8 * p;
     const torre = () => {
@@ -287,12 +306,13 @@ function pieza3(t) {
 
 window.seek = async (t) => {
   await letras;
+  const P = await pics;              // los pictogramas del motor, una vez
   const p = await persona(t);        // la persona recortada (A-045)
   g.clearRect(0, 0, AN, AL);
   const i = Math.min(2, Math.floor(t / 2));
   const tl = t - i * 2;
   if (i === 0) pieza1(tl);
-  else if (i === 1) pieza2(tl);
+  else if (i === 1) pieza2(tl, P);
   else pieza3(tl);
   g.drawImage(p, 0, 0, AN, AL);      // la persona, adelante y entera: nada encima de ella
 };

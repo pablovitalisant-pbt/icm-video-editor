@@ -7,6 +7,7 @@
 <script type="module">
 import { springDe, track, clamp } from '../../../../_sistema/motor/anima.mjs';
 import { medidor, ajustarTexto, cajaTexto, dibujarTexto } from '../../../../_sistema/motor/texto.mjs';
+import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
 
 const g = document.getElementById('c').getContext('2d');
 const AN = 1080, AL = 1920;
@@ -14,6 +15,7 @@ const CX = 540, CY = 880, K = 140, R = 3.4;        // centro, altura, escala y r
 const BAJA = 630;                                  // cuanto se baja el cuadro de la persona
 const FLOTA = 0.15;                                // la pieza flota sobre el piso (guia §5)
 const letras = Promise.all([500, 900].map((w) => document.fonts.load(`${w} 64px "Hanken"`)));
+const iconos = cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-fill.svg');   // guia §9: peso fill
 
 const TINTA = '#111827', PISO = '#E9EDF4', INDIGO_TINTA = '#4F46E5';
 const BLANCO = ['#FFFFFF', '#E4E9F2', '#CBD4E4'];
@@ -105,17 +107,17 @@ function escribir(s, cx, arriba, peso, letra_max, ancho_max, color = TINTA, alfa
 }
 
 // pieza 1 (0-2 s): una palabra clave (guia §7); la palabra arriba a la izquierda,
-// la losa con el cubo a la derecha, flotando sobre el piso
-function pieza1(t) {
+// la losa a la derecha y, sobre ella, el pictograma (guia §9: plano y de frente,
+// peso fill, un solo color del material, flotando con su sombra en rombo)
+function pieza1(t, pics) {
   const p = springDe(t, 'pesado');
-  const giro = 0.22 * springDe(t, 'ui');
   const z = FLOTA + (1 - p) * 0.9;
   const esc = 1 - 0.3 * (1 - p);
   g.globalAlpha = p;
   sombra(1.0, -1.0, 2.3, 1.1, esc);
   caja(1.0, -1.0, z, 2.3, 1.1, 0.25, BLANCO, 9, 0);
-  sombra(1.45, -0.7, 0.8, 0.8, esc, giro);
-  caja(1.45, -0.7, z + 0.25, 0.8, 0.8, 0.8, INDIGO, 9, giro);
+  const [px, py] = iso(1.0, -1.0, z + 0.25);
+  g.drawImage(pics.imagen('target', { px: 220, linea: INDIGO_TINTA }), px - 110, py - 220);
   g.globalAlpha = 1;
   escribir('ENFOCA', 300, 340, 900, 150, 380, TINTA, springDe(t - 0.15, 'pesado') * 1.5);
 }
@@ -160,12 +162,13 @@ function dibujarPersona(cuadro) {
 
 window.seek = async (t) => {
   await letras;                        // sin esto, el primer cuadro sale con otra letra
+  const pics = await iconos;
   const cuadro = await persona(t);     // el cuadro de la persona de ese segundo, con su alfa
   g.clearRect(0, 0, AN, AL);
   g.fillStyle = PISO;
   g.fillRect(0, 0, AN, AL);
   piso();
-  if (t < 2) pieza1(t);
+  if (t < 2) pieza1(t, pics);
   else if (t < 4) pieza2(t - 2);
   else pieza3(t - 4);
   dibujarPersona(cuadro);

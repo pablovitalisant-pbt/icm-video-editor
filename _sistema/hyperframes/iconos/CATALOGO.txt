@@ -1,6 +1,6 @@
 # Catálogo de pictogramas de los gráficos: qué es cada cosa que un gráfico puede nombrar.
 # Phosphor Icons 2.1.1 (MIT), peso duotone. Buscar por lo que es la cosa.
-# Usar: <use href="iconos/iconos.svg#i-<nombre>"/>
+# Usar: <use href="iconos/iconos.svg#i-<nombre>"/>; hay un archivo por peso (iconos-<peso>.svg)
 acorn | finances,nature | savings,nut,vegetable,veggies,food,groceries,market
 address-book | communications | contacts,directory,roledex
 address-book-tabs | communications | contacts,directory,roledex

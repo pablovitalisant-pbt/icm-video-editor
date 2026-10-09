@@ -7,11 +7,15 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
 import { springDe, rng, clamp } from '../../../../_sistema/motor/anima.mjs';
+import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
 
 const g = document.getElementById('c').getContext('2d');
 const AN = 1080, AL = 1920;
 const letras = Promise.all([400, 700].map((w) => document.fonts.load(`${w} 64px "Caveat"`))
   .concat([600].map((w) => document.fonts.load(`${w} 64px "Hanken"`))));
+// los pictogramas (regla 9 de la guia), una vez, fuera de seek
+const pics = cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-regular.svg');
+let PIC = null;   // se resuelve en el primer cuadro (cargarPictogramas devuelve una promesa)
 
 const TABLERO = '#FBFBF8', TINTA = '#242424', AZUL = '#2563EB', ROJO = '#E11D48';
 const RESALT = 'rgba(253,230,138,0.55)';
@@ -114,20 +118,27 @@ function ponePersona(pers, cont, s, x, cabezaY) {
   g.drawImage(pers, x0, y0, AN * s, AL * s);
 }
 
+// La cosa que se muestra (regla 9): un pictograma del motor, tratado como un
+// garabato mas —peso regular, de linea, tinta, con el temblor de la mano— y
+// descubierto de izquierda a derecha con `parte`, en el sentido en que se dibuja.
+// El ancho va en pasos de 1/20 para que el motor reuse el mismo canvas.
+function pictograma(nombre, x, y, p, opciones = {}) {
+  if (p <= 0.01) return;
+  const w = Math.max(0.05, Math.round(p * 20) / 20);
+  g.drawImage(PIC.imagen(nombre, { px: 200, linea: TINTA, temblor: { semilla: 5 }, parte: { x: 0, y: 0, w, h: 1 }, ...opciones }), x, y);
+}
+
 // Lo trazado se borra hacia atras antes de que entre la pieza siguiente (regla 8):
 // los resortes de cada trazo vuelven a cero y el texto se tapa de derecha a izquierda.
 const vida = (t) => 1 - springDe(t - 1.5, 'ui');
 
-// pieza 1 (0-2 s): la palabra clave, trazada y subrayada. Persona al centro-derecha.
+// pieza 1 (0-2 s): la palabra clave, trazada y subrayada, con su bombilla. Persona al centro-derecha.
 function pieza1(t) {
   const v = vida(t);
   escrito('APRENDE', 420, 430, 700, 170, springDe(t - 0.05, 'normal') * v, 620);
   trazo([[210, 470], [350, 486], [500, 468], [650, 482]], springDe(t - 0.3, 'jugueton') * v, AZUL, 12, 21);
   escrito('EN 3 MINUTOS', 620, 520, 600, 56, springDe(t - 0.45, 'normal') * v, 360, TINTA, 'Hanken');
-  const p = springDe(t - 0.4, 'normal') * v;
-  trazo(circulo(150, 700, 46, 5), p, TINTA, 9, 5);      // bombilla de un trazo
-  trazo([[124, 756], [176, 756]], p, TINTA, 9, 9);
-  trazo([[132, 780], [168, 780]], p, TINTA, 9, 13);
+  pictograma('lightbulb', 60, 620, springDe(t - 0.4, 'normal') * v);
 }
 
 // pieza 2 (2-4 s): el dato con su numero, dibujado. Persona a la izquierda.
@@ -161,7 +172,7 @@ function pieza3(t) {
 }
 
 window.seek = async (t) => {
-  await letras;
+  await letras; PIC = PIC || (await pics);
   const p = await persona(t), c = await contorno(t, TINTA);
   g.clearRect(0, 0, AN, AL);
   tablero();

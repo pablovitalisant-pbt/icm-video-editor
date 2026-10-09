@@ -7,8 +7,12 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
 import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
 
 const g = document.getElementById('c').getContext('2d');
+// pictogramas (guia 9): peso fill, en blanco; la promesa se resuelve en el primer cuadro
+const pics = cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-fill.svg');
+let PIC = null;
 const AN = 1080, AL = 1920, MX = 65;
 const letras = Promise.all([
   ...[400, 700].map((w) => document.fonts.load(`${w} 64px "Hanken"`)),
@@ -196,8 +200,11 @@ function pieza3(t) {
   const dy = 70 * (1 - e(t, 0, 'ui'));
   const x = MX, y = 300 + dy, w = AN - 2 * MX, h = 260;
   vidrio(x, y, w, h, 48, e(t, 0.06, 'ui'), () => {
+    // quien habla: el pictograma del motor (guia 9), blanco y lleno sobre el circulo del acento,
+    // nunca sus iniciales dibujadas a mano
+    const av = PIC.imagen('user', { px: 106, linea: BLANCO });
     circulo(x + 150, y + 130, 70, e(t, 0.20, 'ui'), (cx, cy) => {
-      texto('MG', cx, cy + 24, 700, 64, BLANCO, { alineado: 'center' });
+      g.drawImage(av, cx - 53, cy - 53);
     });
     texto('MARÍA GÓMEZ', x + 290, y + 112, 700, 76, BLANCO);
     texto('PERIODISTA', x + 290, y + 196, 500, 40, TENUE, { fuente: 'ArchivoN', track: 9 });
@@ -206,6 +213,7 @@ function pieza3(t) {
 
 window.seek = async (t) => {
   await letras;                          // sin esto, el primer cuadro sale con otra letra
+  PIC = PIC || (await pics);             // cargarPictogramas devuelve una promesa
   cuadro = await persona(t);             // el cuadro de la persona de ese segundo, con su alfa
   g.clearRect(0, 0, AN, AL);
   if (t < 2) pieza1(t);

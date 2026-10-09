@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8">
+<body style="margin:0">
+<canvas id="c" width="600" height="600"></canvas>
+<script type="module">
+import { cargarPictogramas } from "../../../pictogramas.mjs";
+const g = document.getElementById("c").getContext("2d");
+const lee = (u) => new Promise((ok, mal) => {
+  const x = new XMLHttpRequest();
+  x.open("GET", u);
+  x.onload = () => { try { ok(JSON.parse(x.responseText)); } catch (e) { mal(e); } };
+  x.onerror = () => mal(new Error("no se pudo leer " + u));
+  x.send();
+});
+// el marcador de control: verde si el caso se cumple, rojo si no
+const marca = (bien) => {
+  g.fillStyle = bien ? "#00FF00" : "#FF0000";
+  g.fillRect(560, 560, 40, 40);
+};
+// se pide una sola vez, fuera de seek; window.seek queda definido sin esperar
+const datos = (async () => {
+  const caso = await lee("./caso.json");
+  const t0 = Date.now();
+  const pics = await cargarPictogramas(caso.svg ?? "./iconos.svg");
+  return { caso, pics, ms: Date.now() - t0 };
+})();
+window.seek = async () => {
+  g.fillStyle = "#808080";
+  g.fillRect(0, 0, 600, 600);
+  const { caso, pics, ms } = await datos;
+  if (caso.caso === "basico") {
+    // sin recorte: el canvas mide px x px y se dibuja tal cual en (200, 200)
+    g.drawImage(pics.imagen("heart", { px: 200, linea: "#000000", relleno: "#ff0000" }), 200, 200);
+  } else if (caso.caso.startsWith("recorte")) {
+    // con recorte: el canvas es mas grande y se centra; el marco azul deja medirlo
+    const im = pics.imagen("heart", { px: 200, linea: "#000000", relleno: "#ff0000", recorte: { borde: 12 } });
+    const x = 300 - im.width / 2, y = 300 - im.height / 2;
+    g.drawImage(im, x, y);
+    g.strokeStyle = "#0000FF";
+    g.lineWidth = 1;
+    g.strokeRect(x + 0.5, y + 0.5, im.width - 1, im.height - 1);
+  } else if (caso.caso === "cache") {
+    const a = pics.imagen("clock", { px: 100, linea: "#000000" });
+    const b = pics.imagen("clock", { px: 100, linea: "#000000" });
+    const c = pics.imagen("clock", { px: 150, linea: "#000000" });
+    marca(a === b && a !== c && a.width === 100);
+  } else if (caso.caso === "error") {
+    let mensaje = "";
+    try { pics.imagen("corazon-que-no-existe"); } catch (e) { mensaje = e.message; }
+    marca(/pictograma desconocido/.test(mensaje) && /parecidos:/.test(mensaje) &&
+      pics.existe("clock") === true && pics.existe("corazon-que-no-existe") === false);
+  } else if (caso.caso === "real") {
+    marca(pics.existe("heartbeat") === true && ms < 2000);
+  } else if (caso.caso === "silueta") {
+    // arriba el mismo dibujo sin relleno (solo la linea), abajo la silueta entera
+    g.drawImage(pics.imagen("heart", { px: 200, linea: "#00a000" }), 200, 0);
+    g.drawImage(pics.imagen("heart", { px: 200, silueta: "#00a000" }), 200, 200);
+  } else if (caso.caso === "temblor") {
+    // tres veces lo mismo: sin temblor, semilla 7 y semilla 8
+    const ops = { px: 200, linea: "#000000", relleno: "#ff0000" };
+    g.drawImage(pics.imagen("heart", ops), 0, 0);
+    g.drawImage(pics.imagen("heart", { ...ops, temblor: { amplitud: 4, semilla: 7 } }), 200, 0);
+    g.drawImage(pics.imagen("heart", { ...ops, temblor: { amplitud: 4, semilla: 8 } }), 400, 0);
+  } else if (caso.caso === "parte") {
+    // la mitad izquierda del reloj: el canvas devuelto mide w*px por h*px
+    const im = pics.imagen("clock", { px: 200, linea: "#000000", relleno: "#ff0000", parte: { x: 0, y: 0, w: 0.5, h: 1 } });
+    g.drawImage(im, 200, 200);
+    marca(im.width === 100 && im.height === 200);
+  } else if (caso.caso === "cache-opciones") {
+    const ops = { px: 120, linea: "#000000", relleno: "#ff0000", temblor: { semilla: 3 }, parte: { x: 0, y: 0, w: 0.25, h: 0.5 } };
+    const a = pics.imagen("heart", ops);
+    const b = pics.imagen("heart", { ...ops });
+    const c = pics.imagen("heart", { ...ops, temblor: { semilla: 4 } });
+    marca(a === b && a !== c && a.width === 30 && a.height === 60);
+  } else if (caso.caso === "linea") {
+    // los pesos sin relleno: un symbol de un path de linea y otro de dos, lado a lado
+    g.drawImage(pics.imagen("uno", { px: 200, linea: "#000000" }), 0, 0);
+    g.drawImage(pics.imagen("dos", { px: 200, linea: "#000000" }), 200, 0);
+  } else if (caso.caso === "real linea") {
+    g.drawImage(pics.imagen("heartbeat", { px: 200, linea: "#000000" }), 200, 200);
+  } else if (caso.caso.startsWith("linea temblor")) {
+    g.drawImage(pics.imagen("uno", { px: 200, linea: "#000000", temblor: { amplitud: 4, semilla: 7 } }), 200, 200);
+  } else if (caso.caso === "linea recorte") {
+    const im = pics.imagen("uno", { px: 200, linea: "#000000", recorte: { borde: 12 } });
+    const x = 300 - im.width / 2, y = 300 - im.height / 2;
+    g.drawImage(im, x, y);
+    g.strokeStyle = "#0000FF";
+    g.lineWidth = 1;
+    g.strokeRect(x + 0.5, y + 0.5, im.width - 1, im.height - 1);
+  } else if (caso.caso.startsWith("silueta recorte")) {
+    const im = pics.imagen("heart", { px: 200, silueta: "#00a000", recorte: { borde: 12 } });
+    const x = 300 - im.width / 2, y = 300 - im.height / 2;
+    g.drawImage(im, x, y);
+    g.strokeStyle = "#0000FF";
+    g.lineWidth = 1;
+    g.strokeRect(x + 0.5, y + 0.5, im.width - 1, im.height - 1);
+  }
+};
+</script>

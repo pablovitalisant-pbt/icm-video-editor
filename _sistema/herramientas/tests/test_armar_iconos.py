@@ -5,6 +5,7 @@ paquete real de Phosphor (los trazos son inventados y chicos).
 """
 
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -167,6 +168,127 @@ class TestArmarIconos(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("OK 3 pictogramas", r.stdout)
         self.assertTrue((self.base / "salida ñ" / "iconos.svg").is_file())
+
+
+# --- los seis pesos (S-140) --------------------------------------------------
+
+PESOS = ("thin", "light", "regular", "bold", "fill", "duotone")
+
+# un `d` por peso: así el test ve de qué archivo salió el trazo, no solo que exista.
+D_PESOS = {
+    "thin": "M20,20h20v20h-20Z",
+    "light": "M21,21h21v21h-21Z",
+    "regular": "M22,22h22v22h-22Z",
+    "bold": "M23,23h23v23h-23Z",
+    "fill": "M24,24h24v24h-24Z",
+    "duotone": "M25,25h25v25h-25Z",
+}
+D_CLOCK = {"bold": "M30,30h30v30h-30Z", "duotone": "M31,31h31v31h-31Z"}
+
+
+def svg_peso(nombre: str, peso: str) -> str:
+    """Un SVG del peso pedido: en `duotone` el primero es la zona de relleno."""
+    d = (D_CLOCK if nombre == "clock" else D_PESOS)[peso]
+    if peso == "duotone":
+        return CAB + f'<path d="{d}-zonadecolor" opacity="0.2"/><path d="{d}"/></svg>'
+    return CAB + f'<path d="{d}"/></svg>'
+
+
+def paquete_pesos(base: Path) -> Path:
+    """Paquete falso con los seis pesos: `regular` sin sufijo y `clock` solo en dos."""
+    pkg = base / "paquete de los seis pesos"
+    for peso in PESOS:
+        carpeta = pkg / "assets" / peso
+        carpeta.mkdir(parents=True)
+        sufijo = "" if peso == "regular" else f"-{peso}"
+        (carpeta / f"heart{sufijo}.svg").write_text(svg_peso("heart", peso), encoding="utf-8")
+        if peso in ("bold", "duotone"):
+            (carpeta / f"clock{sufijo}.svg").write_text(svg_peso("clock", peso), encoding="utf-8")
+    (pkg / "package.json").write_text('{"name": "@falso/core", "version": "9.9.9"}',
+                                      encoding="utf-8")
+    return pkg
+
+
+class TestArmarIconosPesos(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name) / "carpeta con ñ y espacio"
+        self.base.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    # 1. los siete archivos y los conteos por peso
+    def test_los_seis_pesos_salen(self):
+        pkg = paquete_pesos(self.base)
+        salida = self.base / "salida"
+        r = correr(pkg, salida, escribir_metadatos(self.base))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for peso in PESOS:
+            self.assertTrue((salida / f"iconos-{peso}.svg").is_file(), peso)
+        self.assertTrue((salida / "iconos.svg").is_file())
+
+        thin = (salida / "iconos-thin.svg").read_text(encoding="utf-8")
+        self.assertEqual([s[0] for s in symbols(thin)], ["i-heart"])
+        self.assertNotIn("i-clock", thin)
+        self.assertIn(D_PESOS["thin"], thin)          # leyó el archivo de `thin`
+        self.assertIn('viewBox="0 0 256 256"', thin)
+
+        bold = (salida / "iconos-bold.svg").read_text(encoding="utf-8")
+        self.assertEqual([s[0] for s in symbols(bold)], ["i-clock", "i-heart"])
+        self.assertIn(D_CLOCK["bold"], bold)
+
+        self.assertIn("(pesos: thin 1, light 1, regular 1, bold 2, fill 1, duotone 2)",
+                      r.stdout)
+        cabecera = [l for l in (salida / "CATALOGO.txt").read_text(encoding="utf-8")
+                    .splitlines() if l.startswith("#")]
+        self.assertEqual(len(cabecera), 3)
+        self.assertIn("iconos-<peso>.svg", cabecera[2])
+
+    # 2. el relleno es solo del peso `duotone`
+    def test_solo_duotone_tiene_relleno(self):
+        pkg = paquete_pesos(self.base)
+        salida = self.base / "salida2"
+        r = correr(pkg, salida, escribir_metadatos(self.base))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        relleno = 'fill="var(--icono-relleno'
+        linea = 'fill="var(--icono-linea, currentColor)"'
+
+        fill = (salida / "iconos-fill.svg").read_text(encoding="utf-8")
+        self.assertNotIn(relleno, fill)
+        self.assertNotIn("opacity", fill)
+        self.assertEqual(fill.count(linea), 1)
+        for peso in ("thin", "light", "regular", "bold"):
+            self.assertNotIn(relleno, (salida / f"iconos-{peso}.svg").read_text(encoding="utf-8"),
+                             peso)
+
+        duo = (salida / "iconos-duotone.svg").read_text(encoding="utf-8")
+        self.assertIn(relleno, duo)
+        self.assertNotIn("opacity", duo)              # el opacity del original ya no va
+        self.assertEqual(duo.count(linea), 2)         # heart y clock: un trazo de línea cada uno
+
+    # 3. falta la carpeta de un peso que no es `duotone`
+    def test_sin_la_carpeta_light(self):
+        pkg = paquete_pesos(self.base)
+        shutil.rmtree(pkg / "assets" / "light")
+        salida = self.base / "salida3"
+        r = correr(pkg, salida, escribir_metadatos(self.base))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("AVISO", r.stdout + r.stderr)
+        self.assertIn("light", r.stdout + r.stderr)
+        self.assertFalse((salida / "iconos-light.svg").exists())
+        for nombre in ("iconos.svg", "iconos-thin.svg", "iconos-regular.svg",
+                       "iconos-bold.svg", "iconos-fill.svg", "iconos-duotone.svg"):
+            self.assertTrue((salida / nombre).is_file(), nombre)
+
+    # 4. `iconos.svg` y `iconos-duotone.svg`, iguales
+    def test_iconos_y_duotone_iguales(self):
+        pkg = paquete_pesos(self.base)
+        salida = self.base / "salida4"
+        r = correr(pkg, salida, escribir_metadatos(self.base))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((salida / "iconos.svg").read_bytes(),
+                         (salida / "iconos-duotone.svg").read_bytes())
 
 
 if __name__ == "__main__":

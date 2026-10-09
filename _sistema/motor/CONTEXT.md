@@ -9,6 +9,7 @@ Un video de gráficos es un programa: una página `index.html` con un canvas y u
 | Resortes y ruido | `_sistema/motor/anima.mjs` (módulo ES, sin dependencias) |
 | Render | `_sistema/motor/render.mjs` (Node; usa `puppeteer-core` y el Chrome sin pantalla de `_sistema/hyperframes`) |
 | Subtítulos del estilo de edición | `_sistema/motor/subtitulos.mjs` (lee `graficos/subtitulos.json` de `_sistema/herramientas/subtitulos.py`) |
+| Pictogramas (dibujos de las cosas) | `_sistema/motor/pictogramas.mjs` (S-139, S-141) con los dibujos de `_sistema/hyperframes/iconos/` |
 | Texto que cabe en su marco | `_sistema/motor/texto.mjs` (módulo ES, sin dependencias; S-131) |
 | Tests | `_sistema/motor/tests/*.test.mjs` (`node --test _sistema/motor/tests/*.test.mjs`) |
 
@@ -44,6 +45,22 @@ window.seek = async (t) => {
 - Texto en un marco (A-044): primero se mide y después se dibuja el marco a su medida, nunca al revés. `import { medidor, ajustarTexto, cajaTexto, dibujarTexto } from '../../../_sistema/motor/texto.mjs'`; `const a = ajustarTexto(medidor(g, '<familia>', 700), texto, { ancho_max, alto_max, letra_max, letra_min, lineas_max })` da `{cabe, letra_px, lineas, ancho, alto}` (prueba de `letra_max` hacia abajo, partiendo en renglones); `cajaTexto(a, x, y, { relleno_x, relleno_y, alinear: 'centro'|'izq' })` da la caja `{x, y, w, h}` donde se dibuja el marco; `dibujarTexto(g, a, caja, { fuente, peso, color, alinear, relleno_x, relleno_y })` escribe los renglones dentro. Si `cabe` es `false`, el texto es demasiado largo para ese lugar: se acorta o se le da más lugar; nunca se dibuja así.
 - Textos de los gráficos (A-044): cada texto que se escribe en pantalla va también a `graficos/textos.json` (`{"textos": [{"desde_s", "hasta_s", "texto", "grafico"}]}`) para el control de B10b. Con subtítulos, ninguno repite las palabras del subtítulo de ese momento.
 - Imágenes que no se dibujan (el logo): se cargan con `new Image()` + `await img.decode()` una sola vez, fuera de `seek`, desde una ruta relativa.
+
+## Pictogramas (A-047)
+
+Las cosas que un gráfico muestra (objetos, personas, lugares, símbolos: un reloj, una jeringa, un hospital, un ojo) se dibujan con los 1.512 pictogramas de Phosphor Icons 2.1.1 (MIT), no con trazos a mano: un dibujo hecho punto por punto con `lineTo` sale como garabato (medido en `pbravo-medicina-reel-3`). A mano solo va la geometría simple: flechas, líneas, subrayados, marcos, cifras, formas del material del estilo. Los gráficos de datos (barras, tortas, líneas de tiempo, diagramas) se siguen dibujando con código: no son cosas.
+
+- Buscar: `_sistema/hyperframes/iconos/CATALOGO.txt` con Grep, por lo que es la cosa en inglés (`nombre | categorías | tags`); no se lee entero.
+- Pesos: un archivo por peso en `_sistema/hyperframes/iconos/`: `iconos-thin.svg`, `iconos-light.svg`, `iconos-regular.svg`, `iconos-bold.svg`, `iconos-fill.svg` (siluetas llenas), `iconos-duotone.svg` (línea y relleno). El peso y el tratamiento los dice la guía del estilo (su punto de pictogramas).
+- Uso, fuera de `seek` una vez: `import { cargarPictogramas } from '../../../_sistema/motor/pictogramas.mjs'; const pics = await cargarPictogramas('../../../_sistema/hyperframes/iconos/iconos-<peso>.svg');`. En `seek`: `g.drawImage(pics.imagen('<nombre>', { px, linea, relleno, silueta, temblor, parte, recorte }), x, y)`.
+  - `px` (lado, 200), `linea` y `relleno` (colores del estilo o de la marca; `relleno` solo existe en duotone).
+  - `silueta: '<color>'`: la forma llena en un solo color (figura recortada).
+  - `temblor: {amplitud, onda, semilla}`: el trazo deformado como hecho a mano.
+  - `parte: {x, y, w, h}` (fracciones): solo un pedazo del dibujo.
+  - `recorte: {borde, color, sombra}`: borde de papel alrededor de la silueta, con sombra (`sombra: null` la quita).
+  - Dos pictogramas se combinan dibujando dos imágenes. Cada combinación de opciones se calcula una vez y se reutiliza: no suma tiempo por cuadro.
+- El pictograma es materia prima, no el dibujo final: se trata como dice la guía del estilo y se compone para la idea de ese momento. Un nombre que no existe lanza `pictograma desconocido: ... (parecidos: ...)`.
+- Los archivos de los pesos no van a git; si faltan, se arman con `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\armar_iconos.py` (unos 60 s).
 
 ## Subtítulos
 

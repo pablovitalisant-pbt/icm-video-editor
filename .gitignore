@@ -64,3 +64,4 @@ _sistema/herramientas/modelos/*.task
 _sistema/muestras/recorte/
 # Cuadros sacados por el motor (cache de render.mjs): se rehacen solos
 **/.fondo/
+_sistema/hyperframes/iconos/iconos-*.svg

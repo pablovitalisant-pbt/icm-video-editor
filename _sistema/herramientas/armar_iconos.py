@@ -1,6 +1,7 @@
 """arma_iconos.py (S-057): el vocabulario de pictogramas de los gráficos.
 
-De los SVG `duotone` de `@phosphor-icons/core` (MIT) arma un solo `iconos.svg` con un
+De los SVG de `@phosphor-icons/core` (MIT) arma un `iconos-<peso>.svg` por peso (`thin`,
+`light`, `regular`, `bold`, `fill` y `duotone`; `iconos.svg` es el `duotone`) con un
 `<symbol id="i-<nombre>">` por pictograma (para usar con `<use href="iconos/iconos.svg#i-x"/>`)
 y un `CATALOGO.txt` de una línea por pictograma para buscar por Grep.
 
@@ -28,6 +29,10 @@ OPACIDAD_RE = re.compile(r'\bopacity="([^"]*)"')
 
 LINEA = 'fill="var(--icono-linea, currentColor)"'
 RELLENO = 'fill="var(--icono-relleno, none)"'
+
+# Los seis pesos del paquete y el sufijo de sus archivos (`regular` va sin sufijo).
+PESOS = ("thin", "light", "regular", "bold", "fill", "duotone")
+SUFIJO = {peso: ("" if peso == "regular" else f"-{peso}") for peso in PESOS}
 
 
 def leer_svg(ruta):
@@ -68,22 +73,34 @@ def version_del_paquete(paquete):
         return "?"
 
 
-def texto_iconos(pictogramas):
+def texto_iconos(pictogramas, con_relleno=True):
+    """El SVG del peso: solo `duotone` tiene zona de relleno; en los demás todo es línea."""
     partes = ['<svg xmlns="http://www.w3.org/2000/svg">']
     for nombre, paths in pictogramas:
         partes.append(f'<symbol id="i-{nombre}" viewBox="0 0 256 256">')
         for d, es_relleno in paths:
-            partes.append(f'<path d="{d}" {RELLENO if es_relleno else LINEA}/>')
+            partes.append(f'<path d="{d}" {RELLENO if con_relleno and es_relleno else LINEA}/>')
         partes.append("</symbol>")
     partes.append("</svg>")
     return "\n".join(partes) + "\n"
+
+
+def del_peso(carpeta, peso, nombres):
+    """Los (nombre, paths) del peso: un nombre entra solo si su archivo existe."""
+    salida = []
+    for nombre in nombres:
+        paths = leer_svg(carpeta / f"{nombre}{SUFIJO[peso]}.svg")
+        if paths:
+            salida.append((nombre, paths))
+    return salida
 
 
 def texto_catalogo(pictogramas, version, por_nombre):
     lineas = [
         "# Catálogo de pictogramas de los gráficos: qué es cada cosa que un gráfico puede nombrar.",
         f"# Phosphor Icons {version} (MIT), peso duotone. Buscar por lo que es la cosa.",
-        '# Usar: <use href="iconos/iconos.svg#i-<nombre>"/>',
+        '# Usar: <use href="iconos/iconos.svg#i-<nombre>"/>; hay un archivo por peso'
+        ' (iconos-<peso>.svg)',
     ]
     for nombre, _ in pictogramas:
         meta = por_nombre.get(nombre, {})
@@ -132,10 +149,26 @@ def main(argv=None):
     por_nombre = {m["name"]: m for m in lista if isinstance(m, dict) and "name" in m}
 
     args.salida.mkdir(parents=True, exist_ok=True)
+    nombres = [nombre for nombre, _ in pictogramas]
+    conteos = []
+    for peso in PESOS:
+        if peso == "duotone":
+            del_actual = pictogramas
+        else:
+            carpeta = args.paquete / "assets" / peso
+            if not carpeta.is_dir():
+                print(f"AVISO falta la carpeta {carpeta}, sigo sin el peso {peso}")
+                conteos.append(f"{peso} 0")
+                continue
+            del_actual = del_peso(carpeta, peso, nombres)
+        escribir(args.salida / f"iconos-{peso}.svg",
+                 texto_iconos(del_actual, con_relleno=peso == "duotone"))
+        conteos.append(f"{peso} {len(del_actual)}")
     escribir(args.salida / "iconos.svg", texto_iconos(pictogramas))
     escribir(args.salida / "CATALOGO.txt",
              texto_catalogo(pictogramas, version_del_paquete(args.paquete), por_nombre))
-    print(f"OK {len(pictogramas)} pictogramas → {args.salida}")
+    print(f"OK {len(pictogramas)} pictogramas → {args.salida} "
+          f"(pesos: {', '.join(conteos)})")
     return 0
 
 

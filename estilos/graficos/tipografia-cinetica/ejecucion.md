@@ -25,6 +25,20 @@ Problemas resueltos (sin parar):
 
 Salidas: `referencia/f1`..`f7`, `guia.md`, `estilo.md` (con `aprobado`), `CAMBIOS.md`, `muestra/index.html` y `muestra/hoja.png`. Se agregó `Anton-Regular.ttf` y `OFL-Anton.txt` a `_sistema/fuentes/` y su fila en el `CONTEXT.md` de esa carpeta.
 
+## 2026-10-09 — punto "Pictogramas" (G01 paso 4) y muestra rehecha (G02 desde el paso 1)
+
+Pedido: agregar a `guia.md` el punto de Pictogramas como dice el paso 4 de G01, mirando las fuentes de `referencia/`, sin cambiar los demás puntos salvo para que no contradigan al nuevo, una línea en `CAMBIOS.md`, y después rehacer la muestra con G02 desde su paso 1.
+
+- Fuentes miradas enteras (f1 a f7; f3 y f7 no tienen imagen, ya estaban como no usadas): en f1, f2, f4 y f5 el dibujo es la palabra (`Morph: Inflating Text`, `Countdown: Bold`, `Snappy Text Stretch`, `Blurry Text Spin`); en f6 lo que no es texto va como foto —los billetes detrás de "5 steps that turns products into profit"— y el número manda solo ("$1136 Gambling"). De ahí el punto 9: el estilo nombra las cosas, no las dibuja, y una cosa solo aparece cuando el número o la palabra no la dicen solos.
+- Decisión por defecto (la guía no la decía): el pictograma va de línea, peso `regular` (`iconos-regular.svg`), un solo color y limpio —sin `temblor`, `silueta`, `recorte` ni `parte`—, para que no compita con la letra: la geometría sucia o el borde de papel son de otros estilos (collage, pizarra), no de este.
+- Punto 1 ajustado: decía "no hay paneles, cajas, íconos ni formas que decoren" y el pictograma del punto 9 lo contradecía; ahora remite al punto 9 y aclara que el pictograma nunca va sin la palabra. Los demás puntos no se tocaron: el 4 (un acento por cuadro), el 5 (la palabra manda) y el 7 (se dibuja el número, no la infografía) ya coinciden con el nuevo.
+- G02 paso 1: `recorte.py`, `OK ya estaba`.
+- La muestra: el pictograma se puso en la pieza del dato (el número es lo que se mide), `brain` en blanco de 220 px al lado del "87%"; en la vuelta 1 iba a 200 px y a 130 px del número y quedaba pegado al "%" (parecían una sola figura); se corrió a 850 px de centro y 220 px de lado. La palabra clave y la identificación quedaron igual.
+- Control de la persona (A-045): 13 cuadros con persona, 0 tapadas, 0 cortes, código 0.
+- `aprobado` de `estilo.md` queda en su fecha (2026-10-09, la de hoy).
+
+Salidas: `guia.md` (punto 9 nuevo, punto 1 ajustado), `CAMBIOS.md`, `muestra/index.html`, `muestra/hoja.png`, `muestra/cuadros/t1.00.png`, `t3.00.png`, `t5.00.png`, `muestra/control-persona.json`.
+
 ## 2026-10-09 — rehacer la muestra (solo G02, desde el paso 1)
 
 Pedido: rehacer la muestra del estilo con `etapas/G02_kit-y-catalogo/CONTEXT.md` desde su paso 1. La guía ya existía.

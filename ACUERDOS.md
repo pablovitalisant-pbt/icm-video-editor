@@ -281,6 +281,11 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Medido en la corrida del 2026-10-09: de los 90 min de B10b y B10c, unos 23 fueron herramientas y el resto el modelo pensando y escribiendo (unas 490 llamadas de 6 a 11 s). El razonamiento no se puede acotar desde el ICM: el servicio del modelo ignora el presupuesto de pensamiento y el nivel de esfuerzo no cambió la salida en una prueba (630 a 780 tokens con los tres niveles). Lo que sí se puede quitar es trabajo repetido.
 - Se adopta: (1) B10c, desde la pasada 2, solo mira lo que cambió o estaba mal (lo igual y bien hereda su ok, S-135); (2) al arreglar solo gráficos, se vuelven a renderizar solo sus tramos (`--tramos`, S-136) y el motor comprueba los segundos de afuera (un cuadro cada 0,25 s); si algo de afuera cambió, hace el render completo solo (S-138; Pablo: "la idea es que nunca quede una parte vieja si el agente re renderiza alguno de los tramos"; medido: 104 s con la comprobación contra unos 220 s del candidato entero); (3) un archivo propio no se vuelve a leer entero (el programa de gráficos se había leído 29 veces). B10b no lee la muestra del estilo (no es una plantilla). Las 7 muestras pasan el control de la persona (S-137 lo extiende a `fondo(t)`); tres se rehicieron (liquid-glass, minimalista-plano, tipografia-cinetica) y la guía de tipografia-cinetica se ajustó a A-045.
 - Estado: hecho el 2026-10-09 (S-135 a S-138; B10b, B10c, G02, CRITICA, CLAUDE.md, motor). Falta medir el tiempo en la próxima corrida punta a punta.
+**A-047** (2026-10-09, Pablo) — Las cosas se dibujan con pictogramas tratados según el estilo, no a mano.
+- (Pablo, sobre `pbravo-medicina-reel-3`, 1 h 34 min de punta a punta) "Lo único que todavía veo deficiente son los elementos gráficos que dibuja deep seek… parecen garabatos de niño de 5 años más que recortes de papel." Sobre la propuesta de tratar el pictograma como materia prima: "me parece muy bien, siempre y cuando no alargue demasiado el tiempo total".
+- Causa: el motor de A-039 no tenía acceso a los 1.512 pictogramas del motor anterior; el agente trazaba ojos, relojes y personas con `lineTo`.
+- Se adopta: `_sistema/motor/pictogramas.mjs` (S-139, S-141, S-142) dibuja cualquier pictograma de Phosphor Icons 2.1.1 (MIT) en los seis pesos (S-140), con silueta, temblor de trazo a mano, una parte o recorte de papel con borde y sombra; cada combinación se calcula una vez (no suma tiempo por cuadro). DIRIGIR: las cosas con pictogramas, a mano solo geometría simple. Cada guía de estilo tiene un punto "Pictogramas" (G01) y su muestra usa uno (G02). No es una plantilla: es un vocabulario de dibujos; qué, dónde y cómo lo decide cada video.
+- Estado: hecho el 2026-10-09 (S-139 a S-142; motor, DIRIGIR, G01, G02, guías de los 7 estilos). Siguiente: la prueba con Opus (pedida por Pablo).
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -317,5 +322,6 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-08 — A-042 los estilos son del ICM y van a git.
 - 2026-10-08 — A-043 la marca la elige cada video; los estilos traen sus propios colores y letras.
 - 2026-10-08 — A-044 sin marca por defecto, gráficos sin decoración ni repetición del subtítulo, textos que caben, recorte de la persona una vez, fundido final en el motor y tiempos por etapa (cambia A-043).
+- 2026-10-09 — A-047 las cosas se dibujan con pictogramas tratados según el estilo.
 - 2026-10-09 — A-046 menos trabajo repetido en B10b y B10c (herencia de la autoevaluación, render por tramos) y muestras controladas que no son plantillas.
 - 2026-10-09 — A-045 la persona adelante de los gráficos, su borde cortado nunca a la vista, y los videos anteriores no son una fuente.

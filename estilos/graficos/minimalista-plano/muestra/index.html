@@ -7,10 +7,12 @@
 <script type="module">
 import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
 import { medidor, ajustarTexto } from '../../../../_sistema/motor/texto.mjs';
+import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
 
 const g = document.getElementById('c').getContext('2d');
 const AN = 1080, AL = 1920;
 const letras = Promise.all([400, 700].map((w) => document.fonts.load(`${w} 64px "Hanken"`)));
+const pics = cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-fill.svg');
 
 const CREMA = '#FBF6F0', CORAL = '#FF4400', AMBAR = '#FBB931', AZUL = '#5DADF4', TINTA = '#1D2A4C';
 const X = 72, DER = 1008;          // margen de 65 px o mas a los lados
@@ -34,9 +36,12 @@ function linea(s, x, base, m, peso, color, dx = 0, tracking = 0) {
   g.letterSpacing = '0px';
 }
 
-// Pieza 1 (0-2 s): la palabra clave. Sobre el campo liso, la palabra y la barra coral que
-// crece desde su base (guia §5 y §8).
-function p1(t) {
+// Pieza 1 (0-2 s): la palabra clave. Sobre el campo liso, el pictograma (guia §6: peso fill, un
+// solo color liso, sin temblor, recorte ni parte), la palabra y la barra coral que crece desde
+// su base (guia §5 y §9).
+function p1(t, p) {
+  const ep = e(t, 0, 'ui');
+  g.drawImage(p.imagen('lightning', { px: 170, linea: CORAL }), X - 90 * (1 - ep), 320);
   const m = medida('RÁPIDO', 700, DER - X, 200);
   linea('RÁPIDO', X, 620, m, 700, TINTA, -70 * (1 - e(t, 0, 'pesado')));
   g.fillStyle = CORAL;
@@ -91,11 +96,12 @@ function dibujarPersona(cuadro, arriba) {
 
 window.seek = async (t) => {
   await letras;                        // sin esto, el primer cuadro sale con otra letra
+  const p = await pics;
   const cuadro = await persona(t);
   g.clearRect(0, 0, AN, AL);
   g.fillStyle = CREMA;                 // campo liso del estilo (guia §2): el vacio es el fondo
   g.fillRect(0, 0, AN, AL);
-  if (t < 2) { p1(t); dibujarPersona(cuadro, 380); }
+  if (t < 2) { p1(t, p); dibujarPersona(cuadro, 380); }
   else if (t < 4) { p2(t - 2); dibujarPersona(cuadro, 460); }
   else { p3(t - 4); dibujarPersona(cuadro, 330); }
 };

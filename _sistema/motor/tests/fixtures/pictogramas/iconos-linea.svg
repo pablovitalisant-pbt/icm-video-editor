@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-uno" viewBox="0 0 256 256">
+<path d="M20,20 L236,20 L236,236 L20,236 Z M60,60 L60,196 L196,196 L196,60 Z" fill="var(--icono-linea, currentColor)"/>
+</symbol>
+<symbol id="i-dos" viewBox="0 0 256 256">
+<path d="M20,20 L236,20 L236,236 L20,236 Z M60,60 L60,196 L196,196 L196,60 Z" fill="var(--icono-linea, currentColor)"/>
+<path d="M96,96 L160,96 L160,160 L96,160 Z" fill="var(--icono-linea, currentColor)"/>
+</symbol>
+</svg>
