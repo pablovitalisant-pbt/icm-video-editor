@@ -276,6 +276,11 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Se adopta: la persona va adelante (encima de ella solo los subtítulos, salvo en zona `pantalla`); el borde cortado de su cuadro va pegado al borde de la pantalla; un control del motor lo mide (`--control`, S-134) y B10b lo deja en código 0. Los otros videos de `videos/` no se abren; las etapas ya no nombran modelos de videos viejos.
 - Medido con el control sobre ese candidato: 109 de 109 cuadros con la persona tapada y 93 con el borde cortado a la vista; lo vio Pablo, ningún control lo había marcado.
 - Estado: hecho el 2026-10-09 (S-134; CLAUDE.md, DIRIGIR, B01, B04, B10b, B12, motor).
+**A-046** (2026-10-09, Pablo) — Menos tiempo en B10b y B10c sin quitarle libertad al agente; las muestras de los estilos se controlan pero no son plantillas.
+- (Pablo) "La idea es que el agente no tenga nada que haga las veces de plantilla, para que toda la creatividad del agente pueda ser usada sin restricciones." "Luego de eso ataca el tiempo de B10b y B10c (51 + 39 min)."
+- Medido en la corrida del 2026-10-09: de los 90 min de B10b y B10c, unos 23 fueron herramientas y el resto el modelo pensando y escribiendo (unas 490 llamadas de 6 a 11 s). El razonamiento no se puede acotar desde el ICM: el servicio del modelo ignora el presupuesto de pensamiento y el nivel de esfuerzo no cambió la salida en una prueba (630 a 780 tokens con los tres niveles). Lo que sí se puede quitar es trabajo repetido.
+- Se adopta: (1) B10c, desde la pasada 2, solo mira lo que cambió o estaba mal (lo igual y bien hereda su ok, S-135); (2) al arreglar solo gráficos, se vuelven a renderizar solo sus tramos (`--tramos`, S-136; medido: 137 cuadros de 1617 en 71 s contra unos 220 s del candidato entero); (3) un archivo propio no se vuelve a leer entero (el programa de gráficos se había leído 29 veces). B10b no lee la muestra del estilo (no es una plantilla). Las 7 muestras pasan el control de la persona (S-137 lo extiende a `fondo(t)`); tres se rehicieron (liquid-glass, minimalista-plano, tipografia-cinetica) y la guía de tipografia-cinetica se ajustó a A-045.
+- Estado: hecho el 2026-10-09 (S-135 a S-137; B10b, B10c, G02, CRITICA, CLAUDE.md, motor). Falta medir el tiempo en la próxima corrida punta a punta.
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -312,4 +317,5 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-08 — A-042 los estilos son del ICM y van a git.
 - 2026-10-08 — A-043 la marca la elige cada video; los estilos traen sus propios colores y letras.
 - 2026-10-08 — A-044 sin marca por defecto, gráficos sin decoración ni repetición del subtítulo, textos que caben, recorte de la persona una vez, fundido final en el motor y tiempos por etapa (cambia A-043).
+- 2026-10-09 — A-046 menos trabajo repetido en B10b y B10c (herencia de la autoevaluación, render por tramos) y muestras controladas que no son plantillas.
 - 2026-10-09 — A-045 la persona adelante de los gráficos, su borde cortado nunca a la vista, y los videos anteriores no son una fuente.

@@ -8,7 +8,7 @@ referencias:
 - referencia/f1
 - referencia/f2
 creado: 2026-10-08
-aprobado: 2026-10-08 (muestra de G02, sin parada: A-027)
+aprobado: 2026-10-09 (muestra de G02, sin parada: A-027)
 ---
 
 Geometría limpia y color plano sobre espacio negativo: formas sin degradado ni sombra, una paleta corta (coral, ámbar, verde, azul y tinta) y movimientos vectoriales cortos, con un máximo de tres colores por pieza y un solo peso de letra haciendo la jerarquía. La gramática está en `guia.md`; las fuentes, en `referencia/`.

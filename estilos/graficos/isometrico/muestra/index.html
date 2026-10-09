@@ -5,18 +5,17 @@
 </style>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
-import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+import { springDe, track, clamp } from '../../../../_sistema/motor/anima.mjs';
+import { medidor, ajustarTexto, cajaTexto, dibujarTexto } from '../../../../_sistema/motor/texto.mjs';
 
 const g = document.getElementById('c').getContext('2d');
 const AN = 1080, AL = 1920;
-const PW = 1080, PH = 1920;                        // la persona de muestra: 1080 x 1920
-const CX = 540, CY = 1560, K = 160, R = 2.8;       // centro, escala y radio del paisaje
-const VENT = { x: 110, y: 110, w: 860, h: 840, r: 28 }; // la ventana de la persona
-const SRC_Y = 293;                                 // recorte de la persona centrado en su cara
+const CX = 540, CY = 880, K = 140, R = 3.4;        // centro, altura, escala y radio del paisaje
+const BAJA = 630;                                  // cuanto se baja el cuadro de la persona
 const FLOTA = 0.15;                                // la pieza flota sobre el piso (guia §5)
 const letras = Promise.all([500, 900].map((w) => document.fonts.load(`${w} 64px "Hanken"`)));
 
-const TINTA = '#111827', PISO = '#E9EDF4';
+const TINTA = '#111827', PISO = '#E9EDF4', INDIGO_TINTA = '#4F46E5';
 const BLANCO = ['#FFFFFF', '#E4E9F2', '#CBD4E4'];
 const INDIGO = ['#6D64F0', '#4F46E5', '#3B32C4'];
 const TURQUESA = ['#3ED4C4', '#14B8A6', '#0E8F82'];
@@ -45,30 +44,6 @@ function poly(pts, color, r = 0, borde = null) {
   g.closePath();
   g.fill();
   if (borde) { g.strokeStyle = borde; g.lineWidth = 3; g.stroke(); }
-}
-
-function rrect(x, y, w, h, r) {
-  g.beginPath();
-  g.moveTo(x + r, y);
-  g.arcTo(x + w, y, x + w, y + h, r);
-  g.arcTo(x + w, y + h, x, y + h, r);
-  g.arcTo(x, y + h, x, y, r);
-  g.arcTo(x, y, x + w, y, r);
-  g.closePath();
-}
-
-// la persona: recortada en una ventana sobre el paisaje (la guia cubre la pantalla)
-function persona(cuadro) {
-  g.save();
-  rrect(VENT.x, VENT.y, VENT.w, VENT.h, VENT.r);
-  g.clip();
-  const esc = VENT.w / PW;
-  g.drawImage(cuadro, 0, SRC_Y, PW, VENT.h / esc, VENT.x, VENT.y, VENT.w, VENT.h);
-  g.restore();
-  rrect(VENT.x, VENT.y, VENT.w, VENT.h, VENT.r);
-  g.strokeStyle = 'rgba(17,24,39,0.12)';
-  g.lineWidth = 4;
-  g.stroke();
 }
 
 // caja isometrica girada sobre la reticula (giro = giro del suelo)
@@ -117,72 +92,82 @@ function piso() {
   }
 }
 
-function texto(s, x, y, peso, tam, color = TINTA) {
-  g.fillStyle = color;
-  g.font = `${peso} ${tam}px "Hanken"`;
-  g.textAlign = 'center';
-  g.textBaseline = 'alphabetic';
-  g.fillText(s, x, y);
+// texto: se mide primero y el marco se hace a su medida (A-044); alfa para que entre
+function escribir(s, cx, arriba, peso, letra_max, ancho_max, color = TINTA, alfa = 1) {
+  if (alfa <= 0) return;
+  const a = ajustarTexto(medidor(g, 'Hanken', peso), s, {
+    ancho_max, alto_max: letra_max * 1.3, letra_max,
+    letra_min: peso === 900 ? 56 : 36, lineas_max: 1,
+  });
+  g.globalAlpha = clamp(alfa);
+  dibujarTexto(g, a, cajaTexto(a, cx, arriba), { fuente: 'Hanken', peso, color });
+  g.globalAlpha = 1;
 }
 
-// pieza 1 (0-2 s): una palabra clave sobre una losa con un cubo
+// pieza 1 (0-2 s): una palabra clave (guia §7); la palabra arriba a la izquierda,
+// la losa con el cubo a la derecha, flotando sobre el piso
 function pieza1(t) {
   const p = springDe(t, 'pesado');
   const giro = 0.22 * springDe(t, 'ui');
   const z = FLOTA + (1 - p) * 0.9;
+  const esc = 1 - 0.3 * (1 - p);
   g.globalAlpha = p;
-  sombra(0.5, 0.1, 3.8, 1.7, 1 - 0.3 * (1 - p), 0);
-  caja(0.5, 0.1, z, 3.8, 1.7, 0.25, BLANCO, 9, 0);
-  sombra(1.6, 0.6, 0.8, 0.8, 1 - 0.3 * (1 - p), giro);
-  caja(1.6, 0.6, z + 0.25, 0.8, 0.8, 0.8, INDIGO, 9, giro);
-  g.globalAlpha = clamp(springDe(t - 0.15, 'pesado') * 1.5);
-  texto('ENFOCA', CX, 1160, 900, 150);
+  sombra(1.0, -1.0, 2.3, 1.1, esc);
+  caja(1.0, -1.0, z, 2.3, 1.1, 0.25, BLANCO, 9, 0);
+  sombra(1.45, -0.7, 0.8, 0.8, esc, giro);
+  caja(1.45, -0.7, z + 0.25, 0.8, 0.8, 0.8, INDIGO, 9, giro);
   g.globalAlpha = 1;
+  escribir('ENFOCA', 300, 340, 900, 150, 380, TINTA, springDe(t - 0.15, 'pesado') * 1.5);
 }
 
-// pieza 2 (2-4 s): un dato con su numero, barras que crecen
+// pieza 2 (2-4 s): un dato con su numero; las barras a la izquierda, el numero arriba a la derecha
 function pieza2(t) {
-  const alturas = [0.8, 1.3, 1.8];
-  const caras = [INDIGO, BLANCO, TURQUESA];
+  const alturas = [0.8, 1.3, 1.8], caras = [INDIGO, BLANCO, TURQUESA];
+  const xs = [-1.6, -0.7, 0.2], ys = [-1.0, -0.9, -0.8];
   for (let i = 0; i < 3; i++) {
     const p = springDe(t - i * 0.12, 'pesado');
     const giro = 0.18 * springDe(t - i * 0.12, 'ui');
-    const x = -1.8 + i * 1.8;
     g.globalAlpha = p;
-    sombra(x, 0, 1.0, 1.0, 1 - 0.3 * (1 - p), giro);
-    caja(x, 0, FLOTA, 1.0, 1.0, alturas[i] * p, caras[i], 9, giro);
+    sombra(xs[i], ys[i], 0.5, 0.5, 1 - 0.3 * (1 - p), giro);
+    caja(xs[i], ys[i], FLOTA, 0.5, 0.5, alturas[i] * p, caras[i], 9, giro);
   }
-  g.globalAlpha = clamp(springDe(t - 0.4, 'pesado') * 1.5);
-  texto('87%', CX, 1150, 900, 170);
   g.globalAlpha = 1;
+  escribir('87%', 790, 330, 900, 190, 380, TINTA, springDe(t - 0.4, 'pesado') * 1.5);
 }
 
-// pieza 3 (4-6 s): quien habla, sobre una placa
+// pieza 3 (4-6 s): quien habla; su nombre arriba al centro, la placa con el cubo abajo
 function pieza3(t) {
   const p = springDe(t, 'pesado');
   const giro = 0.2 * springDe(t, 'ui');
   const z = FLOTA + (1 - p) * 0.9;
+  const esc = 1 - 0.3 * (1 - p);
   g.globalAlpha = p;
-  sombra(-0.4, 0.2, 3.6, 1.5, 1 - 0.3 * (1 - p), 0);
-  caja(-0.4, 0.2, z, 3.6, 1.5, 0.25, BLANCO, 9, 0);
-  sombra(-1.3, 0.6, 0.7, 0.7, 1 - 0.3 * (1 - p), giro);
-  caja(-1.3, 0.6, z + 0.25, 0.7, 0.7, 0.7, TURQUESA, 9, giro);
-  g.globalAlpha = clamp(springDe(t - 0.15, 'pesado') * 1.5);
-  texto('MARÍA GÓMEZ', CX, 1110, 900, 92);
-  texto('CLIENTA', CX, 1190, 500, 46, '#4F46E5');
+  sombra(0.0, 0.0, 2.6, 1.2, esc);
+  caja(0.0, 0.0, z, 2.6, 1.2, 0.25, BLANCO, 9, 0);
+  sombra(0.45, 0.3, 0.7, 0.7, esc, giro);
+  caja(0.45, 0.3, z + 0.25, 0.7, 0.7, 0.7, TURQUESA, 9, giro);
   g.globalAlpha = 1;
+  const alfa = springDe(t - 0.3, 'pesado') * 1.5;
+  escribir('MARÍA GÓMEZ', 540, 330, 900, 96, 430, TINTA, alfa);
+  escribir('CLIENTA', 540, 470, 500, 52, 430, INDIGO_TINTA, alfa);
+}
+
+// la persona (A-045): recortada y adelante de todo; su cuadro entra justo en el ancho de la
+// pantalla y se pasa por abajo, asi los cortes rectos de su encuadre caen en los bordes y no se ven
+function dibujarPersona(cuadro) {
+  g.drawImage(cuadro, 0, BAJA, AN, AL);
 }
 
 window.seek = async (t) => {
   await letras;                        // sin esto, el primer cuadro sale con otra letra
-  const cuadro = await fondo(t);       // el cuadro de la persona de ese segundo
+  const cuadro = await persona(t);     // el cuadro de la persona de ese segundo, con su alfa
   g.clearRect(0, 0, AN, AL);
   g.fillStyle = PISO;
   g.fillRect(0, 0, AN, AL);
   piso();
-  persona(cuadro);
   if (t < 2) pieza1(t);
   else if (t < 4) pieza2(t - 2);
   else pieza3(t - 4);
+  dibujarPersona(cuadro);
 };
 </script>

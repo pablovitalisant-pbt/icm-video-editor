@@ -29,6 +29,20 @@ Pedido de Pablo (2026-10-08): crear un estilo de gráficos "Minimalista Plano" c
 - Anotado: `muestra/hoja.png` sale de 1620x510 con los tres cuadros en la mitad izquierda y el resto vacío (el ancho de celda del render no se ajusta a un cuadro vertical de 1080x1920); se usó el comando del paso 2 sin cambios.
 - El `aprobado` de `estilo.md` ya decía `2026-10-08 (muestra de G02, sin parada: A-027)`: es la fecha de hoy, quedó igual.
 
+## G02 (muestra rehecha otra vez, 2026-10-09)
+
+- Pedido de Pablo: rehacer la muestra con el `CONTEXT.md` de G02 tal como está hoy, desde su paso 1. No se ejecutó ninguna otra etapa.
+- Paso 1: `recorte.py _sistema\muestras\persona.mp4 _sistema\muestras\recorte` → `OK ya estaba`.
+- Cambio de fondo de la muestra: la de ayer dibujaba la persona entera con `fondo(t)` y le ponía las tres piezas encima (encima de la cara y del cuerpo). Con A-045 eso no va: la página pinta el campo liso del estilo (crema #FBF6F0, punto 2 de la guía), dibuja las piezas y por último la persona recortada (`persona(t)`), así ninguna pieza queda encima de ella.
+- Decisión por defecto: fondo liso del estilo en vez del librero de la grabación (punto 2 de la guía: "casi todo el cuadro queda liso y vacío"); el texto se lee sobre el crema y la persona queda recortada sobre él.
+- Decisión por defecto: la persona entra a cuadro con el ancho completo de su encuadre y se pasa por abajo (igual que en `isometrico`), así los cortes rectos de su cuadro caen fuera de la pantalla o en sus bordes. Su altura cambia en cada pieza (380, 460 y 330 px) para que dos momentos seguidos no tengan la misma composición.
+- Decisión por defecto: se usó la paleta del estilo (coral, tinta, azul, ámbar sobre crema), con un máximo de tres por pieza y el coral como principal.
+- Decisión por defecto: las piezas 1 y 3 van sin caja (texto y forma sobre el campo liso) y la 2 va con la banda de tinta del punto 2 de la guía, que es donde el texto no se leería sin base.
+- Problema resuelto: la primera prueba de la banda de tinta quedaba con un hueco adentro entre la etiqueta y las barras, y las tres barras salían de la misma altura. Las barras pasaron a x 660 (separación clara, sin tocar la etiqueta) y a tres alturas (110, 140 y 170 px).
+- Control de la persona (A-045): `muestra/control-persona.json`, 13 cuadros, 0 tapadas y 0 cortes.
+- Chequeo del paso 4 sobre la hoja: los tres textos se leen sobre el crema y sobre la persona, el texto más chico es la etiqueta a 38 px (mínimo 36), el principal va de 130 a 200 px; la persona se ve hablando en las tres piezas y ninguna pieza la tapa; nada se dibuja en el 14 % de arriba ni en el 35 % de abajo, ni a menos de 65 px de los lados; el look es el de `referencia/f2` (geometría plana, paleta corta, aire) y no hay nada de lo prohibido en `DIRIGIR.md`. La regla de la guía no falló: no se tocó `guia.md` ni `CAMBIOS.md`.
+- `aprobado` de `estilo.md`: se reemplazó la fecha por la de hoy.
+
 ## Estado
 
-Estilo aprobado por G02 el 2026-10-08 (muestra rehecha sobre la persona de muestra el mismo día). No hay parada de Pablo (A-027).
+Estilo aprobado por G02 el 2026-10-09 (muestra rehecha sobre la persona de muestra, con el control de la persona en 0 tapadas y 0 cortes). No hay parada de Pablo (A-027).

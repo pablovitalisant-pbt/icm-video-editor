@@ -25,6 +25,21 @@ Problemas resueltos (sin parar):
 
 Salidas: `referencia/f1`..`f7`, `guia.md`, `estilo.md` (con `aprobado`), `CAMBIOS.md`, `muestra/index.html` y `muestra/hoja.png`. Se agregó `Anton-Regular.ttf` y `OFL-Anton.txt` a `_sistema/fuentes/` y su fila en el `CONTEXT.md` de esa carpeta.
 
+## 2026-10-09 — rehacer la muestra (solo G02, desde el paso 1)
+
+Pedido: rehacer la muestra del estilo con `etapas/G02_kit-y-catalogo/CONTEXT.md` desde su paso 1. La guía ya existía.
+
+- Paso 1: `recorte.py` sobre `_sistema/muestras/persona.mp4`, `OK ya estaba` (el recorte no se volvió a hacer).
+- Decisión por defecto (el pedido no la decía): la muestra se dibuja sobre la persona **recortada** (`persona(t)`, A-044/A-045) y no sobre la persona entera de fondo (`fondo(t)`), que es lo que hacía la versión anterior. Con la persona adelante y sin nada dibujado encima (A-045), la palabra no puede ir sobre su ropa como pedía `guia.md` punto 2; se corrigió esa regla (ver abajo).
+- Decisión por defecto: los textos de ejemplo quedan neutros y sin nombre real: "IDEA", "RETENCIÓN DEL MENSAJE 87 %", "DANIEL SOTO / ESPECIALISTA" (la muestra anterior decía "PAOLA REYES", que no es quien habla en la persona de muestra).
+- Decisión por defecto: la barra del dato va en dorado, el mismo acento del número; antes iba en rojo, que son dos acentos en un cuadro (`guia.md` punto 4).
+- Para que no quede ningún corte de la persona a la vista (A-045) se midió su mate (`alfa.mp4`): su cabeza empieza en y=400 de su cuadro, sus hombros tocan el borde de abajo en todo el video y los laterales solo desde y=1440; su cabeza va de x=236 a x=808. De ahí ESC 1.15 y DY 150 (su cuadro siempre más ancho y más alto que la pantalla) y los tres X (-162, -81, 0), que la corren a un lado sin cortarle la cabeza.
+- Vuelta 1 (`ESC 1.35`): la cabeza quedaba demasiado grande al lado de la palabra. Vuelta 2: `ESC 1.15` y la palabra clave de 320 px; queda como la referencia (`f6`): la palabra manda arriba y la persona se ve entera abajo.
+- Control de la persona (A-045): 13 cuadros con persona, 0 tapadas, 0 cortes, código 0.
+- `guia.md` punto 2 corregido (decía que la palabra va sobre la parte oscura de la persona) y `aprobado` de `estilo.md` al 2026-10-09.
+
+Salidas: `muestra/index.html`, `muestra/hoja.png`, `muestra/cuadros/t1.00.png`, `t3.00.png`, `t5.00.png`, `muestra/control-persona.json`, `guia.md`, `estilo.md`, `CAMBIOS.md`.
+
 ## 2026-10-08 — rehacer la muestra (solo G02)
 
 Pedido: volver a hacer la muestra con `etapas/G02_kit-y-catalogo/CONTEXT.md` de hoy, sobre la persona de `_sistema/muestras/`, y corregir `guia.md` si la hoja muestra que la guía falla.

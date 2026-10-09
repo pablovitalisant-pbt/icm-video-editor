@@ -4,15 +4,17 @@
 // pagina dibuja el cuadro final entero (persona incluida donde quiera).
 // S-129 — --recorte (persona y contorno ya recortados), --fundido y aviso de lentitud.
 // S-134 — --control: mide la persona tapada por los graficos y su borde cortado.
+// S-136 — --anterior y --tramos: el compuesto de solo los tramos que cambiaron.
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { correControl, PASO, TOPE_TAPADA, TOPE_CORTE } from "./control_persona.mjs";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const PUPPETEER = new URL("../hyperframes/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js", import.meta.url).href;
-const CON_VALOR = new Set(["--dur", "--fps", "--salida", "--chrome", "--cuadros", "--hoja", "--sobre", "--columnas", "--candidato", "--desenfoque", "--fondo", "--compuesto", "--recorte", "--fundido", "--control", "--paso", "--tope_tapada", "--tope_corte"]);
+const CON_VALOR = new Set(["--dur", "--fps", "--salida", "--chrome", "--cuadros", "--hoja", "--sobre", "--columnas", "--candidato", "--desenfoque", "--fondo", "--compuesto", "--recorte", "--fundido", "--control", "--paso", "--tope_tapada", "--tope_corte", "--tramos", "--anterior"]);
 
 const vidrioMov = (salida) => salida.replace(/\.[^.\\/]+$/, "") + "-vidrio.mov";
 
@@ -42,6 +44,32 @@ function leerOpciones(argv) {
   if (sueltos.length !== 1) throw new Falla(`falta la carpeta de los graficos (uso: node render.mjs <carpeta> --dur <s> | --cuadros <t,...> --hoja <png>)`, 2);
   o.carpeta = sueltos[0];
   return o;
+}
+
+// S-136: los tramos, en segundos y ordenados; los que se tocan o se pisan son uno solo.
+function juntaTramos(texto, dur) {
+  const crudos = texto.split(",").map((s) => {
+    const m = /^(\d*\.?\d+)-(\d*\.?\d+)$/.exec(s.trim());
+    const [a, b] = m ? [Number(m[1]), Number(m[2])] : [];
+    if (!m || !(a >= 0 && a < b && b <= dur)) throw new Falla(`tramo invalido: ${s} (el video dura ${dur} s)`, 2);
+    return [a, b];
+  });
+  crudos.sort((x, y) => x[0] - y[0]);
+  const juntos = [];
+  for (const t of crudos) {
+    const u = juntos[juntos.length - 1];
+    if (u && t[0] <= u[1]) u[1] = Math.max(u[1], t[1]);
+    else juntos.push([...t]);
+  }
+  return juntos;
+}
+
+function duracionDe(archivo) {
+  const r = spawnSync("ffprobe", ["-hide_banner", "-v", "error", "-show_entries", "format=duration",
+    "-of", "csv=p=0", archivo], { encoding: "utf8" });
+  const d = Number((r.stdout || "").trim());
+  if (!d) throw new Falla(`no se pudo medir ${archivo}`, 2);
+  return d;
 }
 
 function numero(valor, nombre, minimo) {
@@ -415,6 +443,85 @@ async function compuesto(pagina, datos, cuadros, video, destino) {
   console.log(`OK compuesto ${destino}: ${cuadros} cuadros en ${segundos.toFixed(1)} s (${ms} ms por cuadro)`);
 }
 
+// S-136: los cuadros del canvas de un tramo, por el mismo tubo que el compuesto.
+async function grabaCuadros(pagina, datos, desde, hasta, destino) {
+  const p = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe",
+    "-framerate", String(datos.fps), "-i", "-", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+    "-an", destino]);
+  let err = "";
+  p.stderr.on("data", (d) => (err += d));
+  const cierre = new Promise((res) => p.on("close", res));
+  let msCuadro = 0;
+  try {
+    for (let i = desde; i <= hasta; i++) {
+      const t0 = Date.now();
+      const { c } = await cuadro(pagina, i / datos.fps);
+      msCuadro += Date.now() - t0;
+      await escribe(p.stdin, c);
+    }
+    p.stdin.end();
+    if ((await cierre) !== 0) throw new Falla(`ffmpeg fallo al escribir un tramo: ${err.trim().split("\n").pop()}`, 1);
+  } catch (e) {
+    p.kill();
+    await cierre;
+    throw e;
+  }
+  return { cuadros: hasta - desde + 1, msCuadro };
+}
+
+// S-136: solo los cuadros de los tramos salen del canvas; los de afuera son los del
+// anterior, cuadro por cuadro. La salida se arma en una carpeta temporal y se copia
+// encima del destino al final: el destino puede ser el mismo anterior.
+async function compuestoTramos(pagina, datos, tramos, anterior, video, destino) {
+  const { fps, dur } = datos;
+  const M = Math.round(dur * fps);
+  const piezas = [];
+  let i = 0;
+  for (const [a, b] of tramos) {
+    const d = Math.max(Math.floor(a * fps), i), h = Math.min(Math.ceil(b * fps), M - 1);
+    if (d > i) piezas.push([i, d - 1, false]);
+    piezas.push([d, h, true]);
+    i = h + 1;
+  }
+  if (i < M) piezas.push([i, M - 1, false]);
+
+  const tmp = mkdtempSync(join(tmpdir(), "motor-tramos-"));
+  const arranque = Date.now();
+  let msCuadro = 0, nuevos = 0;
+  try {
+    const listos = [];
+    for (const [k, [d, h, esNuevo]] of piezas.entries()) {
+      const f = join(tmp, `p${String(k).padStart(3, "0")}.mp4`);
+      if (esNuevo) {
+        const r = await grabaCuadros(pagina, datos, d, h, f);
+        msCuadro += r.msCuadro;
+        nuevos += r.cuadros;
+      } else {
+        ffmpeg(["-i", anterior, "-vf", `trim=start_frame=${d}:end_frame=${h + 1},setpts=PTS-STARTPTS`,
+          "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-an", f]);
+      }
+      listos.push(f);
+    }
+    const fade = datos.fundido > 0 ? `,fade=t=out:st=${((M - 1) / fps - datos.fundido).toFixed(3)}:d=${datos.fundido}` : "";
+    const filtro = listos.map((_, k) => `[${k}:v]`).join("") + `concat=n=${listos.length}:v=1:a=0${fade}[v]`;
+    ffmpeg([...listos.flatMap((f) => ["-i", f]), "-i", video, "-filter_complex", filtro,
+      "-map", "[v]", "-map", `${listos.length}:a?`, "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+      "-c:a", "aac", "-t", String(dur), join(tmp, "salida.mp4")]);
+    mkdirSync(dirname(destino), { recursive: true });
+    copyFileSync(join(tmp, "salida.mp4"), destino);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+  const segundos = (Date.now() - arranque) / 1000;
+  const ms = Math.round(msCuadro / nuevos);
+  writeFileSync(`${destino}.json`, JSON.stringify({
+    cuadros: M, fps, dur, ms_por_cuadro: ms, segundos: Math.round(segundos * 100) / 100,
+    segundos_fondo: datos.segundosFondo, fundido_s: datos.fundido ?? 0,
+    tramos: tramos.map((t) => [...t]), cuadros_renderizados: nuevos,
+  }, null, 2), "utf8");
+  console.log(`OK compuesto ${destino}: ${nuevos} de ${M} cuadros nuevos en ${segundos.toFixed(0)} s (${ms} ms por cuadro)`);
+}
+
 async function correr() {
   const o = leerOpciones(process.argv.slice(2));
   if (!existsSync(o.carpeta)) throw new Falla(`no existe la carpeta ${o.carpeta}`, 2);
@@ -433,6 +540,12 @@ async function correr() {
   const dur = lista ? null : numero(o.dur, "--dur", 0);
   const fundido = o.fundido === undefined ? 0 : Number(o.fundido);
   if (o.fundido !== undefined && !(fundido > 0 && fundido <= dur)) throw new Falla(`--fundido invalido: ${o.fundido} (el compuesto dura ${dur} s)`, 2);
+  if (o.anterior !== undefined && o.tramos === undefined) throw new Falla("--anterior necesita --tramos", 2);
+  if (o.tramos !== undefined && (!o.compuesto || !o.anterior)) throw new Falla("--tramos necesita --compuesto y --anterior", 2);
+  const tramos = o.tramos === undefined ? null : juntaTramos(o.tramos, dur);
+  if (tramos && Math.abs(duracionDe(o.anterior) - dur) > 1 / fps + 1e-6) {
+    throw new Falla("el candidato anterior no es de este video: render completo", 2);
+  }
   const columnas = Math.round(numero(o.columnas, "--columnas", 1));
   const chrome = o.chrome ?? chromePorDefecto();
   if (!existsSync(chrome)) throw new Falla(`Chrome no encontrado: ${chrome}`, 2);
@@ -440,6 +553,10 @@ async function correr() {
   const puppeteer = (await import(PUPPETEER)).default;
   const { navegador, pagina, ancho, alto, vidrio } = await abrirPagina(puppeteer, chrome, o.carpeta);
   try {
+    if (tramos) {
+      const a = mide(o.anterior);
+      if (a.ancho !== ancho || a.alto !== alto) throw new Falla("el candidato anterior no es de este video: render completo", 2);
+    }
     if (vidrio && o.sobre) {
       const v = mide(o.sobre);
       if (v.ancho !== ancho || v.alto !== alto) throw new Falla("el video y la capa no miden lo mismo", 2);
@@ -474,6 +591,10 @@ async function correr() {
       return;
     }
     if (o.compuesto) {
+      if (tramos) {
+        await compuestoTramos(pagina, { fps, dur, segundosFondo, fundido }, tramos, o.anterior, o.fondo, o.compuesto);
+        return;
+      }
       await compuesto(pagina, { fps, dur, segundosFondo, fundido }, Math.round(dur * fps), o.fondo, o.compuesto);
       return;
     }

@@ -60,3 +60,7 @@ _sistema/herramientas/modelos/*.task
 !estilos/graficos/*/muestra/*.png
 # La persona de muestra para las muestras de los estilos de graficos (G02; Pablo lo autorizo el 2026-10-08)
 !_sistema/muestras/persona.mp4
+# Recorte de la persona de muestra (G02 lo rehace con recorte.py)
+_sistema/muestras/recorte/
+# Cuadros sacados por el motor (cache de render.mjs): se rehacen solos
+**/.fondo/

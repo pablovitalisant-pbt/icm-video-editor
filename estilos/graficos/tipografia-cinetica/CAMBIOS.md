@@ -1,4 +1,5 @@
 # CAMBIOS — tipografia-cinetica
 
 - 2026-10-08 — Creado con el motor nuevo (A-039) desde la descripción de Pablo y seis enlaces de referencia (f2 a f7); se agregó la letra Anton a `_sistema/fuentes/`.
+- 2026-10-09 — Muestra rehecha con G02 (`muestra/index.html` entero) sobre la persona de `_sistema/muestras/` recortada (`persona(t)`), con el control de A-045 en código 0 y `aprobado` al 2026-10-09. `guia.md` punto 2 corregido: decía que la palabra va "sobre la parte oscura de la persona (su ropa)", que es dibujar encima de ella; ahora la palabra va sobre negro pleno y la persona va adelante, grande y entera, con los cortes de su encuadre fuera de la pantalla.
 - 2026-10-08 — Muestra rehecha con G02 sobre la persona de `_sistema/muestras/` (la anterior no la dibujaba). `guia.md` punto 2 corregido (decía "se tapa con negro pleno" y la persona quedaba tapada; ahora el negro deja a la persona una parte real del cuadro y el texto no va suelto sobre un fondo cargado) y punto 1 aclarado (la base negra no es un panel).

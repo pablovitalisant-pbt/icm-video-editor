@@ -9,7 +9,7 @@ Un solo trabajo: con las ideas, funciones y golpes que planificó B06, decidir y
 - `videos/<id>/video.md`: `estilo_graficos` y `marca` (A-043: la marca del video, no la del estilo). Con marca: `marcas/<dueño>/marca.json`; su acento y sus letras reemplazan los de la guía en todas las piezas (también en los subtítulos: la familia de `tipografias.texto`). El logo, solo si `video.md` dice `logo: si` (A-044). Sin marca (`ninguna`), ninguna pieza nombra un dueño, una marca, un sitio ni un logo. La gramática (material, formas, movimiento) sigue siendo la de la guía.
 - Del estilo de gráficos, `estilos/graficos/<graficos>/`: `guia.md` entera y las imágenes de `referencia/` (se miran antes de escribir nada). Las letras: las que nombra su `estilo.md` (`letras`), en `_sistema/fuentes/`.
 - `_sistema/graficos/FUNCIONES.md`, `_sistema/graficos/DIRIGIR.md` y `_sistema/motor/CONTEXT.md`, enteros.
-- NO cargar: `EDITING_STYLE.md` (el plan de B06 ya lo usó), `_sistema/hyperframes/`, `_sistema/graficos/DECIDIR.md`, `REVISAR.md`, gráficos de otros videos.
+- NO cargar: `EDITING_STYLE.md` (el plan de B06 ya lo usó), `_sistema/hyperframes/`, `_sistema/graficos/DECIDIR.md`, `REVISAR.md`, gráficos de otros videos y la muestra del estilo (`estilos/graficos/<graficos>/muestra/`: comprueba la guía en G02, no es una plantilla; el estilo se lee en `guia.md` y `referencia/`, y cada video se dibuja desde cero para sus ideas, A-045).
 
 ## Proceso
 

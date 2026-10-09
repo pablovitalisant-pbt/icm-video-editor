@@ -13,7 +13,7 @@ referencias:
 - referencia/f6
 - referencia/f7
 creado: 2026-10-08
-aprobado: 2026-10-08 (muestra de G02, sin parada: A-027)
+aprobado: 2026-10-09 (muestra de G02, sin parada: A-027)
 ---
 
 La palabra es el gráfico: letra display pesada y condensada, en caja alta, que entra desde menos que su tamaño final, se estira, se infla o gira y cae en el golpe de la voz, sobre negro pleno o sobre la persona, con un solo color de acento de la paleta dorado → naranja → rojo. La gramática está en `guia.md`; las fuentes, en `referencia/`.

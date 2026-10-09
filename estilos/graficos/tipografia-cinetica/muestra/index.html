@@ -8,26 +8,31 @@
   @font-face{font-family:"Archivo Narrow";src:url("../../../../_sistema/fuentes/ArchivoNarrow-wght.ttf") format("truetype");font-weight:100 900}
   html,body{margin:0;background:transparent;overflow:hidden}
   canvas{display:block}
-  .carga{position:absolute;left:-4000px;top:0;font-size:64px;white-space:nowrap}
 </style>
 </head>
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
-<div class="carga" style='font-family:"Anton"'>IDEA 87% PAOLA REYES</div>
-<div class="carga" style='font-family:"Archivo Narrow";font-weight:700'>LO QUE SE DICE RETENCIÓN DEL MENSAJE PACIENTE</div>
 <script type="module">
 import { springDe, clamp } from "../../../../_sistema/motor/anima.mjs";
 
 const g = document.getElementById("c").getContext("2d");
 const W = 1080, H = 1920;
-const NEGRO = "#0B0B0F", BLANCO = "#FFFFFF", GOLD = "#FFD700", ROJO = "#F64300";
+const NEGRO = "#0B0B0F", BLANCO = "#FFFFFF", GOLD = "#FFD700";
 const ANTON = "Anton", NARROW = "Archivo Narrow";
 
-// aparece en el golpe y se va antes del siguiente
+// La persona va adelante (A-045): se dibuja recortada, baja y entera, con los cortes de su cuadro
+// fuera de la pantalla. Medido sobre su mate (alfa.mp4): su cabeza empieza en y=400 de su cuadro y sus
+// hombros tocan el borde de abajo y los laterales solo desde y=1440. Con ESC 1.15 y DY 150 su cabeza
+// arranca en 610, el borde de abajo cae en 2358 y los laterales, en -162 y 1242 como mínimo: ningún
+// corte a la vista. El X de cada pieza la corre a un lado y la deja entera (su cabeza, de 236 a 808 de
+// su cuadro, siempre dentro de la pantalla).
+const ESC = 1.15, DY = 150;
+const X = [-162, -81, 0];
+
 const entra = (t, a, b) => clamp(springDe(t - a, "ui")) * clamp(1 - springDe(t - b, "ui"));
 
-// una palabra dibujada letra por letra: el tracking se anima, y con `sx` se estira a lo ancho
-// alinea "centro" (por defecto, cx es el centro) o "izquierda" (cx es el borde izquierdo)
+// una palabra dibujada letra por letra: el tracking se anima y con `sx` se estira a lo ancho;
+// `alinea` dice qué es cx: el centro, el borde izquierdo o el borde derecho
 function palabra(s, cx, cy, px, color, a, esp, sx = 1, sy = 1, alinea = "centro") {
   g.save();
   g.globalAlpha = a; g.fillStyle = color;
@@ -36,7 +41,7 @@ function palabra(s, cx, cy, px, color, a, esp, sx = 1, sy = 1, alinea = "centro"
   const anchos = [...s].map((ch) => g.measureText(ch).width);
   const total = anchos.reduce((x, y) => x + y, 0) + esp * (s.length - 1);
   g.translate(cx, cy); g.scale(sx, sy);
-  let x = alinea === "izquierda" ? 0 : -total / 2;
+  let x = alinea === "izquierda" ? 0 : alinea === "derecha" ? -total : -total / 2;
   [...s].forEach((ch, i) => { g.fillText(ch, x, 0); x += anchos[i] + esp; });
   g.restore();
 }
@@ -48,67 +53,64 @@ function etiqueta(s, cx, cy, px, color, a, esp, alinea = "centro") {
   g.textAlign = "left"; g.textBaseline = "middle";
   const anchos = [...s].map((ch) => g.measureText(ch).width);
   const total = anchos.reduce((x, y) => x + y, 0) + esp * (s.length - 1);
-  let x = alinea === "izquierda" ? cx : cx - total / 2;
-  [...s].forEach((ch, i) => { g.fillText(ch, x, cy); x += anchos[i] + esp; });
+  const x0 = alinea === "izquierda" ? 0 : alinea === "derecha" ? -total : -total / 2;
+  g.translate(cx, cy);
+  let x = x0;
+  [...s].forEach((ch, i) => { g.fillText(ch, x, 0); x += anchos[i] + esp; });
   g.restore();
 }
 
-// ── 1 · 0,00–2,00 — la palabra clave, sobre la ropa oscura de la persona (ahí se lee sin base) ──
+// ── 1 · 0,00–2,00 — la palabra clave sobre el negro, con la persona a la izquierda ──
 function p1(t) {
-  const a = entra(t, 0.00, 2.00);
+  const a = entra(t, 0.00, 1.60);
   if (a < 0.004) return;
-  const e = clamp(springDe(t, "jugueton"));
-  const estira = clamp(springDe(t - 1.55, "normal"));
-  const sx = (0.62 + 0.38 * e) * (1 + 0.30 * estira);
-  const esp = 40 - 38 * e;
-  palabra("IDEA", 540, 1145, 200, GOLD, a, esp, sx, 1);
+  const e = clamp(springDe(t, "jugueton"));            // entra desde menos que su tamaño final
+  const estira = clamp(springDe(t - 1.30, "normal"));  // y se estira a lo ancho antes de salir
+  const sx = (0.60 + 0.40 * e) * (1 + 0.35 * estira);
+  palabra("IDEA", 540, 420, 320, GOLD, a, 46 - 44 * e, sx, 1);
 }
 
-// ── 2 · 2,00–4,00 — el dato: la franja negra arriba (sobre el librero) con el número y su barra ──
+// ── 2 · 2,00–4,00 — el dato: el número, su etiqueta y su barra, con la persona al centro ──
 function p2(t) {
-  const a = entra(t, 2.00, 4.00);
+  const a = entra(t, 2.00, 3.60);
   if (a < 0.004) return;
   const e = clamp(springDe(t - 2.00, "pesado"));
-  const pv = clamp(springDe(t - 2.35, "normal"));
-
-  g.globalAlpha = a; g.fillStyle = NEGRO; g.fillRect(0, 280, W, 400); g.globalAlpha = 1;
-  etiqueta("RETENCIÓN DEL MENSAJE", 110, 330, 40, BLANCO, a * pv, 12, "izquierda");
-  palabra("87%", 110, 500, 250, GOLD, a, 4, 0.72 + 0.28 * e, 1, "izquierda");
-  g.globalAlpha = a * pv; g.fillStyle = ROJO;
-  g.fillRect(110, 650, 520 * pv, 12);
+  const abrir = clamp(springDe(t - 3.60, "ui"));       // sale abriéndose
+  const barra = clamp(springDe(t - 2.45, "normal")) * (1 - abrir);
+  etiqueta("RETENCIÓN DEL MENSAJE", 110, 300, 40, BLANCO, a, 12 + 14 * abrir, "izquierda");
+  palabra("87%", 110, 440, 240, GOLD, a, 4 + 30 * abrir, 0.70 + 0.30 * e, 1, "izquierda");
+  g.globalAlpha = a; g.fillStyle = GOLD; g.fillRect(110, 555, 520 * barra, 12); g.globalAlpha = 1;
 }
 
-// ── 3 · 4,00–6,00 — quién habla: negro, la persona recortada en una ventana a la izquierda, el nombre a la derecha ──
-function p3(t, persona) {
-  const a = entra(t, 4.00, 6.00);
+// ── 3 · 4,00–6,00 — quién habla: las dos palabras y su etiqueta, con la persona a la derecha ──
+function p3(t) {
+  const a = entra(t, 4.00, 5.60);
   if (a < 0.004) return;
   const e = clamp(springDe(t - 4.00, "ui"));
-
-  g.globalAlpha = a; g.fillStyle = NEGRO; g.fillRect(0, 0, W, H); g.globalAlpha = a;
-  g.save();
-  g.beginPath(); g.rect(0, 0, 540, H); g.clip();
-  g.drawImage(persona, 270, 0, 540, H, 0, 0, 540, H);
-  g.restore();
-
+  const salir = clamp(springDe(t - 5.60, "ui"));
   const sx = 0.62 + 0.38 * e;
-  palabra("PAOLA", 810, 720, 130, BLANCO, a, 2, sx, 1);
-  palabra("REYES", 810, 870, 130, BLANCO, a, 2, sx, 1);
-  etiqueta("PACIENTE", 810, 970, 44, GOLD, a * clamp(springDe(t - 4.30, "ui")), 10);
+  const x = 110 - 60 * salir;                          // sale hacia el borde
+  palabra("DANIEL", x, 340, 150, BLANCO, a, 2 + 20 * salir, sx, 1, "izquierda");
+  palabra("SOTO", x, 475, 150, BLANCO, a, 2 + 20 * salir, sx, 1, "izquierda");
+  etiqueta("ESPECIALISTA", x, 550, 44, GOLD, a * clamp(springDe(t - 4.30, "ui")), 10 + 20 * salir, "izquierda");
 }
 
 // sin esperar esto, el primer cuadro sale con otra letra (medido en A-039)
 const letras = Promise.all([
   document.fonts.load('400 320px "Anton"'),
-  document.fonts.load('700 46px "Archivo Narrow"'),
+  document.fonts.load('700 44px "Archivo Narrow"'),
 ]);
 
 window.seek = async (t) => {
   await letras;
-  const persona = await fondo(t);
+  const p = await persona(t);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  g.clearRect(0, 0, W, H);
-  g.drawImage(persona, 0, 0, W, H);   // la persona entera de fondo
-  p1(t); p2(t); p3(t, persona);
+  g.globalAlpha = 1;
+  g.fillStyle = NEGRO;
+  g.fillRect(0, 0, W, H);                       // negro pleno: la base del estilo
+  const i = t < 2 ? 0 : t < 4 ? 1 : 2;
+  g.drawImage(p, X[i], DY, W * ESC, H * ESC);   // la persona adelante, sin nada dibujado encima
+  if (i === 0) p1(t); else if (i === 1) p2(t); else p3(t);
 };
 </script>
 </body>

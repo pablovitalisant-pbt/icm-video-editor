@@ -297,3 +297,53 @@ test("--control sin --recorte falla con codigo 2", () => {
   assert.equal(r.status, 2, salida(r));
   reconocida(salida(r));
 });
+
+// --- 9 a 12. la persona dibujada con fondo(t) tambien se mide (S-137) ------
+
+const FONDO_COMPLETO = `g.drawImage(await fondo(t), 0, 0, ${ANCHO}, ${ALTO});`;
+const FONDO_MITAD = FONDO_COMPLETO + `
+  g.fillStyle = "#000000";
+  g.fillRect(0, 200, ${ANCHO}, ${ALTO - 200});`;
+
+test("fondo(t) a pantalla completa: en pantalla, sin tapada ni corte, codigo 0", () => {
+  const { r, texto, d } = control(paginaPersona(FONDO_COMPLETO), "fondo-completo");
+  assert.equal(r.status, 0, texto);
+  assert.ok(cuadrosConPersona(d).length > 0, `tiene que ver la persona: ${texto}`);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.tapada < 0.02, `en ${c.t} no debe haber tapada: ${c.tapada}`);
+    assert.equal(c.corte_px, 0, `una ventana de fondo no es un corte: ${c.corte_px}`);
+  }
+  assert.deepEqual(d.cortes, [], texto);
+});
+
+test("fondo(t) a pantalla completa y un rectangulo que tapa la mitad de abajo de la silueta", () => {
+  const { r, texto, d } = control(paginaPersona(FONDO_MITAD), "fondo-tapada");
+  assert.equal(r.status, 1, texto);
+  assert.match(texto, /TAPADA t=/);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.tapada > 0.4 && c.tapada < 0.6, `en ${c.t} media silueta tapada: ${c.tapada}`);
+  }
+  assert.deepEqual(d.cortes, [], texto);
+});
+
+test("fondo(t) achicado en una ventana sin nada encima: sin tapada ni corte", () => {
+  const { r, texto, d } = control(
+    paginaPersona(`g.drawImage(await fondo(t), 90, 200, 180, 320);`), "fondo-ventana ñ");
+  assert.equal(r.status, 0, texto);
+  assert.ok(cuadrosConPersona(d).length > 0, texto);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.tapada < 0.02, `en ${c.t} no debe haber tapada: ${c.tapada}`);
+    assert.equal(c.corte_px, 0, `en ${c.t} la ventana no es un corte: ${c.corte_px}`);
+  }
+});
+
+test("fondo(t) a pantalla completa y encima persona(t) achicada: cuenta el corte de la persona", () => {
+  const { r, texto, d } = control(paginaPersona(FONDO_COMPLETO + `
+  g.drawImage(await persona(t), 90, 200, 180, 320);`), "fondo-persona");
+  assert.equal(r.status, 1, texto);
+  assert.match(texto, /CORTE t=/);
+  assert.ok(cuadrosConPersona(d).length > 0, texto);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.corte_px > 20, `en ${c.t} el corte de la persona: ${c.corte_px}`);
+  }
+});

@@ -6,86 +6,97 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
 import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+import { medidor, ajustarTexto } from '../../../../_sistema/motor/texto.mjs';
 
 const g = document.getElementById('c').getContext('2d');
-const letras = Promise.all([400, 700].map(w => document.fonts.load(`${w} 64px "Hanken"`)));
+const AN = 1080, AL = 1920;
+const letras = Promise.all([400, 700].map((w) => document.fonts.load(`${w} 64px "Hanken"`)));
 
-const CREMA = '#FBF6F0', CORAL = '#FF4400', TINTA = '#1D2A4C';
-const X = 72, DER = 1015;           // margen de 65 px o más a los lados
-const TOPE = 288, PISO = 1248;      // fuera del 14 % de arriba y del 35 % de abajo
+const CREMA = '#FBF6F0', CORAL = '#FF4400', AMBAR = '#FBB931', AZUL = '#5DADF4', TINTA = '#1D2A4C';
+const X = 72, DER = 1008;          // margen de 65 px o mas a los lados
 
 const e = (t, d, tipo) => clamp(springDe(t - d, tipo));
 
-function panel(x, y, an, alto, color, dy) {
-  g.fillStyle = color;
-  g.beginPath();
-  g.roundRect(x, y + dy, an, alto, 8);
-  g.fill();
+// el texto se mide antes de dibujarlo (A-044): si no cabe en su lugar, se achica hasta que cabe
+function medida(s, peso, ancho_max, letra_max) {
+  return ajustarTexto(medidor(g, 'Hanken', peso), s, {
+    ancho_max, alto_max: letra_max * 1.35, letra_max, letra_min: 36, lineas_max: 1,
+  });
 }
 
-function palabra(texto, x, y, tam, peso, color, dx, tracking) {
-  g.font = `${peso} ${tam}px "Hanken"`;
+function linea(s, x, base, m, peso, color, dx = 0, tracking = 0) {
+  g.font = `${peso} ${m.letra_px}px "Hanken"`;
   g.fillStyle = color;
   g.textAlign = 'left';
   g.textBaseline = 'alphabetic';
-  g.letterSpacing = (tracking || 0) + 'px';
-  g.fillText(texto, x + dx, y);
+  g.letterSpacing = tracking + 'px';
+  g.fillText(s, x + dx, base);
   g.letterSpacing = '0px';
 }
 
-// Pieza 1 (0-2 s): una palabra clave. Banda de arriba: la palabra y su barra.
+// Pieza 1 (0-2 s): la palabra clave. Sobre el campo liso, la palabra y la barra coral que
+// crece desde su base (guia §5 y §8).
 function p1(t) {
-  const dy = 60 * (1 - e(t, 0, 'ui'));
-  panel(X, TOPE, DER - X, 312, CREMA, dy);
-  palabra('RÁPIDO', X + 48, TOPE + 252 + dy, 200, 700, TINTA, -60 * (1 - e(t, 0.1, 'pesado')), 0);
+  const m = medida('RÁPIDO', 700, DER - X, 200);
+  linea('RÁPIDO', X, 620, m, 700, TINTA, -70 * (1 - e(t, 0, 'pesado')));
   g.fillStyle = CORAL;
-  g.fillRect(X + 48, TOPE + 274 + dy, 240 * e(t, 0.3, 'ui'), 16);
+  g.fillRect(X, 690, (DER - X) * e(t, 0.25, 'ui'), 20);
 }
 
-// Pieza 2 (2-4 s): un dato con su número. Banda de abajo.
+// Pieza 2 (2-4 s): el dato con su numero. Banda de tinta que entra desde la izquierda, con el
+// numero en coral, la etiqueta en crema y las tres barras que crecen desde su base (guia §2, §3, §5).
 function p2(t) {
-  const dy = 60 * (1 - e(t, 0, 'ui'));
-  const y = PISO - 204;
-  panel(X, y, DER - X, 204, TINTA, dy);
-  const esc = 0.86 + 0.14 * e(t, 0.1, 'pesado');
-  const n = '3×';
-  g.font = `700 ${130 * esc}px "Hanken"`;
-  const an = g.measureText(n).width;
-  palabra(n, X + 56, y + 152 + dy, 130 * esc, 700, CORAL, 0, 0);
-  palabra('MÁS RÁPIDO', X + 56 + an + 40, y + 140 + dy, 44, 400, CREMA, 0, 3);
+  const dx = -120 * (1 - e(t, 0, 'ui'));
+  const y = 320, alto = 240, base = y + alto;
+  g.fillStyle = TINTA;
+  g.beginPath();
+  g.roundRect(X + dx, y, DER - X, alto, 8);
+  g.fill();
+  const mn = medida('3×', 700, 300, 130);
+  linea('3×', X + 44, base - 46, mn, 700, CORAL, dx);
+  const me = medida('MÁS RÁPIDO', 400, 440, 44);
+  linea('MÁS RÁPIDO', X + 44 + mn.ancho + 36, base - 62, me, 400, CREMA, dx, 3);
   g.fillStyle = CORAL;
+  const alturas = [110, 140, 170];
   for (let i = 0; i < 3; i++) {
-    const l = e(t, 0.28 + i * 0.1, 'ui');
-    g.fillRect(700 + i * 86, y + 180 + dy - 96 * l, 64, 96 * l);
+    const l = e(t, 0.3 + i * 0.1, 'ui');
+    g.fillRect(660 + dx + i * 100, base - 44 - alturas[i] * l, 76, alturas[i] * l);
   }
 }
 
-// Pieza 3 (4-6 s): quién habla. Columna de la izquierda.
+// Pieza 3 (4-6 s): quien habla. El circulo coral con las iniciales y, a su lado, el nombre y
+// el cargo (guia §4: la jerarquia la hacen el peso y el tamano).
 function p3(t) {
-  const dy = 60 * (1 - e(t, 0, 'ui'));
-  const x = X, an = 300, y = 560, alto = 688;
-  panel(x, y, an, alto, CREMA, dy);
-  const cx = x + an / 2, cy = y + 150 + dy;
-  g.fillStyle = CORAL;
-  g.beginPath(); g.arc(cx, cy, 78 * e(t, 0.06, 'ui'), 0, 7); g.fill();
-  g.font = '700 56px "Hanken"';
-  palabra('AT', cx - g.measureText('AT').width / 2, cy + 20, 56, 700, CREMA, 0, 0);
-  palabra('ANA', x + 36, cy + 174, 64, 700, TINTA, -40 * (1 - e(t, 0.15, 'pesado')), 0);
-  palabra('TORRES', x + 36, cy + 250, 64, 700, TINTA, -40 * (1 - e(t, 0.2, 'pesado')), 0);
-  palabra('FUNDADORA,', x + 36, cy + 326, 38, 400, TINTA, 0, 1);
-  palabra('PULSO', x + 36, cy + 378, 38, 400, TINTA, 0, 1);
-  g.fillStyle = CORAL;
-  g.fillRect(x, y + 616 + dy, an * e(t, 0.35, 'ui'), 72);
+  const cy = 470, cx = X + 78;
+  g.fillStyle = AZUL;
+  g.beginPath();
+  g.arc(cx, cy, 78 * e(t, 0, 'ui'), 0, 7);
+  g.fill();
+  const mi = medida('AT', 700, 140, 56);
+  linea('AT', cx - mi.ancho / 2, cy + 20, mi, 700, CREMA);
+  const mx = X + 216;
+  const mn = medida('ANA TORRES', 700, DER - mx, 64);
+  linea('ANA TORRES', mx, cy + 10, mn, 700, TINTA, -60 * (1 - e(t, 0.15, 'pesado')));
+  const mc = medida('FUNDADORA, PULSO', 400, DER - mx, 38);
+  linea('FUNDADORA, PULSO', mx, cy + 72, mc, 400, TINTA, -60 * (1 - e(t, 0.28, 'ui')), 2);
+  g.fillStyle = AMBAR;
+  g.fillRect(mx, cy + 96, 200 * e(t, 0.4, 'ui'), 14);
+}
+
+// la persona (A-045): recortada y adelante de todo; su cuadro entra justo en el ancho de la
+// pantalla y se pasa por abajo, asi los cortes rectos de su encuadre caen fuera o en los bordes
+function dibujarPersona(cuadro, arriba) {
+  g.drawImage(cuadro, 0, arriba, AN, AL);
 }
 
 window.seek = async (t) => {
-  await letras;
-  const persona = await fondo(t);
-  g.clearRect(0, 0, 1080, 1920);
-  g.drawImage(persona, 0, 0, 1080, 1920);
-  const i = Math.min(2, Math.floor(t / 2));
-  if (i === 0) p1(t);
-  else if (i === 1) p2(t - 2);
-  else p3(t - 4);
+  await letras;                        // sin esto, el primer cuadro sale con otra letra
+  const cuadro = await persona(t);
+  g.clearRect(0, 0, AN, AL);
+  g.fillStyle = CREMA;                 // campo liso del estilo (guia §2): el vacio es el fondo
+  g.fillRect(0, 0, AN, AL);
+  if (t < 2) { p1(t); dibujarPersona(cuadro, 380); }
+  else if (t < 4) { p2(t - 2); dibujarPersona(cuadro, 460); }
+  else { p3(t - 4); dibujarPersona(cuadro, 330); }
 };
 </script>

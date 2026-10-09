@@ -99,105 +99,78 @@ function tablero() {
   }
 }
 
-// la persona: el estilo cubre la pantalla con el tablero, pero la persona se ve
-// (G02 paso 1). Va en una ventana trazada a mano; la ventana que toca el borde
-// del cuadro se sale por ahi. El recorte sigue al rostro, que se mueve.
-const REC = { cx: 560, cy: 800, w: 700 };
+// La persona (regla 1 de la guia): un recorte suyo contorneado a mano, grande,
+// que se sale por los bordes del cuadro que toca. El cuadro de origen la corta en
+// los hombros y en el pecho: el recorte tapa el ancho entero de la pantalla
+// (x0 <= 0 y x0 + 1080*s >= 1080) y su corte de abajo queda fuera, asi que no
+// asoma ninguna linea recta sobre el tablero (A-045). (x0 negativo con el ancho
+// completo: el corte de la izquierda tambien queda fuera.)
+const CABEZA_X = 500, CABEZA_Y = 403;    // centro y alto de la cabeza en el cuadro de origen
 
-function recorte(w, h) {
-  const a = w / h;
-  let sw = REC.w, sh = sw / a;
-  if (sh > AL) { sh = AL; sw = sh * a; }
-  if (sw > AN) { sw = AN; sh = sw / a; }
-  const sx = clamp(REC.cx - sw / 2, 0, AN - sw), sy = clamp(REC.cy - sh / 2, 0, AL - sh);
-  return [sx, sy, sw, sh];
+// x = donde cae el centro de la cabeza; cabezaY = donde cae el alto de su pelo
+function ponePersona(pers, cont, s, x, cabezaY) {
+  const x0 = x - CABEZA_X * s, y0 = cabezaY - CABEZA_Y * s;
+  g.drawImage(cont, x0, y0, AN * s, AL * s);   // el contorno primero: el borde de marcador
+  g.drawImage(pers, x0, y0, AN * s, AL * s);
 }
 
-function ventana(persona, x0, y0, w, h, p) {
-  const [sx, sy, sw, sh] = recorte(w, h);
-  g.save();
-  g.beginPath(); g.rect(x0, y0, w, h); g.clip();
-  g.drawImage(persona, sx, sy, sw, sh, x0, y0, w, h);
-  g.restore();
-  const paso = 120, pts = [];
-  for (let i = 0; i <= w; i += paso) pts.push([x0 + i, y0]);
-  for (let i = 0; i <= h; i += paso) pts.push([x0 + w, y0 + i]);
-  for (let i = 0; i <= w; i += paso) pts.push([x0 + w - i, y0 + h]);
-  for (let i = 0; i <= h; i += paso) pts.push([x0, y0 + h - i]);
-  trazo(pts, p, TINTA, 12, 61);
+// Lo trazado se borra hacia atras antes de que entre la pieza siguiente (regla 8):
+// los resortes de cada trazo vuelven a cero y el texto se tapa de derecha a izquierda.
+const vida = (t) => 1 - springDe(t - 1.5, 'ui');
+
+// pieza 1 (0-2 s): la palabra clave, trazada y subrayada. Persona al centro-derecha.
+function pieza1(t) {
+  const v = vida(t);
+  escrito('APRENDE', 420, 430, 700, 170, springDe(t - 0.05, 'normal') * v, 620);
+  trazo([[210, 470], [350, 486], [500, 468], [650, 482]], springDe(t - 0.3, 'jugueton') * v, AZUL, 12, 21);
+  escrito('EN 3 MINUTOS', 620, 520, 600, 56, springDe(t - 0.45, 'normal') * v, 360, TINTA, 'Hanken');
+  const p = springDe(t - 0.4, 'normal') * v;
+  trazo(circulo(150, 700, 46, 5), p, TINTA, 9, 5);      // bombilla de un trazo
+  trazo([[124, 756], [176, 756]], p, TINTA, 9, 9);
+  trazo([[132, 780], [168, 780]], p, TINTA, 9, 13);
 }
 
-// pieza 1 (0-2 s): la palabra clave, trazada y subrayada. Persona a la derecha.
-function pieza1(t, cx, mw, a) {
-  g.globalAlpha = a;
-  escrito('APRENDE', cx, 660, 700, 170, springDe(t - 0.05, 'normal'), mw);
-  trazo([[cx - 190, 700], [cx - 60, 712], [cx + 70, 700], [cx + 190, 710]], springDe(t - 0.3, 'jugueton'), AZUL, 12, 21);
-  const p = springDe(t - 0.45, 'normal');
-  trazo(circulo(cx, 900, 52, 5), p, TINTA, 9, 5);        // bombilla de un trazo
-  trazo([[cx - 26, 962], [cx + 26, 962]], p, TINTA, 9, 9);
-  trazo([[cx - 18, 986], [cx + 18, 986]], p, TINTA, 9, 13);
-  escrito('EN 3 MINUTOS', cx, 1130, 600, 56, springDe(t - 0.5, 'normal'), mw, TINTA, 'Hanken');
-  g.globalAlpha = 1;
-}
-
-// pieza 2 (2-4 s): el dato con su numero, dibujado al grafico, ancho. Persona chica arriba.
-function pieza2(t, cx, mw, a) {
-  g.globalAlpha = a;
-  const pN = springDe(t - 0.05, 'pesado');
-  escrito(`${Math.round(87 * clamp(pN))}%`, cx, 640, 700, 220, 1, mw, ROJO);
-  const pE = springDe(t - 0.2, 'normal');
-  const baseY = 1150, x0 = cx - 280, ancho = 530;
-  trazo([[x0, 790], [x0, baseY]], pE, TINTA, 8, 4);
-  trazo([[x0, baseY], [x0 + ancho, baseY]], pE, TINTA, 8, 8);
-  const vals = [0.45, 0.72, 1], cols = [AZUL, ROJO, TINTA], etiquetas = ['2023', '2024', '2025'];
-  const anchoB = 140, paso = 180;
-  for (let i = 0; i < 3; i++) {
-    const p = springDe(t - 0.25 - i * 0.1, 'pesado');
-    const h = 320 * vals[i] * p, x = x0 + 30 + i * paso, y = baseY - h;
-    g.save();
-    g.beginPath(); g.rect(x, y, anchoB, h); g.clip();   // relleno rayado a mano
-    for (let k = -4; k < 12; k++) {
-      const yy = y + k * 34;
-      trazo(curva([[x - 10, yy + 20], [x + anchoB + 10, yy - 20]]), 1, cols[i], 7, 50 + i * 3 + k);
-    }
-    g.restore();
-    trazo([[x, y], [x + anchoB, y], [x + anchoB, baseY]], p, cols[i], 7, 30 + i);
-    escrito(etiquetas[i], x + anchoB / 2, baseY + 70, 400, 58, springDe(t - 0.4 - i * 0.1, 'normal'), 170);
+// pieza 2 (2-4 s): el dato con su numero, dibujado. Persona a la izquierda.
+function pieza2(t) {
+  const v = vida(t);
+  escrito(`${Math.round(87 * springDe(t - 0.05, 'pesado') * v)}%`, 250, 480, 700, 200, 1, 320, ROJO);
+  const cx = 870, cy = 900, r = 120;
+  trazo(circulo(cx, cy, r, 77), springDe(t - 0.25, 'normal') * v, TINTA, 8, 77);
+  g.save();                                            // el gajo del 87 %, rayado a mano
+  g.beginPath(); g.moveTo(cx, cy);
+  g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.87);
+  g.closePath(); g.clip();
+  for (let k = -6; k < 14; k++) {
+    const yy = cy - r + k * 22;
+    trazo(curva([[cx - r, yy + 14], [cx + r, yy - 14]]), springDe(t - 0.4 - Math.abs(k) * 0.02, 'normal') * v, AZUL, 7, 300 + k);
   }
-  g.globalAlpha = 1;
+  g.restore();
+  escrito('DEL TOTAL', cx, cy + r + 90, 600, 56, springDe(t - 0.5, 'normal') * v, 250, TINTA, 'Hanken');
 }
 
-// pieza 3 (4-6 s): quien habla, entre corchetes de mano. Persona a la izquierda.
-function pieza3(t, cx, mw, a) {
-  g.globalAlpha = a;
-  const pb = springDe(t - 0.05, 'normal');
-  trazo([[cx - 165, 550], [cx - 195, 566], [cx - 195, 826], [cx - 165, 842]], pb, AZUL, 11, 33);
-  trazo([[cx + 165, 550], [cx + 195, 566], [cx + 195, 826], [cx + 165, 842]], pb, AZUL, 11, 37);
-  escrito('MARÍA', cx, 650, 700, 170, springDe(t - 0.15, 'normal'), mw - 60);
-  escrito('GÓMEZ', cx, 810, 700, 170, springDe(t - 0.25, 'normal'), mw - 60);
-  trazo([[cx - 165, 962], [cx, 972], [cx + 165, 958]], springDe(t - 0.4, 'jugueton'), RESALT, 54, 41);
-  escrito('DIJO EN LA', cx, 972, 600, 56, springDe(t - 0.45, 'normal'), mw, TINTA, 'Hanken');
-  trazo([[cx - 175, 1044], [cx, 1054], [cx + 175, 1040]], springDe(t - 0.5, 'jugueton'), RESALT, 54, 43);
-  escrito('ENTREVISTA', cx, 1054, 600, 56, springDe(t - 0.55, 'normal'), mw, TINTA, 'Hanken');
-  g.globalAlpha = 1;
+// pieza 3 (4-6 s): quien habla, entre corchetes de mano. Persona abajo.
+function pieza3(t) {
+  const v = vida(t);
+  const pb = springDe(t - 0.05, 'normal') * v;
+  trazo([[375, 350], [345, 366], [345, 610], [375, 626]], pb, AZUL, 11, 33);
+  trazo([[705, 350], [735, 366], [735, 610], [705, 626]], pb, AZUL, 11, 37);
+  escrito('MARÍA', 540, 430, 700, 170, springDe(t - 0.15, 'normal') * v, 300);
+  escrito('GÓMEZ', 540, 590, 700, 170, springDe(t - 0.25, 'normal') * v, 300);
+  trazo([[200, 690], [540, 704], [880, 686]], springDe(t - 0.4, 'jugueton') * v, RESALT, 54, 41);
+  escrito('DIJO EN LA ENTREVISTA', 540, 704, 600, 56, springDe(t - 0.5, 'normal') * v, 700, TINTA, 'Hanken');
 }
 
 window.seek = async (t) => {
   await letras;
-  const persona = await fondo(t);
+  const p = await persona(t), c = await contorno(t, TINTA);
   g.clearRect(0, 0, AN, AL);
   tablero();
-  if (t < 2) {
-    ventana(persona, 480, 300, 600, 1160, springDe(t, 'ui'));
-    pieza1(t, 265, 370, springDe(t, 'ui'));
-  } else if (t < 4) {
-    const u = t - 2;
-    ventana(persona, 660, 380, 420, 812, springDe(u, 'ui'));
-    pieza2(u, 380, 620, springDe(u, 'ui'));
-  } else {
-    const u = t - 4;
-    ventana(persona, 0, 300, 600, 1160, springDe(u, 'ui'));
-    pieza3(u, 817, 395, springDe(u, 'ui'));
-  }
+  if (t < 2) pieza1(t);
+  else if (t < 4) pieza2(t - 2);
+  else pieza3(t - 4);
+  // la persona va adelante (A-045): se dibuja despues de lo trazado
+  if (t < 2) ponePersona(p, c, 1.05, 520, 560);
+  else if (t < 4) ponePersona(p, c, 1.15, 425, 620);
+  else ponePersona(p, c, 1.2, 600, 760);
 };
 </script>

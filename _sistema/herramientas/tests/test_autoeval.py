@@ -11,6 +11,8 @@ from pathlib import Path
 
 AUTOEVAL = Path(__file__).resolve().parents[1] / "autoeval.py"
 RAIZ = "graficos/autoeval"
+BORDES = ("01", "02", "03")
+MUESTRAS = ("inicio", "fin", "medio-1", "medio-2", "medio-3")
 
 
 def correr(carpeta, pasada=1):
@@ -36,6 +38,31 @@ def _candidato(carpeta, segundos=12.0, filtro=None, sin_audio=False):
     orden += [str(destino)]
     subprocess.run(orden, check=True, capture_output=True)
     return destino
+
+
+def _recandidato(carpeta, filtro=None, perdida=True):
+    """Vuelve a renderizar el candidato con un filtro de video (S-135).
+
+    Con `perdida=False` el codificador no pierde nada: dos renders del mismo
+    cuadro dan los mismos píxeles y se mide solo el cambio buscado.
+    """
+    destino = carpeta / "render" / "candidato.mp4"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    orden = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+             "-i", "testsrc2=size=360x640:rate=30",
+             "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000"]
+    if filtro:
+        orden += ["-vf", filtro]
+    orden += ["-t", "12.0", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac"]
+    if not perdida:
+        orden += ["-qp", "0"]
+    subprocess.run(orden + [str(destino)], check=True, capture_output=True)
+
+
+def _caja(lado, desde, hasta):
+    """Un cuadrado de color nuevo en el cuadro, del segundo `desde` al `hasta` (S-135)."""
+    return (f"drawbox=x=150:y=290:w={lado}:h={lado}:color=red@1:t=fill:"
+            f"enable='between(t,{desde},{hasta})'")
 
 
 def _escribir(ruta, datos):
@@ -224,6 +251,91 @@ class Autoeval(unittest.TestCase):
         self.assertAlmostEqual(m["lufs"], -21.8, delta=0.5)
         self.assertAlmostEqual(m["pico_dbtp"], -13.9, delta=0.5)
         self.assertEqual([f for f in m["fallas"] if f["tipo"] == "pico"], [])
+
+    # S-135: desde la pasada 2, una imagen igual a la de la pasada anterior que
+    # estaba bien hereda su ok; el agente solo mira lo que cambió y lo que estaba mal.
+
+    def test_24_hereda_lo_que_no_cambio(self):
+        c = _caso()
+        self.assertEqual(correr(c).returncode, 0)
+        _revisar(c, 1, *_todo_ok(BORDES, MUESTRAS))
+        r = correr(c, 2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("heredados: 8 de 8 (miran: 0)", r.stdout)
+        rev = _revision(c, 2)
+        for nn in BORDES:
+            self.assertEqual(rev["bordes"][nn], {"ok": True, "heredado": "p1"})
+        for m in MUESTRAS:
+            self.assertEqual(rev["muestras"][m], {"ok": True, "heredado": "p1"})
+        self.assertEqual(sorted(_puntos(c, 2)["heredados"]), sorted(list(BORDES) + list(MUESTRAS)))
+
+        v = _veredicto(c)
+        self.assertEqual(v.returncode, 0, v.stdout + v.stderr)
+        self.assertIn("LISTO pasada 2", v.stdout)
+
+        rev["bordes"]["02"] = {"ok": False, "falla": "salto", "que": "algo que se ve mal"}
+        _escribir(c / RAIZ / "p2" / "revision.json", rev)
+        self.assertEqual(correr(c, 2).returncode, 0)
+        self.assertEqual(_revision(c, 2)["bordes"]["02"], rev["bordes"]["02"],
+                         "una segunda corrida no pisa lo ya juzgado")
+
+    def test_25_lo_que_estaba_mal_no_se_hereda(self):
+        c = _caso()
+        self.assertEqual(correr(c).returncode, 0)
+        bordes, muestras = _todo_ok(BORDES, MUESTRAS)
+        bordes["02"] = {"ok": False, "falla": "salto", "que": "salto de imagen en el corte"}
+        _revisar(c, 1, bordes, muestras)
+        r = correr(c, 2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("heredados: 7 de 8 (miran: 1)", r.stdout)
+        rev = _revision(c, 2)
+        self.assertIsNone(rev["bordes"]["02"], "lo que estaba mal se vuelve a mirar")
+        for nn in ("01", "03"):
+            self.assertEqual(rev["bordes"][nn], {"ok": True, "heredado": "p1"})
+        for m in MUESTRAS:
+            self.assertEqual(rev["muestras"][m], {"ok": True, "heredado": "p1"})
+
+    def test_26_cambio_un_tramo(self):
+        c = _caso()
+        self.assertEqual(correr(c).returncode, 0)
+        _revisar(c, 1, *_todo_ok(BORDES, MUESTRAS))
+        _recandidato(c, _caja(60, "4.15", "4.85"))  # cae solo dentro del borde 02
+        r = correr(c, 2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("heredados: 7 de 8 (miran: 1)", r.stdout)
+        rev = _revision(c, 2)
+        self.assertIsNone(rev["bordes"]["02"], "el borde que cambió se mira de nuevo")
+        for nn in ("01", "03"):
+            self.assertEqual(rev["bordes"][nn], {"ok": True, "heredado": "p1"})
+        for m in MUESTRAS:
+            self.assertEqual(rev["muestras"][m], {"ok": True, "heredado": "p1"}, m)
+
+    def test_27_tope_de_pixeles_que_cambian(self):
+        """Un cambio chico y fuerte: la media no lo saca, el tope del 0,1 % sí."""
+        c = _caso()
+        _recandidato(c, perdida=False)
+        self.assertEqual(correr(c).returncode, 0)
+        _revisar(c, 1, *_todo_ok(BORDES, MUESTRAS))
+        _recandidato(c, _caja(60, "4.1", "4.9"), perdida=False)
+        r = correr(c, 2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("heredados: 7 de 8 (miran: 1)", r.stdout)
+        rev = _revision(c, 2)
+        self.assertIsNone(rev["bordes"]["02"], "pasan el tope de píxeles que cambian")
+        for nn in ("01", "03"):
+            self.assertEqual(rev["bordes"][nn], {"ok": True, "heredado": "p1"})
+        for m in MUESTRAS:
+            self.assertEqual(rev["muestras"][m], {"ok": True, "heredado": "p1"}, m)
+
+    def test_28_pasada_1_no_cambia(self):
+        c = _caso()
+        r = correr(c)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("heredados:", r.stdout)
+        rev = _revision(c)
+        self.assertTrue(all(v is None for v in
+                            list(rev["bordes"].values()) + list(rev["muestras"].values())))
+        self.assertEqual(_puntos(c).get("heredados") or [], [])
 
 
 def _veredicto(carpeta):

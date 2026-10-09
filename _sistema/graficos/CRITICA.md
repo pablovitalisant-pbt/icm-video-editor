@@ -32,7 +32,7 @@ Si algo que se ve no calza en ningún tipo, se marca el más parecido y en `que`
 
 ## Qué se escribe
 
-**Quien revisa**, en `videos/<id>/graficos/autoeval/p<N>/revision.json` (la planilla la deja `autoeval.py --pasada N` con todo en `null`; se reemplaza cada `null`, sin agregar ni quitar claves):
+**Quien revisa**, en `videos/<id>/graficos/autoeval/p<N>/revision.json` (la planilla la deja `autoeval.py --pasada N` con todo en `null`; se reemplaza cada `null`, sin agregar ni quitar claves. Desde la pasada 2, lo que no cambió y estaba bien viene con `{"ok": true, "heredado": ...}`: no se mira ni se toca):
 
 ```
 {

@@ -115,13 +115,22 @@ function texto(s, x, y, peso, tam, familia, color = TINTA, alineado = 'center') 
   g.textAlign = alineado; g.textBaseline = 'alphabetic'; g.fillText(s, x, y);
 }
 
+// etiquetas: Archivo Narrow 700, mayusculas y con tracking ancho (guia.md 4)
+function etiqueta(s, x, y, tam, color = TINTA) {
+  const extra = tam * 0.14;
+  g.fillStyle = color; g.font = `700 ${tam}px "ArchivoNarrow"`; g.textAlign = 'left';
+  const anchos = [...s].map((ch) => g.measureText(ch).width);
+  let cx = x - (anchos.reduce((a, b) => a + b, 0) + extra * (s.length - 1)) / 2;
+  [...s].forEach((ch, i) => { g.fillText(ch, cx, y); cx += anchos[i] + extra; });
+}
+
 // la persona de muestra, recortada en una ventana pegada sobre el papel (guia.md 1, 2)
 // dx,dy,dw,dh: donde cae el cuadro de la persona dentro del lienzo
 function recortePersona(persona, cx, cy, w, h, semilla, giro, e, dx, dy, dw, dh, salto = 22) {
   g.save(); girado(cx, cy, giro);
-  pegar(ventana(cx, cy, w, h, semilla, salto, 22), e, () => {
+  pegar(ventana(cx, cy, w, h, semilla, salto, 20), e, () => {
     g.drawImage(persona, dx, dy, dw, dh);
-    trama(dx, dy + dh * 0.62, dw, dh * 0.4, 16, 0.6, 3.2, 'rgba(241,237,230,', 'lighten');  // trama en la zona oscura
+    trama(dx, dy + dh * 0.62, dw, dh * 0.4, 16, 0.6, 2.6, 'rgba(241,237,230,', 'lighten');  // trama en la zona oscura
   }, 12);
   g.restore();
 }
@@ -142,11 +151,12 @@ function pieza1(t, persona) {
   // el hueco de la O: papel liso y adentro la pieza ilustrada pegada
   g.fillStyle = PAPEL; g.fillRect(x0 - 6, y1 - tam - 14, Ow + 12, tam + 30);
   const cx = x0 + Ow / 2, cy = y1 - tam * 0.36, salto = (1 - e) * 70;
-  pegar(manchon(cx, cy + salto, Ow * 0.62, Ow * 0.62, 21, 10), e, () => {
+  pegar(manchon(cx, cy + salto, Ow * 0.74, Ow * 0.74, 21, 10), e, () => {
+    // la pieza ilustrada de color plano: una media luna (guia.md 3)
     g.fillStyle = AZUL; g.fillRect(cx - Ow, cy - Ow + salto, Ow * 2, Ow * 2);
-    trazo([[cx - 70, cy + 40 + salto], [cx + 20, cy - 80 + salto]], 1, 14, BORDE, 7, 4);
-    trazo([[cx - 40, cy - 70 + salto], [cx + 60, cy + 30 + salto]], 1, 14, BORDE, 7, 5);
-    trama(cx - Ow * 0.9, cy + Ow * 0.45 + salto, Ow * 1.8, Ow * 0.4, 13, 0.34, 3.2);
+    g.fillStyle = PAPEL;   // el hueco que la corta: irregular, nunca un circulo liso
+    g.fill(pathDe(manchon(cx + Ow * 0.20, cy - Ow * 0.16 + salto, Ow * 0.44, Ow * 0.44, 23, 7)));
+    trama(cx - Ow * 0.9, cy + Ow * 0.5 + salto, Ow * 1.8, Ow * 0.4, 16, 0.3, 2.6);
   });
   texto('CAMBIA', 540, y2, 900, tam, 'Hanken', ROJO);
   trazo([[205, y2 + 60], [400, y2 + 96], [700, y2 + 44], [875, y2 + 82]], clamp(e * 1.3), 8, TINTA, 6, 7);
@@ -160,30 +170,30 @@ function pieza2(t, persona) {
   g.save(); girado(cx, cy, -4 + (1 - e) * 10);
   pegar(ventana(cx, cy, 510, 780, 33, 12, 18), e, () => {
     g.fillStyle = AMARILLO; g.fillRect(cx - 320, cy - 390, 640, 780);
-    trama(cx - 320, cy + 200, 640, 180, 16, 0.16, 3);
+    trama(cx - 320, cy + 200, 640, 180, 16, 0.16, 2.6);
   }, 14);
   texto('73%', cx, cy + 110, 900, 230, 'Hanken', TINTA);
-  texto('DE LOS CASOS', cx, cy + 300, 700, 62, 'ArchivoNarrow', TINTA);
+  etiqueta('DE LOS CASOS', cx, cy + 300, 54, TINTA);
   g.restore();
   trazo([[cx - 200, cy - 200], [cx + 200, cy - 240]], clamp(e * 1.2), 8, TINTA, 7, 11);
   // una hoja ilustrada pegada sobre la esquina del bloque
-  g.save(); girado(cx + 300, cy + 250, -30);
-  pegar(manchon(cx + 300, cy + 250, 66, 118, 44, 9), e, () => {
-    g.fillStyle = OCRE; g.fillRect(cx + 200, cy + 60, 240, 380);
-    trazo([[cx + 300, cy + 120], [cx + 295, cy + 380]], 1, 7, PAPEL, 4, 45);
+  g.save(); girado(cx + 300, cy - 300, -30);
+  pegar(manchon(cx + 300, cy - 300, 66, 118, 44, 9), e, () => {
+    g.fillStyle = OCRE; g.fillRect(cx + 200, cy - 460, 240, 380);
+    trazo([[cx + 300, cy - 400], [cx + 295, cy - 140]], 1, 7, PAPEL, 4, 45);
   });
   g.restore();
 }
 
 // ---------- 3: quien habla, en una tira de papel (guia.md 2; referencia/f2 pin5) ----------
 function pieza3(t, persona) {
-  const e = springDe(t, 'ui');
+  const e = springDe(t, 'jugueton');
   recortePersona(persona, 540, 1150, 880, 1120, 71, 3 + (1 - e) * 8, e, 141, 468, 880, 1564, 28);
   const cx = 540, cy = 430;
   g.save(); girado(cx, cy, 2 + (1 - e) * -6);
   pegar(ventana(cx, cy, 900, 210, 91, 10, 14), e, () => { g.fillStyle = PAPEL; g.fillRect(cx - 470, cy - 140, 940, 260); }, 10);
   texto('MARÍA GÓMEZ', cx, cy + 10, 900, 104, 'Hanken');
-  texto('CLIENTA', cx, cy + 90, 700, 46, 'ArchivoNarrow', ROJO);
+  etiqueta('CLIENTA', cx, cy + 90, 46, TINTA);
   g.restore();
   trazo([[cx - 430, cy + 150], [cx - 300, cy + 120], [cx - 170, cy + 155]], clamp(e * 1.4), 7, TINTA, 6, 71);
 }

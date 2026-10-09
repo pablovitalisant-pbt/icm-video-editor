@@ -9,6 +9,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
+
 from autoeval_veredicto import veredicto
 from vista_tiempo import vista
 
@@ -21,6 +24,10 @@ MINIMO_TRAMO = 1.0
 TOLERANCIA_DURACION = 0.1
 PICO_ALTO = -1.0
 CAIDA_TRAMO = 10.0
+TOLERANCIA_T = 0.01
+TOLERANCIA_MEDIA = 0.5
+TOLERANCIA_PIXEL = 48
+TOPE_CAMBIADOS = 0.001
 
 
 def _correr(programa, orden):
@@ -141,6 +148,52 @@ def _escribir(ruta, datos):
     ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _iguales(una, otra):
+    """Las dos imágenes miden lo mismo y cambian menos de lo que tolera la herencia (S-135)."""
+    if not una.exists() or not otra.exists():
+        return False
+    try:
+        with Image.open(una) as a, Image.open(otra) as b:
+            x = np.asarray(a.convert("RGB"), dtype=np.int16)
+            y = np.asarray(b.convert("RGB"), dtype=np.int16)
+    except OSError:
+        return False
+    if x.shape != y.shape:
+        return False
+    cambio = np.abs(x - y)
+    return (float(cambio.mean()) <= TOLERANCIA_MEDIA
+            and float((cambio.max(axis=2) > TOLERANCIA_PIXEL).mean()) <= TOPE_CAMBIADOS)
+
+
+def _mismo_borde(previos, ident, t):
+    return next((previo for previo in previos
+                 if previo.get("id") == ident and isinstance(previo.get("t"), (int, float))
+                 and abs(float(previo["t"]) - t) <= TOLERANCIA_T), None)
+
+
+def _heredadas(carpeta, numero, base, bordes, muestras):
+    """Lo que no cambió y en la pasada anterior estaba bien hereda su ok (S-135)."""
+    anterior = carpeta / "graficos" / "autoeval" / f"p{numero - 1}"
+    nombre = f"graficos/autoeval/p{numero - 1}"
+    puntos = _datos(anterior / "puntos.json", f"{nombre}/puntos.json", ["bordes", "muestras"])
+    revision = _datos(anterior / "revision.json", f"{nombre}/revision.json", [])
+    resultado = {"bordes": {}, "muestras": {}}
+    for grupo, entradas, clave, previas in (
+            ("bordes", bordes, "nn", puntos["bordes"]),
+            ("muestras", muestras, "id", puntos["muestras"])):
+        juicios = revision.get(grupo) or {}
+        for entrada in entradas:
+            if not (juicios.get(entrada[clave]) or {}).get("ok"):
+                continue
+            if grupo == "bordes":
+                previo = _mismo_borde(previas, entrada["id"], entrada["t"])
+            else:
+                previo = next((p for p in previas if p.get("id") == entrada["id"]), None)
+            if previo and _iguales(base / entrada["imagen"], anterior / previo["imagen"]):
+                resultado[grupo][entrada[clave]] = {"ok": True, "heredado": f"p{numero - 1}"}
+    return resultado
+
+
 def _pasada(carpeta, numero):
     if not 1 <= numero <= MAXIMO_PASADAS:
         raise ValueError(f"la autoevaluación tiene máximo {MAXIMO_PASADAS} pasadas")
@@ -222,20 +275,31 @@ def main(argv=None):
                   cuadros=6, palabras=cortes_ruta)
             muestra.update({clave: _tres(muestra[clave]) for clave in ("desde", "hasta")})
         medidas = _medidas(video, cortes, paquetes, duracion)
+        heredadas = ({"bordes": {}, "muestras": {}} if args.pasada == 1
+                     else _heredadas(carpeta, args.pasada, base, bordes, muestras))
 
-        _escribir(base / "puntos.json",
-                  {"video": carpeta.name, "pasada": args.pasada,
+        escrito = {"video": carpeta.name, "pasada": args.pasada,
                    "candidato": "render/candidato.mp4", "bordes": bordes,
-                   "muestras": muestras, "medidas": medidas})
+                   "muestras": muestras, "medidas": medidas}
+        if args.pasada > 1:
+            escrito["heredados"] = [clave for grupo in ("bordes", "muestras")
+                                    for clave in heredadas[grupo]]
+        _escribir(base / "puntos.json", escrito)
         if not (base / "revision.json").exists():
-            _escribir(base / "revision.json", {"bordes": {borde["nn"]: None for borde in bordes},
-                                               "muestras": {m["id"]: None for m in muestras}})
+            _escribir(base / "revision.json",
+                      {"bordes": {b["nn"]: heredadas["bordes"].get(b["nn"]) for b in bordes},
+                       "muestras": {m["id"]: heredadas["muestras"].get(m["id"])
+                                    for m in muestras}})
     except ValueError as error:
         print(error)
         return 2
 
     print(f"OK pasada {args.pasada}: {len(bordes)} bordes, {len(muestras)} muestras, "
           f"{len(medidas['fallas'])} fallas medidas")
+    if args.pasada > 1:
+        total = len(bordes) + len(muestras)
+        heredados = len(heredadas["bordes"]) + len(heredadas["muestras"])
+        print(f"heredados: {heredados} de {total} (miran: {total - heredados})")
     for falla in medidas["fallas"]:
         print(f"{falla['tipo']}: {falla['que']}")
     return 0

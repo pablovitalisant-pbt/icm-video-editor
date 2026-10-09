@@ -16,17 +16,51 @@ const EN_PANTALLA = 0.005;       // menos de esto del lienzo: no esta en pantall
 
 // El modo control en la pagina: persona(t) devuelve la silueta pintada y contorno(t) un
 // canvas transparente (los dos recalculan, sin cache), y el contexto de #c no dibuja
-// los subtitulos ni, en "esperado", lo de despues de la persona.
+// los subtitulos ni, en "esperado", lo de despues de la persona. S-137: fondo(t) tambien
+// devuelve su silueta (gris opaco con el alfa del recorte en magenta, sin cian), asi se
+// mide igual la persona que la pagina dibuja con el cuadro entero o en una ventana.
 export function instalaControl(pagina) {
   return pagina.evaluate((BORDE) => {
     const original = window.persona, originalContorno = window.contorno;
+    const originalFondo = window.fondo;
     const cv = document.createElement("canvas"), g = cv.getContext("2d");
     const vacio = document.createElement("canvas");
+    const cf = document.createElement("canvas"), gf = cf.getContext("2d");
+    const cm = document.createElement("canvas"), gm = cm.getContext("2d");
     window.__control = null;
     window.__bloquea = false;
+    window.__crudo = false;   // mientras dura, fondo(t) es el cuadro de la persona
+    // la capa alfa (original) pide el cuadro a window.fondo: sin el guardia, la silueta
+    // de fondo se llamaria a si misma.
+    const alfa = async (t) => {
+      window.__crudo = true;
+      try { return await original(t); } finally { window.__crudo = false; }
+    };
+    window.fondo = async (t) => {
+      if (!window.__control || window.__crudo) return originalFondo(t);
+      const { ancho, alto } = window.fondoInfo;
+      if (cf.width !== ancho || cf.height !== alto) { cf.width = ancho; cf.height = alto; }
+      if (cm.width !== ancho || cm.height !== alto) { cm.width = ancho; cm.height = alto; }
+      gm.globalCompositeOperation = "source-over";
+      gm.clearRect(0, 0, ancho, alto);
+      gm.drawImage(await alfa(t), 0, 0, ancho, alto);
+      const d = gm.getImageData(0, 0, ancho, alto);           // el alfa del recorte, > 50 %
+      for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 127 ? 255 : 0;
+      gm.putImageData(d, 0, 0);
+      gm.globalCompositeOperation = "source-in";
+      gm.fillStyle = "#FF00FF";
+      gm.fillRect(0, 0, ancho, alto);
+      gm.globalCompositeOperation = "source-over";
+      gf.globalCompositeOperation = "source-over";
+      gf.fillStyle = "#808080";
+      gf.fillRect(0, 0, ancho, alto);
+      gf.drawImage(cm, 0, 0, ancho, alto);
+      window.__fondoControl = cf;
+      return cf;
+    };
     window.persona = async (t) => {
       if (!window.__control) return original(t);
-      const base = await original(t), { ancho, alto } = window.fondoInfo;
+      const base = await alfa(t), { ancho, alto } = window.fondoInfo;
       if (cv.width !== ancho || cv.height !== alto) { cv.width = ancho; cv.height = alto; }
       g.globalCompositeOperation = "source-over";
       g.clearRect(0, 0, ancho, alto);
@@ -56,7 +90,8 @@ export function instalaControl(pagina) {
         if (globalThis.__subtitulo) return undefined;
         if (window.__control === "esperado" && window.__bloquea) return undefined;
         const r = propio(...args);
-        if (nombre === "drawImage" && window.__control === "esperado" && args[0] === window.__personaControl) window.__bloquea = true;
+        if (nombre === "drawImage" && window.__control === "esperado" &&
+            (args[0] === window.__personaControl || args[0] === window.__fondoControl)) window.__bloquea = true;
         return r;
       };
     }
