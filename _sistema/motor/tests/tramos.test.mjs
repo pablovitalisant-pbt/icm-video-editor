@@ -82,6 +82,7 @@ function difMedia(a, b) {
 
 const esRojo = (p, tol = 40) => p[0] >= 255 - tol && p[1] <= tol && p[2] <= tol;
 const esAzul = (p, tol = 40) => p[2] >= 255 - tol && p[0] <= tol && p[1] <= tol;
+const esVerde = (p, tol = 40) => p[1] >= 255 - tol && p[0] <= tol && p[2] <= tol;
 
 function json(salida) {
   return JSON.parse(readFileSync(salida + ".json", "utf8"));
@@ -101,6 +102,19 @@ const PAGINA_A = CABEZA + `window.seek = () => { g.fillStyle = "#0000ff"; g.fill
 </script>`;
 const PAGINA_B = CABEZA + `window.seek = (t) => {
   g.fillStyle = (t >= 0.5 && t < 1.0) ? "#ff0000" : "#0000ff";
+  g.fillRect(0, 0, ${ANCHO}, ${ALTO});
+};
+</script>`;
+// S-138: rojo en el tramo pedido y verde fuera de el (el cambio que la
+// verificacion tiene que ver).
+const PAGINA_C = CABEZA + `window.seek = (t) => {
+  g.fillStyle = (t >= 0.5 && t < 1.0) ? "#ff0000" : (t >= 1.5 ? "#00ff00" : "#0000ff");
+  g.fillRect(0, 0, ${ANCHO}, ${ALTO});
+};
+</script>`;
+// S-138: como B, mas un cambio de 0,1 s (1,32-1,42) entre dos muestras de 0,25 s.
+const PAGINA_D = CABEZA + `window.seek = (t) => {
+  g.fillStyle = (t >= 0.5 && t < 1.0) ? "#ff0000" : ((t >= 1.32 && t < 1.42) ? "#00ff00" : "#0000ff");
   g.fillRect(0, 0, ${ANCHO}, ${ALTO});
 };
 </script>`;
@@ -273,4 +287,73 @@ test("una carpeta y un video con espacio, tilde y ñ funcionan con --tramos", ()
   assert.equal(Number(pistaVideo(salida).nb_read_frames), CUADROS);
   assert.ok(esRojo(mediaRGB(cuadro(salida, 20))), "el tramo nuevo debe estar");
   assert.ok(esAzul(mediaRGB(cuadro(salida, 45))), "el resto debe venir del anterior");
+});
+
+// --- 8. S-138: la verificacion de los cuadros de afuera -------------------
+
+test("solo cambio el tramo: la verificacion no dispara el render completo", () => {
+  const salida = join(raiz, "v1.mp4");
+  const r = corre([graf, "--fondo", video, "--dur", String(DUR), "--fps", String(FPS),
+    "--compuesto", salida, "--anterior", anterior, "--tramos", "0.5-1.0"]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.doesNotMatch(r.stdout, /AVISO: fuera de los tramos/, r.stdout);
+  assert.match(r.stdout, /; verificados \d+ cuadros de afuera\s*$/m, r.stdout);
+
+  const v = json(salida).verificacion;
+  assert.ok(v, `falta la clave verificacion: ${JSON.stringify(json(salida))}`);
+  // el tramo 0.5-1.0 son los cuadros 15 a 30: afuera quedan las muestras 0, 8, 38,
+  // 45 y 53, mas los cuadros 14 y 31 (el de justo antes y el de justo despues).
+  assert.equal(v.cuadros, 7, `cuadros verificados: ${v.cuadros}`);
+  assert.deepEqual(v.distintos, []);
+  assert.equal(v.completo, false);
+  assert.equal(Number(pistaVideo(salida).nb_read_frames), CUADROS);
+});
+
+test("un cambio fuera del tramo pedido termina en render completo", () => {
+  const grafC = join(raiz, "graficos C");
+  escribePagina(grafC, PAGINA_C);
+  const salida = join(raiz, "v2.mp4");
+  const r = corre([grafC, "--fondo", video, "--dur", String(DUR), "--fps", String(FPS),
+    "--compuesto", salida, "--anterior", anterior, "--tramos", "0.5-1.0"]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.match(r.stdout, /AVISO: fuera de los tramos cambió t=1\.5\d* s/, r.stdout);
+
+  const v = json(salida).verificacion;
+  assert.ok(v, "falta la clave verificacion");
+  assert.equal(v.completo, true);
+  assert.ok(v.distintos.length >= 2, `distintos: ${JSON.stringify(v.distintos)}`);
+  assert.ok(v.distintos.every((t) => t >= 1.4), `distintos: ${JSON.stringify(v.distintos)}`);
+  assert.equal(Number(pistaVideo(salida).nb_read_frames), CUADROS, "el render completo deja el video entero");
+  assert.ok(esVerde(mediaRGB(cuadro(salida, 51))), `el 1,7 s debe ser verde: ${mediaRGB(cuadro(salida, 51))}`);
+});
+
+test("con --fundido la comparacion de la cola no dispara el render completo", () => {
+  const salida = join(raiz, "v3.mp4");
+  const r = corre([graf, "--fondo", video, "--dur", String(DUR), "--fps", String(FPS),
+    "--compuesto", salida, "--anterior", anterior, "--tramos", "0.5-1.0", "--fundido", "0.5"]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.doesNotMatch(r.stdout, /AVISO: fuera de los tramos/, r.stdout);
+  assert.equal(json(salida).verificacion.completo, false);
+  const m = mediaRGB(cuadro(salida, CUADROS - 1));
+  assert.ok(m.every((v) => v < 8), `el ultimo cuadro debe ser negro: ${m}`);
+});
+
+test("un cambio de 0,1 s entre dos muestras: se dice lo que pasa", () => {
+  const grafD = join(raiz, "graficos D");
+  escribePagina(grafD, PAGINA_D);
+  const salida = join(raiz, "v4.mp4");
+  const r = corre([grafD, "--fondo", video, "--dur", String(DUR), "--fps", String(FPS),
+    "--compuesto", salida, "--anterior", anterior, "--tramos", "0.5-1.0"]);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+  assert.equal(Number(pistaVideo(salida).nb_read_frames), CUADROS);
+
+  const v = json(salida).verificacion;
+  assert.ok(v, "falta la clave verificacion");
+  assert.ok(esRojo(mediaRGB(cuadro(salida, 20))), "el tramo pedido se renderizo");
+  // el cambio vive en los cuadros 40 a 42 y las muestras caen en el 38 y el 45: o
+  // la verificacion lo ve (render completo, el 40 sale verde) o no lo ve y queda
+  // viejo (azul). El test fija que la salida sea coherente con lo que dice el json.
+  const p40 = mediaRGB(cuadro(salida, 40));
+  if (v.completo) assert.ok(esVerde(p40), `completo y el 40 no es verde: ${p40}`);
+  else assert.ok(esAzul(p40), `sin render completo el 40 queda viejo, no ${p40}`);
 });

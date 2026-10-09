@@ -400,7 +400,7 @@ function avisaLento(msTotal, cuadros) {
 
 // El cuadro del canvas es el cuadro final: H.264 crf 18 yuv420p con el audio del
 // video recortado a la duracion (sin audio, sin audio).
-async function compuesto(pagina, datos, cuadros, video, destino) {
+async function compuesto(pagina, datos, cuadros, video, destino, cola = "") {
   mkdirSync(dirname(destino), { recursive: true });
   // S-129: el fundido arranca en el ultimo cuadro menos s, para que ese cuadro sea
   // negro del todo (con st = dur - s la rampa terminaria un cuadro despues).
@@ -440,7 +440,7 @@ async function compuesto(pagina, datos, cuadros, video, destino) {
     fundido_s: datos.fundido ?? 0,
   };
   writeFileSync(`${destino}.json`, JSON.stringify(meta, null, 2), "utf8");
-  console.log(`OK compuesto ${destino}: ${cuadros} cuadros en ${segundos.toFixed(1)} s (${ms} ms por cuadro)`);
+  console.log(`OK compuesto ${destino}: ${cuadros} cuadros en ${segundos.toFixed(1)} s (${ms} ms por cuadro)${cola}`);
 }
 
 // S-136: los cuadros del canvas de un tramo, por el mismo tubo que el compuesto.
@@ -467,6 +467,105 @@ async function grabaCuadros(pagina, datos, desde, hasta, destino) {
     throw e;
   }
   return { cuadros: hasta - desde + 1, msCuadro };
+}
+
+// S-138: la verificacion de los cuadros de afuera. Los dos lados se miden en
+// RGB 540x960; distinto si la diferencia absoluta media pasa de 3 o si mas del
+// 0,5 % de los pixeles difiere en mas de 40 (la compresion sola no llega ahi).
+const VER = { ancho: 540, alto: 960, paso: 0.25, media: 3, px: 0.5, dif: 40 };
+
+// S-138: los cuadros que se vuelven a mirar: uno cada 0,25 s, mas el de justo
+// antes y el de justo despues de cada tramo. Los de adentro los dibujo el canvas
+// recien; los de afuera son los que vinieron del candidato anterior.
+function indicesDeVerificacion(tramos, M, fps) {
+  const dentro = (i) => tramos.some(([a, b]) => i >= Math.floor(a * fps) && i <= Math.ceil(b * fps));
+  const indices = new Set();
+  for (let k = 0; ; k++) {
+    const i = Math.round(k * VER.paso * fps);
+    if (i > M - 1) break;
+    if (!dentro(i)) indices.add(i);
+  }
+  for (const [a, b] of tramos) {
+    for (const i of [Math.floor(a * fps) - 1, Math.ceil(b * fps) + 1]) {
+      if (i >= 0 && i <= M - 1 && !dentro(i)) indices.add(i);
+    }
+  }
+  return [...indices].sort((x, y) => x - y);
+}
+
+// S-138: los cuadros pedidos de la salida ya escrita, en RGB 540x960. Se leen del
+// tubo de a uno y se guardan solo los pedidos: el video entero no entra en RAM.
+async function cuadrosDeSalida(archivo, indices) {
+  const tam = VER.ancho * VER.alto * 4;
+  const p = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", archivo,
+    "-vf", `scale=${VER.ancho}:${VER.alto}`, "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "rgba", "-"]);
+  let err = "";
+  p.stderr.on("data", (d) => (err += d));
+  const quiero = new Set(indices), leidos = new Map();
+  let resto = Buffer.alloc(0), n = 0;
+  for await (const trozo of p.stdout) {
+    let b = resto.length ? Buffer.concat([resto, trozo]) : trozo;
+    while (b.length >= tam) {
+      if (quiero.has(n)) leidos.set(n, b.subarray(0, tam));
+      b = b.subarray(tam);
+      n++;
+    }
+    resto = b;
+  }
+  const codigo = await new Promise((res) => p.on("close", res));
+  if (codigo !== 0) throw new Falla(`ffmpeg fallo al leer la salida para verificar: ${err.trim().split("\n").pop()}`, 1);
+  return indices.map((i) => leidos.get(i) ?? null);
+}
+
+// S-138: el cuadro nuevo del canvas (el seek de siempre) llevado a 540x960, con el
+// mismo factor de oscurecido del fundido si el indice cae en el (el compuesto le
+// aplica el fundido a la salida entera, no al canvas).
+function cuadroDelCanvas(pagina, i, fps, factor) {
+  return pagina.evaluate(async (segundo, ancho, alto, fac) => {
+    await window.seek(segundo);
+    const cv = document.createElement("canvas");
+    cv.width = ancho; cv.height = alto;
+    const g = cv.getContext("2d");
+    g.drawImage(document.getElementById("c"), 0, 0, ancho, alto);
+    const d = g.getImageData(0, 0, ancho, alto).data;
+    if (fac < 1) for (let k = 0; k < d.length; k += 4) { d[k] *= fac; d[k + 1] *= fac; d[k + 2] *= fac; }
+    let s = "";
+    for (let k = 0; k < d.length; k += 8192) s += String.fromCharCode.apply(null, d.subarray(k, k + 8192));
+    return btoa(s);
+  }, i / fps, VER.ancho, VER.alto, factor);
+}
+
+// S-138: los segundos de afuera que no coinciden, redondeados a centesimas.
+async function verificaAfuera(pagina, datos, indices, destino) {
+  const deSalida = await cuadrosDeSalida(destino, indices);
+  const st = (Math.round(datos.dur * datos.fps) - 1) / datos.fps - (datos.fundido ?? 0);
+  const distintos = [];
+  for (const [k, i] of indices.entries()) {
+    const t = i / datos.fps;
+    const fac = datos.fundido > 0 && t > st ? Math.max(0, 1 - (t - st) / datos.fundido) : 1;
+    const nuevo = Buffer.from(await cuadroDelCanvas(pagina, i, datos.fps, fac), "base64");
+    const viejo = deSalida[k];
+    let suma = 0, muchos = 0;
+    if (viejo) {
+      for (let j = 0; j < nuevo.length; j += 4) {
+        const d = (Math.abs(nuevo[j] - viejo[j]) + Math.abs(nuevo[j + 1] - viejo[j + 1]) +
+          Math.abs(nuevo[j + 2] - viejo[j + 2])) / 3;
+        suma += d;
+        if (d > VER.dif) muchos++;
+      }
+    }
+    const n = nuevo.length / 4;
+    if (!viejo || suma / n > VER.media || muchos / n > VER.px / 100) distintos.push(Number(t.toFixed(2)));
+  }
+  return distintos;
+}
+
+// S-138: la clave verificacion se agrega al json que ya escribio el compuesto.
+function anotaVerificacion(destino, verificacion) {
+  const archivo = `${destino}.json`;
+  const meta = JSON.parse(readFileSync(archivo, "utf8"));
+  meta.verificacion = verificacion;
+  writeFileSync(archivo, JSON.stringify(meta, null, 2), "utf8");
 }
 
 // S-136: solo los cuadros de los tramos salen del canvas; los de afuera son los del
@@ -514,12 +613,26 @@ async function compuestoTramos(pagina, datos, tramos, anterior, video, destino) 
   }
   const segundos = (Date.now() - arranque) / 1000;
   const ms = Math.round(msCuadro / nuevos);
+  // S-138: antes de dar la salida por buena se vuelven a dibujar los cuadros de
+  // afuera y se comparan con los que quedaron: si alguno cambio, la salida por
+  // tramos dejo una parte vieja y se rehace entera.
+  const indices = indicesDeVerificacion(tramos, M, fps);
+  const distintos = await verificaAfuera(pagina, datos, indices, destino);
+  const verificacion = { cuadros: indices.length, distintos, completo: false };
+  if (distintos.length) {
+    const mas = distintos.length > 1 ? ` (y ${distintos.length - 1} más)` : "";
+    console.log(`AVISO: fuera de los tramos cambió t=${distintos[0]} s${mas}: render completo`);
+    verificacion.completo = true;
+    await compuesto(pagina, datos, M, video, destino, `; verificados ${indices.length} cuadros de afuera`);
+    anotaVerificacion(destino, verificacion);
+    return;
+  }
   writeFileSync(`${destino}.json`, JSON.stringify({
     cuadros: M, fps, dur, ms_por_cuadro: ms, segundos: Math.round(segundos * 100) / 100,
     segundos_fondo: datos.segundosFondo, fundido_s: datos.fundido ?? 0,
-    tramos: tramos.map((t) => [...t]), cuadros_renderizados: nuevos,
+    tramos: tramos.map((t) => [...t]), cuadros_renderizados: nuevos, verificacion,
   }, null, 2), "utf8");
-  console.log(`OK compuesto ${destino}: ${nuevos} de ${M} cuadros nuevos en ${segundos.toFixed(0)} s (${ms} ms por cuadro)`);
+  console.log(`OK compuesto ${destino}: ${nuevos} de ${M} cuadros nuevos en ${segundos.toFixed(0)} s (${ms} ms por cuadro); verificados ${indices.length} cuadros de afuera`);
 }
 
 async function correr() {
