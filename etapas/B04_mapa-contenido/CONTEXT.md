@@ -13,7 +13,7 @@ Un solo trabajo: armar `videos/<id>/content-map.json`, que relaciona idea → or
 2. Agrupar las oraciones en ideas (una idea = lo que se puede decir en un título). Cada idea con un id (I1, I2…).
 3. A cada oración: `clip`, `visual` (qué se ve en ese momento, de B03), `idea`, `funciones_posibles` (las de EDITING_STYLE §3 que la oración puede cumplir; más de una si corresponde), `notas` (por qué, y si es larga, qué parte es la fuerte) y `material_apoyo` (lámina, captura o video que la ilustra, si hay).
 4. `faltan`: funciones que el estilo usa y el tramo no trae (gancho, prueba, CTA…), dichas tal cual. No se inventan frases para cubrirlas (v2 paso 33).
-5. Escribir `videos/<id>/content-map.json` con: `video`, `fecha`, `etapa`, `fuentes`, `tramo`, `funciones` (de dónde salen), `ideas` [{`id`, `idea`, `unidades`, `desde`, `hasta`}], `unidades` [{`n`, `texto`, `desde`, `hasta`, `duracion_s`, `clip`, `visual`, `idea`, `funciones_posibles`, `notas`, `material_apoyo`}], `faltan`. Modelo: `videos/pbravo-cambio-paradigma-reel/content-map.json`.
+5. Escribir `videos/<id>/content-map.json` con: `video`, `fecha`, `etapa`, `fuentes`, `tramo`, `funciones` (de dónde salen), `ideas` [{`id`, `idea`, `unidades`, `desde`, `hasta`}], `unidades` [{`n`, `texto`, `desde`, `hasta`, `duracion_s`, `clip`, `visual`, `idea`, `funciones_posibles`, `notas`, `material_apoyo`}], `faltan`.
 
 ## Salidas
 

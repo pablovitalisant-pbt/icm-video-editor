@@ -1,0 +1,299 @@
+// S-134 — el control de la persona: tapada por los graficos o con el borde de su
+// cuadro a la vista. Fixtures sinteticos generados al vuelo (nunca material real):
+// un rectangulo blanco que toca el borde de arriba del cuadro hace de silueta.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, copyFileSync, statSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const AQUI = dirname(fileURLToPath(import.meta.url));
+const RENDER = resolve(AQUI, "..", "render.mjs");
+const MODULO = pathToFileURL(resolve(AQUI, "..", "subtitulos.mjs")).href;
+const SUBS_FIXTURA = join(AQUI, "fixtures", "subtitulos", "subtitulos.json");
+const HYPERFRAMES = resolve(AQUI, "..", "..", "hyperframes");
+
+const ANCHO = 360;
+const ALTO = 640;
+const FPS = 30;
+const DUR = 2;      // 2 s: entran los cuadros 0, 0.5, 1, 1.5 y el ultimo
+const SILUETA = { x: 120, ancho: 120, alto: 400 };   // llega hasta la fila 0 del cuadro
+
+let raiz;    // carpeta temporal de toda la corrida
+let video;   // 2 s 360x640 testsrc2 con audio (la persona)
+let base;    // alfa.mp4 y contorno.mp4 de referencia, se copian por recorte
+let chrome = null;
+
+// --- utilidades -----------------------------------------------------------
+
+function corre(args) {
+  return spawnSync(process.execPath, [RENDER, ...args], { encoding: "utf8" });
+}
+
+function correRender(args) {
+  return corre([...args, ...(chrome ? ["--chrome", chrome] : [])]);
+}
+
+function salida(r) {
+  return r.stdout + r.stderr;
+}
+
+// los casos que esperan codigo 2 tienen que fallar por lo que dicen, no porque la
+// opcion todavia no exista ("opcion desconocida"): si no, pasarian en verde solos.
+function reconocida(texto) {
+  assert.doesNotMatch(texto, /opcion desconocida/, `la opcion no existe todavia: ${texto.trim()}`);
+}
+
+function ffmpeg(args) {
+  return spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], {
+    encoding: "utf8",
+    maxBuffer: 1 << 28,
+  });
+}
+
+function json(file) {
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+// --- paginas --------------------------------------------------------------
+
+const pagina = (texto) => `<meta charset="utf-8"><body style="margin:0">` +
+  `<canvas id="c" width="${ANCHO}" height="${ALTO}"></canvas><script>
+const g = document.getElementById("c").getContext("2d");
+${texto}
+</script>`;
+
+// gris y encima lo que pida el test
+const paginaPersona = (extra) => pagina(`
+window.seek = async (t) => {
+  g.clearRect(0, 0, ${ANCHO}, ${ALTO});
+  g.fillStyle = "#808080";
+  g.fillRect(0, 0, ${ANCHO}, ${ALTO});
+  ${extra}
+};`);
+
+const PANTALLA_COMPLETA = `g.drawImage(await persona(t), 0, 0, ${ANCHO}, ${ALTO});`;
+const MITAD_ABAJO = `
+  g.drawImage(await persona(t), 0, 0, ${ANCHO}, ${ALTO});
+  g.fillStyle = "#000000";
+  g.fillRect(0, 200, ${ANCHO}, ${ALTO - 200});`;
+
+// la persona y despues un subtitulo del fixture encima de la silueta
+const PAGINA_SUBTITULO = `<meta charset="utf-8"><body style="margin:0">
+<canvas id="c" width="${ANCHO}" height="${ALTO}"></canvas>
+<script type="module">
+import { cargarSubtitulos, dibujarSubtitulo } from ${JSON.stringify(MODULO)};
+const g = document.getElementById("c").getContext("2d");
+const subs = cargarSubtitulos("./subtitulos.json");
+window.seek = async (t) => {
+  g.clearRect(0, 0, ${ANCHO}, ${ALTO});
+  g.fillStyle = "#808080";
+  g.fillRect(0, 0, ${ANCHO}, ${ALTO});
+  g.drawImage(await persona(t), 0, 0, ${ANCHO}, ${ALTO});
+  dibujarSubtitulo(g, t, await subs, { x: 180, y: 200 });
+};
+</script>`;
+
+function paginaEn(dir, texto) {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), texto, "utf8");
+  return dir;
+}
+
+// --- fixtures -------------------------------------------------------------
+
+// negro con el rectangulo blanco de la silueta, pegado al borde de arriba
+function capaSilueta(destino) {
+  const r = ffmpeg([
+    "-f", "lavfi", "-i", `color=c=black:s=${ANCHO}x${ALTO}:r=${FPS}:d=${DUR}`,
+    "-f", "lavfi", "-i", `color=c=white:s=${SILUETA.ancho}x${SILUETA.alto}:r=${FPS}:d=${DUR}`,
+    "-filter_complex", `[0:v][1:v]overlay=${SILUETA.x}:0`,
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", destino,
+  ]);
+  assert.equal(r.status, 0, `no se pudo crear ${destino}: ${r.stderr}`);
+}
+
+// la carpeta que devuelve recorte.py: alfa, contorno y su json
+function creaRecorte(nombre, cambia = (j) => j) {
+  const dir = join(raiz, nombre);
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(join(base, "alfa.mp4"), join(dir, "alfa.mp4"));
+  copyFileSync(join(base, "contorno.mp4"), join(dir, "contorno.mp4"));
+  const s = statSync(video);
+  const j = cambia({
+    video: { ruta: resolve(video), tamano: s.size, fecha: s.mtimeMs },
+    fps: FPS, ancho: ANCHO, alto: ALTO, borde: 8,
+  });
+  writeFileSync(join(dir, "recorte.json"), JSON.stringify(j, null, 2), "utf8");
+  return dir;
+}
+
+// --- control --------------------------------------------------------------
+
+let n = 0;
+
+// corre el control sobre una pagina y devuelve {r, salida, json}
+function control(textoPagina, nombre, extra = []) {
+  const dir = paginaEn(join(raiz, nombre), textoPagina);
+  const rec = creaRecorte(`rec-${nombre}`);
+  const destino = join(raiz, `control-${n++}.json`);
+  const r = correRender([dir, "--fondo", video, "--recorte", rec, "--control", destino,
+    "--dur", String(DUR), "--fps", String(FPS), ...extra]);
+  const d = r.status === 0 || r.status === 1 ? json(destino) : null;
+  return { r, texto: salida(r), d };
+}
+
+const cuadrosConPersona = (d) => d.cuadros.filter((c) => c.en_pantalla);
+
+before(() => {
+  raiz = mkdtempSync(join(tmpdir(), "s134-persona-"));
+  video = join(raiz, "persona.mp4");
+  const v = ffmpeg([
+    "-f", "lavfi", "-i", `testsrc2=size=${ANCHO}x${ALTO}:rate=${FPS}:duration=${DUR}`,
+    "-f", "lavfi", "-i", `sine=frequency=440:duration=${DUR}`,
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", video,
+  ]);
+  assert.equal(v.status, 0, `no se pudo crear el video: ${v.stderr}`);
+
+  base = join(raiz, "base");
+  mkdirSync(base, { recursive: true });
+  capaSilueta(join(base, "alfa.mp4"));
+  capaSilueta(join(base, "contorno.mp4"));
+
+  const c = spawnSync("npx", ["hyperframes", "browser", "path"], {
+    cwd: HYPERFRAMES, encoding: "utf8", shell: true,
+  });
+  if (c.status === 0) {
+    const lineas = (c.stdout || "").trim().split(/\r?\n/);
+    chrome = lineas[lineas.length - 1].trim();
+  }
+});
+
+after(() => {
+  if (raiz) rmSync(raiz, { recursive: true, force: true });
+});
+
+// --- 1. la persona a pantalla completa: nada tapado y el corte en el borde --
+
+test("a pantalla completa no hay tapada ni corte y el codigo es 0", () => {
+  const { r, texto, d } = control(paginaPersona(PANTALLA_COMPLETA), "pantalla");
+  assert.equal(r.status, 0, texto);
+  assert.ok(cuadrosConPersona(d).length > 0, `la persona tiene que estar en pantalla: ${texto}`);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.tapada < 0.02, `en ${c.t} no debe haber tapada: ${c.tapada}`);
+    assert.equal(c.corte_px, 0, `en ${c.t} el corte cae en el borde del lienzo: ${c.corte_px}`);
+  }
+  assert.deepEqual(d.tapadas, [], texto);
+  assert.deepEqual(d.cortes, [], texto);
+  assert.match(texto, /OK control: \d+ cuadros con persona, 0 tapadas, 0 cortes/);
+});
+
+// --- 2. la persona achicada y bajada: el borde del cuadro a la vista -------
+
+test("achicada y bajada el borde del cuadro de la persona queda a la vista", () => {
+  const { r, texto, d } = control(
+    paginaPersona(`g.drawImage(await persona(t), 90, 200, 180, 320);`), "achicada ñ con tilde");
+  assert.equal(r.status, 1, texto);
+  assert.match(texto, /CORTE t=/);
+  assert.ok(cuadrosConPersona(d).length > 0, texto);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.corte_px > 20, `en ${c.t} tiene que haber corte: ${c.corte_px}`);
+  }
+  assert.ok(d.cortes.length > 0, `cortes tiene que traer los t: ${JSON.stringify(d.cortes)}`);
+  assert.deepEqual(d.tapadas, [], texto);
+});
+
+// --- 3. lo que se dibuja despues de la persona la tapa ---------------------
+
+test("un rectangulo sobre la mitad de abajo de la silueta la tapa", () => {
+  const { r, texto, d } = control(paginaPersona(MITAD_ABAJO), "tapada");
+  assert.equal(r.status, 1, texto);
+  assert.match(texto, /TAPADA t=/);
+  assert.ok(d.tapadas.length > 0, texto);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.tapada > 0.4 && c.tapada < 0.6, `en ${c.t} la mitad de abajo esta tapada: ${c.tapada}`);
+  }
+  assert.match(texto, /OK control: \d+ cuadros con persona, [1-9]\d* tapadas, 0 cortes/);
+});
+
+// --- 4. lo mismo dibujado antes de la persona no la tapa -------------------
+
+test("el mismo rectangulo dibujado antes de la persona no la tapa", () => {
+  const { r, texto, d } = control(paginaPersona(`
+  g.fillStyle = "#000000";
+  g.fillRect(0, 200, ${ANCHO}, ${ALTO - 200});
+  g.drawImage(await persona(t), 0, 0, ${ANCHO}, ${ALTO});`), "antes");
+  assert.equal(r.status, 0, texto);
+  assert.ok(cuadrosConPersona(d).length > 0, texto);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.tapada < 0.02, `en ${c.t} no debe haber tapada: ${c.tapada}`);
+  }
+  assert.deepEqual(d.tapadas, [], texto);
+  assert.match(texto, /OK control: \d+ cuadros con persona, 0 tapadas, 0 cortes/);
+});
+
+// --- 5. los subtitulos no cuentan como tapada ------------------------------
+
+test("un subtitulo encima de la silueta no cuenta como tapada", () => {
+  const dir = join(raiz, "subtitulo");
+  paginaEn(dir, PAGINA_SUBTITULO);
+  copyFileSync(SUBS_FIXTURA, join(dir, "subtitulos.json"));
+  const rec = creaRecorte("rec-subtitulo");
+  const destino = join(raiz, `control-${n++}.json`);
+  const r = correRender([dir, "--fondo", video, "--recorte", rec, "--control", destino,
+    "--dur", String(DUR), "--fps", String(FPS)]);
+  const texto = salida(r);
+  assert.equal(r.status, 0, texto);
+  const d = json(destino);
+  assert.ok(cuadrosConPersona(d).length > 0, texto);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.tapada < 0.02, `en ${c.t} el subtitulo no tapa: ${c.tapada}`);
+  }
+  assert.deepEqual(d.tapadas, [], texto);
+  assert.doesNotMatch(texto, /TAPADA t=/);
+});
+
+// --- 6. sin persona en pantalla -------------------------------------------
+
+test("una pagina que no dibuja la persona no la ve en pantalla", () => {
+  const { r, texto, d } = control(
+    paginaPersona(`g.fillStyle = "#00ff00"; g.fillRect(0, 0, ${ANCHO}, ${ALTO});`), "sin-persona");
+  assert.equal(r.status, 0, texto);
+  assert.ok(d.cuadros.length > 0, texto);
+  for (const c of d.cuadros) {
+    assert.equal(c.en_pantalla, false, `en ${c.t} no hay persona en pantalla`);
+  }
+  assert.deepEqual(d.tapadas, [], texto);
+  assert.deepEqual(d.cortes, [], texto);
+  assert.match(texto, /OK control: 0 cuadros con persona, 0 tapadas, 0 cortes/);
+});
+
+// --- 7. lo que recorta el clip no es tapado --------------------------------
+
+test("con un clip que deja ver media persona nada esta tapado", () => {
+  const { r, texto, d } = control(paginaPersona(`
+  g.save();
+  g.beginPath();
+  g.rect(0, 0, 180, ${ALTO});
+  g.clip();
+  g.drawImage(await persona(t), 0, 0, ${ANCHO}, ${ALTO});
+  g.restore();`), "clip");
+  assert.equal(r.status, 0, texto);
+  assert.ok(cuadrosConPersona(d).length > 0, texto);
+  for (const c of cuadrosConPersona(d)) {
+    assert.ok(c.tapada < 0.02, `en ${c.t} el clip no tapa: ${c.tapada}`);
+  }
+  assert.deepEqual(d.tapadas, [], texto);
+});
+
+// --- 8. --control mal pedido ----------------------------------------------
+
+test("--control sin --recorte falla con codigo 2", () => {
+  const dir = paginaEn(join(raiz, "mal-pedido"), paginaPersona(PANTALLA_COMPLETA));
+  const r = correRender([dir, "--fondo", video, "--control", join(raiz, "control-8.json"),
+    "--dur", "1", "--fps", String(FPS)]);
+  assert.equal(r.status, 2, salida(r));
+  reconocida(salida(r));
+});

@@ -1,0 +1,117 @@
+// S-134 — control de la persona: la tapa que le hacen los graficos y el borde de su
+// cuadro cortado a la vista. Lo importa render.mjs (--control); no escribe video.
+// Por cada t, dos dibujos del mismo seek(t) en modo control: "marcado" (la persona en
+// magenta, en cian las 3 filas o columnas de un borde de su cuadro, sin subtitulos) y
+// "esperado" (igual, sin nada de lo que la pagina dibuja despues del primer drawImage
+// de esa persona); se cuentan los pixeles de los dos en el lienzo.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+
+export const PASO = 0.5;         // segundos entre muestras
+export const TOPE_TAPADA = 0.1;  // fraccion de la persona tapada que ya avisa
+export const TOPE_CORTE = 20;    // px de borde cortado a la vista que ya avisan
+const BORDE = 3;                 // filas o columnas de cada borde que van en cian
+const TOL = 40;                  // tolerancia por canal para el magenta y el cian
+const EN_PANTALLA = 0.005;       // menos de esto del lienzo: no esta en pantalla
+
+// El modo control en la pagina: persona(t) devuelve la silueta pintada y contorno(t) un
+// canvas transparente (los dos recalculan, sin cache), y el contexto de #c no dibuja
+// los subtitulos ni, en "esperado", lo de despues de la persona.
+export function instalaControl(pagina) {
+  return pagina.evaluate((BORDE) => {
+    const original = window.persona, originalContorno = window.contorno;
+    const cv = document.createElement("canvas"), g = cv.getContext("2d");
+    const vacio = document.createElement("canvas");
+    window.__control = null;
+    window.__bloquea = false;
+    window.persona = async (t) => {
+      if (!window.__control) return original(t);
+      const base = await original(t), { ancho, alto } = window.fondoInfo;
+      if (cv.width !== ancho || cv.height !== alto) { cv.width = ancho; cv.height = alto; }
+      g.globalCompositeOperation = "source-over";
+      g.clearRect(0, 0, ancho, alto);
+      g.fillStyle = "#FF00FF";
+      g.fillRect(0, 0, ancho, alto);
+      g.fillStyle = "#00FFFF";
+      g.fillRect(0, 0, ancho, BORDE);
+      g.fillRect(0, alto - BORDE, ancho, BORDE);
+      g.fillRect(0, 0, BORDE, alto);
+      g.fillRect(ancho - BORDE, 0, BORDE, alto);
+      g.globalCompositeOperation = "destination-in";
+      g.drawImage(base, 0, 0, ancho, alto);
+      g.globalCompositeOperation = "source-over";
+      window.__personaControl = cv;
+      return cv;
+    };
+    window.contorno = (t, color) => {
+      if (!window.__control) return originalContorno(t, color);
+      const { ancho, alto } = window.fondoInfo;
+      if (vacio.width !== ancho || vacio.height !== alto) { vacio.width = ancho; vacio.height = alto; }
+      return vacio;
+    };
+    const ctx = document.getElementById("c").getContext("2d");
+    for (const nombre of ["drawImage", "fill", "fillRect", "fillText", "stroke", "strokeRect", "strokeText", "putImageData"]) {
+      const propio = ctx[nombre].bind(ctx);
+      ctx[nombre] = (...args) => {
+        if (globalThis.__subtitulo) return undefined;
+        if (window.__control === "esperado" && window.__bloquea) return undefined;
+        const r = propio(...args);
+        if (nombre === "drawImage" && window.__control === "esperado" && args[0] === window.__personaControl) window.__bloquea = true;
+        return r;
+      };
+    }
+  }, BORDE);
+}
+
+// un dibujo de control del cuadro t: lo que quedo en #c, contado
+function dibuja(pagina, t, modo) {
+  return pagina.evaluate(async (segundo, m, tol) => {
+    window.__control = m;
+    window.__bloquea = false;
+    await window.seek(segundo);
+    const c = document.getElementById("c");
+    const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    let magenta = 0, cian = 0, corte = 0;
+    for (let y = 0; y < c.height; y++) {
+      for (let x = 0; x < c.width; x++) {
+        const i = (y * c.width + x) * 4;
+        if (d[i] >= 255 - tol && d[i + 1] <= tol && d[i + 2] >= 255 - tol) magenta++;
+        else if (d[i] <= tol && d[i + 1] >= 255 - tol && d[i + 2] >= 255 - tol) {
+          cian++;
+          if (x > 6 && x < c.width - 7 && y > 6 && y < c.height - 7) corte++;
+        }
+      }
+    }
+    return { magenta, cian, corte, ancho: c.width, alto: c.height };
+  }, t, modo, TOL);
+}
+
+// el control entero: muestrea, escribe el json, imprime y deja el codigo de salida 1
+// si hay alguna tapada o algun corte.
+export async function correControl(pagina, o) {
+  await instalaControl(pagina);
+  const momentos = [];
+  for (let i = 0; i * o.paso < o.dur; i++) momentos.push(i * o.paso);
+  const ultimo = o.dur - 1 / o.fps;
+  if (ultimo > 0 && ultimo > (momentos[momentos.length - 1] ?? -1) + 1e-9) momentos.push(ultimo);
+  const cuadros = [], tapadas = [], cortes = [];
+  let conPersona = 0;
+  for (const t of momentos) {
+    const m = await dibuja(pagina, t, "marcado");
+    const e = await dibuja(pagina, t, "esperado");
+    const persona = e.magenta + e.cian;
+    const visible = m.magenta + m.cian;
+    const enPantalla = persona >= EN_PANTALLA * m.ancho * m.alto;
+    const tapada = enPantalla ? Math.max(0, Math.min(1, 1 - visible / persona)) : 0;
+    const seg = Number(t.toFixed(3));
+    cuadros.push({ t: seg, en_pantalla: enPantalla, tapada: Number(tapada.toFixed(4)), corte_px: enPantalla ? m.corte : 0 });
+    if (!enPantalla) continue;
+    conPersona++;
+    if (tapada > o.topeTapada) { tapadas.push(seg); console.log(`TAPADA t=${seg} s: ${(tapada * 100).toFixed(1)} % de la persona bajo graficos`); }
+    if (m.corte > o.topeCorte) { cortes.push(seg); console.log(`CORTE t=${seg} s: ${m.corte} px del borde del cuadro de la persona a la vista`); }
+  }
+  mkdirSync(dirname(o.salida), { recursive: true });
+  writeFileSync(o.salida, JSON.stringify({ paso: o.paso, cuadros, tapadas, cortes }, null, 2), "utf8");
+  console.log(`OK control: ${conPersona} cuadros con persona, ${tapadas.length} tapadas, ${cortes.length} cortes`);
+  if (tapadas.length || cortes.length) process.exitCode = 1;
+}

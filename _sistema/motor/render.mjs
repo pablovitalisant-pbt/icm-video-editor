@@ -3,14 +3,16 @@
 // S-107 — modo --fondo: el render le da a la pagina los cuadros de la persona y la
 // pagina dibuja el cuadro final entero (persona incluida donde quiera).
 // S-129 — --recorte (persona y contorno ya recortados), --fundido y aviso de lentitud.
+// S-134 — --control: mide la persona tapada por los graficos y su borde cortado.
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { correControl, PASO, TOPE_TAPADA, TOPE_CORTE } from "./control_persona.mjs";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const PUPPETEER = new URL("../hyperframes/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js", import.meta.url).href;
-const CON_VALOR = new Set(["--dur", "--fps", "--salida", "--chrome", "--cuadros", "--hoja", "--sobre", "--columnas", "--candidato", "--desenfoque", "--fondo", "--compuesto", "--recorte", "--fundido"]);
+const CON_VALOR = new Set(["--dur", "--fps", "--salida", "--chrome", "--cuadros", "--hoja", "--sobre", "--columnas", "--candidato", "--desenfoque", "--fondo", "--compuesto", "--recorte", "--fundido", "--control", "--paso", "--tope_tapada", "--tope_corte"]);
 
 const vidrioMov = (salida) => salida.replace(/\.[^.\\/]+$/, "") + "-vidrio.mov";
 
@@ -422,8 +424,9 @@ async function correr() {
   if (o.candidato && !o.sobre) throw new Falla("--candidato necesita --sobre", 2);
   if (o.sobre && o.fondo) throw new Falla("--sobre y --fondo no van juntos", 2);
   if (o.compuesto && !o.fondo) throw new Falla("--compuesto necesita --fondo", 2);
-  if (o.fondo && !o.compuesto && !lista) throw new Falla("--fondo necesita --compuesto o --cuadros", 2);
+  if (o.fondo && !o.compuesto && !lista && !o.control) throw new Falla("--fondo necesita --compuesto o --cuadros", 2);
   if (o.recorte && !o.fondo) throw new Falla("--recorte necesita --fondo", 2);
+  if (o.control && (!o.fondo || !o.recorte)) throw new Falla("--control necesita --fondo y --recorte", 2);
   if (o.fundido !== undefined && !o.compuesto) throw new Falla("--fundido necesita --compuesto", 2);
   const fps = numero(o.fps, "--fps", 1);
   const sigma = numero(o.desenfoque ?? 24, "--desenfoque", 0);
@@ -457,6 +460,12 @@ async function correr() {
         await capasEnPagina(pagina, a.dir, c.dir, fps, a.cuadros, f.ancho, f.alto);
       }
     }
+    if (o.control) return await correControl(pagina, {
+      dur, fps, salida: o.control,
+      paso: numero(o.paso ?? PASO, "--paso", 1e-6),
+      topeTapada: numero(o.tope_tapada ?? TOPE_TAPADA, "--tope_tapada", 0),
+      topeCorte: numero(o.tope_corte ?? TOPE_CORTE, "--tope_corte", 0),
+    });
     if (lista) {
       const png = await hoja(pagina, await cuadrosSueltos(pagina, o, lista, o.carpeta, sigma), columnas);
       mkdirSync(dirname(o.hoja), { recursive: true });

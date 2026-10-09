@@ -270,6 +270,12 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Tiempos: cada etapa anota su inicio y su fin, y cada parada su espera, con `tiempos.py` (S-130); el resumen da el trabajo de cada etapa sin la espera de la respuesta.
 - Medido el 2026-10-08 sobre `pbravo-medicina-reel` (59 s): el recorte, 7,4 min (250 ms por cuadro); el candidato con la persona recortada, su contorno y el fundido del motor, 6,5 min (218 ms por cuadro, con otros procesos a la vez) contra 29 min de antes; el final sin caja negra.
 - Estado: hecho el 2026-10-08 (S-128 a S-133). Falta una corrida de punta a punta con un agente.
+**A-045** (2026-10-09, Pablo) — Arreglos de la segunda prueba punta a punta (`pbravo-medicina-reel-2`): la persona va adelante de los gráficos, su borde cortado no se ve, y los videos anteriores no son una fuente.
+- (Pablo) "En muchas oportunidades sale la cabeza recortada. El hombre que habla queda por detrás de los elementos gráficos varias veces." "¿Por qué el agente parece que consulta bastante los proyectos anteriores, los videos anteriores?"
+- Medido: `persona.mp4` trae la cabeza cortada por el encuadre en varios tramos; recortada y bajada, la línea recta del borde queda sobre la cabeza. El agente abrió otros videos 22 veces (valores, formatos, cómo se resolvió algo antes), en parte porque B01, B04 y B12 nombraban archivos de videos viejos como modelo.
+- Se adopta: la persona va adelante (encima de ella solo los subtítulos, salvo en zona `pantalla`); el borde cortado de su cuadro va pegado al borde de la pantalla; un control del motor lo mide (`--control`, S-134) y B10b lo deja en código 0. Los otros videos de `videos/` no se abren; las etapas ya no nombran modelos de videos viejos.
+- Medido con el control sobre ese candidato: 109 de 109 cuadros con la persona tapada y 93 con el borde cortado a la vista; lo vio Pablo, ningún control lo había marcado.
+- Estado: hecho el 2026-10-09 (S-134; CLAUDE.md, DIRIGIR, B01, B04, B10b, B12, motor).
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -306,3 +312,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-08 — A-042 los estilos son del ICM y van a git.
 - 2026-10-08 — A-043 la marca la elige cada video; los estilos traen sus propios colores y letras.
 - 2026-10-08 — A-044 sin marca por defecto, gráficos sin decoración ni repetición del subtítulo, textos que caben, recorte de la persona una vez, fundido final en el motor y tiempos por etapa (cambia A-043).
+- 2026-10-09 — A-045 la persona adelante de los gráficos, su borde cortado nunca a la vista, y los videos anteriores no son una fuente.

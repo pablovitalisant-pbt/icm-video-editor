@@ -61,7 +61,14 @@ function rectRedondo(g, x, y, ancho, alto, radio) {
   g.closePath();
 }
 
+// S-134: se marca mientras dibuja (globalThis.__subtitulo) para que el modo control
+// del render lo deje fuera; fuera de ese modo no cambia nada.
 export function dibujarSubtitulo(g, t, datos, opciones = {}) {
+  globalThis.__subtitulo = true;
+  try { return dibujaSubtitulo(g, t, datos, opciones); } finally { globalThis.__subtitulo = false; }
+}
+
+function dibujaSubtitulo(g, t, datos, opciones) {
   const bloque = bloqueEn(datos, t);
   if (!bloque) return null;
   const e = datos.estilo ?? {};
