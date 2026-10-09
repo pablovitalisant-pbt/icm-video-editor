@@ -347,3 +347,96 @@ test("fondo(t) a pantalla completa y encima persona(t) achicada: cuenta el corte
     assert.ok(c.corte_px > 20, `en ${c.t} el corte de la persona: ${c.corte_px}`);
   }
 });
+
+// --- 13 a 17. S-143: donde quedo la persona (caja) y la huella del cuadro (firma) --
+
+const SIN_PERSONA = `g.fillStyle = "#00ff00"; g.fillRect(0, 0, ${ANCHO}, ${ALTO});`;
+const MITADES = `
+  g.fillStyle = "#ff0000";
+  g.fillRect(0, 0, ${ANCHO}, ${ALTO / 2});
+  g.fillStyle = "#0000ff";
+  g.fillRect(0, ${ALTO / 2}, ${ANCHO}, ${ALTO / 2});`;
+
+function cajaCerca(caja, esperada, salida) {
+  assert.ok(Array.isArray(caja) && caja.length === 4,
+    `caja tiene que ser [x, y, w, h]: ${JSON.stringify(caja)} ${salida}`);
+  for (let i = 0; i < 4; i++) {
+    assert.ok(Math.abs(caja[i] - esperada[i]) <= 0.02,
+      `caja[${i}] = ${caja[i]}, se esperaba ${esperada[i]} (± 0,02)`);
+  }
+}
+
+function firmaOk(firma) {
+  assert.ok(Array.isArray(firma) && firma.length === 60,
+    `firma tiene que traer 60 celdas (6x10): ${firma && firma.length}`);
+  for (const c of firma) {
+    assert.ok(Array.isArray(c) && c.length === 3 && c.every((v) => Number.isInteger(v) && v >= 0 && v <= 255),
+      `cada celda es [r, g, b] entero 0-255: ${JSON.stringify(c)}`);
+  }
+}
+
+test("la caja de la persona a pantalla completa es la del alfa del recorte", () => {
+  const { r, texto, d } = control(paginaPersona(PANTALLA_COMPLETA), "caja-pantalla");
+  assert.equal(r.status, 0, texto);
+  const esperada = [SILUETA.x / ANCHO, 0, SILUETA.ancho / ANCHO, SILUETA.alto / ALTO];
+  for (const c of cuadrosConPersona(d)) {
+    cajaCerca(c.caja, esperada, texto);
+    firmaOk(c.firma);
+  }
+});
+
+test("la caja sigue a la persona achicada y bajada", () => {
+  const { r, texto, d } = control(
+    paginaPersona(`g.drawImage(await persona(t), 90, 200, 180, 320);`), "caja-achicada");
+  assert.equal(r.status, 1, texto);
+  const sx = 180 / ANCHO, sy = 320 / ALTO;
+  const esperada = [(90 + SILUETA.x * sx) / ANCHO, 200 / ALTO,
+    (SILUETA.ancho * sx) / ANCHO, (SILUETA.alto * sy) / ALTO];
+  for (const c of cuadrosConPersona(d)) cajaCerca(c.caja, esperada, texto);
+});
+
+test("sin persona la caja es null y la firma sigue estando", () => {
+  const { r, texto, d } = control(paginaPersona(SIN_PERSONA), "caja-sin-persona");
+  assert.equal(r.status, 0, texto);
+  assert.ok(d.cuadros.length > 0, texto);
+  for (const c of d.cuadros) {
+    assert.equal(c.caja, null, `en ${c.t} no hay persona: ${JSON.stringify(c.caja)}`);
+    firmaOk(c.firma);
+  }
+});
+
+test("la firma resume los colores del cuadro: arriba rojo, abajo azul", () => {
+  const { r, texto, d } = control(paginaPersona(MITADES), "firma-mitades");
+  assert.equal(r.status, 0, texto);
+  const c = d.cuadros[0];
+  firmaOk(c.firma);
+  for (let i = 0; i < 30; i++) {
+    assert.ok(c.firma[i][0] > 245 && c.firma[i][1] < 10 && c.firma[i][2] < 10,
+      `la celda ${i} es roja: ${JSON.stringify(c.firma[i])}`);
+  }
+  for (let i = 30; i < 60; i++) {
+    assert.ok(c.firma[i][2] > 245 && c.firma[i][0] < 10 && c.firma[i][1] < 10,
+      `la celda ${i} es azul: ${JSON.stringify(c.firma[i])}`);
+  }
+});
+
+test("un subtitulo dibujado no cambia la firma", () => {
+  const sinSub = PAGINA_SUBTITULO.replace(/^.*dibujarSubtitulo\(.*$/m, "");
+  const corre = (textoPagina, nombre) => {
+    const dir = join(raiz, nombre);
+    paginaEn(dir, textoPagina);
+    copyFileSync(SUBS_FIXTURA, join(dir, "subtitulos.json"));
+    const rec = creaRecorte(`rec-${nombre}`);
+    const destino = join(raiz, `control-${n++}.json`);
+    const r = correRender([dir, "--fondo", video, "--recorte", rec, "--control", destino,
+      "--dur", String(DUR), "--fps", String(FPS)]);
+    return { r, texto: salida(r), d: json(destino) };
+  };
+  const a = corre(PAGINA_SUBTITULO, "firma-con-sub");
+  const b = corre(sinSub, "firma-sin-sub");
+  assert.equal(a.r.status, 0, a.texto);
+  assert.equal(b.r.status, 0, b.texto);
+  assert.ok(cuadrosConPersona(a.d).length > 0, a.texto);
+  firmaOk(cuadrosConPersona(a.d)[0].firma);
+  assert.deepEqual(cuadrosConPersona(a.d)[0].firma, cuadrosConPersona(b.d)[0].firma);
+});

@@ -286,6 +286,11 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Causa: el motor de A-039 no tenía acceso a los 1.512 pictogramas del motor anterior; el agente trazaba ojos, relojes y personas con `lineTo`.
 - Se adopta: `_sistema/motor/pictogramas.mjs` (S-139, S-141, S-142) dibuja cualquier pictograma de Phosphor Icons 2.1.1 (MIT) en los seis pesos (S-140), con silueta, temblor de trazo a mano, una parte o recorte de papel con borde y sombra; cada combinación se calcula una vez (no suma tiempo por cuadro). DIRIGIR: las cosas con pictogramas, a mano solo geometría simple. Cada guía de estilo tiene un punto "Pictogramas" (G01) y su muestra usa uno (G02). No es una plantilla: es un vocabulario de dibujos; qué, dónde y cómo lo decide cada video.
 - Estado: hecho el 2026-10-09 (S-139 a S-142; motor, DIRIGIR, G01, G02, guías de los 7 estilos). Siguiente: la prueba con Opus (pedida por Pablo).
+**A-048** (2026-10-09, Pablo) — Se sigue con DeepSeek; la variedad de la composición se mide.
+- (Pablo, tras comparar DeepSeek y Opus en B10b y B10c sobre el mismo video) "Realmente no hay gran diferencia… si bien Opus usó background de colores… y en algunos momentos sacó al sujeto del marco… son muy similares… tal vez me conviene con DeepSeek." Sobre medir la variedad: "sí por favor".
+- Medido el 2026-10-09: DeepSeek 44 min (B10b 20, B10c 23); Opus unos 41 min de trabajo (se cortó 2 h por el límite de sesión de la cuenta) y 10,78 USD a precio de lista. La diferencia visible fue la variedad: DeepSeek repitió el mismo plano (la persona del mismo tamaño y altura, solo cambiando de lado); Opus cambió tamaño, altura y fondo.
+- Se adopta: el control de la persona guarda dónde quedó la persona y una huella del cuadro (S-143); `variedad.py` (S-144 a S-146) marca el momento que se ve igual al anterior (también en espejo) y la monotonía (un mismo tamaño y altura de la persona en más de la mitad de los momentos). B10b lo deja en código 0. No dice cómo componer: solo que no se repita. Medido sobre los dos candidatos: DeepSeek 9 repeticiones y `MONOTONO: media-centro en 12 de 16`; Opus 3 repeticiones y sin monotonía.
+- Estado: hecho el 2026-10-09 (S-143 a S-146; B10b, motor, herramientas). Falta una corrida punta a punta con DeepSeek para medir si con el control varía como Opus.
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -322,6 +327,7 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-08 — A-042 los estilos son del ICM y van a git.
 - 2026-10-08 — A-043 la marca la elige cada video; los estilos traen sus propios colores y letras.
 - 2026-10-08 — A-044 sin marca por defecto, gráficos sin decoración ni repetición del subtítulo, textos que caben, recorte de la persona una vez, fundido final en el motor y tiempos por etapa (cambia A-043).
+- 2026-10-09 — A-048 se sigue con DeepSeek; variedad de la composición medida (`variedad.py`).
 - 2026-10-09 — A-047 las cosas se dibujan con pictogramas tratados según el estilo.
 - 2026-10-09 — A-046 menos trabajo repetido en B10b y B10c (herencia de la autoevaluación, render por tramos) y muestras controladas que no son plantillas.
 - 2026-10-09 — A-045 la persona adelante de los gráficos, su borde cortado nunca a la vista, y los videos anteriores no son una fuente.

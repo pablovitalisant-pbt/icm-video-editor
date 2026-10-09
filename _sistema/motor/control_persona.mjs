@@ -13,6 +13,7 @@ export const TOPE_CORTE = 20;    // px de borde cortado a la vista que ya avisan
 const BORDE = 3;                 // filas o columnas de cada borde que van en cian
 const TOL = 40;                  // tolerancia por canal para el magenta y el cian
 const EN_PANTALLA = 0.005;       // menos de esto del lienzo: no esta en pantalla
+const COL = 6, FIL = 10;         // grilla de la firma (6 columnas x 10 filas)
 
 // El modo control en la pagina: persona(t) devuelve la silueta pintada y contorno(t) un
 // canvas transparente (los dos recalculan, sin cache), y el contexto de #c no dibuja
@@ -98,27 +99,41 @@ export function instalaControl(pagina) {
   }, BORDE);
 }
 
-// un dibujo de control del cuadro t: lo que quedo en #c, contado
+// un dibujo de control del cuadro t: lo que quedo en #c, contado, con la caja de la
+// persona (S-143) y la firma del cuadro (color medio de cada celda de la grilla).
 function dibuja(pagina, t, modo) {
-  return pagina.evaluate(async (segundo, m, tol) => {
+  return pagina.evaluate(async (segundo, m, tol, col, fil) => {
     window.__control = m;
     window.__bloquea = false;
     await window.seek(segundo);
     const c = document.getElementById("c");
     const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
     let magenta = 0, cian = 0, corte = 0;
+    let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+    const suma = Array.from({ length: col * fil }, () => [0, 0, 0, 0]);
     for (let y = 0; y < c.height; y++) {
       for (let x = 0; x < c.width; x++) {
         const i = (y * c.width + x) * 4;
-        if (d[i] >= 255 - tol && d[i + 1] <= tol && d[i + 2] >= 255 - tol) magenta++;
+        const s = suma[Math.floor((y * fil) / c.height) * col + Math.floor((x * col) / c.width)];
+        s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; s[3]++;
+        const mag = d[i] >= 255 - tol && d[i + 1] <= tol && d[i + 2] >= 255 - tol;
+        if (mag) magenta++;
         else if (d[i] <= tol && d[i + 1] >= 255 - tol && d[i + 2] >= 255 - tol) {
           cian++;
           if (x > 6 && x < c.width - 7 && y > 6 && y < c.height - 7) corte++;
-        }
+        } else continue;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
       }
     }
-    return { magenta, cian, corte, ancho: c.width, alto: c.height };
-  }, t, modo, TOL);
+    return {
+      magenta, cian, corte, ancho: c.width, alto: c.height,
+      caja: x1 < 0 ? null : [x0, y0, x1 - x0 + 1, y1 - y0 + 1],
+      firma: suma.map((s) => [0, 1, 2].map((k) => Math.round(s[k] / (s[3] || 1)))),
+    };
+  }, t, modo, TOL, COL, FIL);
 }
 
 // el control entero: muestrea, escribe el json, imprime y deja el codigo de salida 1
@@ -139,7 +154,13 @@ export async function correControl(pagina, o) {
     const enPantalla = persona >= EN_PANTALLA * m.ancho * m.alto;
     const tapada = enPantalla ? Math.max(0, Math.min(1, 1 - visible / persona)) : 0;
     const seg = Number(t.toFixed(3));
-    cuadros.push({ t: seg, en_pantalla: enPantalla, tapada: Number(tapada.toFixed(4)), corte_px: enPantalla ? m.corte : 0 });
+    const caja = enPantalla && e.caja
+      ? e.caja.map((v, i) => Number((v / (i % 2 ? e.alto : e.ancho)).toFixed(3)))
+      : null;
+    cuadros.push({
+      t: seg, en_pantalla: enPantalla, tapada: Number(tapada.toFixed(4)),
+      corte_px: enPantalla ? m.corte : 0, caja, firma: m.firma,
+    });
     if (!enPantalla) continue;
     conPersona++;
     if (tapada > o.topeTapada) { tapadas.push(seg); console.log(`TAPADA t=${seg} s: ${(tapada * 100).toFixed(1)} % de la persona bajo graficos`); }
