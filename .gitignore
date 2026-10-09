@@ -26,6 +26,7 @@ __pycache__/
 videos/**/*.frames.csv
 # Modelos (se bajan con el comando de _sistema/herramientas/CONTEXT.md)
 _sistema/herramientas/modelos/*.onnx
+_sistema/herramientas/modelos/*.pth
 # Carpeta publica de render de cada video (copias de la marca y del corte; se rearma con B10)
 videos/*/render/publico/
 

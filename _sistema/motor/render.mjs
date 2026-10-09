@@ -2,6 +2,7 @@
 // S-106 — vidrio esmerilado: canvas #vidrio que desenfoca la persona bajo su mascara.
 // S-107 — modo --fondo: el render le da a la pagina los cuadros de la persona y la
 // pagina dibuja el cuadro final entero (persona incluida donde quiera).
+// S-129 — --recorte (persona y contorno ya recortados), --fundido y aviso de lentitud.
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -9,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const PUPPETEER = new URL("../hyperframes/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js", import.meta.url).href;
-const CON_VALOR = new Set(["--dur", "--fps", "--salida", "--chrome", "--cuadros", "--hoja", "--sobre", "--columnas", "--candidato", "--desenfoque", "--fondo", "--compuesto"]);
+const CON_VALOR = new Set(["--dur", "--fps", "--salida", "--chrome", "--cuadros", "--hoja", "--sobre", "--columnas", "--candidato", "--desenfoque", "--fondo", "--compuesto", "--recorte", "--fundido"]);
 
 const vidrioMov = (salida) => salida.replace(/\.[^.\\/]+$/, "") + "-vidrio.mov";
 
@@ -140,9 +141,11 @@ async function capa(pagina, datos, cuadros, salida) {
       const t0 = Date.now();
       const { c, v } = await cuadro(pagina, i / datos.fps);
       msCuadro += Date.now() - t0;
+      if (i === 29) avisaLento(msCuadro, 30);
       await escribe(fc.p.stdin, c);
       if (fv) await escribe(fv.p.stdin, v);
     }
+    if (cuadros < 30) avisaLento(msCuadro, cuadros);
     fc.p.stdin.end();
     if (fv) fv.p.stdin.end();
     const codigos = await Promise.all([fc.cierre, fv ? fv.cierre : 0]);
@@ -255,6 +258,39 @@ function extraeFondo(video, carpeta, fps, necesarios) {
   return { dir, cuadros, segundos: Math.round((Date.now() - arranque)) / 1000 };
 }
 
+// S-129: el recorte es de este video (misma ruta, tamano y fecha) y mide lo mismo.
+// Devuelve el texto de recorte.json: es la clave de la cache de alfa y contorno.
+function leeRecorte(rec, video, ancho, alto) {
+  const faltan = ["recorte.json", "alfa.mp4", "contorno.mp4"].filter((f) => !existsSync(join(rec, f)));
+  if (faltan.length) throw new Falla(`falta ${faltan.join(", ")} en el recorte ${rec}`, 2);
+  const texto = readFileSync(join(rec, "recorte.json"), "utf8");
+  let g; try { g = JSON.parse(texto); } catch { throw new Falla(`recorte.json ilegible: ${join(rec, "recorte.json")}`, 2); }
+  const s = statSync(video), v = g.video || {};
+  // S-133: la fecha va en milisegundos (mtimeMs) y el float puede diferir en la ultima cifra.
+  const mismo = v.tamano === s.size && Math.abs(v.fecha - s.mtimeMs) < 1 &&
+    resolve(String(v.ruta || "")) === resolve(video);
+  if (!mismo) throw new Falla("el recorte no es de este video: vuelve a correr recorte.py", 2);
+  if (g.ancho !== ancho || g.alto !== alto) throw new Falla(`el recorte mide ${g.ancho}x${g.alto} y el video ${ancho}x${alto}`, 2);
+  return texto;
+}
+
+// S-129: cuadros de alfa o contorno en <graficos>/.fondo/<fps>/<capa>/, misma
+// numeracion y misma cache que los de la persona. Si recorte.json cambia, se
+// vuelven a sacar.
+function extraeCapa(dir, fuente, fps, necesarios, clave) {
+  const meta = join(dir, "capa.json");
+  try {
+    const g = JSON.parse(readFileSync(meta, "utf8"));
+    if (g.fps === fps && g.cuadros >= necesarios && g.clave === clave) return { dir, cuadros: g.cuadros, segundos: 0 };
+  } catch { /* sin json o roto: se vuelven a sacar */ }
+  mkdirSync(dir, { recursive: true });
+  const arranque = Date.now();
+  ffmpeg(["-i", fuente, "-vf", `fps=${fps}`, "-frames:v", String(necesarios), "-q:v", "2", join(dir, "%05d.jpg")]);
+  const cuadros = readdirSync(dir).filter((f) => f.endsWith(".jpg")).length;
+  writeFileSync(meta, JSON.stringify({ clave, fps, cuadros }, null, 2), "utf8");
+  return { dir, cuadros, segundos: Math.round((Date.now() - arranque)) / 1000 };
+}
+
 // window.fondo(t) en la pagina: la imagen del cuadro round(t*fps), ya cargada, la
 // ultima si t se pasa. Misma imagen para el mismo indice.
 function fondoEnPagina(pagina, dirFondo, fps, cuadros, ancho, alto) {
@@ -279,13 +315,69 @@ function fondoEnPagina(pagina, dirFondo, fps, cuadros, ancho, alto) {
   }, url, fps, cuadros, ancho, alto);
 }
 
+// S-129: window.persona(t) y window.contorno(t, color) en la pagina. El alfa de cada
+// capa es la luma de su cuadro de alfa o contorno: un filtro de SVG la lleva al canal
+// alfa, que un JPG no trae. Cada funcion tiene su canvas y su ultimo indice.
+function capasEnPagina(pagina, dirAlfa, dirContorno, fps, cuadros, ancho, alto) {
+  const base = (dir) => pathToFileURL(dir).href + "/";
+  return pagina.evaluate((urlAlfa, urlContorno, fps, cuadros, ancho, alto) => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.innerHTML = '<filter id="luma"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .2126 .7152 .0722 0 0"/></filter>';
+    document.body.appendChild(svg);
+    const capa = (url, pintada) => {
+      const cv = document.createElement("canvas");
+      cv.width = ancho; cv.height = alto;
+      const g = cv.getContext("2d");
+      let ultimo = -1;
+      return async (t, color) => {
+        let i = Math.round(t * fps);
+        if (i < 0) i = 0;
+        if (i > cuadros - 1) i = cuadros - 1;
+        if (i === ultimo) return cv;
+        const im = await new Promise((res, rej) => {
+          const img = new Image();
+          img.onload = () => img.decode().then(() => res(img)).catch(() => res(img));
+          img.onerror = () => rej(new Error(`no se pudo cargar el cuadro ${i + 1}`));
+          img.src = url + String(i + 1).padStart(5, "0") + ".jpg";
+        });
+        g.globalCompositeOperation = "source-over";
+        g.clearRect(0, 0, ancho, alto);
+        if (pintada) { g.fillStyle = color; g.fillRect(0, 0, ancho, alto); }
+        else g.drawImage(await window.fondo(t), 0, 0, ancho, alto);
+        g.globalCompositeOperation = "destination-in";
+        g.filter = "url(#luma)";
+        g.drawImage(im, 0, 0, ancho, alto);
+        g.filter = "none";
+        g.globalCompositeOperation = "source-over";
+        ultimo = i;
+        return cv;
+      };
+    };
+    const persona = capa(urlAlfa, false), contorno = capa(urlContorno, true);
+    window.persona = (t) => persona(t);
+    window.contorno = (t, color = "#ffffff") => contorno(t, color);
+  }, base(dirAlfa), base(dirContorno), fps, cuadros, ancho, alto);
+}
+
+// S-129: una sola linea si el promedio pasa de 200 ms por cuadro (a los 30 cuadros,
+// o al terminar si son menos). El render sigue igual.
+function avisaLento(msTotal, cuadros) {
+  const ms = msTotal / cuadros;
+  if (ms > 200) {
+    console.log(`AVISO: ${Math.round(ms)} ms por cuadro (tope 200). Un filtro sobre el lienzo entero en cada cuadro (blur, drop-shadow) es la causa habitual: usar persona(t) y contorno(t) de --recorte.`);
+  }
+}
+
 // El cuadro del canvas es el cuadro final: H.264 crf 18 yuv420p con el audio del
 // video recortado a la duracion (sin audio, sin audio).
 async function compuesto(pagina, datos, cuadros, video, destino) {
   mkdirSync(dirname(destino), { recursive: true });
+  // S-129: el fundido arranca en el ultimo cuadro menos s, para que ese cuadro sea
+  // negro del todo (con st = dur - s la rampa terminaria un cuadro despues).
+  const fade = datos.fundido > 0 ? ["-vf", `fade=t=out:st=${((cuadros - 1) / datos.fps - datos.fundido).toFixed(3)}:d=${datos.fundido}`] : [];
   const p = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y",
     "-f", "image2pipe", "-framerate", String(datos.fps), "-i", "-",
-    "-i", video, "-map", "0:v:0", "-map", "1:a?",
+    "-i", video, "-map", "0:v:0", "-map", "1:a?", ...fade,
     "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
     "-t", String(datos.dur), destino]);
   let err = "";
@@ -298,8 +390,10 @@ async function compuesto(pagina, datos, cuadros, video, destino) {
       const t0 = Date.now();
       const { c } = await cuadro(pagina, i / datos.fps);
       msCuadro += Date.now() - t0;
+      if (i === 29) avisaLento(msCuadro, 30);
       await escribe(p.stdin, c);
     }
+    if (cuadros < 30) avisaLento(msCuadro, cuadros);
     p.stdin.end();
     const codigo = await cierre;
     if (codigo !== 0) throw new Falla(`ffmpeg fallo al escribir el compuesto: ${err.trim().split("\n").pop()}`, 1);
@@ -313,6 +407,7 @@ async function compuesto(pagina, datos, cuadros, video, destino) {
   const meta = {
     cuadros, fps: datos.fps, dur: datos.dur, ms_por_cuadro: ms,
     segundos: Math.round(segundos * 100) / 100, segundos_fondo: datos.segundosFondo,
+    fundido_s: datos.fundido ?? 0,
   };
   writeFileSync(`${destino}.json`, JSON.stringify(meta, null, 2), "utf8");
   console.log(`OK compuesto ${destino}: ${cuadros} cuadros en ${segundos.toFixed(1)} s (${ms} ms por cuadro)`);
@@ -328,9 +423,13 @@ async function correr() {
   if (o.sobre && o.fondo) throw new Falla("--sobre y --fondo no van juntos", 2);
   if (o.compuesto && !o.fondo) throw new Falla("--compuesto necesita --fondo", 2);
   if (o.fondo && !o.compuesto && !lista) throw new Falla("--fondo necesita --compuesto o --cuadros", 2);
+  if (o.recorte && !o.fondo) throw new Falla("--recorte necesita --fondo", 2);
+  if (o.fundido !== undefined && !o.compuesto) throw new Falla("--fundido necesita --compuesto", 2);
   const fps = numero(o.fps, "--fps", 1);
   const sigma = numero(o.desenfoque ?? 24, "--desenfoque", 0);
   const dur = lista ? null : numero(o.dur, "--dur", 0);
+  const fundido = o.fundido === undefined ? 0 : Number(o.fundido);
+  if (o.fundido !== undefined && !(fundido > 0 && fundido <= dur)) throw new Falla(`--fundido invalido: ${o.fundido} (el compuesto dura ${dur} s)`, 2);
   const columnas = Math.round(numero(o.columnas, "--columnas", 1));
   const chrome = o.chrome ?? chromePorDefecto();
   if (!existsSync(chrome)) throw new Falla(`Chrome no encontrado: ${chrome}`, 2);
@@ -349,6 +448,14 @@ async function correr() {
       const ex = extraeFondo(o.fondo, o.carpeta, fps, necesarios);
       segundosFondo = ex.segundos;
       await fondoEnPagina(pagina, ex.dir, fps, ex.cuadros, f.ancho, f.alto);
+      if (o.recorte) {
+        const clave = leeRecorte(o.recorte, o.fondo, f.ancho, f.alto);
+        const sub = (capa) => join(o.carpeta, ".fondo", String(fps), capa);
+        const a = extraeCapa(sub("alfa"), join(o.recorte, "alfa.mp4"), fps, necesarios, clave);
+        const c = extraeCapa(sub("contorno"), join(o.recorte, "contorno.mp4"), fps, necesarios, clave);
+        segundosFondo += a.segundos + c.segundos;
+        await capasEnPagina(pagina, a.dir, c.dir, fps, a.cuadros, f.ancho, f.alto);
+      }
     }
     if (lista) {
       const png = await hoja(pagina, await cuadrosSueltos(pagina, o, lista, o.carpeta, sigma), columnas);
@@ -358,7 +465,7 @@ async function correr() {
       return;
     }
     if (o.compuesto) {
-      await compuesto(pagina, { fps, dur, segundosFondo }, Math.round(dur * fps), o.fondo, o.compuesto);
+      await compuesto(pagina, { fps, dur, segundosFondo, fundido }, Math.round(dur * fps), o.fondo, o.compuesto);
       return;
     }
     const salida = o.salida ?? join(o.carpeta, "capa.mov");

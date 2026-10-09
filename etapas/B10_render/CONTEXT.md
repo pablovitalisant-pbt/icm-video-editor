@@ -1,6 +1,6 @@
 # B10_render — el video de la persona con la composición Montaje
 
-Un solo trabajo: renderizar el video SIN gráficos: la persona con sus encuadres, zoom, paneles (la persona corrida), transición de luz, fundido y la mezcla de audio (v2 §18-§20; A-017, A-023). Los gráficos los pone B10b encima.
+Un solo trabajo: renderizar el video SIN gráficos: la persona con sus encuadres, zoom, paneles (la persona corrida), transición de luz y la mezcla de audio, sin fundido final (lo pone el motor en B10b sobre el cuadro entero: con el fundido quemado, el recorte dejaba una caja negra al final; A-044) (v2 §18-§20; A-017, A-023). Los gráficos los pone B10b encima.
 
 ## Entradas
 

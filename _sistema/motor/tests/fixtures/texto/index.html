@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Archivo Narrow';src:url("../../../../fuentes/ArchivoNarrow-wght.ttf");font-weight:100 900;font-display:block}
+  html,body{margin:0;background:#000}
+</style>
+<canvas id="c" width="540" height="960"></canvas>
+<script type="module">
+import { medidor, ajustarTexto, cajaTexto, dibujarTexto } from "../../../texto.mjs";
+
+const g = document.getElementById("c").getContext("2d");
+const FUENTE = "Archivo Narrow";
+// se piden una sola vez, fuera de seek; window.seek queda definido sin esperar
+const letras = Promise.all([400, 700].map((w) => document.fonts.load(`${w} 64px "${FUENTE}"`)));
+
+const TEXTO = "La constancia vence al talento";
+const medir = medidor(g, FUENTE, 700);
+
+window.seek = async (t) => {
+  await letras;
+  await document.fonts.ready;
+  // primero se mide el texto y se elige el tamano; el marco se hace con esa caja
+  const ajuste = ajustarTexto(medir, TEXTO, { ancho_max: 300, letra_max: 120 });
+  const caja = cajaTexto(ajuste, 270, 620, { relleno_x: 12, relleno_y: 12 });
+
+  g.fillStyle = "#000000";
+  g.fillRect(0, 0, 540, 960);
+  g.fillStyle = "#ffffff";
+  g.fillRect(caja.x, caja.y, caja.w, caja.h);
+  dibujarTexto(g, ajuste, caja, {
+    fuente: FUENTE, peso: 700, color: "#ff0000", relleno_x: 12, relleno_y: 12,
+  });
+};
+</script>

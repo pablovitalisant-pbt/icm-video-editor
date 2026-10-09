@@ -8,18 +8,20 @@ Las reglas que valen en todas las rutas están en `CLAUDE.md`. Este archivo solo
 
 Es para editar un video: la ruta "editar un video" de "Rutas del agente editor", más abajo, ejecutada por ti. No es para informar el estado del proyecto ni para retomar un video anterior (eso se hace solo si Pablo nombra ese video). Editar un video no crea estilos (A-040): los estilos se crean y se amplían con sus propias rutas, antes y aparte.
 
-1. La lista de estilos listos: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista`.
-2. Si el pedido trae la carpeta del material y nombra los dos estilos (por nombre, slug o número de la lista), empieza por la primera etapa de la ruta, sin anunciarlo.
-3. Si falta la carpeta o falta algún estilo, un solo mensaje y nada más (sin opciones aparte, sin resumen, sin leer más archivos), con las dos listas tal como las da la herramienta (solo las secciones de edición y de gráficos):
+1. La lista de estilos listos: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista`. Las marcas que hay: `Get-ChildItem marcas -Directory -Name`.
+2. Si el pedido trae la carpeta del material, nombra los dos estilos (por nombre, slug o número de la lista) y dice qué marca lleva el video (una de `marcas/`, una nueva, o sin marca; y si va el logo), empieza por la primera etapa de la ruta, sin anunciarlo. La marca nunca se supone (A-044): ni por la carpeta, ni por un video anterior, ni por el estilo.
+3. Si falta la carpeta, algún estilo o la marca, un solo mensaje y nada más (sin opciones aparte, sin resumen, sin leer más archivos), con las dos listas tal como las da la herramienta (solo las secciones de edición y de gráficos):
    ```
-   PARADA inicio: falta <la carpeta del material | el estilo de edición | el estilo de gráficos>
+   PARADA inicio: falta <la carpeta del material | el estilo de edición | el estilo de gráficos | la marca>
    Estilos de edición:
    <lista>
    Estilos de gráficos:
    <lista>
-   Pregunta: ¿<en qué carpeta está el material (el video grabado y, si hay, el guion y el material de apoyo) y> qué estilo de edición y qué estilo de gráficos uso? (número o nombre; si no dices, el 1 de cada lista)
+   Marcas:
+   <lista, o (ninguna)>
+   Pregunta: ¿<en qué carpeta está el material (el video grabado y, si hay, el guion y el material de apoyo),> <qué estilo de edición y qué estilo de gráficos uso (número o nombre; si no dices, el 1 de cada lista)> <y el video lleva marca (cuál, y si va el logo) o va sin marca>?
    ```
-   Lo que el pedido ya trae no se vuelve a preguntar (se saca de la línea 1 y de la pregunta). Si Pablo responde sin nombrar un estilo, se usa el 1 de esa lista y se anota en el "Decidí yo" de B05.
+   Lo que el pedido ya trae no se vuelve a preguntar (se saca de la línea 1 y de la pregunta). Si Pablo responde sin nombrar un estilo, se usa el 1 de esa lista y se anota en el "Decidí yo" de B05. Si responde sin nombrar una marca, el video va sin marca (`ninguna`) y sin logo. Una marca nueva (que no está en `marcas/`) pasa por M01.
 4. Si un grupo dice `(ninguno)`, o el pedido nombra un estilo que no está en la lista, o trae una referencia (un video o un enlace) en vez de un estilo: un solo mensaje y nada más:
    ```
    BLOQUEO inicio: <el estilo X no existe | no hay estilos de edición | no hay estilos de gráficos | una referencia no es un estilo>

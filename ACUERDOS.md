@@ -259,6 +259,17 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - (Pablo, sobre la propuesta: "si los estilos son del ICM, lo lógico es que la marca la ponga cada video y no el estilo") "Tienes toda la razón. Apruebo ese cambio."
 - Se adopta: los estilos (de edición y de gráficos) no tienen `dueño` ni `marca`; traen sus colores por rol y sus letras, que viven en `_sistema/fuentes/`. Cada video elige su marca (`video.md` → `marca`, por defecto la de Pablo; `ninguna` si va sin marca). Con marca, sus colores por rol y sus letras reemplazan a los del estilo (`armar_plan.py --marca` en B07; B10b en los gráficos y los subtítulos) y su logo va donde una pieza identifica a quien habla o cierra; la gramática sigue siendo la del estilo.
 - Estado: hecho el 2026-10-08 (S-127; A01, A07, A08, B01, B07, B10, B10b, G01, M01, el motor y los estilos que había).
+- CAMBIADO POR A-044 (2026-10-08): ~~por defecto la de Pablo~~ y ~~su logo va donde una pieza identifica a quien habla o cierra~~. Ahora no hay marca por defecto y el logo va solo si se pide.
+**A-044** (2026-10-08, Pablo) — Arreglos de la prueba punta a punta del 2026-10-08: sin marca por defecto, gráficos que aportan, textos que caben, persona bien recortada, sin cuadro negro al final y tiempos medidos por etapa.
+- (Pablo) "NO SE DEBE ASUMIR NUNCA QUE MAS DE UN VIDEO PERTENECE A LA MISMA MARCA." "Si el usuario no entrega elementos de marca al iniciar NO SE DEBE ASUMIR QUE EL VIDEO DEBE LLEVAR UNA MARCA. Y tampoco hay que asignarle una marca o un propietario al video, a menos que el usuario lo diga explícitamente."
+- Marca: la parada de inicio pregunta si el video lleva marca, cuál y si va el logo. Si la respuesta no nombra una marca, `marca: ninguna` (sin dueño, sin colores ni letras de marca, sin logo). Que otro video haya llevado una marca no dice nada de este. Con marca, el logo va solo si se pidió (`video.md` → `logo: si`); ningún video cierra con el logo porque sí.
+- Gráficos: decorar está prohibido. Cada pieza (también tiras, props, texturas, flores, soles, estrellas) representa algo que se dice en ese momento o el tema del video; si no se puede decir qué idea representa, no va. Con subtítulos, ningún texto de un gráfico repite las palabras del subtítulo de ese momento: el gráfico muestra otra cosa (la imagen, el dato, la relación); lo controla `textos_graficos.py` (S-132).
+- Textos: se miden primero y el marco se hace a su medida (`_sistema/motor/texto.mjs`, S-131).
+- Persona: se recorta una sola vez con `recorte.py` (S-128) y la página la recibe recortada y con su contorno (`--recorte`, S-129). Ningún filtro sobre el lienzo entero en cada cuadro: medido el 2026-10-08, el contorno con 6 `drop-shadow` era el 92 % del render (999 → 82 ms por cuadro sin él).
+- Final: la persona se renderiza sin fundido y el motor pone el fundido sobre el cuadro entero (`--fundido`, S-129). Causa medida: el fundido quemado en la persona más el recorte dejaban una caja negra en el último segundo.
+- Tiempos: cada etapa anota su inicio y su fin, y cada parada su espera, con `tiempos.py` (S-130); el resumen da el trabajo de cada etapa sin la espera de la respuesta.
+- Medido el 2026-10-08 sobre `pbravo-medicina-reel` (59 s): el recorte, 7,4 min (250 ms por cuadro); el candidato con la persona recortada, su contorno y el fundido del motor, 6,5 min (218 ms por cuadro, con otros procesos a la vez) contra 29 min de antes; el final sin caja negra.
+- Estado: hecho el 2026-10-08 (S-128 a S-133). Falta una corrida de punta a punta con un agente.
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -294,3 +305,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-08 — A-041 subtítulos, color, zooms, cámara, transiciones, velocidad y pausas según el estilo.
 - 2026-10-08 — A-042 los estilos son del ICM y van a git.
 - 2026-10-08 — A-043 la marca la elige cada video; los estilos traen sus propios colores y letras.
+- 2026-10-08 — A-044 sin marca por defecto, gráficos sin decoración ni repetición del subtítulo, textos que caben, recorte de la persona una vez, fundido final en el motor y tiempos por etapa (cambia A-043).
