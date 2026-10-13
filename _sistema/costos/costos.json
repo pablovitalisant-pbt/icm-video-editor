@@ -1,0 +1,33 @@
+{
+  "nota": "Precios en USD por millon de tokens. Fuentes consultadas el 2026-10-13: https://api-docs.deepseek.com/quick_start/pricing y https://platform.claude.com/docs/en/about-claude/pricing. Los precios cambian: revisarlos antes de confiar en un costo. Datos de medicion (A-049); ninguna etapa elige modelo ni programa por este archivo (A-028).",
+  "registros": [
+    {"formato": "claude-code", "patron": "~/.claude/projects/*/*.jsonl"},
+    {"formato": "codex", "patron": "~/.codex/sessions/**/*.jsonl"}
+  ],
+  "precios": {
+    "deepseek-flash": {
+      "alias": ["deepseek-v4-flash", "deepseek-v4-flash-vision-exp"],
+      "entrada": 0.15, "cache_lectura": 0.003, "salida": 0.6,
+      "punta": {"multiplicador": 2, "horas_utc": [[1, 4], [6, 10]], "dias": [0, 1, 2, 3, 4]}
+    },
+    "deepseek-v4-pro": {
+      "entrada": 0.66, "cache_lectura": 0.022, "salida": 1.98,
+      "punta": {"multiplicador": 2, "horas_utc": [[1, 4], [6, 10]], "dias": [0, 1, 2, 3, 4]}
+    },
+    "claude-opus-5-5": {"entrada": 4, "cache_escritura_5m": 5, "cache_escritura_1h": 8, "cache_lectura": 0.2, "salida": 20},
+    "claude-sonnet-5-5": {"entrada": 2, "cache_escritura_5m": 2.5, "cache_escritura_1h": 4, "cache_lectura": 0.1, "salida": 10}
+  },
+  "cuentas": [
+    {"modelo": "deepseek-*", "pago": "api"},
+    {"modelo": "claude-*", "pago": "plan", "plan": "claude-pro"},
+    {"modelo": "gpt-*", "pago": "plan", "plan": "codex"},
+    {"modelo": "*", "pago": "api"}
+  ],
+  "planes": {
+    "claude-pro": {"usd_mes": 20, "ventana_min": 10080},
+    "codex": {"usd_mes": 0, "ventana_min": 43200}
+  },
+  "tasas": {
+    "deepseek-flash": {"usd_por_min": 0.007, "margen": 0.5, "medido": "pbravo-medicina-reel-3, 2026-10-09: 0,61 USD fuera de punta en ~86 min de trabajo (403 mensajes leidos del registro)"}
+  }
+}

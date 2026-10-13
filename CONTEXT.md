@@ -8,7 +8,7 @@ Las reglas que valen en todas las rutas están en `CLAUDE.md`. Este archivo solo
 
 Es para editar un video: la ruta "editar un video" de "Rutas del agente editor", más abajo, ejecutada por ti. No es para informar el estado del proyecto ni para retomar un video anterior (eso se hace solo si Pablo nombra ese video). Editar un video no crea estilos (A-040): los estilos se crean y se amplían con sus propias rutas, antes y aparte.
 
-1. La lista de estilos listos: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista`. Las marcas que hay: `Get-ChildItem marcas -Directory -Name`.
+1. La lista de estilos listos: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista`. Las marcas que hay: `Get-ChildItem marcas -Directory -Name`. En la misma llamada, la hora de la primera instrucción: `Get-Date -Format s` (A-049); se guarda tal cual para B01, aunque después haya parada de inicio.
 2. Si el pedido trae la carpeta del material, nombra los dos estilos (por nombre, slug o número de la lista) y dice qué marca lleva el video (una de `marcas/`, una nueva, o sin marca; y si va el logo), empieza por la primera etapa de la ruta, sin anunciarlo. La marca nunca se supone (A-044): ni por la carpeta, ni por un video anterior, ni por el estilo.
 3. Si falta la carpeta, algún estilo o la marca, un solo mensaje y nada más (sin opciones aparte, sin resumen, sin leer más archivos), con las dos listas tal como las da la herramienta (solo las secciones de edición y de gráficos):
    ```
