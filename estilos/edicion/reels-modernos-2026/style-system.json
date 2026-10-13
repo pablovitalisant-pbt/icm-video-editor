@@ -109,27 +109,30 @@
    },
    "subtitulos": {
     "activo": true,
-    "palabras_max": 5,
-    "caracteres_max": 22,
+    "palabras_max": 3,
+    "caracteres_max": 18,
     "pausa_corte_s": 0.2,
     "mayusculas": false,
     "quitar_puntuacion": false,
     "sostener_s": 0.3,
     "fuente": "Hanken Grotesk",
-    "peso": 700,
-    "letra_px": 64,
-    "color": "#FFFFFF",
+    "peso": 900,
+    "letra_px": 92,
+    "color": "#FFE600",
     "color_activa": null,
     "caja": null,
-    "contorno": null,
+    "contorno": {
+     "color": "#000000",
+     "px": 10
+    },
     "animacion": "corte",
-    "ancho_max": 900,
-    "centro_y_partida": 1060,
-    "centro_y_completa": 1190,
-    "nota": "EDITING_STYLE §5: subtitulos continuos que crecen palabra por palabra al decirse (aparicion 'palabra') y la linea se reemplaza al cambiar la frase; blanco con sombra marcada, sin caja; la palabra fuerte en acento_principal (color_fuerte, marcada en B10b con --resaltar). caracteres_max, sostener_s y ancho_max no estan medidos: quedan como en el modelo. letra_px: ajustar en el primer render. Corregido 2026-10-08 (A-041): antes la fuerte estaba en color_activa, que colorea la palabra mientras se dice.",
+    "ancho_max": 980,
+    "centro_y_partida": 900,
+    "centro_y_completa": 1180,
+    "nota": "EDITING_STYLE §5: subtitulos continuos que crecen palabra por palabra al decirse (aparicion 'palabra') y la linea se reemplaza al cambiar la frase; blanco con sombra marcada, sin caja; la palabra fuerte en acento_principal (color_fuerte, marcada en B10b con --resaltar). caracteres_max, sostener_s y ancho_max no estan medidos: quedan como en el modelo. letra_px: ajustar en el primer render. Corregido 2026-10-08 (A-041): antes la fuerte estaba en color_activa, que colorea la palabra mientras se dice. Ajuste de Pablo 2026-10-12 (EDITING_STYLE §0): grandes y en negrita, amarillo con contorno negro, la fuerte en blanco, hasta 3 palabras; centro y 900 (línea de corte) con pantalla dividida y 1180 a pantalla completa.",
     "aparicion": "palabra",
-    "color_fuerte": "#F26522",
-    "peso_fuerte": 800,
+    "color_fuerte": "#FFFFFF",
+    "peso_fuerte": 900,
     "sombra": {
      "color": "rgba(0,0,0,0.85)",
      "blur": 6,
@@ -181,6 +184,42 @@
     "separacion_px": 16,
     "escalon_px": 60,
     "nota": "copiado del modelo (lo leen componentes de Remotion que el editor ya no usa)"
+   },
+   "pantalla_dividida": {
+    "linea_y": 900,
+    "grafico": {
+     "y": [
+      280,
+      820
+     ],
+     "margen_x": 70,
+     "y_con_cabeza_afuera": [
+      280,
+      700
+     ]
+    },
+    "persona": {
+     "y": [
+      900,
+      1920
+     ],
+     "escala": 1.0,
+     "cabeza_bajo_linea_px": 30,
+     "ojos_y": 1180
+    },
+    "cabeza_afuera": {
+     "cada": 3,
+     "escala": 1.25,
+     "sobre_linea_px": 170
+    },
+    "fondo_grafico": "claro",
+    "nota": "EDITING_STYLE §0 (ajuste de Pablo 2026-10-12): dos mitades, arriba el gráfico y abajo la persona de borde a borde; nunca una ventana. Uno de cada tres gráficos la cabeza pasa la línea con el recorte de silueta."
+   },
+   "textos": {
+    "ultimo_minimo_s": 2.0,
+    "minimo_s": 1.2,
+    "catalogo_lista": true,
+    "nota": "EDITING_STYLE §0: cada texto se queda hasta que se pueda leer."
    }
   }
  },
@@ -266,9 +305,10 @@
     "golpe_grave": -10,
     "click": -16,
     "ding": -14,
-    "pop": -14
+    "pop": -18,
+    "whoosh": -16
    },
-   "nota": "EDITING_STYLE §9: solo los cuatro sonidos que el estilo usa, con los nombres de sonidos/efectos/kit.json. golpe_grave al abrir el gancho, click por item de un catalogo o ronda, ding/pop cuando aparece la pieza que carga la idea. Todos bajo la voz; valores del modelo jack-roberts, ajustar al oir el primer render.",
+   "nota": "EDITING_STYLE §9: solo los cuatro sonidos que el estilo usa, con los nombres de sonidos/efectos/kit.json. golpe_grave al abrir el gancho, click por item de un catalogo o ronda, ding/pop cuando aparece la pieza que carga la idea. Todos bajo la voz; valores del modelo jack-roberts, ajustar al oir el primer render. Ajuste de Pablo 2026-10-12 (§0): whoosh al entrar cada gráfico, pop por texto, click por ítem de catálogo, golpe_grave al abrir y ding en el remate.",
    "sincronia_s": 0.0
   }
  },
@@ -281,14 +321,14 @@
  },
  "color": {
   "objetivo": {
-   "luma_media": 0.461,
-   "contraste": 0.782,
-   "saturacion": 0.258,
-   "temperatura": 0.049,
-   "tinte": 0.001,
+   "luma_media": 0.46,
+   "contraste": 0.82,
+   "saturacion": 0.44,
+   "temperatura": 0.0,
+   "tinte": -0.03,
    "vineta": 1.022
   },
-  "fuerza": 0.8,
-  "nota": "A-041: mediana de color.* de medidas.json"
+  "fuerza": 1.0,
+  "nota": "Ajuste de Pablo 2026-10-12: el mismo color del video largo aprobado (alex-hormozi §15). Antes: mediana de medidas.json (luma 0,461, contraste 0,782, saturación 0,258, temperatura 0,049), fuerza 0,8."
  }
 }

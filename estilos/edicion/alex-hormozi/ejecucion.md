@@ -1,0 +1,8 @@
+# ejecucion — estilo alex-hormozi
+
+- 2026-10-11 · inicio · Pablo pidió crear un estilo de long form basado en https://youtu.be/21flGkcZO3A. Nombre por defecto: `alex-hormozi` (canal de la referencia, tabla de CLAUDE.md).
+- 2026-10-11 · A01 · la referencia ya estaba (`referencias/alex-hormozi-21flGkcZO3A`, 2026-09-30): no se bajó de nuevo. Se agregó `musica_declarada: no` (Pablo, parada de música).
+- 2026-10-11 · A04 · `eventos_clasificados.tsv` no tenía encabezado ni columna `transicion` (análisis anterior a A-041): se agregaron; `transicion` se derivó de la descripción de cada evento (53 `CORTE_SECO`, 1 `TRANS_LUZ`, 1 `TRANS_DESENFOQUE`, 1 `TRANS_NEGRO`; 14 vacíos = no son cambio de imagen). `suaves_clasificados.tsv` no tenía encabezado: se agregó.
+- 2026-10-11 · A05-A06 · ya hechos (A05 con `musica.py` del 2026-10-04: sin música, coincide con lo que dijo Pablo).
+- 2026-10-11 · A07 · no existía el perfil `largo`: se escribió `_sistema/formatos/largo.md` (técnico de la ayuda de YouTube; YouTube no publica zona segura para largos: la del perfil es convención del ICM, ajustar en el primer render).
+- 2026-10-11 · A08 · `style-system.json` con `formatos.largo` y `formatos.reel` (el tipo de `Montaje` exige `reel`). Letra de títulos: Archivo SemiCondensed 900 (la más gruesa de `_sistema/fuentes/`, la más parecida a la de la referencia). Niveles de efectos del modelo `servicios-digitales-pbt` (misma referencia).

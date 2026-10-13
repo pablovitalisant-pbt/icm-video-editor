@@ -8,6 +8,18 @@ Cómo leer las reglas:
 - Entre corchetes, el ejemplo de una referencia en segundos, para contrastar la regla con un caso real.
 - Los tamaños en píxeles marcados "(ajustar en el primer render)" son la traducción inicial a 1080 × 1920 y se corrigen con lo que se mida en B12.
 
+## 0. Ajustes de Pablo (mandan sobre las referencias)
+
+Pedidos por Pablo al revisar los 6 reels del 2026-10-12 (`ajustes.md`). Donde una sección de abajo diga otra cosa, manda esto.
+
+- **Pantalla dividida en dos mitades, nunca la persona en una ventana.** Cuando hay gráfico, el cuadro se parte en dos: arriba el gráfico animado (fondo del estilo de gráficos, y 0-900, contenido en y 280-820) y abajo la persona con su fondo real, de borde a borde (y 900-1920, recorte 1:1 del material apaisado, cabeza justo bajo la línea de corte, ojos ~y 1180). Prohibido encerrar a la persona en un recuadro, tarjeta o ventana flotante. **Sin línea divisoria:** el gráfico y la persona se tocan directo, sin raya, barra ni trazo que marque la división (pedido de Pablo, 2026-10-12: se notaba sobre todo cuando la cabeza pasa a la mitad de arriba).
+- **La cabeza se sale de su mitad, a veces.** En uno de cada tres gráficos la persona se acerca (~1,25x) y la cabeza sube ~170 px por encima de la línea de corte, sobre el gráfico: se dibuja con el recorte de silueta (`recorte.py`), solo la parte de la persona que pasa la línea. Ese gráfico deja libre su franja de abajo (contenido en y 280-700).
+- **Fondos claros.** Los gráficos van sobre fondo claro (blanco roto, crema o un color casi blanco del estilo de gráficos); el texto en un color oscuro o de acento que contraste. Nada de fondos oscuros a pantalla completa.
+- **Subtítulos grandes y en negrita, de un color que resalte:** Hanken Grotesk 900, ~92 px, amarillo #FFE600 con contorno negro de 10 px; la palabra fuerte en blanco. Hasta 3 palabras por vez. Con pantalla dividida van sobre la línea de corte (centro y 900); con la persona a pantalla completa, en y ~1180.
+- **Color de la persona: el mismo del video largo aprobado** (estilo `alex-hormozi`, §15): luma 0,46, contraste 0,82, saturación 0,44, temperatura 0,0, tinte −0,03, fuerza 1,0. Fresco, vibrante y luminoso.
+- **Cada texto se queda hasta que se pueda leer.** El último texto de un gráfico queda al menos 2,0 s en pantalla antes de que el gráfico se vaya; ningún texto dura menos de ~1,2 s solo. Si el gráfico siguiente llega antes, se pasa de un gráfico al otro sin volver a la persona entera. En un catálogo (ítems seguidos a menos de 1,2 s) los anteriores quedan visibles en lista. El texto dice lo mismo que la voz en ese momento.
+- **Efectos de sonido sí:** un `whoosh` cuando entra cada gráfico (pantalla dividida), un `pop` suave por cada texto que entra, `click` por ítem de un catálogo, `golpe_grave` al abrir el gancho y `ding` en el remate o el CTA. Todos bajo la voz (niveles en `style-system.json`).
+
 ## 1. Identidad visual
 
 - Base: una sola filmación, cámara fija, la persona hablando a cámara sobre su fondo real, plano medio o medio corto, con luz y color naturales (sin looks ni filtros) [las 7: cámara fija, sin cambios de ángulo; jack 0-38 s].
@@ -98,7 +110,7 @@ Se aplica a cada tramo que B05 marque con su función. Si la función no está e
 - Cuando el video cierra el remate o el resultado: un `ding` o un `pop` con la palabra que aparece [neil el dato que cierra la ronda; brock el cierre]. Uso condicional: solo si hay una pieza que aparece y carga la idea.
 - Sincronía: el efecto cae con el cambio de imagen, dentro de ±0,1 s [mediana −67 ms en neil, −100 ms en brock].
 - Todo efecto va por debajo de la voz (sección 11). No se marca cada corte con un efecto.
-- No se usan en este estilo: `drop` (no se midió ninguno), `whoosh`, `teclado`, `obturador`, `magia`, `riser`, `error`, `dinero`, `tics`, `cierre`, `ping` (los tres últimos no están en la pauta de la biblioteca).
+- No se usan en este estilo: `drop` (no se midió ninguno), `teclado`, `obturador`, `magia`, `riser`, `error`, `dinero`, `tics`, `cierre`, `ping` (los tres últimos no están en la pauta de la biblioteca).
 
 ## 10. Música
 
@@ -133,9 +145,10 @@ Se aplica a cada tramo que B05 marque con su función. Si la función no está e
 
 ## 15. Color
 
-- Persona: color natural corregido a neutro; sin looks [las 7].
-- Objetivo medido (mediana de `color.*` de `medidas.json`): luma 0,461, contraste 0,782, saturación 0,258, temperatura 0,049, tinte 0,001, viñeta 1,022. Se aplica con fuerza 0,8 (A-041).
-- La saturación contenida (0,26) es la decisión: el rango va de 0,125 a 0,432 y varía mucho entre las 7; la mediana deja el color de la persona casi natural y reserva el color fuerte para el acento de cada cuadro.
+- **Regla de Pablo (manda, 2026-10-12): color brillante, vibrante, fresco y luminoso.** Nunca un grading opaco, apagado, oscurecido o desaturado. Es el mismo color del video largo aprobado (`alex-hormozi` §15) y el de los 6 reels aprobados del 2026-10-12.
+- Objetivo: luma 0,46, contraste 0,82, saturación 0,44, temperatura 0,0 (neutra, sin tirar a cálido), tinte −0,03; se aplica con fuerza 1,0 (`style-system.json` → `color`). El filtro de referencia ya medido está en `videos/pbravot-software-ia-sin-perder-control-largo/montaje/color-filtro.json` (eq brillo +0,03, contraste 1,056, saturación 1,50).
+- Al revisar el candidato: si la piel o el fondo se ven grises, apagados u oscuros, el color está mal aunque los números den; se sube luma y saturación antes de mostrarlo.
+- Antes (descartado): la mediana de las 7 referencias (luma 0,461, contraste 0,782, saturación 0,258, temperatura 0,049, fuerza 0,8) dejaba a la persona apagada.
 - Viñeta ~1,0 = sin viñeta. Los extremos (brock 0,405, jay 1,254) son el b-roll y los lienzos oscuros, no un look [contradicción anotada, sección 21].
 - Gráficos: solo colores de la marca por rol (sección 1). Máximo un acento por pantalla.
 
@@ -158,7 +171,7 @@ Se aplica a cada tramo que B05 marque con su función. Si la función no está e
 
 - Mover la cámara: zoom, empuje, paneo o temblor (no están en las 7).
 - Transiciones de plantilla entre planos: barridos, deslizamientos, giros.
-- Marcar cada corte con un efecto de sonido: en 5 de 7 no hay ningún efecto diseñado.
+- Marcar cada corte de la persona con un efecto de sonido (los efectos van con los gráficos y sus textos, §0).
 - Pintar el subtítulo entero de color: solo se destaca la palabra fuerte.
 - Más de un color de énfasis por pantalla; colores fuera de la marca (salvo positivo/negativo).
 - Dejar la tarjeta armándose sola de la nada: la tarjeta entra completa con el corte; lo que se arma son sus partes.

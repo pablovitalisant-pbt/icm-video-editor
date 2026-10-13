@@ -17,5 +17,6 @@
   "duracion_medida_s": 620.901587,
   "video": {"codec": "h264", "ancho": 1920, "alto": 1080, "fps": "30000/1001"},
   "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
-  "validacion": "ok: duración medida a menos de 1 s de la informada"
+  "validacion": "ok: duración medida a menos de 1 s de la informada",
+  "musica_declarada": "no"
 }

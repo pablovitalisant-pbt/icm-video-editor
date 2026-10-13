@@ -1,70 +1,71 @@
-1	1.67	TH_A+FRASE	TH_A+FRASE+NUM	cambio de frase + entra contador
-2	2.74	TH_A+FRASE+NUM	TH_A+FRASE	sale contador, frase nueva
-3	4.27	TH_A+FRASE	TH_A	sale frase
-4	8.01	TH_A+NUM	CAPTURA	corte a captura
-5	10.54	CAPTURA	CAPTURA	cambio de captura
-6	13.75	CAPTURA+NUM	TH_A	vuelta a cámara
-7	16.48	TH_A	BROLL+NUM	corte a b-roll con contador
-8	18.18	BROLL+NUM	BROLL+NUM+FRASE	entra etiqueta del número
-9	19.22	BROLL+NUM+FRASE	CAPTURA+FRASE	corte a captura
-10	21.35	CAPTURA+FRASE	TH_A+FRASE	vuelta a cámara
-11	24.76	TH_A+FRASE	TH_A	sale frase
-12	31.23	GRAFICO	TH_A	vuelta a cámara
-13	33.67	TH_RECORTE	TH_RECORTE	cambio dentro del muro de capturas
-14	36.40	TH_RECORTE	TH_RECORTE	cambio dentro del muro de capturas
-15	38.67	TH_RECORTE	GRAFICO	transición de luz a gráfico
-16	43.24	GRAFICO	GRAFICO	gráfico nuevo (lienzo vacío que se arma)
-17	55.89	GRAFICO	TH_A	vuelta a cámara
-18	62.66	TH_A	GRAFICO	corte a diagrama
-19	64.70	GRAFICO	TH_A	vuelta a cámara
-20	70.94	TH_A	GRAFICO	corte a diagrama (con X roja)
-21	76.68	GRAFICO	TH_A	vuelta a cámara
-22	78.01	TH_A	TH_A_CERRADO	jump cut punch-in
-23	79.01	TH_A_CERRADO	TH_B	cambio de cámara (+ aviso legal chico abajo)
-24	93.53	TH_B	TH_A	cambio de cámara
-25	109.64	TH_A	TH_B	cambio de cámara
-26	120.69	TH_B	TH_A	cambio de cámara
-27	140.84	GRAFICO+FRASE	TH_A	vuelta a cámara
-28	149.12	TH_A	TH_B	cambio de cámara
-29	159.83	TH_B+LISTA	TH_A	vuelta a cámara frontal
-30	161.23	TH_A	GRAFICO	corte a gráfico que se arma
-31	167.07	GRAFICO	TH_A	vuelta a cámara
-32	181.71	TH_A	TH_A_IZQ+PANEL	reencuadre a la izquierda; el panel se arma
-33	183.75	TH_A_IZQ+PANEL	TH_A_IZQ+PANEL	cambio dentro del panel
-34	230.50	TH_A_IZQ+PANEL+FRASE	TH_A_IZQ+PANEL+FRASE	frase nueva
-35	243.61	TH_A	TH_B	cambio de cámara
-36	278.38	TH_A_IZQ+PANEL+FRASE	TH_A	sale el panel
-37	291.19	TH_A	GRAFICO	corte a gráfico (entra con desenfoque)
-38	296.60	GRAFICO	TH_A	vuelta a cámara
-39	309.98	TH_A	GRAFICO	corte a gráfico que se arma
-40	315.45	GRAFICO	TH_A	vuelta a cámara
-41	321.15	TH_A	BROLL	corte a otra filmación
-42	321.62	BROLL	GRAFICO_BLANCO	corte a gráfico sobre blanco
-43	323.56	GRAFICO_BLANCO	GRAFICO_BLANCO	movimiento 3D del gráfico
-44	324.56	GRAFICO_BLANCO	GRAFICO_BLANCO	movimiento 3D del gráfico
-45	326.46	GRAFICO_BLANCO	BROLL	corte a b-roll
-46	329.90	BROLL	BROLL	corte entre tomas de b-roll
-47	335.44	BROLL	GRAFICO_BLANCO	corte a gráfico
-48	336.24	GRAFICO_BLANCO	GRAFICO_BLANCO	acercamiento 3D a un detalle
-49	345.48	GRAFICO_BLANCO	BROLL+FRASE	corte a b-roll con frase
-50	349.68	BROLL+FRASE	BROLL+FRASE	lista de palabras
-51	353.35	BROLL	BROLL+FRASE	frase nueva
-52	359.13	BROLL	TH_A	vuelta a cámara
-53	381.95	TH_A_IZQ+PANEL+FRASE	GRAFICO	corte a gráfico que se arma (máquina de escribir)
-54	389.89	GRAFICO	TH_A	vuelta a cámara
-55	397.83	TH_A+TITULO	GRAFICO	corte a gráfico
-56	414.01	GRAFICO	TH_A	vuelta a cámara
-57	427.16	TH_A	GRAFICO	corte a gráfico
-58	435.64	GRAFICO	TH_A	vuelta a cámara
-59	440.97	TH_A+GRAFICOS_LATERALES	GRAFICO	corte a gráfico
-60	453.05	GRAFICO	GRAFICO	gráfico nuevo (tuit)
-61	469.07	GRAFICO	GRAFICO	gráfico nuevo
-62	476.18	GRAFICO	TH_A	vuelta a cámara
-63	495.03	TH_A	TH_B	cambio de cámara
-64	532.57	TH_A_IZQ+PANEL	TH_A	sale el panel
-65	535.20	TH_A_CERRADO	TH_A	jump cut punch-out
-66	580.31	TH_A	GRAFICO	corte a gráfico que se arma
-67	585.55	GRAFICO	TH_A_DER+LISTA	vuelta a cámara reencuadrada con lista
-68	599.90	TH_A_DER+FRASE	TH_B	cambio de cámara
-69	605.74	TH_A_DER+GRAFICO_LATERAL	TH_A	vuelta a cámara
-70	620.62	TH_A	NEGRO	fin: fundido a negro con resplandor azul
+n	t	de	a	que	transicion
+1	1.67	TH_A+FRASE	TH_A+FRASE+NUM	cambio de frase + entra contador	
+2	2.74	TH_A+FRASE+NUM	TH_A+FRASE	sale contador, frase nueva	
+3	4.27	TH_A+FRASE	TH_A	sale frase	
+4	8.01	TH_A+NUM	CAPTURA	corte a captura	CORTE_SECO
+5	10.54	CAPTURA	CAPTURA	cambio de captura	CORTE_SECO
+6	13.75	CAPTURA+NUM	TH_A	vuelta a cámara	CORTE_SECO
+7	16.48	TH_A	BROLL+NUM	corte a b-roll con contador	CORTE_SECO
+8	18.18	BROLL+NUM	BROLL+NUM+FRASE	entra etiqueta del número	
+9	19.22	BROLL+NUM+FRASE	CAPTURA+FRASE	corte a captura	CORTE_SECO
+10	21.35	CAPTURA+FRASE	TH_A+FRASE	vuelta a cámara	CORTE_SECO
+11	24.76	TH_A+FRASE	TH_A	sale frase	
+12	31.23	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+13	33.67	TH_RECORTE	TH_RECORTE	cambio dentro del muro de capturas	
+14	36.40	TH_RECORTE	TH_RECORTE	cambio dentro del muro de capturas	
+15	38.67	TH_RECORTE	GRAFICO	transición de luz a gráfico	TRANS_LUZ
+16	43.24	GRAFICO	GRAFICO	gráfico nuevo (lienzo vacío que se arma)	CORTE_SECO
+17	55.89	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+18	62.66	TH_A	GRAFICO	corte a diagrama	CORTE_SECO
+19	64.70	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+20	70.94	TH_A	GRAFICO	corte a diagrama (con X roja)	CORTE_SECO
+21	76.68	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+22	78.01	TH_A	TH_A_CERRADO	jump cut punch-in	CORTE_SECO
+23	79.01	TH_A_CERRADO	TH_B	cambio de cámara (+ aviso legal chico abajo)	CORTE_SECO
+24	93.53	TH_B	TH_A	cambio de cámara	CORTE_SECO
+25	109.64	TH_A	TH_B	cambio de cámara	CORTE_SECO
+26	120.69	TH_B	TH_A	cambio de cámara	CORTE_SECO
+27	140.84	GRAFICO+FRASE	TH_A	vuelta a cámara	CORTE_SECO
+28	149.12	TH_A	TH_B	cambio de cámara	CORTE_SECO
+29	159.83	TH_B+LISTA	TH_A	vuelta a cámara frontal	CORTE_SECO
+30	161.23	TH_A	GRAFICO	corte a gráfico que se arma	CORTE_SECO
+31	167.07	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+32	181.71	TH_A	TH_A_IZQ+PANEL	reencuadre a la izquierda; el panel se arma	CORTE_SECO
+33	183.75	TH_A_IZQ+PANEL	TH_A_IZQ+PANEL	cambio dentro del panel	
+34	230.50	TH_A_IZQ+PANEL+FRASE	TH_A_IZQ+PANEL+FRASE	frase nueva	
+35	243.61	TH_A	TH_B	cambio de cámara	CORTE_SECO
+36	278.38	TH_A_IZQ+PANEL+FRASE	TH_A	sale el panel	CORTE_SECO
+37	291.19	TH_A	GRAFICO	corte a gráfico (entra con desenfoque)	TRANS_DESENFOQUE
+38	296.60	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+39	309.98	TH_A	GRAFICO	corte a gráfico que se arma	CORTE_SECO
+40	315.45	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+41	321.15	TH_A	BROLL	corte a otra filmación	CORTE_SECO
+42	321.62	BROLL	GRAFICO_BLANCO	corte a gráfico sobre blanco	CORTE_SECO
+43	323.56	GRAFICO_BLANCO	GRAFICO_BLANCO	movimiento 3D del gráfico	
+44	324.56	GRAFICO_BLANCO	GRAFICO_BLANCO	movimiento 3D del gráfico	
+45	326.46	GRAFICO_BLANCO	BROLL	corte a b-roll	CORTE_SECO
+46	329.90	BROLL	BROLL	corte entre tomas de b-roll	CORTE_SECO
+47	335.44	BROLL	GRAFICO_BLANCO	corte a gráfico	CORTE_SECO
+48	336.24	GRAFICO_BLANCO	GRAFICO_BLANCO	acercamiento 3D a un detalle	
+49	345.48	GRAFICO_BLANCO	BROLL+FRASE	corte a b-roll con frase	CORTE_SECO
+50	349.68	BROLL+FRASE	BROLL+FRASE	lista de palabras	
+51	353.35	BROLL	BROLL+FRASE	frase nueva	
+52	359.13	BROLL	TH_A	vuelta a cámara	CORTE_SECO
+53	381.95	TH_A_IZQ+PANEL+FRASE	GRAFICO	corte a gráfico que se arma (máquina de escribir)	CORTE_SECO
+54	389.89	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+55	397.83	TH_A+TITULO	GRAFICO	corte a gráfico	CORTE_SECO
+56	414.01	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+57	427.16	TH_A	GRAFICO	corte a gráfico	CORTE_SECO
+58	435.64	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+59	440.97	TH_A+GRAFICOS_LATERALES	GRAFICO	corte a gráfico	CORTE_SECO
+60	453.05	GRAFICO	GRAFICO	gráfico nuevo (tuit)	CORTE_SECO
+61	469.07	GRAFICO	GRAFICO	gráfico nuevo	CORTE_SECO
+62	476.18	GRAFICO	TH_A	vuelta a cámara	CORTE_SECO
+63	495.03	TH_A	TH_B	cambio de cámara	CORTE_SECO
+64	532.57	TH_A_IZQ+PANEL	TH_A	sale el panel	CORTE_SECO
+65	535.20	TH_A_CERRADO	TH_A	jump cut punch-out	CORTE_SECO
+66	580.31	TH_A	GRAFICO	corte a gráfico que se arma	CORTE_SECO
+67	585.55	GRAFICO	TH_A_DER+LISTA	vuelta a cámara reencuadrada con lista	CORTE_SECO
+68	599.90	TH_A_DER+FRASE	TH_B	cambio de cámara	CORTE_SECO
+69	605.74	TH_A_DER+GRAFICO_LATERAL	TH_A	vuelta a cámara	CORTE_SECO
+70	620.62	TH_A	NEGRO	fin: fundido a negro con resplandor azul	TRANS_NEGRO
