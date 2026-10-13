@@ -146,6 +146,8 @@ numpy + soundfile + FFmpeg; usa el medidor y el limitador de `master_voz.py`. `e
 
 ## qa_final.py (S-036)
 
+- 2026-10-12 (pedido de Pablo): el tope de duración de 180 s y el aviso de 60 s valen solo para el formato `reel`; otro formato (`largo`) pasa con cualquier duración ("sin tope (largo)"). Antes un largo nunca quedaba en verde y B14 no lo podía limpiar.
+
 Biblioteca estándar + FFmpeg; usa `tecnico.py` y el medidor de `master_voz.py`. Escribe `<salida.json>` con un control por punto (`nombre`, `ok`, `medido`, `esperado`, `detalle`) y `ok` total; código 1 si algo falla (el JSON se escribe igual). Con `--plan` y `--cortes` (los dos): cada palabra de cada `FraseClave` tiene que decirse a ±0,15 s de su entrada (una palabra en pantalla que no se dice es error), y cada texto del plan tiene que estar en pantalla al menos palabras ÷ velocidad del hablante (palabras de `cortes.palabras` ÷ suma de sus duraciones): si se puede decir en voz alta en ese tiempo, se puede leer (v2 §40).
 
 ## qa_cara.py (S-046)

@@ -20,7 +20,7 @@ import tecnico as tec  # noqa: E402
 TOL_LUFS = 1.0            # el contrato: integrado a ±1 LU del objetivo del estilo
 TOL_SINC = 0.15           # el contrato: la palabra de la frase clave a ±0,15 s de cuando se dice
 VENTANA_SINC = 1.0        # ±1 s para buscar la palabra dicha con el mismo texto
-MAX_DURACION_S = 180.0    # el contrato: el reel no pasa de 3 minutos
+MAX_DURACION_S = 180.0    # el contrato: el reel no pasa de 3 minutos (solo formato reel)
 AVISO_DURACION_S = 60.0   # pasado esto se avisa (no es error)
 UMBRAL_NEGRO = 25.5       # 10 % de 255: por debajo, el cuadro se considera negro
 CUADRO_S = 1.0 / 30       # un cuadro a 30 fps: lo que pueden diferir video y audio
@@ -170,9 +170,10 @@ def _controles_tecnico(ruta, estilo, formato):
         ("estéreo", a.get("canales") == 2, a.get("canales"), 2,
          "" if a.get("canales") == 2 else "el audio no es estéreo"),
         ("faststart", rapido, rapido, True, "" if rapido else "el moov va después del mdat"),
-        ("duración", total is not None and total <= MAX_DURACION_S, total,
-         f"≤ {MAX_DURACION_S:.0f} s",
-         "aviso: pasa de 60 s" if total and total > AVISO_DURACION_S else ""),
+        # el tope de 3 min y el aviso de 60 s son del reel; otro formato (largo) no tiene tope
+        ("duración", total is not None and (formato != "reel" or total <= MAX_DURACION_S), total,
+         f"≤ {MAX_DURACION_S:.0f} s" if formato == "reel" else f"sin tope ({formato})",
+         "aviso: pasa de 60 s" if formato == "reel" and total and total > AVISO_DURACION_S else ""),
         ("sincronía a/v", desvio is not None and desvio <= CUADRO_S,
          None if desvio is None else round(desvio, 4), f"≤ {CUADRO_S:.4f} s",
          "" if desvio is None or desvio <= CUADRO_S else "el video y el audio no duran lo mismo"),
