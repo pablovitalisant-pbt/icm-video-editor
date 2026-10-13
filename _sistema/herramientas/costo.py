@@ -73,8 +73,7 @@ def preparar(mensajes, precios, cuentas):
         m["_cuando"] = instante(m["t"])
         m["_usd"], punta = usd_de(m, precios, m["_cuando"])
         m["_punta"] = False if m.get("_declarado") else punta     # lo declarado nunca va en punta
-        regla = next((r for r in cuentas if fnmatch.fnmatch(m["modelo"], str(r.get("modelo")))), {})
-        m["_pago"], m["_plan"] = regla.get("pago") or "api", regla.get("plan")
+        m["_pago"], m["_plan"] = regla_de(m["modelo"], cuentas)
 
 
 def agrupar(mensajes):
@@ -91,6 +90,12 @@ def agrupar(mensajes):
     for f in filas.values():
         f["usd_api"] = None if f.pop("_sin_precio") else f["usd_api"]
     return filas
+
+
+def regla_de(modelo, cuentas):
+    """Si ese modelo se paga por API o es de un plan, y de cuál: la primera regla que calza."""
+    regla = next((r for r in cuentas if fnmatch.fnmatch(modelo, str(r.get("modelo")))), {})
+    return regla.get("pago") or "api", regla.get("plan")
 
 
 def suma(por_modelo, pago=None):
@@ -200,10 +205,14 @@ def main():
     compartidas = [s for s in leido["sesiones"] if s["mensajes"] and len(s["videos"]) > 1]
     avisos += [f"sesión compartida: {s['ruta']} trabajó también "
                f"{', '.join(sorted(set(s['videos']) - {id_video}))}" for s in compartidas]
-    prorrateo = {plan: prorrateo_de(plan, mensajes, pares(args.limite), planes,
+    limite = pares(args.limite)
+    # El plan del que se habla sin registro: el de `--limite` y, si se estima, el del `--modelo`.
+    pago_modelo, plan_modelo = regla_de(modelo, cuentas) if fuente == "estimado" else ("api", None)
+    planes_usados = {m["_plan"] for m in mensajes if m["_pago"] == "plan" and m["_plan"]}
+    planes_usados |= {p for p in (limite.get("plan"), plan_modelo) if p}
+    prorrateo = {plan: prorrateo_de(plan, mensajes, limite, planes,
                                     leido["otras_sesiones"]["n"], compartidas, avisos)
-                 for plan in sorted({m["_plan"] for m in mensajes
-                                     if m["_pago"] == "plan" and m["_plan"]})}
+                 for plan in sorted(planes_usados)}
     minutos = minutos_trabajo(tiempos)
     usd_api = None if fuente == "sin_dato" else suma(por_modelo)
     usd_pagado = suma(por_modelo, "api") + sum(
@@ -212,13 +221,16 @@ def main():
     if fuente == "estimado":
         usd_api = minutos * (tasas[modelo].get("usd_por_min") or 0)
         margen = tasas[modelo].get("margen") or 0
-        rango, usd_pagado = [usd_api * (1 - margen), usd_api * (1 + margen)], usd_api
+        rango = [usd_api * (1 - margen), usd_api * (1 + margen)]
+        if pago_modelo == "api":           # de un plan, lo pagado es el prorrateo (o 0 sin %)
+            usd_pagado = usd_api
     elif fuente == "sin_dato":
         avisos.append("no hay registro del programa ni gasto declarado ni tasa"
                       + (f" para {modelo}" if modelo else ""))
     salida = {"fuente": fuente, "ventana": {"desde": desde, "hasta": hasta, "aprobado": aprobado},
               "sesiones": leido["sesiones"], "por_modelo": por_modelo, "usd_api": usd_api,
-              "usd_plan_equivalente": suma(por_modelo, "plan"), "prorrateo": prorrateo,
+              "usd_plan_equivalente": (usd_api if fuente == "estimado" and pago_modelo == "plan"
+                                       else suma(por_modelo, "plan")), "prorrateo": prorrateo,
               "usd_pagado": usd_pagado, "por_etapa": por_etapa(tiempos.get("etapas") or [], mensajes),
               "avisos": avisos}
     if fuente == "registro" and minutos:

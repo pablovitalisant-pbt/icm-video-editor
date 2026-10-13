@@ -28,6 +28,7 @@
     "codex": {"usd_mes": 0, "ventana_min": 43200}
   },
   "tasas": {
-    "deepseek-flash": {"usd_por_min": 0.007, "margen": 0.5, "medido": "pbravo-medicina-reel-3, 2026-10-09: 0,61 USD fuera de punta en ~86 min de trabajo (403 mensajes leidos del registro)"}
+    "deepseek-flash": {"usd_por_min": 0.007, "margen": 0.5, "medido": "pbravo-medicina-reel-3, 2026-10-09: 0,61 USD fuera de punta en ~86 min de trabajo (403 mensajes leidos del registro)"},
+    "claude-opus-5-5": {"usd_por_min": 0.058, "margen": 0.5, "medido": "pbravo-medicina-reel-3-opus, 2026-10-09: 9,85 USD a precio de API (96 mensajes leidos del registro), solo B10b y B10c; una sola medicion"}
   }
 }

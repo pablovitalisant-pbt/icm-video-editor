@@ -34,6 +34,8 @@ def prorrateo_de(plan, mensajes, declarado, planes, otras, compartidas, avisos):
         con_ventana = [m for m in con_pct if m.get("limite_ventana_min")]
         ventana = con_ventana[-1]["limite_ventana_min"] if con_ventana else None
     elif declarado.get("plan") == plan:                # (b) lo declarado con `--limite`
+        if plan not in planes:
+            raise ErrorProrrateo(f"plan desconocido: {plan}")
         try:
             antes, despues = float(declarado.get("antes") or 0), float(declarado.get("despues") or 0)
         except ValueError as exc:

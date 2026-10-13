@@ -510,6 +510,81 @@ class TestFuentes(Base):
                       d["avisos"])
 
 
+class TestLimiteSinRegistro(Base):
+    """El % del plan que Pablo dice a mano (S-150) vale aunque no haya registro de sesión.
+
+    Las conversaciones de la app de escritorio corren en la nube y no dejan registro en la PC: el
+    % semanal del menú del plan llega por `--limite` y el trabajo de la ventana se estima con
+    `--modelo` y la tasa del modelo."""
+
+    # La tasa de opus no está en TASAS (el test de `sin tasa` la necesita ausente): va por acá.
+    TASAS_CON_OPUS = {**TASAS, "claude-opus-5-5": {"usd_por_min": 0.058, "margen": 0.5}}
+
+    def test_estimado_de_un_plan_con_limite(self):
+        self.simple(trabajo_s=3000)                       # 50 min de trabajo
+
+        r = correr(self.video, self.costos(tasas=self.TASAS_CON_OPUS), "--modelo", "claude-opus-5-5",
+                   *limite("claude-pro", 12, 18))
+        d = self.datos(r)
+
+        self.assertEqual(d["fuente"], "estimado")
+        self.assertAlmostEqual(d["usd_api"], 2.90, places=6)              # 50 min × 0,058
+        self.assertAlmostEqual(d["usd_plan_equivalente"], 2.90, places=6)
+        p = d["prorrateo"]["claude-pro"]
+        self.assertEqual((p["fuente"], p["pct_usado"], p["ventana_min"]), ("declarado", 6, 10080))
+        self.assertAlmostEqual(p["usd"], 20 * 0.06 * 10080 / 43830, delta=0.0001)
+        self.assertAlmostEqual(d["usd_pagado"], p["usd"], places=6)       # el plan, no la API
+        self.assertIn("plan claude-pro: 6.0 % de la ventana de 7 días = 0.28 USD (declarado)",
+                      texto(r))
+
+    def test_sin_dato_con_limite(self):
+        self.simple()
+
+        r = correr(self.video, self.costos(), *limite("claude-pro", 12, 18))
+        d = self.datos(r)
+
+        self.assertEqual(d["fuente"], "sin_dato")
+        self.assertIsNone(d["usd_api"])
+        p = d["prorrateo"]["claude-pro"]
+        self.assertEqual((p["fuente"], p["pct_usado"]), ("declarado", 6))
+        self.assertAlmostEqual(p["usd"], 20 * 0.06 * 10080 / 43830, delta=0.0001)
+        self.assertAlmostEqual(d["usd_pagado"], p["usd"], places=6)
+        self.assertIn("(declarado)", texto(r))
+
+    def test_plan_desconocido(self):
+        self.simple()
+
+        r = correr(self.video, self.costos(), *limite("no-existe", 12, 18))
+
+        self.assertEqual(r.returncode, 2, texto(r))
+        self.assertIn("plan desconocido: no-existe", texto(r))
+
+    def test_estimado_de_un_plan_sin_limite(self):
+        self.simple(trabajo_s=3000)
+
+        r = correr(self.video, self.costos(tasas=self.TASAS_CON_OPUS), "--modelo", "claude-opus-5-5")
+        d = self.datos(r)
+
+        self.assertEqual(d["fuente"], "estimado")
+        self.assertAlmostEqual(d["usd_api"], 2.90, places=6)
+        self.assertEqual(d["prorrateo"]["claude-pro"]["fuente"], "sin_dato")
+        self.assertIsNone(d["prorrateo"]["claude-pro"]["usd"])
+        self.assertEqual(d["usd_pagado"], 0)              # sin % no se puede prorratear
+        self.assertIn("sin dato del %", texto(r))
+
+    def test_manual_idempotente(self):
+        """Dos corridas del camino manual dejan el mismo `costo.json` byte a byte."""
+        self.simple()
+        costos = self.costos()
+
+        self.datos(correr(self.video, costos, *limite("claude-pro", 12, 18)))
+        primera = (self.video / "costo.json").read_text(encoding="utf-8")
+        d = self.datos(correr(self.video, costos, *limite("claude-pro", 12, 18)))
+
+        self.assertEqual(primera, (self.video / "costo.json").read_text(encoding="utf-8"))
+        self.assertAlmostEqual(d["usd_pagado"], 20 * 0.06 * 10080 / 43830, delta=0.0001)
+
+
 class TestRegistroPorNombre(Base):
 
     def test_criterio_por_nombre(self):
