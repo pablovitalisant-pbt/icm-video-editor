@@ -253,6 +253,48 @@ class MomentosGraficos(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(len(leer(c / "graficos" / "paquetes.json")["graficos"]), 2)
 
+    def test_9_paquetes_trae_broll_vacia_o_con_su_ventana(self):
+        """S-154: `paquetes.json` lleva siempre `broll` (vacía sin b-roll); con uno, su
+        momento, su ventana resuelta y qué se ve."""
+        sin = caso("sin-broll")
+        escribir(sin / "momentos.json", momentos())
+        escribir(sin / "cortes.json", cortes())
+        r = correr(sin / "momentos.json", sin / "cortes.json", sin / "paquetes.json")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(leer(sin / "paquetes.json")["broll"], [])
+
+        con = caso("con-broll")
+        datos = momentos()
+        datos["momentos"][1]["broll"] = {"tipo": "ia", "que": "un reloj",
+                                         "desde": 9.0, "hasta": 10.0}
+        escribir(con / "momentos.json", datos)
+        escribir(con / "cortes.json", cortes())
+        r = correr(con / "momentos.json", con / "cortes.json", con / "paquetes.json")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(leer(con / "paquetes.json")["broll"], [
+            {"momento": 2, "desde_s": 9.0, "hasta_s": 10.0, "que": "un reloj"}])
+
+    def test_10_grafico_pegado_o_pisado_con_un_broll_es_error(self):
+        """S-154: un gráfico a menos de 0,3 s de un b-roll (o pisado con él) es error, con
+        el mensaje, y no se escribe el archivo."""
+        casos = [
+            ("pegado", {"tipo": "ia", "que": "x", "desde": 13.0, "hasta": 13.9}),
+            ("pisado", {"tipo": "ia", "que": "x", "desde": 13.0, "hasta": 14.5}),
+        ]
+        for nombre, broll in casos:
+            with self.subTest(caso=nombre):
+                c = caso(nombre)
+                datos = momentos()
+                datos["momentos"][1]["broll"] = broll
+                escribir(c / "momentos.json", datos)
+                escribir(c / "cortes.json", cortes())
+                salida = c / "paquetes.json"
+                r = correr(c / "momentos.json", c / "cortes.json", salida)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn("b-roll", r.stdout)
+                self.assertIn("g02", r.stdout)
+                self.assertFalse(salida.exists())
+
 
 def _candidato(carpeta, segundos):
     destino = carpeta / "render" / "candidato.mp4"

@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {type Estilo, usarFuentes} from '../estilo';
 import {Encuadre} from '../componentes/persona/Encuadre';
 import {ZoomEnfasis} from '../componentes/persona/ZoomEnfasis';
@@ -147,6 +147,34 @@ const Persona = ({plan, ctx}: {plan: Plan; ctx: Ctx}) => {
 };
 
 /**
+ * S-154: las ventanas de b-roll (A-050) a pantalla completa sobre la persona y los paneles.
+ * Cada clip arranca en su cuadro 0 al comienzo de la ventana (el `Sequence` reinicia el
+ * reloj) y se corta en `hasta_s`; si el clip es mas corto, Remotion sostiene su ultimo cuadro.
+ */
+const Broll = ({plan}: {plan: Plan}) => {
+  const {fps} = useVideoConfig();
+  return (
+    <>
+      {(plan.broll ?? []).map((b, i) => {
+        const desde = Math.round(b.desde_s * fps);
+        const hasta = Math.round(b.hasta_s * fps);
+        return (
+          <Sequence key={i} from={desde} durationInFrames={Math.max(1, hasta - desde)} layout="none">
+            <AbsoluteFill>
+              <OffthreadVideo
+                src={staticFile(b.src)}
+                muted
+                style={{width: '100%', height: '100%', objectFit: 'cover'}}
+              />
+            </AbsoluteFill>
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};
+
+/**
  * El video entero desde un plan en JSON (B09-B10): la persona (video + encuadre + zoom),
  * los paneles con sus capas, las capas del plan, la luz y el fundido. Ningun video tiene
  * codigo propio: cambia solo el JSON.
@@ -181,6 +209,8 @@ export const Montaje = (plan: Plan) => {
         ) : (
           <Persona plan={plan} ctx={ctx} />
         )}
+        {/* S-154: el b-roll va sobre la persona y los paneles; `solo_persona` no lo saca. */}
+        <Broll plan={plan} />
         {solo ? null : dibujarCapas(plan.capas, ctx)}
       </Transicion>
       {plan.luz ? (

@@ -97,13 +97,19 @@ def _monotono(tipos, n, max_tipo):
 
 def correr(control, paquetes, iou_umbral, firma_umbral):
     cuadros = control.get("cuadros")
-    if not isinstance(cuadros, list) or any("caja" not in c or "firma" not in c for c in cuadros):
+    # S-155: los cuadros de b-roll van solo con t y broll; no traen caja/firma.
+    if not isinstance(cuadros, list) or any(
+            "caja" not in c or "firma" not in c for c in cuadros if not c.get("broll")):
         raise ValueError("vuelve a correr el control (falta caja/firma)")
     momentos, prev, tipos = [], None, {}           # prev: el último momento con cuadros
     for m in _momentos(paquetes):
-        caja, firma = _medir(_en_momento(cuadros, m))
+        en_momento = _en_momento(cuadros, m)
+        con_persona = [c for c in en_momento if not c.get("broll")]
+        caja, firma = _medir(con_persona)
         tipo = _tipo(caja)
-        tipos[tipo] = tipos.get(tipo, 0) + 1
+        # S-155: un momento cuyos cuadros son todos b-roll no cuenta (ni tipos ni MONOTONO).
+        if not en_momento or con_persona:
+            tipos[tipo] = tipos.get(tipo, 0) + 1
         fila = {"id": m["id"], "desde_s": m["desde_s"], "hasta_s": m["hasta_s"], "caja": caja,
                 "tipo": tipo, "iou_con_anterior": None, "dif_con_anterior": None,
                 "repite": None, "espejo": None}

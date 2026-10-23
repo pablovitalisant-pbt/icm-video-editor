@@ -21,10 +21,10 @@ PWSH = shutil.which("pwsh") or r"C:\Program Files\PowerShell\7\pwsh.exe"
 PY = sys.executable
 
 
-def correr(*args, cwd=None):
+def correr(*args, cwd=None, env=None):
     return subprocess.run(
         [PWSH, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(FONDO), *args],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd)
+        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd, env=env)
 
 
 def lineas(path):
@@ -236,6 +236,63 @@ class TestFondo(unittest.TestCase):
         ls = lineas(log)
         self.assertTrue(any("ffmpeg version" in x for x in ls), ls)
         self.assertEqual(nuevas, set(), f"ventanas de consola nuevas: {nuevas}")
+
+    def test_11_sesion_comando_corto(self):
+        """-Sesion (S-160): EN MARCHA y el log con INICIO, hola y FIN 0.
+
+        Y corre en la sesion de quien lo lanza, no por WMI: hereda su entorno (un proceso
+        creado por Win32_Process.Create no lo hereda)."""
+        log = self.dir / "t11.log"
+        if log.exists():
+            log.unlink()
+        env = dict(os.environ, S160_MARCA="desde la sesion")
+        r = correr("-Log", str(log), "-Sesion", "-Comando",
+                   f'& "{PY}" -c "print(\'hola\')"; "marca=$env:S160_MARCA"', env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertRegex(r.stdout, r"EN MARCHA pid \d+ log .+")
+        r2 = correr("-Log", str(log), "-Esperar", "60")
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        ls = lineas(log)
+        self.assertTrue(ls[0].startswith("INICIO "), ls)
+        self.assertIn("hola", ls)
+        self.assertIn("marca=desde la sesion", ls)
+        self.assertRegex(ls[-1].strip(), r"^FIN 0 \d+ s$")
+
+    def test_12_sesion_sobrevive_a_la_consola(self):
+        """-Sesion lanzado desde un pwsh que termina enseguida: el FIN llega igual."""
+        s = self.script("duerme4.py", "import time\ntime.sleep(4)\nprint('listo')\n")
+        log = self.dir / "t12.log"
+        if log.exists():
+            log.unlink()
+        comando = self.comando(s) + '; "marca=$env:S160_MARCA"'
+        lanzar = (f"& '{FONDO}' -Log '{log}' -Sesion -Comando "
+                  + "'" + comando.replace("'", "''") + "'")
+        env = dict(os.environ, S160_MARCA="consola que termino")
+        r = subprocess.run([PWSH, "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", lanzar],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("EN MARCHA", r.stdout)
+        r2 = correr("-Log", str(log), "-Esperar", "60")
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        ls = lineas(log)
+        self.assertIn("listo", ls)
+        self.assertIn("marca=consola que termino", ls)
+        self.assertRegex(ls[-1].strip(), r"^FIN 0 \d+ s$")
+
+    def test_13_sesion_log_con_espacio_y_enie(self):
+        """-Sesion con el log en una carpeta nueva con espacio y ñ; lanzar dos veces reescribe."""
+        s = self.script("eco.py", "print('eco ñandú')\n")
+        log = self.dir / "otra carpeta ñu" / "t13.log"
+        for _ in range(2):
+            r = correr("-Log", str(log), "-Sesion", "-Comando", self.comando(s))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            r2 = correr("-Log", str(log), "-Esperar", "60")
+            self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        ls = lineas(log)
+        self.assertEqual(sum(x.startswith("INICIO ") for x in ls), 1, ls)
+        self.assertEqual(ls.count("eco ñandú"), 1, ls)
+        self.assertRegex(ls[-1].strip(), r"^FIN 0 \d+ s$")
 
 
 if __name__ == "__main__":

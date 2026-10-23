@@ -133,9 +133,33 @@ def _armar(datos, cortes):
             errores.append(f"gráfico {b['id']}: quedan {brecha:.2f} s desde el fin del "
                            f"{a['id']} ({a['hasta_s']:.2f} s) hasta su comienzo "
                            f"({b['desde_s']:.2f} s; mínimo {MIN_BRECHA_S:g} s)")
+
+    # S-154: el b-roll de cada momento (A-050); un gráfico pegado o pisado es error.
+    broll = []
+    for i, m in enumerate(momentos):
+        b = m.get("broll")
+        if not b or not isinstance(b, dict):
+            continue
+        desde = res.tiempo(b["desde"], f"b-roll del momento {m.get('n', i + 1)}",
+                           desde_m[i], "desde") if b.get("desde") is not None else desde_m[i]
+        hasta = res.tiempo(b["hasta"], f"b-roll del momento {m.get('n', i + 1)}",
+                           desde_m[i], "hasta") if b.get("hasta") is not None else hasta_m[i]
+        broll.append({"momento": m.get("n", i + 1), "desde_s": _num(desde),
+                      "hasta_s": _num(hasta), "que": b.get("que", "")})
+    for k, b in enumerate(broll, start=1):
+        for g in graficos:
+            if b["desde_s"] >= g["desde_s"]:
+                brecha, antes, ahora = b["desde_s"] - g["hasta_s"], g["id"], f"b-roll {k}"
+            else:
+                brecha, antes, ahora = g["desde_s"] - b["hasta_s"], f"b-roll {k}", g["id"]
+            if brecha < -TOL_S:
+                errores.append(f"{ahora}: se pisa con el {antes}")
+            elif brecha < MIN_BRECHA_S:
+                errores.append(f"{ahora}: quedan {brecha:.2f} s desde el fin del {antes} "
+                               f"hasta su comienzo (mínimo {MIN_BRECHA_S:g} s)")
     errores += res.errores
     resuelto = {"video": datos.get("video"), "duracion_s": _num(duracion), "lienzo": LIENZO,
-                "graficos": graficos}
+                "graficos": graficos, "broll": broll}
     return resuelto, errores
 
 

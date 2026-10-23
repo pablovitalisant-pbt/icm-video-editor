@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Flow - proyecto</title>
+<style>
+  body { margin: 0; font-family: sans-serif; height: 100vh; }
+  #grilla { display: flex; gap: 8px; padding: 16px; min-height: 300px; }
+  #grilla img { width: 150px; }
+  #chat { padding: 16px; }
+  #caja { position: fixed; bottom: 20px; left: 320px; width: 800px; border: 1px solid #888; padding: 8px; display: flex; gap: 8px; align-items: center; background: #fff; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #miniaturas img { width: 40px; height: 40px; }
+  #menu { position: fixed; bottom: 90px; left: 320px; border: 1px solid #888; background: #fff; padding: 8px; }
+  #menu div { padding: 8px; cursor: pointer; }
+  #panel, #derechos { position: fixed; top: 200px; left: 500px; width: 400px; border: 1px solid #888; background: #fff; padding: 16px; z-index: 5; }
+  #panel [role=option] { padding: 8px; border: 1px solid #ccc; margin: 8px 0; cursor: pointer; }
+  #panel [role=option][aria-selected=true] { background: #ccf; }
+  #aviso { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 10; }
+  #aviso div { margin: 200px auto; width: 400px; background: #fff; padding: 16px; }
+  [hidden] { display: none !important; }
+</style></head>
+<body>
+  <div id="grilla"></div>
+  <div id="chat"></div>
+  <div id="caja">
+    <button id="mas" aria-label="Add ingredients to the prompt box">+</button>
+    <span id="miniaturas"></span>
+    <div contenteditable="true" role="textbox" aria-label="What do you want to create?" style="flex:1;min-height:40px;border:1px solid #ccc"></div>
+  </div>
+  <div class="oculto" role="tooltip">Upload media</div>
+  <div id="menu" role="menu" hidden><button id="subir"><span>Upload media</span></button></div>
+  <input id="archivo" type="file" accept="image/*" style="display:none">
+  <div id="derechos" role="dialog" hidden><p>Rights to use this image</p><button id="acepto"><span>I agree</span></button></div>
+  <div id="pie"></div>
+  <div id="panel" hidden><p id="progreso"></p><div id="filas"></div><button id="agregar" disabled><span>Add to prompt</span></button></div>
+  <div id="aviso" hidden><div role="dialog"><p>What's new in Flow</p><button aria-label="Close">x</button></div></div>
+  <script>
+    const CONFIG = __CONFIG__;
+    const $ = (id) => document.getElementById(id);
+    const ev = (tipo, datos = {}) => fetch("/evento", { method: "POST", body: JSON.stringify({ tipo, ...datos }) });
+    let nombreArchivo = null;
+
+    const firmada = () => "/image/ref-5d8a?Expires=" + Date.now() + "&KeyName=falso";
+    const tarjeta = (src, alt) => {
+      const im = document.createElement("img");
+      im.src = src;
+      im.alt = alt;
+      $("grilla").appendChild(im);
+    };
+
+    if (CONFIG.aviso) setTimeout(() => ($("aviso").hidden = false), 300);
+    $("aviso").querySelector("button").addEventListener("click", () => ($("aviso").hidden = true));
+
+    // El "+" solo abre con un clic real (medido: element.click() de JavaScript no lo abre)
+    $("mas").addEventListener("pointerdown", (e) => {
+      if (!e.isTrusted) return ev("menu_rechazado");
+      $("menu").hidden = false;
+      ev("menu_abierto");
+    });
+    $("mas").addEventListener("click", (e) => { if (!e.isTrusted) ev("menu_rechazado"); });
+
+    $("subir").addEventListener("click", (e) => {
+      if (!e.isTrusted) return ev("subida_rechazada");
+      $("menu").hidden = true;
+      $("archivo").click();
+    });
+
+    $("archivo").addEventListener("change", () => {
+      const f = $("archivo").files[0];
+      if (!f) return;
+      nombreArchivo = f.name;
+      ev("archivo", { nombre: f.name, tamano: f.size });
+      $("derechos").hidden = false;
+    });
+
+    $("acepto").addEventListener("click", () => {
+      $("derechos").hidden = true;
+      $("panel").hidden = false;
+      let p = 0;
+      const t = setInterval(() => {
+        p += 10;
+        $("progreso").textContent = "Uploading " + p + "%";
+        if (p < 100) return;
+        clearInterval(t);
+        const pie = document.createElement("button");
+        pie.setAttribute("aria-label", nombreArchivo);
+        pie.innerHTML = "<span></span>";
+        pie.firstChild.textContent = nombreArchivo;
+        $("pie").appendChild(pie);
+        const fila = document.createElement("button");
+        fila.setAttribute("role", "option");
+        fila.setAttribute("aria-selected", "false");
+        fila.textContent = nombreArchivo;
+        fila.addEventListener("click", () => {
+          fila.setAttribute("aria-selected", "true");
+          $("agregar").disabled = false;
+          if (CONFIG.filaAgrega) $("agregar").click();
+        });
+        $("filas").appendChild(fila);
+        if (CONFIG.modo !== "ref_tarde") tarjeta(firmada(), "Tile displaying a user's image");
+      }, 100);
+    });
+
+    $("agregar").addEventListener("click", () => {
+      $("panel").hidden = true;
+      const im = document.createElement("img");
+      im.src = firmada();
+      im.alt = "Ingredient image";
+      $("miniaturas").appendChild(im);
+    });
+
+    const caja = document.querySelector("[role=textbox]");
+    caja.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey) ev("tecla_modificador", { key: e.key });
+      if (e.key !== "Enter" || e.shiftKey) return;
+      e.preventDefault();
+      const texto = caja.innerText.trim();
+      fetch("/mensaje", { method: "POST", body: JSON.stringify({ texto, adjunto: $("miniaturas").children.length > 0 }) });
+      caja.textContent = "";
+      if (CONFIG.modo === "nunca") return;
+      const extra = CONFIG.modo === "ref_tarde" ? 500 : 0;
+      // la referencia se vuelve a dibujar con otra firma (o aparece recien, en ref_tarde)
+      setTimeout(() => {
+        $("grilla").querySelectorAll("img").forEach((i) => i.remove());
+        tarjeta(firmada(), "Tile displaying a user's image");
+      }, 500);
+      setTimeout(() => {
+        tarjeta("/media/gen-g1=s512-rw", "Generated image");
+        const r = document.createElement("div");
+        r.className = "respuesta";
+        r.textContent = "Generated 1 image with Nano Banana Pro, " + (texto.includes("16:9") ? "16:9" : "9:16") + ".";
+        $("chat").appendChild(r);
+      }, 2000 + extra);
+    });
+  </script>
+</body></html>

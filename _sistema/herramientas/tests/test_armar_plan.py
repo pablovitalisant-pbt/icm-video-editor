@@ -549,6 +549,72 @@ class ArmarPlan(unittest.TestCase):
         self.assertEqual(plan["marca"], str(archivo.parent))
 
 
+    def test_25_broll_anclado_a_palabras_sale_en_el_plan(self):
+        """S-154: la clave `broll` de un momento sale en `plan.json` como
+        `{src, desde_s, hasta_s}`, con las anclas resueltas como las demás (0,1 s antes de
+        la palabra); sin `desde`/`hasta` la ventana es la del momento."""
+        m1 = {"n": 1, "desde": 0, "hasta": 0.3, "funcion": "HOOK",
+              "texto_hablado": "-", "motivo": "-"}
+        m2 = {"n": 2, "desde": {"palabra": "La", "desde_s": 0.3},
+              "hasta": {"palabra": "sino", "desde_s": 4.0}, "funcion": "CONTEXTO",
+              "texto_hablado": "-", "motivo": "-",
+              "broll": {"tipo": "ia", "que": "una mano", "prompt": "x",
+                        "desde": {"palabra": "inteligencia", "desde_s": 0.5},
+                        "hasta": {"palabra": "NO", "desde_s": 1.5}}}
+        m3 = {"n": 3, "desde": 4.5, "hasta": DURACION, "funcion": "CIERRE",
+              "texto_hablado": "-", "motivo": "-",
+              "broll": {"tipo": "propio", "que": "un plano", "archivo": "x.mp4"}}
+        r, salida = self.correr(base(momentos=[m1, m2, m3]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["broll"], [
+            {"src": "broll/m2.mp4", "desde_s": 0.5, "hasta_s": 1.5},
+            {"src": "broll/m3.mp4", "desde_s": 4.5, "hasta_s": DURACION}])
+        md = (salida / "EDIT_PLAN.md").read_text(encoding="utf-8")
+        self.assertIn("b-roll ia", md)
+        self.assertIn("una mano", md)
+        self.assertIn("b-roll propio", md)
+
+    def test_26_sin_broll_el_plan_es_el_de_hoy(self):
+        """S-154: sin `broll` el `plan.json` no lleva la clave y tiene exactamente las
+        claves de hoy; el `EDIT_PLAN.md` no nombra ningún b-roll."""
+        momento = {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                   "texto_hablado": "-", "motivo": "-",
+                   "capas": [{"componente": "MaquinaEscribir", "props": {"texto": "X"}}]}
+        r, salida = self.correr(base(momentos=[momento]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads((salida / "plan.json").read_text(encoding="utf-8"))
+        self.assertNotIn("broll", plan)
+        self.assertEqual(set(plan), {
+            "estilo", "formato", "video", "audio", "encuadre", "zoom", "zooms", "camara",
+            "transiciones", "paneles", "capas", "luz", "fundido", "entrada_desenfoque"})
+        md = (salida / "EDIT_PLAN.md").read_text(encoding="utf-8")
+        self.assertNotIn("b-roll", md)
+
+    def test_27_broll_invertido_o_fuera_del_video_es_error_sin_escribir(self):
+        """S-154: `hasta` ≤ `desde` (también con anclas) o la ventana fuera de [0, duración]
+        salen con los demás errores y no se escribe nada."""
+        casos = [
+            ("invertido", {"tipo": "ia", "que": "x", "desde": 3.0, "hasta": 2.0}),
+            ("fuera", {"tipo": "ia", "que": "x", "desde": 9.0, "hasta": 11.0}),
+            ("anclas-al-revés", {"tipo": "ia", "que": "x",
+                                 "desde": {"palabra": "NO", "desde_s": 1.5},
+                                 "hasta": {"palabra": "inteligencia", "desde_s": 0.5}}),
+        ]
+        for nombre, broll in casos:
+            with self.subTest(caso=nombre):
+                vm = base(momentos=[
+                    {"n": 1, "desde": 0, "hasta": DURACION, "funcion": "HOOK",
+                     "texto_hablado": "-", "motivo": "-", "broll": broll}])
+                salida = self.tmp / ("salida-broll-" + nombre)
+                r, _ = self.correr(vm, salida=salida)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn("b-roll", r.stderr)
+                self.assertFalse((salida / "plan.json").exists())
+                self.assertFalse((salida / "efectos.json").exists())
+                self.assertFalse((salida / "EDIT_PLAN.md").exists())
+
+
 def plan_efectos(salida):
     return json.loads((salida / "efectos.json").read_text(encoding="utf-8"))["efectos"]
 

@@ -67,6 +67,9 @@ export type Transicion = {
   direccion: 'izquierda' | 'derecha';
 };
 
+/** S-154: una ventana de b-roll a pantalla completa (A-050). */
+export type Broll = {src: string; desde_s: number; hasta_s: number};
+
 export const TIPOS_ZOOM = new Set(['suave', 'golpe']);
 export const TIPOS_CAMARA = new Set(['empuje', 'paneo', 'temblor']);
 export const DIRECCIONES = new Set(['izquierda', 'derecha']);
@@ -88,6 +91,8 @@ export type Plan = {
   camara?: Camara[];
   /** S-120: transiciones entre bloques; sin la clave, ninguna. */
   transiciones?: Transicion[];
+  /** S-154: ventanas de b-roll; sin la clave, ninguna. */
+  broll?: Broll[];
   paneles: Panel[];
   capas: Capa[];
   luz: {centro_s: number} | null;
@@ -218,6 +223,27 @@ export const validarMovimientos = (plan: Plan): void => {
   pisados((plan.camara ?? []).map((c, i) => [`camara ${i}`, c.desde_s, c.hasta_s]), 'camaras');
 };
 
+/** Valida las ventanas de b-roll de `plan.broll` (S-154): forma y dentro del video. */
+export const validarBroll = (plan: Plan): void => {
+  (plan.broll ?? []).forEach((b, i) => {
+    const quien = `broll ${i} (${b?.src ?? 'sin src'})`;
+    if (typeof b?.src !== 'string' || !b.src) {
+      throw new Error(`plan: ${quien}: src no es un texto`);
+    }
+    for (const k of ['desde_s', 'hasta_s'] as const) {
+      if (typeof b[k] !== 'number' || Number.isNaN(b[k])) {
+        throw new Error(`plan: ${quien}: ${k} no es un numero (${b[k]})`);
+      }
+    }
+    if (!(b.hasta_s > b.desde_s)) {
+      throw new Error(`plan: ${quien}: hasta_s (${b.hasta_s}) no es mayor que desde_s (${b.desde_s})`);
+    }
+    if (b.desde_s < 0 || b.hasta_s > plan.video.duracion_s) {
+      throw new Error(`plan: ${quien}: ventana [${b.desde_s}, ${b.hasta_s}] fuera de [0, ${plan.video.duracion_s}]`);
+    }
+  });
+};
+
 /** Valida las transiciones de `plan.transiciones` (S-120), contando la luz. */
 export const validarTransiciones = (plan: Plan): void => {
   const duracion = plan.video.duracion_s;
@@ -266,4 +292,5 @@ export const validar = (plan: Plan): void => {
   }
   validarMovimientos(plan);
   validarTransiciones(plan);
+  validarBroll(plan);
 };

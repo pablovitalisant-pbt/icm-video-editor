@@ -4,6 +4,10 @@
 # Lanzar: pwsh -NoProfile -ExecutionPolicy Bypass -File fondo.ps1 -Log <ruta.log> -Comando '<comando>'
 # Esperar: pwsh -NoProfile -ExecutionPolicy Bypass -File fondo.ps1 -Log <ruta.log> -Esperar <segundos>
 #
+# -Sesion (S-160): lanza con Start-Process oculto, dentro de la sesion de Windows del
+# usuario, en vez de WMI. Usarlo cuando el comando abre Chrome con una sesion de Google
+# (Flow): lanzado por WMI, Chrome no ve esa sesion.
+#
 # Salidas estables (las etapas las leen):
 #   EN MARCHA pid <pid> log <ruta absoluta>   (modo lanzar; codigo 0)
 #   INICIO <fecha ISO> <comando>              (primera linea del log)
@@ -16,7 +20,8 @@
 param(
     [string]$Log,
     [string]$Comando,
-    [int]$Esperar = 0
+    [int]$Esperar = 0,
+    [switch]$Sesion
 )
 
 $tieneLog = $PSBoundParameters.ContainsKey('Log')
@@ -70,6 +75,14 @@ Add-Content -LiteralPath $log -Value ("FIN $codigo $seg s") -Encoding utf8
     $encoded = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($hijo))
     $exe = (Get-Process -Id $PID).Path
     $linea = '"{0}" -NoProfile -ExecutionPolicy Bypass -EncodedCommand {1}' -f $exe, $encoded
+
+    if ($Sesion) {
+        $p = Start-Process -FilePath $exe -WindowStyle Hidden -PassThru `
+            -WorkingDirectory (Get-Location).Path `
+            -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $encoded
+        Write-Output ("EN MARCHA pid " + $p.Id + " log " + $rutaLog)
+        exit 0
+    }
 
     # ShowWindow = 0: el hijo no abre ventana de terminal (S-068). Sin esto, cada
     # lanzamiento abre una ventana de Windows Terminal y una de pseudoconsola.

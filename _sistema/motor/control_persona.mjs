@@ -4,8 +4,8 @@
 // magenta, en cian las 3 filas o columnas de un borde de su cuadro, sin subtitulos) y
 // "esperado" (igual, sin nada de lo que la pagina dibuja despues del primer drawImage
 // de esa persona); se cuentan los pixeles de los dos en el lienzo.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 export const PASO = 0.5;         // segundos entre muestras
 export const TOPE_TAPADA = 0.1;  // fraccion de la persona tapada que ya avisa
@@ -136,10 +136,20 @@ function dibuja(pagina, t, modo) {
   }, t, modo, TOL, COL, FIL);
 }
 
+// S-155: las ventanas [desde_s, hasta_s) de b-roll de paquetes.json. Sin archivo, sin
+// clave o ilegible: ninguna, y el control mide como siempre.
+function ventanasBroll(carpeta) {
+  try {
+    const g = JSON.parse(readFileSync(join(carpeta, "paquetes.json"), "utf8"));
+    return (Array.isArray(g.broll) ? g.broll : []).map((b) => [Number(b.desde_s), Number(b.hasta_s)]);
+  } catch { return []; }
+}
+
 // el control entero: muestrea, escribe el json, imprime y deja el codigo de salida 1
 // si hay alguna tapada o algun corte.
 export async function correControl(pagina, o) {
   await instalaControl(pagina);
+  const ventanas = ventanasBroll(o.carpeta);
   const momentos = [];
   for (let i = 0; i * o.paso < o.dur; i++) momentos.push(i * o.paso);
   const ultimo = o.dur - 1 / o.fps;
@@ -147,13 +157,18 @@ export async function correControl(pagina, o) {
   const cuadros = [], tapadas = [], cortes = [];
   let conPersona = 0;
   for (const t of momentos) {
+    const seg = Number(t.toFixed(3));
+    // S-155: en una ventana de b-roll la pantalla no es la persona: no se mide.
+    if (ventanas.some(([d, h]) => seg >= d && seg < h)) {
+      cuadros.push({ t: seg, broll: true });
+      continue;
+    }
     const m = await dibuja(pagina, t, "marcado");
     const e = await dibuja(pagina, t, "esperado");
     const persona = e.magenta + e.cian;
     const visible = m.magenta + m.cian;
     const enPantalla = persona >= EN_PANTALLA * m.ancho * m.alto;
     const tapada = enPantalla ? Math.max(0, Math.min(1, 1 - visible / persona)) : 0;
-    const seg = Number(t.toFixed(3));
     const caja = enPantalla && e.caja
       ? e.caja.map((v, i) => Number((v / (i % 2 ? e.alto : e.ancho)).toFixed(3)))
       : null;

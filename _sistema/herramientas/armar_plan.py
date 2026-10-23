@@ -188,8 +188,10 @@ def _edit_plan(datos, momentos, cambios, efectos_total):
               "| # | desde-hasta | función | texto hablado | capas | efectos | motivo |",
               "|---|---|---|---|---|---|---|"]
     for m in momentos:
-        capas = "; ".join(f"{c['componente']} {_mmss(c['desde_s'])}-{_mmss(c['hasta_s'])}"
-                          for c in m["_capas"])
+        capas = "; ".join(filter(None, [
+            "; ".join(f"{c['componente']} {_mmss(c['desde_s'])}-{_mmss(c['hasta_s'])}"
+                      for c in m["_capas"]),
+            m.get("_broll", "")]))
         efs = "; ".join(f"{e['tipo']} {_mmss(e['t'])}" for e in m["_efectos"])
         lineas.append(f"| {m['_n']} | {_mmss(m['_desde'])}-{_mmss(m['_hasta'])} | "
                       f"{m.get('funcion', '')} | {m.get('texto_hablado', '')} | {capas} | "
@@ -355,6 +357,30 @@ def armar(datos, cortes, estilo, marca=None):
                                f"{tr['centro_s'] + tr['dur_s'] / 2:g}] se sale "
                                f"de [0, {duracion:g}] s")
 
+    # 3d) S-154: el b-roll de cada momento (A-050). Sin ninguno, el plan no lleva la clave.
+    broll = []
+    for m in momentos:
+        b = m.get("broll")
+        if not b:
+            continue
+        ctx = f"b-roll del momento {m['_n']}"
+        if not isinstance(b, dict):
+            res.errores.append(f"{ctx}: 'broll' no es un objeto")
+            continue
+        desde = res.tiempo(b["desde"], ctx, m["_desde"], "desde") \
+            if b.get("desde") is not None else m["_desde"]
+        hasta = res.tiempo(b["hasta"], ctx, m["_desde"], "hasta") \
+            if b.get("hasta") is not None else m["_hasta"]
+        if hasta <= desde:
+            res.errores.append(f"{ctx}: 'hasta' ({hasta:g}) no es mayor que "
+                               f"'desde' ({desde:g})")
+        if desde < 0 or hasta > duracion:
+            res.errores.append(f"{ctx}: la ventana [{desde:g}, {hasta:g}] se sale "
+                               f"de [0, {duracion:g}] s")
+        broll.append({"src": f"broll/m{m['_n']}.mp4", "desde_s": desde, "hasta_s": hasta})
+        m["_broll"] = (f"b-roll {b.get('tipo', '')} {_mmss(desde)}-{_mmss(hasta)} s: "
+                       f"{b.get('que', '')}")
+
     # 4) validación: todos los errores juntos, y sin escribir nada.
     for i, m in enumerate(momentos[1:], start=1):
         if m["_desde"] < momentos[i - 1]["_hasta"]:
@@ -380,6 +406,8 @@ def armar(datos, cortes, estilo, marca=None):
             # ponytail: el fundido es el cierre del reel (v2 §15); `true` = al final.
             "fundido": {"fin_s": duracion} if datos.get("fundido") else None,
             "entrada_desenfoque": bool(datos.get("entrada_desenfoque", False))}
+    if broll:
+        plan["broll"] = broll
     if solo_persona:
         plan["solo_persona"] = True
     if marca:

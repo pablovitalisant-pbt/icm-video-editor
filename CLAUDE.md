@@ -27,11 +27,11 @@ Vale para cualquier agente. No se usa: borrar (salvo la herramienta de B14), `gi
 - Paradas, las únicas:
   - Inicio: falta la carpeta del material, uno de los dos estilos o qué marca lleva (`CONTEXT.md`, "Inicio"). Al crear o ampliar un estilo de edición: qué referencias llevan música (`CONTEXT.md`, "Música de las referencias").
   - M01, solo si la marca es nueva: `marca.json`.
-  - B05: estructura y script lock. Si en este pedido se creó un estilo (de edición o de gráficos), esta parada lo muestra en "Mirar" y lo nombra en "Decidí yo"; no se pregunta por él.
+  - B05: estructura y script lock (con el b-roll IA que va y su costo estimado: aprobar B05 es el OK de ese gasto, A-050). Si en este pedido se creó un estilo (de edición o de gráficos), esta parada lo muestra en "Mirar" y lo nombra en "Decidí yo"; no se pregunta por él.
   - B11: el candidato.
   - U01 o U02, cuando se actualiza un estilo: el cambio.
   - Fin: B12 entregado; o, si el pedido era solo crear un estilo, el estilo listo (A08 o G02); o, si era limpiar un video entregado, el video limpiado (B14).
-  - Bloqueo: solo cuando no se puede seguir sin Pablo (un archivo o dato que solo él tiene, la referencia sin audio, varias cámaras sin herramienta para sincronizarlas, una descarga que falla siempre, algo que el ICM no sabe hacer). Lo que se puede resolver se resuelve en silencio: reintentar, crear la carpeta, leer el log, otro camino de la misma etapa.
+  - Bloqueo: solo cuando no se puede seguir sin Pablo (un archivo o dato que solo él tiene, la referencia sin audio, la cuenta de kie.ai sin créditos o sin clave, varias cámaras sin herramienta para sincronizarlas, una descarga que falla siempre, algo que el ICM no sabe hacer). Lo que se puede resolver se resuelve en silencio: reintentar, crear la carpeta, leer el log, otro camino de la misma etapa.
 - Crear un estilo no tiene parada (A-027): ni A07 (estilo de edición) ni G02 (look de los gráficos) se detienen a pedir aprobación. El estilo queda listo cuando pasa el chequeo de su etapa, que le pone la fecha en `aprobado`; si Pablo quiere otra cosa, lo cambia después con U01 o U02.
 - Lo que el pedido no dice se decide con la tabla de abajo, sin preguntar. Cada decisión por defecto y cada problema resuelto se anota, con su etapa, en `ejecucion.md` del estilo (`estilos/edicion/<slug>/` o `estilos/graficos/<slug>/`) o del video (`videos/<id>/`); no en el chat. `ejecucion.md` es el registro de lo que pasó, no una fuente: los valores de un estilo se leen siempre del estilo (`estilos/...`), no de lo que anotó una corrida anterior.
 - Mensaje de parada, corto, siempre igual y en español neutro con tú (elige, quieres; nunca vos: elegí, querés):
@@ -50,6 +50,7 @@ Vale para cualquier agente. No se usa: borrar (salvo la herramienta de B14), `gi
 | nombre del estilo de edición nuevo | `<canal de la primera referencia>` (slug: por ejemplo `alex-hormozi`) |
 | qué estilo de gráficos | el 1 de la lista de gráficos de `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\estilos.py --lista` (solo los del motor de A-039, `motor: seek`), solo si Pablo no lo nombra al responder la parada de inicio. Si la lista está vacía: el bloqueo de inicio (`CONTEXT.md`) |
 | marca del video | No se decide por defecto: se pregunta en la parada de inicio (`CONTEXT.md`, "Inicio"). Si la respuesta no nombra una marca: `ninguna` (sin dueño, sin colores ni letras de marca, sin logo). Que otro video haya llevado una marca no dice nada de este (A-044). Los estilos no tienen marca (A-042, A-043) |
+| b-roll | No se decide por defecto: se pregunta en la parada de inicio (`CONTEXT.md`, "Inicio"). Si la respuesta no lo dice: 0 b-roll IA y todo el b-roll propio que traiga el material (A-050). Método del b-roll IA sin decir: imagen a video si hay carpeta de fotos de referencia, si no texto a video (A-051). Nunca más b-roll IA que el número que dio Pablo |
 | si va el logo | No. Solo si se pidió (`video.md` → `logo: si`; A-044) |
 | formato | `reel` |
 | idioma del raw | español (`es`), salvo que el guion o los nombres del material digan otro |

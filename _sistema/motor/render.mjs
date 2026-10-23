@@ -691,7 +691,7 @@ async function correr() {
       }
     }
     if (o.control) return await correControl(pagina, {
-      dur, fps, salida: o.control,
+      dur, fps, salida: o.control, carpeta: o.carpeta,
       paso: numero(o.paso ?? PASO, "--paso", 1e-6),
       topeTapada: numero(o.tope_tapada ?? TOPE_TAPADA, "--tope_tapada", 0),
       topeCorte: numero(o.tope_corte ?? TOPE_CORTE, "--tope_corte", 0),

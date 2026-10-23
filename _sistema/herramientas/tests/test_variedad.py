@@ -257,6 +257,47 @@ class TestVariedad(Base):
         self.assertNotIn("MONOTONO", r.stdout)
         self.assertEqual(d["tipos"]["media-centro"], 8)
 
+    def test_15_ventana_broll(self):
+        # S-155: g01 y g03 son la misma persona y g02 está tapado por b-roll.
+        broll = [{"t": round(t, 3), "broll": True} for t in (2.0, 2.5, 3.0, 3.5)]
+        cuads = cuadros(0, 2, CAJA_A, 10) + broll + cuadros(4, 6, CAJA_A, 10)
+        r, d = correr(self.carpeta, {"paso": PASO, "cuadros": cuads},
+                      paquetes(6.0, [("g01", 0, 2), ("g02", 2, 4), ("g03", 4, 6)]))
+        self.assertEqual(r.returncode, 1, (r.stdout or "") + (r.stderr or ""))
+        self.assertIsNotNone(d, (r.stdout or "") + (r.stderr or ""))
+        self.assertIsNone(self.momento(d, "g01")["repite"])       # el primero no tiene anterior
+        self.assertIsNone(self.momento(d, "g02")["repite"])       # solo b-roll: no se compara
+        self.assertTrue(self.momento(d, "g03")["repite"])         # se compara con g01
+        self.assertEqual(d["repetidos"], 1)
+        self.assertNotIn("REPITE g02", r.stdout)
+
+    def test_16_sin_broll_igual_que_hoy(self):
+        # Sin cuadros broll, el mismo caso que test_1 (S-155 no cambia nada).
+        cuads = (cuadros(0, 2, CAJA_A, 10) + cuadros(2, 4, CAJA_A, 10)
+                 + cuadros(4, 6, CAJA_A, 10))
+        r, d = correr(self.carpeta, {"paso": PASO, "cuadros": cuads},
+                      paquetes(6.0, [("g01", 0, 2), ("g02", 2, 4), ("g03", 4, 6)]))
+        self.assertEqual(r.returncode, 1, (r.stdout or "") + (r.stderr or ""))
+        self.assertEqual(d["repetidos"], 2)
+        self.assertTrue(self.momento(d, "g02")["repite"])
+        self.assertTrue(self.momento(d, "g03")["repite"])
+
+    def test_17_momentos_todo_broll_fuera_de_tipos(self):
+        # S-155: tres momentos enteros de b-roll no cuentan como "sin-persona" ni para
+        # MONOTONO; solo quedan los dos momentos de la persona.
+        broll = []
+        for d in range(2, 8, 2):
+            broll += [{"t": round(t, 3), "broll": True} for t in (d, d + 0.5, d + 1, d + 1.5)]
+        cuads = cuadros(0, 2, CAJA_A, 10) + broll + cuadros(8, 10, CAJA_A, 10)
+        r, d = correr(self.carpeta, {"paso": PASO, "cuadros": cuads},
+                      paquetes(10.0, [("g01", 0, 2), ("g02", 2, 4), ("g03", 4, 6),
+                                      ("g04", 6, 8), ("g05", 8, 10)]))
+        self.assertEqual(r.returncode, 1, (r.stdout or "") + (r.stderr or ""))
+        self.assertIsNotNone(d, (r.stdout or "") + (r.stderr or ""))
+        self.assertEqual(d["tipos"], {"grande-abajo": 2})
+        self.assertNotIn("MONOTONO", r.stdout)
+        self.assertTrue(self.momento(d, "g05")["repite"])         # se compara con g01
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

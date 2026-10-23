@@ -420,6 +420,77 @@ test("la firma resume los colores del cuadro: arriba rojo, abajo azul", () => {
   }
 });
 
+// --- 18 a 20. S-155: las ventanas de b-roll no se miden ---------------------
+
+// la persona a pantalla completa y encima un negro entero: tapada en todos los cuadros
+const TAPA_ENTERA = `
+  g.drawImage(await persona(t), 0, 0, ${ANCHO}, ${ALTO});
+  g.fillStyle = "#000000";
+  g.fillRect(0, 0, ${ANCHO}, ${ALTO});`;
+
+const BROLL_DESDE = 0.5, BROLL_HASTA = 1.5;
+const dentroBroll = (t) => t >= BROLL_DESDE && t < BROLL_HASTA;
+
+// el control de una pagina, con o sin paquetes.json en su carpeta
+function controlPaquetes(textoPagina, nombre, conPaquetes) {
+  const dir = paginaEn(join(raiz, nombre), textoPagina);
+  if (conPaquetes) {
+    writeFileSync(join(dir, "paquetes.json"), JSON.stringify({
+      duracion_s: DUR, graficos: [],
+      broll: [{ momento: 1, desde_s: BROLL_DESDE, hasta_s: BROLL_HASTA, que: "prueba" }],
+    }), "utf8");
+  }
+  const rec = creaRecorte(`rec-${nombre}`);
+  const destino = join(raiz, `control-${n++}.json`);
+  const r = correRender([dir, "--fondo", video, "--recorte", rec, "--control", destino,
+    "--dur", String(DUR), "--fps", String(FPS)]);
+  return { r, texto: salida(r), d: r.status === 0 || r.status === 1 ? json(destino) : null };
+}
+
+test("en una ventana de b-roll no se mide: broll:true, sin caja ni firma, sin TAPADA ni CORTE", () => {
+  const { r, texto, d } = controlPaquetes(paginaPersona(TAPA_ENTERA), "broll-ventana", true);
+  assert.equal(r.status, 1, texto);
+  assert.ok(d, `falta el json del control: ${texto}`);
+  const enVentana = d.cuadros.filter((c) => dentroBroll(c.t));
+  assert.equal(enVentana.length, 2, `los cuadros de la ventana: ${JSON.stringify(d.cuadros)}`);
+  for (const c of enVentana) {
+    assert.equal(c.broll, true, `en ${c.t} tiene que decir broll:true: ${JSON.stringify(c)}`);
+    assert.ok(!("caja" in c), `en ${c.t} no lleva caja: ${JSON.stringify(c)}`);
+    assert.ok(!("firma" in c), `en ${c.t} no lleva firma: ${JSON.stringify(c)}`);
+    assert.ok(!d.tapadas.includes(c.t), `en ${c.t} no puede haber TAPADA`);
+    assert.ok(!d.cortes.includes(c.t), `en ${c.t} no puede haber CORTE`);
+  }
+  const tapadas = [...texto.matchAll(/TAPADA t=([\d.]+)/g)].map((m) => Number(m[1]));
+  assert.ok(tapadas.length > 0, `tiene que haber TAPADA afuera de la ventana: ${texto}`);
+  for (const t of tapadas) assert.ok(!dentroBroll(t), `TAPADA dentro de la ventana: t=${t}`);
+  assert.doesNotMatch(texto, /CORTE t=/, texto);
+  for (const c of d.cuadros.filter((c) => !dentroBroll(c.t))) {
+    assert.notEqual(c.broll, true, `en ${c.t} no es broll`);
+    assert.ok("caja" in c && "firma" in c, `en ${c.t} se sigue midiendo: ${JSON.stringify(c)}`);
+    assert.ok(d.tapadas.includes(c.t), `en ${c.t} la persona esta tapada y tiene que avisar`);
+  }
+});
+
+test("con paquetes.json, dos corridas del control dan el mismo json", () => {
+  const a = controlPaquetes(paginaPersona(TAPA_ENTERA), "broll-ida", true);
+  const b = controlPaquetes(paginaPersona(TAPA_ENTERA), "broll-vuelta", true);
+  assert.ok(a.d && b.d, `falta algun json: ${a.texto}\n${b.texto}`);
+  assert.deepEqual(b.d, a.d);
+});
+
+test("sin paquetes.json el control mide todos los cuadros como hoy", () => {
+  const { r, texto, d } = controlPaquetes(paginaPersona(TAPA_ENTERA), "broll-sin-paquetes", false);
+  assert.equal(r.status, 1, texto);
+  assert.ok(d, `falta el json del control: ${texto}`);
+  assert.equal(d.cuadros.length, 5, `los cuadros de 2 s a 0,5 s: ${JSON.stringify(d.cuadros)}`);
+  for (const c of d.cuadros) {
+    assert.ok(!("broll" in c), `en ${c.t} no lleva broll: ${JSON.stringify(c)}`);
+    assert.ok("caja" in c && "firma" in c, `en ${c.t} se mide como hoy: ${JSON.stringify(c)}`);
+  }
+  assert.equal(d.tapadas.length, d.cuadros.length, JSON.stringify(d.tapadas));
+  assert.equal([...texto.matchAll(/TAPADA t=/g)].length, d.cuadros.length, texto);
+});
+
 test("un subtitulo dibujado no cambia la firma", () => {
   const sinSub = PAGINA_SUBTITULO.replace(/^.*dibujarSubtitulo\(.*$/m, "");
   const corre = (textoPagina, nombre) => {

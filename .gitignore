@@ -65,3 +65,6 @@ _sistema/muestras/recorte/
 # Cuadros sacados por el motor (cache de render.mjs): se rehacen solos
 **/.fondo/
 _sistema/hyperframes/iconos/iconos-*.svg
+# Herramienta de Google Flow (S-158): dependencias y salidas de prueba
+_sistema/flow/node_modules/
+_sistema/flow/out/
