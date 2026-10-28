@@ -1,0 +1,38 @@
+[
+ {
+  "nombre": "pregunta",
+  "funcion": "HOOK",
+  "inicio_s": 0,
+  "fin_s": 3.2
+ },
+ {
+  "nombre": "definicion",
+  "funcion": "CONTEXTO",
+  "inicio_s": 3.2,
+  "fin_s": 7.1
+ },
+ {
+  "nombre": "donde",
+  "funcion": "CONTEXTO",
+  "inicio_s": 7.1,
+  "fin_s": 11.03
+ },
+ {
+  "nombre": "horarios",
+  "funcion": "PUNTO",
+  "inicio_s": 11.03,
+  "fin_s": 15.93
+ },
+ {
+  "nombre": "direccion",
+  "funcion": "PUNTO",
+  "inicio_s": 15.93,
+  "fin_s": 19.07
+ },
+ {
+  "nombre": "invitacion",
+  "funcion": "CTA",
+  "inicio_s": 19.07,
+  "fin_s": 23.05
+ }
+]

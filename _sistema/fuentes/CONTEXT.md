@@ -9,6 +9,11 @@ Las letras que usan los estilos del ICM, de cualquier dueño (A-043). Un estilo 
 | Caveat | `Caveat-wght.ttf` | 400-700 | `OFL-Caveat.txt` |
 | Archivo SemiCondensed | `ArchivoSemiCondensed-wght.ttf` | — | `OFL-Archivo.txt` |
 | Hanken Grotesk | `HankenGrotesk-wght.ttf` | 100-900 | `OFL-HankenGrotesk.txt` |
+| Playfair Display | `PlayfairDisplay-wght.ttf` | 400-900 | `OFL-PlayfairDisplay.txt` |
+| Playfair Display Italic | `PlayfairDisplay-Italic-wght.ttf` | 400-900 | `OFL-PlayfairDisplay.txt` |
+| Great Vibes | `GreatVibes-Regular.ttf` | fija (400) | `OFL-GreatVibes.txt` |
+| Inter | `Inter-wght.ttf` | 100-900 (y opsz 14-32) | `OFL-Inter.txt` |
+| Pinyon Script | `PinyonScript-Regular.ttf` | fija (400); bajada para comparar, no la usa ningun estilo | `OFL-PinyonScript.txt` |
 
 ## Agregar una letra
 
@@ -22,3 +27,4 @@ Solo letras con licencia libre para uso comercial (OFL de Google Fonts).
 
 - En la página del motor: `@font-face{font-family:'<Familia>';src:url('../../../_sistema/fuentes/<archivo>');font-weight:<pesos>;font-display:block}`.
 - En `Montaje` (Remotion): B10 copia esta carpeta a `render/publico/fuentes/`; `style-system.json` → `tipografias.*.archivo` = `fuentes/<archivo>`.
+

@@ -20,6 +20,16 @@ Desde la raíz del ICM, en PowerShell.
 6. Solo con material apaisado, el encuadre vertical de cada toma (A-037; 1 a 2 min por minuto de tramo): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\encuadres.py "<raw>" videos\<id>\transcripcion\unidades-tramo.json videos\<id>\analisis\encuadres.json --eventos videos\<id>\analisis\eventos\eventos.json --hoja videos\<id>\analisis\encuadres.png`. Una toma es una oración partida en los cortes de plano; la herramienta propone su `modo`: `una` (una persona), `habla` (de dos o tres, la que mueve la boca en dos tercios del tiempo), `apilado` (dos o tres, sin saber quién habla: una arriba de la otra) o `completo` (nadie en cuadro: el cuadro entero sobre un fondo desenfocado). Mirar la hoja: cada toma con su ventana dibujada y su motivo. Si una propuesta está mal (encuadra a quien escucha, deja a alguien afuera, una toma sin persona que sí la tiene), se cambian `modo` y `persona` (`p1`, `p2`, `p3`, de izquierda a derecha) de esa toma en `encuadres.json` y se rehace la hoja sin medir: el mismo comando con `--solo-hoja`. Cada cambio, con su motivo, en `ejecucion.md`. Las tomas en rojo en la hoja son las que dejan a la persona fuera de una ventana quieta: se anotan.
 7. Anotar en `video.md` ("Visual (B03)"): dónde están los ojos a pantalla completa (con material apaisado: los `ojos_lienzo` de `encuadres.json`, en el lienzo vertical) contra lo que pide el perfil y cuánto hay que mover o escalar; cuánto se mueve la persona (si la escala de un jump cut tiene que seguirla); luz y fondo; gestos útiles para cortes; material de apoyo que corresponde al tramo y para qué función serviría.
 
+### Sin voz (A-052)
+
+Con `narracion: texto` no hay tramo ni oraciones: se mira cada clip de `clips` en `video.md` (el material es vertical: B01). Por cada clip `<n>`:
+
+1. Planos y momentos: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\eventos.py "<clip>" videos\<id>\analisis\eventos-<n>` (cortes, movimiento, tramos quietos y hojas antes/después).
+2. Hoja del clip entero para mirarla: la del paso 2 de arriba con `-ss 0` y sin `-to`, y el intervalo que haga entrar el clip en 16 cuadros (duración / 16). Si un tramo promete, otra hoja de ese tramo con 1 cuadro por segundo para ubicar el inicio y el fin exactos.
+3. Cara de la persona, si se ve: el paso 1 de arriba sobre el clip (`rostro-<n>.json`), sin `--desde`/`--hasta`.
+
+No se corren los pasos 5 y 6. En `video.md` ("Visual (B03)"), por clip: qué se ve y en qué segundos (cada acción o ejercicio con su inicio y fin, de las hojas), los mejores momentos para abrir (el más llamativo) y para cerrar, dónde queda la persona en el cuadro y qué zona queda libre para el texto.
+
 ## Salidas
 
 - `videos/<id>/analisis/rostro.json`, `videos/<id>/transcripcion/unidades-tramo.json` y, con material apaisado, `videos/<id>/analisis/encuadres.json`; hojas para mirar (`encuadres.png`, `hoja-tramo.png`, `laminas-hoja.png`; no van a git).

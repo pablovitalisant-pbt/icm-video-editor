@@ -1,0 +1,257 @@
+{
+ "referencia": "hacer-cuerpo-DXHlGrICgFc",
+ "fecha": "2026-10-28",
+ "formato_origen": "reel 9:16, 720x1280, 30 fps, 23.05 s, sin voz (texto en pantalla + musica)",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": [
+   "eventos/hojas/eventos_01.png"
+  ],
+  "secuencias": [
+   "secuencias/s1_titulo_guion_se_escribe.png",
+   "secuencias/s2_recortes_aparecen.png",
+   "secuencias/s3_frase_serif_y_guion_entra.png",
+   "secuencias/s4_horas_neon_entran.png",
+   "secuencias/s5_maquina_escribir.png"
+  ]
+ },
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 7,
+   "cortes": 7,
+   "animaciones": 0,
+   "por_minuto": 18.2,
+   "mediana_entre_eventos_s": 2.82
+  },
+  "gancho": "reel corto: el titulo de portada esta en pantalla desde el cuadro 0 y el primer cambio cae antes de 1-3 s; ritmo parejo de ~3 s por plano todo el video",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": "ver suaves",
+  "sincronia_palabra": {
+   "aplica": false,
+   "motivo": "no hay voz; la letra de la cancion no marca los cortes (delta_palabra_ms sin sentido)"
+  }
+ },
+ "estados": {
+  "ALUMNA_BARRA": "alumna (top celeste, falda negra, calcetines) en la barra",
+  "AMALIA_BARRA": "Amalia (vestido negro, cintillo) en la barra, camara fija de pie, plano entero",
+  "ESTUDIO": "paneo lento del estudio (repisas rosadas, espejo)"
+ },
+ "camara": {
+  "tipo": "celular fijo en tripode, plano entero, angulo levemente picado; sin movimientos salvo paneos lentos del estudio",
+  "jump_cuts": "casi no; se cambia de toma o de persona",
+  "zoom_enfasis": "no hay zoom sobre la persona"
+ },
+ "elementos": {
+  "titulo_guion": {
+   "donde": "tercio superior, desplazado a la derecha",
+   "forma": "caligrafica rosa palido (#F8C8E0) con resplandor suave, grande; casi siempre acompana a una palabra serif blanca (\"¿Que es?\" + \"Barre\", \"Si estas en\" + \"Arica\")",
+   "entrada": "se escribe de izquierda a derecha en ~0,8 s (como trazo de pluma)",
+   "salida": "fundido"
+  },
+  "frase_serif": {
+   "donde": "arriba al centro o arriba",
+   "forma": "serif de alto contraste (tipo didona), blanca o negra, fina; minusculas o versalitas espaciadas (\"LUNES a JUEVES\", \"ARICA\")",
+   "entrada": "fundido ~0,3-0,5 s; a veces letra por letra o maquina de escribir con cursor",
+   "salida": "fundido"
+  },
+  "recortes": {
+   "donde": "centro o abajo al centro",
+   "forma": "letras de diario recortadas (negras sobre papel blanco con bordes de cuaderno), palabras apiladas",
+   "entrada": "de golpe",
+   "vida": "las letras cambian de recorte cada ~0,25 s (stop motion)"
+  },
+  "neon": {
+   "forma": "numeros y horas en rosa neon (#F870C0) con resplandor, serif",
+   "entrada": "fundido escalonado de arriba abajo en ~0,4 s"
+  },
+  "rotulo_caja": {
+   "forma": "sans negrita en MAYUSCULAS, negro sobre caja blanca; una palabra clave en rosa",
+   "entrada": "de izquierda a derecha, renglon por renglon"
+  },
+  "cita_caja": {
+   "forma": "sans negrita chica, negra sobre cajas blancas por renglon, con un icono de comillas rosado arriba",
+   "entrada": "renglon a renglon con la frase"
+  },
+  "lista_rosa": {
+   "forma": "sans negrita grande rosa palido, alineada a la izquierda (dias, horas)",
+   "entrada": "item por item de arriba abajo"
+  },
+  "ventana_y2k": {
+   "forma": "ventana rosada estilo Y2K (barra de titulo con botones, borde doble, estrellas, corazones) con texto sans rosa oscuro",
+   "entrada": "pop con estrellas que brillan"
+  },
+  "notas": {
+   "forma": "ventana de Notas del iPhone en rosa con linea magenta vertical y estrellas",
+   "entrada": "el texto se escribe solo (maquina de escribir)"
+  },
+  "texto_curvo": {
+   "forma": "frase en guion o serif sobre una curva circular alrededor de la persona",
+   "entrada": "se escribe a lo largo de la curva"
+  },
+  "titulo_barre": {
+   "forma": "\"Barre\" sans redondeada negrita magenta (#C83070) sobre etiquetas de papel con estrellas rosadas alrededor",
+   "entrada": "sello rapido ~0,2 s"
+  },
+  "mano_cursor": {
+   "forma": "mano de dibujo (contorno negro) que toca la pantalla, con destello",
+   "donde": "sobre grabaciones de pantalla"
+  },
+  "marca_agua": {
+   "forma": "logo de CapCut abajo a la derecha (DXHlGrICgFc): editado en CapCut"
+  }
+ },
+ "animaciones": {
+  "entrada_texto": "fundido corto (0,3-0,5 s) o escritura (guion que se traza, maquina de escribir con cursor, letra por letra)",
+  "portada": "rosa liso con el titulo, que se abre con mancha liquida o papel rasgado en ~1 s",
+  "escalonado": "listas item por item de arriba abajo",
+  "stop_motion": "letras recortadas que cambian de recorte cada ~0,25 s",
+  "entre_planos": "corte seco casi siempre; zoom de paso solo para entrar a la pantalla del celular"
+ },
+ "colores_observados": {
+  "nota": "medidos en cuadros de 720 px agrupados de a 8: aproximados",
+  "fondo_portada": "#F8C8E8 / #F8C0D8 rosa bebe",
+  "acento_principal": "#C83070 magenta (titulo Barre)",
+  "neon": "#F870C0 rosa neon con resplandor",
+  "guion": "#F8C8E0 rosa palido",
+  "y2k": "#F888C0 rosa medio",
+  "texto": "blanco (serif sobre la pared blanca del estudio) y negro (citas y recortes)"
+ },
+ "composicion_9_16": {
+  "persona": "centrada, plano entero, ocupa la mitad inferior",
+  "texto": "tercio superior (titulos, citas) o bajo la persona (recortes, ventanas); nunca tapa a la bailarina"
+ },
+ "no_observado": [
+  "voz en off",
+  "subtitulos continuos",
+  "zoom o reencuadre sobre la persona",
+  "emojis",
+  "camara en mano",
+  "B-roll de stock"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 3.2,
+   "de": "AMALIA_BARRA",
+   "a": "ALUMNA_BARRA",
+   "que": "cambia de toma; la frase guion \"¿Que es? Barre\" sale y entra la frase serif chica \"Es un metodo de entrenamiento inspirado en el:\" con fundido",
+   "transicion": "CORTE_SECO",
+   "pico": 10.388,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 2,
+   "t": 3.93,
+   "de": "ALUMNA_BARRA",
+   "a": "ALUMNA_BARRA",
+   "que": "entra el bloque de recortes \"Ballet / Pilates / Yoga\" (letras de diario recortadas) de golpe abajo al centro",
+   "transicion": "",
+   "pico": 4.707,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 3,
+   "t": 4.6,
+   "de": "ALUMNA_BARRA",
+   "a": "ALUMNA_BARRA",
+   "que": "otra toma de la misma alumna (corte entre tomas, no jump cut de la misma)",
+   "transicion": "CORTE_SECO",
+   "pico": 5.246,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 4,
+   "t": 7.1,
+   "de": "ALUMNA_BARRA",
+   "a": "AMALIA_BARRA",
+   "que": "sale todo el texto; entra \"Si estas en\" serif blanca + \"Arica\" guion rosa que se escribe",
+   "transicion": "CORTE_SECO",
+   "pico": 16.477,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 5,
+   "t": 11.03,
+   "de": "AMALIA_BARRA",
+   "a": "ALUMNA_BARRA",
+   "que": "entra \"LUNES a JUEVES\" serif blanca con fundido; 1 s despues las horas en rosa neon",
+   "transicion": "CORTE_SECO",
+   "pico": 9.961,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 6,
+   "t": 15.93,
+   "de": "ALUMNA_BARRA",
+   "a": "ESTUDIO",
+   "que": "paneo del estudio con la direccion en serif blanca chica",
+   "transicion": "CORTE_SECO",
+   "pico": 14.102,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 7,
+   "t": 19.07,
+   "de": "ESTUDIO",
+   "a": "ALUMNA_BARRA",
+   "que": "\"Te invito a\" en serif cursiva blanca a maquina de escribir; despues \"Disfruta de tu cuerpo en movimiento\" en guion rosa",
+   "transicion": "CORTE_SECO",
+   "pico": 11.942,
+   "clase_medida": "corte"
+  }
+ ],
+ "suaves": [
+  {
+   "n": 1,
+   "t": 5.17,
+   "tipo": "pico",
+   "clase": "RECORTES_TIEMBLAN",
+   "que": "las letras recortadas cambian de recorte cada ~0,25 s (stop motion)"
+  },
+  {
+   "n": 2,
+   "t": 5.43,
+   "tipo": "pico",
+   "clase": "RECORTES_TIEMBLAN",
+   "que": ""
+  },
+  {
+   "n": 3,
+   "t": 5.67,
+   "tipo": "pico",
+   "clase": "RECORTES_TIEMBLAN",
+   "que": ""
+  },
+  {
+   "n": 4,
+   "t": 5.93,
+   "tipo": "pico",
+   "clase": "RECORTES_TIEMBLAN",
+   "que": ""
+  },
+  {
+   "n": 5,
+   "t": 6.17,
+   "tipo": "pico",
+   "clase": "RECORTES_TIEMBLAN",
+   "que": ""
+  },
+  {
+   "n": 6,
+   "t": 6.43,
+   "tipo": "pico",
+   "clase": "RECORTES_TIEMBLAN",
+   "que": ""
+  },
+  {
+   "n": 7,
+   "t": 8.8,
+   "tipo": "pico",
+   "clase": "SIN_EDICION",
+   "que": "movimiento de Amalia"
+  }
+ ]
+}

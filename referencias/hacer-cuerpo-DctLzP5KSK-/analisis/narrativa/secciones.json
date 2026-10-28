@@ -1,0 +1,38 @@
+[
+ {
+  "nombre": "portada",
+  "funcion": "HOOK",
+  "inicio_s": 0,
+  "fin_s": 6.77
+ },
+ {
+  "nombre": "donde",
+  "funcion": "CONTEXTO",
+  "inicio_s": 6.77,
+  "fin_s": 10.5
+ },
+ {
+  "nombre": "horarios",
+  "funcion": "PUNTO",
+  "inicio_s": 10.5,
+  "fin_s": 16.03
+ },
+ {
+  "nombre": "precios",
+  "funcion": "PUNTO",
+  "inicio_s": 16.03,
+  "fin_s": 20.47
+ },
+ {
+  "nombre": "app",
+  "funcion": "DEMOSTRACION",
+  "inicio_s": 20.47,
+  "fin_s": 29.5
+ },
+ {
+  "nombre": "invitacion",
+  "funcion": "CTA",
+  "inicio_s": 29.5,
+  "fin_s": 34.55
+ }
+]

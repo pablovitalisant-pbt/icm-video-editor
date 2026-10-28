@@ -17,7 +17,12 @@ hacia su golpe: un riser) se coloca para que su punto más fuerte caiga en `t`
 lo que falte. Los demás empiezan en `t`, como siempre. Si más de dos efectos caen dentro de
 0,05 s, se mezcla igual pero se avisa (`apilados` en la salida).
 
-Uso: python mezclar.py <voz (mp4 o wav)> <efectos.json> <kit_carpeta> <style-system.json> <salida.wav> [--musica <pista>]
+S-163: en un video sin voz (A-052) la música es la base: `--sin-voz` usa del primer argumento
+solo su duración (puede no tener audio), exige `--musica`, ignora `nivel_db` y `ducking_db` y
+deja la mezcla en `audio.voz.lufs` (la sonoridad final); los efectos se refieren a la música ya
+ajustada. `--musica-desde S` elige desde qué segundo de la pista se empieza, con voz o sin ella.
+
+Uso: python mezclar.py <voz (mp4 o wav)> <efectos.json> <kit_carpeta> <style-system.json> <salida.wav> [--musica <pista>] [--musica-desde S] [--sin-voz]
      efectos.json: {"efectos": [{"tipo": "ping", "t": 2.0, "nivel_db": -14}]}  (nivel_db opcional)
 
 Escribe <salida>.json con lo medido (y de dónde salió cada nivel, `nivel_de`; y dónde quedó
@@ -249,25 +254,53 @@ def _decodificar(ruta, destino, canales, nombre):
     return x
 
 
-def _preparar_musica(voz_ruta, ruta, cfg, voz_dur, voz_lufs, tmp):
+def _duracion_contenedor(ruta):
+    """La duración del contenedor: el corte de un video sin voz puede no tener audio."""
+    proceso = mv._correr(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "default=nw=1:nk=1", str(ruta)])
+    try:
+        return float(mv._texto(proceso.stdout).strip())
+    except ValueError:
+        raise ErrorMezcla(f"no se pudo medir la duración del corte: {ruta}")
+
+
+def _preparar_musica(voz_ruta, ruta, cfg, voz_dur, ref_lufs, tmp, sin_voz=False,
+                     desde_s=0.0, marcar_desde=False):
     """La cama de música en un WAV y lo que el `.json` cuenta de ella: la pista decodificada a
-    estéreo 48 kHz, repetida con cruce hasta cubrir la voz (o cortada), con la ganancia del
-    estilo (ducking en las pausas) y los fundidos."""
-    if cfg.get("nivel_db") is None:
+    estéreo 48 kHz desde `desde_s`, repetida con cruce hasta cubrir la voz (o cortada), con la
+    ganancia del estilo (ducking en las pausas) y los fundidos. Sin voz, la música es la base:
+    queda en `ref_lufs` (la sonoridad final del estilo) y no hay ducking."""
+    cfg = cfg or {}
+    if not sin_voz and cfg.get("nivel_db") is None:
         raise ErrorMezcla(f"la música del estilo no tiene nivel_db: {ruta}")
-    nivel_db = float(cfg["nivel_db"])
+    nivel_db = float(cfg.get("nivel_db") or 0.0)
     ducking_db = float(cfg.get("ducking_db", 0.0) or 0.0)
     entra_s = float(cfg.get("entra_s", 0.0) or 0.0)
-    entrada_s = float(cfg.get("fundido_entrada_s", 0.5) or 0.0)
-    salida_s = float(cfg.get("fundido_salida_s", 1.5) or 0.0)
+    entrada_s = float(cfg.get("fundido_entrada_s", 0.5 if cfg else 0.0) or 0.0)
+    salida_s = float(cfg.get("fundido_salida_s", 1.5 if cfg else 0.0) or 0.0)
+    aviso = None if cfg else "el estilo no dice fundidos de musica: sin fundidos"
     tmp = Path(tmp)
     pista = _decodificar(ruta, tmp / "musica 48k.wav", 2, "la pista de música")
-    musica_lufs = mv._medir(tmp / "musica 48k.wav")["integrado_lufs"]
-    base_db, en_pausas_db = nivel_musica(voz_lufs, musica_lufs, nivel_db, ducking_db)
+    dur_pista = pista.shape[0] / SR
+    n_desde = int(round(float(desde_s) * SR))
+    if n_desde >= pista.shape[0]:
+        raise ErrorMezcla(f"--musica-desde {desde_s:g} pasa el largo de la pista "
+                          f"({dur_pista:.3f} s)")
+    if n_desde:
+        pista = pista[n_desde:]
+        sf.write(str(tmp / "musica desde.wav"), pista, SR, subtype="FLOAT")
+        musica_lufs = mv._medir(tmp / "musica desde.wav")["integrado_lufs"]
+    else:
+        musica_lufs = mv._medir(tmp / "musica 48k.wav")["integrado_lufs"]
+    if sin_voz:
+        base_db = en_pausas_db = ref_lufs - musica_lufs
+        pausas = []
+    else:
+        base_db, en_pausas_db = nivel_musica(ref_lufs, musica_lufs, nivel_db, ducking_db)
+        # ponytail: la voz se decodifica a mono solo para ubicar las pausas (la energía no
+        # necesita el estéreo); una voz de 10 min son ~115 MB en float32.
+        _, pausas = tramos_voz(_decodificar(voz_ruta, tmp / "voz 48k.wav", 1, "la voz"))
     n_voz = int(voz_dur * SR)
-    # ponytail: la voz se decodifica a mono solo para ubicar las pausas (la energía no necesita
-    # el estéreo); una voz de 10 min son ~115 MB en float32, que junto a la cama entra en RAM.
-    _, pausas = tramos_voz(_decodificar(voz_ruta, tmp / "voz 48k.wav", 1, "la voz"))
     cruce_n = int(MUSICA_CRUCE_S * SR)
     vueltas = _vueltas(pista.shape[0], n_voz, cruce_n)
     cama = _cama_pista(pista, vueltas, cruce_n, n_voz)
@@ -276,13 +309,16 @@ def _preparar_musica(voz_ruta, ruta, cfg, voz_dur, voz_lufs, tmp):
     cama *= (env * gramo)[:, None]
     ruta_cama = tmp / "cama.wav"
     sf.write(str(ruta_cama), cama, SR, subtype="FLOAT")
-    return ruta_cama, {"archivo": str(ruta), "duracion_pista_s": round(pista.shape[0] / SR, 6),
-                       "vueltas": vueltas,
-                       "ganancia_db": round(base_db, 2),
-                       "con_voz_lufs": round(voz_lufs + nivel_db, 2),
-                       "en_pausas_lufs": (round(voz_lufs + nivel_db + ducking_db, 2)
-                                          if pausas else None),
-                       "entra_s": entra_s, "fundidos_s": [entrada_s, salida_s]}
+    info = {"archivo": str(ruta), "duracion_pista_s": round(dur_pista, 6),
+            "vueltas": vueltas,
+            "ganancia_db": round(base_db, 2),
+            "con_voz_lufs": round(ref_lufs + nivel_db, 2),
+            "en_pausas_lufs": (round(ref_lufs + nivel_db + ducking_db, 2)
+                               if pausas else None),
+            "entra_s": entra_s, "fundidos_s": [entrada_s, salida_s]}
+    if marcar_desde:
+        info["desde_s"] = desde_s
+    return ruta_cama, info, aviso
 
 
 def _filtro(voz_dur, efectos, limiter_db, musica_idx=None):
@@ -347,9 +383,13 @@ def main(argv=None):
     p.add_argument("estilo")
     p.add_argument("salida")
     p.add_argument("--musica", help="la pista de música del estilo, si el estilo la lleva")
+    p.add_argument("--musica-desde", type=float,
+                   help="segundo de la pista donde empieza (0 por defecto)")
+    p.add_argument("--sin-voz", action="store_true",
+                   help="el corte no trae la voz: la música es la base del audio")
     args = p.parse_args(argv)
     salida = Path(args.salida)
-    tmp, cama, info_musica = None, None, None
+    tmp, cama, info_musica, aviso = None, None, None, None
     try:
         for nombre, ruta in (("voz", args.voz), ("efectos.json", args.efectos),
                              ("estilo", args.estilo)):
@@ -357,28 +397,43 @@ def main(argv=None):
                 raise ErrorMezcla(f"no existe el archivo de {nombre}: {ruta}")
         if not Path(args.kit).is_dir():
             raise ErrorMezcla(f"no existe la carpeta del kit: {args.kit}")
-        _, tiene_audio, voz_dur = mv._pistas(args.voz)
-        if not tiene_audio:
-            raise ErrorMezcla(f"la voz no tiene audio: {args.voz}")
-        if voz_dur is None:
-            raise ErrorMezcla(f"no se pudo medir la duración de la voz: {args.voz}")
-        voz_medida = mv._medir(args.voz)
+        # S-163: sin voz solo se usa la duración del corte; el audio no entra.
+        if args.sin_voz and args.musica is None:
+            raise ErrorMezcla("un video sin voz necesita la pista de música")
+        if args.musica_desde is not None and args.musica is None:
+            raise ErrorMezcla("--musica-desde necesita --musica: no hay pista que empezar")
+        voz_medida = None
+        if args.sin_voz:
+            voz_dur = _duracion_contenedor(args.voz)
+        else:
+            _, tiene_audio, voz_dur = mv._pistas(args.voz)
+            if not tiene_audio:
+                raise ErrorMezcla(f"la voz no tiene audio: {args.voz}")
+            if voz_dur is None:
+                raise ErrorMezcla(f"no se pudo medir la duración de la voz: {args.voz}")
+            voz_medida = mv._medir(args.voz)
         estilo = json.loads(Path(args.estilo).read_text(encoding="utf-8"))["audio"]
         niveles = estilo["sfx"]["niveles_db"]
         tp_max = float(estilo["voz"]["tp_max"])
+        # En sin voz la música se ajusta a la sonoridad final del estilo y los efectos se
+        # refieren a ella; con voz, a la voz masterizada.
+        ref_lufs = (float(estilo["voz"]["lufs"]) if args.sin_voz
+                    else voz_medida["integrado_lufs"])
         # S-071: la cama de música, solo si el estilo la lleva y se le dio pista.
         musica_cfg = estilo.get("musica")
         if args.musica is None:
             if musica_cfg is not None:
                 print("AVISO: el estilo lleva música y no se dio pista", file=sys.stderr)
         else:
-            if musica_cfg is None:
+            if musica_cfg is None and not args.sin_voz:
                 raise ErrorMezcla("el estilo no lleva música")
             if not Path(args.musica).is_file():
                 raise ErrorMezcla(f"no existe la pista de música: {args.musica}")
             tmp = tempfile.TemporaryDirectory(prefix="mezcla musica ")
-            cama, info_musica = _preparar_musica(args.voz, args.musica, musica_cfg, voz_dur,
-                                                 voz_medida["integrado_lufs"], tmp.name)
+            cama, info_musica, aviso = _preparar_musica(
+                args.voz, args.musica, musica_cfg, voz_dur, ref_lufs, tmp.name,
+                sin_voz=args.sin_voz, desde_s=args.musica_desde or 0.0,
+                marcar_desde=args.musica_desde is not None)
         # S-069: el catálogo del kit da el nivel de los sonidos que el estilo no nombró.
         catalogo = {}
         ruta_kit = Path(args.kit) / "kit.json"
@@ -395,7 +450,7 @@ def main(argv=None):
                 raise ErrorMezcla(f"t fuera de la voz: {ef.get('t')} (la voz dura "
                                   f"{voz_dur:.3f} s)")
             ruta, t, medido, ganancia, origen, inicio, recorte = _ganancia(
-                ef, niveles, catalogo, voz_medida["integrado_lufs"], args.kit)
+                ef, niveles, catalogo, ref_lufs, args.kit)
             efectos.append({"tipo": ef["tipo"], "t": t, "ruta": ruta, "dur":
                             sf.info(str(ruta)).duration, "ganancia_db": ganancia,
                             "sonoridad_lufs": medido, "nivel_de": origen,
@@ -410,23 +465,37 @@ def main(argv=None):
         print(f"AVISO: {len(grupo['tipos'])} efectos en el mismo instante "
               f"(t = {grupo['t']:.2f} s): {', '.join(grupo['tipos'])}")
 
+    if aviso:
+        print("AVISO: " + aviso, file=sys.stderr)
+
     salida.parent.mkdir(parents=True, exist_ok=True)
+    # S-163: sin voz, el primer argumento no aporta audio: la mezcla lleva un silencio del
+    # largo del corte y la música es la base.
+    voz_render = args.voz
+    if args.sin_voz:
+        voz_render = Path(tmp.name) / "silencio.wav"
+        sf.write(str(voz_render),
+                 np.zeros((int(round(voz_dur * SR)), 2), dtype=np.float32), SR,
+                 subtype="FLOAT")
     indice = 1 + len(efectos) if cama is not None else None
     try:
         limiter_db = None
-        _render(args.voz, efectos, _filtro(voz_dur, efectos, None, indice), salida, voz_dur, cama)
+        _render(voz_render, efectos, _filtro(voz_dur, efectos, None, indice), salida, voz_dur,
+                cama)
         mezcla = mv._medir(salida)
         if mezcla["pico_verdadero_dbtp"] > tp_max:
             limiter_db = max(LIM_MIN, min(LIM_MAX, 10.0 ** ((tp_max - MARGEN_PICO_DB) / 20.0)))
-            _render(args.voz, efectos, _filtro(voz_dur, efectos, limiter_db, indice), salida,
+            _render(voz_render, efectos, _filtro(voz_dur, efectos, limiter_db, indice), salida,
                     voz_dur, cama)
             mezcla = mv._medir(salida)
     except (ErrorMezcla, mv.ErrorMaster) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
-    datos = {"voz": {"archivo": str(args.voz), "duracion_s": round(voz_dur, 6),
-                     **voz_medida},
+    voz_json = {"archivo": str(args.voz), "duracion_s": round(voz_dur, 6)}
+    if voz_medida is not None:
+        voz_json.update(voz_medida)
+    datos = {"voz": voz_json,
              "efectos": [{"tipo": e["tipo"], "t": e["t"],
                           "ganancia_db": round(e["ganancia_db"], 2),
                           "sonoridad_lufs": round(e["sonoridad_lufs"], 2),
@@ -434,6 +503,12 @@ def main(argv=None):
                           "inicio_s": round(e["inicio_s"], 6)} for e in efectos],
              "mezcla": mezcla, "limitador": limiter_db is not None, "objetivo": {"tp_max": tp_max},
              "musica": info_musica, "apilados": apilados}
+    # S-163: las claves nuevas solo cuando se usan las opciones nuevas (sin ellas, el `.json`
+    # de hoy queda igual, byte a byte).
+    if args.sin_voz or args.musica_desde is not None:
+        datos["modo"] = "sin_voz" if args.sin_voz else "voz"
+    if aviso:
+        datos["aviso"] = aviso
     Path(str(salida) + ".json").write_text(
         json.dumps(datos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"OK {args.salida}")

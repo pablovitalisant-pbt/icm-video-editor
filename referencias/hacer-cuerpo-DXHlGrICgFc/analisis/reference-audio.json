@@ -1,0 +1,46 @@
+{
+ "referencia": "hacer-cuerpo-DXHlGrICgFc",
+ "fecha": "2026-10-28",
+ "voz": {
+  "hay_narracion": false,
+  "medida": {
+   "integrado_lufs": -19.4,
+   "rango_lra": 15.3
+  },
+  "lectura": "no hay voz en off ni persona hablando: lo que Demucs separa como voz es la voz cantada de la cancion. El reel se cuenta solo con texto en pantalla."
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "genero": "pop latino (segun Pablo: parecido a \"la guitarra de Lolo\"); letra en espanol",
+  "tramos": [
+   {
+    "desde_s": 3.5,
+    "hasta_s": 9.5,
+    "nivel_dbfs": -19.0
+   }
+  ],
+  "cobertura_medida": 0.26,
+  "bajo_la_voz_db": null,
+  "ducking_db": null,
+  "tempo_bpm": 117.6,
+  "medida": "musica.py",
+  "lectura": "la cancion suena de principio a fin a volumen pleno (resto ~-15.6 LUFS integrado, rango < 2 LU): es la protagonista del audio. La cobertura baja que da musica.py sale de que la voz cantada queda en vocals.wav; con musica_declarada si, vale la musica todo el video. Sin voz no hay ducking."
+ },
+ "efectos": {
+  "candidatos": 0,
+  "clasificados": 0,
+  "disenados": 0,
+  "tipos": {},
+  "lectura": "no hay efectos de sonido: ni whoosh, ni golpes, ni pings. Los candidatos de sfx.py (solo en DYAKZiJKoP2) son el golpe de caja de la cancion cada ~1,05 s."
+ },
+ "reglas_sincronia": {
+  "cortes_y_musica": "los cortes no caen sobre el golpe de la cancion (DYAKZiJKoP2: deltas de -767 a +833 ms entre corte y golpe); el ritmo de cortes es parejo (~3-4 s por plano) y sigue al texto, no al pulso",
+  "texto_y_musica": "el texto entra cuando cambia la idea, no con la musica"
+ },
+ "mezcla": {
+  "musica": "cancion comercial conocida, al frente, sin cama ni efectos",
+  "voz": "no hay",
+  "sonoridad_total_lufs_aprox": -15.6
+ }
+}

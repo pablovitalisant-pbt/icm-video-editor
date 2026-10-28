@@ -32,6 +32,15 @@ Sale `videos/<id>/visual-moments.json`.
 6. La cara no se tapa nunca (Pablo, 2026-10-01): lo cumple B10b y lo controla la autoevaluación de B10c.
 7. Revisar el plan de gráficos antes de seguir (sin render): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\momentos_graficos.py --revisar videos\<id>\visual-moments.json videos\<id>\montaje\cortes.json`. Imprime cada gráfico con su ventana, su función y sus golpes, y los errores (un ancla que no se encuentra, un golpe fuera de su momento, dos gráficos que se pisan o a menos de 0,3 s, un gráfico sin idea, función o golpes): se corrigen y se repite hasta `OK`. Con b-roll, además: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\broll.py --revisar videos\<id>\visual-moments.json videos\<id>\montaje\cortes.json --formato <formato> --max-ia <broll_ia> --max-propio <broll_propio>`, hasta `OK`.
 
+### Sin voz (A-052)
+
+Con `narracion: texto`, el paso 1 es otro comando: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\cortes_texto.py videos\<id>\script-lock.json videos\<id>\montaje\cortes.json` (con `--cps <cps_max>` si el estilo lo trae). Sale `cortes.json` con la misma forma que con voz: cada palabra del texto aparece cuando entra su golpe y queda hasta que sale. El resto de la etapa no cambia, con estas lecturas:
+
+- Las anclas son palabras del texto en pantalla (`{"palabra": ...}` busca en `cortes.json` igual que con voz). `texto_hablado` de cada momento es el texto de sus golpes.
+- Cada bloque es un momento y lleva gráfico: el gráfico de un bloque es su texto en pantalla, golpe por golpe (lo que dice `cortes.json` en `golpes`), con las voces tipográficas del estilo (§6). Ningún golpe se queda sin gráfico: si no, ese texto no se ve.
+- `video_archivo` sigue siendo `corte-voz.mp4` (B09 lo deja, aunque no haya voz).
+- Cortes, zoom, transiciones y efectos: los del estilo, en los bordes de los bloques; el corte sigue al texto salvo que el estilo diga otra cosa (cortar en el golpe de la música: no cubierto, A-052).
+
 ## Salidas
 
 - `videos/<id>/montaje/cortes.json`, `videos/<id>/visual-moments.json`.

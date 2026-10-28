@@ -40,6 +40,10 @@
   },
   "formatos": {
    "reel": {
+    "subtitulos": {
+     "activo": false,
+     "nota": "EDITING_STYLE: no son subtitulos continuos (A-041)."
+    },
     "ancho": 1080,
     "alto": 1920,
     "fps": 30,
@@ -236,6 +240,24 @@
     "nota": "dB respecto de la sonoridad de la voz (EDITING_STYLE §9: por debajo de la voz, salvo el drop del gancho). Valores iniciales: ajustar al oir el primer render.",
     "sincronia_s": 0.0
    }
+  },
+  "montaje": {
+   "pausa_max_s": 0.2,
+   "pausa_deja_s": 0.15,
+   "pps_objetivo": 3.8,
+   "velocidad_max": 1.15,
+   "nota": "A-041: de medidas.json (mediana de habla.pausa_p90_s y habla.palabras_por_s)"
+  },
+  "color": {
+   "objetivo": {
+    "luma_media": 0.293,
+    "contraste": 0.677,
+    "saturacion": 0.354,
+    "temperatura": -0.039,
+    "tinte": -0.03
+   },
+   "fuerza": 0.8,
+   "nota": "A-041: mediana de color.* de medidas.json"
   }
  },
  "fuente": "Demo de la Marca en tarjetas (S-043): la X de DemoFuncionales con el contorno oscuro. La clave estilo la reescribe props/sincronizar.py.",

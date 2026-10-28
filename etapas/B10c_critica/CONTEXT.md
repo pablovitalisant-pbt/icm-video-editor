@@ -32,6 +32,8 @@ La primera pasada es la 1 (`p1`). Una pasada son los pasos 1 a 5, en orden.
    Con lo arreglable arreglado, volver a renderizar el candidato con el comando de render de `_sistema/motor/CONTEXT.md`: si solo se tocó `index.html`, solo los tramos de los gráficos tocados (`--anterior videos\<id>\render\candidato.mp4 --tramos <desde-hasta de cada gráfico tocado en paquetes.json, ±0,5 s>`, A-046); si cambió algo de antes (corte, audio, persona, `visual-moments.json`), el candidato entero (en segundo plano con `_sistema\herramientas\fondo.ps1` si tu consola corta antes; log `videos\<id>\graficos\render.log`). Con `OK`, paso 1 con la pasada N + 1. Si en esta pasada no había nada arreglable, no se renderiza: paso 7.
 7. Listo: el candidato de la última pasada es el que va a B11.
 
+Sin voz (`narracion: texto` en `video.md`, A-052): en la fidelidad, las líneas de habla y pausas (`habla.*`) no se arreglan (no hay narración; en un estilo sin voz miden la voz cantada de las canciones) y no se usa `--estilo` (no lleva subtítulos); van a `ejecucion.md` como "no aplica sin voz". Una falla `desfasado` es un texto que entra antes o después de su golpe en `cortes.json`.
+
 ## Salidas
 
 - `videos/<id>/graficos/autoeval/p<N>/` por pasada (imágenes, `puntos.json`, `revision.json`; en la 1, `critico.json`) y `videos/<id>/graficos/autoeval/veredicto.json`.

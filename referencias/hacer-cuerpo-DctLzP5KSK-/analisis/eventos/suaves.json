@@ -1,0 +1,132 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\hacer-cuerpo-DctLzP5KSK-\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 0.966667,
+      "t_fin": 1.433333,
+      "suma": 6.193,
+      "n": 1,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 14747
+    },
+    {
+      "tipo": "pico",
+      "t": 2.166667,
+      "puntaje": 3.023,
+      "n": 2,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 13547
+    },
+    {
+      "tipo": "gradual",
+      "t": 2.766667,
+      "t_fin": 3.233333,
+      "suma": 7.318,
+      "n": 3,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 12947
+    },
+    {
+      "tipo": "pico",
+      "t": 4.633333,
+      "puntaje": 2.15,
+      "n": 4,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 11081
+    },
+    {
+      "tipo": "gradual",
+      "t": 7.4,
+      "t_fin": 7.866667,
+      "suma": 10.682,
+      "n": 5,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 8314
+    },
+    {
+      "tipo": "gradual",
+      "t": 7.9,
+      "t_fin": 8.366667,
+      "suma": 9.804,
+      "n": 6,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 7814
+    },
+    {
+      "tipo": "gradual",
+      "t": 8.4,
+      "t_fin": 8.866667,
+      "suma": 8.162,
+      "n": 7,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 7314
+    },
+    {
+      "tipo": "gradual",
+      "t": 8.9,
+      "t_fin": 9.366667,
+      "suma": 7.615,
+      "n": 8,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 6814
+    },
+    {
+      "tipo": "gradual",
+      "t": 9.4,
+      "t_fin": 9.866667,
+      "suma": 7.021,
+      "n": 9,
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 6314
+    },
+    {
+      "tipo": "gradual",
+      "t": 22.166667,
+      "t_fin": 22.633333,
+      "suma": 6.526,
+      "n": 10,
+      "palabra_antes": "sigh",
+      "palabra_despues": null,
+      "delta_palabra_ms": -2937
+    },
+    {
+      "tipo": "pico",
+      "t": 22.933333,
+      "puntaje": 3.61,
+      "n": 11,
+      "palabra_antes": "sigh",
+      "palabra_despues": null,
+      "delta_palabra_ms": -3703
+    }
+  ],
+  "resumen": {
+    "n": 11,
+    "n_picos": 3,
+    "n_graduales": 8
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

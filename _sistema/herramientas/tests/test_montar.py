@@ -325,5 +325,168 @@ class TestMontarVelocidad(unittest.TestCase):
         self.assertIn("PTS/1.25", con_125)
 
 
+def clip_sintetico(ruta, ancho, alto, duracion, con_audio=True, estereo=True):
+    """testsrc2 del tamaño pedido; con audio, un sine de 440 Hz de toda la duración."""
+    args = ["-f", "lavfi", "-i", "testsrc2=s=%dx%d:r=%d:d=%.2f" % (ancho, alto, FPS, duracion)]
+    if con_audio:
+        args += ["-f", "lavfi", "-i", "sine=frequency=440:sample_rate=%d:duration=%.2f"
+                 % (SR, duracion), "-ac", "2" if estereo else "1"]
+    args += ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+    if con_audio:
+        args += ["-c:a", "aac", "-ar", str(SR), "-b:a", "128k"]
+    ffmpeg(args + [str(ruta)])
+
+
+def clip_rotado(ruta):
+    """Un cuadrado blanco de 400 × 400 centrado en 1920 × 1080, guardado acostado con
+    rotación de 90° en la metadata (como los clips verticales de un teléfono)."""
+    plano = Path(str(ruta) + ".plano.mp4")
+    ffmpeg(["-f", "lavfi", "-i", "color=c=black:s=1920x1080:r=%d:d=4.0" % FPS,
+            "-vf", "drawbox=x=(iw-400)/2:y=(ih-400)/2:w=400:h=400:color=white:t=fill",
+            "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), str(plano)])
+    ffmpeg(["-display_rotation", "90", "-i", str(plano), "-c", "copy", str(ruta)])
+    plano.unlink()
+
+
+def fotograma(ruta, segundo, ancho, alto):
+    """Un cuadro del video en gris, para mirar qué se ve."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.3f" % segundo, "-i", str(ruta),
+                        "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                       capture_output=True)
+    return np.frombuffer(r.stdout, dtype=np.uint8).reshape(alto, ancho)
+
+
+class TestMontarVariosClips(unittest.TestCase):
+    """S-162: cada segmento puede traer `archivo` y salir de otro clip. El raw se pide
+    `-` cuando todos los segmentos lo dicen. Clip A 1080 × 1920 con sine estéreo; clip B
+    720 × 1280 sin pista de audio (el caso de los clips de una misma persona)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = Path(tempfile.mkdtemp(prefix="montar clips ~ ñ "))
+        cls.a = cls.dir / "clip A 1080 ñ.mp4"
+        cls.b = cls.dir / "clip B 720 sin audio.mp4"
+        clip_sintetico(cls.a, 1080, 1920, 6.0, con_audio=True, estereo=True)
+        clip_sintetico(cls.b, 720, 1280, 4.0, con_audio=False)
+        # 1,0 + 1,0 + 1,0 s; el del medio sale del clip sin audio.
+        cls.segmentos = [(cls.a, 0.5, 1.5), (cls.b, 0.5, 1.5), (cls.a, 2.0, 3.0)]
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.dir, ignore_errors=True)
+
+    def correr(self, nombre, segmentos, raw="-", *opts):
+        cortes = self.dir / (nombre + ".cortes.json")
+        escritos, montaje = [], 0.0
+        for archivo, a, b in segmentos:
+            escritos.append({"archivo": str(archivo), "raw_desde": a, "raw_hasta": b,
+                             "montaje_desde": round(montaje, 3),
+                             "montaje_hasta": round(montaje + (b - a), 3),
+                             "tramo": 1, "corte_antes": "inicio"})
+            montaje += b - a
+        cortes.write_text(json.dumps({"narracion": "texto", "segmentos": escritos,
+                                      "palabras": [], "resumen": {}}, ensure_ascii=False),
+                          encoding="utf-8")
+        salida = self.dir / (nombre + ".mp4")
+        r = subprocess.run([sys.executable, str(MONTAR), str(raw), str(cortes), str(salida)]
+                           + [str(o) for o in opts],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        pista = Path(str(salida) + ".json")
+        datos = json.loads(pista.read_text(encoding="utf-8")) if pista.exists() else None
+        return r, datos, salida
+
+    def test_8_dos_clips_con_y_sin_audio(self):
+        """Raw `-` y tres segmentos alternados: 3,0 s en 1080 × 1920 a 30 fps, estéreo, y
+        en silencio el tramo del clip que no tiene audio."""
+        r, j, salida = self.correr("dos-clips", self.segmentos)
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        v, a = sonda(salida)["streams"]
+        self.assertEqual((v["width"], v["height"]), (1080, 1920))
+        self.assertEqual(v["r_frame_rate"], "30/1")
+        self.assertLessEqual(abs(float(v["duration"]) - 3.0), 1.0 / FPS)
+        self.assertLessEqual(abs(float(a["duration"]) - 3.0), 1.0 / FPS)
+        self.assertEqual((a["channels"], a["sample_rate"]), (2, "48000"))
+
+        x = audio(salida)
+
+        def tramo(t0, t1):
+            return x[int(t0 * SR):int(t1 * SR)]
+
+        self.assertGreater(np.abs(tramo(0.15, 0.85)).max(), 0.05,
+                           "el tono del clip A no entró")
+        self.assertLess(np.abs(tramo(1.1, 1.9)).max(), 0.01,
+                        "el tramo del clip sin audio no está en silencio")
+        self.assertGreater(np.abs(tramo(2.15, 2.85)).max(), 0.05,
+                           "el tono del tercer segmento no entró")
+
+        fuentes = {Path(f["archivo"]).name: f for f in j["fuentes"]}
+        self.assertEqual(fuentes[self.a.name]["segmentos"], 2)
+        self.assertEqual(fuentes[self.b.name]["segmentos"], 1)
+        self.assertTrue(fuentes[self.a.name]["con_audio"])
+        self.assertFalse(fuentes[self.b.name]["con_audio"])
+        self.assertEqual((fuentes[self.a.name]["ancho"], fuentes[self.a.name]["alto"]),
+                         (1080, 1920))
+        self.assertEqual((fuentes[self.b.name]["ancho"], fuentes[self.b.name]["alto"]),
+                         (720, 1280))
+
+        # Idempotencia: la misma corrida otra vez deja lo mismo.
+        r2, j2, _ = self.correr("dos-clips", self.segmentos)
+        self.assertEqual(r2.returncode, 0, r2.stderr[-2000:])
+        self.assertEqual((j2["cuadros"], j2["ancho"], j2["alto"]),
+                         (j["cuadros"], j["ancho"], j["alto"]))
+
+    def test_9_tamano_de_salida(self):
+        """`--tamano` manda el tamaño; las fuentes 9:16 se escalan sin deformar y se
+        rellenan con negro a los costados."""
+        r, j, salida = self.correr("cuadrado", self.segmentos, "-", "--tamano", "1080x1080")
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        v = sonda(salida)["streams"][0]
+        self.assertEqual((v["width"], v["height"]), (1080, 1080))
+        self.assertEqual((j["ancho"], j["alto"]), (1080, 1080))
+        cuadro = fotograma(salida, 0.5, 1080, 1080)
+        self.assertLess(int(cuadro[:, :150].max()), 30, "no hay banda negra a la izquierda")
+        self.assertGreater(int(cuadro[:, 300:780].max()), 100, "el cuadro quedó negro")
+
+    def test_10_clip_acostado_con_rotacion(self):
+        """Un clip 1920 × 1080 guardado con rotación 90 en la metadata entra vertical y sin
+        deformar: el cuadrado blanco de 400 × 400 sigue midiendo 400 × 400."""
+        rotado = self.dir / "clip acostado girado.mp4"
+        clip_rotado(rotado)
+        r, _, salida = self.correr("girado", [(self.a, 0.5, 1.5), (rotado, 0.5, 2.5)])
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        v = sonda(salida)["streams"][0]
+        self.assertEqual((v["width"], v["height"]), (1080, 1920))
+        # t = 1,5 s cae dentro del segmento del clip girado (desde 1,0 s del montaje).
+        filas, columnas = np.nonzero(fotograma(salida, 1.5, 1080, 1920) > 200)
+        self.assertTrue(filas.size, "no se ve el cuadrado blanco")
+        self.assertAlmostEqual(int(filas.max() - filas.min() + 1), 400, delta=12)
+        self.assertAlmostEqual(int(columnas.max() - columnas.min() + 1), 400, delta=12)
+
+    def test_11_errores_de_fuente(self):
+        """Raw `-` con un segmento sin `archivo`, y un `archivo` que no existe: código 1
+        con el motivo y sin dejar salida."""
+        cortes = self.dir / "sin-dueno.cortes.json"
+        cortes.write_text(json.dumps({"segmentos": [
+            {"archivo": str(self.a), "raw_desde": 0.5, "raw_hasta": 1.5},
+            {"raw_desde": 0.5, "raw_hasta": 1.5}]}), encoding="utf-8")
+        salida = self.dir / "sin-dueno.mp4"
+        r = subprocess.run([sys.executable, str(MONTAR), "-", str(cortes), str(salida)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("no dice de qué archivo sale", r.stderr)
+        self.assertFalse(salida.exists(), "dejó una salida con un segmento sin archivo")
+
+        falta = self.dir / "clip que no existe.mp4"
+        cortes = self.dir / "falta.cortes.json"
+        cortes.write_text(json.dumps({"segmentos": [
+            {"archivo": str(falta), "raw_desde": 0.0, "raw_hasta": 1.0}]}), encoding="utf-8")
+        salida = self.dir / "falta.mp4"
+        r = subprocess.run([sys.executable, str(MONTAR), "-", str(cortes), str(salida)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn(str(falta), r.stderr)
+        self.assertFalse(salida.exists(), "dejó una salida con un archivo que no existe")
+
+
 if __name__ == "__main__":
     unittest.main()

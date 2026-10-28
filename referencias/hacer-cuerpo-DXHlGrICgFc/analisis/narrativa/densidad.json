@@ -1,0 +1,149 @@
+{
+  "secciones": [
+    {
+      "nombre": "pregunta",
+      "funcion": "HOOK",
+      "inicio_s": 0,
+      "fin_s": 3.2,
+      "duracion_s": 3.2,
+      "palabras": 1,
+      "palabras_por_s": 0.31,
+      "oraciones": 1,
+      "cambios": 0,
+      "cambios_por_min": 0.0,
+      "s_por_cambio": 3.2,
+      "palabras_por_plano": 1.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "definicion",
+      "funcion": "CONTEXTO",
+      "inicio_s": 3.2,
+      "fin_s": 7.1,
+      "duracion_s": 3.9,
+      "palabras": 5,
+      "palabras_por_s": 1.28,
+      "oraciones": 0,
+      "cambios": 9,
+      "cambios_por_min": 138.46,
+      "s_por_cambio": 0.39,
+      "palabras_por_plano": 0.5,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "donde",
+      "funcion": "CONTEXTO",
+      "inicio_s": 7.1,
+      "fin_s": 11.03,
+      "duracion_s": 3.93,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 1,
+      "cambios_por_min": 15.27,
+      "s_por_cambio": 1.96,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "horarios",
+      "funcion": "PUNTO",
+      "inicio_s": 11.03,
+      "fin_s": 15.93,
+      "duracion_s": 4.9,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 1,
+      "cambios_por_min": 12.24,
+      "s_por_cambio": 2.45,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "direccion",
+      "funcion": "PUNTO",
+      "inicio_s": 15.93,
+      "fin_s": 19.07,
+      "duracion_s": 3.14,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 2,
+      "cambios_por_min": 38.22,
+      "s_por_cambio": 1.05,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "invitacion",
+      "funcion": "CTA",
+      "inicio_s": 19.07,
+      "fin_s": 23.05,
+      "duracion_s": 3.98,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 0,
+      "cambios_por_min": 0.0,
+      "s_por_cambio": 3.98,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    }
+  ],
+  "global": {
+    "duracion_s": 23.05,
+    "palabras": 6,
+    "palabras_por_s": 0.26,
+    "oraciones": 1,
+    "cambios": 13,
+    "cambios_por_min": 33.84,
+    "s_por_cambio": 1.65,
+    "palabras_por_plano": 0.43,
+    "cambios_por_oracion": 13.0,
+    "efectos": 0,
+    "efectos_por_min": 0.0,
+    "cambios_entre_oraciones_pct": 76.92,
+    "cambios_en_enfasis_pct": 0.0
+  },
+  "criterios": {
+    "suaves_excluidos": [
+      "SIN_EDICION",
+      "MOV_3D",
+      "DESCARTE_VOZ"
+    ],
+    "efectos_incluidos": [
+      "GOLPE_GRAVE",
+      "DROP_BOOM",
+      "PING",
+      "CLICK",
+      "TICS_CONTADOR",
+      "WHOOSH",
+      "RISER",
+      "CIERRE"
+    ],
+    "fin_de_oracion": [
+      ".",
+      "?",
+      "!"
+    ],
+    "enfasis_percentil": 80,
+    "enfasis_ventana_s": [
+      -0.2,
+      0.4
+    ],
+    "palabra_en_limite": "una palabra que empieza en fin_s cuenta en la seccion siguiente (en la ultima, en la ultima)"
+  }
+}

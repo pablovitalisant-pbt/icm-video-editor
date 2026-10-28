@@ -1,0 +1,8 @@
+n	t	de	a	que	transicion
+1	1.0	PORTADA_ROSA	PLANO_VACIO	franja de papel rasgado/pincelada que barre el rosa en diagonal y revela la toma; los recortes "Ballet Pilates Yoga" quedan encima	TRANS_PAPEL
+2	3.0	PLANO_VACIO	AMALIA_BARRA	sale el guion "Entrenamiento Barre"; entra la cita en caja blanca con comillas rosadas	CORTE_SECO
+3	6.53	AMALIA_BARRA	AMALIA_PELOTA	passe sobre pelota; nueva cita en caja, abajo	CORTE_SECO
+4	10.23	AMALIA_PELOTA	AMALIA_PELOTA	arabesque sobre pelota; cita arriba que crece renglon a renglon	CORTE_SECO
+5	15.83	AMALIA_PELOTA	AMALIA_CENTRO	penche; cita con barra rosada vertical	CORTE_SECO
+6	19.8	AMALIA_CENTRO	AMALIA_CENTRO	"ARICA" serif rosa muy espaciada + "Sector centro"; luego lista de dias en sans rosa grande	CORTE_SECO
+7	23.0	AMALIA_CENTRO	AMALIA_CENTRO	lista de horas en sans rosa grande que entran de a una; cierre con texto curvo "ven a disfrutar" serif blanca + guion amarillo	CORTE_SECO

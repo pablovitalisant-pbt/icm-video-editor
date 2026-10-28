@@ -1,0 +1,132 @@
+{
+  "secciones": [
+    {
+      "nombre": "portada",
+      "funcion": "HOOK",
+      "inicio_s": 0,
+      "fin_s": 3.0,
+      "duracion_s": 3.0,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 2,
+      "cambios_por_min": 40.0,
+      "s_por_cambio": 1.0,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "definicion",
+      "funcion": "CONTEXTO",
+      "inicio_s": 3.0,
+      "fin_s": 10.23,
+      "duracion_s": 7.23,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 2,
+      "cambios_por_min": 16.6,
+      "s_por_cambio": 2.41,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "implementos",
+      "funcion": "DEMOSTRACION",
+      "inicio_s": 10.23,
+      "fin_s": 19.8,
+      "duracion_s": 9.57,
+      "palabras": 1,
+      "palabras_por_s": 0.1,
+      "oraciones": 1,
+      "cambios": 2,
+      "cambios_por_min": 12.54,
+      "s_por_cambio": 3.19,
+      "palabras_por_plano": 0.33,
+      "cambios_por_oracion": 2.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "donde_y_dias",
+      "funcion": "PUNTO",
+      "inicio_s": 19.8,
+      "fin_s": 23.0,
+      "duracion_s": 3.2,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 1,
+      "cambios_por_min": 18.75,
+      "s_por_cambio": 1.6,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "horas_e_invitacion",
+      "funcion": "CTA",
+      "inicio_s": 23.0,
+      "fin_s": 30.6,
+      "duracion_s": 7.6,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 1,
+      "cambios_por_min": 7.89,
+      "s_por_cambio": 3.8,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    }
+  ],
+  "global": {
+    "duracion_s": 30.6,
+    "palabras": 1,
+    "palabras_por_s": 0.03,
+    "oraciones": 1,
+    "cambios": 8,
+    "cambios_por_min": 15.69,
+    "s_por_cambio": 3.4,
+    "palabras_por_plano": 0.11,
+    "cambios_por_oracion": 8.0,
+    "efectos": 0,
+    "efectos_por_min": 0.0,
+    "cambios_entre_oraciones_pct": 25.0,
+    "cambios_en_enfasis_pct": 0.0
+  },
+  "criterios": {
+    "suaves_excluidos": [
+      "SIN_EDICION",
+      "MOV_3D",
+      "DESCARTE_VOZ"
+    ],
+    "efectos_incluidos": [
+      "GOLPE_GRAVE",
+      "DROP_BOOM",
+      "PING",
+      "CLICK",
+      "TICS_CONTADOR",
+      "WHOOSH",
+      "RISER",
+      "CIERRE"
+    ],
+    "fin_de_oracion": [
+      ".",
+      "?",
+      "!"
+    ],
+    "enfasis_percentil": 80,
+    "enfasis_ventana_s": [
+      -0.2,
+      0.4
+    ],
+    "palabra_en_limite": "una palabra que empieza en fin_s cuenta en la seccion siguiente (en la ultima, en la ultima)"
+  }
+}

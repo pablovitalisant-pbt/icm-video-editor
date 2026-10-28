@@ -1,0 +1,31 @@
+{
+  "id": "hacer-cuerpo-DXHlGrICgFc",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.instagram.com/reel/DXHlGrICgFc/",
+    "titulo": "Video by hacer.cuerpo",
+    "canal": "hacer.cuerpo",
+    "fecha_publicacion": "2026-04-14",
+    "vistas_al_ingresar": null,
+    "duracion_informada_s": null
+  },
+  "fecha_ingesta": "2026-10-28",
+  "archivo": "reference.mp4",
+  "formato_descargado": "b[ext=mp4] (progresivo de Instagram; no hay avc1 por DASH)",
+  "tamano_bytes": 4011789,
+  "sha256": "516079E698AFA0E461E811D560F6ECB518B30B6F3A0D4C86B8168A46776C2996",
+  "duracion_medida_s": 23.054558,
+  "video": {
+    "codec": "h264",
+    "ancho": 720,
+    "alto": 1280,
+    "fps": "30/1"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2
+  },
+  "validacion": "ok con reserva: H.264 + AAC; Instagram no informa duracion (NA), no se pudo comparar",
+  "musica_declarada": "si"
+}

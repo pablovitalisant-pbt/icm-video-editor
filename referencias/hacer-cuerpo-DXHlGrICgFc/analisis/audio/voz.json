@@ -1,0 +1,36 @@
+{
+  "voz": {
+    "integrado_lufs": -19.4,
+    "rango_lra": 15.3,
+    "pico_verdadero_dbtp": -5.2
+  },
+  "resto": {
+    "integrado_lufs": -15.6,
+    "rango_lra": 1.0,
+    "pico_verdadero_dbtp": -3.4
+  },
+  "fondo": {
+    "resto_en_pausas_dbfs": null,
+    "resto_con_voz_dbfs": -18.7,
+    "voz_dbfs": -25.1,
+    "voz_sobre_fondo_db": null
+  },
+  "habla": {
+    "palabras": 6,
+    "duracion_s": 1.9,
+    "palabras_por_s": 3.22,
+    "tiempo_hablando_pct": 90.3
+  },
+  "pausas": {
+    "n_mas_03": 0,
+    "n_mas_06": 0,
+    "mediana_entre_palabras_s": 0.0,
+    "p90_entre_palabras_s": 0.1,
+    "max_s": 0.1
+  },
+  "tono": {
+    "mediana_hz": 211.9,
+    "rango_p10_p90_st": 19.0,
+    "movimiento_st_por_s": 7.5
+  }
+}

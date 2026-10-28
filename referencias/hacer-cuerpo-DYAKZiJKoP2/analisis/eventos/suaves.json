@@ -1,0 +1,35 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\hacer-cuerpo-DYAKZiJKoP2\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 0.033333,
+      "t_fin": 0.5,
+      "suma": 9.616,
+      "n": 1,
+      "palabra_antes": null,
+      "palabra_despues": "No.",
+      "delta_palabra_ms": 19075
+    }
+  ],
+  "resumen": {
+    "n": 1,
+    "n_picos": 0,
+    "n_graduales": 1
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

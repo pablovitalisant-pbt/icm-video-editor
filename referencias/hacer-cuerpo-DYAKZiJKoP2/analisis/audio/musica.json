@@ -1,0 +1,31 @@
+{
+  "resto": "referencias\\hacer-cuerpo-DYAKZiJKoP2\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "voz": "referencias\\hacer-cuerpo-DYAKZiJKoP2\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "duracion_s": 30.489,
+  "voz_ref_dbfs": -19.8,
+  "tramos": [
+    {
+      "desde_s": 0.0,
+      "tonal": 0.43,
+      "hasta_s": 30.0,
+      "pulso": 0.65,
+      "nivel_dbfs": -16.2,
+      "bajo_la_voz_db": -3.6
+    }
+  ],
+  "tempo_bpm": 113.2,
+  "cobertura": 0.984,
+  "hay_musica": true,
+  "bajo_la_voz": {
+    "con_voz_dbfs": -16.4,
+    "en_pausas_dbfs": -16.0,
+    "ducking_db": 0.4
+  },
+  "constantes": {
+    "nivel_bajo_voz_ref_db": 26,
+    "nivel_bajo_voz_ventana_db": 22,
+    "tonal_min": 0.45,
+    "pulso_min": 0.5,
+    "cobertura_min": 0.25
+  }
+}

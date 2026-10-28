@@ -1,0 +1,64 @@
+{
+  "archivo": "reference.mp4",
+  "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\hacer-cuerpo-DXHlGrICgFc\\reference.mp4",
+  "tamano_bytes": 4011789,
+  "contenedor": {
+    "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duracion_s": 23.054558,
+    "bitrate_bps": 1392102,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "video",
+      "codec": "h264",
+      "duracion_s": 22.933333
+    },
+    {
+      "index": 1,
+      "tipo": "audio",
+      "codec": "aac",
+      "duracion_s": 23.054558
+    }
+  ],
+  "video": {
+    "index": 0,
+    "codec": "h264",
+    "perfil": "High",
+    "pix_fmt": "yuv420p",
+    "ancho_guardado": 720,
+    "alto_guardado": 1280,
+    "rotacion": 0,
+    "ancho": 720,
+    "alto": 1280,
+    "relacion_aspecto": "9:16",
+    "fps_nominal": "30/1",
+    "fps_promedio": "30/1",
+    "fps": 30.0,
+    "cfr": true,
+    "n_frames": 688,
+    "duracion_s": 22.933333,
+    "bitrate_bps": 1328029
+  },
+  "audio": {
+    "index": 1,
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 64091,
+    "duracion_s": 23.054558,
+    "loudness": {
+      "integrado_lufs": -14.1,
+      "rango_lra": 2.9,
+      "pico_verdadero_dbtp": -3.4
+    }
+  },
+  "tiempo": {
+    "base": "cfr",
+    "fps": 30.0,
+    "regla": "cuadro = floor(t * fps)",
+    "archivo_frames": null
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\hacer-cuerpo-DYAKZiJKoP2\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 30.601043,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 914,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 1.0,
+      "fin_s": 1.0,
+      "pico_s": 1.0,
+      "pico": 4.59,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "No.",
+      "delta_palabra_ms": 18108
+    },
+    {
+      "n": 2,
+      "inicio_s": 3.0,
+      "fin_s": 3.0,
+      "pico_s": 3.0,
+      "pico": 11.722,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "No.",
+      "delta_palabra_ms": 16108
+    },
+    {
+      "n": 3,
+      "inicio_s": 6.533333,
+      "fin_s": 6.533333,
+      "pico_s": 6.533333,
+      "pico": 13.273,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "No.",
+      "delta_palabra_ms": 12575
+    },
+    {
+      "n": 4,
+      "inicio_s": 10.233333,
+      "fin_s": 10.233333,
+      "pico_s": 10.233333,
+      "pico": 7.48,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "No.",
+      "delta_palabra_ms": 8875
+    },
+    {
+      "n": 5,
+      "inicio_s": 15.833333,
+      "fin_s": 15.833333,
+      "pico_s": 15.833333,
+      "pico": 12.792,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "No.",
+      "delta_palabra_ms": 3275
+    },
+    {
+      "n": 6,
+      "inicio_s": 19.8,
+      "fin_s": 19.8,
+      "pico_s": 19.8,
+      "pico": 12.216,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "No.",
+      "palabra_despues": null,
+      "delta_palabra_ms": -692
+    },
+    {
+      "n": 7,
+      "inicio_s": 23.0,
+      "fin_s": 23.0,
+      "pico_s": 23.0,
+      "pico": 11.266,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "No.",
+      "palabra_despues": null,
+      "delta_palabra_ms": -3892
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 7,
+    "n_quietos": 0,
+    "n_cortes": 7,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 13.725,
+    "mediana_entre_eventos_s": 3.617,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

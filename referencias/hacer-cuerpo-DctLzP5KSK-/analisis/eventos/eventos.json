@@ -1,0 +1,154 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\hacer-cuerpo-DctLzP5KSK-\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 34.548435,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 1033,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 0.366667,
+      "fin_s": 0.666667,
+      "pico_s": 0.366667,
+      "pico": 5.758,
+      "n_cuadros": 3,
+      "clase": "animacion",
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 15347
+    },
+    {
+      "n": 2,
+      "inicio_s": 3.566667,
+      "fin_s": 3.566667,
+      "pico_s": 3.566667,
+      "pico": 4.608,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 12147
+    },
+    {
+      "n": 3,
+      "inicio_s": 6.766667,
+      "fin_s": 6.766667,
+      "pico_s": 6.766667,
+      "pico": 18.059,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 8947
+    },
+    {
+      "n": 4,
+      "inicio_s": 10.5,
+      "fin_s": 10.5,
+      "pico_s": 10.5,
+      "pico": 17.49,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "In",
+      "delta_palabra_ms": 5214
+    },
+    {
+      "n": 5,
+      "inicio_s": 16.033333,
+      "fin_s": 16.033333,
+      "pico_s": 16.033333,
+      "pico": 12.528,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "In",
+      "palabra_despues": "this",
+      "delta_palabra_ms": -319
+    },
+    {
+      "n": 6,
+      "inicio_s": 20.466667,
+      "fin_s": 20.466667,
+      "pico_s": 20.466667,
+      "pico": 34.202,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "sigh",
+      "palabra_despues": null,
+      "delta_palabra_ms": -1237
+    },
+    {
+      "n": 7,
+      "inicio_s": 21.166667,
+      "fin_s": 21.266667,
+      "pico_s": 21.233333,
+      "pico": 7.31,
+      "n_cuadros": 3,
+      "clase": "animacion",
+      "palabra_antes": "sigh",
+      "palabra_despues": null,
+      "delta_palabra_ms": -1937
+    },
+    {
+      "n": 8,
+      "inicio_s": 25.533333,
+      "fin_s": 25.533333,
+      "pico_s": 25.533333,
+      "pico": 6.656,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "sigh",
+      "palabra_despues": null,
+      "delta_palabra_ms": -6303
+    },
+    {
+      "n": 9,
+      "inicio_s": 26.3,
+      "fin_s": 26.333333,
+      "pico_s": 26.3,
+      "pico": 14.448,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "sigh",
+      "palabra_despues": null,
+      "delta_palabra_ms": -7070
+    },
+    {
+      "n": 10,
+      "inicio_s": 27.1,
+      "fin_s": 27.1,
+      "pico_s": 27.1,
+      "pico": 13.138,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "sigh",
+      "palabra_despues": null,
+      "delta_palabra_ms": -7870
+    },
+    {
+      "n": 11,
+      "inicio_s": 29.5,
+      "fin_s": 29.5,
+      "pico_s": 29.5,
+      "pico": 23.58,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "sigh",
+      "palabra_despues": null,
+      "delta_palabra_ms": -10270
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 11,
+    "n_quietos": 0,
+    "n_cortes": 8,
+    "n_animaciones": 3,
+    "eventos_por_minuto": 19.104,
+    "mediana_entre_eventos_s": 3.2,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

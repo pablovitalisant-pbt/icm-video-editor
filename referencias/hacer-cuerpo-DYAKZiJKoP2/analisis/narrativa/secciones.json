@@ -1,0 +1,32 @@
+[
+ {
+  "nombre": "portada",
+  "funcion": "HOOK",
+  "inicio_s": 0,
+  "fin_s": 3.0
+ },
+ {
+  "nombre": "definicion",
+  "funcion": "CONTEXTO",
+  "inicio_s": 3.0,
+  "fin_s": 10.23
+ },
+ {
+  "nombre": "implementos",
+  "funcion": "DEMOSTRACION",
+  "inicio_s": 10.23,
+  "fin_s": 19.8
+ },
+ {
+  "nombre": "donde_y_dias",
+  "funcion": "PUNTO",
+  "inicio_s": 19.8,
+  "fin_s": 23.0
+ },
+ {
+  "nombre": "horas_e_invitacion",
+  "funcion": "CTA",
+  "inicio_s": 23.0,
+  "fin_s": 30.6
+ }
+]

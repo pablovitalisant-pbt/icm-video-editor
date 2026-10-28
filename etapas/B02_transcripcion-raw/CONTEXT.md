@@ -19,6 +19,11 @@ Desde la raíz del ICM, en PowerShell.
 6. Si se edita un tramo sin guion (descrito por el dueño o elegido en el paso 4): buscarlo leyendo los segmentos de la transcripción (texto con tiempos) y anotar desde/hasta en `video.md`.
 7. Revisar el tramo: leer los segmentos que caen entre el inicio del tramo menos ~60 s y el final más ~10 s. Lo dicho antes de la primera línea ubicada puede ser parte del tramo dicha con otras palabras (o una introducción que sirva de gancho): anotarlo. Anotar en `video.md`: desde/hasta del tramo, líneas no ubicadas y qué se dijo en su lugar, pausas y repeticiones del tramo (del resumen de segmentos con `--desde`/`--hasta`).
 
+### Sin voz (A-052)
+
+- Con `narracion: texto` en `video.md`, esta etapa no transcribe: se salta entera y sigue B03.
+- Con `narracion: voz`: si la transcripción del paso 2 no trae habla de nadie del material (nada, o solo letra de canciones, que se reconoce porque no son frases dichas a cámara y suenan con música), el video es sin voz: `narracion: texto` en `video.md`, el motivo en `ejecucion.md` y en el "Decidí yo" de la parada de B05. Después se hace lo de "Sin voz" de `etapas/B01_ingesta-video/CONTEXT.md` (clips, música obligatoria) y sigue B03.
+
 ## Salidas
 
 - `videos/<id>/transcripcion/raw-transcript.json` (WhisperX), `raw-segmentos.json`; con guion, `videos/<id>/guion-tramo.txt` y `transcripcion/ubicacion-tramo.json`.

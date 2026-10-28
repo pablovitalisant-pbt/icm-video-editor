@@ -326,6 +326,21 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Regla medida el 2026-10-23: el texto de "persona distinta" va solo si la foto tiene una cara (`persona: cara`); con manos o cuerpo sin cara (`parte`) va otro texto que prohíbe agregar caras (con una foto de solo una mano, el texto de cara hizo aparecer una cara entera).
 - Estado: en construcción (S-156 a S-159). Medido: texto a video e imagen a video, 55 créditos cada clip de 5 s (`creditsConsumed`).
 
+**A-052** (2026-10-28, Pablo) — Un video sin voz se edita por la misma ruta que uno con voz: el texto en pantalla narra y la música es el audio.
+- (Pablo) Un reel de una persona que no usa narración: la narración va con texto cinético en pantalla. "Hagamos el cambio definitivo". Caso que lo mostró: cuatro clips de ballet sin voz, con un estilo de edición cuyas referencias tampoco tienen voz (la ruta A ya lo resolvía: A03 sin habla, ritmo medido contra la música). La ruta B no: armaba todo desde las palabras dichas (B02 a B08).
+- Se adopta, para cualquier video sin narración:
+  - `video.md` dice `narracion: voz` o `narracion: texto`. La dice Pablo en el pedido o en la parada de inicio. Si no la dice y la transcripción de B02 no trae habla de nadie del material (solo letra de canciones o nada), es `texto`, y se le dice en la parada de B05.
+  - Con `texto`, el material puede ser varios clips y no hay video principal: `video.md` lista `clips` con la ficha de `tecnico.py` de cada uno. Material apaisado sin voz: no cubierto (el reencuadre elige a quien habla); B01 lo dice y para.
+  - Con `texto`, la música es obligatoria: la pista viene con el material y se pide en la parada de inicio. Sin pista no se pasa de B01.
+  - B02 no transcribe: mide la pista de música. B03 mira cada clip. B04 arma el mapa por planos (clip, desde, hasta, qué se ve), no por oraciones. B05: el agente escribe el texto en pantalla en bloques, cada uno con su plano y sus golpes de texto (lo que aparece de una vez), y Pablo lo bloquea en la misma parada.
+  - Cuánto dura cada golpe lo da su texto: el tiempo de leerlo a 17 caracteres por segundo como máximo y nunca menos de 5/6 s (guía de subtítulos de Netflix para español y requisitos de duración mínima, leídas el 2026-10-28), salvo que el estilo diga otra velocidad (`formatos.<formato>.texto.cps_max`). El último golpe de un bloque queda hasta que termina su plano.
+  - `cortes_texto.py` deja el plan de tiempos en `cortes.json` con la misma forma que con voz: las palabras del texto toman el lugar de las dichas (cada una aparece cuando entra su golpe). Así las anclas de B06, los momentos con gráfico y los controles de lectura no cambian.
+  - Cortar en el golpe de la música: no cubierto. El estilo `amalia-ballet` dice que el corte sigue al texto.
+  - B08 arma el corte con varios clips (`montar.py`, `archivo` por segmento) y su control compara planos y duraciones con el script bloqueado, no palabras dichas.
+  - B09: no hay voz que masterizar. La música es la base, a la sonoridad del estilo (`audio.voz.lufs`: en un estilo sin voz es la sonoridad final medida), con los efectos del plan referidos a ella (`mezclar.py --sin-voz`). El sonido propio de los clips no va.
+  - Sin subtítulos: el texto en pantalla ya es la narración. B10b dibuja los golpes de texto con el estilo de gráficos.
+- Estado: en construcción (S-161 a S-163).
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -369,3 +384,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-09 — A-045 la persona adelante de los gráficos, su borde cortado nunca a la vista, y los videos anteriores no son una fuente.
 - 2026-10-23 — A-050 b-roll IA (kie.ai) o propio, con la cantidad que elige Pablo para cada video (cambia A-040: generar b-roll ya no queda para más adelante).
 - 2026-10-23 — A-051 b-roll IA de imagen a video con el método UGC real (foto real transformada en una sola pasada, sin deepfake, y animada); `ia_imagen` cuenta para el mismo tope que `ia`.
+- 2026-10-28 — A-052 un video sin voz se edita por la misma ruta: el texto en pantalla narra (sus palabras toman el lugar de las dichas en `cortes.json`) y la música es el audio.

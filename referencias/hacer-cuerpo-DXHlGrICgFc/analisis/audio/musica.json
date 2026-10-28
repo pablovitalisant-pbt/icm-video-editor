@@ -1,0 +1,31 @@
+{
+  "resto": "referencias\\hacer-cuerpo-DXHlGrICgFc\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "voz": "referencias\\hacer-cuerpo-DXHlGrICgFc\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "duracion_s": 22.966,
+  "voz_ref_dbfs": -22.9,
+  "tramos": [
+    {
+      "desde_s": 3.5,
+      "tonal": 0.58,
+      "hasta_s": 9.5,
+      "pulso": 0.53,
+      "nivel_dbfs": -19.0,
+      "bajo_la_voz_db": -4.0
+    }
+  ],
+  "tempo_bpm": 117.6,
+  "cobertura": 0.261,
+  "hay_musica": true,
+  "bajo_la_voz": {
+    "con_voz_dbfs": -19.4,
+    "en_pausas_dbfs": -18.0,
+    "ducking_db": 1.4
+  },
+  "constantes": {
+    "nivel_bajo_voz_ref_db": 26,
+    "nivel_bajo_voz_ventana_db": 22,
+    "tonal_min": 0.45,
+    "pulso_min": 0.5,
+    "cobertura_min": 0.25
+  }
+}

@@ -1,0 +1,12 @@
+n	t	de	a	que	transicion
+1	0.37	PORTADA_ROSA	AMALIA_SUELO	mancha rosa liquida que se abre desde abajo y revela la toma; el titulo "Barre" con estrellas entra antes, sobre el rosa	TRANS_MANCHA
+2	3.57	AMALIA_SUELO	AMALIA_SUELO	salto dentro de la misma toma (se saltan segundos del ejercicio)	CORTE_SECO
+3	6.77	AMALIA_SUELO	ESTUDIO	paneo del estudio; entra "Arica" serif blanca grande letra por letra	CORTE_SECO
+4	10.5	ESTUDIO	AMALIA_PELOTA	arabesque sobre pelota; se dibuja una linea con punto (tipo pin) y entra el rotulo "HORARIOS Y CLASES FLEXIBLES"	CORTE_SECO
+5	16.03	AMALIA_PELOTA	PLANO_VACIO	plano sin persona; entra una ventana de Notas rosada que se escribe sola (precios)	CORTE_SECO
+6	20.47	PLANO_VACIO	CELULAR_MANO	mano con celular, todo en blanco y negro salvo los iconos	CORTE_SECO
+7	21.17	CELULAR_MANO	COLLAGE_BN	zoom hacia la pantalla del celular hasta llenar el cuadro	TRANS_ZOOM
+8	25.53	COLLAGE_BN	APP	se entra a la app (splash) con ventana Y2K rosada abajo	TRANS_ZOOM
+9	26.3	APP	APP	pantalla de agenda con mano-cursor que toca	CORTE_SECO
+10	27.1	APP	PAGO	pantalla de pago con ventana Y2K "Diferentes metodos de pago"	CORTE_SECO
+11	29.5	PAGO	ALUMNA_BARRA	alumna en la barra; texto guion rosa en circulo alrededor de ella "Ven a disfrutar de tu cuerpo en movimiento"	CORTE_SECO

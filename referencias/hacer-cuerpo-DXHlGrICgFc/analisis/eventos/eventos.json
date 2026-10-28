@@ -1,0 +1,106 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\hacer-cuerpo-DXHlGrICgFc\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 23.054558,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 688,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 3.2,
+      "fin_s": 3.2,
+      "pico_s": 3.2,
+      "pico": 10.388,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "¡Oh,",
+      "palabra_despues": "oh,",
+      "delta_palabra_ms": 3
+    },
+    {
+      "n": 2,
+      "inicio_s": 3.933333,
+      "fin_s": 3.933333,
+      "pico_s": 3.933333,
+      "pico": 4.707,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "quedamos",
+      "palabra_despues": "nuestros",
+      "delta_palabra_ms": 112
+    },
+    {
+      "n": 3,
+      "inicio_s": 4.6,
+      "fin_s": 4.6,
+      "pico_s": 4.6,
+      "pico": 5.246,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "color!",
+      "palabra_despues": null,
+      "delta_palabra_ms": -214
+    },
+    {
+      "n": 4,
+      "inicio_s": 7.1,
+      "fin_s": 7.1,
+      "pico_s": 7.1,
+      "pico": 16.477,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "color!",
+      "palabra_despues": null,
+      "delta_palabra_ms": -2714
+    },
+    {
+      "n": 5,
+      "inicio_s": 11.033333,
+      "fin_s": 11.033333,
+      "pico_s": 11.033333,
+      "pico": 9.961,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "color!",
+      "palabra_despues": null,
+      "delta_palabra_ms": -6647
+    },
+    {
+      "n": 6,
+      "inicio_s": 15.933333,
+      "fin_s": 15.933333,
+      "pico_s": 15.933333,
+      "pico": 14.102,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "color!",
+      "palabra_despues": null,
+      "delta_palabra_ms": -11547
+    },
+    {
+      "n": 7,
+      "inicio_s": 19.066667,
+      "fin_s": 19.066667,
+      "pico_s": 19.066667,
+      "pico": 11.942,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "color!",
+      "palabra_despues": null,
+      "delta_palabra_ms": -14681
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 7,
+    "n_quietos": 0,
+    "n_cortes": 7,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 18.218,
+    "mediana_entre_eventos_s": 2.817,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

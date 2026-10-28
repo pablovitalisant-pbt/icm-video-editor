@@ -27,6 +27,7 @@ Vale para cualquier agente. No se usa: borrar (salvo la herramienta de B14), `gi
 - Paradas, las únicas:
   - Inicio: falta la carpeta del material, uno de los dos estilos o qué marca lleva (`CONTEXT.md`, "Inicio"). Al crear o ampliar un estilo de edición: qué referencias llevan música (`CONTEXT.md`, "Música de las referencias").
   - M01, solo si la marca es nueva: `marca.json`.
+  - B01 (o B02), solo si el video es sin voz y el material no trae pista de música: la pista (A-052).
   - B05: estructura y script lock (con el b-roll IA que va y su costo estimado: aprobar B05 es el OK de ese gasto, A-050). Si en este pedido se creó un estilo (de edición o de gráficos), esta parada lo muestra en "Mirar" y lo nombra en "Decidí yo"; no se pregunta por él.
   - B11: el candidato.
   - U01 o U02, cuando se actualiza un estilo: el cambio.

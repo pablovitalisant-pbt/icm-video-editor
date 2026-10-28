@@ -1,0 +1,46 @@
+{
+ "referencia": "hacer-cuerpo-DctLzP5KSK-",
+ "fecha": "2026-10-28",
+ "voz": {
+  "hay_narracion": false,
+  "medida": {
+   "integrado_lufs": -17.3,
+   "rango_lra": 4.3
+  },
+  "lectura": "no hay voz en off ni persona hablando: lo que Demucs separa como voz es la voz cantada de la cancion. El reel se cuenta solo con texto en pantalla."
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "genero": "funk/disco de los 70-80 muy conocido (segun Pablo); letra en ingles (\"In this night of starry sky...\")",
+  "tramos": [
+   {
+    "desde_s": 11.0,
+    "hasta_s": 20.5,
+    "nivel_dbfs": -17.1
+   }
+  ],
+  "cobertura_medida": 0.28,
+  "bajo_la_voz_db": null,
+  "ducking_db": null,
+  "tempo_bpm": 92.3,
+  "medida": "musica.py",
+  "lectura": "la cancion suena de principio a fin a volumen pleno (resto ~-15.6 LUFS integrado, rango < 2 LU): es la protagonista del audio. La cobertura baja que da musica.py sale de que la voz cantada queda en vocals.wav; con musica_declarada si, vale la musica todo el video. Sin voz no hay ducking."
+ },
+ "efectos": {
+  "candidatos": 0,
+  "clasificados": 0,
+  "disenados": 0,
+  "tipos": {},
+  "lectura": "no hay efectos de sonido: ni whoosh, ni golpes, ni pings. Los candidatos de sfx.py (solo en DYAKZiJKoP2) son el golpe de caja de la cancion cada ~1,05 s."
+ },
+ "reglas_sincronia": {
+  "cortes_y_musica": "los cortes no caen sobre el golpe de la cancion (DYAKZiJKoP2: deltas de -767 a +833 ms entre corte y golpe); el ritmo de cortes es parejo (~3-4 s por plano) y sigue al texto, no al pulso",
+  "texto_y_musica": "el texto entra cuando cambia la idea, no con la musica"
+ },
+ "mezcla": {
+  "musica": "cancion comercial conocida, al frente, sin cama ni efectos",
+  "voz": "no hay",
+  "sonoridad_total_lufs_aprox": -15.6
+ }
+}

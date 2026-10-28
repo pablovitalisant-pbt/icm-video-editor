@@ -13,6 +13,14 @@ Un solo trabajo: dejar la voz del corte en el objetivo del estilo y armar la pis
 2. Pista de música, solo si el estilo la lleva (`audio.musica` distinto de `null` en `style-system.json`; EDITING_STYLE §10): la de `musica:` en `videos/<id>/video.md` (B01 la anota si el material trae una; B05, si Pablo la da en su parada); si no hay, la de `sonidos/musica/pistas.json` cuyo `caracter` se parece más al que pide EDITING_STYLE §10; si tampoco hay, no es un bloqueo: se mezcla sin música y se anota en `ejecucion.md` y en el "Decidí yo" de la parada de B11, para que Pablo sepa que el video va sin la música que su estilo pide.
 3. Mezcla: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py videos\<id>\montaje\corte-voz.mp4 videos\<id>\plan\efectos.json sonidos\efectos estilos\edicion\<edicion>\style-system.json videos\<id>\montaje\mezcla.wav` y, si hay pista, ` --musica "<pista>"` al final. Tiene que terminar en `OK`.
 
+### Sin voz (A-052)
+
+Con `narracion: texto` no hay voz que masterizar y la música es obligatoria (B01):
+
+1. En lugar del paso 1: `Copy-Item -Force videos\<id>\montaje\corte.mp4 videos\<id>\montaje\corte-voz.mp4` (las etapas siguientes lo leen con ese nombre; su audio no se usa).
+2. Paso 3: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\mezclar.py videos\<id>\montaje\corte-voz.mp4 videos\<id>\plan\efectos.json sonidos\efectos estilos\edicion\<edicion>\style-system.json videos\<id>\montaje\mezcla.wav --sin-voz --musica "<pista>" --musica-desde <musica_desde de video.md, 0 si no hay>`. La música queda a `audio.voz.lufs` del estilo (la sonoridad final), los efectos referidos a ella, y el sonido propio de los clips no entra.
+3. Revisión: en `mezcla.wav.json`, `modo` es `sin_voz` y la mezcla está en `audio.voz.lufs` (±0,5 LU) con el pico bajo `audio.voz.tp_max`.
+
 ## Salidas
 
 - `videos/<id>/montaje/corte-voz.mp4`, `mezcla.wav` (+ sus `.json`).

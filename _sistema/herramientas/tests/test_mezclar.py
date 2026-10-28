@@ -671,5 +671,213 @@ class TestPicoEnGolpe(Base):
                          "correr dos veces cambió el .json")
 
 
+def dos_frecuencias(segundos=60.0, corte_s=10.0, sr=44100):
+    """Un tono de 300 Hz que pasa a 900 Hz en el segundo `corte_s` (musica sintetica)."""
+    t = np.arange(int(segundos * sr)) / sr
+    return 0.3 * np.sin(2 * np.pi * np.where(t < corte_s, 300.0, 900.0) * t)
+
+
+def frecuencia_dominante(x, t, ancho=0.5, sr=SR):
+    """La frecuencia mas fuerte (Hz) de la ventana de `ancho` s que empieza en `t`."""
+    w = np.asarray(x, dtype=float)
+    if w.ndim > 1:
+        w = w.mean(axis=1)
+    tramo = w[int(t * sr):int((t + ancho) * sr)]
+    tramo = tramo * np.hanning(len(tramo))
+    return float(np.fft.rfftfreq(len(tramo), 1.0 / sr)
+                 [int(np.argmax(np.abs(np.fft.rfft(tramo))))])
+
+
+def nivel_en(x, frecuencia, t=1.0, ancho=1.0, sr=SR):
+    """El nivel (dB) de una frecuencia en la ventana de `ancho` s que empieza en `t`."""
+    w = np.asarray(x, dtype=float)
+    if w.ndim > 1:
+        w = w.mean(axis=1)
+    tramo = w[int(t * sr):int((t + ancho) * sr)] * np.hanning(int(ancho * sr))
+    esp = np.abs(np.fft.rfft(tramo)) / max(1, len(tramo))
+    fr = np.fft.rfftfreq(len(tramo), 1.0 / sr)
+    i = int(np.argmin(np.abs(fr - frecuencia)))
+    return 20 * np.log10(esp[max(0, i - 2):i + 3].max() + 1e-20)
+
+
+class TestSinVoz(Base):
+    """S-163: un video sin voz — la musica es la base al objetivo del estilo, empieza en el
+    segundo de la pista que se dice, el audio del corte no entra y los efectos se refieren a
+    la musica ya ajustada. `--musica-desde` tambien vale con voz."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        audio = json.loads(ESTILO.read_text(encoding="utf-8"))["audio"]
+        cls.lufs = float(audio["voz"]["lufs"])
+        cls.tp_max = float(audio["voz"]["tp_max"])
+        cls.estilo = cls.estilo_con_musica(
+            "sin voz", {"nivel_db": -20.0, "ducking_db": 6.0, "entra_s": 0.0,
+                        "fundido_entrada_s": 0.0, "fundido_salida_s": 0.0})
+        cls.corte_sin_audio = cls.dir / "corte sin audio.mp4"
+        ffmpeg(["-f", "lavfi", "-i", "testsrc2=s=160x120:r=10:d=20", "-c:v", "libx264",
+                "-pix_fmt", "yuv420p", str(cls.corte_sin_audio)])
+        cls.corte_con_audio = cls.dir / "corte con audio ñ.mp4"
+        ffmpeg(["-f", "lavfi", "-i", "testsrc2=s=160x120:r=10:d=20",
+                "-f", "lavfi", "-i", "sine=frequency=2500:sample_rate=48000:duration=20",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                "-shortest", str(cls.corte_con_audio)])
+        cls.musica = cls.dir / "musica 60 ñ.wav"
+        sf.write(str(cls.musica), dos_frecuencias(60.0), 44100, subtype="PCM_16")
+
+    @classmethod
+    def estilo_con_musica(cls, nombre, musica):
+        datos = json.loads(ESTILO.read_text(encoding="utf-8"))
+        datos["audio"]["musica"] = musica
+        ruta = cls.dir / f"estilo {nombre}.json"
+        ruta.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+        return ruta
+
+    def invocar(self, efectos, nombre, voz=None, musica=None, estilo=None,
+                sin_voz=False, desde=None):
+        """Como `Base.invocar`, con las opciones nuevas y el corte sin voz por defecto."""
+        efx = self.dir / f"{nombre}.json"
+        efx.write_text(json.dumps({"efectos": efectos}, ensure_ascii=False), encoding="utf-8")
+        salida = self.dir / f"{nombre}.wav"
+        pista = Path(str(salida) + ".json")
+        for ruta in (salida, pista):
+            if ruta.exists():
+                ruta.unlink()
+        orden = [sys.executable, str(MEZCLAR), str(voz or self.corte_sin_audio), str(efx),
+                 str(self.kit), str(estilo or self.estilo), str(salida)]
+        if musica is not None:
+            orden += ["--musica", str(musica)]
+        if sin_voz:
+            orden += ["--sin-voz"]
+        if desde is not None:
+            orden += ["--musica-desde", str(desde)]
+        r = correr(orden)
+        datos = json.loads(pista.read_text(encoding="utf-8")) if pista.exists() else None
+        return r, datos, salida
+
+    def test_1_sin_voz_la_musica_es_la_base_al_objetivo_y_desde_su_segundo(self):
+        """Corte sin audio de 20 s y pista de 60 s con `--sin-voz --musica-desde 10`: dura
+        20 s (±1 muestra), queda en `audio.voz.lufs` (±0,5 LU) bajo `tp_max`, y la musica
+        empieza en el segundo 10 de la pista (300 Hz hasta el 10, 900 Hz despues)."""
+        r, j, salida = self.invocar([], "sv1", musica=self.musica, sin_voz=True, desde=10,
+                                    estilo=self.estilo)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(salida.is_file(), r.stdout + r.stderr)
+        self.assertEqual(j["modo"], "sin_voz", json.dumps(j, ensure_ascii=False))
+        self.assertEqual(j["musica"]["desde_s"], 10)
+        x = leer_wav(salida, estereo=True)
+        self.assertAlmostEqual(len(x) / SR, 20.0, delta=1.0 / SR,
+                               msg=f"la mezcla dura {len(x) / SR:.6f} s")
+        integrado, _, pico = medicion(salida)
+        self.assertAlmostEqual(integrado, self.lufs, delta=0.5,
+                               msg=json.dumps(j.get("mezcla"), ensure_ascii=False))
+        self.assertLessEqual(pico, self.tp_max + 1e-6, "el pico verdadero paso el techo")
+        self.assertAlmostEqual(frecuencia_dominante(x, 1.0), 900.0, delta=5.0,
+                               msg="la musica no empieza en el segundo 10 de la pista")
+        self.assertAlmostEqual(frecuencia_dominante(x, 15.0), 900.0, delta=5.0)
+        # Idempotencia: la misma invocacion deja la misma salida.
+        antes = salida.read_bytes()
+        r2, _, _ = self.invocar([], "sv1", musica=self.musica, sin_voz=True, desde=10,
+                                estilo=self.estilo)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertEqual(salida.read_bytes(), antes, "correr dos veces cambio la salida")
+
+    def test_2_el_audio_del_corte_no_entra_a_la_mezcla(self):
+        """Un corte CON audio (un tono de 2500 Hz) y `--sin-voz`: en la mezcla no aparece
+        ese tono (queda 40 dB bajo la musica) y la duracion es la del corte."""
+        r, j, salida = self.invocar([], "sv2", voz=self.corte_con_audio, musica=self.musica,
+                                    sin_voz=True, estilo=self.estilo)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(j["modo"], "sin_voz", json.dumps(j, ensure_ascii=False))
+        x = leer_wav(salida, estereo=True)
+        self.assertAlmostEqual(len(x) / SR, 20.0, delta=1.0 / SR)
+        ajeno = nivel_en(x, 2500.0) - nivel_en(x, 300.0)
+        self.assertLess(ajeno, -40.0, "el audio del corte entro a la mezcla")
+
+    def test_3_el_efecto_entra_en_su_muestra_al_nivel_del_estilo(self):
+        """Un ping en t=5: arranca en 5,000 s (±2 ms) y queda a `audio.sfx.niveles_db.ping`
+        de la musica ya ajustada (±1 dB)."""
+        r, j, salida = self.invocar([{"tipo": "ping", "t": 5.0}], "sv3", musica=self.musica,
+                                    sin_voz=True, estilo=self.estilo)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r2, j2, base = self.invocar([], "sv3_base", musica=self.musica, sin_voz=True,
+                                    estilo=self.estilo)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertEqual(j["efectos"][0]["nivel_de"], "estilo")
+        mezcla, sola = leer_wav(salida, estereo=True), leer_wav(base, estereo=True)
+        self.assertEqual(mezcla.shape, sola.shape, "la mezcla cambio de largo")
+        aislado = mezcla - sola
+        ping = leer_wav(self.kit / "ping.wav")
+        esperado = int(round(5.0 * SR))
+        ini, fin = esperado - 960, esperado + len(ping) + 960
+        corr = np.correlate(aislado[ini:fin, 0], ping, mode="valid")
+        arranque = ini + int(np.argmax(np.abs(corr)))
+        self.assertLessEqual(abs(arranque - esperado), int(TOL_MS * SR),
+                             f"el ping arranca en {arranque / SR:.4f} s")
+        medido = sonoridad(aislado[esperado:esperado + len(ping)])
+        self.assertAlmostEqual(medido, self.lufs - 14.0, delta=1.0,
+                               msg=json.dumps(j["efectos"][0], ensure_ascii=False))
+
+    def test_4_sin_voz_sin_pista_y_desde_fuera_de_la_pista(self):
+        """`--sin-voz` sin `--musica`, y `--musica-desde` mas alla de la pista: codigo 1,
+        con detalle y sin salida."""
+        r, j, salida = self.invocar([], "sv4_sin_pista", sin_voz=True, estilo=self.estilo)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("sin voz", r.stderr)
+        self.assertIn("música", r.stderr)
+        self.assertFalse(salida.exists())
+        self.assertFalse(Path(str(salida) + ".json").exists())
+
+        r, j, salida = self.invocar([], "sv4_desde", musica=self.musica, sin_voz=True,
+                                    desde=70, estilo=self.estilo)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertTrue(r.stderr.strip(), "sin detalle del error")
+        self.assertFalse(salida.exists())
+        self.assertFalse(Path(str(salida) + ".json").exists())
+
+    def test_5_con_voz_la_pista_empieza_donde_se_dice(self):
+        """Con voz y `--musica-desde 10`: la musica empieza en el segundo 10 de la pista
+        (900 Hz desde el arranque) y el resto queda como hoy."""
+        estilo = self.estilo_con_musica(
+            "con voz", {"nivel_db": -24.0, "ducking_db": 0, "entra_s": 0.0,
+                        "fundido_entrada_s": 0.0, "fundido_salida_s": 0.0})
+        r, j, salida = self.invocar([], "sv5", voz=self.voz, musica=self.musica, desde=10,
+                                    estilo=estilo)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(j["modo"], "voz", json.dumps(j, ensure_ascii=False))
+        self.assertEqual(j["musica"]["desde_s"], 10)
+        self.assertAlmostEqual(j["musica"]["con_voz_lufs"], self.voz_i - 24.0, delta=TOL_LU)
+        r2, _, sin = self.invocar([], "sv5_sin", voz=self.voz, estilo=estilo)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        aislada = leer_wav(salida, estereo=True) - leer_wav(sin, estereo=True)
+        self.assertAlmostEqual(len(aislada) / SR, DUR_VOZ, delta=0.005)
+        self.assertAlmostEqual(frecuencia_dominante(aislada, 1.0), 900.0, delta=5.0,
+                               msg="la musica no empieza en el segundo 10 de la pista")
+
+    def test_6_sin_voz_y_estilo_sin_fundidos_mezcla_igual_y_avisa(self):
+        """`--sin-voz --musica` con un estilo cuyo `audio.musica` es null: mezcla igual, sin
+        fundidos (0 y 0), con el aviso impreso y en el `.json`."""
+        r, j, salida = self.invocar([], "sv6", musica=self.musica, sin_voz=True,
+                                    estilo=ESTILO)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        aviso = "el estilo no dice fundidos de musica: sin fundidos"
+        self.assertIn(aviso, r.stdout + r.stderr)
+        self.assertEqual(j["aviso"], aviso, json.dumps(j, ensure_ascii=False))
+        self.assertEqual(j["musica"]["fundidos_s"], [0.0, 0.0])
+        x = leer_wav(salida, estereo=True)
+        self.assertAlmostEqual(len(x) / SR, 20.0, delta=1.0 / SR)
+        self.assertAlmostEqual(medicion(salida)[0], self.lufs, delta=0.5)
+        self.assertGreater(rms_db(x[:int(0.1 * SR)]) - rms_db(x), -3.0,
+                           "la musica arranca con un fundido que el estilo no pide")
+
+    def test_7_musica_desde_sin_pista_es_error(self):
+        """`--musica-desde` sin `--musica`: codigo 1, con detalle y sin salida."""
+        r, j, salida = self.invocar([], "sv7", voz=self.voz, desde=10, estilo=ESTILO)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("--musica", r.stderr)
+        self.assertFalse(salida.exists())
+        self.assertFalse(Path(str(salida) + ".json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

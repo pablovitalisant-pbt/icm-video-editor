@@ -1,0 +1,32 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\hacer-cuerpo-DXHlGrICgFc\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 58.873,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [],
+  "resumen": {
+    "n": 0,
+    "por_banda": {
+      "sub": 0,
+      "medio": 0,
+      "agudo": 0
+    },
+    "con_evento_cercano": 0,
+    "en_primeros_35s": 0,
+    "mediana_delta_evento_ms": null
+  },
+  "hojas": []
+}

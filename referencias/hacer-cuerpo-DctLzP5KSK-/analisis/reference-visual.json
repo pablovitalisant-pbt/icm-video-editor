@@ -1,0 +1,333 @@
+{
+ "referencia": "hacer-cuerpo-DctLzP5KSK-",
+ "fecha": "2026-10-28",
+ "formato_origen": "reel 9:16, 720x1280, 30 fps, 34.55 s, sin voz (texto en pantalla + musica)",
+ "fuentes": {
+  "eventos": "eventos/eventos.json",
+  "hojas_eventos": [
+   "eventos/hojas/eventos_01.png"
+  ],
+  "secuencias": [
+   "secuencias/s1_mancha_rosa_revela.png",
+   "secuencias/s2_rotulos_caja_entran.png",
+   "secuencias/s3_linea_y_rotulo.png",
+   "secuencias/s4_notas_se_escriben.png",
+   "secuencias/s5_ventana_y2k.png",
+   "secuencias/s6_texto_en_circulo.png"
+  ]
+ },
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 11,
+   "cortes": 8,
+   "animaciones": 3,
+   "por_minuto": 19.1,
+   "mediana_entre_eventos_s": 3.2
+  },
+  "gancho": "reel corto: el titulo de portada esta en pantalla desde el cuadro 0 y el primer cambio cae antes de 1-3 s; ritmo parejo de ~3 s por plano todo el video",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": "ver suaves",
+  "sincronia_palabra": {
+   "aplica": false,
+   "motivo": "no hay voz; la letra de la cancion no marca los cortes (delta_palabra_ms sin sentido)"
+  }
+ },
+ "estados": {
+  "ALUMNA_BARRA": "alumna (top celeste, falda negra, calcetines) en la barra",
+  "AMALIA_PELOTA": "Amalia con pelota blanda y mancuernas rosadas en la barra",
+  "AMALIA_SUELO": "Amalia en el suelo/plancha frente a la barra",
+  "APP": "grabacion de pantalla de la app de reservas",
+  "CELULAR_MANO": "mano sosteniendo un celular, imagen en blanco y negro",
+  "COLLAGE_BN": "collage de fotos de ballet en blanco y negro",
+  "ESTUDIO": "paneo lento del estudio (repisas rosadas, espejo)",
+  "PAGO": "grabacion de pantalla del pago",
+  "PLANO_VACIO": "barra y suelo sin persona, con pelota y mancuerna",
+  "PORTADA_ROSA": "fondo rosa liso a pantalla completa con titulo encima (primer cuadro)"
+ },
+ "camara": {
+  "tipo": "celular fijo en tripode, plano entero, angulo levemente picado; sin movimientos salvo paneos lentos del estudio",
+  "jump_cuts": "casi no; se cambia de toma o de persona",
+  "zoom_enfasis": "no hay zoom sobre la persona"
+ },
+ "elementos": {
+  "titulo_guion": {
+   "donde": "tercio superior, desplazado a la derecha",
+   "forma": "caligrafica rosa palido (#F8C8E0) con resplandor suave, grande; casi siempre acompana a una palabra serif blanca (\"¿Que es?\" + \"Barre\", \"Si estas en\" + \"Arica\")",
+   "entrada": "se escribe de izquierda a derecha en ~0,8 s (como trazo de pluma)",
+   "salida": "fundido"
+  },
+  "frase_serif": {
+   "donde": "arriba al centro o arriba",
+   "forma": "serif de alto contraste (tipo didona), blanca o negra, fina; minusculas o versalitas espaciadas (\"LUNES a JUEVES\", \"ARICA\")",
+   "entrada": "fundido ~0,3-0,5 s; a veces letra por letra o maquina de escribir con cursor",
+   "salida": "fundido"
+  },
+  "recortes": {
+   "donde": "centro o abajo al centro",
+   "forma": "letras de diario recortadas (negras sobre papel blanco con bordes de cuaderno), palabras apiladas",
+   "entrada": "de golpe",
+   "vida": "las letras cambian de recorte cada ~0,25 s (stop motion)"
+  },
+  "neon": {
+   "forma": "numeros y horas en rosa neon (#F870C0) con resplandor, serif",
+   "entrada": "fundido escalonado de arriba abajo en ~0,4 s"
+  },
+  "rotulo_caja": {
+   "forma": "sans negrita en MAYUSCULAS, negro sobre caja blanca; una palabra clave en rosa",
+   "entrada": "de izquierda a derecha, renglon por renglon"
+  },
+  "cita_caja": {
+   "forma": "sans negrita chica, negra sobre cajas blancas por renglon, con un icono de comillas rosado arriba",
+   "entrada": "renglon a renglon con la frase"
+  },
+  "lista_rosa": {
+   "forma": "sans negrita grande rosa palido, alineada a la izquierda (dias, horas)",
+   "entrada": "item por item de arriba abajo"
+  },
+  "ventana_y2k": {
+   "forma": "ventana rosada estilo Y2K (barra de titulo con botones, borde doble, estrellas, corazones) con texto sans rosa oscuro",
+   "entrada": "pop con estrellas que brillan"
+  },
+  "notas": {
+   "forma": "ventana de Notas del iPhone en rosa con linea magenta vertical y estrellas",
+   "entrada": "el texto se escribe solo (maquina de escribir)"
+  },
+  "texto_curvo": {
+   "forma": "frase en guion o serif sobre una curva circular alrededor de la persona",
+   "entrada": "se escribe a lo largo de la curva"
+  },
+  "titulo_barre": {
+   "forma": "\"Barre\" sans redondeada negrita magenta (#C83070) sobre etiquetas de papel con estrellas rosadas alrededor",
+   "entrada": "sello rapido ~0,2 s"
+  },
+  "mano_cursor": {
+   "forma": "mano de dibujo (contorno negro) que toca la pantalla, con destello",
+   "donde": "sobre grabaciones de pantalla"
+  },
+  "marca_agua": {
+   "forma": "logo de CapCut abajo a la derecha (DXHlGrICgFc): editado en CapCut"
+  }
+ },
+ "animaciones": {
+  "entrada_texto": "fundido corto (0,3-0,5 s) o escritura (guion que se traza, maquina de escribir con cursor, letra por letra)",
+  "portada": "rosa liso con el titulo, que se abre con mancha liquida o papel rasgado en ~1 s",
+  "escalonado": "listas item por item de arriba abajo",
+  "stop_motion": "letras recortadas que cambian de recorte cada ~0,25 s",
+  "entre_planos": "corte seco casi siempre; zoom de paso solo para entrar a la pantalla del celular"
+ },
+ "colores_observados": {
+  "nota": "medidos en cuadros de 720 px agrupados de a 8: aproximados",
+  "fondo_portada": "#F8C8E8 / #F8C0D8 rosa bebe",
+  "acento_principal": "#C83070 magenta (titulo Barre)",
+  "neon": "#F870C0 rosa neon con resplandor",
+  "guion": "#F8C8E0 rosa palido",
+  "y2k": "#F888C0 rosa medio",
+  "texto": "blanco (serif sobre la pared blanca del estudio) y negro (citas y recortes)"
+ },
+ "composicion_9_16": {
+  "persona": "centrada, plano entero, ocupa la mitad inferior",
+  "texto": "tercio superior (titulos, citas) o bajo la persona (recortes, ventanas); nunca tapa a la bailarina"
+ },
+ "no_observado": [
+  "voz en off",
+  "subtitulos continuos",
+  "zoom o reencuadre sobre la persona",
+  "emojis",
+  "camara en mano",
+  "B-roll de stock"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 0.37,
+   "de": "PORTADA_ROSA",
+   "a": "AMALIA_SUELO",
+   "que": "mancha rosa liquida que se abre desde abajo y revela la toma; el titulo \"Barre\" con estrellas entra antes, sobre el rosa",
+   "transicion": "TRANS_MANCHA",
+   "pico": 5.758,
+   "clase_medida": "animacion"
+  },
+  {
+   "n": 2,
+   "t": 3.57,
+   "de": "AMALIA_SUELO",
+   "a": "AMALIA_SUELO",
+   "que": "salto dentro de la misma toma (se saltan segundos del ejercicio)",
+   "transicion": "CORTE_SECO",
+   "pico": 4.608,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 3,
+   "t": 6.77,
+   "de": "AMALIA_SUELO",
+   "a": "ESTUDIO",
+   "que": "paneo del estudio; entra \"Arica\" serif blanca grande letra por letra",
+   "transicion": "CORTE_SECO",
+   "pico": 18.059,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 4,
+   "t": 10.5,
+   "de": "ESTUDIO",
+   "a": "AMALIA_PELOTA",
+   "que": "arabesque sobre pelota; se dibuja una linea con punto (tipo pin) y entra el rotulo \"HORARIOS Y CLASES FLEXIBLES\"",
+   "transicion": "CORTE_SECO",
+   "pico": 17.49,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 5,
+   "t": 16.03,
+   "de": "AMALIA_PELOTA",
+   "a": "PLANO_VACIO",
+   "que": "plano sin persona; entra una ventana de Notas rosada que se escribe sola (precios)",
+   "transicion": "CORTE_SECO",
+   "pico": 12.528,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 6,
+   "t": 20.47,
+   "de": "PLANO_VACIO",
+   "a": "CELULAR_MANO",
+   "que": "mano con celular, todo en blanco y negro salvo los iconos",
+   "transicion": "CORTE_SECO",
+   "pico": 34.202,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 7,
+   "t": 21.17,
+   "de": "CELULAR_MANO",
+   "a": "COLLAGE_BN",
+   "que": "zoom hacia la pantalla del celular hasta llenar el cuadro",
+   "transicion": "TRANS_ZOOM",
+   "pico": 7.31,
+   "clase_medida": "animacion"
+  },
+  {
+   "n": 8,
+   "t": 25.53,
+   "de": "COLLAGE_BN",
+   "a": "APP",
+   "que": "se entra a la app (splash) con ventana Y2K rosada abajo",
+   "transicion": "TRANS_ZOOM",
+   "pico": 6.656,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 9,
+   "t": 26.3,
+   "de": "APP",
+   "a": "APP",
+   "que": "pantalla de agenda con mano-cursor que toca",
+   "transicion": "CORTE_SECO",
+   "pico": 14.448,
+   "clase_medida": "animacion"
+  },
+  {
+   "n": 10,
+   "t": 27.1,
+   "de": "APP",
+   "a": "PAGO",
+   "que": "pantalla de pago con ventana Y2K \"Diferentes metodos de pago\"",
+   "transicion": "CORTE_SECO",
+   "pico": 13.138,
+   "clase_medida": "corte"
+  },
+  {
+   "n": 11,
+   "t": 29.5,
+   "de": "PAGO",
+   "a": "ALUMNA_BARRA",
+   "que": "alumna en la barra; texto guion rosa en circulo alrededor de ella \"Ven a disfrutar de tu cuerpo en movimiento\"",
+   "transicion": "CORTE_SECO",
+   "pico": 23.58,
+   "clase_medida": "corte"
+  }
+ ],
+ "suaves": [
+  {
+   "n": 1,
+   "t": 0.97,
+   "tipo": "gradual",
+   "clase": "MANCHA_REVELA",
+   "que": "la mancha rosa termina de abrirse"
+  },
+  {
+   "n": 2,
+   "t": 2.17,
+   "tipo": "pico",
+   "clase": "SIN_EDICION",
+   "que": "movimiento de Amalia"
+  },
+  {
+   "n": 3,
+   "t": 2.77,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION",
+   "que": ""
+  },
+  {
+   "n": 4,
+   "t": 4.63,
+   "tipo": "pico",
+   "clase": "SIN_EDICION",
+   "que": ""
+  },
+  {
+   "n": 5,
+   "t": 7.4,
+   "tipo": "gradual",
+   "clase": "FRASE_NUEVA",
+   "que": "rotulos en caja (SECTOR CENTRO / CLASES PERSONALIZADAS / MAXIMO 6 PERSONAS) entran de izquierda a derecha"
+  },
+  {
+   "n": 6,
+   "t": 7.9,
+   "tipo": "gradual",
+   "clase": "FRASE_NUEVA",
+   "que": ""
+  },
+  {
+   "n": 7,
+   "t": 8.4,
+   "tipo": "gradual",
+   "clase": "FRASE_NUEVA",
+   "que": ""
+  },
+  {
+   "n": 8,
+   "t": 8.9,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION",
+   "que": "paneo de camara"
+  },
+  {
+   "n": 9,
+   "t": 9.4,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION",
+   "que": "paneo de camara"
+  },
+  {
+   "n": 10,
+   "t": 22.17,
+   "tipo": "gradual",
+   "clase": "ZOOM_ANIMADO",
+   "que": "zoom a la pantalla del celular"
+  },
+  {
+   "n": 11,
+   "t": 22.93,
+   "tipo": "pico",
+   "clase": "ZOOM_ANIMADO",
+   "que": ""
+  }
+ ]
+}
