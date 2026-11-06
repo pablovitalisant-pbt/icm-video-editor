@@ -353,7 +353,8 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 **A-054** (2026-11-05, Pablo) — El video final de un cliente del agente de ventas queda de inmediato en su carpeta de entrega.
 - (Pablo) "Debemos modificar el ICM para que el video final quede de inmediato en la carpeta de entrega correspondiente para que Andrés los pueda detectar de inmediato y enviárselo al cliente."
 - Se adopta:
-  - B01 busca el negocio (el que nombra Pablo o el nombre de la carpeta del material) en el índice de prospectos del agente de ventas y anota `entrega_andres` en `video.md`: la carpeta `prospectos/<id>/entregas` de ese prospecto, o `ninguna` si no hay un solo resultado. Va en el "Decidí yo" de B05, donde Pablo lo corrige.
+  - B01 identifica al cliente por el material, no por nombres: busca los videos del material, por tamaño y hash, en `prospectos/*/material/` del agente de ventas (lo que Pablo baja de WhatsApp es el mismo archivo que guardó el agente). Un solo id: `entrega_andres` es su carpeta `prospectos/<id>/entregas`; ninguno o más de uno: `ninguna`. El negocio y el número van en el "Decidí yo" de B05, donde Pablo lo corrige.
+  - (Pablo, 2026-11-05) Que nunca se le envíe el video al cliente equivocado. Por eso no se usa el nombre: medido ese día, el nombre de la carpeta de Amalia Luna no coincidía con ningún negocio y el hash la encontró como "Pilates + Ballet + Barré".
   - B12, con el QA en `ok`, copia `FINAL.mp4` a esa carpeta con un nombre que no se repite (`<id>-<AAAAMMDD-HHMM>.mp4`), así una corrección del cliente (A-053) nunca pisa una entrega anterior. El agente de ventas lo detecta y lo envía.
 - Sin probar: la copia de B12 con un video real.
 
@@ -402,4 +403,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-23 — A-051 b-roll IA de imagen a video con el método UGC real (foto real transformada en una sola pasada, sin deepfake, y animada); `ia_imagen` cuenta para el mismo tope que `ia`.
 - 2026-10-28 — A-052 un video sin voz se edita por la misma ruta: el texto en pantalla narra (sus palabras toman el lugar de las dichas en `cortes.json`) y la música es el audio.
 - 2026-10-28 — A-053 correcciones del cliente sobre un video entregado: vueltas de B11 anotadas en `correcciones/cliente-<N>.md`, nueva entrega sin perder `FINAL-v<N>.mp4`.
-- 2026-11-05 — A-054 el video final de un cliente del agente de ventas se copia en B12 a su carpeta de entrega (`entrega_andres` de `video.md`, que busca B01).
+- 2026-11-05 — A-054 el video final de un cliente del agente de ventas se copia en B12 a su carpeta de entrega (`entrega_andres` de `video.md`, que B01 saca por el hash del material).

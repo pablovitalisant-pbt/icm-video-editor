@@ -29,5 +29,5 @@ Sin parada nueva (Pablo ya aprobó en B11).
 ## Medido
 
 - 2026-10-01, `pbravo-cambio-paradigma-reel`: FINAL.mp4 = candidato de la ronda 2 de B11 (mismo hash), 59,9 s, 75 MB; `_sistema\herramientas\qa_final.py` 76/76 en ~10 s.
-- 2026-11-05, A-054: la búsqueda de B01 paso 8 en el índice del agente de ventas, corrida en la PC: "Jeison Quintana" y "Centro Integral LyB Arica" dan un id cada uno; "raw footage ballet Amalia Luna" y "barber" dan ninguno (`entrega_andres: ninguna`). La copia del paso 2b todavía no se corrió con un video real.
+- 2026-11-05, A-054: la búsqueda por hash de B01 paso 8, corrida en la PC con tres materiales reales bajados de WhatsApp: Jeison Quintana → `p56926311008`, Centro Integral LyB Arica → `p56942643629`, Amalia Luna → `p56961450908` (Pilates + Ballet + Barré; por nombre no aparecía). Los 3 clips de Jeison tienen el mismo MD5 que sus archivos en `material/`. La copia del paso 2b todavía no se corrió con un video real.
 - 2026-10-01, prueba de punta a punta (auditoría): `Copy-Item` a `final\FINAL.mp4` falla si no existe la carpeta `final`; creada, mismo hash y `qa-final.json` con `ok` en `true`.
