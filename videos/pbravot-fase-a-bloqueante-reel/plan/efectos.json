@@ -1,0 +1,44 @@
+{
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 0.0
+    },
+    {
+      "tipo": "whoosh",
+      "t": 1.057
+    },
+    {
+      "tipo": "pop",
+      "t": 5.06
+    },
+    {
+      "tipo": "whoosh",
+      "t": 9.959
+    },
+    {
+      "tipo": "pop",
+      "t": 12.004
+    },
+    {
+      "tipo": "whoosh",
+      "t": 19.588
+    },
+    {
+      "tipo": "whoosh",
+      "t": 33.737
+    },
+    {
+      "tipo": "pop",
+      "t": 42.496
+    },
+    {
+      "tipo": "ding",
+      "t": 50.178
+    },
+    {
+      "tipo": "whoosh",
+      "t": 45.371
+    }
+  ]
+}

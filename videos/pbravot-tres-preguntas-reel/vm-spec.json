@@ -1,0 +1,12 @@
+{
+ "graficos": [
+  {"idea": "Tres preguntas para saber si el contrato está claro, una por golpe", "funcion_grafico": "segmentación del contenido", "catalogo": true,
+   "golpes": [[1, "tres", "tres preguntas para revisar el contrato"], [2, "primera", "1: qué vamos a hacer exactamente"], [6, "segunda", "2: qué va a recibir la persona"], [10, "tercera", "3: qué pasa cuando algo sale distinto"]],
+   "hasta": [12, "pues"]},
+  {"idea": "Si falta una respuesta, quedan cosas por decidir", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[13, "decidir", "falta una respuesta: quedan cosas por decidir"]], "hasta": [14, "sí"]},
+  {"idea": "El contrato se escribe para que dos personas entiendan lo mismo", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[14, "personas", "dos personas leen el contrato"], [15, "mismo", "y entienden exactamente lo mismo"]], "hasta": "fin"}
+ ],
+ "efectos": [["golpe_grave", 1, "entonces"], ["ding", 16, "sígueme"]]
+}

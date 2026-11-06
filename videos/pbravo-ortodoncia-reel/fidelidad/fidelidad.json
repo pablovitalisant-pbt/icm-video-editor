@@ -1,0 +1,139 @@
+{
+  "medidas": "estilos\\edicion\\servicios-digitales-pbt-jack-roberts\\medidas.json",
+  "duracion_s": 55.572,
+  "tolerancia": {
+    "relativa": 0.15,
+    "db": 1.5,
+    "minimos": {
+      "_s": 0.1,
+      "_pct": 3.0,
+      "_por_min": 1.0,
+      "habla.palabras_por_s": 0.1
+    }
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "video": 15.115,
+      "min": 52.776,
+      "max": 52.776,
+      "banda": [
+        44.86,
+        60.692
+      ],
+      "tolerancia": 7.916,
+      "estado": "bajo"
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "video": 3.867,
+      "min": 1.101,
+      "max": 1.101,
+      "banda": [
+        0.936,
+        1.266
+      ],
+      "tolerancia": 0.165,
+      "estado": "sobre"
+    },
+    "habla.palabras_por_s": {
+      "video": 2.85,
+      "min": 3.52,
+      "max": 3.52,
+      "banda": [
+        2.992,
+        4.048
+      ],
+      "tolerancia": 0.528,
+      "estado": "bajo"
+    },
+    "habla.tiempo_hablando_pct": {
+      "video": 69.1,
+      "min": 74.7,
+      "max": 74.7,
+      "banda": [
+        63.495,
+        85.905
+      ],
+      "tolerancia": 11.205,
+      "estado": "dentro"
+    },
+    "habla.pausa_mediana_s": {
+      "video": 0.1,
+      "min": 0.0,
+      "max": 0.0,
+      "banda": [
+        -0.1,
+        0.1
+      ],
+      "tolerancia": 0.1,
+      "estado": "dentro"
+    },
+    "habla.pausa_p90_s": {
+      "video": 0.3,
+      "min": 0.2,
+      "max": 0.2,
+      "banda": [
+        0.1,
+        0.3
+      ],
+      "tolerancia": 0.1,
+      "estado": "dentro"
+    },
+    "habla.pausas_mas_03_por_min": {
+      "video": 14.036,
+      "min": 2.034,
+      "max": 2.034,
+      "banda": [
+        1.034,
+        3.034
+      ],
+      "tolerancia": 1.0,
+      "estado": "sobre"
+    },
+    "voz.lufs": {
+      "video": -13.5,
+      "min": -13.5,
+      "max": -13.5,
+      "banda": [
+        -15.0,
+        -12.0
+      ],
+      "tolerancia": 1.5,
+      "estado": "dentro"
+    },
+    "efectos.por_min": {
+      "video": 11.876,
+      "min": 0.0,
+      "max": 0.0,
+      "banda": [
+        -1.0,
+        1.0
+      ],
+      "tolerancia": 1.0,
+      "estado": "sobre"
+    },
+    "final.lufs": {
+      "video": -13.5,
+      "min": -12.6,
+      "max": -12.6,
+      "banda": [
+        -14.1,
+        -11.1
+      ],
+      "tolerancia": 1.5,
+      "estado": "dentro"
+    }
+  },
+  "musica": {
+    "estilo": true,
+    "video": false,
+    "estado": "fuera"
+  },
+  "fuera": [
+    "ritmo.eventos_por_min: 15.115 bajo la banda 44.860–60.692",
+    "ritmo.mediana_entre_eventos_s: 3.867 sobre la banda 0.936–1.266",
+    "habla.palabras_por_s: 2.850 bajo la banda 2.992–4.048",
+    "habla.pausas_mas_03_por_min: 14.036 sobre la banda 1.034–3.034",
+    "efectos.por_min: 11.876 sobre la banda -1.000–1.000",
+    "el estilo lleva música y el video no"
+  ]
+}

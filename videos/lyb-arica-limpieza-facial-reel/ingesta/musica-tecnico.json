@@ -1,0 +1,64 @@
+{
+  "archivo": "Glowing Skin.mp3",
+  "ruta": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\Glowing Skin.mp3",
+  "tamano_bytes": 4928300,
+  "contenedor": {
+    "formato": "mp3",
+    "duracion_s": 213.3335,
+    "bitrate_bps": 184811,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "audio",
+      "codec": "mp3",
+      "duracion_s": 213.3335
+    },
+    {
+      "index": 1,
+      "tipo": "video",
+      "codec": "mjpeg",
+      "duracion_s": 213.3335
+    }
+  ],
+  "video": {
+    "index": 1,
+    "codec": "mjpeg",
+    "perfil": "Baseline",
+    "pix_fmt": "yuvj420p",
+    "ancho_guardado": 360,
+    "alto_guardado": 360,
+    "rotacion": 0,
+    "ancho": 360,
+    "alto": 360,
+    "relacion_aspecto": "1:1",
+    "fps_nominal": "90000/1",
+    "fps_promedio": "0/0",
+    "fps": null,
+    "cfr": false,
+    "n_frames": 1,
+    "duracion_s": 213.3335,
+    "bitrate_bps": null
+  },
+  "audio": {
+    "index": 0,
+    "codec": "mp3",
+    "sample_rate": 48000,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 183868,
+    "duracion_s": 213.3335,
+    "loudness": {
+      "integrado_lufs": -14.9,
+      "rango_lra": 6.3,
+      "pico_verdadero_dbtp": 0.0
+    }
+  },
+  "tiempo": {
+    "base": "vfr",
+    "fps": null,
+    "regla": "cuadro = el de t_s más cercano sin pasarse, en archivo_frames",
+    "archivo_frames": "musica-tecnico.frames.csv"
+  }
+}

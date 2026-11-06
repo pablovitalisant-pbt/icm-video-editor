@@ -1,0 +1,12 @@
+n	t	de	a	que	transicion
+1	0.866667	PIE_PROCESO	PIE_PROCESO	fresa en el talón: mismo paso, otro encuadre	CORTE_SECO
+2	2.633333	PIE_PROCESO	PIE_PROCESO	talón -> aceite cayendo sobre la planta	CORTE_SECO
+3	4.0	PIE_PROCESO	PIE_PROCESO	aceite -> plano más cerrado de la planta brillante	CORTE_SECO
+4	5.433333	PIE_PROCESO	PIE_OSCURO	planta -> mano con guante negro tomando el pie, plano más oscuro	CORTE_SECO
+5	6.233333	PIE_OSCURO	PIE_PROCESO	plano oscuro (la mano tapa la luz, quiebre de la música 5,6-6,8 s) -> masaje con guante	CORTE_SECO
+6	7.3	PIE_PROCESO	PIE_PROCESO	masaje -> fresa en el talón	CORTE_SECO
+7	8.433333	PIE_PROCESO	PIE_PROCESO	fresa: otro ángulo del mismo paso	CORTE_SECO
+8	9.4	PIE_PROCESO	PIE_RESULTADO	fresa de costado -> planta completa de frente, bien iluminada	CORTE_SECO
+9	9.966667	PIE_RESULTADO	PIE_RESULTADO	planta de frente: fresa en otro punto (corte con movimiento)	CORTE_SECO
+10	11.266667	PIE_RESULTADO	PIE_RESULTADO	fresa -> aceite cayendo sobre la planta lisa (remate)	CORTE_SECO
+11	13.833333	PIE_RESULTADO	FIN	último cuadro del video	

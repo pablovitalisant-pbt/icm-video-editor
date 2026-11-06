@@ -68,3 +68,6 @@ _sistema/hyperframes/iconos/iconos-*.svg
 # Herramienta de Google Flow (S-158): dependencias y salidas de prueba
 _sistema/flow/node_modules/
 _sistema/flow/out/
+
+# Renders de Remotion a medio escribir
+*.remotion-in-progress

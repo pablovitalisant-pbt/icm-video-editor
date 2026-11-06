@@ -1,0 +1,28 @@
+{
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 0.427
+    },
+    {
+      "tipo": "click",
+      "t": 2.958
+    },
+    {
+      "tipo": "click",
+      "t": 15.005
+    },
+    {
+      "tipo": "click",
+      "t": 31.763
+    },
+    {
+      "tipo": "click",
+      "t": 40.067
+    },
+    {
+      "tipo": "pop",
+      "t": 59.273
+    }
+  ]
+}

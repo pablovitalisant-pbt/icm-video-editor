@@ -1,0 +1,202 @@
+{
+  "medidas": "estilos\\edicion\\maccim-pr\\medidas.json",
+  "duracion_s": 56.0,
+  "tolerancia": {
+    "relativa": 0.15,
+    "db": 1.5,
+    "minimos": {
+      "_s": 0.1,
+      "_pct": 3.0,
+      "_por_min": 1.0,
+      "habla.palabras_por_s": 0.1
+    }
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "video": 34.286,
+      "min": 6.137,
+      "max": 42.614,
+      "banda": [
+        3.239,
+        45.512
+      ],
+      "tolerancia": 2.898,
+      "estado": "dentro"
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "video": 2.0,
+      "min": 0.733,
+      "max": 3.708,
+      "banda": [
+        0.485,
+        3.956
+      ],
+      "tolerancia": 0.248,
+      "estado": "dentro"
+    },
+    "habla.palabras_por_s": {
+      "video": 0.73,
+      "min": 2.04,
+      "max": 4.12,
+      "banda": [
+        1.646,
+        4.514
+      ],
+      "tolerancia": 0.394,
+      "estado": "bajo"
+    },
+    "habla.tiempo_hablando_pct": {
+      "video": 346.8,
+      "min": 58.8,
+      "max": 80.2,
+      "banda": [
+        48.93,
+        90.07
+      ],
+      "tolerancia": 9.87,
+      "estado": "sobre"
+    },
+    "habla.pausa_mediana_s": {
+      "video": 0.0,
+      "min": 0.0,
+      "max": 0.1,
+      "banda": [
+        -0.1,
+        0.2
+      ],
+      "tolerancia": 0.1,
+      "estado": "dentro"
+    },
+    "habla.pausa_p90_s": {
+      "video": 0.0,
+      "min": 0.2,
+      "max": 0.5,
+      "banda": [
+        0.1,
+        0.6
+      ],
+      "tolerancia": 0.1,
+      "estado": "bajo"
+    },
+    "habla.pausas_mas_03_por_min": {
+      "video": 0.0,
+      "min": 0.0,
+      "max": 33.838,
+      "banda": [
+        -1.593,
+        35.431
+      ],
+      "tolerancia": 1.593,
+      "estado": "dentro"
+    },
+    "voz.lufs": {
+      "video": null,
+      "min": -56.7,
+      "max": -13.3,
+      "banda": null,
+      "tolerancia": 1.5,
+      "estado": "sin_dato_video"
+    },
+    "efectos.por_min": {
+      "video": 1.071,
+      "min": 0.0,
+      "max": 0.0,
+      "banda": [
+        -1.0,
+        1.0
+      ],
+      "tolerancia": 1.0,
+      "estado": "sobre"
+    },
+    "final.lufs": {
+      "video": -14.2,
+      "min": -14.2,
+      "max": -10.8,
+      "banda": [
+        -15.7,
+        -9.3
+      ],
+      "tolerancia": 1.5,
+      "estado": "dentro"
+    },
+    "color.luma_media": {
+      "video": 0.436,
+      "min": 0.195,
+      "max": 0.601,
+      "banda": [
+        0.126,
+        0.67
+      ],
+      "tolerancia": 0.069,
+      "estado": "dentro"
+    },
+    "color.contraste": {
+      "video": 0.729,
+      "min": 0.473,
+      "max": 0.826,
+      "banda": [
+        0.364,
+        0.935
+      ],
+      "tolerancia": 0.109,
+      "estado": "dentro"
+    },
+    "color.saturacion": {
+      "video": 0.187,
+      "min": 0.161,
+      "max": 0.261,
+      "banda": [
+        0.131,
+        0.291
+      ],
+      "tolerancia": 0.03,
+      "estado": "dentro"
+    },
+    "color.temperatura": {
+      "video": 0.053,
+      "min": -0.035,
+      "max": 0.076,
+      "banda": [
+        -0.065,
+        0.106
+      ],
+      "tolerancia": 0.03,
+      "estado": "dentro"
+    },
+    "color.tinte": {
+      "video": -0.01,
+      "min": -0.02,
+      "max": 0.004,
+      "banda": [
+        -0.05,
+        0.034
+      ],
+      "tolerancia": 0.03,
+      "estado": "dentro"
+    },
+    "color.vineta": {
+      "video": null,
+      "min": 0.81,
+      "max": 1.986,
+      "banda": null,
+      "tolerancia": 0.149,
+      "estado": "sin_dato_video"
+    }
+  },
+  "musica": {
+    "estilo": true,
+    "video": true,
+    "estado": "dentro"
+  },
+  "subtitulos": {
+    "estilo": false,
+    "video": null,
+    "estado": "sin_comparar"
+  },
+  "fuera": [
+    "habla.palabras_por_s: 0.730 bajo la banda 1.646–4.514",
+    "habla.tiempo_hablando_pct: 346.800 sobre la banda 48.930–90.070",
+    "habla.pausa_p90_s: 0.000 bajo la banda 0.100–0.600",
+    "efectos.por_min: 1.071 sobre la banda -1.000–1.000"
+  ]
+}

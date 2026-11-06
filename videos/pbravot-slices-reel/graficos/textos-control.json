@@ -1,0 +1,142 @@
+{
+  "textos": [
+    {
+      "desde_s": 1.25,
+      "hasta_s": 4.43,
+      "texto": "Modificación ¿HASTA DÓNDE?",
+      "grafico": "g01",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 2.43,
+      "hasta_s": 4.43,
+      "texto": "Gigante FUERA DE CONTROL",
+      "grafico": "g01",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 6.08,
+      "hasta_s": 11.93,
+      "texto": "Trozos UNO A LA VEZ",
+      "grafico": "g02",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 10.15,
+      "hasta_s": 13.93,
+      "texto": "Unidad TAREA REVISABLE",
+      "grafico": "g02",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 11.93,
+      "hasta_s": 13.93,
+      "texto": "Porción COMO UNA TORTA",
+      "grafico": "g02",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 22.21,
+      "hasta_s": 27.56,
+      "texto": "Primero ALTA DE ORDEN",
+      "grafico": "g03",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 26.74,
+      "hasta_s": 28.26,
+      "texto": "Informes DESPUÉS",
+      "grafico": "g03",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 27.56,
+      "hasta_s": 31.14,
+      "texto": "Cuentas DESPUÉS",
+      "grafico": "g03",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 28.26,
+      "hasta_s": 31.14,
+      "texto": "Avisos DESPUÉS",
+      "grafico": "g03",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 34.44,
+      "hasta_s": 41.59,
+      "texto": "200 TOPE POR TAREA",
+      "grafico": "g04",
+      "comun": 0.3333,
+      "repite": false,
+      "palabras_repetidas": [
+        "200"
+      ]
+    },
+    {
+      "desde_s": 37.42,
+      "hasta_s": 41.59,
+      "texto": "Partir en dos MINI TAREAS",
+      "grafico": "g04",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 41.89,
+      "hasta_s": 46.53,
+      "texto": "Nunca TODO DE GOLPE",
+      "grafico": "g05",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 44.53,
+      "hasta_s": 46.53,
+      "texto": "Cambio masivo PROHIBIDO",
+      "grafico": "g05",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 47.66,
+      "hasta_s": 53.75,
+      "texto": "Registro CADA CAMBIO",
+      "grafico": "g06",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    },
+    {
+      "desde_s": 49.95,
+      "hasta_s": 53.75,
+      "texto": "Auditas LO QUE HIZO LA IA",
+      "grafico": "g06",
+      "comun": 0.0,
+      "repite": false,
+      "palabras_repetidas": []
+    }
+  ],
+  "repetidos": 0
+}

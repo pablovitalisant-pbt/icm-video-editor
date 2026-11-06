@@ -1,0 +1,421 @@
+{
+  "carpeta": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna",
+  "archivos": [
+    {
+      "ruta": "Brass_and_Bounce.mp3",
+      "tipo": "audio",
+      "tamano_bytes": 3634234,
+      "ficha": {
+        "archivo": "Brass_and_Bounce.mp3",
+        "ruta": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\Brass_and_Bounce.mp3",
+        "tamano_bytes": 3634234,
+        "contenedor": {
+          "formato": "mp3",
+          "duracion_s": 155.6935,
+          "bitrate_bps": 186737,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "audio",
+            "codec": "mp3",
+            "duracion_s": 155.6935
+          },
+          {
+            "index": 1,
+            "tipo": "video",
+            "codec": "mjpeg",
+            "duracion_s": 155.6935
+          }
+        ],
+        "video": {
+          "index": 1,
+          "codec": "mjpeg",
+          "perfil": "Baseline",
+          "pix_fmt": "yuvj420p",
+          "ancho_guardado": 360,
+          "alto_guardado": 360,
+          "rotacion": 0,
+          "ancho": 360,
+          "alto": 360,
+          "relacion_aspecto": "1:1",
+          "fps_nominal": "90000/1",
+          "fps_promedio": "0/0",
+          "fps": null,
+          "cfr": false,
+          "n_frames": 1,
+          "duracion_s": 155.6935,
+          "bitrate_bps": null
+        },
+        "audio": {
+          "index": 0,
+          "codec": "mp3",
+          "sample_rate": 48000,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 185451,
+          "duracion_s": 155.6935,
+          "loudness": {
+            "integrado_lufs": -14.4,
+            "rango_lra": 1.6,
+            "pico_verdadero_dbtp": -0.3
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": null,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "ESTADO-reel-amalia-luna.md",
+      "tipo": "documento",
+      "tamano_bytes": 6570
+    },
+    {
+      "ruta": "VID-20261027-WA0000.mp4",
+      "tipo": "video",
+      "tamano_bytes": 11060294,
+      "ficha": {
+        "archivo": "VID-20261027-WA0000.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0000.mp4",
+        "tamano_bytes": 11060294,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 53.966667,
+          "bitrate_bps": 1639574,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 53.966667
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 53.938503
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "Baseline",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 576,
+          "alto_guardado": 1024,
+          "rotacion": 0,
+          "ancho": 576,
+          "alto": 1024,
+          "relacion_aspecto": "9:16",
+          "fps_nominal": "30/1",
+          "fps_promedio": "48540/1619",
+          "fps": 29.98147,
+          "cfr": false,
+          "n_frames": 1618,
+          "duracion_s": 53.966667,
+          "bitrate_bps": 1636094
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 44100,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 2067,
+          "duracion_s": 53.938503,
+          "loudness": null
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 29.98147,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261027-WA0001.mp4",
+      "tipo": "video",
+      "tamano_bytes": 36470400,
+      "ficha": {
+        "archivo": "VID-20261027-WA0001.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+        "tamano_bytes": 36470400,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 212.5,
+          "bitrate_bps": 1373003,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 212.5
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 212.479252
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "Baseline",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 1024,
+          "alto_guardado": 576,
+          "rotacion": 270,
+          "ancho": 576,
+          "alto": 1024,
+          "relacion_aspecto": "9:16",
+          "fps_nominal": "30/1",
+          "fps_promedio": "12744/425",
+          "fps": 29.985882,
+          "cfr": false,
+          "n_frames": 6372,
+          "duracion_s": 212.5,
+          "bitrate_bps": 1305459
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 44100,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 64871,
+          "duracion_s": 212.479252,
+          "loudness": {
+            "integrado_lufs": -18.9,
+            "rango_lra": 2.8,
+            "pico_verdadero_dbtp": -0.0
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 29.985882,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261027-WA0002.mp4",
+      "tipo": "video",
+      "tamano_bytes": 38408447,
+      "ficha": {
+        "archivo": "VID-20261027-WA0002.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0002.mp4",
+        "tamano_bytes": 38408447,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 223.471667,
+          "bitrate_bps": 1374973,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 223.471667
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 223.413333
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "Baseline",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 1024,
+          "alto_guardado": 576,
+          "rotacion": 270,
+          "ancho": 576,
+          "alto": 1024,
+          "relacion_aspecto": "9:16",
+          "fps_nominal": "600/19",
+          "fps_promedio": "4020600/134083",
+          "fps": 29.985904,
+          "cfr": false,
+          "n_frames": 6701,
+          "duracion_s": 223.471667,
+          "bitrate_bps": 1307239
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 44100,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 64469,
+          "duracion_s": 223.413333,
+          "loudness": {
+            "integrado_lufs": -20.4,
+            "rango_lra": 6.8,
+            "pico_verdadero_dbtp": 0.2
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 29.985904,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261027-WA0004.mp4",
+      "tipo": "video",
+      "tamano_bytes": 41365863,
+      "ficha": {
+        "archivo": "VID-20261027-WA0004.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0004.mp4",
+        "tamano_bytes": 41365863,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 235.535,
+          "bitrate_bps": 1405000,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 235.535
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 235.469456
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "Baseline",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 1024,
+          "alto_guardado": 576,
+          "rotacion": 270,
+          "ancho": 576,
+          "alto": 1024,
+          "relacion_aspecto": "9:16",
+          "fps_nominal": "600/19",
+          "fps_promedio": "1412600/47107",
+          "fps": 29.987051,
+          "cfr": false,
+          "n_frames": 7063,
+          "duracion_s": 235.535,
+          "bitrate_bps": 1337909
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 44100,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 63832,
+          "duracion_s": 235.469456,
+          "loudness": {
+            "integrado_lufs": -22.0,
+            "rango_lra": 3.2,
+            "pico_verdadero_dbtp": -6.7
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 29.987051,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "rough-cut-amalia-v1.mp4",
+      "tipo": "video",
+      "tamano_bytes": 6761259,
+      "ficha": {
+        "archivo": "rough-cut-amalia-v1.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\rough-cut-amalia-v1.mp4",
+        "tamano_bytes": 6761259,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 45.6,
+          "bitrate_bps": 1186185,
+          "n_pistas": 1
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 45.6
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 1080,
+          "alto_guardado": 1920,
+          "rotacion": 0,
+          "ancho": 1080,
+          "alto": 1920,
+          "relacion_aspecto": "9:16",
+          "fps_nominal": "30/1",
+          "fps_promedio": "30/1",
+          "fps": 30.0,
+          "cfr": true,
+          "n_frames": 1368,
+          "duracion_s": 45.6,
+          "bitrate_bps": 1182126
+        },
+        "audio": null,
+        "tiempo": {
+          "base": "cfr",
+          "fps": 30.0,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    }
+  ],
+  "resumen": {
+    "video": 5,
+    "audio": 1,
+    "imagen": 0,
+    "documento": 1,
+    "otro": 0,
+    "duracion_video_s": 771.073
+  },
+  "avisos": [
+    "VID-20261027-WA0000.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261027-WA0001.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261027-WA0001.mp4: rotación 270 en metadata (las dimensiones de la ficha ya están corregidas)",
+    "VID-20261027-WA0002.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261027-WA0002.mp4: rotación 270 en metadata (las dimensiones de la ficha ya están corregidas)",
+    "VID-20261027-WA0004.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261027-WA0004.mp4: rotación 270 en metadata (las dimensiones de la ficha ya están corregidas)",
+    "rough-cut-amalia-v1.mp4: sin pista de audio",
+    "más de un video (5): pueden ser varias cámaras o tomas; sincronizar antes de transcribir (C-5)",
+    "Brass_and_Bounce.mp3: audio suelto junto a videos, puede ser audio grabado aparte (C-5)"
+  ]
+}

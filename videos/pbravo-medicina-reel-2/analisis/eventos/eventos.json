@@ -1,0 +1,34 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravo-medicina-reel-2\\MI VIDA COMO ESTUDIANTE DE MEDICINA - Dr. Andrés te explica medicina (1080p, h264).mp4",
+  "desde": 412.3,
+  "hasta": 521.4,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 3270,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 422.588833,
+      "fin_s": 422.588833,
+      "pico_s": 422.588833,
+      "pico": 9.337,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 1,
+    "n_quietos": 0,
+    "n_cortes": 1,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 0.55,
+    "mediana_entre_eventos_s": null,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

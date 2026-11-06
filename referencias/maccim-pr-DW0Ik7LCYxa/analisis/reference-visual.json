@@ -1,0 +1,87 @@
+{
+ "referencia": "maccim-pr-DW0Ik7LCYxa",
+ "fecha": "2026-10-31",
+ "formato_origen": "9:16 vertical",
+ "fuentes": [
+  "eventos.json",
+  "suaves.json",
+  "hojas mirradas",
+  "secuencias/"
+ ],
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 1,
+   "cambios_de_imagen": 1,
+   "sin_edicion": 0,
+   "por_minuto": 6.14,
+   "mediana_entre_cambios_s": 4.89,
+   "duracion_s": 9.78
+  },
+  "transiciones": {
+   "CORTE_SECO": 1
+  },
+  "gancho": "video corto (reel): todo el video es gancho + pago; ver eventos",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py, todos mirados",
+   "conteo": {
+    "SIN_EDICION": 1
+   }
+  },
+  "sincronia_palabra": {
+   "mediana_ms": null,
+   "n_con_palabra": 0,
+   "regla": "en la mayoría no hay voz: los cambios siguen el pulso de la música o el momento visual (antes/después), no la palabra"
+  }
+ },
+ "estados": [
+  "CAM_ANTES",
+  "CAM_DESPUES"
+ ],
+ "camara": "Un solo plano fijo en contrapicado (cámara baja frente al cliente, el barbero detrás) con un jump cut en el medio que salta del antes al después. Gradación oscura y cálida, luz de tubos arriba. Sin texto en pantalla.",
+ "elementos": {
+  "jump_cut_antes_despues": {
+   "donde": "pantalla completa",
+   "cuando": "a mitad del video, sin voz",
+   "ejemplo_s": 4.0
+  }
+ },
+ "animaciones": {
+  "zoom": "no observado",
+  "entradas_texto": "no hay texto"
+ },
+ "colores_observados": {
+  "nota": "material de teléfono o cámara sin gráficos de marca; el color lo da la escena. Texto: blanco con sombra; marcas ✓ verde / ✗ roja solo en jjota"
+ },
+ "composicion_9_16": "persona centrada, cabeza en el tercio superior; el corte de pelo siempre visible",
+ "no_observado": [
+  "gráficos animados",
+  "paneles",
+  "b-roll ajeno",
+  "pantalla dividida",
+  "quitar el fondo"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 4.0,
+   "de": "CAM_ANTES",
+   "a": "CAM_DESPUES",
+   "que": "jump cut en el tiempo: misma cámara fija baja, el pelo pasa de largo a cortado (antes/después)",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  }
+ ],
+ "suaves": [
+  {
+   "n": 1,
+   "t": 0.0,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  }
+ ]
+}

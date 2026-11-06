@@ -1,0 +1,86 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\moohammad-hamze-DYEKcGnI57l\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 51.834,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 4.35,
+      "sobre_base_db": 18.036,
+      "banda": "medio",
+      "inicio_s": 4.35,
+      "dur_s": 0.1,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 3,
+        "t": 4.04
+      },
+      "delta_evento_ms": -310,
+      "palabra_antes": "face.",
+      "palabra_despues": "Yeah.",
+      "delta_palabra_ms": -147
+    },
+    {
+      "n": 2,
+      "pico_s": 7.0,
+      "sobre_base_db": 18.479,
+      "banda": "medio",
+      "inicio_s": 7.0,
+      "dur_s": 0.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 5,
+        "t": 6.96
+      },
+      "delta_evento_ms": -40,
+      "palabra_antes": "So",
+      "palabra_despues": "we",
+      "delta_palabra_ms": 269
+    },
+    {
+      "n": 3,
+      "pico_s": 11.1,
+      "sobre_base_db": 19.601,
+      "banda": "agudo",
+      "inicio_s": 11.1,
+      "dur_s": 0.15,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 8,
+        "t": 11.12
+      },
+      "delta_evento_ms": 20,
+      "palabra_antes": "on.",
+      "palabra_despues": "Cheers.",
+      "delta_palabra_ms": 57
+    }
+  ],
+  "resumen": {
+    "n": 3,
+    "por_banda": {
+      "sub": 0,
+      "medio": 2,
+      "agudo": 1
+    },
+    "con_evento_cercano": 3,
+    "en_primeros_35s": 3,
+    "mediana_delta_evento_ms": -40
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

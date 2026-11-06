@@ -1,0 +1,41 @@
+{
+  "video": "videos\\lyb-arica-limpieza-facial-reel\\montaje\\corte-sin-color.mp4",
+  "objetivo": {
+    "luma_media": 0.483,
+    "contraste": 0.837,
+    "saturacion": 0.329,
+    "temperatura": 0.159,
+    "tinte": -0.051,
+    "vineta": 0.7
+  },
+  "antes": {
+    "luma_media": 0.4897,
+    "contraste": 0.7179,
+    "saturacion": 0.1977,
+    "temperatura": 0.0299,
+    "tinte": -0.0005,
+    "vineta": 1.211
+  },
+  "despues": {
+    "luma_media": 0.4813,
+    "contraste": 0.7539,
+    "saturacion": 0.327,
+    "temperatura": 0.1599,
+    "tinte": -0.0459,
+    "vineta": 0.7
+  },
+  "parametros": {
+    "B": 0.1828,
+    "C": 1.5,
+    "S": 1.493,
+    "T": 0.1708,
+    "G": -0.1519,
+    "V": 0.5518
+  },
+  "filtro": "eq=brightness=0.1828:contrast=1.5000:saturation=1.4930,colorchannelmixer=rr=1.1708:gg=0.8481:bb=0.8292,vignette=angle=0.5518",
+  "vueltas": 8,
+  "en_limite": [
+    "C"
+  ],
+  "fuerza": 1.0
+}

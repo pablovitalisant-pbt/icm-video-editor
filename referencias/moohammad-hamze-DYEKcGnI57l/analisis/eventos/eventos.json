@@ -1,0 +1,142 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\moohammad-hamze-DYEKcGnI57l\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 14.08,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 352,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 0.04,
+      "fin_s": 0.04,
+      "pico_s": 0.04,
+      "pico": 6.41,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "Hey,",
+      "delta_palabra_ms": 3101
+    },
+    {
+      "n": 2,
+      "inicio_s": 2.32,
+      "fin_s": 2.52,
+      "pico_s": 2.52,
+      "pico": 11.706,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": null,
+      "palabra_despues": "Hey,",
+      "delta_palabra_ms": 821
+    },
+    {
+      "n": 3,
+      "inicio_s": 4.04,
+      "fin_s": 4.6,
+      "pico_s": 4.56,
+      "pico": 11.835,
+      "n_cuadros": 5,
+      "clase": "animacion",
+      "palabra_antes": "go",
+      "palabra_despues": "face.",
+      "delta_palabra_ms": -57
+    },
+    {
+      "n": 4,
+      "inicio_s": 5.64,
+      "fin_s": 5.64,
+      "pico_s": 5.64,
+      "pico": 5.078,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Yeah.",
+      "palabra_despues": "So",
+      "delta_palabra_ms": -14
+    },
+    {
+      "n": 5,
+      "inicio_s": 6.96,
+      "fin_s": 7.4,
+      "pico_s": 7.4,
+      "pico": 7.714,
+      "n_cuadros": 4,
+      "clase": "animacion",
+      "palabra_antes": "So",
+      "palabra_despues": "we",
+      "delta_palabra_ms": 309
+    },
+    {
+      "n": 6,
+      "inicio_s": 8.08,
+      "fin_s": 8.08,
+      "pico_s": 8.08,
+      "pico": 13.473,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "gon'",
+      "palabra_despues": "stop.",
+      "delta_palabra_ms": 151
+    },
+    {
+      "n": 7,
+      "inicio_s": 9.4,
+      "fin_s": 9.72,
+      "pico_s": 9.56,
+      "pico": 7.126,
+      "n_cuadros": 4,
+      "clase": "animacion",
+      "palabra_antes": "good.",
+      "palabra_despues": "Stop.",
+      "delta_palabra_ms": -187
+    },
+    {
+      "n": 8,
+      "inicio_s": 11.12,
+      "fin_s": 11.12,
+      "pico_s": 11.12,
+      "pico": 5.73,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "on.",
+      "palabra_despues": "Cheers.",
+      "delta_palabra_ms": 37
+    },
+    {
+      "n": 9,
+      "inicio_s": 12.4,
+      "fin_s": 12.4,
+      "pico_s": 12.4,
+      "pico": 4.548,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Let's",
+      "palabra_despues": "go.",
+      "delta_palabra_ms": -81
+    },
+    {
+      "n": 10,
+      "inicio_s": 13.04,
+      "fin_s": 13.04,
+      "pico_s": 13.04,
+      "pico": 16.944,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Let's",
+      "palabra_despues": "go.",
+      "delta_palabra_ms": -79
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 10,
+    "n_quietos": 0,
+    "n_cortes": 6,
+    "n_animaciones": 4,
+    "eventos_por_minuto": 42.614,
+    "mediana_entre_eventos_s": 1.32,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

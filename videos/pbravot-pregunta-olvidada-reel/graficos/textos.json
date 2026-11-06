@@ -1,0 +1,70 @@
+{
+ "textos": [
+  {
+   "desde_s": 2.317,
+   "hasta_s": 5.87,
+   "texto": "¡Ojo!",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 3.813,
+   "hasta_s": 5.87,
+   "texto": "la que se olvida",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 6.675,
+   "hasta_s": 17.252,
+   "texto": "¿Impacto en el resto?",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 10.187,
+   "hasta_s": 17.252,
+   "texto": "Navegación",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 12.466,
+   "hasta_s": 17.252,
+   "texto": "Accesos",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 15.232,
+   "hasta_s": 17.252,
+   "texto": "Búsqueda",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 21.606,
+   "hasta_s": 30.174,
+   "texto": "Revisión del DT",
+   "grafico": "g03"
+  },
+  {
+   "desde_s": 23.903,
+   "hasta_s": 30.174,
+   "texto": "mapa de lo afectado",
+   "grafico": "g03"
+  },
+  {
+   "desde_s": 33.397,
+   "hasta_s": 38.417,
+   "texto": "Lo hallado se suma",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 37.337,
+   "hasta_s": 38.417,
+   "texto": "Si no: lo justifica",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 41.772,
+   "hasta_s": 42.861,
+   "texto": "Cero pendientes",
+   "grafico": "g05"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "video": "pbravot-slices-reel",
+ "fecha": "2026-10-12",
+ "etapa": "B04",
+ "fuentes": [
+  "transcripcion/unidades-tramo.json",
+  "EDITING_STYLE.md §3"
+ ],
+ "tramo": [
+  320.5,
+  413.0
+ ],
+ "funciones": "estilos/edicion/reels-modernos-2026/EDITING_STYLE.md §3",
+ "ideas": [
+  {
+   "id": "I1",
+   "idea": "HOOK: como evitamos que un cambio se haga demasiado grande pues",
+   "unidades": "u1",
+   "desde": 321.87,
+   "hasta": 325.91
+  },
+  {
+   "id": "I2",
+   "idea": "REVELACION: dividimos la construcción del software en partes pequeñas.",
+   "unidades": "u2",
+   "desde": 327.83,
+   "hasta": 331.29
+  },
+  {
+   "id": "I3",
+   "idea": "REVELACION: En el método pebrabot, a cada parte de trabajo la llamamos un slice, que quiere ",
+   "unidades": "u3",
+   "desde": 331.55,
+   "hasta": 338.64
+  },
+  {
+   "id": "I4",
+   "idea": "REVELACION: Entonces puedes pensar en un slice como una tarea concreta que se puede revisar ",
+   "unidades": "u4",
+   "desde": 346.36,
+   "hasta": 352.32
+  },
+  {
+   "id": "I5",
+   "idea": "DEMOSTRACION: Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría",
+   "unidades": "u5",
+   "desde": 352.99,
+   "hasta": 362.29
+  },
+  {
+   "id": "I6",
+   "idea": "CONTRASTE: En ese caso no incluiría todavía reportes, usuarios, ni notificaciones, ni 20 co",
+   "unidades": "u6",
+   "desde": 363.12,
+   "hasta": 369.74
+  },
+  {
+   "id": "I7",
+   "idea": "PRUEBA: La regla aquí es que cada slice tiene que tener máximo 200 líneas de código.",
+   "unidades": "u7",
+   "desde": 371.17,
+   "hasta": 377.23
+  },
+  {
+   "id": "I8",
+   "idea": "PRUEBA: Si hace falta más líneas de código se dividiría en sub slices.",
+   "unidades": "u8",
+   "desde": 377.59,
+   "hasta": 383.35
+  },
+  {
+   "id": "I9",
+   "idea": "CONTRASTE: no le pedimos a la inteligencia artificial que cambie medio sistema de una sola ",
+   "unidades": "u10",
+   "desde": 397.67,
+   "hasta": 402.55
+  },
+  {
+   "id": "I10",
+   "idea": "PAYOFF: Entonces, al final se muestra una lista exacta de los cambios y así puede revisa",
+   "unidades": "u11",
+   "desde": 403.23,
+   "hasta": 411.79
+  }
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "texto": "y como evitamos que un cambio se haga demasiado grande pues",
+   "desde": 321.768,
+   "hasta": 325.912,
+   "duracion_s": 4.144,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 2,
+   "texto": "dividimos la construcción del software en partes pequeñas.",
+   "desde": 327.827,
+   "hasta": 331.293,
+   "duracion_s": 3.466,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I2",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 3,
+   "texto": "En el método pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada.",
+   "desde": 331.553,
+   "hasta": 338.645,
+   "duracion_s": 7.092,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I3",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 4,
+   "texto": "Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado.",
+   "desde": 346.358,
+   "hasta": 352.324,
+   "duracion_s": 5.966,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I4",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 5,
+   "texto": "Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad.",
+   "desde": 352.985,
+   "hasta": 362.294,
+   "duracion_s": 9.309,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 6,
+   "texto": "En ese caso no incluiría todavía reportes, usuarios, ni notificaciones, ni 20 cosas más que se te podrían ocurrir.",
+   "desde": 363.115,
+   "hasta": 369.742,
+   "duracion_s": 6.627,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I6",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 7,
+   "texto": "La regla aquí es que cada slice tiene que tener máximo 200 líneas de código.",
+   "desde": 371.165,
+   "hasta": 377.228,
+   "duracion_s": 6.063,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PRUEBA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 8,
+   "texto": "Si hace falta más líneas de código se dividiría en sub slices.",
+   "desde": 377.589,
+   "hasta": 383.352,
+   "duracion_s": 5.763,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I8",
+   "funciones_posibles": [
+    "PRUEBA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 9,
+   "texto": "Ahora, esto no significa que tú tengas que estar contando líneas de código, sino que significa que",
+   "desde": 390.804,
+   "hasta": 396.687,
+   "duracion_s": 5.883,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 10,
+   "texto": "no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez.",
+   "desde": 397.667,
+   "hasta": 402.55,
+   "duracion_s": 4.883,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I9",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 11,
+   "texto": "Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial.",
+   "desde": 403.23,
+   "hasta": 411.794,
+   "duracion_s": 8.564,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 12,
+   "texto": "Ahora,",
+   "desde": 413.635,
+   "hasta": 413.876,
+   "duracion_s": 0.241,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  }
+ ],
+ "faltan": []
+}

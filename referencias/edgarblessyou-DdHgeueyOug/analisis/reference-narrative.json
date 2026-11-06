@@ -1,0 +1,72 @@
+{
+ "regla": "A-015: se toma la gramática (cómo se edita cada función), no el orden ni las proporciones",
+ "estructura": [
+  {
+   "funcion": "HOOK",
+   "que_hace": "plantea el antes o la premisa en pantalla, sin explicar",
+   "inicio_s": 0,
+   "fin_s": 8.3
+  },
+  {
+   "funcion": "DEMOSTRACION",
+   "que_hace": "muestra el proceso del corte",
+   "inicio_s": 8.3,
+   "fin_s": 13.7
+  },
+  {
+   "funcion": "PAYOFF",
+   "que_hace": "muestra el resultado / remate",
+   "inicio_s": 13.7,
+   "fin_s": 22.641
+  }
+ ],
+ "gramatica": {
+  "orden": [
+   "HOOK",
+   "DEMOSTRACION",
+   "PAYOFF"
+  ],
+  "hitos_pct": [
+   0,
+   37,
+   61
+  ],
+  "gancho": "sin voz o con texto fijo: el gancho es visual (el antes, la premisa escrita); el pago llega a los 13.7 s"
+ },
+ "densidad": {
+  "global": {
+   "duracion_s": 22.64,
+   "palabras": 19,
+   "palabras_por_s": 0.84,
+   "oraciones": 2,
+   "cambios": 11,
+   "cambios_por_min": 29.15,
+   "s_por_cambio": 1.89,
+   "palabras_por_plano": 1.58,
+   "cambios_por_oracion": 5.5,
+   "efectos": 0,
+   "efectos_por_min": 0.0,
+   "cambios_entre_oraciones_pct": 0.0,
+   "cambios_en_enfasis_pct": 0.0
+  },
+  "lectura": "reel corto: un cambio cada ~1-4 s; la revelación concentra el golpe"
+ },
+ "dispositivos_de_retencion": [
+  {
+   "t": 0.0,
+   "dispositivo": "pedido del cliente escrito (promesa de dato)",
+   "frase": "\"Give me back 10 Years\""
+  },
+  {
+   "t": 8.63,
+   "dispositivo": "fundido a negro: corte de capítulo",
+   "frase": ""
+  },
+  {
+   "t": 14.7,
+   "dispositivo": "revelación con desenfoque",
+   "frase": ""
+  }
+ ],
+ "patron_de_retencion": "antes -> (proceso) -> revelación; todo en menos de 25 s"
+}

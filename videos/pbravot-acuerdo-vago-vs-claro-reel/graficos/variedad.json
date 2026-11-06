@@ -1,0 +1,138 @@
+{
+  "momentos": [
+    {
+      "id": "sin-grafico",
+      "desde_s": 0.0,
+      "hasta_s": 1.411,
+      "caja": [
+        0.0,
+        0.022,
+        1.0,
+        0.978
+      ],
+      "tipo": "grande-centro",
+      "iou_con_anterior": null,
+      "dif_con_anterior": null,
+      "repite": null,
+      "espejo": null
+    },
+    {
+      "id": "g01",
+      "desde_s": 1.411,
+      "hasta_s": 14.017,
+      "caja": [
+        0.0,
+        0.469,
+        0.9215,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.5003,
+      "dif_con_anterior": 69.3543,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "sin-grafico-2",
+      "desde_s": 14.017,
+      "hasta_s": 18.42,
+      "caja": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "tipo": "grande-centro",
+      "iou_con_anterior": 0.4893,
+      "dif_con_anterior": 68.0231,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g02",
+      "desde_s": 18.42,
+      "hasta_s": 26.227,
+      "caja": [
+        0.0,
+        0.469,
+        0.8805000000000001,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.4675,
+      "dif_con_anterior": 67.8212,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "sin-grafico-3",
+      "desde_s": 26.227,
+      "hasta_s": 27.89,
+      "caja": [
+        0.0,
+        0.007,
+        1.0,
+        0.993
+      ],
+      "tipo": "grande-centro",
+      "iou_con_anterior": 0.4708,
+      "dif_con_anterior": 69.3087,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g03",
+      "desde_s": 27.89,
+      "hasta_s": 34.897,
+      "caja": [
+        0.0,
+        0.469,
+        0.955,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.5107,
+      "dif_con_anterior": 68.6812,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "sin-grafico-4",
+      "desde_s": 34.897,
+      "hasta_s": 38.438,
+      "caja": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "tipo": "grande-centro",
+      "iou_con_anterior": 0.5071,
+      "dif_con_anterior": 67.5381,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g04",
+      "desde_s": 38.438,
+      "hasta_s": 40.096,
+      "caja": [
+        0.0,
+        0.469,
+        0.838,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.445,
+      "dif_con_anterior": 68.7787,
+      "repite": false,
+      "espejo": false
+    }
+  ],
+  "repetidos": 0,
+  "distintos": 7,
+  "tipos": {
+    "grande-centro": 4,
+    "media-abajo": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "duracion_video_s": 53.933,
+  "duracion_audio_s": 53.964,
+  "cuadros": 1618,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 53.8987,
+  "diferencia_s": 0.0343,
+  "desvio_audio_s": -0.031,
+  "velocidad": 1.073,
+  "archivo": "videos\\pbravo-medicina-reel-2\\MI VIDA COMO ESTUDIANTE DE MEDICINA - Dr. Andrés te explica medicina (1080p, h264).mp4",
+  "cortes": "videos\\pbravo-medicina-reel-2\\montaje\\cortes.json",
+  "salida": "videos\\pbravo-medicina-reel-2\\montaje\\corte-apaisado.mp4",
+  "segmentos": 31
+}

@@ -1,0 +1,32 @@
+{
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 4.234
+    },
+    {
+      "tipo": "pop",
+      "t": 10.475
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 26.588
+    },
+    {
+      "tipo": "ping",
+      "t": 38.604
+    },
+    {
+      "tipo": "ping",
+      "t": 83.973
+    },
+    {
+      "tipo": "ping",
+      "t": 260.327
+    },
+    {
+      "tipo": "cierre",
+      "t": 358.415
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "aprobado": "Pablo, 2026-11-04 (opción A)",
+  "narracion": "texto",
+  "formato": "reel",
+  "bloques": [
+    {
+      "n": 1,
+      "funcion": "HOOK",
+      "clip": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "desde": 2.0,
+      "hasta": 5.0,
+      "golpes": [{ "texto": "Así se limpia" }, { "texto": "una uña" }]
+    },
+    {
+      "n": 2,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "desde": 5.0,
+      "hasta": 8.0,
+      "golpes": [{ "texto": "Fresa en el talón" }, { "texto": "durezas fuera" }]
+    },
+    {
+      "n": 3,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "desde": 8.0,
+      "hasta": 12.0,
+      "golpes": [{ "texto": "Borde por borde" }, { "texto": "queda limpio" }]
+    },
+    {
+      "n": 4,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "desde": 12.0,
+      "hasta": 14.0,
+      "golpes": [{ "texto": "Se apaga la fresa" }]
+    },
+    {
+      "n": 5,
+      "funcion": "PAYOFF",
+      "clip": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "desde": 14.0,
+      "hasta": 16.4,
+      "golpes": [{ "texto": "Pie limpio" }, { "texto": "y suave" }]
+    },
+    {
+      "n": 6,
+      "funcion": "PAYOFF",
+      "clip": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "desde": 16.4,
+      "hasta": 17.497,
+      "golpes": [{ "texto": "Podología Angie" }]
+    }
+  ]
+}

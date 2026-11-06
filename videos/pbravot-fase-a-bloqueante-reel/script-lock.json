@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "aprobado": "2026-10-12 Pablo (plan de reels R1-R6 aprobado en la parada de B05 del largo)",
+ "tramos": [
+  {
+   "n": 1,
+   "funcion": "HOOK",
+   "desde": 371.469,
+   "hasta": 389.341,
+   "texto": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad",
+   "oracion": 78
+  },
+  {
+   "n": 2,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 390.527,
+   "hasta": 391.268,
+   "texto": "es este acuerdo.",
+   "oracion": 79
+  },
+  {
+   "n": 3,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 392.008,
+   "hasta": 396.032,
+   "texto": "En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú,",
+   "oracion": 80
+  },
+  {
+   "n": 4,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 396.913,
+   "hasta": 401.597,
+   "texto": "eres la persona que decide qué cosa, qué funciones necesita el producto.",
+   "oracion": 81
+  },
+  {
+   "n": 5,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 402.118,
+   "hasta": 406.141,
+   "texto": "Si el contrato dice todos los pedidos y tú querías solo los que están filtrados,",
+   "oracion": 82
+  },
+  {
+   "n": 6,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 406.862,
+   "hasta": 411.666,
+   "texto": "lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código.",
+   "oracion": 83
+  },
+  {
+   "n": 7,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 419.556,
+   "hasta": 419.916,
+   "texto": "¿Por qué?",
+   "oracion": 86
+  },
+  {
+   "n": 8,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 420.276,
+   "hasta": 423.518,
+   "texto": "Porque cambiar una frase en este punto es muy sencillo,",
+   "oracion": 87
+  },
+  {
+   "n": 9,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 424.298,
+   "hasta": 434.183,
+   "texto": "pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo.",
+   "oracion": 88
+  },
+  {
+   "n": 10,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 435.063,
+   "hasta": 443.167,
+   "texto": "Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+   "oracion": 89
+  },
+  {
+   "n": 11,
+   "funcion": "CTA",
+   "desde": 520.731,
+   "hasta": 521.467,
+   "texto": "Sígueme para más.",
+   "oracion": 105
+  }
+ ],
+ "sin_voz": []
+}

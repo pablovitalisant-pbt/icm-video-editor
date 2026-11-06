@@ -1,0 +1,72 @@
+{
+ "regla": "A-015: se toma la gramática (cómo se edita cada función), no el orden ni las proporciones",
+ "estructura": [
+  {
+   "funcion": "HOOK",
+   "que_hace": "arranca directo en el proceso: la herramienta trabajando en el talón, al bombo",
+   "inicio_s": 0,
+   "fin_s": 2.63
+  },
+  {
+   "funcion": "DEMOSTRACION",
+   "que_hace": "pasos del tratamiento (fresa, aceite, masaje) uno por plano; en el quiebre de la música el plano se oscurece",
+   "inicio_s": 2.63,
+   "fin_s": 9.4
+  },
+  {
+   "funcion": "PAYOFF",
+   "que_hace": "muestra el resultado: planta lisa y brillante, aceite cayendo",
+   "inicio_s": 9.4,
+   "fin_s": 13.956009
+  }
+ ],
+ "gramatica": {
+  "orden": [
+   "HOOK",
+   "DEMOSTRACION",
+   "PAYOFF"
+  ],
+  "hitos_pct": [
+   0,
+   19,
+   67
+  ],
+  "gancho": "visual: la herramienta trabajando sobre el pie desde el primer cuadro; sin texto ni voz"
+ },
+ "densidad": {
+  "global": {
+   "duracion_s": 13.96,
+   "palabras": 0,
+   "palabras_por_s": 0.0,
+   "oraciones": 0,
+   "cambios": 11,
+   "cambios_por_min": 47.29,
+   "s_por_cambio": 1.16,
+   "palabras_por_plano": 0.0,
+   "cambios_por_oracion": 0.0,
+   "efectos": 0,
+   "efectos_por_min": 0.0,
+   "cambios_entre_oraciones_pct": 0.0,
+   "cambios_en_enfasis_pct": 0.0
+  },
+  "lectura": "reel corto de proceso: un cambio cada ~1 s parejo, sin efectos diseñados"
+ },
+ "dispositivos_de_retencion": [
+  {
+   "t": 0.0,
+   "dispositivo": "arranque en acción: fresa sobre el talón desde el cuadro 1",
+   "frase": ""
+  },
+  {
+   "t": 6.23,
+   "dispositivo": "quiebre de la música con plano oscuro y vuelta (anticipación)",
+   "frase": ""
+  },
+  {
+   "t": 11.27,
+   "dispositivo": "remate visual: aceite cayendo sobre la planta lisa",
+   "frase": ""
+  }
+ ],
+ "patron_de_retencion": "proceso satisfactorio al bombo -> quiebre -> resultado brillante; menos de 15 s"
+}

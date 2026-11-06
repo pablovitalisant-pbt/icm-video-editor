@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Anton';src:url('../../../../_sistema/fuentes/Anton-Regular.ttf');font-weight:400;font-display:block}
+  @font-face{font-family:'Inter';src:url('../../../../_sistema/fuentes/Inter-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
+const g = document.getElementById('c').getContext('2d');
+const pics = cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-bold.svg');
+const letras = Promise.all([document.fonts.load('400 64px "Anton"'), document.fonts.load('800 64px "Inter"')]);
+const BLANCO='#FFFFFF', CREMA='#FFF8E7', VERDE='#3DBE3A', ROJO='#E0262B';
+function sombra(on){ if(on){g.shadowColor='rgba(0,0,0,0.85)';g.shadowBlur=12;g.shadowOffsetY=3;} else {g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;} }
+function texto(s,x,y,fuente,peso,px,color,al){ g.font=`${peso} ${px}px "${fuente}"`; g.fillStyle=color; g.textAlign=al||'center'; g.textBaseline='alphabetic'; sombra(true); g.fillText(s,x,y); sombra(false); }
+function marco(x,y,w,h){ sombra(true); g.strokeStyle=BLANCO; g.lineWidth=3; g.strokeRect(x,y,w,h); sombra(false); }
+function check(cx,cy,s,a){ if(a<=0)return; g.save(); g.translate(cx,cy); const k=0.92+0.08*a; g.scale(k*s,k*s); g.globalAlpha=1; sombra(true); g.strokeStyle=VERDE; g.lineWidth=14; g.lineCap='round'; g.lineJoin='round'; g.beginPath(); g.moveTo(-40,0); g.lineTo(-12,28); g.lineTo(42,-30); g.stroke(); sombra(false); g.restore(); }
+function cruz(cx,cy,s,a){ if(a<=0)return; g.save(); g.translate(cx,cy); const k=0.92+0.08*a; g.scale(k*s,k*s); sombra(true); g.strokeStyle=ROJO; g.lineWidth=14; g.lineCap='round'; g.beginPath(); g.moveTo(-32,-32); g.lineTo(32,32); g.moveTo(32,-32); g.lineTo(-32,32); g.stroke(); sombra(false); g.restore(); }
+const pop=(t,d)=>t<d?0:clamp(springDe(t-d,'ui'));
+window.seek = async (t) => {
+  await letras; const P = await pics;
+  const f = await fondo(t);
+  g.clearRect(0,0,1080,1920);
+  g.drawImage(f,0,0,1080,1920);
+  if (t < 2) {               // pieza 1: palabra clave (gancho escrito arriba)
+    texto('el corte que pediste,', 540, 340, 'Inter', 800, 92, BLANCO);
+    texto('no el que salió', 540, 450, 'Inter', 800, 92, BLANCO);
+  } else if (t < 4) {        // pieza 2: dato con número (casillas con marca) en la franja libre sobre la cabeza
+    const items=[['30 MIN',VERDE],['$8.000',VERDE],['SIN CITA',ROJO]];
+    items.forEach(([s,c],i)=>{ const x=85+i*310; marco(x,280,290,190); texto(s,x+145,360,'Anton',400,76,CREMA);
+      const a=pop(t,2.25+i*0.45); if(c===VERDE) check(x+145,420,0.6,a); else cruz(x+145,420,0.6,a); });
+  } else {                   // pieza 3: identificación con pictograma, columna libre de la derecha
+    const img = P.imagen('scissors',{px:110,linea:BLANCO});
+    sombra(true); g.drawImage(img,85,300); sombra(false);
+    texto('NOMBRE APELLIDO',215,395,'Anton',400,110,CREMA,'left');
+    texto('barbero',220,470,'Inter',800,64,BLANCO,'left');
+  }
+  const p = await persona(t);  // la persona va adelante (A-045)
+  g.drawImage(p,0,0,1080,1920);
+};
+</script>

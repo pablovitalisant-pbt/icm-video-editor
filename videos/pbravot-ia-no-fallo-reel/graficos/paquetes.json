@@ -1,0 +1,777 @@
+{
+  "video": "pbravot-ia-no-fallo-reel",
+  "duracion_s": 59.974,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 2,
+      "funcion": "HOOK",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Le pides a la IA un botón para exportar tus pedidos y exporta todos, no solo los que veías",
+      "texto_hablado": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos. Y la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla. ¿Y entonces qué pasó en este caso?",
+      "desde_s": 4.084,
+      "hasta_s": 16.667,
+      "duracion_s": 12.583,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 4.234,
+          "palabra": "agrega",
+          "que": "lo que se le pide a la IA: un botón para exportar mis pedidos"
+        },
+        {
+          "n": 2,
+          "t": 10.475,
+          "palabra": "todos",
+          "que": "la IA exporta TODOS los pedidos"
+        },
+        {
+          "n": 3,
+          "t": 14.147,
+          "palabra": "pantalla",
+          "que": "tú solo querías los de la pantalla"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "agrega",
+          "inicio": 4.334,
+          "fin": 4.647
+        },
+        {
+          "texto": "un",
+          "inicio": 4.7,
+          "fin": 4.752
+        },
+        {
+          "texto": "botón",
+          "inicio": 4.787,
+          "fin": 5.048
+        },
+        {
+          "texto": "para",
+          "inicio": 5.117,
+          "fin": 5.257
+        },
+        {
+          "texto": "exportar",
+          "inicio": 5.309,
+          "fin": 5.726
+        },
+        {
+          "texto": "mis",
+          "inicio": 5.797,
+          "fin": 5.901
+        },
+        {
+          "texto": "pedidos.",
+          "inicio": 5.953,
+          "fin": 6.266
+        },
+        {
+          "texto": "Y",
+          "inicio": 6.283,
+          "fin": 6.301
+        },
+        {
+          "texto": "la",
+          "inicio": 6.563,
+          "fin": 6.615
+        },
+        {
+          "texto": "Inteligencia",
+          "inicio": 6.65,
+          "fin": 7.154
+        },
+        {
+          "texto": "Artificial",
+          "inicio": 7.189,
+          "fin": 7.763
+        },
+        {
+          "texto": "lo",
+          "inicio": 7.885,
+          "fin": 7.955
+        },
+        {
+          "texto": "va",
+          "inicio": 8.007,
+          "fin": 8.094
+        },
+        {
+          "texto": "a",
+          "inicio": 8.111,
+          "fin": 8.129
+        },
+        {
+          "texto": "hacer,",
+          "inicio": 8.181,
+          "fin": 8.407
+        },
+        {
+          "texto": "pero",
+          "inicio": 8.573,
+          "fin": 8.747
+        },
+        {
+          "texto": "es",
+          "inicio": 9.06,
+          "fin": 9.182
+        },
+        {
+          "texto": "muy",
+          "inicio": 9.321,
+          "fin": 9.409
+        },
+        {
+          "texto": "probable",
+          "inicio": 9.496,
+          "fin": 9.843
+        },
+        {
+          "texto": "que",
+          "inicio": 9.93,
+          "fin": 10.035
+        },
+        {
+          "texto": "exporte",
+          "inicio": 10.104,
+          "fin": 10.488
+        },
+        {
+          "texto": "todos",
+          "inicio": 10.575,
+          "fin": 10.749
+        },
+        {
+          "texto": "los",
+          "inicio": 10.783,
+          "fin": 10.87
+        },
+        {
+          "texto": "pedidos,",
+          "inicio": 10.905,
+          "fin": 11.253
+        },
+        {
+          "texto": "aunque",
+          "inicio": 11.41,
+          "fin": 11.619
+        },
+        {
+          "texto": "tú",
+          "inicio": 11.706,
+          "fin": 11.828
+        },
+        {
+          "texto": "solo",
+          "inicio": 11.863,
+          "fin": 12.106
+        },
+        {
+          "texto": "querías",
+          "inicio": 12.141,
+          "fin": 12.489
+        },
+        {
+          "texto": "exportar",
+          "inicio": 12.523,
+          "fin": 12.942
+        },
+        {
+          "texto": "los",
+          "inicio": 12.959,
+          "fin": 13.307
+        },
+        {
+          "texto": "que",
+          "inicio": 13.342,
+          "fin": 13.411
+        },
+        {
+          "texto": "aparecían",
+          "inicio": 13.446,
+          "fin": 13.864
+        },
+        {
+          "texto": "en",
+          "inicio": 14.056,
+          "fin": 14.108
+        },
+        {
+          "texto": "la",
+          "inicio": 14.143,
+          "fin": 14.212
+        },
+        {
+          "texto": "pantalla.",
+          "inicio": 14.247,
+          "fin": 14.595
+        },
+        {
+          "texto": "¿Y",
+          "inicio": 14.612,
+          "fin": 14.7
+        },
+        {
+          "texto": "entonces",
+          "inicio": 14.996,
+          "fin": 15.326
+        },
+        {
+          "texto": "qué",
+          "inicio": 15.413,
+          "fin": 15.501
+        },
+        {
+          "texto": "pasó",
+          "inicio": 15.553,
+          "fin": 15.692
+        },
+        {
+          "texto": "en",
+          "inicio": 15.727,
+          "fin": 15.797
+        },
+        {
+          "texto": "este",
+          "inicio": 15.831,
+          "fin": 15.953
+        },
+        {
+          "texto": "caso?",
+          "inicio": 16.023,
+          "fin": 16.214
+        },
+        {
+          "texto": "¿Será",
+          "inicio": 16.231,
+          "fin": 16.615
+        },
+        {
+          "texto": "que",
+          "inicio": 16.667,
+          "fin": 16.754
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 4,
+      "funcion": "HOOK",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "No le dijiste con claridad qué tenía que hacer",
+      "texto_hablado": "Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+      "desde_s": 22.004,
+      "hasta_s": 23.957,
+      "duracion_s": 1.953,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 22.154,
+          "palabra": "claridad",
+          "que": "el problema: nunca le dijiste con claridad qué hacer"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "con",
+          "inicio": 22.045,
+          "fin": 22.184
+        },
+        {
+          "texto": "claridad",
+          "inicio": 22.254,
+          "fin": 22.637
+        },
+        {
+          "texto": "qué",
+          "inicio": 22.724,
+          "fin": 22.829
+        },
+        {
+          "texto": "cosa",
+          "inicio": 22.898,
+          "fin": 23.124
+        },
+        {
+          "texto": "tenía",
+          "inicio": 23.194,
+          "fin": 23.421
+        },
+        {
+          "texto": "que",
+          "inicio": 23.456,
+          "fin": 23.543
+        },
+        {
+          "texto": "hacer.",
+          "inicio": 23.577,
+          "fin": 23.734
+        },
+        {
+          "texto": "Si",
+          "inicio": 23.957,
+          "fin": 24.026
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 6,
+      "funcion": "CONTEXTO / CONTRASTE",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "La orden parece clara, pero no lo es",
+      "texto_hablado": "Si tú le dices a la IA, agrega un botón para exportar. Parece que está muy clara la instrucción, pero no lo está.",
+      "desde_s": 25.308,
+      "hasta_s": 30.304,
+      "duracion_s": 4.996,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 25.458,
+          "palabra": "agrega",
+          "que": "la orden: agrega un botón para exportar"
+        },
+        {
+          "n": 2,
+          "t": 28.522,
+          "palabra": "clara",
+          "que": "parece clara, pero no lo es"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "agrega",
+          "inicio": 25.558,
+          "fin": 25.923
+        },
+        {
+          "texto": "un",
+          "inicio": 26.202,
+          "fin": 26.271
+        },
+        {
+          "texto": "botón",
+          "inicio": 26.306,
+          "fin": 26.567
+        },
+        {
+          "texto": "para",
+          "inicio": 26.637,
+          "fin": 26.777
+        },
+        {
+          "texto": "exportar.",
+          "inicio": 26.829,
+          "fin": 27.542
+        },
+        {
+          "texto": "Parece",
+          "inicio": 27.769,
+          "fin": 28.134
+        },
+        {
+          "texto": "que",
+          "inicio": 28.169,
+          "fin": 28.238
+        },
+        {
+          "texto": "está",
+          "inicio": 28.256,
+          "fin": 28.43
+        },
+        {
+          "texto": "muy",
+          "inicio": 28.465,
+          "fin": 28.57
+        },
+        {
+          "texto": "clara",
+          "inicio": 28.622,
+          "fin": 28.813
+        },
+        {
+          "texto": "la",
+          "inicio": 28.883,
+          "fin": 28.917
+        },
+        {
+          "texto": "instrucción,",
+          "inicio": 28.97,
+          "fin": 29.352
+        },
+        {
+          "texto": "pero",
+          "inicio": 29.457,
+          "fin": 29.631
+        },
+        {
+          "texto": "no",
+          "inicio": 29.649,
+          "fin": 29.683
+        },
+        {
+          "texto": "lo",
+          "inicio": 29.875,
+          "fin": 29.944
+        },
+        {
+          "texto": "está.",
+          "inicio": 29.979,
+          "fin": 30.252
+        },
+        {
+          "texto": "Con",
+          "inicio": 30.304,
+          "fin": 30.426
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 8,
+      "funcion": "CONTEXTO / CONTRASTE",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "La orden genérica deja cuatro dudas sin responder",
+      "texto_hablado": "Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o si solo va a exportar los pedidos que filtraste o si el archivo lo va a exportar en Excel o en CSV o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación.",
+      "desde_s": 35.353,
+      "hasta_s": 49.391,
+      "duracion_s": 14.038,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 35.503,
+          "palabra": "todos",
+          "que": "duda 1: todos los pedidos"
+        },
+        {
+          "n": 2,
+          "t": 38.602,
+          "palabra": "filtraste",
+          "que": "duda 2: o solo los filtrados"
+        },
+        {
+          "n": 3,
+          "t": 41.412,
+          "palabra": "Excel",
+          "que": "duda 3: Excel o CSV"
+        },
+        {
+          "n": 4,
+          "t": 43.797,
+          "palabra": "quién",
+          "que": "duda 4: quién puede usar el botón"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "todos",
+          "inicio": 35.603,
+          "fin": 35.777
+        },
+        {
+          "texto": "los",
+          "inicio": 35.812,
+          "fin": 35.899
+        },
+        {
+          "texto": "pedidos",
+          "inicio": 35.951,
+          "fin": 36.317
+        },
+        {
+          "texto": "o",
+          "inicio": 36.335,
+          "fin": 36.352
+        },
+        {
+          "texto": "si",
+          "inicio": 36.822,
+          "fin": 36.926
+        },
+        {
+          "texto": "solo",
+          "inicio": 37.014,
+          "fin": 37.31
+        },
+        {
+          "texto": "va",
+          "inicio": 37.379,
+          "fin": 37.466
+        },
+        {
+          "texto": "a",
+          "inicio": 37.483,
+          "fin": 37.501
+        },
+        {
+          "texto": "exportar",
+          "inicio": 37.536,
+          "fin": 37.918
+        },
+        {
+          "texto": "los",
+          "inicio": 37.97,
+          "fin": 38.057
+        },
+        {
+          "texto": "pedidos",
+          "inicio": 38.11,
+          "fin": 38.406
+        },
+        {
+          "texto": "que",
+          "inicio": 38.528,
+          "fin": 38.65
+        },
+        {
+          "texto": "filtraste",
+          "inicio": 38.702,
+          "fin": 39.293
+        },
+        {
+          "texto": "o",
+          "inicio": 39.598,
+          "fin": 39.737
+        },
+        {
+          "texto": "si",
+          "inicio": 39.824,
+          "fin": 39.894
+        },
+        {
+          "texto": "el",
+          "inicio": 39.911,
+          "fin": 40.016
+        },
+        {
+          "texto": "archivo",
+          "inicio": 40.05,
+          "fin": 40.485
+        },
+        {
+          "texto": "lo",
+          "inicio": 40.538,
+          "fin": 40.695
+        },
+        {
+          "texto": "va",
+          "inicio": 40.712,
+          "fin": 40.747
+        },
+        {
+          "texto": "a",
+          "inicio": 40.764,
+          "fin": 40.782
+        },
+        {
+          "texto": "exportar",
+          "inicio": 40.799,
+          "fin": 41.286
+        },
+        {
+          "texto": "en",
+          "inicio": 41.303,
+          "fin": 41.338
+        },
+        {
+          "texto": "Excel",
+          "inicio": 41.512,
+          "fin": 42.122
+        },
+        {
+          "texto": "o",
+          "inicio": 42.139,
+          "fin": 42.157
+        },
+        {
+          "texto": "en",
+          "inicio": 42.452,
+          "fin": 42.557
+        },
+        {
+          "texto": "CSV",
+          "inicio": 42.643,
+          "fin": 43.392
+        },
+        {
+          "texto": "o",
+          "inicio": 43.67,
+          "fin": 43.775
+        },
+        {
+          "texto": "quién",
+          "inicio": 43.897,
+          "fin": 44.053
+        },
+        {
+          "texto": "puede",
+          "inicio": 44.123,
+          "fin": 44.297
+        },
+        {
+          "texto": "usar",
+          "inicio": 44.331,
+          "fin": 44.523
+        },
+        {
+          "texto": "ese",
+          "inicio": 44.557,
+          "fin": 44.731
+        },
+        {
+          "texto": "botón",
+          "inicio": 44.766,
+          "fin": 44.992
+        },
+        {
+          "texto": "de",
+          "inicio": 45.028,
+          "fin": 45.097
+        },
+        {
+          "texto": "exportar,",
+          "inicio": 45.15,
+          "fin": 45.602
+        },
+        {
+          "texto": "puede",
+          "inicio": 45.793,
+          "fin": 45.932
+        },
+        {
+          "texto": "usarlo",
+          "inicio": 45.967,
+          "fin": 46.229
+        },
+        {
+          "texto": "todos",
+          "inicio": 46.246,
+          "fin": 46.385
+        },
+        {
+          "texto": "los",
+          "inicio": 46.42,
+          "fin": 46.507
+        },
+        {
+          "texto": "usuarios",
+          "inicio": 46.559,
+          "fin": 47.011
+        },
+        {
+          "texto": "o",
+          "inicio": 47.412,
+          "fin": 47.482
+        },
+        {
+          "texto": "solo",
+          "inicio": 47.586,
+          "fin": 47.777
+        },
+        {
+          "texto": "alguna",
+          "inicio": 47.83,
+          "fin": 48.16
+        },
+        {
+          "texto": "o",
+          "inicio": 48.177,
+          "fin": 48.23
+        },
+        {
+          "texto": "usuarios",
+          "inicio": 48.317,
+          "fin": 48.595
+        },
+        {
+          "texto": "de",
+          "inicio": 48.63,
+          "fin": 48.682
+        },
+        {
+          "texto": "la",
+          "inicio": 48.717,
+          "fin": 48.77
+        },
+        {
+          "texto": "aplicación.",
+          "inicio": 48.804,
+          "fin": 49.222
+        },
+        {
+          "texto": "Te",
+          "inicio": 49.391,
+          "fin": 49.443
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "momento": 10,
+      "funcion": "CONTEXTO / CONTRASTE",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Si nadie pregunta, la IA decide por ti",
+      "texto_hablado": "Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+      "desde_s": 56.458,
+      "hasta_s": 59.113,
+      "duracion_s": 2.655,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 56.608,
+          "palabra": "tomar",
+          "que": "la IA toma las decisiones por ti"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "va",
+          "inicio": 56.498,
+          "fin": 56.586
+        },
+        {
+          "texto": "a",
+          "inicio": 56.603,
+          "fin": 56.621
+        },
+        {
+          "texto": "tomar",
+          "inicio": 56.708,
+          "fin": 57.038
+        },
+        {
+          "texto": "esas",
+          "inicio": 57.369,
+          "fin": 57.543
+        },
+        {
+          "texto": "decisiones",
+          "inicio": 57.596,
+          "fin": 58.083
+        },
+        {
+          "texto": "por",
+          "inicio": 58.344,
+          "fin": 58.501
+        },
+        {
+          "texto": "ti.",
+          "inicio": 58.675,
+          "fin": 58.849
+        },
+        {
+          "texto": "Sígueme",
+          "inicio": 59.113,
+          "fin": 59.397
+        }
+      ]
+    }
+  ]
+}

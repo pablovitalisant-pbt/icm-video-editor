@@ -1,0 +1,17 @@
+{
+  "textos": [
+    { "desde_s": 0.0, "hasta_s": 5.6, "texto": "UN SOLO CORTE.", "grafico": "g01" },
+    { "desde_s": 0.833, "hasta_s": 5.6, "texto": "De principio a fin.", "grafico": "g01" },
+    { "desde_s": 6.0, "hasta_s": 11.6, "texto": "PRECISIÓN.", "grafico": "g02" },
+    { "desde_s": 6.833, "hasta_s": 11.6, "texto": "Cada línea, medida.", "grafico": "g02" },
+    { "desde_s": 12.0, "hasta_s": 17.6, "texto": "Los detalles hacen el corte.", "grafico": "g03" },
+    { "desde_s": 18.0, "hasta_s": 24.6, "texto": "TOALLA CALIENTE.", "grafico": "g04" },
+    { "desde_s": 25.0, "hasta_s": 30.6, "texto": "La cara descansa.", "grafico": "g05" },
+    { "desde_s": 31.0, "hasta_s": 36.6, "texto": "EL RITUAL DE BARBA.", "grafico": "g06" },
+    { "desde_s": 32.133, "hasta_s": 36.6, "texto": "Navaja y pulso.", "grafico": "g06" },
+    { "desde_s": 37.0, "hasta_s": 43.6, "texto": "Y EL CONSEJO:", "grafico": "g07" },
+    { "desde_s": 37.833, "hasta_s": 43.6, "texto": "qué te queda mejor.", "grafico": "g07" },
+    { "desde_s": 44.0, "hasta_s": 49.6, "texto": "EL RESULTADO.", "grafico": "g08" },
+    { "desde_s": 50.0, "hasta_s": 56.0, "texto": "UN CORTE COMPLETO.", "grafico": "g09" }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+ "referencia": "gsharp-DSl1BsRERyu",
+ "fecha": "2026-10-31",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -56.7,
+   "rango_lra": 11.2,
+   "pico_verdadero_dbtp": -37.9
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": null,
+   "resto_con_voz_dbfs": null,
+   "voz_dbfs": -63.8,
+   "voz_sobre_fondo_db": null
+  },
+  "lectura": "sin voz salvo en el-mary24 y jjota (diálogo / a cámara); en el resto, Demucs separa letras de la música"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [
+   {
+    "desde_s": 0.0,
+    "tonal": 0.9,
+    "hasta_s": 12.0,
+    "pulso": 0.35,
+    "nivel_dbfs": -16.5,
+    "bajo_la_voz_db": -47.9
+   }
+  ],
+  "bajo_la_voz_db": -47.9,
+  "ducking_db": null,
+  "tempo_bpm": 127.7,
+  "medida": {
+   "hay_musica_herramienta": true,
+   "cobertura": 0.964
+  },
+  "lectura": "Música continua (127,7 bpm) todo el video; sin voz; cortes sin efectos."
+ },
+ "efectos": {
+  "candidatos": 0,
+  "clasificados": {},
+  "disenados": 0,
+  "lectura": "ningún efecto diseñado: los acentos son de la música; los cambios de imagen caen en el pulso"
+ },
+ "reglas_sincronia": [
+  "los cortes siguen el pulso de la música (no hay palabras que anclen)"
+ ],
+ "mezcla": {
+  "resto_lufs": -14.1,
+  "voz_lufs": -56.7
+ }
+}

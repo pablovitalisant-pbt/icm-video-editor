@@ -1,0 +1,34 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\maccim-pr-DW0Ik7LCYxa\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 9.777007,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 234,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 4.0,
+      "fin_s": 4.083333,
+      "pico_s": 4.0,
+      "pico": 10.367,
+      "n_cuadros": 3,
+      "clase": "animacion",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 1,
+    "n_quietos": 0,
+    "n_cortes": 0,
+    "n_animaciones": 1,
+    "eventos_por_minuto": 6.137,
+    "mediana_entre_eventos_s": null,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\jjota-nickziur-DUiX5QGCSmp\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 15.98,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 383,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 3.791667,
+      "fin_s": 3.791667,
+      "pico_s": 3.791667,
+      "pico": 24.085,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "bueno.",
+      "palabra_despues": "Si",
+      "delta_palabra_ms": 63
+    },
+    {
+      "n": 2,
+      "inicio_s": 7.708333,
+      "fin_s": 7.708333,
+      "pico_s": 7.708333,
+      "pico": 21.985,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "barato.",
+      "palabra_despues": "Si",
+      "delta_palabra_ms": 130
+    },
+    {
+      "n": 3,
+      "inicio_s": 11.208333,
+      "fin_s": 11.208333,
+      "pico_s": 11.208333,
+      "pico": 23.451,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "rápido.",
+      "palabra_despues": "Así",
+      "delta_palabra_ms": 53
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 3,
+    "n_quietos": 0,
+    "n_cortes": 3,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 11.264,
+    "mediana_entre_eventos_s": 3.708,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

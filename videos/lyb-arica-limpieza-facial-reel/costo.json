@@ -1,0 +1,182 @@
+{
+  "fuente": "registro",
+  "ventana": {
+    "desde": "2026-11-04T13:41:41-03:00",
+    "hasta": "2026-11-05T22:22:23-03:00",
+    "aprobado": true
+  },
+  "sesiones": [
+    {
+      "ruta": "C:\\Users\\pablo\\.claude\\projects\\C--Users-pablo-Documents-icm-video-editor\\28fdac39-750a-4f90-bb6b-0e1fe6aa6d38.jsonl",
+      "formato": "claude-code",
+      "mensajes": 697,
+      "videos": [
+        "lyb-arica-limpieza-facial-reel"
+      ],
+      "lineas_rotas": 0
+    },
+    {
+      "ruta": "C:\\Users\\pablo\\.claude\\projects\\C--Users-pablo-Documents-icm-video-editor\\28fdac39-750a-4f90-bb6b-0e1fe6aa6d38\\subagents\\agent-a2a4a4debe92c5d50.jsonl",
+      "formato": "claude-code",
+      "mensajes": 35,
+      "videos": [],
+      "lineas_rotas": 0
+    },
+    {
+      "ruta": "C:\\Users\\pablo\\.claude\\projects\\C--Users-pablo-Documents-icm-video-editor\\28fdac39-750a-4f90-bb6b-0e1fe6aa6d38\\subagents\\agent-af481e966a6ee3e84.jsonl",
+      "formato": "claude-code",
+      "mensajes": 22,
+      "videos": [],
+      "lineas_rotas": 0
+    }
+  ],
+  "por_modelo": {
+    "deepseek-flash": {
+      "mensajes": 754,
+      "entrada": 909679,
+      "cache_escritura_5m": 0,
+      "cache_escritura_1h": 0,
+      "cache_lectura": 89156608,
+      "salida": 535479,
+      "en_punta": 1,
+      "pago": "api",
+      "usd_api": 0.7446095760000004
+    }
+  },
+  "usd_api": 0.7446095760000004,
+  "usd_plan_equivalente": 0,
+  "prorrateo": {},
+  "usd_pagado": 0.7446095760000004,
+  "por_etapa": [
+    {
+      "etapa": "inicio",
+      "vuelta": 1,
+      "mensajes": 7,
+      "usd_api": 0.004380953999999999
+    },
+    {
+      "etapa": "B01",
+      "vuelta": 1,
+      "mensajes": 9,
+      "usd_api": 0.0038410979999999994
+    },
+    {
+      "etapa": "B02",
+      "vuelta": 1,
+      "mensajes": 12,
+      "usd_api": 0.006469589999999999
+    },
+    {
+      "etapa": "B02",
+      "vuelta": 2,
+      "mensajes": 7,
+      "usd_api": 0.0032520360000000002
+    },
+    {
+      "etapa": "B03",
+      "vuelta": 1,
+      "mensajes": 15,
+      "usd_api": 0.009685824
+    },
+    {
+      "etapa": "B04",
+      "vuelta": 1,
+      "mensajes": 4,
+      "usd_api": 0.004463267999999999
+    },
+    {
+      "etapa": "B05",
+      "vuelta": 1,
+      "mensajes": 19,
+      "usd_api": 0.016657248000000003
+    },
+    {
+      "etapa": "B06",
+      "vuelta": 1,
+      "mensajes": 11,
+      "usd_api": 0.011337822000000001
+    },
+    {
+      "etapa": "B07",
+      "vuelta": 1,
+      "mensajes": 4,
+      "usd_api": 0.004053804
+    },
+    {
+      "etapa": "B08",
+      "vuelta": 1,
+      "mensajes": 38,
+      "usd_api": 0.029393388000000006
+    },
+    {
+      "etapa": "B09",
+      "vuelta": 1,
+      "mensajes": 13,
+      "usd_api": 0.009034925999999999
+    },
+    {
+      "etapa": "B10",
+      "vuelta": 1,
+      "mensajes": 8,
+      "usd_api": 0.004959318000000001
+    },
+    {
+      "etapa": "B10b",
+      "vuelta": 1,
+      "mensajes": 157,
+      "usd_api": 0.15762508199999994
+    },
+    {
+      "etapa": "B10c",
+      "vuelta": 1,
+      "mensajes": 209,
+      "usd_api": 0.19809280199999993
+    },
+    {
+      "etapa": "B11",
+      "vuelta": 1,
+      "mensajes": 11,
+      "usd_api": 0.009465702
+    },
+    {
+      "etapa": "U02",
+      "vuelta": 1,
+      "mensajes": 26,
+      "usd_api": 0.016188611999999998
+    },
+    {
+      "etapa": "B10b",
+      "vuelta": 2,
+      "mensajes": 67,
+      "usd_api": 0.08425959000000001
+    },
+    {
+      "etapa": "B10c",
+      "vuelta": 2,
+      "mensajes": 124,
+      "usd_api": 0.12535585200000007
+    },
+    {
+      "etapa": "B11",
+      "vuelta": 2,
+      "mensajes": 3,
+      "usd_api": 0.040469982
+    },
+    {
+      "etapa": "B12",
+      "vuelta": 1,
+      "mensajes": 0,
+      "usd_api": 0.0
+    },
+    {
+      "etapa": "sin etapa",
+      "vuelta": null,
+      "mensajes": 10,
+      "usd_api": 0.005622678000000001
+    }
+  ],
+  "avisos": [],
+  "usd_por_min_trabajo": {
+    "deepseek-flash": 0.0038862712734864325
+  }
+}

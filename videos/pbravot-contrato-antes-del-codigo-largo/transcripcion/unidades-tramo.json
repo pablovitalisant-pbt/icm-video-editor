@@ -1,0 +1,1897 @@
+{
+  "archivo": "videos\\pbravot-contrato-antes-del-codigo-largo\\transcripcion\\raw-transcript.json",
+  "unidades": [
+    {
+      "n": 1,
+      "texto": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos.",
+      "desde": 7.074,
+      "hasta": 14.26,
+      "duracion_s": 7.186,
+      "palabras": 19,
+      "desde_i": 0,
+      "hasta_i": 18,
+      "pausa_antes_s": null,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 2.644,
+      "pausas_internas": []
+    },
+    {
+      "n": 2,
+      "texto": "Y",
+      "desde": 14.28,
+      "hasta": 14.3,
+      "duracion_s": 0.02,
+      "palabras": 1,
+      "desde_i": 19,
+      "hasta_i": 19,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.721,
+      "palabras_por_s": 50.0,
+      "pausas_internas": []
+    },
+    {
+      "n": 3,
+      "texto": "la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla.",
+      "desde": 15.021,
+      "hasta": 24.468,
+      "duracion_s": 9.447,
+      "palabras": 27,
+      "desde_i": 20,
+      "hasta_i": 46,
+      "pausa_antes_s": 0.721,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 2.858,
+      "pausas_internas": [
+        {
+          "desde": 17.142,
+          "hasta": 17.543,
+          "duracion_s": 0.401
+        },
+        {
+          "desde": 17.743,
+          "hasta": 18.103,
+          "duracion_s": 0.36
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "texto": "¿Y entonces qué pasó en este caso?",
+      "desde": 24.488,
+      "hasta": 26.57,
+      "duracion_s": 2.082,
+      "palabras": 7,
+      "desde_i": 47,
+      "hasta_i": 53,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.362,
+      "pausas_internas": []
+    },
+    {
+      "n": 5,
+      "texto": "¿Será que la Inteligencia Artificial falló?",
+      "desde": 26.59,
+      "hasta": 28.812,
+      "duracion_s": 2.222,
+      "palabras": 6,
+      "desde_i": 54,
+      "hasta_i": 59,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.841,
+      "palabras_por_s": 2.7,
+      "pausas_internas": []
+    },
+    {
+      "n": 6,
+      "texto": "Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+      "desde": 29.653,
+      "hasta": 35.738,
+      "duracion_s": 6.085,
+      "palabras": 20,
+      "desde_i": 60,
+      "hasta_i": 79,
+      "pausa_antes_s": 0.841,
+      "pausa_despues_s": 1.268,
+      "palabras_por_s": 3.287,
+      "pausas_internas": []
+    },
+    {
+      "n": 7,
+      "texto": "En el método pebrabot, antes del código hay una pausa obligatoria.",
+      "desde": 37.006,
+      "hasta": 41.708,
+      "duracion_s": 4.702,
+      "palabras": 11,
+      "desde_i": 80,
+      "hasta_i": 90,
+      "pausa_antes_s": 1.268,
+      "pausa_despues_s": 1.38,
+      "palabras_por_s": 2.339,
+      "pausas_internas": [
+        {
+          "desde": 38.367,
+          "hasta": 38.787,
+          "duracion_s": 0.42
+        },
+        {
+          "desde": 39.727,
+          "hasta": 40.067,
+          "duracion_s": 0.34
+        },
+        {
+          "desde": 40.647,
+          "hasta": 40.988,
+          "duracion_s": 0.341
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "texto": "Hoy te voy a mostrar qué cosas deben quedar claras antes de que la IA se ponga a programar.",
+      "desde": 43.088,
+      "hasta": 49.231,
+      "duracion_s": 6.143,
+      "palabras": 19,
+      "desde_i": 91,
+      "hasta_i": 109,
+      "pausa_antes_s": 1.38,
+      "pausa_despues_s": 1.04,
+      "palabras_por_s": 3.093,
+      "pausas_internas": []
+    },
+    {
+      "n": 9,
+      "texto": "Así que vamos a usar el mismo ejemplo del principio, exportar pedidos.",
+      "desde": 50.271,
+      "hasta": 54.272,
+      "duracion_s": 4.001,
+      "palabras": 12,
+      "desde_i": 110,
+      "hasta_i": 121,
+      "pausa_antes_s": 1.04,
+      "pausa_despues_s": 1.041,
+      "palabras_por_s": 2.999,
+      "pausas_internas": []
+    },
+    {
+      "n": 10,
+      "texto": "Al final vas a poder hacer tres preguntas para revisar si una tarea está lista para pasar a código o si todavía falta responder algunas dudas.",
+      "desde": 55.313,
+      "hasta": 63.816,
+      "duracion_s": 8.503,
+      "palabras": 26,
+      "desde_i": 122,
+      "hasta_i": 147,
+      "pausa_antes_s": 1.041,
+      "pausa_despues_s": 2.006,
+      "palabras_por_s": 3.058,
+      "pausas_internas": [
+        {
+          "desde": 60.355,
+          "hasta": 60.695,
+          "duracion_s": 0.34
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "texto": "Si tú le dices a la IA, agrega un botón para exportar.",
+      "desde": 65.822,
+      "hasta": 69.945,
+      "duracion_s": 4.123,
+      "palabras": 12,
+      "desde_i": 148,
+      "hasta_i": 159,
+      "pausa_antes_s": 2.006,
+      "pausa_despues_s": 0.821,
+      "palabras_por_s": 2.911,
+      "pausas_internas": [
+        {
+          "desde": 68.084,
+          "hasta": 68.404,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "texto": "Parece que está muy clara la instrucción, pero no lo está.",
+      "desde": 70.766,
+      "hasta": 79.533,
+      "duracion_s": 8.767,
+      "palabras": 11,
+      "desde_i": 160,
+      "hasta_i": 170,
+      "pausa_antes_s": 0.821,
+      "pausa_despues_s": 0.04,
+      "palabras_por_s": 1.255,
+      "pausas_internas": []
+    },
+    {
+      "n": 13,
+      "texto": "Si tú le dices a la Inteligencia Artificial, agrégame un botón para exportar los datos.",
+      "desde": 79.573,
+      "hasta": 84.757,
+      "duracion_s": 5.184,
+      "palabras": 15,
+      "desde_i": 171,
+      "hasta_i": 185,
+      "pausa_antes_s": 0.04,
+      "pausa_despues_s": 0.32,
+      "palabras_por_s": 2.894,
+      "pausas_internas": [
+        {
+          "desde": 83.776,
+          "hasta": 84.276,
+          "duracion_s": 0.5
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "texto": "Parece que está muy clara la instrucción, pero no, no lo está.",
+      "desde": 85.077,
+      "hasta": 88.4,
+      "duracion_s": 3.323,
+      "palabras": 12,
+      "desde_i": 186,
+      "hasta_i": 197,
+      "pausa_antes_s": 0.32,
+      "pausa_despues_s": 1.159,
+      "palabras_por_s": 3.611,
+      "pausas_internas": []
+    },
+    {
+      "n": 15,
+      "texto": "Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o",
+      "desde": 89.559,
+      "hasta": 96.584,
+      "duracion_s": 7.025,
+      "palabras": 18,
+      "desde_i": 198,
+      "hasta_i": 215,
+      "pausa_antes_s": 1.159,
+      "pausa_despues_s": 0.98,
+      "palabras_por_s": 2.562,
+      "pausas_internas": [
+        {
+          "desde": 92.061,
+          "hasta": 92.441,
+          "duracion_s": 0.38
+        },
+        {
+          "desde": 92.961,
+          "hasta": 93.502,
+          "duracion_s": 0.541
+        },
+        {
+          "desde": 94.302,
+          "hasta": 94.622,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "texto": "si solo va a exportar los pedidos que filtraste",
+      "desde": 97.564,
+      "hasta": 100.406,
+      "duracion_s": 2.842,
+      "palabras": 9,
+      "desde_i": 216,
+      "hasta_i": 224,
+      "pausa_antes_s": 0.98,
+      "pausa_despues_s": 0.701,
+      "palabras_por_s": 3.167,
+      "pausas_internas": []
+    },
+    {
+      "n": 17,
+      "texto": "o si el archivo lo va a exportar en Excel o en CSV",
+      "desde": 101.107,
+      "hasta": 105.47,
+      "duracion_s": 4.363,
+      "palabras": 13,
+      "desde_i": 225,
+      "hasta_i": 237,
+      "pausa_antes_s": 0.701,
+      "pausa_despues_s": 1.06,
+      "palabras_por_s": 2.98,
+      "pausas_internas": [
+        {
+          "desde": 104.049,
+          "hasta": 104.389,
+          "duracion_s": 0.34
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "texto": "o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación.",
+      "desde": 106.53,
+      "hasta": 113.135,
+      "duracion_s": 6.605,
+      "palabras": 21,
+      "desde_i": 238,
+      "hasta_i": 258,
+      "pausa_antes_s": 1.06,
+      "pausa_despues_s": 1.161,
+      "palabras_por_s": 3.179,
+      "pausas_internas": [
+        {
+          "desde": 108.752,
+          "hasta": 109.192,
+          "duracion_s": 0.44
+        },
+        {
+          "desde": 110.593,
+          "hasta": 111.054,
+          "duracion_s": 0.461
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "texto": "Te das cuenta entonces si no respondes estas preguntas, alguien va a tener que adivinar.",
+      "desde": 114.296,
+      "hasta": 118.979,
+      "duracion_s": 4.683,
+      "palabras": 15,
+      "desde_i": 259,
+      "hasta_i": 273,
+      "pausa_antes_s": 1.161,
+      "pausa_despues_s": 1.13,
+      "palabras_por_s": 3.203,
+      "pausas_internas": [
+        {
+          "desde": 116.977,
+          "hasta": 117.598,
+          "duracion_s": 0.621
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "texto": "Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+      "desde": 120.109,
+      "hasta": 126.235,
+      "duracion_s": 6.126,
+      "palabras": 16,
+      "desde_i": 274,
+      "hasta_i": 289,
+      "pausa_antes_s": 1.13,
+      "pausa_despues_s": 1.422,
+      "palabras_por_s": 2.612,
+      "pausas_internas": [
+        {
+          "desde": 124.153,
+          "hasta": 124.533,
+          "duracion_s": 0.38
+        },
+        {
+          "desde": 125.354,
+          "hasta": 125.655,
+          "duracion_s": 0.301
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "texto": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato.",
+      "desde": 127.657,
+      "hasta": 132.962,
+      "duracion_s": 5.305,
+      "palabras": 12,
+      "desde_i": 290,
+      "hasta_i": 301,
+      "pausa_antes_s": 1.422,
+      "pausa_despues_s": 1.261,
+      "palabras_por_s": 2.262,
+      "pausas_internas": [
+        {
+          "desde": 128.958,
+          "hasta": 129.478,
+          "duracion_s": 0.52
+        },
+        {
+          "desde": 130.86,
+          "hasta": 131.26,
+          "duracion_s": 0.4
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "texto": "Un contrato es un acuerdo claro sobre lo que se va a construir y cómo sabremos si es que quedó bien o no quedó bien.",
+      "desde": 134.223,
+      "hasta": 141.809,
+      "duracion_s": 7.586,
+      "palabras": 25,
+      "desde_i": 302,
+      "hasta_i": 326,
+      "pausa_antes_s": 1.261,
+      "pausa_despues_s": 0.721,
+      "palabras_por_s": 3.296,
+      "pausas_internas": [
+        {
+          "desde": 138.226,
+          "hasta": 138.847,
+          "duracion_s": 0.621
+        },
+        {
+          "desde": 140.828,
+          "hasta": 141.189,
+          "duracion_s": 0.361
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "texto": "No es un documento para impresionar a nadie, es una forma de evitar los malentendidos.",
+      "desde": 142.53,
+      "hasta": 147.394,
+      "duracion_s": 4.864,
+      "palabras": 15,
+      "desde_i": 327,
+      "hasta_i": 341,
+      "pausa_antes_s": 0.721,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.084,
+      "pausas_internas": []
+    },
+    {
+      "n": 24,
+      "texto": "¿Te das cuenta?",
+      "desde": 147.414,
+      "hasta": 148.455,
+      "duracion_s": 1.041,
+      "palabras": 3,
+      "desde_i": 342,
+      "hasta_i": 344,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 2.882,
+      "pausas_internas": []
+    },
+    {
+      "n": 25,
+      "texto": "El típico, ah, es que yo pensé.",
+      "desde": 148.475,
+      "hasta": 150.376,
+      "duracion_s": 1.901,
+      "palabras": 7,
+      "desde_i": 345,
+      "hasta_i": 351,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.701,
+      "palabras_por_s": 3.682,
+      "pausas_internas": []
+    },
+    {
+      "n": 26,
+      "texto": "Yo pensé que hacía otra cosa.",
+      "desde": 151.077,
+      "hasta": 152.318,
+      "duracion_s": 1.241,
+      "palabras": 6,
+      "desde_i": 352,
+      "hasta_i": 357,
+      "pausa_antes_s": 0.701,
+      "pausa_despues_s": 0.941,
+      "palabras_por_s": 4.835,
+      "pausas_internas": []
+    },
+    {
+      "n": 27,
+      "texto": "Para nuestro ejemplo, el contrato podría decir algo así.",
+      "desde": 153.259,
+      "hasta": 156.541,
+      "duracion_s": 3.282,
+      "palabras": 9,
+      "desde_i": 358,
+      "hasta_i": 366,
+      "pausa_antes_s": 0.941,
+      "pausa_despues_s": 1.481,
+      "palabras_por_s": 2.742,
+      "pausas_internas": [
+        {
+          "desde": 154.199,
+          "hasta": 154.5,
+          "duracion_s": 0.301
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "texto": "El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros.",
+      "desde": 158.022,
+      "hasta": 163.367,
+      "duracion_s": 5.345,
+      "palabras": 18,
+      "desde_i": 367,
+      "hasta_i": 384,
+      "pausa_antes_s": 1.481,
+      "pausa_despues_s": 1.13,
+      "palabras_por_s": 3.368,
+      "pausas_internas": []
+    },
+    {
+      "n": 29,
+      "texto": "El archivo va a descargar",
+      "desde": 164.497,
+      "hasta": 166.118,
+      "duracion_s": 1.621,
+      "palabras": 5,
+      "desde_i": 385,
+      "hasta_i": 389,
+      "pausa_antes_s": 1.13,
+      "pausa_despues_s": 0.801,
+      "palabras_por_s": 3.085,
+      "pausas_internas": []
+    },
+    {
+      "n": 30,
+      "texto": "en formato CSV.",
+      "desde": 166.919,
+      "hasta": 168.66,
+      "duracion_s": 1.741,
+      "palabras": 3,
+      "desde_i": 390,
+      "hasta_i": 392,
+      "pausa_antes_s": 0.801,
+      "pausa_despues_s": 1.08,
+      "palabras_por_s": 1.723,
+      "pausas_internas": []
+    },
+    {
+      "n": 31,
+      "texto": "Y si no hay pedidos en pantalla, la aplicación va a mostrar un mensaje y no va a descargar un archivo vacío.",
+      "desde": 169.74,
+      "hasta": 176.364,
+      "duracion_s": 6.624,
+      "palabras": 22,
+      "desde_i": 393,
+      "hasta_i": 414,
+      "pausa_antes_s": 1.08,
+      "pausa_despues_s": 0.421,
+      "palabras_por_s": 3.321,
+      "pausas_internas": [
+        {
+          "desde": 173.763,
+          "hasta": 174.223,
+          "duracion_s": 0.46
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "texto": "¿Te das cuenta?",
+      "desde": 176.785,
+      "hasta": 177.445,
+      "duracion_s": 0.66,
+      "palabras": 3,
+      "desde_i": 415,
+      "hasta_i": 417,
+      "pausa_antes_s": 0.421,
+      "pausa_despues_s": 3.042,
+      "palabras_por_s": 4.545,
+      "pausas_internas": []
+    },
+    {
+      "n": 33,
+      "texto": "Ahora ya no le estamos diciendo a la inteligencia artificial solamente agrega la función de exportar.",
+      "desde": 180.487,
+      "hasta": 187.191,
+      "duracion_s": 6.704,
+      "palabras": 16,
+      "desde_i": 418,
+      "hasta_i": 433,
+      "pausa_antes_s": 3.042,
+      "pausa_despues_s": 0.5,
+      "palabras_por_s": 2.387,
+      "pausas_internas": [
+        {
+          "desde": 180.767,
+          "hasta": 181.167,
+          "duracion_s": 0.4
+        },
+        {
+          "desde": 182.348,
+          "hasta": 182.668,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "texto": "Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+      "desde": 187.691,
+      "hasta": 193.975,
+      "duracion_s": 6.284,
+      "palabras": 18,
+      "desde_i": 434,
+      "hasta_i": 451,
+      "pausa_antes_s": 0.5,
+      "pausa_despues_s": 1.412,
+      "palabras_por_s": 2.864,
+      "pausas_internas": [
+        {
+          "desde": 191.814,
+          "hasta": 192.354,
+          "duracion_s": 0.54
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "texto": "Entonces, para saber si el contrato, o sea el acuerdo, está claro, puedes usar estas tres preguntas.",
+      "desde": 195.387,
+      "hasta": 201.911,
+      "duracion_s": 6.524,
+      "palabras": 17,
+      "desde_i": 452,
+      "hasta_i": 468,
+      "pausa_antes_s": 1.412,
+      "pausa_despues_s": 0.961,
+      "palabras_por_s": 2.606,
+      "pausas_internas": [
+        {
+          "desde": 198.589,
+          "hasta": 198.909,
+          "duracion_s": 0.32
+        },
+        {
+          "desde": 199.43,
+          "hasta": 199.97,
+          "duracion_s": 0.54
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "texto": "La primera pregunta.",
+      "desde": 202.872,
+      "hasta": 203.792,
+      "duracion_s": 0.92,
+      "palabras": 3,
+      "desde_i": 469,
+      "hasta_i": 471,
+      "pausa_antes_s": 0.961,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.261,
+      "pausas_internas": []
+    },
+    {
+      "n": 37,
+      "texto": "¿Qué vamos a hacer exactamente?",
+      "desde": 203.812,
+      "hasta": 206.474,
+      "duracion_s": 2.662,
+      "palabras": 5,
+      "desde_i": 472,
+      "hasta_i": 476,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.6,
+      "palabras_por_s": 1.878,
+      "pausas_internas": []
+    },
+    {
+      "n": 38,
+      "texto": "En nuestro ejemplo,",
+      "desde": 207.074,
+      "hasta": 207.835,
+      "duracion_s": 0.761,
+      "palabras": 3,
+      "desde_i": 477,
+      "hasta_i": 479,
+      "pausa_antes_s": 0.6,
+      "pausa_despues_s": 0.92,
+      "palabras_por_s": 3.942,
+      "pausas_internas": []
+    },
+    {
+      "n": 39,
+      "texto": "vamos a exportar los pedidos que cumplen ciertos filtros.",
+      "desde": 208.755,
+      "hasta": 211.737,
+      "duracion_s": 2.982,
+      "palabras": 9,
+      "desde_i": 480,
+      "hasta_i": 488,
+      "pausa_antes_s": 0.92,
+      "pausa_despues_s": 0.941,
+      "palabras_por_s": 3.018,
+      "pausas_internas": []
+    },
+    {
+      "n": 40,
+      "texto": "La segunda pregunta.",
+      "desde": 212.678,
+      "hasta": 213.618,
+      "duracion_s": 0.94,
+      "palabras": 3,
+      "desde_i": 489,
+      "hasta_i": 491,
+      "pausa_antes_s": 0.941,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.191,
+      "pausas_internas": []
+    },
+    {
+      "n": 41,
+      "texto": "¿Qué va a recibir la persona después de que ocurre la acción?",
+      "desde": 213.638,
+      "hasta": 218.281,
+      "duracion_s": 4.643,
+      "palabras": 12,
+      "desde_i": 492,
+      "hasta_i": 503,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.46,
+      "palabras_por_s": 2.585,
+      "pausas_internas": [
+        {
+          "desde": 216.76,
+          "hasta": 217.44,
+          "duracion_s": 0.68
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "texto": "En nuestro ejemplo, la persona va a recibir un archivo de Excel que puede descargar.",
+      "desde": 218.741,
+      "hasta": 223.064,
+      "duracion_s": 4.323,
+      "palabras": 15,
+      "desde_i": 504,
+      "hasta_i": 518,
+      "pausa_antes_s": 0.46,
+      "pausa_despues_s": 1.029,
+      "palabras_por_s": 3.47,
+      "pausas_internas": []
+    },
+    {
+      "n": 43,
+      "texto": "La tercera pregunta, ¿qué pasa cuando algo sale distinto a lo esperado?",
+      "desde": 224.093,
+      "hasta": 228.437,
+      "duracion_s": 4.344,
+      "palabras": 12,
+      "desde_i": 519,
+      "hasta_i": 530,
+      "pausa_antes_s": 1.029,
+      "pausa_despues_s": 0.901,
+      "palabras_por_s": 2.762,
+      "pausas_internas": []
+    },
+    {
+      "n": 44,
+      "texto": "Por ejemplo, si no hay pedidos, ¿qué pasaría en ese caso?",
+      "desde": 229.338,
+      "hasta": 232.2,
+      "duracion_s": 2.862,
+      "palabras": 11,
+      "desde_i": 531,
+      "hasta_i": 541,
+      "pausa_antes_s": 0.901,
+      "pausa_despues_s": 0.721,
+      "palabras_por_s": 3.843,
+      "pausas_internas": []
+    },
+    {
+      "n": 45,
+      "texto": "Pues va a aparecer un mensaje.",
+      "desde": 232.921,
+      "hasta": 234.402,
+      "duracion_s": 1.481,
+      "palabras": 6,
+      "desde_i": 542,
+      "hasta_i": 547,
+      "pausa_antes_s": 0.721,
+      "pausa_despues_s": 1.261,
+      "palabras_por_s": 4.051,
+      "pausas_internas": []
+    },
+    {
+      "n": 46,
+      "texto": "Y si no tienes la respuesta todavía a alguna de estas preguntas, significa que todavía quedan cosas por decidir.",
+      "desde": 235.663,
+      "hasta": 242.769,
+      "duracion_s": 7.106,
+      "palabras": 19,
+      "desde_i": 548,
+      "hasta_i": 566,
+      "pausa_antes_s": 1.261,
+      "pausa_despues_s": 1.221,
+      "palabras_por_s": 2.674,
+      "pausas_internas": [
+        {
+          "desde": 239.506,
+          "hasta": 239.807,
+          "duracion_s": 0.301
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "texto": "No es necesario usar palabras complicadas, lo que sí es necesario es que dos personas puedan leer el contrato",
+      "desde": 243.99,
+      "hasta": 251.097,
+      "duracion_s": 7.107,
+      "palabras": 19,
+      "desde_i": 567,
+      "hasta_i": 585,
+      "pausa_antes_s": 1.221,
+      "pausa_despues_s": 0.755,
+      "palabras_por_s": 2.673,
+      "pausas_internas": [
+        {
+          "desde": 246.412,
+          "hasta": 246.813,
+          "duracion_s": 0.401
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "texto": "o sea el acuerdo y entiendan exactamente lo mismo",
+      "desde": 251.852,
+      "hasta": 255.133,
+      "duracion_s": 3.281,
+      "palabras": 9,
+      "desde_i": 586,
+      "hasta_i": 594,
+      "pausa_antes_s": 0.755,
+      "pausa_despues_s": 1.3,
+      "palabras_por_s": 2.743,
+      "pausas_internas": [
+        {
+          "desde": 252.472,
+          "hasta": 252.792,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "texto": "pero ojo que",
+      "desde": 256.433,
+      "hasta": 256.953,
+      "duracion_s": 0.52,
+      "palabras": 3,
+      "desde_i": 595,
+      "hasta_i": 597,
+      "pausa_antes_s": 1.3,
+      "pausa_despues_s": 0.9,
+      "palabras_por_s": 5.769,
+      "pausas_internas": []
+    },
+    {
+      "n": 50,
+      "texto": "eso no es todo todavía falta una pregunta",
+      "desde": 257.853,
+      "hasta": 260.494,
+      "duracion_s": 2.641,
+      "palabras": 8,
+      "desde_i": 598,
+      "hasta_i": 605,
+      "pausa_antes_s": 0.9,
+      "pausa_despues_s": 0.78,
+      "palabras_por_s": 3.029,
+      "pausas_internas": [
+        {
+          "desde": 258.453,
+          "hasta": 259.133,
+          "duracion_s": 0.68
+        }
+      ]
+    },
+    {
+      "n": 51,
+      "texto": "muy muy muy importante y esa pregunta es",
+      "desde": 261.274,
+      "hasta": 264.034,
+      "duracion_s": 2.76,
+      "palabras": 8,
+      "desde_i": 606,
+      "hasta_i": 613,
+      "pausa_antes_s": 0.78,
+      "pausa_despues_s": 1.08,
+      "palabras_por_s": 2.899,
+      "pausas_internas": [
+        {
+          "desde": 262.734,
+          "hasta": 263.094,
+          "duracion_s": 0.36
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "texto": "el botón nuevo afecta otras partes de la aplicación",
+      "desde": 265.114,
+      "hasta": 268.455,
+      "duracion_s": 3.341,
+      "palabras": 9,
+      "desde_i": 614,
+      "hasta_i": 622,
+      "pausa_antes_s": 1.08,
+      "pausa_despues_s": 1.56,
+      "palabras_por_s": 2.694,
+      "pausas_internas": [
+        {
+          "desde": 265.834,
+          "hasta": 266.155,
+          "duracion_s": 0.321
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "texto": "tal vez haya que agregarlo al menú o tal vez tiene que respetar los permisos de cada usuario o tal vez la pantalla ya tiene filtros que el archivo tiene que usar",
+      "desde": 270.015,
+      "hasta": 279.417,
+      "duracion_s": 9.402,
+      "palabras": 32,
+      "desde_i": 623,
+      "hasta_i": 654,
+      "pausa_antes_s": 1.56,
+      "pausa_despues_s": 0.9,
+      "palabras_por_s": 3.404,
+      "pausas_internas": [
+        {
+          "desde": 271.836,
+          "hasta": 272.216,
+          "duracion_s": 0.38
+        },
+        {
+          "desde": 275.356,
+          "hasta": 275.876,
+          "duracion_s": 0.52
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "texto": "Por eso, en el método PEBRABOT, antes de cerrar el contrato, o sea el acuerdo, el director técnico, que es una inteligencia artificial, revisa el proyecto y busca qué partes existentes podrían necesitar cambios para que todo funcione bien en conjunto.",
+      "desde": 280.317,
+      "hasta": 295.563,
+      "duracion_s": 15.246,
+      "palabras": 41,
+      "desde_i": 655,
+      "hasta_i": 695,
+      "pausa_antes_s": 0.9,
+      "pausa_despues_s": 0.9,
+      "palabras_por_s": 2.689,
+      "pausas_internas": [
+        {
+          "desde": 280.637,
+          "hasta": 281.017,
+          "duracion_s": 0.38
+        },
+        {
+          "desde": 282.158,
+          "hasta": 282.578,
+          "duracion_s": 0.42
+        },
+        {
+          "desde": 284.719,
+          "hasta": 285.319,
+          "duracion_s": 0.6
+        },
+        {
+          "desde": 286.499,
+          "hasta": 286.82,
+          "duracion_s": 0.321
+        },
+        {
+          "desde": 288.34,
+          "hasta": 288.68,
+          "duracion_s": 0.34
+        },
+        {
+          "desde": 289.841,
+          "hasta": 290.181,
+          "duracion_s": 0.34
+        }
+      ]
+    },
+    {
+      "n": 55,
+      "texto": "Entonces, si encuentran archivos o partes relacionadas, los incluyen el alcance de esa tarea.",
+      "desde": 296.463,
+      "hasta": 301.785,
+      "duracion_s": 5.322,
+      "palabras": 14,
+      "desde_i": 696,
+      "hasta_i": 709,
+      "pausa_antes_s": 0.9,
+      "pausa_despues_s": 0.4,
+      "palabras_por_s": 2.631,
+      "pausas_internas": []
+    },
+    {
+      "n": 56,
+      "texto": "Y si no encuentran ninguna, simplemente te lo dice y te explica por qué.",
+      "desde": 302.185,
+      "hasta": 305.847,
+      "duracion_s": 3.662,
+      "palabras": 14,
+      "desde_i": 710,
+      "hasta_i": 723,
+      "pausa_antes_s": 0.4,
+      "pausa_despues_s": 1.078,
+      "palabras_por_s": 3.823,
+      "pausas_internas": [
+        {
+          "desde": 303.166,
+          "hasta": 303.546,
+          "duracion_s": 0.38
+        }
+      ]
+    },
+    {
+      "n": 57,
+      "texto": "Así, no queda ninguna parte importante bajo un misterioso lo veremos después.",
+      "desde": 306.925,
+      "hasta": 312.029,
+      "duracion_s": 5.104,
+      "palabras": 12,
+      "desde_i": 724,
+      "hasta_i": 735,
+      "pausa_antes_s": 1.078,
+      "pausa_despues_s": 0.741,
+      "palabras_por_s": 2.351,
+      "pausas_internas": [
+        {
+          "desde": 307.145,
+          "hasta": 307.686,
+          "duracion_s": 0.541
+        },
+        {
+          "desde": 310.688,
+          "hasta": 311.168,
+          "duracion_s": 0.48
+        }
+      ]
+    },
+    {
+      "n": 58,
+      "texto": "Por ejemplo,",
+      "desde": 312.77,
+      "hasta": 313.29,
+      "duracion_s": 0.52,
+      "palabras": 2,
+      "desde_i": 736,
+      "hasta_i": 737,
+      "pausa_antes_s": 0.741,
+      "pausa_despues_s": 0.901,
+      "palabras_por_s": 3.846,
+      "pausas_internas": []
+    },
+    {
+      "n": 59,
+      "texto": "mira este acuerdo.",
+      "desde": 314.191,
+      "hasta": 315.091,
+      "duracion_s": 0.9,
+      "palabras": 3,
+      "desde_i": 738,
+      "hasta_i": 740,
+      "pausa_antes_s": 0.901,
+      "pausa_despues_s": 2.002,
+      "palabras_por_s": 3.333,
+      "pausas_internas": []
+    },
+    {
+      "n": 60,
+      "texto": "Agrega un botón para exportar pedidos.",
+      "desde": 317.093,
+      "hasta": 319.074,
+      "duracion_s": 1.981,
+      "palabras": 6,
+      "desde_i": 741,
+      "hasta_i": 746,
+      "pausa_antes_s": 2.002,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.029,
+      "pausas_internas": []
+    },
+    {
+      "n": 61,
+      "texto": "¿Sabes qué archivo crea?",
+      "desde": 319.094,
+      "hasta": 321.516,
+      "duracion_s": 2.422,
+      "palabras": 4,
+      "desde_i": 747,
+      "hasta_i": 750,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.741,
+      "palabras_por_s": 1.652,
+      "pausas_internas": []
+    },
+    {
+      "n": 62,
+      "texto": "No.",
+      "desde": 322.257,
+      "hasta": 322.417,
+      "duracion_s": 0.16,
+      "palabras": 1,
+      "desde_i": 751,
+      "hasta_i": 751,
+      "pausa_antes_s": 0.741,
+      "pausa_despues_s": 1.181,
+      "palabras_por_s": 6.25,
+      "pausas_internas": []
+    },
+    {
+      "n": 63,
+      "texto": "¿Sabes si exporta a todos",
+      "desde": 323.598,
+      "hasta": 325.099,
+      "duracion_s": 1.501,
+      "palabras": 5,
+      "desde_i": 752,
+      "hasta_i": 756,
+      "pausa_antes_s": 1.181,
+      "pausa_despues_s": 0.8,
+      "palabras_por_s": 3.331,
+      "pausas_internas": []
+    },
+    {
+      "n": 64,
+      "texto": "o solo a los filtrados?",
+      "desde": 325.899,
+      "hasta": 326.92,
+      "duracion_s": 1.021,
+      "palabras": 5,
+      "desde_i": 757,
+      "hasta_i": 761,
+      "pausa_antes_s": 0.8,
+      "pausa_despues_s": 0.641,
+      "palabras_por_s": 4.897,
+      "pausas_internas": []
+    },
+    {
+      "n": 65,
+      "texto": "Tampoco.",
+      "desde": 327.561,
+      "hasta": 327.941,
+      "duracion_s": 0.38,
+      "palabras": 1,
+      "desde_i": 762,
+      "hasta_i": 762,
+      "pausa_antes_s": 0.641,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 2.632,
+      "pausas_internas": []
+    },
+    {
+      "n": 66,
+      "texto": "¿Sabes qué pasa si no hay pedidos?",
+      "desde": 327.961,
+      "hasta": 330.443,
+      "duracion_s": 2.482,
+      "palabras": 7,
+      "desde_i": 763,
+      "hasta_i": 769,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.781,
+      "palabras_por_s": 2.82,
+      "pausas_internas": []
+    },
+    {
+      "n": 67,
+      "texto": "No.",
+      "desde": 331.224,
+      "hasta": 331.464,
+      "duracion_s": 0.24,
+      "palabras": 1,
+      "desde_i": 770,
+      "hasta_i": 770,
+      "pausa_antes_s": 0.781,
+      "pausa_despues_s": 1.941,
+      "palabras_por_s": 4.167,
+      "pausas_internas": []
+    },
+    {
+      "n": 68,
+      "texto": "Cacha y todavía hay demasiadas preguntas.",
+      "desde": 333.405,
+      "hasta": 335.687,
+      "duracion_s": 2.282,
+      "palabras": 6,
+      "desde_i": 771,
+      "hasta_i": 776,
+      "pausa_antes_s": 1.941,
+      "pausa_despues_s": 0.729,
+      "palabras_por_s": 2.629,
+      "pausas_internas": []
+    },
+    {
+      "n": 69,
+      "texto": "Ahora mira esta otra versión de",
+      "desde": 336.416,
+      "hasta": 338.117,
+      "duracion_s": 1.701,
+      "palabras": 6,
+      "desde_i": 777,
+      "hasta_i": 782,
+      "pausa_antes_s": 0.729,
+      "pausa_despues_s": 0.9,
+      "palabras_por_s": 3.527,
+      "pausas_internas": []
+    },
+    {
+      "n": 70,
+      "texto": "ese acuerdo.",
+      "desde": 339.017,
+      "hasta": 339.537,
+      "duracion_s": 0.52,
+      "palabras": 2,
+      "desde_i": 783,
+      "hasta_i": 784,
+      "pausa_antes_s": 0.9,
+      "pausa_despues_s": 1.421,
+      "palabras_por_s": 3.846,
+      "pausas_internas": []
+    },
+    {
+      "n": 71,
+      "texto": "Agrega un botón que descargue un Excel con los pedidos visibles después de aplicar los filtros.",
+      "desde": 340.958,
+      "hasta": 346.399,
+      "duracion_s": 5.441,
+      "palabras": 16,
+      "desde_i": 785,
+      "hasta_i": 800,
+      "pausa_antes_s": 1.421,
+      "pausa_despues_s": 0.52,
+      "palabras_por_s": 2.941,
+      "pausas_internas": []
+    },
+    {
+      "n": 72,
+      "texto": "Si no hay resultados,",
+      "desde": 346.919,
+      "hasta": 348.0,
+      "duracion_s": 1.081,
+      "palabras": 4,
+      "desde_i": 801,
+      "hasta_i": 804,
+      "pausa_antes_s": 0.52,
+      "pausa_despues_s": 0.86,
+      "palabras_por_s": 3.7,
+      "pausas_internas": []
+    },
+    {
+      "n": 73,
+      "texto": "muéstrame un mensaje y no descargues ningún archivo.",
+      "desde": 348.86,
+      "hasta": 351.901,
+      "duracion_s": 3.041,
+      "palabras": 8,
+      "desde_i": 805,
+      "hasta_i": 812,
+      "pausa_antes_s": 0.86,
+      "pausa_despues_s": 1.16,
+      "palabras_por_s": 2.631,
+      "pausas_internas": []
+    },
+    {
+      "n": 74,
+      "texto": "Cachai, este segundo acuerdo es mucho más claro.",
+      "desde": 353.061,
+      "hasta": 356.042,
+      "duracion_s": 2.981,
+      "palabras": 8,
+      "desde_i": 813,
+      "hasta_i": 820,
+      "pausa_antes_s": 1.16,
+      "pausa_despues_s": 0.941,
+      "palabras_por_s": 2.684,
+      "pausas_internas": [
+        {
+          "desde": 354.942,
+          "hasta": 355.262,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 75,
+      "texto": "Podemos revisarlo y decir si eso es exactamente lo que quiero.",
+      "desde": 356.983,
+      "hasta": 360.764,
+      "duracion_s": 3.781,
+      "palabras": 11,
+      "desde_i": 821,
+      "hasta_i": 831,
+      "pausa_antes_s": 0.941,
+      "pausa_despues_s": 1.218,
+      "palabras_por_s": 2.909,
+      "pausas_internas": []
+    },
+    {
+      "n": 76,
+      "texto": "esto no significa que ya la función está construida sino que significa que ahora tienes una descripción",
+      "desde": 361.982,
+      "hasta": 367.666,
+      "duracion_s": 5.684,
+      "palabras": 17,
+      "desde_i": 832,
+      "hasta_i": 848,
+      "pausa_antes_s": 1.218,
+      "pausa_despues_s": 0.861,
+      "palabras_por_s": 2.991,
+      "pausas_internas": [
+        {
+          "desde": 363.063,
+          "hasta": 363.523,
+          "duracion_s": 0.46
+        }
+      ]
+    },
+    {
+      "n": 77,
+      "texto": "muy detallada que puedes aprobar",
+      "desde": 368.527,
+      "hasta": 370.568,
+      "duracion_s": 2.041,
+      "palabras": 5,
+      "desde_i": 849,
+      "hasta_i": 853,
+      "pausa_antes_s": 0.861,
+      "pausa_despues_s": 0.901,
+      "palabras_por_s": 2.45,
+      "pausas_internas": [
+        {
+          "desde": 369.207,
+          "hasta": 369.587,
+          "duracion_s": 0.38
+        },
+        {
+          "desde": 369.827,
+          "hasta": 370.168,
+          "duracion_s": 0.341
+        }
+      ]
+    },
+    {
+      "n": 78,
+      "texto": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad",
+      "desde": 371.469,
+      "hasta": 389.341,
+      "duracion_s": 17.872,
+      "palabras": 43,
+      "desde_i": 854,
+      "hasta_i": 896,
+      "pausa_antes_s": 0.901,
+      "pausa_despues_s": 1.186,
+      "palabras_por_s": 2.406,
+      "pausas_internas": [
+        {
+          "desde": 373.75,
+          "hasta": 374.331,
+          "duracion_s": 0.581
+        },
+        {
+          "desde": 377.253,
+          "hasta": 377.953,
+          "duracion_s": 0.7
+        },
+        {
+          "desde": 381.495,
+          "hasta": 381.876,
+          "duracion_s": 0.381
+        },
+        {
+          "desde": 382.656,
+          "hasta": 383.177,
+          "duracion_s": 0.521
+        },
+        {
+          "desde": 386.519,
+          "hasta": 387.119,
+          "duracion_s": 0.6
+        }
+      ]
+    },
+    {
+      "n": 79,
+      "texto": "es este acuerdo.",
+      "desde": 390.527,
+      "hasta": 391.268,
+      "duracion_s": 0.741,
+      "palabras": 3,
+      "desde_i": 897,
+      "hasta_i": 899,
+      "pausa_antes_s": 1.186,
+      "pausa_despues_s": 0.74,
+      "palabras_por_s": 4.049,
+      "pausas_internas": []
+    },
+    {
+      "n": 80,
+      "texto": "En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú,",
+      "desde": 392.008,
+      "hasta": 396.032,
+      "duracion_s": 4.024,
+      "palabras": 15,
+      "desde_i": 900,
+      "hasta_i": 914,
+      "pausa_antes_s": 0.74,
+      "pausa_despues_s": 0.881,
+      "palabras_por_s": 3.728,
+      "pausas_internas": []
+    },
+    {
+      "n": 81,
+      "texto": "eres la persona que decide qué cosa, qué funciones necesita el producto.",
+      "desde": 396.913,
+      "hasta": 401.597,
+      "duracion_s": 4.684,
+      "palabras": 12,
+      "desde_i": 915,
+      "hasta_i": 926,
+      "pausa_antes_s": 0.881,
+      "pausa_despues_s": 0.521,
+      "palabras_por_s": 2.562,
+      "pausas_internas": [
+        {
+          "desde": 398.755,
+          "hasta": 399.415,
+          "duracion_s": 0.66
+        },
+        {
+          "desde": 400.116,
+          "hasta": 400.656,
+          "duracion_s": 0.54
+        }
+      ]
+    },
+    {
+      "n": 82,
+      "texto": "Si el contrato dice todos los pedidos y tú querías solo los que están filtrados,",
+      "desde": 402.118,
+      "hasta": 406.141,
+      "duracion_s": 4.023,
+      "palabras": 15,
+      "desde_i": 927,
+      "hasta_i": 941,
+      "pausa_antes_s": 0.521,
+      "pausa_despues_s": 0.721,
+      "palabras_por_s": 3.729,
+      "pausas_internas": [
+        {
+          "desde": 403.959,
+          "hasta": 404.34,
+          "duracion_s": 0.381
+        }
+      ]
+    },
+    {
+      "n": 83,
+      "texto": "lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código.",
+      "desde": 406.862,
+      "hasta": 411.666,
+      "duracion_s": 4.804,
+      "palabras": 15,
+      "desde_i": 942,
+      "hasta_i": 956,
+      "pausa_antes_s": 0.721,
+      "pausa_despues_s": 0.02,
+      "palabras_por_s": 3.122,
+      "pausas_internas": []
+    },
+    {
+      "n": 84,
+      "texto": "¿Por qué?",
+      "desde": 411.686,
+      "hasta": 412.867,
+      "duracion_s": 1.181,
+      "palabras": 2,
+      "desde_i": 957,
+      "hasta_i": 958,
+      "pausa_antes_s": 0.02,
+      "pausa_despues_s": 0.22,
+      "palabras_por_s": 1.693,
+      "pausas_internas": []
+    },
+    {
+      "n": 85,
+      "texto": "Porque cambiar una frase en este punto es muy sencillo.",
+      "desde": 413.087,
+      "hasta": 415.99,
+      "duracion_s": 2.903,
+      "palabras": 10,
+      "desde_i": 959,
+      "hasta_i": 968,
+      "pausa_antes_s": 0.22,
+      "pausa_despues_s": 3.566,
+      "palabras_por_s": 3.445,
+      "pausas_internas": [
+        {
+          "desde": 414.889,
+          "hasta": 415.369,
+          "duracion_s": 0.48
+        }
+      ]
+    },
+    {
+      "n": 86,
+      "texto": "¿Por qué?",
+      "desde": 419.556,
+      "hasta": 419.916,
+      "duracion_s": 0.36,
+      "palabras": 2,
+      "desde_i": 969,
+      "hasta_i": 970,
+      "pausa_antes_s": 3.566,
+      "pausa_despues_s": 0.36,
+      "palabras_por_s": 5.556,
+      "pausas_internas": []
+    },
+    {
+      "n": 87,
+      "texto": "Porque cambiar una frase en este punto es muy sencillo,",
+      "desde": 420.276,
+      "hasta": 423.518,
+      "duracion_s": 3.242,
+      "palabras": 10,
+      "desde_i": 971,
+      "hasta_i": 980,
+      "pausa_antes_s": 0.36,
+      "pausa_despues_s": 0.78,
+      "palabras_por_s": 3.085,
+      "pausas_internas": [
+        {
+          "desde": 422.257,
+          "hasta": 422.838,
+          "duracion_s": 0.581
+        }
+      ]
+    },
+    {
+      "n": 88,
+      "texto": "pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo.",
+      "desde": 424.298,
+      "hasta": 434.183,
+      "duracion_s": 9.885,
+      "palabras": 23,
+      "desde_i": 981,
+      "hasta_i": 1003,
+      "pausa_antes_s": 0.78,
+      "pausa_despues_s": 0.88,
+      "palabras_por_s": 2.327,
+      "pausas_internas": [
+        {
+          "desde": 431.041,
+          "hasta": 431.442,
+          "duracion_s": 0.401
+        },
+        {
+          "desde": 432.742,
+          "hasta": 433.122,
+          "duracion_s": 0.38
+        }
+      ]
+    },
+    {
+      "n": 89,
+      "texto": "Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+      "desde": 435.063,
+      "hasta": 443.167,
+      "duracion_s": 8.104,
+      "palabras": 20,
+      "desde_i": 1004,
+      "hasta_i": 1023,
+      "pausa_antes_s": 0.88,
+      "pausa_despues_s": 2.9,
+      "palabras_por_s": 2.468,
+      "pausas_internas": []
+    },
+    {
+      "n": 90,
+      "texto": "Ahora repasemos el ejemplo.",
+      "desde": 446.067,
+      "hasta": 447.928,
+      "duracion_s": 1.861,
+      "palabras": 4,
+      "desde_i": 1024,
+      "hasta_i": 1027,
+      "pausa_antes_s": 2.9,
+      "pausa_despues_s": 0.6,
+      "palabras_por_s": 2.149,
+      "pausas_internas": []
+    },
+    {
+      "n": 91,
+      "texto": "Queríamos un botón para exportar pedidos.",
+      "desde": 448.528,
+      "hasta": 450.73,
+      "duracion_s": 2.202,
+      "palabras": 6,
+      "desde_i": 1028,
+      "hasta_i": 1033,
+      "pausa_antes_s": 0.6,
+      "pausa_despues_s": 0.62,
+      "palabras_por_s": 2.725,
+      "pausas_internas": []
+    },
+    {
+      "n": 92,
+      "texto": "Ok.",
+      "desde": 451.35,
+      "hasta": 452.731,
+      "duracion_s": 1.381,
+      "palabras": 1,
+      "desde_i": 1034,
+      "hasta_i": 1034,
+      "pausa_antes_s": 0.62,
+      "pausa_despues_s": 0.08,
+      "palabras_por_s": 0.724,
+      "pausas_internas": []
+    },
+    {
+      "n": 93,
+      "texto": "Antes del código,",
+      "desde": 452.811,
+      "hasta": 453.611,
+      "duracion_s": 0.8,
+      "palabras": 3,
+      "desde_i": 1035,
+      "hasta_i": 1037,
+      "pausa_antes_s": 0.08,
+      "pausa_despues_s": 0.881,
+      "palabras_por_s": 3.75,
+      "pausas_internas": []
+    },
+    {
+      "n": 94,
+      "texto": "aclaramos qué pedidos va a exportar, qué archivos va a entregar y qué pasa si no hay resultados.",
+      "desde": 454.492,
+      "hasta": 460.455,
+      "duracion_s": 5.963,
+      "palabras": 18,
+      "desde_i": 1038,
+      "hasta_i": 1055,
+      "pausa_antes_s": 0.881,
+      "pausa_despues_s": 1.121,
+      "palabras_por_s": 3.019,
+      "pausas_internas": [
+        {
+          "desde": 456.853,
+          "hasta": 457.254,
+          "duracion_s": 0.401
+        },
+        {
+          "desde": 458.514,
+          "hasta": 458.834,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 95,
+      "texto": "Después revisamos qué otras partes de la aplicación podrían verse afectadas por este cambio.",
+      "desde": 461.576,
+      "hasta": 466.239,
+      "duracion_s": 4.663,
+      "palabras": 14,
+      "desde_i": 1056,
+      "hasta_i": 1069,
+      "pausa_antes_s": 1.121,
+      "pausa_despues_s": 0.78,
+      "palabras_por_s": 3.002,
+      "pausas_internas": []
+    },
+    {
+      "n": 96,
+      "texto": "Y recién cuando el product owner, o sea tú, aprueba ese contrato, el trabajo puede avanzar.",
+      "desde": 467.019,
+      "hasta": 473.183,
+      "duracion_s": 6.164,
+      "palabras": 16,
+      "desde_i": 1070,
+      "hasta_i": 1085,
+      "pausa_antes_s": 0.78,
+      "pausa_despues_s": 2.884,
+      "palabras_por_s": 2.596,
+      "pausas_internas": [
+        {
+          "desde": 472.302,
+          "hasta": 472.662,
+          "duracion_s": 0.36
+        }
+      ]
+    },
+    {
+      "n": 97,
+      "texto": "Ahora piensen una función que quieras agregar a tu aplicación",
+      "desde": 476.067,
+      "hasta": 479.19,
+      "duracion_s": 3.123,
+      "palabras": 10,
+      "desde_i": 1086,
+      "hasta_i": 1095,
+      "pausa_antes_s": 2.884,
+      "pausa_despues_s": 3.703,
+      "palabras_por_s": 3.202,
+      "pausas_internas": []
+    },
+    {
+      "n": 98,
+      "texto": "y preguntate ¿Puedo explicar en detalle qué debe hacer, qué resultado debe entregar y qué pasa si algo sale mal?",
+      "desde": 482.893,
+      "hasta": 490.04,
+      "duracion_s": 7.147,
+      "palabras": 20,
+      "desde_i": 1096,
+      "hasta_i": 1115,
+      "pausa_antes_s": 3.703,
+      "pausa_despues_s": 1.161,
+      "palabras_por_s": 2.798,
+      "pausas_internas": [
+        {
+          "desde": 486.276,
+          "hasta": 486.637,
+          "duracion_s": 0.361
+        },
+        {
+          "desde": 488.458,
+          "hasta": 488.799,
+          "duracion_s": 0.341
+        }
+      ]
+    },
+    {
+      "n": 99,
+      "texto": "y si quieres practicar puedes escribir tu ejemplo acá en los comentarios y",
+      "desde": 491.201,
+      "hasta": 495.442,
+      "duracion_s": 4.241,
+      "palabras": 13,
+      "desde_i": 1116,
+      "hasta_i": 1128,
+      "pausa_antes_s": 1.161,
+      "pausa_despues_s": 0.84,
+      "palabras_por_s": 3.065,
+      "pausas_internas": [
+        {
+          "desde": 492.301,
+          "hasta": 492.801,
+          "duracion_s": 0.5
+        },
+        {
+          "desde": 494.222,
+          "hasta": 494.622,
+          "duracion_s": 0.4
+        }
+      ]
+    },
+    {
+      "n": 100,
+      "texto": "puedes utilizar esta frase algo así como quiero que mi aplicación XXX haga",
+      "desde": 496.282,
+      "hasta": 501.463,
+      "duracion_s": 5.181,
+      "palabras": 13,
+      "desde_i": 1129,
+      "hasta_i": 1141,
+      "pausa_antes_s": 0.84,
+      "pausa_despues_s": 0.96,
+      "palabras_por_s": 2.509,
+      "pausas_internas": [
+        {
+          "desde": 498.463,
+          "hasta": 499.063,
+          "duracion_s": 0.6
+        }
+      ]
+    },
+    {
+      "n": 101,
+      "texto": "tal cosa y si ocurre",
+      "desde": 502.423,
+      "hasta": 504.164,
+      "duracion_s": 1.741,
+      "palabras": 5,
+      "desde_i": 1142,
+      "hasta_i": 1146,
+      "pausa_antes_s": 0.96,
+      "pausa_despues_s": 0.86,
+      "palabras_por_s": 2.872,
+      "pausas_internas": [
+        {
+          "desde": 503.063,
+          "hasta": 503.724,
+          "duracion_s": 0.661
+        }
+      ]
+    },
+    {
+      "n": 102,
+      "texto": "esto entonces debe hacer esto otro",
+      "desde": 505.024,
+      "hasta": 507.424,
+      "duracion_s": 2.4,
+      "palabras": 6,
+      "desde_i": 1147,
+      "hasta_i": 1152,
+      "pausa_antes_s": 0.86,
+      "pausa_despues_s": 1.641,
+      "palabras_por_s": 2.5,
+      "pausas_internas": [
+        {
+          "desde": 506.524,
+          "hasta": 506.904,
+          "duracion_s": 0.38
+        }
+      ]
+    },
+    {
+      "n": 103,
+      "texto": "en el próximo vídeo vamos a ver cómo pensar en los riesgos",
+      "desde": 509.065,
+      "hasta": 512.786,
+      "duracion_s": 3.721,
+      "palabras": 12,
+      "desde_i": 1153,
+      "hasta_i": 1164,
+      "pausa_antes_s": 1.641,
+      "pausa_despues_s": 0.74,
+      "palabras_por_s": 3.225,
+      "pausas_internas": [
+        {
+          "desde": 510.805,
+          "hasta": 511.185,
+          "duracion_s": 0.38
+        }
+      ]
+    },
+    {
+      "n": 104,
+      "texto": "para mitigarlos y cómo preparar pruebas para intentar encontrar fallas antes de construir nada",
+      "desde": 513.526,
+      "hasta": 519.487,
+      "duracion_s": 5.961,
+      "palabras": 14,
+      "desde_i": 1165,
+      "hasta_i": 1178,
+      "pausa_antes_s": 0.74,
+      "pausa_despues_s": 1.244,
+      "palabras_por_s": 2.349,
+      "pausas_internas": [
+        {
+          "desde": 517.767,
+          "hasta": 518.127,
+          "duracion_s": 0.36
+        }
+      ]
+    },
+    {
+      "n": 105,
+      "texto": "Sígueme para más.",
+      "desde": 520.731,
+      "hasta": 521.467,
+      "duracion_s": 0.736,
+      "palabras": 3,
+      "desde_i": 1179,
+      "hasta_i": 1181,
+      "pausa_antes_s": 1.244,
+      "pausa_despues_s": null,
+      "palabras_por_s": 4.076,
+      "pausas_internas": []
+    }
+  ],
+  "resumen": {
+    "unidades": 105,
+    "duracion_tramo_s": 514.393,
+    "duracion_hablada_s": 414.833,
+    "pausas_entre_s": 99.56
+  }
+}

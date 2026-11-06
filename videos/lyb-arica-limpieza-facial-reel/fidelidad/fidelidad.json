@@ -1,0 +1,206 @@
+{
+  "medidas": "estilos\\edicion\\limpieza-facial\\medidas.json",
+  "duracion_s": 48.5,
+  "tolerancia": {
+    "relativa": 0.15,
+    "db": 1.5,
+    "minimos": {
+      "_s": 0.1,
+      "_pct": 3.0,
+      "_por_min": 1.0,
+      "habla.palabras_por_s": 0.1
+    }
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "video": 38.351,
+      "min": 52.402,
+      "max": 52.402,
+      "banda": [
+        44.542,
+        60.262
+      ],
+      "tolerancia": 7.86,
+      "estado": "bajo"
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "video": 1.283,
+      "min": 1.0,
+      "max": 1.0,
+      "banda": [
+        0.85,
+        1.15
+      ],
+      "tolerancia": 0.15,
+      "estado": "sobre"
+    },
+    "habla.palabras_por_s": {
+      "video": 1.01,
+      "min": 1.05,
+      "max": 1.05,
+      "banda": [
+        0.892,
+        1.208
+      ],
+      "tolerancia": 0.158,
+      "estado": "dentro"
+    },
+    "habla.tiempo_hablando_pct": {
+      "video": 200.1,
+      "min": 77.5,
+      "max": 77.5,
+      "banda": [
+        65.875,
+        89.125
+      ],
+      "tolerancia": 11.625,
+      "estado": "sobre"
+    },
+    "habla.pausa_mediana_s": {
+      "video": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "banda": [
+        -0.1,
+        0.1
+      ],
+      "tolerancia": 0.1,
+      "estado": "dentro"
+    },
+    "habla.pausa_p90_s": {
+      "video": 0.0,
+      "min": 0.9,
+      "max": 0.9,
+      "banda": [
+        0.765,
+        1.035
+      ],
+      "tolerancia": 0.135,
+      "estado": "bajo"
+    },
+    "habla.pausas_mas_03_por_min": {
+      "video": 0.0,
+      "min": 7.86,
+      "max": 7.86,
+      "banda": [
+        6.681,
+        9.039
+      ],
+      "tolerancia": 1.179,
+      "estado": "bajo"
+    },
+    "voz.lufs": {
+      "video": null,
+      "min": -20.3,
+      "max": -20.3,
+      "banda": null,
+      "tolerancia": 1.5,
+      "estado": "sin_dato_video"
+    },
+    "efectos.por_min": {
+      "video": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "banda": [
+        -1.0,
+        1.0
+      ],
+      "tolerancia": 1.0,
+      "estado": "dentro"
+    },
+    "final.lufs": {
+      "video": -20.2,
+      "min": -19.2,
+      "max": -19.2,
+      "banda": [
+        -20.7,
+        -17.7
+      ],
+      "tolerancia": 1.5,
+      "estado": "dentro"
+    },
+    "color.luma_media": {
+      "video": 0.473,
+      "min": 0.483,
+      "max": 0.483,
+      "banda": [
+        0.411,
+        0.555
+      ],
+      "tolerancia": 0.072,
+      "estado": "dentro"
+    },
+    "color.contraste": {
+      "video": 0.762,
+      "min": 0.837,
+      "max": 0.837,
+      "banda": [
+        0.711,
+        0.963
+      ],
+      "tolerancia": 0.126,
+      "estado": "dentro"
+    },
+    "color.saturacion": {
+      "video": 0.34,
+      "min": 0.329,
+      "max": 0.329,
+      "banda": [
+        0.28,
+        0.378
+      ],
+      "tolerancia": 0.049,
+      "estado": "dentro"
+    },
+    "color.temperatura": {
+      "video": 0.168,
+      "min": 0.159,
+      "max": 0.159,
+      "banda": [
+        0.129,
+        0.189
+      ],
+      "tolerancia": 0.03,
+      "estado": "dentro"
+    },
+    "color.tinte": {
+      "video": -0.046,
+      "min": -0.051,
+      "max": -0.051,
+      "banda": [
+        -0.081,
+        -0.021
+      ],
+      "tolerancia": 0.03,
+      "estado": "dentro"
+    },
+    "color.vineta": {
+      "video": 0.653,
+      "min": 0.7,
+      "max": 0.7,
+      "banda": [
+        0.595,
+        0.805
+      ],
+      "tolerancia": 0.105,
+      "estado": "dentro"
+    }
+  },
+  "musica": {
+    "estilo": true,
+    "video": true,
+    "estado": "dentro"
+  },
+  "subtitulos": {
+    "estilo": false,
+    "video": null,
+    "estado": "sin_comparar"
+  },
+  "fuera": [
+    "ritmo.eventos_por_min: 38.351 bajo la banda 44.542–60.262",
+    "ritmo.mediana_entre_eventos_s: 1.283 sobre la banda 0.850–1.150",
+    "habla.tiempo_hablando_pct: 200.100 sobre la banda 65.875–89.125",
+    "habla.pausa_p90_s: 0.000 bajo la banda 0.765–1.035",
+    "habla.pausas_mas_03_por_min: 0.000 bajo la banda 6.681–9.039"
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "video": "jeison-quintana-corte-reel",
+  "estilo": "maccim-pr",
+  "formato": "reel",
+  "video_archivo": "corte-voz.mp4",
+  "audio_archivo": "mezcla.wav",
+  "adelanto": 0,
+  "solo_persona": true,
+  "encuadre": {
+    "origen_y": 1.0,
+    "cortes": [
+      {
+        "en": 0.0,
+        "escala": 1.1
+      },
+      {
+        "en": 0.833,
+        "escala": 1.28
+      },
+      {
+        "en": 3.3,
+        "escala": 1.1
+      },
+      {
+        "en": 5.0,
+        "escala": 1.22
+      },
+      {
+        "en": 6.0,
+        "escala": 1.1
+      },
+      {
+        "en": 6.833,
+        "escala": 1.28
+      },
+      {
+        "en": 9.2,
+        "escala": 1.1
+      },
+      {
+        "en": 10.2,
+        "escala": 1.22
+      },
+      {
+        "en": 12.0,
+        "escala": 1.12
+      },
+      {
+        "en": 14.4,
+        "escala": 1.28
+      },
+      {
+        "en": 16.6,
+        "escala": 1.12
+      },
+      {
+        "en": 18.0,
+        "escala": 1.1
+      },
+      {
+        "en": 20.4,
+        "escala": 1.26
+      },
+      {
+        "en": 21.9,
+        "escala": 1.1
+      },
+      {
+        "en": 23.0,
+        "escala": 1.22
+      },
+      {
+        "en": 25.0,
+        "escala": 1.1
+      },
+      {
+        "en": 27.3,
+        "escala": 1.24
+      },
+      {
+        "en": 29.6,
+        "escala": 1.1
+      },
+      {
+        "en": 31.0,
+        "escala": 1.1
+      },
+      {
+        "en": 32.133,
+        "escala": 1.3
+      },
+      {
+        "en": 34.6,
+        "escala": 1.1
+      },
+      {
+        "en": 37.0,
+        "escala": 1.1
+      },
+      {
+        "en": 37.833,
+        "escala": 1.28
+      },
+      {
+        "en": 40.0,
+        "escala": 1.1
+      },
+      {
+        "en": 42.2,
+        "escala": 1.22
+      },
+      {
+        "en": 44.0,
+        "escala": 1.1
+      },
+      {
+        "en": 46.4,
+        "escala": 1.26
+      },
+      {
+        "en": 48.4,
+        "escala": 1.1
+      },
+      {
+        "en": 50.0,
+        "escala": 1.1
+      },
+      {
+        "en": 52.3,
+        "escala": 1.24
+      },
+      {
+        "en": 54.4,
+        "escala": 1.1
+      }
+    ]
+  },
+  "luz": {
+    "en": 44.0
+  },
+  "fundido": false,
+  "entrada_desenfoque": true,
+  "momentos": [
+    {
+      "n": 1,
+      "desde": 0.0,
+      "hasta": 5.6,
+      "funcion": "HOOK",
+      "texto_hablado": "Tu mejor versión. Empieza aquí.",
+      "motivo": "el antes: cliente sentado con la capa y el barber al lado. Sin voz, el texto es lo primero que entra (A-052).",
+      "capas": [],
+      "grafico": {
+        "idea": "el corte cambia cómo te ves, y empieza acá",
+        "forma": "frase",
+        "contenido": [
+          "«TU MEJOR VERSIÓN.» en Anton, mayúsculas, crema, arriba (gancho del estilo)",
+          "«Empieza aquí.» debajo, en Inter 800 blanco"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Tu",
+              "desde_s": 0.0
+            },
+            "que": "aparece el gancho arriba, sin caja, sobre la imagen del local",
+            "texto": "TU MEJOR VERSIÓN."
+          },
+          {
+            "en": {
+              "palabra": "Empieza",
+              "desde_s": 0.0
+            },
+            "que": "debajo entra la segunda línea, más chica",
+            "texto": "Empieza aquí."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    },
+    {
+      "n": 2,
+      "desde": 6.0,
+      "hasta": 11.6,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "A medida. Cada línea, en su lugar.",
+      "motivo": "la máquina en las sienes: el trabajo de precisión, que es lo que se vende.",
+      "capas": [],
+      "grafico": {
+        "idea": "el corte se hace para tu cabeza, midiendo cada línea",
+        "forma": "frase",
+        "contenido": [
+          "«A MEDIDA.» grande en Anton crema, arriba, en la columna derecha",
+          "«Cada línea, en su lugar.» en Inter 800 blanco, debajo"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "A",
+              "desde_s": 6.0
+            },
+            "que": "entra la frase sola, grande, arriba",
+            "texto": "A MEDIDA."
+          },
+          {
+            "en": {
+              "palabra": "Cada",
+              "desde_s": 6.0
+            },
+            "que": "debajo se arma la frase que dice cómo",
+            "texto": "Cada línea, en su lugar."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    },
+    {
+      "n": 3,
+      "desde": 12.0,
+      "hasta": 17.6,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "El detalle se nota.",
+      "motivo": "plano cerrado del corte en curso: manos y cabeza, los detalles del oficio.",
+      "capas": [],
+      "grafico": {
+        "idea": "lo que separa un corte bueno de uno cualquiera son los detalles",
+        "forma": "frase",
+        "contenido": [
+          "la frase en la columna izquierda (cx 300, ancho 520), Inter 800 blanco, dos renglones: el barbero se ladea a la derecha y su cara queda libre"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "El",
+              "desde_s": 12.0
+            },
+            "que": "entra la frase completa en la columna izquierda, sin taparle la cara al barbero",
+            "texto": "El detalle se nota."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    },
+    {
+      "n": 4,
+      "desde": 18.0,
+      "hasta": 24.6,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Calor que relaja.",
+      "motivo": "el gesto exacto: el barber levanta la toalla blanca y la pone sobre la cara (clip 1, 560 s).",
+      "capas": [],
+      "grafico": {
+        "idea": "el calor de la toalla es parte del corte y se siente",
+        "forma": "frase",
+        "contenido": [
+          "«CALOR QUE RELAJA.» en Anton crema, arriba, mientras la toalla blanca entra al cuadro"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Calor",
+              "desde_s": 18.0
+            },
+            "que": "aparece el rótulo arriba y la toalla se posa en el plano",
+            "texto": "CALOR QUE RELAJA."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    },
+    {
+      "n": 5,
+      "desde": 25.0,
+      "hasta": 30.6,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Cinco minutos sin apuro.",
+      "motivo": "clip 3: primer plano de la cabeza envuelta en la toalla, el momento de reposo.",
+      "capas": [],
+      "grafico": {
+        "idea": "con la toalla puesta hay unos minutos en los que no hay que hacer nada",
+        "forma": "frase",
+        "contenido": [
+          "la frase en Inter 800 blanco en la banda de arriba; la imagen de abajo es la toalla"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Cinco",
+              "desde_s": 25.0
+            },
+            "que": "entra la frase mientras la cabeza con la toalla ocupa el cuadro",
+            "texto": "Cinco minutos sin apuro."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    },
+    {
+      "n": 6,
+      "desde": 31.0,
+      "hasta": 36.6,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Barba perfilada. Navaja, pulso y temple.",
+      "motivo": "perfilado de barba con la máquina: el ritual que pidió el cliente.",
+      "capas": [],
+      "grafico": {
+        "idea": "la barba queda perfilada; lo que la hace bien es la mano",
+        "forma": "frase",
+        "contenido": [
+          "«BARBA PERFILADA.» en Anton crema, arriba, en la columna derecha",
+          "«Navaja, pulso y temple.» en Inter 800 blanco, abajo"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Barba",
+              "desde_s": 31.0
+            },
+            "que": "aparece el rótulo de la barba arriba",
+            "texto": "BARBA PERFILADA."
+          },
+          {
+            "en": {
+              "palabra": "Navaja",
+              "desde_s": 31.0
+            },
+            "que": "debajo entra lo que lo hace posible: navaja, pulso y temple",
+            "texto": "Navaja, pulso y temple."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    },
+    {
+      "n": 7,
+      "desde": 37.0,
+      "hasta": 43.6,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Te asesoramos. Lo que te queda a ti.",
+      "motivo": "el barber conversa con el cliente y otro hombre: el asesoramiento, la quinta parte del pedido.",
+      "capas": [],
+      "grafico": {
+        "idea": "el barbero dice qué le queda mejor a cada uno",
+        "forma": "frase",
+        "contenido": [
+          "«TE ASESORAMOS.» en Anton crema, arriba",
+          "«Lo que te queda a ti.» en Inter 800 blanco, debajo"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Te",
+              "desde_s": 37.0
+            },
+            "que": "entra el rótulo del consejo arriba",
+            "texto": "TE ASESORAMOS."
+          },
+          {
+            "en": {
+              "palabra": "Lo",
+              "desde_s": 37.0
+            },
+            "que": "debajo entra la frase que dice para quién se aconseja",
+            "texto": "Lo que te queda a ti."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    },
+    {
+      "n": 8,
+      "desde": 44.0,
+      "hasta": 49.6,
+      "funcion": "PAYOFF",
+      "texto_hablado": "El cambio.",
+      "motivo": "clip 2, 644–650: el cliente ya sin la capa, de frente, con el corte terminado. Es la revelación del estilo (§8).",
+      "capas": [],
+      "efectos": [
+        {
+          "tipo": "magia",
+          "en": 44.0
+        }
+      ],
+      "grafico": {
+        "idea": "el cambio ya está hecho y se ve en el cliente, de frente",
+        "forma": "frase",
+        "contenido": [
+          "«EL CAMBIO.» en Anton crema, arriba; la cara del cliente queda libre debajo"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "El",
+              "desde_s": 44.0
+            },
+            "que": "entra el rótulo con la revelación (destello de luz y sfx del estilo)",
+            "texto": "EL CAMBIO."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    },
+    {
+      "n": 9,
+      "desde": 50.0,
+      "hasta": 56.0,
+      "funcion": "PAYOFF",
+      "texto_hablado": "Ahora mírate.",
+      "motivo": "clip 2, 370–376: el barbero seca y peina con el secador; cierra el recorrido que abrió el gancho.",
+      "capas": [],
+      "grafico": {
+        "idea": "el recorrido terminó y se puede salir así",
+        "forma": "frase",
+        "contenido": [
+          "«AHORA MÍRATE.» en Anton crema, arriba, y se queda hasta el fundido"
+        ],
+        "zona": "banda",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Ahora",
+              "desde_s": 50.0
+            },
+            "que": "entra el cierre que responde al gancho",
+            "texto": "AHORA MÍRATE."
+          }
+        ],
+        "funcion_grafico": "refuerzo de guion"
+      }
+    }
+  ]
+}

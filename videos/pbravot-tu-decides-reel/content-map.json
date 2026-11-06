@@ -1,0 +1,425 @@
+{
+ "video": "pbravot-tu-decides-reel",
+ "fecha": "2026-10-12",
+ "etapa": "B04",
+ "fuentes": [
+  "transcripcion/unidades-tramo.json",
+  "EDITING_STYLE.md §3"
+ ],
+ "tramo": [
+  71.5,
+  216.0
+ ],
+ "funciones": "estilos/edicion/reels-modernos-2026/EDITING_STYLE.md §3",
+ "ideas": [
+  {
+   "id": "I1",
+   "idea": "HOOK: Usar la inteligencia artificial para programar no significa dejar que la intelig",
+   "unidades": "u9",
+   "desde": 108.16,
+   "hasta": 115.45
+  },
+  {
+   "id": "I2",
+   "idea": "CONTEXTO: Imagina que queremos crear una aplicación sencilla para registrar pedidos.",
+   "unidades": "u2",
+   "desde": 77.53,
+   "hasta": 81.52
+  },
+  {
+   "id": "I3",
+   "idea": "CONTEXTO: Este es un ejemplo inventado, no es un sistema de una empresa ni nada.",
+   "unidades": "u3",
+   "desde": 81.92,
+   "hasta": 84.88
+  },
+  {
+   "id": "I4",
+   "idea": "CONTEXTO: La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad",
+   "unidades": "u4",
+   "desde": 86.12,
+   "hasta": 90.7
+  },
+  {
+   "id": "I5",
+   "idea": "PROBLEMA: En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntar",
+   "unidades": "u12",
+   "desde": 157.09,
+   "hasta": 163.29
+  },
+  {
+   "id": "I6",
+   "idea": "CONTRASTE: Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el",
+   "unidades": "u13",
+   "desde": 163.77,
+   "hasta": 168.9
+  },
+  {
+   "id": "I7",
+   "idea": "REVELACION: ¿Y quién decide ese tipo de cosas? Tú. En el método Pebrabot, tú eres el Product",
+   "unidades": "u14,u15,u16",
+   "desde": 168.92,
+   "hasta": 177.08
+  },
+  {
+   "id": "I8",
+   "idea": "REVELACION: En palabras simples, eres la persona que decide qué necesita el producto.",
+   "unidades": "u17,u18",
+   "desde": 177.64,
+   "hasta": 182.73
+  },
+  {
+   "id": "I9",
+   "idea": "DEMOSTRACION: Tú eliges qué se construye primero. Tú decides qué cosas quedan afuera y después",
+   "unidades": "u19,u20",
+   "desde": 183.31,
+   "hasta": 191.64
+  },
+  {
+   "id": "I10",
+   "idea": "MATIZ: No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo ",
+   "unidades": "u21",
+   "desde": 192.58,
+   "hasta": 197.9
+  },
+  {
+   "id": "I11",
+   "idea": "PAYOFF: y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada co",
+   "unidades": "u22",
+   "desde": 199.12,
+   "hasta": 215.34
+  }
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "texto": "Para que esto no se queden palabras, vamos a seguir un solo ejemplo durante todo el video.",
+   "desde": 72.431,
+   "hasta": 77.134,
+   "duracion_s": 4.703,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 2,
+   "texto": "Imagina que queremos crear una aplicación sencilla para registrar pedidos.",
+   "desde": 77.535,
+   "hasta": 81.517,
+   "duracion_s": 3.982,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I2",
+   "funciones_posibles": [
+    "CONTEXTO"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 3,
+   "texto": "Este es un ejemplo inventado, no es un sistema de una empresa ni nada.",
+   "desde": 81.918,
+   "hasta": 84.88,
+   "duracion_s": 2.962,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I3",
+   "funciones_posibles": [
+    "CONTEXTO"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 4,
+   "texto": "La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad.",
+   "desde": 86.12,
+   "hasta": 90.704,
+   "duracion_s": 4.584,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I4",
+   "funciones_posibles": [
+    "CONTEXTO"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 5,
+   "texto": "Esa es la idea inicial.",
+   "desde": 90.904,
+   "hasta": 92.385,
+   "duracion_s": 1.481,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 6,
+   "texto": "pero todavía no sabemos qué tiene que hacer exactamente la aplicación ni cómo vamos a revisar el resultado.",
+   "desde": 93.39,
+   "hasta": 99.038,
+   "duracion_s": 5.648,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 7,
+   "texto": "Y ahí es donde empieza el método PEVRABOTO.",
+   "desde": 99.579,
+   "hasta": 102.703,
+   "duracion_s": 3.124,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 8,
+   "texto": "Primero, una idea importante.",
+   "desde": 105.6,
+   "hasta": 107.441,
+   "duracion_s": 1.841,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 9,
+   "texto": "Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir.",
+   "desde": 108.162,
+   "hasta": 115.446,
+   "duracion_s": 7.284,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 10,
+   "texto": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, se puede editar un pedido después de guardarlo, pero eso",
+   "desde": 116.187,
+   "hasta": 124.232,
+   "duracion_s": 8.045,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 11,
+   "texto": "En el ejemplo que estamos siguiendo, la Inteligencia Artificial podría preguntarse, ¿se podrá pedir?",
+   "desde": 134.968,
+   "hasta": 140.005,
+   "duracion_s": 5.037,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 12,
+   "texto": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?",
+   "desde": 157.088,
+   "hasta": 163.292,
+   "duracion_s": 6.204,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I5",
+   "funciones_posibles": [
+    "PROBLEMA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 13,
+   "texto": "Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio.",
+   "desde": 163.773,
+   "hasta": 168.896,
+   "duracion_s": 5.123,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I6",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 14,
+   "texto": "¿Y quién decide ese tipo de cosas?",
+   "desde": 168.916,
+   "hasta": 171.197,
+   "duracion_s": 2.281,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I7",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 15,
+   "texto": "Tú.",
+   "desde": 171.658,
+   "hasta": 171.798,
+   "duracion_s": 0.14,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I7",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 16,
+   "texto": "En el método Pebrabot, tú eres el Product Owner.",
+   "desde": 173.498,
+   "hasta": 177.082,
+   "duracion_s": 3.584,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I7",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 17,
+   "texto": "En palabras simples, eres la persona que decide qué",
+   "desde": 177.642,
+   "hasta": 180.765,
+   "duracion_s": 3.123,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I8",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 18,
+   "texto": "necesita el producto.",
+   "desde": 181.466,
+   "hasta": 182.727,
+   "duracion_s": 1.261,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I8",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 19,
+   "texto": "Tú eliges qué se construye primero.",
+   "desde": 183.308,
+   "hasta": 184.909,
+   "duracion_s": 1.601,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I9",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 20,
+   "texto": "Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve.",
+   "desde": 185.25,
+   "hasta": 191.636,
+   "duracion_s": 6.386,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I9",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 21,
+   "texto": "No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo que quieres.",
+   "desde": 192.577,
+   "hasta": 197.902,
+   "duracion_s": 5.325,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I10",
+   "funciones_posibles": [
+    "MATIZ"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 22,
+   "texto": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta",
+   "desde": 199.121,
+   "hasta": 215.344,
+   "duracion_s": 16.223,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I11",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 23,
+   "texto": "y ahora viene",
+   "desde": 216.178,
+   "hasta": 216.879,
+   "duracion_s": 0.701,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  }
+ ],
+ "faltan": []
+}

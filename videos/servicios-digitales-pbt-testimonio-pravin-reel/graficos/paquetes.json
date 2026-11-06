@@ -1,0 +1,913 @@
+{
+  "video": "servicios-digitales-pbt-testimonio-pravin-reel",
+  "duracion_s": 57.332,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 2,
+      "funcion": "gancho",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "Pravin estima que su carga de trabajo bajó casi tres cuartos.",
+      "texto_hablado": "tres cuartos de mi trabajo ha disminuido.",
+      "desde_s": 0.978,
+      "hasta_s": 2.83,
+      "duracion_s": 1.852,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.978,
+          "palabra": "tres",
+          "que": "La reducción de casi tres cuartos se entiende de inmediato."
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "tres",
+          "inicio": 1.078,
+          "fin": 1.198
+        },
+        {
+          "texto": "cuartos",
+          "inicio": 1.298,
+          "fin": 1.538
+        },
+        {
+          "texto": "de",
+          "inicio": 1.578,
+          "fin": 1.618
+        },
+        {
+          "texto": "mi",
+          "inicio": 1.638,
+          "fin": 1.678
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 1.698,
+          "fin": 1.958
+        },
+        {
+          "texto": "ha",
+          "inicio": 1.998,
+          "fin": 2.078
+        },
+        {
+          "texto": "disminuido.",
+          "inicio": 2.118,
+          "fin": 2.638
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 5,
+      "funcion": "contexto",
+      "funcion_grafico": "contextualización rápida",
+      "idea": "Pravin es representante de Vida Digital, una importadora de Zona Franca, para la que se desarrolló software a medida.",
+      "texto_hablado": "importación, exportación en Zona Franca. Soy representante legal de empresa Vida Digital",
+      "desde_s": 9.56,
+      "hasta_s": 13.8,
+      "duracion_s": 4.24,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 9.56,
+          "palabra": "importación,",
+          "que": "Se trata de una empresa de importación."
+        },
+        {
+          "n": 2,
+          "t": 13.501,
+          "palabra": "Vida",
+          "que": "La empresa es Vida Digital."
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "importación,",
+          "inicio": 9.66,
+          "fin": 10.18
+        },
+        {
+          "texto": "exportación",
+          "inicio": 10.2,
+          "fin": 10.74
+        },
+        {
+          "texto": "a",
+          "inicio": 10.76,
+          "fin": 10.78
+        },
+        {
+          "texto": "Canjona",
+          "inicio": 10.82,
+          "fin": 11.18
+        },
+        {
+          "texto": "Franca,",
+          "inicio": 11.24,
+          "fin": 11.601
+        },
+        {
+          "texto": "soy",
+          "inicio": 11.821,
+          "fin": 11.981
+        },
+        {
+          "texto": "representante",
+          "inicio": 12.041,
+          "fin": 12.581
+        },
+        {
+          "texto": "legal",
+          "inicio": 12.681,
+          "fin": 12.961
+        },
+        {
+          "texto": "de",
+          "inicio": 13.001,
+          "fin": 13.101
+        },
+        {
+          "texto": "empresa",
+          "inicio": 13.161,
+          "fin": 13.501
+        },
+        {
+          "texto": "Vida",
+          "inicio": 13.601,
+          "fin": 13.781
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 6,
+      "funcion": "problema_antes",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "Antes de la aplicación, cinco áreas del negocio eran un desorden: caja mayor, cuentas bancarias, stock, notas de venta y clientes.",
+      "texto_hablado": "antes de tener la aplicación, me costaba mucho para mantener el caja mayor y el tema de los cuentas del bancarios, el stock, las notas de ventas, los clientes, o sea, era un tremendo desorden.",
+      "desde_s": 14.337,
+      "hasta_s": 25.95,
+      "duracion_s": 11.613,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 14.337,
+          "palabra": "antes",
+          "que": "Se habla de cómo era todo antes de la aplicación."
+        },
+        {
+          "n": 2,
+          "t": 17.592,
+          "palabra": "caja",
+          "que": "La caja mayor era difícil de mantener."
+        },
+        {
+          "n": 3,
+          "t": 20.015,
+          "palabra": "cuentas",
+          "que": "Las cuentas bancarias también."
+        },
+        {
+          "n": 4,
+          "t": 21.416,
+          "palabra": "stock,",
+          "que": "El stock también."
+        },
+        {
+          "n": 5,
+          "t": 22.337,
+          "palabra": "notas",
+          "que": "Las notas de venta también."
+        },
+        {
+          "n": 6,
+          "t": 23.478,
+          "palabra": "clientes,",
+          "que": "Y los clientes."
+        },
+        {
+          "n": 7,
+          "t": 25.43,
+          "palabra": "desorden.",
+          "que": "Todo junto era un desorden."
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "antes",
+          "inicio": 14.437,
+          "fin": 14.656
+        },
+        {
+          "texto": "de",
+          "inicio": 14.716,
+          "fin": 14.796
+        },
+        {
+          "texto": "tener",
+          "inicio": 14.876,
+          "fin": 15.136
+        },
+        {
+          "texto": "la",
+          "inicio": 15.216,
+          "fin": 15.296
+        },
+        {
+          "texto": "aplicación,",
+          "inicio": 15.376,
+          "fin": 15.957
+        },
+        {
+          "texto": "costaba",
+          "inicio": 16.251,
+          "fin": 16.511
+        },
+        {
+          "texto": "mucho",
+          "inicio": 16.591,
+          "fin": 16.851
+        },
+        {
+          "texto": "para",
+          "inicio": 16.952,
+          "fin": 17.112
+        },
+        {
+          "texto": "mantener",
+          "inicio": 17.212,
+          "fin": 17.552
+        },
+        {
+          "texto": "el",
+          "inicio": 17.572,
+          "fin": 17.632
+        },
+        {
+          "texto": "caja",
+          "inicio": 17.692,
+          "fin": 18.053
+        },
+        {
+          "texto": "mayor",
+          "inicio": 18.153,
+          "fin": 18.613
+        },
+        {
+          "texto": "y",
+          "inicio": 18.633,
+          "fin": 18.653
+        },
+        {
+          "texto": "el",
+          "inicio": 19.214,
+          "fin": 19.314
+        },
+        {
+          "texto": "tema",
+          "inicio": 19.374,
+          "fin": 19.614
+        },
+        {
+          "texto": "de",
+          "inicio": 19.674,
+          "fin": 19.754
+        },
+        {
+          "texto": "los",
+          "inicio": 19.814,
+          "fin": 19.935
+        },
+        {
+          "texto": "cuentas",
+          "inicio": 20.115,
+          "fin": 20.515
+        },
+        {
+          "texto": "del",
+          "inicio": 20.535,
+          "fin": 20.735
+        },
+        {
+          "texto": "bancarios,",
+          "inicio": 20.775,
+          "fin": 21.436
+        },
+        {
+          "texto": "el",
+          "inicio": 21.456,
+          "fin": 21.496
+        },
+        {
+          "texto": "stock,",
+          "inicio": 21.516,
+          "fin": 22.217
+        },
+        {
+          "texto": "las",
+          "inicio": 22.277,
+          "fin": 22.377
+        },
+        {
+          "texto": "notas",
+          "inicio": 22.437,
+          "fin": 22.657
+        },
+        {
+          "texto": "de",
+          "inicio": 22.697,
+          "fin": 22.777
+        },
+        {
+          "texto": "ventas,",
+          "inicio": 22.857,
+          "fin": 23.278
+        },
+        {
+          "texto": "los",
+          "inicio": 23.298,
+          "fin": 23.358
+        },
+        {
+          "texto": "clientes,",
+          "inicio": 23.578,
+          "fin": 24.199
+        },
+        {
+          "texto": "o",
+          "inicio": 24.219,
+          "fin": 24.239
+        },
+        {
+          "texto": "sea,",
+          "inicio": 24.259,
+          "fin": 24.559
+        },
+        {
+          "texto": "era",
+          "inicio": 24.95,
+          "fin": 25.05
+        },
+        {
+          "texto": "un",
+          "inicio": 25.11,
+          "fin": 25.17
+        },
+        {
+          "texto": "tremendo",
+          "inicio": 25.21,
+          "fin": 25.49
+        },
+        {
+          "texto": "desorden.",
+          "inicio": 25.53,
+          "fin": 26.107
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 8,
+      "funcion": "despues",
+      "funcion_grafico": "transición",
+      "idea": "Desde que usan la aplicación, el desorden se volvió orden: para Pravin fue como magia.",
+      "texto_hablado": "cambiamos en la aplicación para mí fue como una mágica",
+      "desde_s": 27.179,
+      "hasta_s": 31.7,
+      "duracion_s": 4.521,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 27.179,
+          "palabra": "cambiamos",
+          "que": "Empieza el después."
+        },
+        {
+          "n": 2,
+          "t": 28.32,
+          "palabra": "aplicación",
+          "que": "El cambio fue la aplicación."
+        },
+        {
+          "n": 3,
+          "t": 31.301,
+          "palabra": "mágica",
+          "que": "El resultado se sintió como magia."
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "cambiamos",
+          "inicio": 27.279,
+          "fin": 27.9
+        },
+        {
+          "texto": "en",
+          "inicio": 27.92,
+          "fin": 27.96
+        },
+        {
+          "texto": "la",
+          "inicio": 28.32,
+          "fin": 28.38
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 28.42,
+          "fin": 29.0
+        },
+        {
+          "texto": "para",
+          "inicio": 29.12,
+          "fin": 29.28
+        },
+        {
+          "texto": "mí",
+          "inicio": 29.38,
+          "fin": 29.52
+        },
+        {
+          "texto": "fue",
+          "inicio": 29.68,
+          "fin": 29.88
+        },
+        {
+          "texto": "como",
+          "inicio": 30.001,
+          "fin": 30.281
+        },
+        {
+          "texto": "una",
+          "inicio": 31.142,
+          "fin": 31.301
+        },
+        {
+          "texto": "mágica",
+          "inicio": 31.401,
+          "fin": 31.857
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "momento": 10,
+      "funcion": "solucion_a_medida",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "El software se construyó con todo lo que la empresa quería.",
+      "texto_hablado": "implementado todas las cosas que nosotros queríamos",
+      "desde_s": 32.678,
+      "hasta_s": 35.43,
+      "duracion_s": 2.752,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 32.678,
+          "palabra": "implementado",
+          "que": "Se implementó lo pedido."
+        },
+        {
+          "n": 2,
+          "t": 34.059,
+          "palabra": "cosas",
+          "que": "Todas las funciones que querían."
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "implementado",
+          "inicio": 32.778,
+          "fin": 33.379
+        },
+        {
+          "texto": "todas",
+          "inicio": 33.659,
+          "fin": 33.879
+        },
+        {
+          "texto": "las",
+          "inicio": 33.939,
+          "fin": 34.039
+        },
+        {
+          "texto": "cosas",
+          "inicio": 34.159,
+          "fin": 34.4
+        },
+        {
+          "texto": "que",
+          "inicio": 34.46,
+          "fin": 34.54
+        },
+        {
+          "texto": "nosotros",
+          "inicio": 34.58,
+          "fin": 34.84
+        },
+        {
+          "texto": "queríamos",
+          "inicio": 34.9,
+          "fin": 35.522
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "momento": 12,
+      "funcion": "solucion_automatica",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Cuando se acaba la mercadería, la aplicación arma sola la lista de lo que hay que pedir a China.",
+      "texto_hablado": "automático. Termina la mercadería y automáticamente aparecen listas pendientes de China, al cual tenemos que pedir.",
+      "desde_s": 36.306,
+      "hasta_s": 42.13,
+      "duracion_s": 5.824,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 36.306,
+          "palabra": "automático.",
+          "que": "Todo ocurre solo."
+        },
+        {
+          "n": 2,
+          "t": 37.032,
+          "palabra": "Termina",
+          "que": "Se acaba la mercadería."
+        },
+        {
+          "n": 3,
+          "t": 39.308,
+          "palabra": "listas",
+          "que": "Aparece la lista pendiente."
+        },
+        {
+          "n": 4,
+          "t": 40.488,
+          "palabra": "China,",
+          "que": "Para pedir al proveedor en China."
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "automático.",
+          "inicio": 36.406,
+          "fin": 36.907
+        },
+        {
+          "texto": "Termina",
+          "inicio": 37.132,
+          "fin": 37.367
+        },
+        {
+          "texto": "la",
+          "inicio": 37.387,
+          "fin": 37.427
+        },
+        {
+          "texto": "mercadería",
+          "inicio": 37.487,
+          "fin": 37.987
+        },
+        {
+          "texto": "y",
+          "inicio": 38.007,
+          "fin": 38.027
+        },
+        {
+          "texto": "automáticamente",
+          "inicio": 38.287,
+          "fin": 38.968
+        },
+        {
+          "texto": "aparecen",
+          "inicio": 38.988,
+          "fin": 39.388
+        },
+        {
+          "texto": "listas",
+          "inicio": 39.408,
+          "fin": 39.748
+        },
+        {
+          "texto": "pendientes",
+          "inicio": 39.888,
+          "fin": 40.348
+        },
+        {
+          "texto": "de",
+          "inicio": 40.368,
+          "fin": 40.408
+        },
+        {
+          "texto": "China,",
+          "inicio": 40.588,
+          "fin": 40.868
+        },
+        {
+          "texto": "al",
+          "inicio": 41.139,
+          "fin": 41.239
+        },
+        {
+          "texto": "cual",
+          "inicio": 41.299,
+          "fin": 41.439
+        },
+        {
+          "texto": "tenemos",
+          "inicio": 41.499,
+          "fin": 41.699
+        },
+        {
+          "texto": "que",
+          "inicio": 41.739,
+          "fin": 41.819
+        },
+        {
+          "texto": "pedir.",
+          "inicio": 41.859,
+          "fin": 42.079
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "momento": 14,
+      "funcion": "catalogo",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "Con la aplicación, el catálogo para un cliente sale en segundos.",
+      "texto_hablado": "aplicación y gracias a ti, Pablo, el catálogo está en segundos,",
+      "desde_s": 42.972,
+      "hasta_s": 47.28,
+      "duracion_s": 4.308,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 42.972,
+          "palabra": "aplicación",
+          "que": "Gracias a la aplicación."
+        },
+        {
+          "n": 2,
+          "t": 45.474,
+          "palabra": "catálogo",
+          "que": "El catálogo para clientes."
+        },
+        {
+          "n": 3,
+          "t": 46.474,
+          "palabra": "segundos,",
+          "que": "Listo en segundos."
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "la",
+          "inicio": 42.972,
+          "fin": 43.032
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 43.072,
+          "fin": 43.572
+        },
+        {
+          "texto": "y",
+          "inicio": 43.593,
+          "fin": 43.613
+        },
+        {
+          "texto": "gracias",
+          "inicio": 43.693,
+          "fin": 43.973
+        },
+        {
+          "texto": "a",
+          "inicio": 44.053,
+          "fin": 44.093
+        },
+        {
+          "texto": "ti,",
+          "inicio": 44.173,
+          "fin": 44.353
+        },
+        {
+          "texto": "Pablo,",
+          "inicio": 44.373,
+          "fin": 44.713
+        },
+        {
+          "texto": "el",
+          "inicio": 45.374,
+          "fin": 45.474
+        },
+        {
+          "texto": "catálogo",
+          "inicio": 45.574,
+          "fin": 46.094
+        },
+        {
+          "texto": "están",
+          "inicio": 46.154,
+          "fin": 46.354
+        },
+        {
+          "texto": "en",
+          "inicio": 46.394,
+          "fin": 46.474
+        },
+        {
+          "texto": "segundos,",
+          "inicio": 46.574,
+          "fin": 47.055
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "momento": 16,
+      "funcion": "cierre_rubros",
+      "funcion_grafico": "segmentación del contenido",
+      "idea": "El trabajo sirve para cualquier rubro: restaurante, importadora, exportadora o retail; cierra Servicios Digitales PBT.",
+      "texto_hablado": "sirve para toda la empresa. Yo digo que no importa si es un restaurante, sea una empresa importadora o sea una empresa exportadora o una persona de retail.",
+      "desde_s": 48.825,
+      "hasta_s": 60.348,
+      "duracion_s": 11.523,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 48.825,
+          "palabra": "sirve",
+          "que": "Sirve para toda la empresa."
+        },
+        {
+          "n": 2,
+          "t": 51.628,
+          "palabra": "restaurante.",
+          "que": "Un restaurante."
+        },
+        {
+          "n": 3,
+          "t": 53.365,
+          "palabra": "emportadora",
+          "que": "Una importadora."
+        },
+        {
+          "n": 4,
+          "t": 55.046,
+          "palabra": "exportadora",
+          "que": "Una exportadora."
+        },
+        {
+          "n": 5,
+          "t": 56.587,
+          "palabra": "retail,",
+          "que": "Retail."
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "sirve",
+          "inicio": 48.925,
+          "fin": 49.145
+        },
+        {
+          "texto": "para",
+          "inicio": 49.185,
+          "fin": 49.306
+        },
+        {
+          "texto": "toda",
+          "inicio": 49.386,
+          "fin": 49.546
+        },
+        {
+          "texto": "la",
+          "inicio": 49.586,
+          "fin": 49.666
+        },
+        {
+          "texto": "empresa.",
+          "inicio": 49.706,
+          "fin": 50.066
+        },
+        {
+          "texto": "Yo",
+          "inicio": 50.447,
+          "fin": 50.587
+        },
+        {
+          "texto": "digo",
+          "inicio": 50.667,
+          "fin": 50.827
+        },
+        {
+          "texto": "que",
+          "inicio": 50.847,
+          "fin": 50.927
+        },
+        {
+          "texto": "no",
+          "inicio": 50.967,
+          "fin": 51.047
+        },
+        {
+          "texto": "importa",
+          "inicio": 51.087,
+          "fin": 51.407
+        },
+        {
+          "texto": "hacia",
+          "inicio": 51.447,
+          "fin": 51.587
+        },
+        {
+          "texto": "un",
+          "inicio": 51.648,
+          "fin": 51.688
+        },
+        {
+          "texto": "restaurante.",
+          "inicio": 51.728,
+          "fin": 52.342
+        },
+        {
+          "texto": "sea",
+          "inicio": 52.744,
+          "fin": 52.904
+        },
+        {
+          "texto": "una",
+          "inicio": 52.944,
+          "fin": 53.044
+        },
+        {
+          "texto": "empresa",
+          "inicio": 53.104,
+          "fin": 53.445
+        },
+        {
+          "texto": "emportadora",
+          "inicio": 53.465,
+          "fin": 54.125
+        },
+        {
+          "texto": "o",
+          "inicio": 54.145,
+          "fin": 54.165
+        },
+        {
+          "texto": "sea",
+          "inicio": 54.185,
+          "fin": 54.585
+        },
+        {
+          "texto": "una",
+          "inicio": 54.645,
+          "fin": 54.725
+        },
+        {
+          "texto": "empresa",
+          "inicio": 54.786,
+          "fin": 55.086
+        },
+        {
+          "texto": "exportadora",
+          "inicio": 55.146,
+          "fin": 55.726
+        },
+        {
+          "texto": "o",
+          "inicio": 55.746,
+          "fin": 55.766
+        },
+        {
+          "texto": "una",
+          "inicio": 56.046,
+          "fin": 56.147
+        },
+        {
+          "texto": "persona",
+          "inicio": 56.207,
+          "fin": 56.507
+        },
+        {
+          "texto": "de",
+          "inicio": 56.547,
+          "fin": 56.627
+        },
+        {
+          "texto": "retail,",
+          "inicio": 56.687,
+          "fin": 57.107
+        }
+      ]
+    }
+  ]
+}

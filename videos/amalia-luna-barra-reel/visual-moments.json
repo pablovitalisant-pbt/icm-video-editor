@@ -1,0 +1,255 @@
+{
+  "video": "amalia-luna-barra-reel",
+  "estilo": "amalia-ballet",
+  "formato": "reel",
+  "video_archivo": "corte-voz.mp4",
+  "audio_archivo": "mezcla.wav",
+  "adelanto": -0.1,
+  "solo_persona": true,
+  "encuadre": {
+    "origen_y": 1.0,
+    "cortes": []
+  },
+  "fundido": false,
+  "entrada_desenfoque": false,
+  "momentos": [
+    {
+      "n": 1,
+      "desde": 0.0,
+      "hasta": 9.5,
+      "funcion": "gancho",
+      "texto_hablado": "Cómo tener piernas fuertes y mejor postura. Solo necesitas una barra… …o el respaldo de una silla.",
+      "motivo": "El penché es el momento más vistoso del material y resuelve el gancho en los primeros segundos; el texto presenta la promesa y el único implemento.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "Se pueden tener piernas fuertes y mejor postura solo con una barra o el respaldo de una silla.",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Cómo",
+              "desde_s": 0.0
+            },
+            "que": "Cómo tener piernas fuertes y mejor postura"
+          },
+          {
+            "en": {
+              "palabra": "Solo",
+              "desde_s": 2.5
+            },
+            "que": "Solo hace falta una barra"
+          },
+          {
+            "en": {
+              "palabra": "respaldo",
+              "desde_s": 4.0
+            },
+            "que": "O el respaldo de una silla"
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "desde": 9.9,
+      "hasta": 19.5,
+      "funcion": "definicion",
+      "texto_hablado": "Uno: equilibrio en passé. La rodilla mira hacia afuera. El brazo sube sin que suban los hombros.",
+      "motivo": "Primer ejercicio: el texto nombra el passé y da la corrección clave mientras se ve la repetición.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "El passé se hace con la rodilla hacia afuera y el brazo sube sin subir los hombros.",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Uno:",
+              "desde_s": 10.0
+            },
+            "que": "Ejercicio uno: equilibrio en passé"
+          },
+          {
+            "en": {
+              "palabra": "rodilla",
+              "desde_s": 11.6
+            },
+            "que": "La rodilla mira hacia afuera"
+          },
+          {
+            "en": {
+              "palabra": "brazo",
+              "desde_s": 13.3
+            },
+            "que": "El brazo sube sin que suban los hombros"
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "desde": 19.9,
+      "hasta": 25.0,
+      "funcion": "definicion",
+      "texto_hablado": "Dos: arabesque inclinado. Torso y pierna en una sola línea. Como un balancín.",
+      "motivo": "Segundo ejercicio: el texto nombra el arabesque y la imagen de la línea recta que lo explica.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "El arabesque inclinado mantiene torso y pierna en una sola línea, como un balancín.",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Dos:",
+              "desde_s": 20.0
+            },
+            "que": "Ejercicio dos: arabesque inclinado"
+          },
+          {
+            "en": {
+              "palabra": "Torso",
+              "desde_s": 21.5
+            },
+            "que": "Torso y pierna en una sola línea"
+          },
+          {
+            "en": {
+              "palabra": "Como",
+              "desde_s": 23.5
+            },
+            "que": "Como un balancín"
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "desde": 25.4,
+      "hasta": 30.0,
+      "funcion": "definicion",
+      "texto_hablado": "La pierna sube desde el glúteo, no desde la espalda.",
+      "motivo": "Segundo plano del arabesque: el texto corrige desde dónde sube la pierna.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "La pierna sube desde el glúteo, no desde la espalda.",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "pierna",
+              "desde_s": 25.5
+            },
+            "que": "La pierna sube desde el glúteo"
+          },
+          {
+            "en": {
+              "palabra": "espalda",
+              "desde_s": 27.4
+            },
+            "que": "No desde la espalda"
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "desde": 30.4,
+      "hasta": 37.0,
+      "funcion": "definicion",
+      "texto_hablado": "Tres: plié en segunda. Rodillas en la misma dirección que los pies. Y la espalda, larga.",
+      "motivo": "Tercer ejercicio: el texto nombra el plié y las dos correcciones que se ven en la toma.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "En el plié en segunda las rodillas siguen la dirección de los pies y la espalda se mantiene larga.",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Tres:",
+              "desde_s": 30.5
+            },
+            "que": "Ejercicio tres: plié en segunda"
+          },
+          {
+            "en": {
+              "palabra": "Rodillas",
+              "desde_s": 31.8
+            },
+            "que": "Rodillas en la misma dirección que los pies"
+          },
+          {
+            "en": {
+              "palabra": "larga",
+              "desde_s": 34.4
+            },
+            "que": "La espalda, larga"
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "desde": 37.4,
+      "hasta": 46.0,
+      "funcion": "definicion",
+      "texto_hablado": "Cuatro: relevés con una pelota entre los tobillos. Aquí trabajan las pantorrillas y la parte interna del muslo.",
+      "motivo": "Cuarto ejercicio: el texto nombra los relevés y explica qué músculos trabajan, que no se ve en la imagen.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "Los relevés con una pelota entre los tobillos trabajan las pantorrillas y la parte interna del muslo.",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Cuatro:",
+              "desde_s": 37.5
+            },
+            "que": "Ejercicio cuatro: relevés con una pelota entre los tobillos"
+          },
+          {
+            "en": {
+              "palabra": "Aquí",
+              "desde_s": 40.5
+            },
+            "que": "Aquí trabajan las pantorrillas"
+          },
+          {
+            "en": {
+              "palabra": "parte",
+              "desde_s": 42.3
+            },
+            "que": "Y la parte interna del muslo"
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "desde": 46.4,
+      "hasta": 54.5,
+      "funcion": "cierre",
+      "texto_hablado": "Sígueme para más.",
+      "motivo": "Cierre sobre la toma más bonita del material; el CTA visual reemplaza la invitación a la escuela.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "Cerrar invitando a seguir la cuenta para más ejercicios.",
+        "funcion_grafico": "segmentación del contenido",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Sígueme",
+              "desde_s": 46.5
+            },
+            "que": "Sígueme para más"
+          }
+        ]
+      }
+    }
+  ]
+}

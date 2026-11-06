@@ -1,0 +1,39 @@
+{
+  "video": "videos\\pbravo-medicina-reel-3\\montaje\\corte.mp4",
+  "objetivo": {
+    "luma_media": 0.461,
+    "contraste": 0.782,
+    "saturacion": 0.258,
+    "temperatura": 0.049,
+    "tinte": 0.001,
+    "vineta": null
+  },
+  "antes": {
+    "luma_media": 0.4761,
+    "contraste": 0.8342,
+    "saturacion": 0.4059,
+    "temperatura": 0.0754,
+    "tinte": 0.0879,
+    "vineta": 1.2739
+  },
+  "despues": {
+    "luma_media": 0.4615,
+    "contraste": 0.7943,
+    "saturacion": 0.2874,
+    "temperatura": 0.0537,
+    "tinte": 0.0221,
+    "vineta": 1.2394
+  },
+  "parametros": {
+    "B": 0.0255,
+    "C": 1.0139,
+    "S": 0.6707,
+    "T": 0.0039,
+    "G": -0.0874,
+    "V": 0.0
+  },
+  "filtro": "eq=brightness=0.0255:contrast=1.0139:saturation=0.6707,colorchannelmixer=rr=1.0039:gg=0.9126:bb=0.9961",
+  "vueltas": 4,
+  "en_limite": [],
+  "fuerza": 0.8
+}

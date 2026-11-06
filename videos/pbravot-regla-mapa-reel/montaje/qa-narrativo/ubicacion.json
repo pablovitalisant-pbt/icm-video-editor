@@ -1,0 +1,213 @@
+{
+  "palabras": 146,
+  "lineas": [
+    {
+      "numero": 1,
+      "texto": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez.",
+      "tomas": [
+        {
+          "desde_i": 0,
+          "hasta_i": 13,
+          "desde": 0.091,
+          "hasta": 3.893,
+          "similitud": 1.0,
+          "dicho": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "texto": "Primero, se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa.",
+      "tomas": [
+        {
+          "desde_i": 14,
+          "hasta_i": 33,
+          "desde": 4.133,
+          "hasta": 9.615,
+          "similitud": 1.0,
+          "dicho": "Primero se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "texto": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos de los cambios.",
+      "tomas": [
+        {
+          "desde_i": 34,
+          "hasta_i": 59,
+          "desde": 9.795,
+          "hasta": 17.878,
+          "similitud": 1.0,
+          "dicho": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambio y qué evidencia tenemos de los cambios."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "texto": "Eso es, en palabras simples, el mapa del método PEBRABOT.",
+      "tomas": [
+        {
+          "desde_i": 60,
+          "hasta_i": 69,
+          "desde": 18.078,
+          "hasta": 21.263,
+          "similitud": 1.0,
+          "dicho": "Eso es, en palabras simples, el mapa del método PEBRABOT."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "texto": "Tú decides qué producto necesitas, un director técnico que es una inteligencia artificial convierte esa decisión en un plan,",
+      "tomas": [
+        {
+          "desde_i": 70,
+          "hasta_i": 88,
+          "desde": 21.503,
+          "hasta": 27.271,
+          "similitud": 1.0,
+          "dicho": "Tú decides qué producto necesitas. Un director técnico que es una inteligencia artificial convierte esa decisión en un plan."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "texto": "Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas y revisiones.",
+      "tomas": [
+        {
+          "desde_i": 89,
+          "hasta_i": 114,
+          "desde": 27.611,
+          "hasta": 36.643,
+          "similitud": 1.0,
+          "dicho": "Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas y revisiones."
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "texto": "No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes.",
+      "tomas": [
+        {
+          "desde_i": 115,
+          "hasta_i": 131,
+          "desde": 36.844,
+          "hasta": 42.331,
+          "similitud": 1.0,
+          "dicho": "No tienes que escribir cada línea de código, pero sí tienes que participar en las decisiones importantes."
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "texto": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial",
+      "tomas": [
+        {
+          "desde_i": 132,
+          "hasta_i": 145,
+          "desde": 42.632,
+          "hasta": 47.198,
+          "similitud": 1.0,
+          "dicho": "Ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial."
+        }
+      ]
+    }
+  ],
+  "cadena": [
+    {
+      "desde_i": 0,
+      "hasta_i": 13,
+      "desde": 0.091,
+      "hasta": 3.893,
+      "similitud": 1.0,
+      "dicho": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez.",
+      "numero": 1,
+      "texto": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez."
+    },
+    {
+      "desde_i": 14,
+      "hasta_i": 33,
+      "desde": 4.133,
+      "hasta": 9.615,
+      "similitud": 1.0,
+      "dicho": "Primero se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa.",
+      "numero": 2,
+      "texto": "Primero, se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa."
+    },
+    {
+      "desde_i": 34,
+      "hasta_i": 59,
+      "desde": 9.795,
+      "hasta": 17.878,
+      "similitud": 1.0,
+      "dicho": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambio y qué evidencia tenemos de los cambios.",
+      "numero": 3,
+      "texto": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos de los cambios."
+    },
+    {
+      "desde_i": 60,
+      "hasta_i": 69,
+      "desde": 18.078,
+      "hasta": 21.263,
+      "similitud": 1.0,
+      "dicho": "Eso es, en palabras simples, el mapa del método PEBRABOT.",
+      "numero": 4,
+      "texto": "Eso es, en palabras simples, el mapa del método PEBRABOT."
+    },
+    {
+      "desde_i": 70,
+      "hasta_i": 88,
+      "desde": 21.503,
+      "hasta": 27.271,
+      "similitud": 1.0,
+      "dicho": "Tú decides qué producto necesitas. Un director técnico que es una inteligencia artificial convierte esa decisión en un plan.",
+      "numero": 5,
+      "texto": "Tú decides qué producto necesitas, un director técnico que es una inteligencia artificial convierte esa decisión en un plan,"
+    },
+    {
+      "desde_i": 89,
+      "hasta_i": 114,
+      "desde": 27.611,
+      "hasta": 36.643,
+      "similitud": 1.0,
+      "dicho": "Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas y revisiones.",
+      "numero": 6,
+      "texto": "Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas y revisiones."
+    },
+    {
+      "desde_i": 115,
+      "hasta_i": 131,
+      "desde": 36.844,
+      "hasta": 42.331,
+      "similitud": 1.0,
+      "dicho": "No tienes que escribir cada línea de código, pero sí tienes que participar en las decisiones importantes.",
+      "numero": 7,
+      "texto": "No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes."
+    },
+    {
+      "desde_i": 132,
+      "hasta_i": 145,
+      "desde": 42.632,
+      "hasta": 47.198,
+      "similitud": 1.0,
+      "dicho": "Ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial.",
+      "numero": 8,
+      "texto": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial"
+    }
+  ],
+  "tramo": {
+    "desde": 0.091,
+    "hasta": 47.198,
+    "desde_mmss": "00:00",
+    "hasta_mmss": "00:47",
+    "duracion_s": 47.107,
+    "lineas_cubiertas": 8,
+    "lineas_total": 8,
+    "sin_ubicar": []
+  },
+  "archivo": "videos\\pbravot-regla-mapa-reel\\montaje\\qa-narrativo\\corte.json",
+  "texto": "videos\\pbravot-regla-mapa-reel\\montaje\\guion-corte.txt",
+  "umbral": 0.6,
+  "ventana": 120.0
+}

@@ -1,0 +1,22 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\crescendo-men-C6UENhIo9vi\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [],
+  "resumen": {
+    "n": 0,
+    "n_picos": 0,
+    "n_graduales": 0
+  },
+  "hojas": []
+}

@@ -1,0 +1,52 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\crescendo-men-C6UENhIo9vi\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 50.542,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 3.6,
+      "sobre_base_db": 23.743,
+      "banda": "agudo",
+      "inicio_s": 3.6,
+      "dur_s": 0.1,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 2,
+        "t": 3.533333
+      },
+      "delta_evento_ms": -67,
+      "palabra_antes": "that",
+      "palabra_despues": "I",
+      "delta_palabra_ms": 244
+    }
+  ],
+  "resumen": {
+    "n": 1,
+    "por_banda": {
+      "sub": 0,
+      "medio": 0,
+      "agudo": 1
+    },
+    "con_evento_cercano": 1,
+    "en_primeros_35s": 1,
+    "mediana_delta_evento_ms": -67
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

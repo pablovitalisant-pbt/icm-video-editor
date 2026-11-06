@@ -1,0 +1,240 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Anton';src:url('../../../_sistema/fuentes/Anton-Regular.ttf');font-display:block}
+  @font-face{font-family:'ArchivoNarrow';src:url('../../../_sistema/fuentes/ArchivoNarrow-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, clamp } from '../../../_sistema/motor/anima.mjs';
+
+const g = document.getElementById('c').getContext('2d');
+const FONDO = '#F4F1EA';
+const TINTA = '#0B0B0F';
+const AC = { naranja: '#FE7200', rojo: '#F64300' };
+
+const letras = Promise.all([
+  document.fonts.load('400 100px "Anton"'),
+  document.fonts.load('700 100px "ArchivoNarrow"'),
+]);
+
+// Ventana del material: rect en el lienzo, zoom sobre el cuadro de la persona y
+// punto de interés (fracciones del cuadro de origen).
+// Cambian en los cortes del montaje (0, 3, 6, 10, 12 y 14,4 s): el cambio de
+// ventana cae con el corte, no entre dos.
+const ventanas = [
+  { desde: 0.0,  hasta: 3.0,  rect: [0, 880, 1080, 1040], zoom: 1.35, fx: 0.50, fy: 0.42 },
+  { desde: 3.0,  hasta: 6.0,  rect: [0, 0, 470, 1920],     zoom: 1.10, fx: 0.45, fy: 0.42 },
+  { desde: 6.0,  hasta: 10.0, rect: [610, 0, 470, 1920],   zoom: 1.05, fx: 0.55, fy: 0.45 },
+  { desde: 10.0, hasta: 12.0, rect: [0, 900, 1080, 1020],  zoom: 1.80, fx: 0.45, fy: 0.50 },
+  { desde: 12.0, hasta: 14.4, rect: [0, 0, 470, 1920],     zoom: 1.20, fx: 0.48, fy: 0.48 },
+  { desde: 14.4, hasta: 99,   rect: [0, 820, 1080, 1100],  zoom: 1.15, fx: 0.50, fy: 0.40 },
+];
+
+// Cada pieza es un golpe del script, escrito tal cual. box: [x, y, w, h] en la
+// zona segura de lectura (y 269-1248, x 65-1015).
+const piezas = [
+  // g01 · HOOK
+  { t0: 0.000, t1: 0.833, box: [65, 269, 950, 580], align: 'center', v: 'fijo',
+    lines: [
+      { txt: 'ASÍ SE', alto: 170, color: TINTA, fam: 'Anton', track: -0.02 },
+      { txt: 'LIMPIA', alto: 300, color: AC.naranja, fam: 'Anton', track: -0.015 },
+    ] },
+  { t0: 0.833, t1: 3.000, box: [65, 269, 950, 601], align: 'center', v: 'infla',
+    lines: [
+      { txt: 'UNA', alto: 90, color: TINTA, fam: 'ArchivoNarrow', peso: 700, track: 0.16, dx: -260 },
+      { txt: 'UÑA', alto: 280, color: AC.naranja, fam: 'Anton', track: -0.015, gap: 120 },
+    ] },
+  // g02 · la fresa en el talón
+  { t0: 3.000, t1: 4.000, box: [535, 269, 480, 979], align: 'center', v: 'infla',
+    lines: [
+      { txt: 'FRESA', alto: 190, color: TINTA, fam: 'Anton', track: -0.02 },
+      { txt: 'EN EL', alto: 130, color: TINTA, fam: 'Anton', track: 0.04 },
+      { txt: 'TALÓN', alto: 250, color: AC.rojo, fam: 'Anton', track: -0.02, gap: 20 },
+    ] },
+  { t0: 4.000, t1: 6.000, box: [535, 269, 480, 979], align: 'center', v: 'abajo',
+    lines: [
+      { txt: 'DUREZAS', alto: 210, color: AC.rojo, fam: 'Anton', track: -0.02 },
+      { txt: 'FUERA', alto: 170, color: TINTA, fam: 'Anton', track: 0.02 },
+    ] },
+  // g03 · borde por borde
+  { t0: 6.000, t1: 6.900, box: [65, 269, 480, 979], align: 'center', v: 'gira',
+    lines: [
+      { txt: 'BORDE', alto: 200, color: TINTA, fam: 'Anton', track: -0.02 },
+      { txt: 'POR', alto: 110, color: TINTA, fam: 'Anton', track: 0.14 },
+      { txt: 'BORDE', alto: 200, color: AC.rojo, fam: 'Anton', track: -0.02 },
+    ] },
+  { t0: 6.900, t1: 10.000, box: [65, 269, 480, 979], align: 'center', v: 'infla',
+    lines: [
+      { txt: 'QUEDA', alto: 190, color: TINTA, fam: 'Anton', track: -0.02 },
+      { txt: 'LIMPIO', alto: 250, color: AC.naranja, fam: 'Anton', track: -0.015 },
+    ] },
+  // g04 · se apaga la fresa
+  { t0: 10.000, t1: 12.000, box: [65, 269, 950, 600], align: 'center', v: 'abajo',
+    lines: [
+      { txt: 'SE APAGA', alto: 200, color: TINTA, fam: 'Anton', track: -0.02 },
+      { txt: 'LA FRESA', alto: 260, color: AC.rojo, fam: 'Anton', track: -0.015 },
+    ] },
+  // g05 · pie limpio y suave
+  { t0: 12.000, t1: 12.833, box: [535, 269, 480, 979], align: 'center', v: 'abajo',
+    lines: [
+      { txt: 'PIE', alto: 300, color: AC.naranja, fam: 'Anton', track: -0.02 },
+      { txt: 'LIMPIO', alto: 190, color: TINTA, fam: 'Anton', track: -0.02 },
+    ] },
+  { t0: 12.833, t1: 14.400, box: [535, 269, 480, 979], align: 'center', v: 'gira',
+    lines: [
+      { txt: 'Y', alto: 120, color: TINTA, fam: 'Anton', track: 0.16 },
+      { txt: 'SUAVE', alto: 280, color: AC.rojo, fam: 'Anton', track: -0.015 },
+    ] },
+  // g06 · cierre
+  { t0: 14.400, t1: 15.500, box: [65, 269, 950, 520], align: 'center', v: 'infla', fin: true,
+    lines: [
+      { txt: 'PODOLOGÍA', alto: 110, color: TINTA, fam: 'ArchivoNarrow', peso: 700, track: 0.16 },
+      { txt: 'ANGIE', alto: 300, color: AC.naranja, fam: 'Anton', track: 0.02, gap: 108 },
+    ] },
+];
+
+function fuente(l, size) {
+  return l.fam === 'Anton' ? `${size}px "Anton"` : `${l.peso || 700} ${size}px "ArchivoNarrow"`;
+}
+
+// Mide cada renglón (baja el tamaño si no cabe a lo ancho) y devuelve el alto total.
+function medir(p) {
+  const W = p.box[2];
+  const out = [];
+  let total = 0;
+  for (const l of p.lines) {
+    let size = l.alto;
+    g.font = fuente(l, size);
+    const w = g.measureText(l.txt).width + (l.track || 0) * size * l.txt.length;
+    if (w > W) size = size * W / w;
+    out.push({ l, size });
+    total += size * 1.04 + (l.gap || 0);
+  }
+  return { out, total };
+}
+
+function dibujar(p, t) {
+  if (t < p.t0 || t >= p.t1) return;
+  const u = t - p.t0;
+  const e = springDe(u, 'jugueton');
+  const sal = p.fin ? 0 : springDe(Math.max(0, t - (p.t1 - 0.13)), 'ui');
+  if (sal > 0.97) return;
+
+  const { out, total } = medir(p);
+  const [bx, by, bw, bh] = p.box;
+  const cx = bx + bw / 2;
+  const cy = by + bh / 2;
+
+  let esc = 1, dy = 0, rot = 0, sx = 1;
+  if (p.v === 'abajo') { esc = 0.78 + 0.22 * e; dy = (1 - e) * 150; }
+  else if (p.v === 'fijo') { esc = 1; }
+  else if (p.v === 'infla') { esc = 0.80 + 0.20 * e; }
+  else if (p.v === 'gira') { esc = 0.78 + 0.22 * e; rot = (1 - e) * -0.10; }
+  esc *= 1 - 0.45 * sal;
+  dy -= sal * 90;
+
+  // Mientras la pieza vive, el renglón del acento cierra el tracking: el cuadro
+  // no queda quieto en los tramos largos.
+  const cierre = springDe(Math.max(0, u - 0.25), 'ui');
+
+  g.save();
+  g.translate(cx, cy);
+  g.scale(esc * sx, esc);
+  g.rotate(rot);
+  g.translate(-cx, -cy + dy);
+  g.textBaseline = 'top';
+  g.textAlign = p.align;
+
+  let y = cy - total / 2;
+  const ultimo = out.length - 1;
+  out.forEach(({ l, size }, i) => {
+    g.font = fuente(l, size);
+    if ('letterSpacing' in g) {
+      const track = (l.track || 0) + (1 - e) * 0.06 - (i === ultimo ? cierre * 0.03 : 0);
+      g.letterSpacing = `${track * size}px`;
+    }
+    g.fillStyle = l.color;
+    g.fillText(l.txt, cx + (l.dx || 0), y);
+    y += size * 1.04 + (l.gap || 0);
+  });
+  if ('letterSpacing' in g) g.letterSpacing = '0px';
+  g.restore();
+}
+
+// El fondo claro del estilo (guia.md punto 2): crema cálido con dos luces suaves y un
+// brillo casi blanco que se corren despacio, cada uno a su ritmo.
+function fondoClaro(t) {
+  g.fillStyle = FONDO;
+  g.fillRect(0, 0, 1080, 1920);
+  const a = (2 * Math.PI * t) / 9, b = (2 * Math.PI * t) / 13;
+  const luces = [
+    [540 + 430 * Math.cos(a), 600 + 200 * Math.sin(a), 1000, '#FFD9AC', 0.75],
+    [540 + 380 * Math.cos(b + 2), 1500 + 240 * Math.sin(b + 2), 900, '#E2D8C0', 0.85],
+    [540 + 520 * Math.sin(a * 0.7), 1050 + 420 * Math.cos(b), 700, '#FFFFFF', 0.85],
+  ];
+  for (const [cx, cy, r, color, al] of luces) {
+    const rg = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    rg.addColorStop(0, color);
+    rg.addColorStop(1, 'rgba(244,241,234,0)');
+    g.globalAlpha = al;
+    g.fillStyle = rg;
+    g.fillRect(0, 0, 1080, 1920);
+  }
+  g.globalAlpha = 1;
+  adorno(t);
+}
+
+// El adorno del fondo: dos aros punteados que giran y se corren despacio y una raya
+// cálida que cruza el cuadro cada ~16 s, apenas visibles (guia.md punto 2).
+function adorno(t) {
+  g.save();
+  g.lineWidth = 3;
+  g.setLineDash([26, 34]);
+  g.lineDashOffset = -t * 40;
+  g.strokeStyle = 'rgba(200,110,40,0.26)';
+  g.beginPath();
+  g.arc(540 + 120 * Math.sin(t * 0.35), 1050 + 90 * Math.cos(t * 0.35), 520, 0, Math.PI * 2);
+  g.stroke();
+  g.lineWidth = 2;
+  g.setLineDash([18, 26]);
+  g.lineDashOffset = t * 30;
+  g.strokeStyle = 'rgba(11,11,15,0.15)';
+  g.beginPath();
+  g.arc(540 + 150 * Math.cos(t * 0.28), 1000 + 120 * Math.sin(t * 0.28), 320, 0, Math.PI * 2);
+  g.stroke();
+  g.setLineDash([]);
+  g.lineWidth = 2;
+  g.strokeStyle = 'rgba(200,110,40,0.22)';
+  g.beginPath();
+  const y = 260 + 1400 * ((t * 0.06) % 1);
+  g.moveTo(0, y);
+  g.lineTo(1080, y - 40);
+  g.stroke();
+  g.restore();
+}
+
+function ventana(img, [dx, dy, dw, dh], zoom, fx, fy) {
+  const s = Math.max(dw / 1080, dh / 1920) * zoom;
+  const sw = 1080 * s, sh = 1920 * s;
+  const ox = clamp(dx + dw / 2 - fx * sw, dx + dw - sw, dx);
+  const oy = clamp(dy + dh / 2 - fy * sh, dy + dh - sh, dy);
+  g.save();
+  g.beginPath();
+  g.rect(dx, dy, dw, dh);
+  g.clip();
+  g.drawImage(img, ox, oy, sw, sh);
+  g.restore();
+}
+
+window.seek = async (t) => {
+  await letras;
+  const img = await fondo(Math.max(t, 0.35));
+  g.clearRect(0, 0, 1080, 1920);
+  fondoClaro(t);
+  for (const v of ventanas) {
+    if (t >= v.desde && t < v.hasta) ventana(img, v.rect, v.zoom, v.fx, v.fy);
+  }
+  for (const p of piezas) dibujar(p, t);
+};
+</script>

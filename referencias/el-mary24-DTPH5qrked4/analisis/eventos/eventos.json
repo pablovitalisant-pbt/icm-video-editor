@@ -1,0 +1,70 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\el-mary24-DTPH5qrked4\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 13.26,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 795,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 6.766667,
+      "fin_s": 6.766667,
+      "pico_s": 6.766667,
+      "pico": 22.767,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Porque",
+      "palabra_despues": "es",
+      "delta_palabra_ms": 236
+    },
+    {
+      "n": 2,
+      "inicio_s": 7.233333,
+      "fin_s": 7.233333,
+      "pico_s": 7.233333,
+      "pico": 22.846,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "luego",
+      "palabra_despues": "se",
+      "delta_palabra_ms": -29
+    },
+    {
+      "n": 3,
+      "inicio_s": 11.033333,
+      "fin_s": 11.033333,
+      "pico_s": 11.033333,
+      "pico": 22.221,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "tanto...",
+      "palabra_despues": null,
+      "delta_palabra_ms": -1866
+    },
+    {
+      "n": 4,
+      "inicio_s": 11.766667,
+      "fin_s": 11.766667,
+      "pico_s": 11.766667,
+      "pico": 21.832,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "tanto...",
+      "palabra_despues": null,
+      "delta_palabra_ms": -2600
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 4,
+    "n_quietos": 0,
+    "n_cortes": 4,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 18.1,
+    "mediana_entre_eventos_s": 0.733,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

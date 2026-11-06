@@ -1,0 +1,56 @@
+{
+ "efectos": [
+  {
+   "tipo": "whoosh",
+   "t": 0
+  },
+  {
+   "tipo": "golpe_grave",
+   "t": 0.136
+  },
+  {
+   "tipo": "pop",
+   "t": 2.907
+  },
+  {
+   "tipo": "pop",
+   "t": 7.552
+  },
+  {
+   "tipo": "whoosh",
+   "t": 10.955
+  },
+  {
+   "tipo": "pop",
+   "t": 17.568
+  },
+  {
+   "tipo": "pop",
+   "t": 21.477
+  },
+  {
+   "tipo": "pop",
+   "t": 22.891
+  },
+  {
+   "tipo": "pop",
+   "t": 26.131
+  },
+  {
+   "tipo": "whoosh",
+   "t": 31.976
+  },
+  {
+   "tipo": "pop",
+   "t": 36.912
+  },
+  {
+   "tipo": "whoosh",
+   "t": 42.008
+  },
+  {
+   "tipo": "ding",
+   "t": 43.25
+  }
+ ]
+}

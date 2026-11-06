@@ -1,0 +1,5 @@
+n	t	de	a	que	transicion
+1	1.733333	CAM_CLIENTE	DETALLE_OBJETO	corte a plano detalle de un objeto de la barbería (cepillo) con fondo desenfocado	CORTE_SECO
+2	3.7	DETALLE_OBJETO	CAM_CLIENTE	vuelve al cliente en perfil cerrado mientras la barbera trabaja	CORTE_SECO
+3	5.7	CAM_CLIENTE	PLANO_GENERAL	plano general con el objeto en primer plano y la barbera al fondo	CORTE_SECO
+4	8.666667	PLANO_GENERAL	PLANO_GENERAL	movimiento de la barbera dentro del plano	

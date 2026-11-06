@@ -1,0 +1,92 @@
+tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito
+pero cuando lo vayas a probar
+te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos
+sin decirle cuántas piezas necesitas y sin revisar su trabajo
+y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.
+Yo cuando construyo aplicaciones no lo hago así.
+Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.
+en este vídeo te voy a mostrar cómo funciona, quién hace cada parte y en qué momento la inteligencia artificial tiene que parar para que tú revises el trabajo
+quédate porque al final te voy a mostrar la regla que evita que un cambio pequeño se convierta en una modificación enorme
+Para que esto no se queden palabras, vamos a seguir un solo ejemplo durante todo el video.
+Imagina que queremos crear una aplicación sencilla para registrar pedidos.
+Este es un ejemplo inventado, no es un sistema de una empresa ni nada.
+La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad.
+Esa es la idea inicial.
+pero todavía no sabemos qué tiene que hacer exactamente la aplicación ni cómo vamos a revisar el resultado.
+Y ahí es donde empieza el método PEVRABOTO.
+Primero, una idea importante.
+Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir.
+En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?
+Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio.
+¿Y quién decide ese tipo de cosas?
+Tú.
+En el método Pebrabot, tú eres el Product Owner.
+En palabras simples, eres la persona que decide qué
+necesita el producto.
+Tú eliges qué se construye primero.
+Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve.
+No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo que quieres.
+y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta
+y ahora viene la segunda parte.
+En este método no mezclamos todo el trabajo en una sola instrucción, sino que trabajamos en base a roles.
+Entonces hay tres roles.
+El primero eres tú, el Product Owner.
+Es eres tú, decides qué vas a construir y revisas el resultado.
+El segundo rol es el director técnico.
+su trabajo es tomar tu decisión y
+convertirla en un plan claro, por ejemplo, qué debe hacer la aplicación, qué parte vamos a construir primero y qué otras partes podrían verse afectadas.
+El tercer rol es el del programador.
+En el flujo de Pebrabot, ese trabajo lo hace Cloud Code.
+Cloud Code escribe el código siguiendo el plan.
+Piensa o imagínate que estás construyendo una casa.
+Tú dices qué casa necesitas.
+El arquitecto prepara los planos y el equipo de construcción la
+construye siguiendo esos planos.
+Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema.
+Y
+si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas.
+con el software ocurre algo parecido tu decides el director técnico ordena el plano y
+el programador ejecuta lo que está en el plano
+y como evitamos que un cambio se haga demasiado grande pues
+dividimos la construcción del software en partes pequeñas.
+En el método pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada.
+Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado.
+Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad.
+En ese caso no incluiría todavía reportes, usuarios, ni notificaciones, ni 20 cosas más que se te podrían ocurrir.
+La regla aquí es que cada slice tiene que tener máximo 200 líneas de código.
+Si hace falta más líneas de código se dividiría en sub slices.
+Ahora, esto no significa que tú tengas que estar contando líneas de código, sino que significa que
+no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez.
+Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial.
+Ahora, recorramos el ciclo con nuestro pedido de ejemplo.
+Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad.
+También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien.
+Y antes de seguir, tú apruebas el plan.
+Si algo está mal, se corrige ahí mismo, entonces el programador todavía no empieza a programar.
+no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir
+qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido
+entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas
+siempre se incluye una prueba de flujo al final y ahora sí
+El programador escribe el código necesario para
+llevar a la realidad ese slice.
+No debería agregar funciones que no estaban en el plan.
+Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y
+no basta con que alguien diga ya listo funciona,
+Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag.
+En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes.
+Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer.
+Y entonces decides si lo ajustas o si lo apruebas.
+¿Te acuerdas de la regla que te prometí al principio?
+Pues es esta.
+Tu programador no debe recibir permiso para cambiar todo el sistema de una vez.
+Primero,
+se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa.
+Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos de los cambios.
+Eso es, en palabras simples, el mapa del método PEBRABOT.
+Tú decides qué producto necesitas, un director técnico que es una inteligencia artificial convierte esa decisión en un plan,
+Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas
+y revisiones.
+No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes.
+ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial y en el próximo vídeo vamos a ver el primer paso con más detalles
+cómo acordar exactamente qué
+va a hacer un cambio antes de que el programador empiece a programarlo

@@ -1,0 +1,22 @@
+{
+  "textos": [
+    { "desde_s": 0.0, "hasta_s": 2.433, "texto": "Cómo tener piernas fuertes y mejor postura.", "grafico": "g01" },
+    { "desde_s": 2.433, "hasta_s": 3.933, "texto": "Solo necesitas una barra…", "grafico": "g01" },
+    { "desde_s": 3.933, "hasta_s": 9.5, "texto": "…o el respaldo de una silla.", "grafico": "g01" },
+    { "desde_s": 9.9, "hasta_s": 11.4, "texto": "Uno: equilibrio en passé.", "grafico": "g02" },
+    { "desde_s": 11.4, "hasta_s": 13.133, "texto": "La rodilla mira hacia afuera.", "grafico": "g02" },
+    { "desde_s": 13.133, "hasta_s": 19.5, "texto": "El brazo sube sin que suban los hombros.", "grafico": "g02" },
+    { "desde_s": 19.9, "hasta_s": 21.4, "texto": "Dos: arabesque inclinado.", "grafico": "g03" },
+    { "desde_s": 21.4, "hasta_s": 23.367, "texto": "Torso y pierna en una sola línea.", "grafico": "g03" },
+    { "desde_s": 23.367, "hasta_s": 25.0, "texto": "Como un balancín.", "grafico": "g03" },
+    { "desde_s": 25.4, "hasta_s": 27.233, "texto": "La pierna sube desde el glúteo,", "grafico": "g04" },
+    { "desde_s": 27.233, "hasta_s": 30.0, "texto": "no desde la espalda.", "grafico": "g04" },
+    { "desde_s": 30.4, "hasta_s": 31.7, "texto": "Tres: plié en segunda.", "grafico": "g05" },
+    { "desde_s": 31.7, "hasta_s": 34.3, "texto": "Rodillas en la misma dirección que los pies.", "grafico": "g05" },
+    { "desde_s": 34.3, "hasta_s": 37.0, "texto": "Y la espalda, larga.", "grafico": "g05" },
+    { "desde_s": 37.4, "hasta_s": 40.367, "texto": "Cuatro: relevés con una pelota entre los tobillos.", "grafico": "g06" },
+    { "desde_s": 40.367, "hasta_s": 42.133, "texto": "Aquí trabajan las pantorrillas", "grafico": "g06" },
+    { "desde_s": 42.133, "hasta_s": 46.0, "texto": "y la parte interna del muslo.", "grafico": "g06" },
+    { "desde_s": 46.4, "hasta_s": 54.5, "texto": "Sígueme para más.", "grafico": "g07" }
+  ]
+}

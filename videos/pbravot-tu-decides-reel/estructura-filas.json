@@ -1,0 +1,92 @@
+{
+ "filas": [
+  {
+   "n": 1,
+   "funcion": "HOOK",
+   "desde": 108.16,
+   "hasta": 115.45,
+   "texto": "Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir.",
+   "unidades": "u9"
+  },
+  {
+   "n": 2,
+   "funcion": "CONTEXTO",
+   "desde": 77.53,
+   "hasta": 81.52,
+   "texto": "Imagina que queremos crear una aplicación sencilla para registrar pedidos.",
+   "unidades": "u2"
+  },
+  {
+   "n": 3,
+   "funcion": "CONTEXTO",
+   "desde": 81.92,
+   "hasta": 84.88,
+   "texto": "Este es un ejemplo inventado, no es un sistema de una empresa ni nada.",
+   "unidades": "u3"
+  },
+  {
+   "n": 4,
+   "funcion": "CONTEXTO",
+   "desde": 86.12,
+   "hasta": 90.7,
+   "texto": "La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad.",
+   "unidades": "u4"
+  },
+  {
+   "n": 5,
+   "funcion": "PROBLEMA",
+   "desde": 157.09,
+   "hasta": 163.29,
+   "texto": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?",
+   "unidades": "u12"
+  },
+  {
+   "n": 6,
+   "funcion": "CONTRASTE",
+   "desde": 163.77,
+   "hasta": 168.9,
+   "texto": "Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio.",
+   "unidades": "u13"
+  },
+  {
+   "n": 7,
+   "funcion": "REVELACION",
+   "desde": 168.92,
+   "hasta": 177.08,
+   "texto": "¿Y quién decide ese tipo de cosas? Tú. En el método Pebrabot, tú eres el Product Owner.",
+   "unidades": "u14,u15,u16"
+  },
+  {
+   "n": 8,
+   "funcion": "REVELACION",
+   "desde": 177.64,
+   "hasta": 182.73,
+   "texto": "En palabras simples, eres la persona que decide qué necesita el producto.",
+   "unidades": "u17,u18"
+  },
+  {
+   "n": 9,
+   "funcion": "DEMOSTRACION",
+   "desde": 183.31,
+   "hasta": 191.64,
+   "texto": "Tú eliges qué se construye primero. Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve.",
+   "unidades": "u19,u20"
+  },
+  {
+   "n": 10,
+   "funcion": "MATIZ",
+   "desde": 192.58,
+   "hasta": 197.9,
+   "texto": "No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo que quieres.",
+   "unidades": "u21"
+  },
+  {
+   "n": 11,
+   "funcion": "PAYOFF",
+   "desde": 199.12,
+   "hasta": 215.34,
+   "texto": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta",
+   "unidades": "u22"
+  }
+ ]
+}

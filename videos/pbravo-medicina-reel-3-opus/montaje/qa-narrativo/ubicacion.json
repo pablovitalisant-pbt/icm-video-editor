@@ -1,0 +1,605 @@
+{
+  "palabras": 164,
+  "lineas": [
+    {
+      "numero": 1,
+      "texto": "En cada semestre",
+      "tomas": [
+        {
+          "desde_i": 0,
+          "hasta_i": 2,
+          "desde": 0.291,
+          "hasta": 1.232,
+          "similitud": 1.0,
+          "dicho": "en cada semestre"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "texto": "puedes elegir el hospital donde quieres cursar ese ciclo clínico.",
+      "tomas": [
+        {
+          "desde_i": 3,
+          "hasta_i": 12,
+          "desde": 1.652,
+          "hasta": 5.515,
+          "similitud": 0.9,
+          "dicho": "puedes elegir el hospital donde quieres cruzar ese ciclo clínico"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "texto": "Tú eliges si te quieres ir a un hospital de tercer nivel a uno de segundo nivel.",
+      "tomas": [
+        {
+          "desde_i": 14,
+          "hasta_i": 30,
+          "desde": 6.636,
+          "hasta": 10.398,
+          "similitud": 1.0,
+          "dicho": "tu eliges si te quieres ir a un hospital de tercer nivel a uno de segundo nivel"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "texto": "En los de tercer nivel,",
+      "tomas": [
+        {
+          "desde_i": 23,
+          "hasta_i": 25,
+          "desde": 8.577,
+          "hasta": 9.278,
+          "similitud": 0.75,
+          "dicho": "de tercer nivel"
+        },
+        {
+          "desde_i": 31,
+          "hasta_i": 35,
+          "desde": 10.498,
+          "hasta": 11.239,
+          "similitud": 1.0,
+          "dicho": "en los de tercer nivel"
+        },
+        {
+          "desde_i": 43,
+          "hasta_i": 47,
+          "desde": 13.641,
+          "hasta": 14.882,
+          "similitud": 0.8,
+          "dicho": "en los de primer nivel,"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "texto": "patologías que no se ven muy comúnmente.",
+      "tomas": [
+        {
+          "desde_i": 36,
+          "hasta_i": 42,
+          "desde": 11.319,
+          "hasta": 13.381,
+          "similitud": 1.0,
+          "dicho": "patologías que no se ven muy comúnmente"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "texto": "En los de primer nivel",
+      "tomas": [
+        {
+          "desde_i": 31,
+          "hasta_i": 35,
+          "desde": 10.498,
+          "hasta": 11.239,
+          "similitud": 0.8,
+          "dicho": "en los de tercer nivel"
+        },
+        {
+          "desde_i": 43,
+          "hasta_i": 47,
+          "desde": 13.641,
+          "hasta": 14.882,
+          "similitud": 1.0,
+          "dicho": "en los de primer nivel,"
+        },
+        {
+          "desde_i": 63,
+          "hasta_i": 65,
+          "desde": 19.265,
+          "hasta": 19.825,
+          "similitud": 0.75,
+          "dicho": "de primer nivel"
+        },
+        {
+          "desde_i": 76,
+          "hasta_i": 78,
+          "desde": 25.249,
+          "hasta": 25.869,
+          "similitud": 0.75,
+          "dicho": "de primer nivel"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "texto": "vas a ver",
+      "tomas": [
+        {
+          "desde_i": 50,
+          "hasta_i": 52,
+          "desde": 15.682,
+          "hasta": 16.042,
+          "similitud": 1.0,
+          "dicho": "vas a ver"
+        },
+        {
+          "desde_i": 57,
+          "hasta_i": 58,
+          "desde": 17.944,
+          "hasta": 18.044,
+          "similitud": 0.8,
+          "dicho": "vas a"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "texto": "las patologías que te vas a enfrentar.",
+      "tomas": [
+        {
+          "desde_i": 53,
+          "hasta_i": 59,
+          "desde": 16.082,
+          "hasta": 18.524,
+          "similitud": 1.0,
+          "dicho": "las patologías que te vas a enfrentar"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "texto": "Los que son de primer nivel es donde te dejan realizar mayores procedimientos.",
+      "tomas": [
+        {
+          "desde_i": 60,
+          "hasta_i": 72,
+          "desde": 18.544,
+          "hasta": 23.448,
+          "similitud": 1.0,
+          "dicho": "los que son de primer nivel es donde te dejan realizar mayores procedimientos"
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "texto": "Elegí un hospital de primer nivel",
+      "tomas": [
+        {
+          "desde_i": 21,
+          "hasta_i": 25,
+          "desde": 8.097,
+          "hasta": 9.278,
+          "similitud": 0.727,
+          "dicho": "un hospital de tercer nivel"
+        },
+        {
+          "desde_i": 45,
+          "hasta_i": 47,
+          "desde": 14.201,
+          "hasta": 14.882,
+          "similitud": 0.667,
+          "dicho": "de primer nivel,"
+        },
+        {
+          "desde_i": 63,
+          "hasta_i": 65,
+          "desde": 19.265,
+          "hasta": 19.825,
+          "similitud": 0.667,
+          "dicho": "de primer nivel"
+        },
+        {
+          "desde_i": 73,
+          "hasta_i": 78,
+          "desde": 24.048,
+          "hasta": 25.869,
+          "similitud": 1.0,
+          "dicho": "elegí un hospital de primer nivel"
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "texto": "y allí nos dejaban",
+      "tomas": [
+        {
+          "desde_i": 79,
+          "hasta_i": 80,
+          "desde": 26.37,
+          "hasta": 26.79,
+          "similitud": 0.667,
+          "dicho": "allí nos"
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "texto": "hacer notas de evolución,",
+      "tomas": []
+    },
+    {
+      "numero": 13,
+      "texto": "sacar muestras, sacar gasometrías.",
+      "tomas": [
+        {
+          "desde_i": 85,
+          "hasta_i": 88,
+          "desde": 28.251,
+          "hasta": 30.692,
+          "similitud": 1.0,
+          "dicho": "sacar muestras sacar gasometrías"
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "texto": "Una anécdota que me gustaría compartirles.",
+      "tomas": [
+        {
+          "desde_i": 89,
+          "hasta_i": 95,
+          "desde": 31.272,
+          "hasta": 34.433,
+          "similitud": 0.923,
+          "dicho": "una anécdota que igual me gustaría compartirles"
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "texto": "Mi última rotación",
+      "tomas": [
+        {
+          "desde_i": 96,
+          "hasta_i": 97,
+          "desde": 34.793,
+          "hasta": 35.573,
+          "similitud": 0.8,
+          "dicho": "mi última"
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "texto": "fue urgencias pediatría.",
+      "tomas": [
+        {
+          "desde_i": 99,
+          "hasta_i": 100,
+          "desde": 36.354,
+          "hasta": 36.914,
+          "similitud": 0.8,
+          "dicho": "fue urgencias"
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "texto": "Al menos yo sentí que eso fue un parteaguas donde realmente te exiges mucho.",
+      "tomas": [
+        {
+          "desde_i": 102,
+          "hasta_i": 117,
+          "desde": 37.994,
+          "hasta": 42.335,
+          "similitud": 0.867,
+          "dicho": "al menos yo sentí que eso fue un parte de aguas donde realmente te exiges mucho"
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "texto": "Soltarnos un poquito más,",
+      "tomas": [
+        {
+          "desde_i": 118,
+          "hasta_i": 121,
+          "desde": 42.715,
+          "hasta": 43.815,
+          "similitud": 1.0,
+          "dicho": "soltarnos un poquito más"
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "texto": "te vas exigiendo día con día",
+      "tomas": [
+        {
+          "desde_i": 123,
+          "hasta_i": 128,
+          "desde": 44.155,
+          "hasta": 45.676,
+          "similitud": 1.0,
+          "dicho": "te vas exigiendo día con día"
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "texto": "para desenvolverte un poco mejor.",
+      "tomas": [
+        {
+          "desde_i": 130,
+          "hasta_i": 134,
+          "desde": 46.076,
+          "hasta": 47.456,
+          "similitud": 1.0,
+          "dicho": "para desenvolverte un poco mejor"
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "texto": "La vida de un estudiante de medicina se basa en llegar a la facultad, recibir sus clases, regresas, estudias.",
+      "tomas": [
+        {
+          "desde_i": 135,
+          "hasta_i": 153,
+          "desde": 47.816,
+          "hasta": 53.777,
+          "similitud": 1.0,
+          "dicho": "la vida de un estudiante de medicina se basa en llegar a la facultad, recibir sus clases, regresas, estudias"
+        }
+      ]
+    },
+    {
+      "numero": 22,
+      "texto": "Y de vez en cuando salir con los amigos.",
+      "tomas": [
+        {
+          "desde_i": 154,
+          "hasta_i": 163,
+          "desde": 53.797,
+          "hasta": 56.198,
+          "similitud": 0.947,
+          "dicho": "y pues de vez en cuando salir con los amigos"
+        }
+      ]
+    }
+  ],
+  "cadena": [
+    {
+      "desde_i": 0,
+      "hasta_i": 2,
+      "desde": 0.291,
+      "hasta": 1.232,
+      "similitud": 1.0,
+      "dicho": "en cada semestre",
+      "numero": 1,
+      "texto": "En cada semestre"
+    },
+    {
+      "desde_i": 3,
+      "hasta_i": 12,
+      "desde": 1.652,
+      "hasta": 5.515,
+      "similitud": 0.9,
+      "dicho": "puedes elegir el hospital donde quieres cruzar ese ciclo clínico",
+      "numero": 2,
+      "texto": "puedes elegir el hospital donde quieres cursar ese ciclo clínico."
+    },
+    {
+      "desde_i": 14,
+      "hasta_i": 30,
+      "desde": 6.636,
+      "hasta": 10.398,
+      "similitud": 1.0,
+      "dicho": "tu eliges si te quieres ir a un hospital de tercer nivel a uno de segundo nivel",
+      "numero": 3,
+      "texto": "Tú eliges si te quieres ir a un hospital de tercer nivel a uno de segundo nivel."
+    },
+    {
+      "desde_i": 31,
+      "hasta_i": 35,
+      "desde": 10.498,
+      "hasta": 11.239,
+      "similitud": 1.0,
+      "dicho": "en los de tercer nivel",
+      "numero": 4,
+      "texto": "En los de tercer nivel,"
+    },
+    {
+      "desde_i": 36,
+      "hasta_i": 42,
+      "desde": 11.319,
+      "hasta": 13.381,
+      "similitud": 1.0,
+      "dicho": "patologías que no se ven muy comúnmente",
+      "numero": 5,
+      "texto": "patologías que no se ven muy comúnmente."
+    },
+    {
+      "desde_i": 43,
+      "hasta_i": 47,
+      "desde": 13.641,
+      "hasta": 14.882,
+      "similitud": 1.0,
+      "dicho": "en los de primer nivel,",
+      "numero": 6,
+      "texto": "En los de primer nivel"
+    },
+    {
+      "desde_i": 50,
+      "hasta_i": 52,
+      "desde": 15.682,
+      "hasta": 16.042,
+      "similitud": 1.0,
+      "dicho": "vas a ver",
+      "numero": 7,
+      "texto": "vas a ver"
+    },
+    {
+      "desde_i": 53,
+      "hasta_i": 59,
+      "desde": 16.082,
+      "hasta": 18.524,
+      "similitud": 1.0,
+      "dicho": "las patologías que te vas a enfrentar",
+      "numero": 8,
+      "texto": "las patologías que te vas a enfrentar."
+    },
+    {
+      "desde_i": 60,
+      "hasta_i": 72,
+      "desde": 18.544,
+      "hasta": 23.448,
+      "similitud": 1.0,
+      "dicho": "los que son de primer nivel es donde te dejan realizar mayores procedimientos",
+      "numero": 9,
+      "texto": "Los que son de primer nivel es donde te dejan realizar mayores procedimientos."
+    },
+    {
+      "desde_i": 73,
+      "hasta_i": 78,
+      "desde": 24.048,
+      "hasta": 25.869,
+      "similitud": 1.0,
+      "dicho": "elegí un hospital de primer nivel",
+      "numero": 10,
+      "texto": "Elegí un hospital de primer nivel"
+    },
+    {
+      "desde_i": 79,
+      "hasta_i": 80,
+      "desde": 26.37,
+      "hasta": 26.79,
+      "similitud": 0.667,
+      "dicho": "allí nos",
+      "numero": 11,
+      "texto": "y allí nos dejaban"
+    },
+    null,
+    {
+      "desde_i": 85,
+      "hasta_i": 88,
+      "desde": 28.251,
+      "hasta": 30.692,
+      "similitud": 1.0,
+      "dicho": "sacar muestras sacar gasometrías",
+      "numero": 13,
+      "texto": "sacar muestras, sacar gasometrías."
+    },
+    {
+      "desde_i": 89,
+      "hasta_i": 95,
+      "desde": 31.272,
+      "hasta": 34.433,
+      "similitud": 0.923,
+      "dicho": "una anécdota que igual me gustaría compartirles",
+      "numero": 14,
+      "texto": "Una anécdota que me gustaría compartirles."
+    },
+    {
+      "desde_i": 96,
+      "hasta_i": 97,
+      "desde": 34.793,
+      "hasta": 35.573,
+      "similitud": 0.8,
+      "dicho": "mi última",
+      "numero": 15,
+      "texto": "Mi última rotación"
+    },
+    {
+      "desde_i": 99,
+      "hasta_i": 100,
+      "desde": 36.354,
+      "hasta": 36.914,
+      "similitud": 0.8,
+      "dicho": "fue urgencias",
+      "numero": 16,
+      "texto": "fue urgencias pediatría."
+    },
+    {
+      "desde_i": 102,
+      "hasta_i": 117,
+      "desde": 37.994,
+      "hasta": 42.335,
+      "similitud": 0.867,
+      "dicho": "al menos yo sentí que eso fue un parte de aguas donde realmente te exiges mucho",
+      "numero": 17,
+      "texto": "Al menos yo sentí que eso fue un parteaguas donde realmente te exiges mucho."
+    },
+    {
+      "desde_i": 118,
+      "hasta_i": 121,
+      "desde": 42.715,
+      "hasta": 43.815,
+      "similitud": 1.0,
+      "dicho": "soltarnos un poquito más",
+      "numero": 18,
+      "texto": "Soltarnos un poquito más,"
+    },
+    {
+      "desde_i": 123,
+      "hasta_i": 128,
+      "desde": 44.155,
+      "hasta": 45.676,
+      "similitud": 1.0,
+      "dicho": "te vas exigiendo día con día",
+      "numero": 19,
+      "texto": "te vas exigiendo día con día"
+    },
+    {
+      "desde_i": 130,
+      "hasta_i": 134,
+      "desde": 46.076,
+      "hasta": 47.456,
+      "similitud": 1.0,
+      "dicho": "para desenvolverte un poco mejor",
+      "numero": 20,
+      "texto": "para desenvolverte un poco mejor."
+    },
+    {
+      "desde_i": 135,
+      "hasta_i": 153,
+      "desde": 47.816,
+      "hasta": 53.777,
+      "similitud": 1.0,
+      "dicho": "la vida de un estudiante de medicina se basa en llegar a la facultad, recibir sus clases, regresas, estudias",
+      "numero": 21,
+      "texto": "La vida de un estudiante de medicina se basa en llegar a la facultad, recibir sus clases, regresas, estudias."
+    },
+    {
+      "desde_i": 154,
+      "hasta_i": 163,
+      "desde": 53.797,
+      "hasta": 56.198,
+      "similitud": 0.947,
+      "dicho": "y pues de vez en cuando salir con los amigos",
+      "numero": 22,
+      "texto": "Y de vez en cuando salir con los amigos."
+    }
+  ],
+  "tramo": {
+    "desde": 0.291,
+    "hasta": 56.198,
+    "desde_mmss": "00:00",
+    "hasta_mmss": "00:56",
+    "duracion_s": 55.907,
+    "lineas_cubiertas": 21,
+    "lineas_total": 22,
+    "sin_ubicar": [
+      12
+    ]
+  },
+  "archivo": "videos\\pbravo-medicina-reel-3\\montaje\\qa-narrativo\\corte.json",
+  "texto": "videos\\pbravo-medicina-reel-3\\montaje\\guion-corte.txt",
+  "umbral": 0.6,
+  "ventana": 120.0
+}

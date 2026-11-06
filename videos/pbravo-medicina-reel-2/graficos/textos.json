@@ -1,0 +1,21 @@
+{
+ "textos": [
+  { "desde_s": 1.364, "hasta_s": 4.3, "texto": "ANTES", "grafico": "g01" },
+  { "desde_s": 1.364, "hasta_s": 4.3, "texto": "DESPUÉS", "grafico": "g01" },
+  { "desde_s": 4.625, "hasta_s": 8.03, "texto": "MI HISTORIA", "grafico": "g02" },
+  { "desde_s": 7.03, "hasta_s": 8.03, "texto": "PARA TI", "grafico": "g02" },
+  { "desde_s": 10.813, "hasta_s": 15.95, "texto": "NADA", "grafico": "g03" },
+  { "desde_s": 11.709, "hasta_s": 15.95, "texto": "NUEVO", "grafico": "g03" },
+  { "desde_s": 16.369, "hasta_s": 18.86, "texto": "MÁS SUELTO", "grafico": "g04" },
+  { "desde_s": 21.177, "hasta_s": 22.3, "texto": "SIN SOBRESALTOS", "grafico": "g05" },
+  { "desde_s": 24.217, "hasta_s": 30.24, "texto": "ROTACIONES", "grafico": "g06" },
+  { "desde_s": 29.281, "hasta_s": 30.24, "texto": "PRÁCTICA REAL", "grafico": "g06" },
+  { "desde_s": 31.896, "hasta_s": 35.6, "texto": "EL LUGAR", "grafico": "g07" },
+  { "desde_s": 33.441, "hasta_s": 35.6, "texto": "DESDE AQUÍ", "grafico": "g07" },
+  { "desde_s": 34.7, "hasta_s": 35.6, "texto": "URGENCIAS PEDIATRÍA", "grafico": "g07" },
+  { "desde_s": 37.43, "hasta_s": 39.9, "texto": "MANDA AQUÍ", "grafico": "g08" },
+  { "desde_s": 44.169, "hasta_s": 46.08, "texto": "ALGUIEN MIRANDO", "grafico": "g09" },
+  { "desde_s": 46.434, "hasta_s": 50.79, "texto": "14 DÍAS", "grafico": "g10" },
+  { "desde_s": 51.14, "hasta_s": 53.849, "texto": "OTRA VEZ", "grafico": "g11" }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+  "video": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0000.mp4",
+  "desde": 0.0,
+  "hasta": 40.210667,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 1207,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 17.066667,
+      "fin_s": 17.066667,
+      "pico_s": 17.066667,
+      "pico": 4.634,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 2,
+      "inicio_s": 27.866667,
+      "fin_s": 27.866667,
+      "pico_s": 27.866667,
+      "pico": 5.68,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 3,
+      "inicio_s": 29.928,
+      "fin_s": 29.928,
+      "pico_s": 29.928,
+      "pico": 19.811,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 4,
+      "inicio_s": 31.694667,
+      "fin_s": 31.694667,
+      "pico_s": 31.694667,
+      "pico": 4.302,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 5,
+      "inicio_s": 34.528,
+      "fin_s": 34.528,
+      "pico_s": 34.528,
+      "pico": 5.13,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 6,
+      "inicio_s": 35.344,
+      "fin_s": 35.344,
+      "pico_s": 35.344,
+      "pico": 16.498,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 6,
+    "n_quietos": 0,
+    "n_cortes": 6,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 8.953,
+    "mediana_entre_eventos_s": 2.061,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

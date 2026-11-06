@@ -1,0 +1,172 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravo-roles-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 61.366,
+    "integrado_lufs": -14.2,
+    "rango_lra": 1.9,
+    "piso_lufs": -15.3,
+    "pico_verdadero_dbtp": -1.4
+  },
+  "efectos": [
+    {
+      "tipo": "whoosh",
+      "t": 2.644,
+      "ganancia_db": -12.49,
+      "sonoridad_lufs": -15.71
+    },
+    {
+      "tipo": "error",
+      "t": 5.665,
+      "ganancia_db": -16.51,
+      "sonoridad_lufs": -13.69
+    },
+    {
+      "tipo": "whoosh",
+      "t": 7.647,
+      "ganancia_db": -12.49,
+      "sonoridad_lufs": -15.71
+    },
+    {
+      "tipo": "ding",
+      "t": 10.188,
+      "ganancia_db": -13.29,
+      "sonoridad_lufs": -14.91
+    },
+    {
+      "tipo": "pop",
+      "t": 13.983,
+      "ganancia_db": -3.4,
+      "sonoridad_lufs": -24.8
+    },
+    {
+      "tipo": "ding",
+      "t": 15.644,
+      "ganancia_db": -13.29,
+      "sonoridad_lufs": -14.91
+    },
+    {
+      "tipo": "whoosh",
+      "t": 17.186,
+      "ganancia_db": -12.49,
+      "sonoridad_lufs": -15.71
+    },
+    {
+      "tipo": "ding",
+      "t": 19.498,
+      "ganancia_db": -13.29,
+      "sonoridad_lufs": -14.91
+    },
+    {
+      "tipo": "ding",
+      "t": 21.395,
+      "ganancia_db": -13.29,
+      "sonoridad_lufs": -14.91
+    },
+    {
+      "tipo": "ding",
+      "t": 24.746,
+      "ganancia_db": -13.29,
+      "sonoridad_lufs": -14.91
+    },
+    {
+      "tipo": "whoosh",
+      "t": 26.377,
+      "ganancia_db": -12.49,
+      "sonoridad_lufs": -15.71
+    },
+    {
+      "tipo": "pop",
+      "t": 27.177,
+      "ganancia_db": -3.4,
+      "sonoridad_lufs": -24.8
+    },
+    {
+      "tipo": "ding",
+      "t": 30.998,
+      "ganancia_db": -13.29,
+      "sonoridad_lufs": -14.91
+    },
+    {
+      "tipo": "ding",
+      "t": 31.878,
+      "ganancia_db": -13.29,
+      "sonoridad_lufs": -14.91
+    },
+    {
+      "tipo": "teclado",
+      "t": 34.459,
+      "ganancia_db": -4.7,
+      "sonoridad_lufs": -27.5
+    },
+    {
+      "tipo": "pop",
+      "t": 35.29,
+      "ganancia_db": -3.4,
+      "sonoridad_lufs": -24.8
+    },
+    {
+      "tipo": "whoosh",
+      "t": 37.65,
+      "ganancia_db": -12.49,
+      "sonoridad_lufs": -15.71
+    },
+    {
+      "tipo": "pop",
+      "t": 42.745,
+      "ganancia_db": -3.4,
+      "sonoridad_lufs": -24.8
+    },
+    {
+      "tipo": "whoosh",
+      "t": 44.486,
+      "ganancia_db": -12.49,
+      "sonoridad_lufs": -15.71
+    },
+    {
+      "tipo": "teclado",
+      "t": 46.787,
+      "ganancia_db": -4.7,
+      "sonoridad_lufs": -27.5
+    },
+    {
+      "tipo": "whoosh",
+      "t": 52.76,
+      "ganancia_db": -12.49,
+      "sonoridad_lufs": -15.71
+    },
+    {
+      "tipo": "riser",
+      "t": 53.442,
+      "ganancia_db": -12.02,
+      "sonoridad_lufs": -18.18
+    },
+    {
+      "tipo": "pop",
+      "t": 54.181,
+      "ganancia_db": -3.4,
+      "sonoridad_lufs": -24.8
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 55.892,
+      "ganancia_db": -7.07,
+      "sonoridad_lufs": -17.13
+    },
+    {
+      "tipo": "magia",
+      "t": 59.435,
+      "ganancia_db": -16.84,
+      "sonoridad_lufs": -11.36
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -14.2,
+    "rango_lra": 1.9,
+    "piso_lufs": -15.3,
+    "pico_verdadero_dbtp": -3.2
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  }
+}

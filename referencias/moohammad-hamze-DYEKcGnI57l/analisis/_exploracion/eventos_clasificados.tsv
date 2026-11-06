@@ -1,0 +1,11 @@
+n	t	de	a	que	transicion
+1	0.04	CAM_PERFIL	CAM_PERFIL	entra la mano del barbero al cuadro	
+2	2.52	PERFIL_IZQ	PERFIL_DER	jump cut al otro lado de la cabeza, el corte avanzó	CORTE_SECO
+3	4.56	PERFIL_DER	PERFIL_DER	jump cut: entra la máquina, el corte avanzó	CORTE_SECO
+4	5.64	PERFIL_DER	PERFIL_IZQ	jump cut de paso de proceso	CORTE_SECO
+5	7.4	PERFIL_IZQ	PERFIL_IZQ	jump cut de paso de proceso	CORTE_SECO
+6	8.08	PERFIL_IZQ	PERFIL_DER	jump cut de paso de proceso	CORTE_SECO
+7	9.56	PERFIL_DER	PERFIL_DER	jump cut de paso de proceso	CORTE_SECO
+8	11.12	PERFIL_DER	PERFIL_DER	jump cut de paso de proceso	CORTE_SECO
+9	12.4	PROCESO	RESULTADO	jump cut al resultado (revelación)	CORTE_SECO
+10	13.04	RESULTADO	RESULTADO_GIRO	jump cut al resultado con giro de cabeza	CORTE_SECO

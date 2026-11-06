@@ -1,0 +1,136 @@
+{
+  "textos": [
+    {
+      "desde_s": 0.0,
+      "hasta_s": 0.833,
+      "texto": "ASÍ SE",
+      "grafico": "g01"
+    },
+    {
+      "desde_s": 0.0,
+      "hasta_s": 0.833,
+      "texto": "LIMPIA",
+      "grafico": "g01"
+    },
+    {
+      "desde_s": 0.833,
+      "hasta_s": 3.0,
+      "texto": "UNA",
+      "grafico": "g01"
+    },
+    {
+      "desde_s": 0.833,
+      "hasta_s": 3.0,
+      "texto": "UÑA",
+      "grafico": "g01"
+    },
+    {
+      "desde_s": 3.0,
+      "hasta_s": 4.0,
+      "texto": "FRESA",
+      "grafico": "g02"
+    },
+    {
+      "desde_s": 3.0,
+      "hasta_s": 4.0,
+      "texto": "EN EL",
+      "grafico": "g02"
+    },
+    {
+      "desde_s": 3.0,
+      "hasta_s": 4.0,
+      "texto": "TALÓN",
+      "grafico": "g02"
+    },
+    {
+      "desde_s": 4.0,
+      "hasta_s": 6.0,
+      "texto": "DUREZAS",
+      "grafico": "g02"
+    },
+    {
+      "desde_s": 4.0,
+      "hasta_s": 6.0,
+      "texto": "FUERA",
+      "grafico": "g02"
+    },
+    {
+      "desde_s": 6.0,
+      "hasta_s": 6.9,
+      "texto": "BORDE",
+      "grafico": "g03"
+    },
+    {
+      "desde_s": 6.0,
+      "hasta_s": 6.9,
+      "texto": "POR",
+      "grafico": "g03"
+    },
+    {
+      "desde_s": 6.0,
+      "hasta_s": 6.9,
+      "texto": "BORDE",
+      "grafico": "g03"
+    },
+    {
+      "desde_s": 6.9,
+      "hasta_s": 10.0,
+      "texto": "QUEDA",
+      "grafico": "g03"
+    },
+    {
+      "desde_s": 6.9,
+      "hasta_s": 10.0,
+      "texto": "LIMPIO",
+      "grafico": "g03"
+    },
+    {
+      "desde_s": 10.0,
+      "hasta_s": 12.0,
+      "texto": "SE APAGA",
+      "grafico": "g04"
+    },
+    {
+      "desde_s": 10.0,
+      "hasta_s": 12.0,
+      "texto": "LA FRESA",
+      "grafico": "g04"
+    },
+    {
+      "desde_s": 12.0,
+      "hasta_s": 12.833,
+      "texto": "PIE",
+      "grafico": "g05"
+    },
+    {
+      "desde_s": 12.0,
+      "hasta_s": 12.833,
+      "texto": "LIMPIO",
+      "grafico": "g05"
+    },
+    {
+      "desde_s": 12.833,
+      "hasta_s": 14.4,
+      "texto": "Y",
+      "grafico": "g05"
+    },
+    {
+      "desde_s": 12.833,
+      "hasta_s": 14.4,
+      "texto": "SUAVE",
+      "grafico": "g05"
+    },
+    {
+      "desde_s": 14.4,
+      "hasta_s": 15.5,
+      "texto": "PODOLOGÍA",
+      "grafico": "g06"
+    },
+    {
+      "desde_s": 14.4,
+      "hasta_s": 15.5,
+      "texto": "ANGIE",
+      "grafico": "g06"
+    }
+  ]
+}

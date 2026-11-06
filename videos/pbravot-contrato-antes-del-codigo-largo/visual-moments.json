@@ -1,0 +1,1286 @@
+{
+ "video": "pbravot-contrato-antes-del-codigo-largo",
+ "estilo": "alex-hormozi",
+ "formato": "largo",
+ "video_archivo": "corte-voz.mp4",
+ "audio_archivo": "mezcla.wav",
+ "adelanto": -0.1,
+ "solo_persona": true,
+ "encuadre": {
+  "origen_y": 0.1,
+  "cortes": [
+   {
+    "en": 0,
+    "escala": 1.0
+   },
+   {
+    "en": 6.422,
+    "escala": 1.2
+   },
+   {
+    "en": 8.535,
+    "escala": 1.0
+   },
+   {
+    "en": 14.7,
+    "escala": 1.2
+   },
+   {
+    "en": 14.857,
+    "escala": 1.0
+   },
+   {
+    "en": 18.283,
+    "escala": 1.2
+   },
+   {
+    "en": 23.87,
+    "escala": 1.0
+   },
+   {
+    "en": 25.257,
+    "escala": 1.2
+   },
+   {
+    "en": 28.043,
+    "escala": 1.0
+   },
+   {
+    "en": 33.6,
+    "escala": 1.2
+   },
+   {
+    "en": 37.409,
+    "escala": 1.0
+   },
+   {
+    "en": 45.148,
+    "escala": 1.2
+   },
+   {
+    "en": 48.996,
+    "escala": 1.0
+   },
+   {
+    "en": 51.53,
+    "escala": 1.2
+   },
+   {
+    "en": 53.943,
+    "escala": 1.0
+   },
+   {
+    "en": 57.796,
+    "escala": 1.2
+   },
+   {
+    "en": 60.77,
+    "escala": 1.0
+   },
+   {
+    "en": 64.861,
+    "escala": 1.2
+   },
+   {
+    "en": 67.013,
+    "escala": 1.0
+   },
+   {
+    "en": 68.526,
+    "escala": 1.2
+   },
+   {
+    "en": 70.591,
+    "escala": 1.0
+   },
+   {
+    "en": 73.161,
+    "escala": 1.2
+   },
+   {
+    "en": 74.67,
+    "escala": 1.0
+   },
+   {
+    "en": 80.252,
+    "escala": 1.2
+   },
+   {
+    "en": 81.552,
+    "escala": 1.0
+   },
+   {
+    "en": 83.065,
+    "escala": 1.2
+   },
+   {
+    "en": 84.835,
+    "escala": 1.0
+   },
+   {
+    "en": 91.639,
+    "escala": 1.2
+   },
+   {
+    "en": 96.161,
+    "escala": 1.0
+   },
+   {
+    "en": 98.526,
+    "escala": 1.2
+   },
+   {
+    "en": 99.726,
+    "escala": 1.0
+   },
+   {
+    "en": 102.8,
+    "escala": 1.2
+   },
+   {
+    "en": 107.609,
+    "escala": 1.0
+   },
+   {
+    "en": 109.361,
+    "escala": 1.2
+   },
+   {
+    "en": 111.278,
+    "escala": 1.0
+   },
+   {
+    "en": 117.27,
+    "escala": 1.2
+   },
+   {
+    "en": 123.3,
+    "escala": 1.0
+   },
+   {
+    "en": 128.835,
+    "escala": 1.2
+   },
+   {
+    "en": 132.683,
+    "escala": 1.0
+   },
+   {
+    "en": 134.483,
+    "escala": 1.2
+   },
+   {
+    "en": 135.5,
+    "escala": 1.0
+   },
+   {
+    "en": 137.013,
+    "escala": 1.2
+   },
+   {
+    "en": 138.065,
+    "escala": 1.0
+   },
+   {
+    "en": 141.013,
+    "escala": 1.2
+   },
+   {
+    "en": 142.065,
+    "escala": 1.0
+   },
+   {
+    "en": 144.187,
+    "escala": 1.2
+   },
+   {
+    "en": 145.196,
+    "escala": 1.0
+   },
+   {
+    "en": 147.687,
+    "escala": 1.2
+   },
+   {
+    "en": 148.67,
+    "escala": 1.0
+   },
+   {
+    "en": 149.778,
+    "escala": 1.2
+   },
+   {
+    "en": 152.543,
+    "escala": 1.0
+   },
+   {
+    "en": 155.248,
+    "escala": 1.2
+   },
+   {
+    "en": 156.696,
+    "escala": 1.0
+   },
+   {
+    "en": 163.13,
+    "escala": 1.2
+   },
+   {
+    "en": 169.57,
+    "escala": 1.0
+   },
+   {
+    "en": 172.643,
+    "escala": 1.2
+   },
+   {
+    "en": 173.274,
+    "escala": 1.0
+   },
+   {
+    "en": 174.326,
+    "escala": 1.2
+   },
+   {
+    "en": 178.887,
+    "escala": 1.0
+   },
+   {
+    "en": 182.148,
+    "escala": 1.2
+   },
+   {
+    "en": 187.222,
+    "escala": 1.0
+   },
+   {
+    "en": 190.543,
+    "escala": 1.2
+   },
+   {
+    "en": 191.065,
+    "escala": 1.0
+   },
+   {
+    "en": 192.257,
+    "escala": 1.2
+   },
+   {
+    "en": 194.361,
+    "escala": 1.0
+   },
+   {
+    "en": 203.457,
+    "escala": 1.2
+   },
+   {
+    "en": 208.317,
+    "escala": 1.0
+   },
+   {
+    "en": 211.826,
+    "escala": 1.2
+   },
+   {
+    "en": 212.291,
+    "escala": 1.0
+   },
+   {
+    "en": 216.3,
+    "escala": 1.2
+   },
+   {
+    "en": 217.109,
+    "escala": 1.0
+   },
+   {
+    "en": 218.113,
+    "escala": 1.2
+   },
+   {
+    "en": 220.143,
+    "escala": 1.0
+   },
+   {
+    "en": 220.283,
+    "escala": 1.2
+   },
+   {
+    "en": 221.552,
+    "escala": 1.0
+   },
+   {
+    "en": 222.13,
+    "escala": 1.2
+   },
+   {
+    "en": 223.657,
+    "escala": 1.0
+   },
+   {
+    "en": 224.804,
+    "escala": 1.2
+   },
+   {
+    "en": 225.361,
+    "escala": 1.0
+   },
+   {
+    "en": 227.022,
+    "escala": 1.2
+   },
+   {
+    "en": 227.757,
+    "escala": 1.0
+   },
+   {
+    "en": 229.865,
+    "escala": 1.2
+   },
+   {
+    "en": 232.809,
+    "escala": 1.0
+   },
+   {
+    "en": 237.726,
+    "escala": 1.2
+   },
+   {
+    "en": 238.935,
+    "escala": 1.0
+   },
+   {
+    "en": 241.757,
+    "escala": 1.2
+   },
+   {
+    "en": 244.483,
+    "escala": 1.0
+   },
+   {
+    "en": 247.948,
+    "escala": 1.2
+   },
+   {
+    "en": 253.213,
+    "escala": 1.0
+   },
+   {
+    "en": 255.222,
+    "escala": 1.2
+   },
+   {
+    "en": 257.422,
+    "escala": 1.0
+   },
+   {
+    "en": 260.213,
+    "escala": 1.2
+   },
+   {
+    "en": 261.126,
+    "escala": 1.0
+   },
+   {
+    "en": 264.074,
+    "escala": 1.2
+   },
+   {
+    "en": 267.239,
+    "escala": 1.0
+   },
+   {
+    "en": 269.6,
+    "escala": 1.2
+   },
+   {
+    "en": 270.557,
+    "escala": 1.0
+   },
+   {
+    "en": 274.213,
+    "escala": 1.2
+   },
+   {
+    "en": 276.048,
+    "escala": 1.0
+   },
+   {
+    "en": 276.952,
+    "escala": 1.2
+   },
+   {
+    "en": 278.057,
+    "escala": 1.0
+   },
+   {
+    "en": 281.865,
+    "escala": 1.2
+   },
+   {
+    "en": 286.296,
+    "escala": 1.0
+   },
+   {
+    "en": 286.883,
+    "escala": 1.2
+   },
+   {
+    "en": 289.857,
+    "escala": 1.0
+   },
+   {
+    "en": 295.952,
+    "escala": 1.2
+   },
+   {
+    "en": 298.491,
+    "escala": 1.0
+   },
+   {
+    "en": 305.739,
+    "escala": 1.2
+   },
+   {
+    "en": 307.561,
+    "escala": 1.0
+   },
+   {
+    "en": 309.791,
+    "escala": 1.2
+   },
+   {
+    "en": 310.83,
+    "escala": 1.0
+   },
+   {
+    "en": 313.161,
+    "escala": 1.2
+   },
+   {
+    "en": 316.148,
+    "escala": 1.0
+   },
+   {
+    "en": 320.378,
+    "escala": 1.2
+   },
+   {
+    "en": 326.035,
+    "escala": 1.0
+   },
+   {
+    "en": 329.043,
+    "escala": 1.2
+   },
+   {
+    "en": 332.213,
+    "escala": 1.0
+   },
+   {
+    "en": 335.417,
+    "escala": 1.2
+   },
+   {
+    "en": 336.63,
+    "escala": 1.0
+   },
+   {
+    "en": 339.335,
+    "escala": 1.2
+   },
+   {
+    "en": 341.83,
+    "escala": 1.0
+   },
+   {
+    "en": 344.648,
+    "escala": 1.2
+   },
+   {
+    "en": 345.413,
+    "escala": 1.0
+   },
+   {
+    "en": 346.343,
+    "escala": 1.2
+   },
+   {
+    "en": 348.713,
+    "escala": 1.0
+   },
+   {
+    "en": 352.213,
+    "escala": 1.2
+   },
+   {
+    "en": 357.913,
+    "escala": 1.0
+   }
+  ]
+ },
+ "zoom": {
+  "en": {
+   "palabra": "decisiones",
+   "desde_s": 78.772
+  },
+  "hasta": 80.252,
+  "origen_y": 0.3
+ },
+ "luz": {
+  "en": {
+   "palabra": "todos",
+   "desde_s": 56.832
+  }
+ },
+ "fundido": false,
+ "entrada_desenfoque": true,
+ "transiciones": [
+  {
+   "tipo": "desenfoque",
+   "en": {
+    "palabra": "contrato",
+    "desde_s": 84.023
+   },
+   "dur_s": 0.3
+  }
+ ],
+ "momentos": [
+  {
+   "desde": 0,
+   "hasta": 4.084,
+   "funcion": "HOOK",
+   "texto_hablado": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos. Y la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla. ¿Y entonces qué pasó en este caso? ¿Será que la Inteligencia Artificial falló? Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+   "motivo": "gancho: el pedido vago y lo que hace la IA; densidad de arranque con cortes de encuadre (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 1
+  },
+  {
+   "desde": 4.084,
+   "hasta": 16.667,
+   "funcion": "HOOK",
+   "texto_hablado": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos. Y la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla. ¿Y entonces qué pasó en este caso? ¿Será que la Inteligencia Artificial falló? Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+   "motivo": "gancho: el pedido vago y lo que hace la IA; densidad de arranque con cortes de encuadre",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "golpe_grave",
+     "en": {
+      "palabra": "agrega",
+      "desde_s": 4.284
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "todos",
+      "desde_s": 10.525
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "Le pides a la IA un botón para exportar tus pedidos y exporta todos, no solo los que veías",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "agrega",
+       "desde_s": 4.284
+      },
+      "que": "lo que se le pide a la IA: un botón para exportar mis pedidos"
+     },
+     {
+      "en": {
+       "palabra": "todos",
+       "desde_s": 10.525
+      },
+      "que": "la IA exporta TODOS los pedidos"
+     },
+     {
+      "en": {
+       "palabra": "pantalla",
+       "desde_s": 14.197
+      },
+      "que": "tú solo querías los que estaban en la pantalla"
+     }
+    ]
+   },
+   "n": 2
+  },
+  {
+   "desde": 16.667,
+   "funcion": "HOOK",
+   "texto_hablado": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos. Y la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla. ¿Y entonces qué pasó en este caso? ¿Será que la Inteligencia Artificial falló? Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+   "motivo": "gancho: el pedido vago y lo que hace la IA; densidad de arranque con cortes de encuadre (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 3
+  },
+  {
+   "desde": 23.971,
+   "hasta": 26.438,
+   "funcion": "PROMESA / loop abierto",
+   "texto_hablado": "En el método pebrabot, antes del código hay una pausa obligatoria. Hoy te voy a mostrar qué cosas deben quedar claras antes de que la IA se ponga a programar. Así que vamos a usar el mismo ejemplo del principio, exportar pedidos. Al final vas a poder hacer tres preguntas para revisar si una tarea está lista para pasar a código o si todavía falta responder algunas dudas.",
+   "motivo": "promesa del método y loop de las tres preguntas (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 4
+  },
+  {
+   "desde": 26.438,
+   "hasta": 44.707,
+   "funcion": "PROMESA / loop abierto",
+   "texto_hablado": "En el método pebrabot, antes del código hay una pausa obligatoria. Hoy te voy a mostrar qué cosas deben quedar claras antes de que la IA se ponga a programar. Así que vamos a usar el mismo ejemplo del principio, exportar pedidos. Al final vas a poder hacer tres preguntas para revisar si una tarea está lista para pasar a código o si todavía falta responder algunas dudas.",
+   "motivo": "promesa del método y loop de las tres preguntas",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "golpe_grave",
+     "en": {
+      "palabra": "pausa",
+      "desde_s": 26.638
+     }
+    },
+    {
+     "tipo": "ping",
+     "en": {
+      "palabra": "tres",
+      "desde_s": 38.654
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "En el método pBravoT hay una pausa obligatoria antes del código, y al final tendrás tres preguntas",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "pausa",
+       "desde_s": 26.638
+      },
+      "que": "pausa obligatoria antes del código"
+     },
+     {
+      "en": {
+       "palabra": "claras",
+       "desde_s": 30.438
+      },
+      "que": "qué debe quedar claro antes de que la IA programe"
+     },
+     {
+      "en": {
+       "palabra": "tres",
+       "desde_s": 38.654
+      },
+      "que": "tres preguntas para saber si una tarea está lista para código"
+     }
+    ]
+   },
+   "n": 5
+  },
+  {
+   "desde": 44.707,
+   "funcion": "PROMESA / loop abierto",
+   "texto_hablado": "En el método pebrabot, antes del código hay una pausa obligatoria. Hoy te voy a mostrar qué cosas deben quedar claras antes de que la IA se ponga a programar. Así que vamos a usar el mismo ejemplo del principio, exportar pedidos. Al final vas a poder hacer tres preguntas para revisar si una tarea está lista para pasar a código o si todavía falta responder algunas dudas.",
+   "motivo": "promesa del método y loop de las tres preguntas (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 6
+  },
+  {
+   "desde": 45.215,
+   "hasta": 56.632,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "texto_hablado": "Si tú le dices a la IA, agrega un botón para exportar. Parece que está muy clara la instrucción, pero no lo está. Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o si solo va a exportar los pedidos que filtraste o si el archivo lo va a exportar en Excel o en CSV o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación. Te das cuenta entonces si no respondes estas preguntas, alguien va a tener que adivinar. Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+   "motivo": "la orden genérica deja cuatro dudas abiertas: cada duda es un golpe (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 7
+  },
+  {
+   "desde": 56.632,
+   "hasta": 79.901,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "texto_hablado": "Si tú le dices a la IA, agrega un botón para exportar. Parece que está muy clara la instrucción, pero no lo está. Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o si solo va a exportar los pedidos que filtraste o si el archivo lo va a exportar en Excel o en CSV o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación. Te das cuenta entonces si no respondes estas preguntas, alguien va a tener que adivinar. Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+   "motivo": "la orden genérica deja cuatro dudas abiertas: cada duda es un golpe",
+   "capas": [],
+   "efectos": [],
+   "grafico": {
+    "idea": "\"Agrega un botón para exportar\" parece clara, pero deja cuatro dudas sin responder",
+    "funcion_grafico": "simplificación de datos",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "todos",
+       "desde_s": 56.832
+      },
+      "que": "duda 1: todos los pedidos"
+     },
+     {
+      "en": {
+       "palabra": "filtraste",
+       "desde_s": 59.93
+      },
+      "que": "duda 2: o solo los filtrados"
+     },
+     {
+      "en": {
+       "palabra": "Excel",
+       "desde_s": 62.74
+      },
+      "que": "duda 3: Excel o CSV"
+     },
+     {
+      "en": {
+       "palabra": "quién",
+       "desde_s": 65.125
+      },
+      "que": "duda 4: quién puede usar el botón"
+     }
+    ]
+   },
+   "n": 8
+  },
+  {
+   "desde": 79.901,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "texto_hablado": "Si tú le dices a la IA, agrega un botón para exportar. Parece que está muy clara la instrucción, pero no lo está. Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o si solo va a exportar los pedidos que filtraste o si el archivo lo va a exportar en Excel o en CSV o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación. Te das cuenta entonces si no respondes estas preguntas, alguien va a tener que adivinar. Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+   "motivo": "la orden genérica deja cuatro dudas abiertas: cada duda es un golpe (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 9
+  },
+  {
+   "desde": 80.302,
+   "hasta": 83.823,
+   "funcion": "REVELACION / concepto con nombre",
+   "texto_hablado": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato. Un contrato es un acuerdo claro sobre lo que se va a construir y cómo sabremos si es que quedó bien o no quedó bien. No es un documento para impresionar a nadie, es una forma de evitar los malentendidos. ¿Te das cuenta? El típico, ah, es que yo pensé. Yo pensé que hacía otra cosa.",
+   "motivo": "nombre del concepto central: contrato (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 10
+  },
+  {
+   "desde": 83.823,
+   "hasta": 99.448,
+   "funcion": "REVELACION / concepto con nombre",
+   "texto_hablado": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato. Un contrato es un acuerdo claro sobre lo que se va a construir y cómo sabremos si es que quedó bien o no quedó bien. No es un documento para impresionar a nadie, es una forma de evitar los malentendidos. ¿Te das cuenta? El típico, ah, es que yo pensé. Yo pensé que hacía otra cosa.",
+   "motivo": "nombre del concepto central: contrato",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "ping",
+     "en": {
+      "palabra": "contrato",
+      "desde_s": 84.023
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "Un contrato es un acuerdo claro sobre qué se construye y cómo sabremos si quedó bien",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "contrato",
+       "desde_s": 84.023
+      },
+      "que": "el concepto: contrato"
+     },
+     {
+      "en": {
+       "palabra": "construir",
+       "desde_s": 87.883
+      },
+      "que": "qué se va a construir"
+     },
+     {
+      "en": {
+       "palabra": "quedó",
+       "desde_s": 90.111
+      },
+      "que": "cómo sabremos si quedó bien"
+     },
+     {
+      "en": {
+       "palabra": "malentendidos",
+       "desde_s": 95.176
+      },
+      "que": "sirve para evitar malentendidos"
+     }
+    ]
+   },
+   "n": 11
+  },
+  {
+   "desde": 99.448,
+   "funcion": "REVELACION / concepto con nombre",
+   "texto_hablado": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato. Un contrato es un acuerdo claro sobre lo que se va a construir y cómo sabremos si es que quedó bien o no quedó bien. No es un documento para impresionar a nadie, es una forma de evitar los malentendidos. ¿Te das cuenta? El típico, ah, es que yo pensé. Yo pensé que hacía otra cosa.",
+   "motivo": "nombre del concepto central: contrato (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 12
+  },
+  {
+   "desde": 99.768,
+   "hasta": 103.586,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "Para nuestro ejemplo, el contrato podría decir algo así. El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros. El archivo va a descargar en formato CSV. Y si no hay pedidos en pantalla, la aplicación va a mostrar un mensaje y no va a descargar un archivo vacío. Ahora ya no le estamos diciendo a la inteligencia artificial solamente agrega la función de exportar. Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+   "motivo": "el contrato del ejemplo, línea por línea (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 13
+  },
+  {
+   "desde": 103.586,
+   "hasta": 128.268,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "Para nuestro ejemplo, el contrato podría decir algo así. El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros. El archivo va a descargar en formato CSV. Y si no hay pedidos en pantalla, la aplicación va a mostrar un mensaje y no va a descargar un archivo vacío. Ahora ya no le estamos diciendo a la inteligencia artificial solamente agrega la función de exportar. Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+   "motivo": "el contrato del ejemplo, línea por línea",
+   "capas": [],
+   "efectos": [],
+   "grafico": {
+    "idea": "El contrato del ejemplo en tres líneas: qué exporta, en qué formato y qué pasa si no hay pedidos",
+    "funcion_grafico": "simplificación de datos",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "botón",
+       "desde_s": 103.786
+      },
+      "que": "un botón para exportar los pedidos"
+     },
+     {
+      "en": {
+       "palabra": "filtros",
+       "desde_s": 107.146
+      },
+      "que": "solo los que quedan después de los filtros"
+     },
+     {
+      "en": {
+       "palabra": "CSV",
+       "desde_s": 110.369
+      },
+      "que": "el archivo se descarga en CSV"
+     },
+     {
+      "en": {
+       "palabra": "mensaje",
+       "desde_s": 114.3
+      },
+      "que": "si no hay pedidos: un mensaje y no se descarga nada"
+     }
+    ]
+   },
+   "n": 14
+  },
+  {
+   "desde": 128.268,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "Para nuestro ejemplo, el contrato podría decir algo así. El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros. El archivo va a descargar en formato CSV. Y si no hay pedidos en pantalla, la aplicación va a mostrar un mensaje y no va a descargar un archivo vacío. Ahora ya no le estamos diciendo a la inteligencia artificial solamente agrega la función de exportar. Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+   "motivo": "el contrato del ejemplo, línea por línea (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 15
+  },
+  {
+   "desde": 128.971,
+   "hasta": 134.407,
+   "funcion": "PUNTO numerado",
+   "texto_hablado": "Entonces, para saber si el contrato, o sea el acuerdo, está claro, puedes usar estas tres preguntas. La primera pregunta. ¿Qué vamos a hacer exactamente? En nuestro ejemplo, vamos a exportar los pedidos que cumplen ciertos filtros. La segunda pregunta. ¿Qué va a recibir la persona después de que ocurre la acción? En nuestro ejemplo, la persona va a recibir un archivo que puede descargar. La tercera pregunta, ¿qué pasa cuando algo sale distinto a lo esperado? Por ejemplo, si no hay pedidos, ¿qué pasaría en ese caso? Pues va a aparecer un mensaje. Y si no tienes la respuesta todavía a alguna de estas preguntas, significa que todavía quedan cosas por decidir. No es necesario usar palabras complicadas, lo que sí es necesario es que dos personas puedan leer el contrato o sea el acuerdo y entiendan exactamente lo mismo",
+   "motivo": "las tres preguntas, una por golpe (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 16
+  },
+  {
+   "desde": 134.407,
+   "hasta": 172.272,
+   "funcion": "PUNTO numerado",
+   "texto_hablado": "Entonces, para saber si el contrato, o sea el acuerdo, está claro, puedes usar estas tres preguntas. La primera pregunta. ¿Qué vamos a hacer exactamente? En nuestro ejemplo, vamos a exportar los pedidos que cumplen ciertos filtros. La segunda pregunta. ¿Qué va a recibir la persona después de que ocurre la acción? En nuestro ejemplo, la persona va a recibir un archivo que puede descargar. La tercera pregunta, ¿qué pasa cuando algo sale distinto a lo esperado? Por ejemplo, si no hay pedidos, ¿qué pasaría en ese caso? Pues va a aparecer un mensaje. Y si no tienes la respuesta todavía a alguna de estas preguntas, significa que todavía quedan cosas por decidir. No es necesario usar palabras complicadas, lo que sí es necesario es que dos personas puedan leer el contrato o sea el acuerdo y entiendan exactamente lo mismo",
+   "motivo": "las tres preguntas, una por golpe",
+   "capas": [],
+   "efectos": [],
+   "grafico": {
+    "idea": "Tres preguntas para saber si el contrato está claro",
+    "funcion_grafico": "segmentación del contenido",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "primera",
+       "desde_s": 134.607
+      },
+      "que": "pregunta 1: qué hará exactamente"
+     },
+     {
+      "en": {
+       "palabra": "segunda",
+       "desde_s": 141.186
+      },
+      "que": "pregunta 2: qué recibirá la persona"
+     },
+     {
+      "en": {
+       "palabra": "tercera",
+       "desde_s": 148.793
+      },
+      "que": "pregunta 3: qué pasa si algo sale distinto"
+     },
+     {
+      "en": {
+       "palabra": "decidir",
+       "desde_s": 162.494
+      },
+      "que": "si falta una respuesta, quedan cosas por decidir"
+     }
+    ]
+   },
+   "n": 17
+  },
+  {
+   "desde": 172.272,
+   "funcion": "PUNTO numerado",
+   "texto_hablado": "Entonces, para saber si el contrato, o sea el acuerdo, está claro, puedes usar estas tres preguntas. La primera pregunta. ¿Qué vamos a hacer exactamente? En nuestro ejemplo, vamos a exportar los pedidos que cumplen ciertos filtros. La segunda pregunta. ¿Qué va a recibir la persona después de que ocurre la acción? En nuestro ejemplo, la persona va a recibir un archivo que puede descargar. La tercera pregunta, ¿qué pasa cuando algo sale distinto a lo esperado? Por ejemplo, si no hay pedidos, ¿qué pasaría en ese caso? Pues va a aparecer un mensaje. Y si no tienes la respuesta todavía a alguna de estas preguntas, significa que todavía quedan cosas por decidir. No es necesario usar palabras complicadas, lo que sí es necesario es que dos personas puedan leer el contrato o sea el acuerdo y entiendan exactamente lo mismo",
+   "motivo": "las tres preguntas, una por golpe (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 18
+  },
+  {
+   "desde": 172.641,
+   "hasta": 179.638,
+   "funcion": "PUNTO numerado / REVELACION",
+   "texto_hablado": "pero ojo que eso no es todo todavía falta una pregunta muy muy muy importante y esa pregunta es el botón nuevo afecta otras partes de la aplicación tal vez haya que agregarlo al menú o tal vez tiene que respetar los permisos de cada usuario o tal vez la pantalla ya tiene filtros que el archivo tiene que usar Por eso, en el método PEBRABOT, antes de cerrar el contrato, o sea el acuerdo, el director técnico, que es una inteligencia artificial, revisa el proyecto y busca qué partes existentes podrían necesitar cambios para que todo funcione bien en conjunto. Entonces, si encuentran archivos o partes relacionadas, los incluyen el alcance de esa tarea. Y si no encuentran ninguna, simplemente te lo dice y te explica por qué. Así, no queda ninguna parte importante bajo un misterioso lo veremos después.",
+   "motivo": "la pregunta extra: impacto en otras partes; no se ve en cámara (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 19
+  },
+  {
+   "desde": 179.638,
+   "hasta": 195.073,
+   "funcion": "PUNTO numerado / REVELACION",
+   "texto_hablado": "pero ojo que eso no es todo todavía falta una pregunta muy muy muy importante y esa pregunta es el botón nuevo afecta otras partes de la aplicación tal vez haya que agregarlo al menú o tal vez tiene que respetar los permisos de cada usuario o tal vez la pantalla ya tiene filtros que el archivo tiene que usar Por eso, en el método PEBRABOT, antes de cerrar el contrato, o sea el acuerdo, el director técnico, que es una inteligencia artificial, revisa el proyecto y busca qué partes existentes podrían necesitar cambios para que todo funcione bien en conjunto. Entonces, si encuentran archivos o partes relacionadas, los incluyen el alcance de esa tarea. Y si no encuentran ninguna, simplemente te lo dice y te explica por qué. Así, no queda ninguna parte importante bajo un misterioso lo veremos después.",
+   "motivo": "la pregunta extra: impacto en otras partes; no se ve en cámara",
+   "capas": [],
+   "efectos": [],
+   "grafico": {
+    "idea": "La pregunta que falta: ¿el botón nuevo afecta otras partes de la aplicación?",
+    "funcion_grafico": "sustitución de lo invisible",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "afecta",
+       "desde_s": 179.838
+      },
+      "que": "el botón nuevo toca otras partes de la app"
+     },
+     {
+      "en": {
+       "palabra": "menú",
+       "desde_s": 183.55
+      },
+      "que": "el menú"
+     },
+     {
+      "en": {
+       "palabra": "permisos",
+       "desde_s": 185.829
+      },
+      "que": "los permisos de cada usuario"
+     },
+     {
+      "en": {
+       "palabra": "filtros",
+       "desde_s": 188.613
+      },
+      "que": "los filtros que ya tiene la pantalla"
+     }
+    ]
+   },
+   "n": 20
+  },
+  {
+   "desde": 195.073,
+   "funcion": "PUNTO numerado / REVELACION",
+   "texto_hablado": "pero ojo que eso no es todo todavía falta una pregunta muy muy muy importante y esa pregunta es el botón nuevo afecta otras partes de la aplicación tal vez haya que agregarlo al menú o tal vez tiene que respetar los permisos de cada usuario o tal vez la pantalla ya tiene filtros que el archivo tiene que usar Por eso, en el método PEBRABOT, antes de cerrar el contrato, o sea el acuerdo, el director técnico, que es una inteligencia artificial, revisa el proyecto y busca qué partes existentes podrían necesitar cambios para que todo funcione bien en conjunto. Entonces, si encuentran archivos o partes relacionadas, los incluyen el alcance de esa tarea. Y si no encuentran ninguna, simplemente te lo dice y te explica por qué. Así, no queda ninguna parte importante bajo un misterioso lo veremos después.",
+   "motivo": "la pregunta extra: impacto en otras partes; no se ve en cámara (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 21
+  },
+  {
+   "desde": 216.48,
+   "hasta": 217.941,
+   "funcion": "CONTRASTE",
+   "texto_hablado": "Por ejemplo, mira este acuerdo. Agrega un botón para exportar pedidos. ¿Sabes qué archivo crea? No. ¿Sabes si exporta a todos o solo a los filtrados? Tampoco. ¿Sabes qué pasa si no hay pedidos? No. Cacha y todavía hay demasiadas preguntas. Ahora mira esta otra versión de ese acuerdo. Agrega un botón que descargue un Excel con los pedidos visibles después de aplicar los filtros. Si no hay resultados, muéstrame un mensaje y no descargues ningún archivo. Cachai, este segundo acuerdo es mucho más claro. Podemos revisarlo y decir si eso es exactamente lo que quiero. esto no significa que ya la función está construida sino que significa que ahora tienes una descripción muy detallada que puedes aprobar",
+   "motivo": "acuerdo vago contra acuerdo claro (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 22
+  },
+  {
+   "desde": 217.941,
+   "hasta": 247.594,
+   "funcion": "CONTRASTE",
+   "texto_hablado": "Por ejemplo, mira este acuerdo. Agrega un botón para exportar pedidos. ¿Sabes qué archivo crea? No. ¿Sabes si exporta a todos o solo a los filtrados? Tampoco. ¿Sabes qué pasa si no hay pedidos? No. Cacha y todavía hay demasiadas preguntas. Ahora mira esta otra versión de ese acuerdo. Agrega un botón que descargue un Excel con los pedidos visibles después de aplicar los filtros. Si no hay resultados, muéstrame un mensaje y no descargues ningún archivo. Cachai, este segundo acuerdo es mucho más claro. Podemos revisarlo y decir si eso es exactamente lo que quiero. esto no significa que ya la función está construida sino que significa que ahora tienes una descripción muy detallada que puedes aprobar",
+   "motivo": "acuerdo vago contra acuerdo claro",
+   "capas": [],
+   "efectos": [],
+   "grafico": {
+    "idea": "Un acuerdo vago deja preguntas sin respuesta; un acuerdo claro se puede aprobar",
+    "funcion_grafico": "simplificación de datos",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "Agrega",
+       "desde_s": 218.141
+      },
+      "que": "acuerdo vago: agrega un botón para exportar pedidos"
+     },
+     {
+      "en": {
+       "palabra": "demasiadas",
+       "desde_s": 228.655
+      },
+      "que": "deja demasiadas preguntas"
+     },
+     {
+      "en": {
+       "palabra": "Excel",
+       "desde_s": 234.602
+      },
+      "que": "acuerdo claro: Excel con los pedidos visibles después de los filtros"
+     },
+     {
+      "en": {
+       "palabra": "mensaje",
+       "desde_s": 239.56
+      },
+      "que": "sin resultados: mensaje y ningún archivo"
+     }
+    ]
+   },
+   "n": 23
+  },
+  {
+   "desde": 247.594,
+   "funcion": "CONTRASTE",
+   "texto_hablado": "Por ejemplo, mira este acuerdo. Agrega un botón para exportar pedidos. ¿Sabes qué archivo crea? No. ¿Sabes si exporta a todos o solo a los filtrados? Tampoco. ¿Sabes qué pasa si no hay pedidos? No. Cacha y todavía hay demasiadas preguntas. Ahora mira esta otra versión de ese acuerdo. Agrega un botón que descargue un Excel con los pedidos visibles después de aplicar los filtros. Si no hay resultados, muéstrame un mensaje y no descargues ningún archivo. Cachai, este segundo acuerdo es mucho más claro. Podemos revisarlo y decir si eso es exactamente lo que quiero. esto no significa que ya la función está construida sino que significa que ahora tienes una descripción muy detallada que puedes aprobar",
+   "motivo": "acuerdo vago contra acuerdo claro (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 24
+  },
+  {
+   "desde": 255.308,
+   "hasta": 260.177,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad es este acuerdo. En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú, eres la persona que decide qué cosa, qué funciones necesita el producto. Si el contrato dice todos los pedidos y tú querías solo los que están filtrados, lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código.",
+   "motivo": "regla clave: la Fase A es bloqueante y tú la apruebas (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 25
+  },
+  {
+   "desde": 260.177,
+   "hasta": 273.682,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad es este acuerdo. En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú, eres la persona que decide qué cosa, qué funciones necesita el producto. Si el contrato dice todos los pedidos y tú querías solo los que están filtrados, lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código.",
+   "motivo": "regla clave: la Fase A es bloqueante y tú la apruebas",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "ping",
+     "en": {
+      "palabra": "bloqueante",
+      "desde_s": 260.377
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "La Fase A es bloqueante: nada avanza hasta que tú, el Product Owner, apruebas el contrato",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "bloqueante",
+       "desde_s": 260.377
+      },
+      "que": "Fase A: bloqueante, el trabajo se detiene"
+     },
+     {
+      "en": {
+       "palabra": "Owner",
+       "desde_s": 265.267
+      },
+      "que": "hasta que el Product Owner, tú, aprueba"
+     }
+    ]
+   },
+   "n": 26
+  },
+  {
+   "desde": 273.682,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad es este acuerdo. En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú, eres la persona que decide qué cosa, qué funciones necesita el producto. Si el contrato dice todos los pedidos y tú querías solo los que están filtrados, lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código.",
+   "motivo": "regla clave: la Fase A es bloqueante y tú la apruebas (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 27
+  },
+  {
+   "desde": 286.319,
+   "hasta": 286.933,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "¿Por qué? Porque cambiar una frase en este punto es muy sencillo, pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo. Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+   "motivo": "el costo de corregir tarde (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 28
+  },
+  {
+   "desde": 286.933,
+   "hasta": 305.21,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "¿Por qué? Porque cambiar una frase en este punto es muy sencillo, pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo. Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+   "motivo": "el costo de corregir tarde",
+   "capas": [],
+   "efectos": [],
+   "grafico": {
+    "idea": "Corregir el contrato ahora cuesta una frase; descubrirlo después cuesta mucho trabajo",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "cambiar",
+       "desde_s": 287.133
+      },
+      "que": "cambiar una frase ahora: fácil"
+     },
+     {
+      "en": {
+       "palabra": "trabajo",
+       "desde_s": 298.034
+      },
+      "que": "descubrirlo después: mucho trabajo"
+     }
+    ]
+   },
+   "n": 29
+  },
+  {
+   "desde": 305.21,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "¿Por qué? Porque cambiar una frase en este punto es muy sencillo, pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo. Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+   "motivo": "el costo de corregir tarde (vuelta a la persona)",
+   "capas": [],
+   "efectos": [],
+   "n": 30
+  },
+  {
+   "desde": 305.797,
+   "hasta": 310.664,
+   "funcion": "PAYOFF",
+   "texto_hablado": "Ahora repasemos el ejemplo. Queríamos un botón para exportar pedidos. Antes del código, aclaramos qué pedidos va a exportar, qué archivos va a entregar y qué pasa si no hay resultados. Después revisamos qué otras partes de la aplicación podrían verse afectadas por este cambio. Y recién cuando el product owner, o sea tú, aprueba ese contrato, el trabajo puede avanzar.",
+   "motivo": "repaso en golpes paralelos (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 31
+  },
+  {
+   "desde": 310.664,
+   "hasta": 326.087,
+   "funcion": "PAYOFF",
+   "texto_hablado": "Ahora repasemos el ejemplo. Queríamos un botón para exportar pedidos. Antes del código, aclaramos qué pedidos va a exportar, qué archivos va a entregar y qué pasa si no hay resultados. Después revisamos qué otras partes de la aplicación podrían verse afectadas por este cambio. Y recién cuando el product owner, o sea tú, aprueba ese contrato, el trabajo puede avanzar.",
+   "motivo": "repaso en golpes paralelos",
+   "capas": [],
+   "efectos": [],
+   "grafico": {
+    "idea": "Repaso: aclarar, revisar el impacto y aprobar antes del código",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "aclaramos",
+       "desde_s": 310.864
+      },
+      "que": "1: aclarar qué exporta, qué entrega y qué pasa sin resultados"
+     },
+     {
+      "en": {
+       "palabra": "revisamos",
+       "desde_s": 316.472
+      },
+      "que": "2: revisar qué otras partes se afectan"
+     },
+     {
+      "en": {
+       "palabra": "aprueba",
+       "desde_s": 323.041
+      },
+      "que": "3: tú apruebas el contrato"
+     }
+    ]
+   },
+   "n": 32
+  },
+  {
+   "desde": 326.087,
+   "hasta": 341.595,
+   "funcion": "CTA + Cierre",
+   "texto_hablado": "Ahora piensen una función que quieras agregar a tu aplicación y preguntate ¿Puedo explicar en detalle qué debe hacer, qué resultado debe entregar y qué pasa si algo sale mal? y si quieres practicar puedes escribir tu ejemplo acá en los comentarios y puedes utilizar esta frase algo así como quiero que mi aplicación XXX haga tal cosa y si ocurre esto entonces debe hacer esto otro en el próximo vídeo vamos a ver cómo pensar en los riesgos para mitigarlos y cómo preparar pruebas para intentar encontrar fallas antes de construir nada Sígueme para más.",
+   "motivo": "ejercicio para comentarios, loop al próximo video y cierre (persona sola antes del grafico)",
+   "capas": [],
+   "efectos": [],
+   "n": 33
+  },
+  {
+   "desde": 341.595,
+   "hasta": 358.515,
+   "funcion": "CTA + Cierre",
+   "texto_hablado": "Ahora piensen una función que quieras agregar a tu aplicación y preguntate ¿Puedo explicar en detalle qué debe hacer, qué resultado debe entregar y qué pasa si algo sale mal? y si quieres practicar puedes escribir tu ejemplo acá en los comentarios y puedes utilizar esta frase algo así como quiero que mi aplicación XXX haga tal cosa y si ocurre esto entonces debe hacer esto otro en el próximo vídeo vamos a ver cómo pensar en los riesgos para mitigarlos y cómo preparar pruebas para intentar encontrar fallas antes de construir nada Sígueme para más.",
+   "motivo": "ejercicio para comentarios, loop al próximo video y cierre",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "cierre",
+     "en": {
+      "palabra": "más",
+      "desde_s": 358.465
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "Escribe tu ejemplo en los comentarios con la plantilla; el próximo video trata de riesgos y pruebas",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "quiero",
+       "desde_s": 341.795
+      },
+      "que": "plantilla: quiero que mi aplicación ___ haga ___"
+     },
+     {
+      "en": {
+       "palabra": "ocurre",
+       "desde_s": 345.64
+      },
+      "que": "y si ocurre ___, entonces debe hacer ___"
+     },
+     {
+      "en": {
+       "palabra": "riesgos",
+       "desde_s": 351.524
+      },
+      "que": "próximo video: riesgos y pruebas"
+     }
+    ]
+   },
+   "n": 34
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+  "referencias": [
+    "green-eye-nails-DYX1hWsSyS4"
+  ],
+  "duracion_s": {
+    "green-eye-nails-DYX1hWsSyS4": 13.933
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 47.291
+      },
+      "n": 1,
+      "min": 47.291,
+      "max": 47.291,
+      "mediana": 47.291
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 1.217
+      },
+      "n": 1,
+      "min": 1.217,
+      "max": 1.217,
+      "mediana": 1.217
+    },
+    "ritmo.quieto_pct": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "ritmo.cambios_por_min": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 47.29
+      },
+      "n": 1,
+      "min": 47.29,
+      "max": 47.29,
+      "mediana": 47.29
+    },
+    "ritmo.s_por_cambio": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 1.16
+      },
+      "n": 1,
+      "min": 1.16,
+      "max": 1.16,
+      "mediana": 1.16
+    },
+    "ritmo.palabras_por_plano": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "ritmo.cambios_entre_oraciones_pct": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "ritmo.cambios_en_enfasis_pct": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "habla.palabras_por_s": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "habla.tiempo_hablando_pct": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "habla.pausa_mediana_s": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "habla.pausa_p90_s": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "habla.pausas_mas_03_por_min": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "voz.lufs": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": -22.4
+      },
+      "n": 1,
+      "min": -22.4,
+      "max": -22.4,
+      "mediana": -22.4
+    },
+    "voz.lra": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 4.5
+      },
+      "n": 1,
+      "min": 4.5,
+      "max": 4.5,
+      "mediana": 4.5
+    },
+    "voz.sobre_fondo_db": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "efectos.por_min": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "efectos.detectados_por_min": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "musica.cobertura": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "musica.bajo_la_voz_db": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "musica.ducking_db": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "musica.tempo_bpm": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "final.lufs": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": -14.2
+      },
+      "n": 1,
+      "min": -14.2,
+      "max": -14.2,
+      "mediana": -14.2
+    },
+    "color.luma_media": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.125
+      },
+      "n": 1,
+      "min": 0.125,
+      "max": 0.125,
+      "mediana": 0.125
+    },
+    "color.contraste": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.439
+      },
+      "n": 1,
+      "min": 0.439,
+      "max": 0.439,
+      "mediana": 0.439
+    },
+    "color.saturacion": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.259
+      },
+      "n": 1,
+      "min": 0.259,
+      "max": 0.259,
+      "mediana": 0.259
+    },
+    "color.temperatura": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": 0.044
+      },
+      "n": 1,
+      "min": 0.044,
+      "max": 0.044,
+      "mediana": 0.044
+    },
+    "color.tinte": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": -0.014
+      },
+      "n": 1,
+      "min": -0.014,
+      "max": -0.014,
+      "mediana": -0.014
+    },
+    "color.vineta": {
+      "valores": {
+        "green-eye-nails-DYX1hWsSyS4": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    }
+  },
+  "clases": {
+    "sonido": {},
+    "visual": {
+      "SIN_EDICION": {
+        "por_min": {
+          "green-eye-nails-DYX1hWsSyS4": 8.613
+        },
+        "presente_en": 1,
+        "min": 8.613,
+        "max": 8.613,
+        "mediana": 8.613
+      }
+    },
+    "transicion": {
+      "CORTE_SECO": {
+        "por_min": {
+          "green-eye-nails-DYX1hWsSyS4": 43.063
+        },
+        "presente_en": 1,
+        "min": 43.063,
+        "max": 43.063,
+        "mediana": 43.063
+      }
+    }
+  },
+  "musica": {
+    "votos": {
+      "green-eye-nails-DYX1hWsSyS4": true
+    },
+    "fuente": {
+      "green-eye-nails-DYX1hWsSyS4": "declarada"
+    },
+    "hay": true
+  },
+  "contradicciones": [],
+  "avisos": [
+    "green-eye-nails-DYX1hWsSyS4: transicion: 1 valores que no son código (ej.: (vacío))"
+  ]
+}

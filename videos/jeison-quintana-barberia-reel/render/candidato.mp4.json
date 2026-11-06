@@ -1,0 +1,25 @@
+{
+  "cuadros": 1110,
+  "fps": 30,
+  "dur": 37,
+  "ms_por_cuadro": 127,
+  "segundos": 61.55,
+  "segundos_fondo": 0,
+  "fundido_s": 0,
+  "tramos": [
+    [
+      0,
+      3
+    ],
+    [
+      17,
+      20.6
+    ]
+  ],
+  "cuadros_renderizados": 200,
+  "verificacion": {
+    "cuadros": 123,
+    "distintos": [],
+    "completo": false
+  }
+}

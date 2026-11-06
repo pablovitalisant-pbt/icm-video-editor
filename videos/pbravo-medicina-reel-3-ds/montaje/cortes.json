@@ -1,0 +1,1708 @@
+{
+  "segmentos": [
+    {
+      "raw_desde": 305.01,
+      "raw_hasta": 306.59,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 1.374,
+      "tramo": 1,
+      "corte_antes": "inicio"
+    },
+    {
+      "raw_desde": 306.76,
+      "raw_hasta": 308.035,
+      "montaje_desde": 1.374,
+      "montaje_hasta": 2.483,
+      "tramo": 2,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 308.195,
+      "raw_hasta": 309.135,
+      "montaje_desde": 2.483,
+      "montaje_hasta": 3.3,
+      "tramo": 2,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 309.295,
+      "raw_hasta": 310.225,
+      "montaje_desde": 3.3,
+      "montaje_hasta": 4.109,
+      "tramo": 2,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 310.315,
+      "raw_hasta": 312.25,
+      "montaje_desde": 4.109,
+      "montaje_hasta": 5.791,
+      "tramo": 2,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 312.38,
+      "raw_hasta": 313.185,
+      "montaje_desde": 5.791,
+      "montaje_hasta": 6.491,
+      "tramo": 3,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 313.475,
+      "raw_hasta": 316.795,
+      "montaje_desde": 6.491,
+      "montaje_hasta": 9.378,
+      "tramo": 3,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 317.085,
+      "raw_hasta": 318.17,
+      "montaje_desde": 9.378,
+      "montaje_hasta": 10.322,
+      "tramo": 3,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 339.53,
+      "raw_hasta": 340.45,
+      "montaje_desde": 10.322,
+      "montaje_hasta": 11.122,
+      "tramo": 4,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 342.18,
+      "raw_hasta": 344.65,
+      "montaje_desde": 11.122,
+      "montaje_hasta": 13.27,
+      "tramo": 5,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 345.94,
+      "raw_hasta": 347.65,
+      "montaje_desde": 13.27,
+      "montaje_hasta": 14.757,
+      "tramo": 6,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 347.83,
+      "raw_hasta": 349.16,
+      "montaje_desde": 14.757,
+      "montaje_hasta": 15.913,
+      "tramo": 7,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 349.76,
+      "raw_hasta": 350.885,
+      "montaje_desde": 15.913,
+      "montaje_hasta": 16.891,
+      "tramo": 8,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 351.195,
+      "raw_hasta": 353.31,
+      "montaje_desde": 16.891,
+      "montaje_hasta": 18.73,
+      "tramo": 8,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 380.3,
+      "raw_hasta": 383.685,
+      "montaje_desde": 18.73,
+      "montaje_hasta": 21.674,
+      "tramo": 9,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 384.115,
+      "raw_hasta": 384.695,
+      "montaje_desde": 21.674,
+      "montaje_hasta": 22.178,
+      "tramo": 9,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 384.845,
+      "raw_hasta": 386.52,
+      "montaje_desde": 22.178,
+      "montaje_hasta": 23.635,
+      "tramo": 9,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 393.34,
+      "raw_hasta": 394.875,
+      "montaje_desde": 23.635,
+      "montaje_hasta": 24.97,
+      "tramo": 10,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 395.125,
+      "raw_hasta": 396.19,
+      "montaje_desde": 24.97,
+      "montaje_hasta": 25.896,
+      "tramo": 10,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 396.65,
+      "raw_hasta": 397.71,
+      "montaje_desde": 25.896,
+      "montaje_hasta": 26.817,
+      "tramo": 11,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 399.78,
+      "raw_hasta": 401.29,
+      "montaje_desde": 26.817,
+      "montaje_hasta": 28.13,
+      "tramo": 12,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 401.75,
+      "raw_hasta": 404.96,
+      "montaje_desde": 28.13,
+      "montaje_hasta": 30.922,
+      "tramo": 13,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 427.33,
+      "raw_hasta": 431.315,
+      "montaje_desde": 30.922,
+      "montaje_hasta": 34.387,
+      "tramo": 14,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 431.445,
+      "raw_hasta": 431.54,
+      "montaje_desde": 34.387,
+      "montaje_hasta": 34.47,
+      "tramo": 14,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 452.75,
+      "raw_hasta": 454.31,
+      "montaje_desde": 34.47,
+      "montaje_hasta": 35.826,
+      "tramo": 15,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 457.31,
+      "raw_hasta": 459.44,
+      "montaje_desde": 35.826,
+      "montaje_hasta": 37.678,
+      "tramo": 16,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 483.19,
+      "raw_hasta": 486.315,
+      "montaje_desde": 37.678,
+      "montaje_hasta": 40.396,
+      "tramo": 17,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 486.545,
+      "raw_hasta": 488.88,
+      "montaje_desde": 40.396,
+      "montaje_hasta": 42.426,
+      "tramo": 17,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 504.85,
+      "raw_hasta": 506.43,
+      "montaje_desde": 42.426,
+      "montaje_hasta": 43.8,
+      "tramo": 18,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 510.52,
+      "raw_hasta": 512.68,
+      "montaje_desde": 43.8,
+      "montaje_hasta": 45.678,
+      "tramo": 19,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 512.82,
+      "raw_hasta": 515.04,
+      "montaje_desde": 45.678,
+      "montaje_hasta": 47.609,
+      "tramo": 20,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 519.48,
+      "raw_hasta": 521.925,
+      "montaje_desde": 47.609,
+      "montaje_hasta": 49.735,
+      "tramo": 21,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "raw_desde": 522.945,
+      "raw_hasta": 526.015,
+      "montaje_desde": 49.735,
+      "montaje_hasta": 52.404,
+      "tramo": 21,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 526.295,
+      "raw_hasta": 528.2,
+      "montaje_desde": 52.404,
+      "montaje_hasta": 54.061,
+      "tramo": 21,
+      "corte_antes": "pausa_interna"
+    },
+    {
+      "raw_desde": 542.48,
+      "raw_hasta": 545.19,
+      "montaje_desde": 54.061,
+      "montaje_hasta": 56.417,
+      "tramo": 22,
+      "corte_antes": "entre_tramos"
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "en",
+      "raw_inicio": 305.177,
+      "raw_fin": 305.458,
+      "montaje_inicio": 0.145,
+      "montaje_fin": 0.39,
+      "tramo": 1
+    },
+    {
+      "texto": "cada",
+      "raw_inicio": 305.538,
+      "raw_fin": 305.738,
+      "montaje_inicio": 0.459,
+      "montaje_fin": 0.633,
+      "tramo": 1
+    },
+    {
+      "texto": "semestre",
+      "raw_inicio": 305.798,
+      "raw_fin": 306.358,
+      "montaje_inicio": 0.685,
+      "montaje_fin": 1.172,
+      "tramo": 1
+    },
+    {
+      "texto": "pues",
+      "raw_inicio": 306.378,
+      "raw_fin": 306.59,
+      "montaje_inicio": 1.19,
+      "montaje_fin": 1.374,
+      "tramo": 1
+    },
+    {
+      "texto": "puedes",
+      "raw_inicio": 307.038,
+      "raw_fin": 307.338,
+      "montaje_inicio": 1.616,
+      "montaje_fin": 1.877,
+      "tramo": 2
+    },
+    {
+      "texto": "elegir",
+      "raw_inicio": 307.398,
+      "raw_fin": 307.778,
+      "montaje_inicio": 1.929,
+      "montaje_fin": 2.259,
+      "tramo": 2
+    },
+    {
+      "texto": "el",
+      "raw_inicio": 308.298,
+      "raw_fin": 308.398,
+      "montaje_inicio": 2.572,
+      "montaje_fin": 2.659,
+      "tramo": 2
+    },
+    {
+      "texto": "hospital",
+      "raw_inicio": 308.458,
+      "raw_fin": 308.978,
+      "montaje_inicio": 2.711,
+      "montaje_fin": 3.163,
+      "tramo": 2
+    },
+    {
+      "texto": "donde",
+      "raw_inicio": 309.378,
+      "raw_fin": 309.578,
+      "montaje_inicio": 3.372,
+      "montaje_fin": 3.546,
+      "tramo": 2
+    },
+    {
+      "texto": "quieres",
+      "raw_inicio": 309.658,
+      "raw_fin": 309.918,
+      "montaje_inicio": 3.616,
+      "montaje_fin": 3.842,
+      "tramo": 2
+    },
+    {
+      "texto": "cursar",
+      "raw_inicio": 310.358,
+      "raw_fin": 310.759,
+      "montaje_inicio": 4.146,
+      "montaje_fin": 4.495,
+      "tramo": 2
+    },
+    {
+      "texto": "ese",
+      "raw_inicio": 310.819,
+      "raw_fin": 311.039,
+      "montaje_inicio": 4.547,
+      "montaje_fin": 4.738,
+      "tramo": 2
+    },
+    {
+      "texto": "ciclo",
+      "raw_inicio": 311.099,
+      "raw_fin": 311.359,
+      "montaje_inicio": 4.79,
+      "montaje_fin": 5.017,
+      "tramo": 2
+    },
+    {
+      "texto": "clínico",
+      "raw_inicio": 311.439,
+      "raw_fin": 311.859,
+      "montaje_inicio": 5.086,
+      "montaje_fin": 5.451,
+      "tramo": 2
+    },
+    {
+      "texto": "entonces",
+      "raw_inicio": 312.439,
+      "raw_fin": 312.939,
+      "montaje_inicio": 5.843,
+      "montaje_fin": 6.277,
+      "tramo": 3
+    },
+    {
+      "texto": "tú",
+      "raw_inicio": 313.519,
+      "raw_fin": 313.639,
+      "montaje_inicio": 6.53,
+      "montaje_fin": 6.634,
+      "tramo": 3
+    },
+    {
+      "texto": "eliges",
+      "raw_inicio": 313.659,
+      "raw_fin": 313.979,
+      "montaje_inicio": 6.651,
+      "montaje_fin": 6.93,
+      "tramo": 3
+    },
+    {
+      "texto": "si",
+      "raw_inicio": 313.999,
+      "raw_fin": 314.099,
+      "montaje_inicio": 6.947,
+      "montaje_fin": 7.034,
+      "tramo": 3
+    },
+    {
+      "texto": "te",
+      "raw_inicio": 314.139,
+      "raw_fin": 314.239,
+      "montaje_inicio": 7.069,
+      "montaje_fin": 7.156,
+      "tramo": 3
+    },
+    {
+      "texto": "quieres",
+      "raw_inicio": 314.299,
+      "raw_fin": 314.579,
+      "montaje_inicio": 7.208,
+      "montaje_fin": 7.451,
+      "tramo": 3
+    },
+    {
+      "texto": "ir",
+      "raw_inicio": 314.799,
+      "raw_fin": 314.919,
+      "montaje_inicio": 7.643,
+      "montaje_fin": 7.747,
+      "tramo": 3
+    },
+    {
+      "texto": "a",
+      "raw_inicio": 315.119,
+      "raw_fin": 315.159,
+      "montaje_inicio": 7.921,
+      "montaje_fin": 7.956,
+      "tramo": 3
+    },
+    {
+      "texto": "un",
+      "raw_inicio": 315.199,
+      "raw_fin": 315.279,
+      "montaje_inicio": 7.99,
+      "montaje_fin": 8.06,
+      "tramo": 3
+    },
+    {
+      "texto": "hospital",
+      "raw_inicio": 315.319,
+      "raw_fin": 315.719,
+      "montaje_inicio": 8.095,
+      "montaje_fin": 8.443,
+      "tramo": 3
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 315.739,
+      "raw_fin": 315.819,
+      "montaje_inicio": 8.46,
+      "montaje_fin": 8.53,
+      "tramo": 3
+    },
+    {
+      "texto": "tercer",
+      "raw_inicio": 315.899,
+      "raw_fin": 316.2,
+      "montaje_inicio": 8.599,
+      "montaje_fin": 8.861,
+      "tramo": 3
+    },
+    {
+      "texto": "nivel",
+      "raw_inicio": 316.24,
+      "raw_fin": 316.56,
+      "montaje_inicio": 8.896,
+      "montaje_fin": 9.174,
+      "tramo": 3
+    },
+    {
+      "texto": "a",
+      "raw_inicio": 316.58,
+      "raw_fin": 316.6,
+      "montaje_inicio": 9.191,
+      "montaje_fin": 9.209,
+      "tramo": 3
+    },
+    {
+      "texto": "uno",
+      "raw_inicio": 317.24,
+      "raw_fin": 317.36,
+      "montaje_inicio": 9.513,
+      "montaje_fin": 9.617,
+      "tramo": 3
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 317.4,
+      "raw_fin": 317.52,
+      "montaje_inicio": 9.652,
+      "montaje_fin": 9.757,
+      "tramo": 3
+    },
+    {
+      "texto": "segundo",
+      "raw_inicio": 317.6,
+      "raw_fin": 317.88,
+      "montaje_inicio": 9.826,
+      "montaje_fin": 10.07,
+      "tramo": 3
+    },
+    {
+      "texto": "nivel",
+      "raw_inicio": 317.94,
+      "raw_fin": 318.14,
+      "montaje_inicio": 10.122,
+      "montaje_fin": 10.296,
+      "tramo": 3
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 339.625,
+      "raw_fin": 339.685,
+      "montaje_inicio": 10.404,
+      "montaje_fin": 10.457,
+      "tramo": 4
+    },
+    {
+      "texto": "los",
+      "raw_inicio": 339.705,
+      "raw_fin": 339.785,
+      "montaje_inicio": 10.474,
+      "montaje_fin": 10.543,
+      "tramo": 4
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 339.805,
+      "raw_fin": 339.865,
+      "montaje_inicio": 10.561,
+      "montaje_fin": 10.613,
+      "tramo": 4
+    },
+    {
+      "texto": "tercer",
+      "raw_inicio": 339.945,
+      "raw_fin": 340.225,
+      "montaje_inicio": 10.683,
+      "montaje_fin": 10.926,
+      "tramo": 4
+    },
+    {
+      "texto": "nivel",
+      "raw_inicio": 340.285,
+      "raw_fin": 340.45,
+      "montaje_inicio": 10.978,
+      "montaje_fin": 11.122,
+      "tramo": 4
+    },
+    {
+      "texto": "patologías",
+      "raw_inicio": 342.205,
+      "raw_fin": 342.905,
+      "montaje_inicio": 11.143,
+      "montaje_fin": 11.752,
+      "tramo": 5
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 342.925,
+      "raw_fin": 342.985,
+      "montaje_inicio": 11.77,
+      "montaje_fin": 11.822,
+      "tramo": 5
+    },
+    {
+      "texto": "no",
+      "raw_inicio": 343.386,
+      "raw_fin": 343.466,
+      "montaje_inicio": 12.17,
+      "montaje_fin": 12.24,
+      "tramo": 5
+    },
+    {
+      "texto": "se",
+      "raw_inicio": 343.526,
+      "raw_fin": 343.606,
+      "montaje_inicio": 12.292,
+      "montaje_fin": 12.362,
+      "tramo": 5
+    },
+    {
+      "texto": "ven",
+      "raw_inicio": 343.666,
+      "raw_fin": 343.826,
+      "montaje_inicio": 12.414,
+      "montaje_fin": 12.553,
+      "tramo": 5
+    },
+    {
+      "texto": "muy",
+      "raw_inicio": 343.926,
+      "raw_fin": 344.046,
+      "montaje_inicio": 12.64,
+      "montaje_fin": 12.744,
+      "tramo": 5
+    },
+    {
+      "texto": "comúnmente",
+      "raw_inicio": 344.106,
+      "raw_fin": 344.606,
+      "montaje_inicio": 12.797,
+      "montaje_fin": 13.231,
+      "tramo": 5
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 346.198,
+      "raw_fin": 346.538,
+      "montaje_inicio": 13.494,
+      "montaje_fin": 13.79,
+      "tramo": 6
+    },
+    {
+      "texto": "los",
+      "raw_inicio": 346.698,
+      "raw_fin": 346.818,
+      "montaje_inicio": 13.929,
+      "montaje_fin": 14.033,
+      "tramo": 6
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 346.838,
+      "raw_fin": 346.938,
+      "montaje_inicio": 14.05,
+      "montaje_fin": 14.137,
+      "tramo": 6
+    },
+    {
+      "texto": "primer",
+      "raw_inicio": 346.998,
+      "raw_fin": 347.238,
+      "montaje_inicio": 14.19,
+      "montaje_fin": 14.398,
+      "tramo": 6
+    },
+    {
+      "texto": "nivel",
+      "raw_inicio": 347.318,
+      "raw_fin": 347.579,
+      "montaje_inicio": 14.468,
+      "montaje_fin": 14.695,
+      "tramo": 6
+    },
+    {
+      "texto": "o",
+      "raw_inicio": 347.599,
+      "raw_fin": 347.619,
+      "montaje_inicio": 14.712,
+      "montaje_fin": 14.73,
+      "tramo": 6
+    },
+    {
+      "texto": "segundo",
+      "raw_inicio": 347.83,
+      "raw_fin": 348.119,
+      "montaje_inicio": 14.757,
+      "montaje_fin": 15.008,
+      "tramo": 7
+    },
+    {
+      "texto": "nivel",
+      "raw_inicio": 348.179,
+      "raw_fin": 348.399,
+      "montaje_inicio": 15.06,
+      "montaje_fin": 15.251,
+      "tramo": 7
+    },
+    {
+      "texto": "vas",
+      "raw_inicio": 348.699,
+      "raw_fin": 348.779,
+      "montaje_inicio": 15.512,
+      "montaje_fin": 15.582,
+      "tramo": 7
+    },
+    {
+      "texto": "a",
+      "raw_inicio": 348.799,
+      "raw_fin": 348.819,
+      "montaje_inicio": 15.599,
+      "montaje_fin": 15.617,
+      "tramo": 7
+    },
+    {
+      "texto": "ver",
+      "raw_inicio": 348.979,
+      "raw_fin": 349.119,
+      "montaje_inicio": 15.756,
+      "montaje_fin": 15.877,
+      "tramo": 7
+    },
+    {
+      "texto": "las",
+      "raw_inicio": 349.76,
+      "raw_fin": 349.819,
+      "montaje_inicio": 15.913,
+      "montaje_fin": 15.964,
+      "tramo": 8
+    },
+    {
+      "texto": "patologías",
+      "raw_inicio": 349.959,
+      "raw_fin": 350.64,
+      "montaje_inicio": 16.086,
+      "montaje_fin": 16.678,
+      "tramo": 8
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 351.24,
+      "raw_fin": 351.58,
+      "montaje_inicio": 16.93,
+      "montaje_fin": 17.226,
+      "tramo": 8
+    },
+    {
+      "texto": "te",
+      "raw_inicio": 352.14,
+      "raw_fin": 352.18,
+      "montaje_inicio": 17.713,
+      "montaje_fin": 17.748,
+      "tramo": 8
+    },
+    {
+      "texto": "vas",
+      "raw_inicio": 352.2,
+      "raw_fin": 352.26,
+      "montaje_inicio": 17.765,
+      "montaje_fin": 17.817,
+      "tramo": 8
+    },
+    {
+      "texto": "a",
+      "raw_inicio": 352.28,
+      "raw_fin": 352.3,
+      "montaje_inicio": 17.835,
+      "montaje_fin": 17.852,
+      "tramo": 8
+    },
+    {
+      "texto": "enfrentar",
+      "raw_inicio": 352.34,
+      "raw_fin": 352.88,
+      "montaje_inicio": 17.887,
+      "montaje_fin": 18.357,
+      "tramo": 8
+    },
+    {
+      "texto": "los",
+      "raw_inicio": 380.337,
+      "raw_fin": 380.417,
+      "montaje_inicio": 18.763,
+      "montaje_fin": 18.832,
+      "tramo": 9
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 380.437,
+      "raw_fin": 380.537,
+      "montaje_inicio": 18.85,
+      "montaje_fin": 18.937,
+      "tramo": 9
+    },
+    {
+      "texto": "son",
+      "raw_inicio": 380.577,
+      "raw_fin": 380.697,
+      "montaje_inicio": 18.971,
+      "montaje_fin": 19.076,
+      "tramo": 9
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 380.717,
+      "raw_fin": 380.817,
+      "montaje_inicio": 19.093,
+      "montaje_fin": 19.18,
+      "tramo": 9
+    },
+    {
+      "texto": "primer",
+      "raw_inicio": 380.877,
+      "raw_fin": 381.117,
+      "montaje_inicio": 19.232,
+      "montaje_fin": 19.441,
+      "tramo": 9
+    },
+    {
+      "texto": "nivel",
+      "raw_inicio": 381.157,
+      "raw_fin": 381.358,
+      "montaje_inicio": 19.476,
+      "montaje_fin": 19.65,
+      "tramo": 9
+    },
+    {
+      "texto": "es",
+      "raw_inicio": 381.378,
+      "raw_fin": 381.418,
+      "montaje_inicio": 19.668,
+      "montaje_fin": 19.703,
+      "tramo": 9
+    },
+    {
+      "texto": "donde",
+      "raw_inicio": 381.838,
+      "raw_fin": 382.238,
+      "montaje_inicio": 20.068,
+      "montaje_fin": 20.416,
+      "tramo": 9
+    },
+    {
+      "texto": "te",
+      "raw_inicio": 382.498,
+      "raw_fin": 382.578,
+      "montaje_inicio": 20.642,
+      "montaje_fin": 20.711,
+      "tramo": 9
+    },
+    {
+      "texto": "dejan",
+      "raw_inicio": 382.618,
+      "raw_fin": 382.899,
+      "montaje_inicio": 20.746,
+      "montaje_fin": 20.99,
+      "tramo": 9
+    },
+    {
+      "texto": "realizar",
+      "raw_inicio": 383.119,
+      "raw_fin": 383.519,
+      "montaje_inicio": 21.182,
+      "montaje_fin": 21.53,
+      "tramo": 9
+    },
+    {
+      "texto": "mayores",
+      "raw_inicio": 384.96,
+      "raw_fin": 385.28,
+      "montaje_inicio": 22.278,
+      "montaje_fin": 22.557,
+      "tramo": 9
+    },
+    {
+      "texto": "procedimientos",
+      "raw_inicio": 385.34,
+      "raw_fin": 386.081,
+      "montaje_inicio": 22.609,
+      "montaje_fin": 23.253,
+      "tramo": 9
+    },
+    {
+      "texto": "elegí",
+      "raw_inicio": 393.54,
+      "raw_fin": 394.021,
+      "montaje_inicio": 23.809,
+      "montaje_fin": 24.227,
+      "tramo": 10
+    },
+    {
+      "texto": "un",
+      "raw_inicio": 394.061,
+      "raw_fin": 394.141,
+      "montaje_inicio": 24.262,
+      "montaje_fin": 24.331,
+      "tramo": 10
+    },
+    {
+      "texto": "hospital",
+      "raw_inicio": 394.181,
+      "raw_fin": 394.641,
+      "montaje_inicio": 24.366,
+      "montaje_fin": 24.766,
+      "tramo": 10
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 395.182,
+      "raw_fin": 395.262,
+      "montaje_inicio": 25.019,
+      "montaje_fin": 25.089,
+      "tramo": 10
+    },
+    {
+      "texto": "primer",
+      "raw_inicio": 395.322,
+      "raw_fin": 395.602,
+      "montaje_inicio": 25.141,
+      "montaje_fin": 25.384,
+      "tramo": 10
+    },
+    {
+      "texto": "nivel",
+      "raw_inicio": 395.662,
+      "raw_fin": 395.882,
+      "montaje_inicio": 25.437,
+      "montaje_fin": 25.628,
+      "tramo": 10
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 395.902,
+      "raw_fin": 395.922,
+      "montaje_inicio": 25.645,
+      "montaje_fin": 25.663,
+      "tramo": 10
+    },
+    {
+      "texto": "allí",
+      "raw_inicio": 396.943,
+      "raw_fin": 397.204,
+      "montaje_inicio": 26.15,
+      "montaje_fin": 26.377,
+      "tramo": 11
+    },
+    {
+      "texto": "nos",
+      "raw_inicio": 397.304,
+      "raw_fin": 397.424,
+      "montaje_inicio": 26.464,
+      "montaje_fin": 26.569,
+      "tramo": 11
+    },
+    {
+      "texto": "dejaban",
+      "raw_inicio": 397.464,
+      "raw_fin": 397.71,
+      "montaje_inicio": 26.603,
+      "montaje_fin": 26.817,
+      "tramo": 11
+    },
+    {
+      "texto": "hacer",
+      "raw_inicio": 399.78,
+      "raw_fin": 400.086,
+      "montaje_inicio": 26.817,
+      "montaje_fin": 27.083,
+      "tramo": 12
+    },
+    {
+      "texto": "notas",
+      "raw_inicio": 400.146,
+      "raw_fin": 400.427,
+      "montaje_inicio": 27.136,
+      "montaje_fin": 27.38,
+      "tramo": 12
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 400.467,
+      "raw_fin": 400.507,
+      "montaje_inicio": 27.415,
+      "montaje_fin": 27.45,
+      "tramo": 12
+    },
+    {
+      "texto": "evolución",
+      "raw_inicio": 400.527,
+      "raw_fin": 401.167,
+      "montaje_inicio": 27.467,
+      "montaje_fin": 28.023,
+      "tramo": 12
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 401.187,
+      "raw_fin": 401.247,
+      "montaje_inicio": 28.041,
+      "montaje_fin": 28.093,
+      "tramo": 12
+    },
+    {
+      "texto": "si",
+      "raw_inicio": 401.267,
+      "raw_fin": 401.29,
+      "montaje_inicio": 28.11,
+      "montaje_fin": 28.13,
+      "tramo": 12
+    },
+    {
+      "texto": "sacar",
+      "raw_inicio": 401.75,
+      "raw_fin": 402.128,
+      "montaje_inicio": 28.13,
+      "montaje_fin": 28.459,
+      "tramo": 13
+    },
+    {
+      "texto": "muestras,",
+      "raw_inicio": 402.268,
+      "raw_fin": 402.889,
+      "montaje_inicio": 28.581,
+      "montaje_fin": 29.121,
+      "tramo": 13
+    },
+    {
+      "texto": "sacar",
+      "raw_inicio": 403.329,
+      "raw_fin": 403.61,
+      "montaje_inicio": 29.503,
+      "montaje_fin": 29.748,
+      "tramo": 13
+    },
+    {
+      "texto": "gasometrías",
+      "raw_inicio": 403.63,
+      "raw_fin": 404.41,
+      "montaje_inicio": 29.765,
+      "montaje_fin": 30.443,
+      "tramo": 13
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 404.43,
+      "raw_fin": 404.45,
+      "montaje_inicio": 30.461,
+      "montaje_fin": 30.478,
+      "tramo": 13
+    },
+    {
+      "texto": "ya",
+      "raw_inicio": 404.47,
+      "raw_fin": 404.51,
+      "montaje_inicio": 30.496,
+      "montaje_fin": 30.53,
+      "tramo": 13
+    },
+    {
+      "texto": "una",
+      "raw_inicio": 427.471,
+      "raw_fin": 427.691,
+      "montaje_inicio": 31.044,
+      "montaje_fin": 31.236,
+      "tramo": 14
+    },
+    {
+      "texto": "anécdota",
+      "raw_inicio": 427.771,
+      "raw_fin": 428.371,
+      "montaje_inicio": 31.305,
+      "montaje_fin": 31.827,
+      "tramo": 14
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 428.531,
+      "raw_fin": 428.691,
+      "montaje_inicio": 31.966,
+      "montaje_fin": 32.105,
+      "tramo": 14
+    },
+    {
+      "texto": "igual",
+      "raw_inicio": 429.031,
+      "raw_fin": 429.251,
+      "montaje_inicio": 32.401,
+      "montaje_fin": 32.592,
+      "tramo": 14
+    },
+    {
+      "texto": "me",
+      "raw_inicio": 429.531,
+      "raw_fin": 429.611,
+      "montaje_inicio": 32.836,
+      "montaje_fin": 32.905,
+      "tramo": 14
+    },
+    {
+      "texto": "gustaría",
+      "raw_inicio": 429.671,
+      "raw_fin": 430.152,
+      "montaje_inicio": 32.957,
+      "montaje_fin": 33.376,
+      "tramo": 14
+    },
+    {
+      "texto": "compartirles",
+      "raw_inicio": 430.352,
+      "raw_fin": 431.092,
+      "montaje_inicio": 33.55,
+      "montaje_fin": 34.193,
+      "tramo": 14
+    },
+    {
+      "texto": "mi",
+      "raw_inicio": 452.855,
+      "raw_fin": 452.995,
+      "montaje_inicio": 34.561,
+      "montaje_fin": 34.683,
+      "tramo": 15
+    },
+    {
+      "texto": "última",
+      "raw_inicio": 453.095,
+      "raw_fin": 453.976,
+      "montaje_inicio": 34.77,
+      "montaje_fin": 35.536,
+      "tramo": 15
+    },
+    {
+      "texto": "fue",
+      "raw_inicio": 457.639,
+      "raw_fin": 457.799,
+      "montaje_inicio": 36.112,
+      "montaje_fin": 36.251,
+      "tramo": 16
+    },
+    {
+      "texto": "urgencias",
+      "raw_inicio": 457.899,
+      "raw_fin": 458.359,
+      "montaje_inicio": 36.338,
+      "montaje_fin": 36.738,
+      "tramo": 16
+    },
+    {
+      "texto": "pediatría",
+      "raw_inicio": 458.439,
+      "raw_fin": 459.02,
+      "montaje_inicio": 36.808,
+      "montaje_fin": 37.313,
+      "tramo": 16
+    },
+    {
+      "texto": "al",
+      "raw_inicio": 483.272,
+      "raw_fin": 483.352,
+      "montaje_inicio": 37.75,
+      "montaje_fin": 37.819,
+      "tramo": 17
+    },
+    {
+      "texto": "menos",
+      "raw_inicio": 483.392,
+      "raw_fin": 483.672,
+      "montaje_inicio": 37.854,
+      "montaje_fin": 38.097,
+      "tramo": 17
+    },
+    {
+      "texto": "yo",
+      "raw_inicio": 483.792,
+      "raw_fin": 483.912,
+      "montaje_inicio": 38.202,
+      "montaje_fin": 38.306,
+      "tramo": 17
+    },
+    {
+      "texto": "sentí",
+      "raw_inicio": 484.092,
+      "raw_fin": 484.352,
+      "montaje_inicio": 38.463,
+      "montaje_fin": 38.689,
+      "tramo": 17
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 484.373,
+      "raw_fin": 484.473,
+      "montaje_inicio": 38.707,
+      "montaje_fin": 38.794,
+      "tramo": 17
+    },
+    {
+      "texto": "eso",
+      "raw_inicio": 484.513,
+      "raw_fin": 484.653,
+      "montaje_inicio": 38.829,
+      "montaje_fin": 38.95,
+      "tramo": 17
+    },
+    {
+      "texto": "fue",
+      "raw_inicio": 484.713,
+      "raw_fin": 484.893,
+      "montaje_inicio": 39.003,
+      "montaje_fin": 39.159,
+      "tramo": 17
+    },
+    {
+      "texto": "un",
+      "raw_inicio": 484.953,
+      "raw_fin": 485.193,
+      "montaje_inicio": 39.211,
+      "montaje_fin": 39.42,
+      "tramo": 17
+    },
+    {
+      "texto": "parte",
+      "raw_inicio": 485.333,
+      "raw_fin": 485.613,
+      "montaje_inicio": 39.542,
+      "montaje_fin": 39.785,
+      "tramo": 17
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 485.654,
+      "raw_fin": 485.734,
+      "montaje_inicio": 39.821,
+      "montaje_fin": 39.89,
+      "tramo": 17
+    },
+    {
+      "texto": "aguas",
+      "raw_inicio": 485.814,
+      "raw_fin": 486.054,
+      "montaje_inicio": 39.96,
+      "montaje_fin": 40.169,
+      "tramo": 17
+    },
+    {
+      "texto": "donde",
+      "raw_inicio": 486.074,
+      "raw_fin": 486.315,
+      "montaje_inicio": 40.186,
+      "montaje_fin": 40.396,
+      "tramo": 17
+    },
+    {
+      "texto": "realmente",
+      "raw_inicio": 487.055,
+      "raw_fin": 487.475,
+      "montaje_inicio": 40.839,
+      "montaje_fin": 41.204,
+      "tramo": 17
+    },
+    {
+      "texto": "te",
+      "raw_inicio": 487.615,
+      "raw_fin": 487.695,
+      "montaje_inicio": 41.326,
+      "montaje_fin": 41.396,
+      "tramo": 17
+    },
+    {
+      "texto": "exiges",
+      "raw_inicio": 487.735,
+      "raw_fin": 488.135,
+      "montaje_inicio": 41.43,
+      "montaje_fin": 41.778,
+      "tramo": 17
+    },
+    {
+      "texto": "mucho",
+      "raw_inicio": 488.256,
+      "raw_fin": 488.516,
+      "montaje_inicio": 41.883,
+      "montaje_fin": 42.11,
+      "tramo": 17
+    },
+    {
+      "texto": "soltarnos",
+      "raw_inicio": 504.927,
+      "raw_fin": 505.427,
+      "montaje_inicio": 42.493,
+      "montaje_fin": 42.928,
+      "tramo": 18
+    },
+    {
+      "texto": "un",
+      "raw_inicio": 505.487,
+      "raw_fin": 505.547,
+      "montaje_inicio": 42.98,
+      "montaje_fin": 43.032,
+      "tramo": 18
+    },
+    {
+      "texto": "poquito",
+      "raw_inicio": 505.607,
+      "raw_fin": 505.967,
+      "montaje_inicio": 43.084,
+      "montaje_fin": 43.397,
+      "tramo": 18
+    },
+    {
+      "texto": "más",
+      "raw_inicio": 506.047,
+      "raw_fin": 506.207,
+      "montaje_inicio": 43.467,
+      "montaje_fin": 43.606,
+      "tramo": 18
+    },
+    {
+      "texto": "entonces",
+      "raw_inicio": 506.227,
+      "raw_fin": 506.43,
+      "montaje_inicio": 43.623,
+      "montaje_fin": 43.8,
+      "tramo": 18
+    },
+    {
+      "texto": "tú",
+      "raw_inicio": 510.52,
+      "raw_fin": 510.63,
+      "montaje_inicio": 43.8,
+      "montaje_fin": 43.896,
+      "tramo": 19
+    },
+    {
+      "texto": "te",
+      "raw_inicio": 510.69,
+      "raw_fin": 510.77,
+      "montaje_inicio": 43.948,
+      "montaje_fin": 44.017,
+      "tramo": 19
+    },
+    {
+      "texto": "vas",
+      "raw_inicio": 510.83,
+      "raw_fin": 511.01,
+      "montaje_inicio": 44.07,
+      "montaje_fin": 44.226,
+      "tramo": 19
+    },
+    {
+      "texto": "exigiendo",
+      "raw_inicio": 511.19,
+      "raw_fin": 511.751,
+      "montaje_inicio": 44.383,
+      "montaje_fin": 44.87,
+      "tramo": 19
+    },
+    {
+      "texto": "día",
+      "raw_inicio": 511.811,
+      "raw_fin": 511.971,
+      "montaje_inicio": 44.923,
+      "montaje_fin": 45.062,
+      "tramo": 19
+    },
+    {
+      "texto": "con",
+      "raw_inicio": 512.051,
+      "raw_fin": 512.191,
+      "montaje_inicio": 45.131,
+      "montaje_fin": 45.253,
+      "tramo": 19
+    },
+    {
+      "texto": "día",
+      "raw_inicio": 512.251,
+      "raw_fin": 512.411,
+      "montaje_inicio": 45.305,
+      "montaje_fin": 45.444,
+      "tramo": 19
+    },
+    {
+      "texto": "como",
+      "raw_inicio": 512.431,
+      "raw_fin": 512.68,
+      "montaje_inicio": 45.462,
+      "montaje_fin": 45.678,
+      "tramo": 19
+    },
+    {
+      "texto": "para",
+      "raw_inicio": 513.072,
+      "raw_fin": 513.252,
+      "montaje_inicio": 45.897,
+      "montaje_fin": 46.054,
+      "tramo": 20
+    },
+    {
+      "texto": "desenvolverte",
+      "raw_inicio": 513.292,
+      "raw_fin": 513.952,
+      "montaje_inicio": 46.089,
+      "montaje_fin": 46.663,
+      "tramo": 20
+    },
+    {
+      "texto": "un",
+      "raw_inicio": 514.012,
+      "raw_fin": 514.072,
+      "montaje_inicio": 46.715,
+      "montaje_fin": 46.767,
+      "tramo": 20
+    },
+    {
+      "texto": "poco",
+      "raw_inicio": 514.132,
+      "raw_fin": 514.332,
+      "montaje_inicio": 46.819,
+      "montaje_fin": 46.993,
+      "tramo": 20
+    },
+    {
+      "texto": "mejor",
+      "raw_inicio": 514.412,
+      "raw_fin": 514.653,
+      "montaje_inicio": 47.063,
+      "montaje_fin": 47.272,
+      "tramo": 20
+    },
+    {
+      "texto": "la",
+      "raw_inicio": 519.496,
+      "raw_fin": 519.556,
+      "montaje_inicio": 47.623,
+      "montaje_fin": 47.675,
+      "tramo": 21
+    },
+    {
+      "texto": "vida",
+      "raw_inicio": 519.596,
+      "raw_fin": 519.716,
+      "montaje_inicio": 47.71,
+      "montaje_fin": 47.814,
+      "tramo": 21
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 519.776,
+      "raw_fin": 519.836,
+      "montaje_inicio": 47.866,
+      "montaje_fin": 47.918,
+      "tramo": 21
+    },
+    {
+      "texto": "un",
+      "raw_inicio": 519.856,
+      "raw_fin": 519.936,
+      "montaje_inicio": 47.936,
+      "montaje_fin": 48.005,
+      "tramo": 21
+    },
+    {
+      "texto": "estudiante",
+      "raw_inicio": 519.976,
+      "raw_fin": 520.336,
+      "montaje_inicio": 48.04,
+      "montaje_fin": 48.353,
+      "tramo": 21
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 520.356,
+      "raw_fin": 520.396,
+      "montaje_inicio": 48.37,
+      "montaje_fin": 48.405,
+      "tramo": 21
+    },
+    {
+      "texto": "medicina",
+      "raw_inicio": 520.476,
+      "raw_fin": 520.916,
+      "montaje_inicio": 48.475,
+      "montaje_fin": 48.857,
+      "tramo": 21
+    },
+    {
+      "texto": "se",
+      "raw_inicio": 520.976,
+      "raw_fin": 521.057,
+      "montaje_inicio": 48.91,
+      "montaje_fin": 48.98,
+      "tramo": 21
+    },
+    {
+      "texto": "basa",
+      "raw_inicio": 521.137,
+      "raw_fin": 521.377,
+      "montaje_inicio": 49.05,
+      "montaje_fin": 49.258,
+      "tramo": 21
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 521.397,
+      "raw_fin": 521.437,
+      "montaje_inicio": 49.276,
+      "montaje_fin": 49.31,
+      "tramo": 21
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 523.213,
+      "raw_fin": 523.413,
+      "montaje_inicio": 49.968,
+      "montaje_fin": 50.142,
+      "tramo": 21
+    },
+    {
+      "texto": "llegar",
+      "raw_inicio": 523.513,
+      "raw_fin": 523.753,
+      "montaje_inicio": 50.229,
+      "montaje_fin": 50.437,
+      "tramo": 21
+    },
+    {
+      "texto": "a",
+      "raw_inicio": 523.773,
+      "raw_fin": 523.793,
+      "montaje_inicio": 50.455,
+      "montaje_fin": 50.472,
+      "tramo": 21
+    },
+    {
+      "texto": "la",
+      "raw_inicio": 523.853,
+      "raw_fin": 523.914,
+      "montaje_inicio": 50.524,
+      "montaje_fin": 50.577,
+      "tramo": 21
+    },
+    {
+      "texto": "facultad,",
+      "raw_inicio": 523.974,
+      "raw_fin": 524.554,
+      "montaje_inicio": 50.63,
+      "montaje_fin": 51.134,
+      "tramo": 21
+    },
+    {
+      "texto": "recibir",
+      "raw_inicio": 524.574,
+      "raw_fin": 525.034,
+      "montaje_inicio": 51.151,
+      "montaje_fin": 51.551,
+      "tramo": 21
+    },
+    {
+      "texto": "sus",
+      "raw_inicio": 525.074,
+      "raw_fin": 525.214,
+      "montaje_inicio": 51.586,
+      "montaje_fin": 51.708,
+      "tramo": 21
+    },
+    {
+      "texto": "clases,",
+      "raw_inicio": 525.334,
+      "raw_fin": 525.774,
+      "montaje_inicio": 51.812,
+      "montaje_fin": 52.195,
+      "tramo": 21
+    },
+    {
+      "texto": "regresas,",
+      "raw_inicio": 525.794,
+      "raw_fin": 526.015,
+      "montaje_inicio": 52.212,
+      "montaje_fin": 52.404,
+      "tramo": 21
+    },
+    {
+      "texto": "estudias,",
+      "raw_inicio": 527.015,
+      "raw_fin": 527.675,
+      "montaje_inicio": 53.03,
+      "montaje_fin": 53.604,
+      "tramo": 21
+    },
+    {
+      "texto": "si",
+      "raw_inicio": 527.695,
+      "raw_fin": 527.735,
+      "montaje_inicio": 53.622,
+      "montaje_fin": 53.657,
+      "tramo": 21
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 542.523,
+      "raw_fin": 542.623,
+      "montaje_inicio": 54.098,
+      "montaje_fin": 54.185,
+      "tramo": 22
+    },
+    {
+      "texto": "pues",
+      "raw_inicio": 542.723,
+      "raw_fin": 542.943,
+      "montaje_inicio": 54.272,
+      "montaje_fin": 54.463,
+      "tramo": 22
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 542.963,
+      "raw_fin": 543.023,
+      "montaje_inicio": 54.481,
+      "montaje_fin": 54.533,
+      "tramo": 22
+    },
+    {
+      "texto": "vez",
+      "raw_inicio": 543.063,
+      "raw_fin": 543.184,
+      "montaje_inicio": 54.568,
+      "montaje_fin": 54.673,
+      "tramo": 22
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 543.224,
+      "raw_fin": 543.284,
+      "montaje_inicio": 54.708,
+      "montaje_fin": 54.76,
+      "tramo": 22
+    },
+    {
+      "texto": "cuando",
+      "raw_inicio": 543.344,
+      "raw_fin": 543.604,
+      "montaje_inicio": 54.812,
+      "montaje_fin": 55.038,
+      "tramo": 22
+    },
+    {
+      "texto": "salir",
+      "raw_inicio": 543.684,
+      "raw_fin": 543.904,
+      "montaje_inicio": 55.108,
+      "montaje_fin": 55.299,
+      "tramo": 22
+    },
+    {
+      "texto": "con",
+      "raw_inicio": 543.964,
+      "raw_fin": 544.064,
+      "montaje_inicio": 55.351,
+      "montaje_fin": 55.438,
+      "tramo": 22
+    },
+    {
+      "texto": "los",
+      "raw_inicio": 544.104,
+      "raw_fin": 544.204,
+      "montaje_inicio": 55.473,
+      "montaje_fin": 55.56,
+      "tramo": 22
+    },
+    {
+      "texto": "amigos.",
+      "raw_inicio": 544.284,
+      "raw_fin": 544.704,
+      "montaje_inicio": 55.63,
+      "montaje_fin": 55.995,
+      "tramo": 22
+    }
+  ],
+  "resumen": {
+    "duracion_s": 56.417,
+    "segmentos": 35,
+    "cortes_entre_tramos": 21,
+    "cortes_pausa": 13,
+    "silencio_quitado_s": 3.79,
+    "piso_db": -47.4,
+    "umbral_db": -37.4,
+    "velocidad": 1.15,
+    "pps_natural": 2.71,
+    "pps_resultante": 3.12
+  },
+  "avisos": [
+    "tramo 3: corte en habla continua en el final (318.14 → 318.14 s)",
+    "tramo 4: corte en habla continua en el final (340.46 → 340.465 s)",
+    "tramo 5: corte en habla continua en el final (344.61 → 344.606 s)",
+    "tramo 6: corte en habla continua en el final (347.58 → 347.619 s)",
+    "tramo 7: corte en habla continua en el inicio (347.82 → 347.819 s)",
+    "tramo 7: corte en habla continua en el final (349.12 → 349.119 s)",
+    "tramo 8: corte en habla continua en el inicio (349.72 → 349.719 s)",
+    "tramo 9: corte en habla continua en el inicio (380.34 → 380.337 s)",
+    "tramo 11: corte en habla continua en el final (397.74 → 397.744 s)",
+    "tramo 12: corte en habla continua en el inicio (399.77 → 399.766 s)",
+    "tramo 12: corte en habla continua en el final (401.17 → 401.247 s)",
+    "tramo 13: corte en habla continua en el inicio (401.73 → 401.728 s)",
+    "tramo 19: corte en habla continua en el inicio (510.51 → 510.51 s)",
+    "tramo 21: corte en habla continua en el inicio (519.5 → 519.496 s)"
+  ],
+  "archivo": "videos\\pbravo-medicina-reel-3\\MI VIDA COMO ESTUDIANTE DE MEDICINA - Dr. Andrés te explica medicina (1080p, h264).mp4",
+  "script": "videos\\pbravo-medicina-reel-3\\script-lock.json"
+}

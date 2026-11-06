@@ -1,0 +1,187 @@
+{
+  "fuente": "registro",
+  "ventana": {
+    "desde": "2026-11-04T13:37:29-03:00",
+    "hasta": "2026-11-05T22:11:19-03:00",
+    "aprobado": true
+  },
+  "sesiones": [
+    {
+      "ruta": "C:\\Users\\pablo\\.claude\\projects\\C--Users-pablo-Documents-icm-video-editor\\31d84a00-2aa5-4f08-9278-7d110c17ed0f.jsonl",
+      "formato": "claude-code",
+      "mensajes": 684,
+      "videos": [
+        "jeison-quintana-corte-reel"
+      ],
+      "lineas_rotas": 0
+    },
+    {
+      "ruta": "C:\\Users\\pablo\\.claude\\projects\\C--Users-pablo-Documents-icm-video-editor\\31d84a00-2aa5-4f08-9278-7d110c17ed0f\\subagents\\agent-a54dcbe05955b840c.jsonl",
+      "formato": "claude-code",
+      "mensajes": 14,
+      "videos": [],
+      "lineas_rotas": 0
+    }
+  ],
+  "por_modelo": {
+    "deepseek-flash": {
+      "mensajes": 698,
+      "entrada": 626317,
+      "cache_escritura_5m": 0,
+      "cache_escritura_1h": 0,
+      "cache_lectura": 81903104,
+      "salida": 366119,
+      "en_punta": 1,
+      "pago": "api",
+      "usd_api": 0.5598613860000003
+    }
+  },
+  "usd_api": 0.5598613860000003,
+  "usd_plan_equivalente": 0,
+  "prorrateo": {},
+  "usd_pagado": 0.5598613860000003,
+  "por_etapa": [
+    {
+      "etapa": "inicio",
+      "vuelta": 1,
+      "mensajes": 4,
+      "usd_api": 0.002772426
+    },
+    {
+      "etapa": "B01",
+      "vuelta": 1,
+      "mensajes": 45,
+      "usd_api": 0.026485008000000004
+    },
+    {
+      "etapa": "B02",
+      "vuelta": 1,
+      "mensajes": 0,
+      "usd_api": 0.0
+    },
+    {
+      "etapa": "B03",
+      "vuelta": 1,
+      "mensajes": 37,
+      "usd_api": 0.026633094000000003
+    },
+    {
+      "etapa": "B04",
+      "vuelta": 1,
+      "mensajes": 6,
+      "usd_api": 0.0073213919999999995
+    },
+    {
+      "etapa": "B05",
+      "vuelta": 1,
+      "mensajes": 2,
+      "usd_api": 0.0012564479999999999
+    },
+    {
+      "etapa": "B06",
+      "vuelta": 1,
+      "mensajes": 39,
+      "usd_api": 0.036351576
+    },
+    {
+      "etapa": "B07",
+      "vuelta": 1,
+      "mensajes": 3,
+      "usd_api": 0.0019086240000000003
+    },
+    {
+      "etapa": "B08",
+      "vuelta": 1,
+      "mensajes": 19,
+      "usd_api": 0.012617015999999998
+    },
+    {
+      "etapa": "B09",
+      "vuelta": 1,
+      "mensajes": 3,
+      "usd_api": 0.0018904259999999997
+    },
+    {
+      "etapa": "B10",
+      "vuelta": 1,
+      "mensajes": 7,
+      "usd_api": 0.00467211
+    },
+    {
+      "etapa": "B10b",
+      "vuelta": 1,
+      "mensajes": 206,
+      "usd_api": 0.19802242799999997
+    },
+    {
+      "etapa": "B10",
+      "vuelta": 2,
+      "mensajes": 5,
+      "usd_api": 0.0032771880000000003
+    },
+    {
+      "etapa": "B10b",
+      "vuelta": 2,
+      "mensajes": 31,
+      "usd_api": 0.018853067999999997
+    },
+    {
+      "etapa": "B10",
+      "vuelta": 3,
+      "mensajes": 7,
+      "usd_api": 0.0043436279999999996
+    },
+    {
+      "etapa": "B10b",
+      "vuelta": 3,
+      "mensajes": 27,
+      "usd_api": 0.021051516
+    },
+    {
+      "etapa": "B10",
+      "vuelta": 4,
+      "mensajes": 3,
+      "usd_api": 0.0017740200000000003
+    },
+    {
+      "etapa": "B10b",
+      "vuelta": 4,
+      "mensajes": 21,
+      "usd_api": 0.016462848
+    },
+    {
+      "etapa": "B10c",
+      "vuelta": 1,
+      "mensajes": 18,
+      "usd_api": 0.012187505999999999
+    },
+    {
+      "etapa": "B11",
+      "vuelta": 1,
+      "mensajes": 14,
+      "usd_api": 0.011869596000000001
+    },
+    {
+      "etapa": "B11 cambios",
+      "vuelta": 1,
+      "mensajes": 194,
+      "usd_api": 0.14543900999999998
+    },
+    {
+      "etapa": "B11",
+      "vuelta": 2,
+      "mensajes": 3,
+      "usd_api": 0.0021033600000000003
+    },
+    {
+      "etapa": "sin etapa",
+      "vuelta": null,
+      "mensajes": 4,
+      "usd_api": 0.0025690979999999997
+    }
+  ],
+  "avisos": [],
+  "usd_por_min_trabajo": {
+    "deepseek-flash": 0.0024917797759810116
+  }
+}

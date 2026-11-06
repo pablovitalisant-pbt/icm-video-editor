@@ -1,0 +1,27 @@
+{
+  "resto": "referencias\\edgarblessyou-DdHgeueyOug\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "voz": "referencias\\edgarblessyou-DdHgeueyOug\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "duracion_s": 22.663,
+  "voz_ref_dbfs": -22.6,
+  "tramos": [
+    {
+      "desde_s": 0.0,
+      "tonal": 0.44,
+      "hasta_s": 13.0,
+      "pulso": 0.56,
+      "nivel_dbfs": -14.7,
+      "bajo_la_voz_db": -7.9
+    }
+  ],
+  "tempo_bpm": 127.7,
+  "cobertura": 0.574,
+  "hay_musica": true,
+  "bajo_la_voz": null,
+  "constantes": {
+    "nivel_bajo_voz_ref_db": 26,
+    "nivel_bajo_voz_ventana_db": 22,
+    "tonal_min": 0.45,
+    "pulso_min": 0.5,
+    "cobertura_min": 0.25
+  }
+}

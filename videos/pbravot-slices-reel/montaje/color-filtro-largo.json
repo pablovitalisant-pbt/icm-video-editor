@@ -1,0 +1,39 @@
+{
+  "video": "videos\\pbravot-software-ia-sin-perder-control-largo\\montaje\\corte-sin-color.mp4",
+  "objetivo": {
+    "luma_media": 0.46,
+    "contraste": 0.82,
+    "saturacion": 0.44,
+    "temperatura": 0.0,
+    "tinte": -0.03,
+    "vineta": null
+  },
+  "antes": {
+    "luma_media": 0.4364,
+    "contraste": 0.7857,
+    "saturacion": 0.3507,
+    "temperatura": 0.0049,
+    "tinte": -0.0291,
+    "vineta": 1.3275
+  },
+  "despues": {
+    "luma_media": 0.4603,
+    "contraste": 0.8244,
+    "saturacion": 0.4378,
+    "temperatura": 0.0001,
+    "tinte": -0.0344,
+    "vineta": 1.308
+  },
+  "parametros": {
+    "B": 0.0301,
+    "C": 1.0559,
+    "S": 1.4993,
+    "T": -0.0075,
+    "G": -0.0012,
+    "V": 0.0
+  },
+  "filtro": "eq=brightness=0.0301:contrast=1.0559:saturation=1.4993,colorchannelmixer=rr=0.9925:gg=0.9988:bb=1.0075",
+  "vueltas": 4,
+  "en_limite": [],
+  "fuerza": 1.0
+}

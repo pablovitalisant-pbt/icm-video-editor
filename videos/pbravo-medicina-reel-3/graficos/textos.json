@@ -1,0 +1,23 @@
+{
+  "textos": [
+    { "desde_s": 6.551, "hasta_s": 10.250, "texto": "DOS", "grafico": "g02" },
+    { "desde_s": 6.551, "hasta_s": 10.250, "texto": "CAMINOS", "grafico": "g02" },
+    { "desde_s": 8.499, "hasta_s": 10.250, "texto": "3", "grafico": "g02" },
+    { "desde_s": 9.726, "hasta_s": 10.250, "texto": "2", "grafico": "g02" },
+    { "desde_s": 10.583, "hasta_s": 13.400, "texto": "3", "grafico": "g03" },
+    { "desde_s": 14.090, "hasta_s": 18.800, "texto": "1", "grafico": "g04" },
+    { "desde_s": 19.132, "hasta_s": 23.600, "texto": "1", "grafico": "g05" },
+    { "desde_s": 27.036, "hasta_s": 30.922, "texto": "1", "grafico": "g06" },
+    { "desde_s": 28.481, "hasta_s": 30.922, "texto": "2", "grafico": "g06" },
+    { "desde_s": 29.665, "hasta_s": 30.922, "texto": "3", "grafico": "g06" },
+    { "desde_s": 42.984, "hasta_s": 47.700, "texto": "1", "grafico": "g09" },
+    { "desde_s": 44.823, "hasta_s": 47.700, "texto": "2", "grafico": "g09" },
+    { "desde_s": 44.923, "hasta_s": 47.700, "texto": "3", "grafico": "g09" },
+    { "desde_s": 45.989, "hasta_s": 47.700, "texto": "4", "grafico": "g09" },
+    { "desde_s": 50.129, "hasta_s": 54.061, "texto": "1", "grafico": "g10" },
+    { "desde_s": 51.051, "hasta_s": 54.061, "texto": "2", "grafico": "g10" },
+    { "desde_s": 52.112, "hasta_s": 54.061, "texto": "3", "grafico": "g10" },
+    { "desde_s": 52.930, "hasta_s": 54.061, "texto": "4", "grafico": "g10" },
+    { "desde_s": 54.420, "hasta_s": 56.417, "texto": "¿Y TÚ, QUÉ HOSPITAL ELEGISTE? CUÉNTAME EN LOS COMENTARIOS.", "grafico": "CTA" }
+  ]
+}

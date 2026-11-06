@@ -1,0 +1,36 @@
+{
+  "g01": {
+    "tipo": "lista",
+    "marca": 3,
+    "items": [
+      {
+        "ic": "clipboard-text",
+        "txt": "Checklist del acuerdo"
+      },
+      {
+        "num": 1,
+        "txt": "Qué se hace"
+      },
+      {
+        "num": 2,
+        "txt": "Qué se entrega"
+      },
+      {
+        "num": 3,
+        "txt": "Plan B"
+      }
+    ]
+  },
+  "g02": {
+    "tipo": "frase",
+    "ic": "question",
+    "txt": "Hueco = pendiente",
+    "rojo": true
+  },
+  "g03": {
+    "tipo": "frase",
+    "ic": "users",
+    "txt": "2 lectores",
+    "sub": "una sola lectura"
+  }
+}

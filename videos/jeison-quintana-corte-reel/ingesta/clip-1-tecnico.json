@@ -1,0 +1,64 @@
+{
+  "archivo": "WhatsApp Video 2026-11-04 at 1.20.51 PM.mp4",
+  "ruta": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.20.51 PM.mp4",
+  "tamano_bytes": 140386225,
+  "contenedor": {
+    "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duracion_s": 1148.376729,
+    "bitrate_bps": 977980,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "video",
+      "codec": "h264",
+      "duracion_s": 1148.218511
+    },
+    {
+      "index": 1,
+      "tipo": "audio",
+      "codec": "aac",
+      "duracion_s": 1148.376729
+    }
+  ],
+  "video": {
+    "index": 0,
+    "codec": "h264",
+    "perfil": "High",
+    "pix_fmt": "yuv420p",
+    "ancho_guardado": 360,
+    "alto_guardado": 640,
+    "rotacion": 0,
+    "ancho": 360,
+    "alto": 640,
+    "relacion_aspecto": "9:16",
+    "fps_nominal": "30/1",
+    "fps_promedio": "1550745000/51669833",
+    "fps": 30.01258,
+    "cfr": false,
+    "n_frames": 34461,
+    "duracion_s": 1148.218511,
+    "bitrate_bps": 718030
+  },
+  "audio": {
+    "index": 1,
+    "codec": "aac",
+    "sample_rate": 48000,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 256004,
+    "duracion_s": 1148.376729,
+    "loudness": {
+      "integrado_lufs": -21.0,
+      "rango_lra": 4.7,
+      "pico_verdadero_dbtp": -0.3
+    }
+  },
+  "tiempo": {
+    "base": "vfr",
+    "fps": 30.01258,
+    "regla": "cuadro = el de t_s más cercano sin pasarse, en archivo_frames",
+    "archivo_frames": "clip-1-tecnico.frames.csv"
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "palabras": 182,
+  "lineas": [
+    {
+      "numero": 1,
+      "texto": "en cada semestre pues puedes elegir el hospital donde quieres cursar ese ciclo clínico",
+      "tomas": [
+        {
+          "desde_i": 0,
+          "hasta_i": 12,
+          "desde": 0.311,
+          "hasta": 5.514,
+          "similitud": 0.963,
+          "dicho": "en cada semestre puedes elegir el hospital donde quieres cursar ese ciclo clínico"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "texto": "los hospitales los que son de primer nivel es donde te dejan realizar mayores procedimientos",
+      "tomas": [
+        {
+          "desde_i": 13,
+          "hasta_i": 27,
+          "desde": 5.675,
+          "hasta": 11.298,
+          "similitud": 1.0,
+          "dicho": "los hospitales los que son de primer nivel es donde te dejan realizar mayores procedimientos"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "texto": "en los de tercer nivel pues obviamente va a saber patologías que no se ven muy comúnmente; en los de primer nivel o segundo nivel vas a ver muchas de las patologías que te vas a enfrentar",
+      "tomas": [
+        {
+          "desde_i": 28,
+          "hasta_i": 64,
+          "desde": 11.598,
+          "hasta": 21.965,
+          "similitud": 0.946,
+          "dicho": "en los de tercer nivel pues obviamente vas a ver patologías que no se ven muy comúnmente en los de primer nivel o segundo nivel vas a ver muchas de las patologías que te vas a enfrentar"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "texto": "elegí un hospital de primer nivel y allí nos dejaban realizar muchos procedimientos: que si hacer notas de evolución, que si sacar muestras, sacar gasometrías",
+      "tomas": [
+        {
+          "desde_i": 65,
+          "hasta_i": 87,
+          "desde": 21.985,
+          "hasta": 31.132,
+          "similitud": 0.917,
+          "dicho": "elegí un hospital de primer nivel allí nos dejaban realizar muchos procedimientos que si hacernotras de evolución que si sacar muestras sacar gasometrías"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "texto": "cuando llegas a la parte de internado pues te das cuenta que todo eso te sirvió mucho",
+      "tomas": [
+        {
+          "desde_i": 88,
+          "hasta_i": 104,
+          "desde": 31.333,
+          "hasta": 35.3,
+          "similitud": 1.0,
+          "dicho": "cuando llegas a la parte de internado pues te das cuenta que todo eso te sirvió mucho"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "texto": "entonces eso te genera confianza y te desenvolves mucho mejor",
+      "tomas": [
+        {
+          "desde_i": 105,
+          "hasta_i": 114,
+          "desde": 35.5,
+          "hasta": 38.947,
+          "similitud": 0.9,
+          "dicho": "entonces esto te genera confianza y te desenvolves mucho mejor"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "texto": "una anécdota que igual me gustaría compartirles",
+      "tomas": [
+        {
+          "desde_i": 115,
+          "hasta_i": 121,
+          "desde": 39.227,
+          "hasta": 42.373,
+          "similitud": 1.0,
+          "dicho": "una anécdota que igual me gustaría compartirles"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "texto": "fue urgencias pediatría",
+      "tomas": [
+        {
+          "desde_i": 123,
+          "hasta_i": 124,
+          "desde": 42.874,
+          "hasta": 43.435,
+          "similitud": 0.8,
+          "dicho": "fue urgencias"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "texto": "al menos yo sentí que eso fue un parte de aguas",
+      "tomas": [
+        {
+          "desde_i": 126,
+          "hasta_i": 136,
+          "desde": 44.297,
+          "hasta": 46.761,
+          "similitud": 1.0,
+          "dicho": "al menos yo sentí que eso fue un parte de aguas"
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "texto": "ya como que tú te vas exigiendo día con día como para desenvolverte un poco mejor",
+      "tomas": [
+        {
+          "desde_i": 137,
+          "hasta_i": 152,
+          "desde": 46.961,
+          "hasta": 51.089,
+          "similitud": 1.0,
+          "dicho": "ya como que tú te vas exigiendo día con día como para desenvolverte un poco mejor"
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "texto": "la vida de un estudiante de medicina se basa en",
+      "tomas": [
+        {
+          "desde_i": 153,
+          "hasta_i": 162,
+          "desde": 51.249,
+          "hasta": 52.912,
+          "similitud": 1.0,
+          "dicho": "la vida de un estudiante de medicina se basa en"
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "texto": "en llegar a la facultad, recibir sus clases, regresas, estudias",
+      "tomas": [
+        {
+          "desde_i": 162,
+          "hasta_i": 171,
+          "desde": 52.872,
+          "hasta": 56.76,
+          "similitud": 0.9,
+          "dicho": "en llegar a la facultad, recibir sus clases, degresas, estudias"
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "texto": "y pues de vez en cuando salir con los amigos.",
+      "tomas": [
+        {
+          "desde_i": 172,
+          "hasta_i": 181,
+          "desde": 56.78,
+          "hasta": 58.984,
+          "similitud": 1.0,
+          "dicho": "y pues de vez en cuando salir con los amigos"
+        }
+      ]
+    }
+  ],
+  "cadena": [
+    {
+      "desde_i": 0,
+      "hasta_i": 12,
+      "desde": 0.311,
+      "hasta": 5.514,
+      "similitud": 0.963,
+      "dicho": "en cada semestre puedes elegir el hospital donde quieres cursar ese ciclo clínico",
+      "numero": 1,
+      "texto": "en cada semestre pues puedes elegir el hospital donde quieres cursar ese ciclo clínico"
+    },
+    {
+      "desde_i": 13,
+      "hasta_i": 27,
+      "desde": 5.675,
+      "hasta": 11.298,
+      "similitud": 1.0,
+      "dicho": "los hospitales los que son de primer nivel es donde te dejan realizar mayores procedimientos",
+      "numero": 2,
+      "texto": "los hospitales los que son de primer nivel es donde te dejan realizar mayores procedimientos"
+    },
+    {
+      "desde_i": 28,
+      "hasta_i": 64,
+      "desde": 11.598,
+      "hasta": 21.965,
+      "similitud": 0.946,
+      "dicho": "en los de tercer nivel pues obviamente vas a ver patologías que no se ven muy comúnmente en los de primer nivel o segundo nivel vas a ver muchas de las patologías que te vas a enfrentar",
+      "numero": 3,
+      "texto": "en los de tercer nivel pues obviamente va a saber patologías que no se ven muy comúnmente; en los de primer nivel o segundo nivel vas a ver muchas de las patologías que te vas a enfrentar"
+    },
+    {
+      "desde_i": 65,
+      "hasta_i": 87,
+      "desde": 21.985,
+      "hasta": 31.132,
+      "similitud": 0.917,
+      "dicho": "elegí un hospital de primer nivel allí nos dejaban realizar muchos procedimientos que si hacernotras de evolución que si sacar muestras sacar gasometrías",
+      "numero": 4,
+      "texto": "elegí un hospital de primer nivel y allí nos dejaban realizar muchos procedimientos: que si hacer notas de evolución, que si sacar muestras, sacar gasometrías"
+    },
+    {
+      "desde_i": 88,
+      "hasta_i": 104,
+      "desde": 31.333,
+      "hasta": 35.3,
+      "similitud": 1.0,
+      "dicho": "cuando llegas a la parte de internado pues te das cuenta que todo eso te sirvió mucho",
+      "numero": 5,
+      "texto": "cuando llegas a la parte de internado pues te das cuenta que todo eso te sirvió mucho"
+    },
+    {
+      "desde_i": 105,
+      "hasta_i": 114,
+      "desde": 35.5,
+      "hasta": 38.947,
+      "similitud": 0.9,
+      "dicho": "entonces esto te genera confianza y te desenvolves mucho mejor",
+      "numero": 6,
+      "texto": "entonces eso te genera confianza y te desenvolves mucho mejor"
+    },
+    {
+      "desde_i": 115,
+      "hasta_i": 121,
+      "desde": 39.227,
+      "hasta": 42.373,
+      "similitud": 1.0,
+      "dicho": "una anécdota que igual me gustaría compartirles",
+      "numero": 7,
+      "texto": "una anécdota que igual me gustaría compartirles"
+    },
+    {
+      "desde_i": 123,
+      "hasta_i": 124,
+      "desde": 42.874,
+      "hasta": 43.435,
+      "similitud": 0.8,
+      "dicho": "fue urgencias",
+      "numero": 8,
+      "texto": "fue urgencias pediatría"
+    },
+    {
+      "desde_i": 126,
+      "hasta_i": 136,
+      "desde": 44.297,
+      "hasta": 46.761,
+      "similitud": 1.0,
+      "dicho": "al menos yo sentí que eso fue un parte de aguas",
+      "numero": 9,
+      "texto": "al menos yo sentí que eso fue un parte de aguas"
+    },
+    {
+      "desde_i": 137,
+      "hasta_i": 152,
+      "desde": 46.961,
+      "hasta": 51.089,
+      "similitud": 1.0,
+      "dicho": "ya como que tú te vas exigiendo día con día como para desenvolverte un poco mejor",
+      "numero": 10,
+      "texto": "ya como que tú te vas exigiendo día con día como para desenvolverte un poco mejor"
+    },
+    {
+      "desde_i": 153,
+      "hasta_i": 162,
+      "desde": 51.249,
+      "hasta": 52.912,
+      "similitud": 1.0,
+      "dicho": "la vida de un estudiante de medicina se basa en",
+      "numero": 11,
+      "texto": "la vida de un estudiante de medicina se basa en"
+    },
+    null,
+    {
+      "desde_i": 172,
+      "hasta_i": 181,
+      "desde": 56.78,
+      "hasta": 58.984,
+      "similitud": 1.0,
+      "dicho": "y pues de vez en cuando salir con los amigos",
+      "numero": 13,
+      "texto": "y pues de vez en cuando salir con los amigos."
+    }
+  ],
+  "tramo": {
+    "desde": 0.311,
+    "hasta": 58.984,
+    "desde_mmss": "00:00",
+    "hasta_mmss": "00:58",
+    "duracion_s": 58.673,
+    "lineas_cubiertas": 12,
+    "lineas_total": 13,
+    "sin_ubicar": [
+      12
+    ]
+  },
+  "archivo": "videos\\pbravo-medicina-reel\\montaje\\qa-narrativo\\corte.json",
+  "texto": "videos\\pbravo-medicina-reel\\montaje\\guion-corte.txt",
+  "umbral": 0.6,
+  "ventana": 120.0
+}

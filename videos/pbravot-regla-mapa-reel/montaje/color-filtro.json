@@ -1,0 +1,39 @@
+{
+  "video": "videos\\pbravot-regla-mapa-reel\\montaje\\corte.mp4",
+  "objetivo": {
+    "luma_media": 0.461,
+    "contraste": 0.782,
+    "saturacion": 0.258,
+    "temperatura": 0.049,
+    "tinte": 0.001,
+    "vineta": null
+  },
+  "antes": {
+    "luma_media": 0.4243,
+    "contraste": 0.8048,
+    "saturacion": 0.3679,
+    "temperatura": 0.0321,
+    "tinte": -0.0361,
+    "vineta": 0.9986
+  },
+  "despues": {
+    "luma_media": 0.4488,
+    "contraste": 0.7884,
+    "saturacion": 0.291,
+    "temperatura": 0.0449,
+    "tinte": -0.005,
+    "vineta": 0.9943
+  },
+  "parametros": {
+    "B": 0.0161,
+    "C": 0.9552,
+    "S": 0.7544,
+    "T": 0.0211,
+    "G": 0.0279,
+    "V": 0.0
+  },
+  "filtro": "eq=brightness=0.0161:contrast=0.9552:saturation=0.7544,colorchannelmixer=rr=1.0211:gg=1.0279:bb=0.9789",
+  "vueltas": 3,
+  "en_limite": [],
+  "fuerza": 0.8
+}

@@ -1,0 +1,101 @@
+{
+  "referencia": "ali-abdaal-gtRqbbiWU30",
+  "fecha": "2026-10-01",
+  "fuentes": {
+    "voz": "audio/voz.json",
+    "sfx": "audio/sfx/sfx.json",
+    "hojas_sfx": [
+      "audio/sfx/hojas/sfx_01.png"
+    ],
+    "espectrogramas": [
+      "audio/_exploracion/resto_espectro_completo.png",
+      "audio/_exploracion/resto_espectro_0-40s.png",
+      "audio/_exploracion/pausa_398-406.png",
+      "audio/_exploracion/mix_0-8s.png"
+    ],
+    "medidas": "audio/reference.wav y la separacion de Demucs (audio/demucs/htdemucs/reference/)"
+  },
+  "voz": {
+    "integrado_lufs": -18.2,
+    "rango_lra": 3.7,
+    "pico_verdadero_dbtp": -4.0,
+    "palabras_por_s": 4.13,
+    "tiempo_hablando_pct": 68.2,
+    "pausas_mas_03": 146,
+    "pausas_mas_06": 20,
+    "pausa_max_s": 1.8,
+    "mediana_entre_palabras_s": 0.0,
+    "p90_entre_palabras_s": 0.2,
+    "tono_mediana_hz": 97.8,
+    "tono_rango_p10_p90_st": 9.3,
+    "movimiento_st_por_s": 22.3,
+    "lectura": "voz muy pareja y comprimida (3,7 LU de rango), habla rapida y continua (4,13 palabras/s, 68 % del tiempo hablando) con silencios cortos (solo 20 pausas de mas de 0,6 s en 10,6 min; la mas larga, 1,8 s). Es lo que sostiene el video: la imagen casi no cambia, la voz no para."
+  },
+  "musica": {
+    "hay": "parcial",
+    "medida": "el resto separado por Demucs da -42,6 LUFS integrada (24 dB bajo la voz) y no hay notas sostenidas en el espectrograma del video completo; en las pausas largas el mix queda entre -17 y -33 dBFS, o sea que hay algo de fondo a bajo nivel.",
+    "donde": "clara en el gancho (0-10 s, resto a -32,8 dBFS contra -47 dBFS del resto del video) y en el cierre (620-634 s, -44 dBFS).",
+    "lectura": "no hay cama musical sostenida que se distinga por encima del tono de sala; si hay musica, queda muy por debajo y constante. No se puede afirmar que exista en todo el tramo.",
+    "declarada": "no dicho",
+    "tramos": [
+      {
+        "desde_s": 0.0,
+        "hasta_s": 6.0,
+        "bajo_la_voz_db": 10.6
+      },
+      {
+        "desde_s": 625.0,
+        "hasta_s": 633.5,
+        "bajo_la_voz_db": 22.4
+      }
+    ],
+    "bajo_la_voz_db": 22.4,
+    "ducking_db": null,
+    "tempo_bpm": 125.0,
+    "medido_con": "analisis/audio/musica.json (musica.py, 2026-10-04)"
+  },
+  "efectos": {
+    "candidatos": 8,
+    "clasificados": {
+      "MUSICA_GANCHO": 8,
+      "GOLPE_GRAVE": 0,
+      "DROP_BOOM": 0,
+      "PING": 0,
+      "CLICK": 0,
+      "TICS_CONTADOR": 0,
+      "WHOOSH": 0,
+      "RISER": 0,
+      "CIERRE": 0,
+      "FOLEY": 0,
+      "COLA": 0,
+      "DESCARTE_VOZ": 0
+    },
+    "donde": "los 8 candidatos caen entre 0,35 y 5,45 s, todos en banda media, con subidas y bajadas graduales de 1-3 s: es la musica del gancho, no efectos.",
+    "en_el_gancho": "8 de 8",
+    "despues": "0 candidatos por encima del umbral en los 630 s restantes: la imagen cambia 30 veces mas sin ningun efecto sonoro.",
+    "sincronia": "no hay efectos que sincronizar: mediana del delta contra el evento mas cercano 225 ms, pero sobre sonidos musicales",
+    "lectura": "el referente NO disena sonido: ni golpes, ni pings, ni whooshes. El unico sonido no-voz es la musica del gancho y del cierre."
+  },
+  "reglas_sincronia": [
+    "No hay efectos de sonido que seguir: no se puede extraer una regla de sincronia imagen-sonido de esta referencia.",
+    "La musica aparece solo en el gancho y el cierre, no bajo la voz del desarrollo."
+  ],
+  "mezcla": {
+    "voz_lufs": -18.2,
+    "resto_lufs": -42.6,
+    "voz_sobre_fondo_db": 26.0,
+    "lectura": "mezcla seca, centrada en la voz, sin procesado audible ni ducking que se pueda medir"
+  },
+  "no_observado": [
+    "golpes graves",
+    "drops",
+    "pings",
+    "clicks",
+    "tics de contador",
+    "whooshes",
+    "risers",
+    "sonido de cierre",
+    "foley de escena",
+    "ducking de musica bajo la voz"
+  ]
+}

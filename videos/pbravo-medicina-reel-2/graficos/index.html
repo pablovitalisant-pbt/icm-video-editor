@@ -1,0 +1,580 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Hanken';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'ArchivoNarrow';src:url('../../../_sistema/fuentes/ArchivoNarrow-wght.ttf');font-weight:400 700;font-display:block}
+  @font-face{font-family:'Hanken Grotesk';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, clamp, rng } from '../../../_sistema/motor/anima.mjs';
+import { medidor, ajustarTexto, cajaTexto, dibujarTexto } from '../../../_sistema/motor/texto.mjs';
+import { cargarSubtitulos, dibujarSubtitulo } from '../../../_sistema/motor/subtitulos.mjs';
+
+const g = document.getElementById('c').getContext('2d');
+const AN = 1080, AL = 1920;
+
+const PAPEL = '#F1EDE6', BORDE = '#FFFDF8', TINTA = '#0D0D0D';
+const ROJO = '#E61316', AMARILLO = '#FCC304', AZUL = '#484890', OCRE = '#C07848';
+
+// la banda de tinta del pie y la altura del subtitulo (tomas.md)
+const BANDA_Y0 = 1085, BANDA_Y1 = 1288, SUB_Y = 1190;
+
+const letras = Promise.all([
+  ...[400, 700, 900].map((w) => document.fonts.load(`${w} 64px "Hanken"`)),
+  ...[400, 700].map((w) => document.fonts.load(`${w} 64px "ArchivoNarrow"`)),
+  ...[400, 700].map((w) => document.fonts.load(`${w} 64px "Hanken Grotesk"`)),
+]);
+
+// ---------- papel: grano fino y alguna mancha de tinta clara (guia.md 1) ----------
+const papelCapa = document.createElement('canvas');
+papelCapa.width = AN; papelCapa.height = AL;
+{
+  const p = papelCapa.getContext('2d');
+  p.fillStyle = PAPEL; p.fillRect(0, 0, AN, AL);
+  p.fillStyle = 'rgba(255,253,248,0.18)';
+  for (const [mx, my, mr, sem] of [[170, 280, 190, 3], [930, 1520, 210, 4], [790, 600, 150, 5]]) {
+    const pts = new Array(16).fill(0).map((_, i) => {
+      const r2 = rng(sem), a = (i / 16) * 6.2832, j = 1 + (r2() - 0.5) * 0.7;
+      return [mx + Math.cos(a) * mr * j, my + Math.sin(a) * mr * 0.75 * j];
+    });
+    const pp = new Path2D(); pts.forEach(([x, y], i) => i ? pp.lineTo(x, y) : pp.moveTo(x, y)); pp.closePath();
+    p.fill(pp);
+  }
+  const r = rng(9);
+  p.fillStyle = 'rgba(13,13,13,0.045)';
+  for (let i = 0; i < 3200; i++) p.fillRect(r() * AN, r() * AL, 1 + r() * 2.5, 1 + r() * 2.5);
+}
+
+// ---------- herramientas (guia.md 2, 3, 6, 7, 8) ----------
+const pathDe = (pts) => { const p = new Path2D(); pts.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath(); return p; };
+
+function ventana(cx, cy, w, h, semilla, salto = 18, n = 18) {
+  const r = rng(semilla), pts = [];
+  for (let i = 0; i < n; i++) {
+    let d = (i / n) * 2 * (w + h), x, y, nx, ny;
+    if (d < w) { x = -w / 2 + d; y = -h / 2; nx = 0; ny = -1; }
+    else if ((d -= w) < h) { x = w / 2; y = -h / 2 + d; nx = 1; ny = 0; }
+    else if ((d -= h) < w) { x = w / 2 - d; y = h / 2; nx = 0; ny = 1; }
+    else { d -= w; x = -w / 2; y = h / 2 - d; nx = -1; ny = 0; }
+    const j = (r() - 0.5) * 2 * salto;
+    pts.push([cx + x + nx * j, cy + y + ny * j]);
+  }
+  return pts;
+}
+
+function manchon(cx, cy, rx, ry, semilla, salto = 12, n = 22) {
+  const r = rng(semilla), pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 6.2832, j = (r() - 0.5) * 2 * salto;
+    pts.push([cx + Math.cos(a) * (rx + j), cy + Math.sin(a) * (ry + j)]);
+  }
+  return pts;
+}
+
+function pegar(pts, e, dibujar, borde = 12) {
+  const p = pathDe(pts);
+  g.save(); g.lineJoin = 'round';
+  g.translate(12 * e, 16 * e); g.fillStyle = 'rgba(13,13,13,0.22)'; g.fill(p); g.translate(-12 * e, -16 * e);
+  g.strokeStyle = BORDE; g.lineWidth = borde * 2; g.stroke(p);
+  g.save(); g.clip(p); dibujar(); g.restore();
+  g.restore();
+}
+
+function girado(cx, cy, grados) { g.translate(cx, cy); g.rotate(grados * Math.PI / 180); g.translate(-cx, -cy); }
+
+function trazo(pts, progreso = 1, ancho = 6, color = TINTA, amp = 5, semilla = 1) {
+  // con progreso 0 no se dibuja nada: el trozo minimo de 2 puntos se veia como
+  // un trazo suelto en los cuadros previos al golpe
+  if (clamp(progreso) <= 0) return;
+  const r = rng(semilla), todos = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+    const pasos = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / 24));
+    for (let k = 0; k < pasos; k++) {
+      const t = k / pasos;
+      todos.push([x0 + (x1 - x0) * t + (r() - 0.5) * 2 * amp, y0 + (y1 - y0) * t + (r() - 0.5) * 2 * amp]);
+    }
+  }
+  todos.push(pts[pts.length - 1].slice());
+  const n = Math.max(2, Math.round(todos.length * clamp(progreso)));
+  g.strokeStyle = color; g.lineWidth = ancho; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath();
+  for (let i = 0; i < n; i++) i ? g.lineTo(todos[i][0], todos[i][1]) : g.moveTo(todos[i][0], todos[i][1]);
+  g.stroke();
+}
+
+function trama(x, y, w, h, paso = 16, alfa = 0.22, radio = 3.4, color = 'rgba(13,13,13,', modo = 'source-over') {
+  g.save(); g.globalCompositeOperation = modo; g.fillStyle = color + alfa + ')';
+  for (let yy = y, fila = 0; yy < y + h; yy += paso, fila++) {
+    for (let xx = x + (fila % 2 ? paso / 2 : 0); xx < x + w; xx += paso) {
+      g.beginPath(); g.arc(xx, yy, radio, 0, 6.2832); g.fill();
+    }
+  }
+  g.restore();
+}
+
+function texto(s, x, y, peso, tam, familia, color = TINTA, alineado = 'center') {
+  g.fillStyle = color; g.font = `${peso} ${tam}px "${familia}"`;
+  g.textAlign = alineado; g.textBaseline = 'alphabetic'; g.fillText(s, x, y);
+}
+
+// ---------- texto medido primero (A-044) ----------
+const TRACK = 9;
+const medirH = medidor(g, 'Hanken', 900);
+const medirA0 = medidor(g, 'ArchivoNarrow', 700);
+const medirA = (s, px) => medirA0(s, px) + TRACK * Math.max(0, s.length - 1);
+
+function ajustar(familia, s, letra_max, ancho_max, lineas_max = 2) {
+  return ajustarTexto(familia === 'Hanken' ? medirH : medirA, s, {
+    ancho_max, letra_max, letra_min: 56, lineas_max, alto_max: 4000,
+  });
+}
+function pintar(a, cx, yTop, o = {}) {
+  const fuente = o.fuente || 'Hanken', peso = o.peso || 900, color = o.color || TINTA;
+  const caja = cajaTexto(a, cx, yTop, { alinear: 'centro' });
+  g.save();
+  if (o.track) g.letterSpacing = `${TRACK}px`;
+  dibujarTexto(g, a, caja, { fuente, peso, color, alinear: 'centro' });
+  g.restore();
+  return caja;
+}
+// titular de una o dos palabras (cabe siempre: los tamanos se eligieron con ancho_max)
+function titular(s, cx, yTop, letra_max, ancho_max, o = {}) {
+  const a = ajustar('Hanken', s, letra_max, ancho_max, o.lineas_max || 1);
+  return { caja: pintar(a, cx, yTop, { color: o.color || TINTA }), a };
+}
+function etiqueta(s, cx, yTop, letra = 58, color = TINTA) {
+  const a = ajustar('ArchivoNarrow', s, letra, 900, 1);
+  return pintar(a, cx, yTop, { fuente: 'ArchivoNarrow', peso: 700, color, track: true });
+}
+
+// ---------- piezas ----------
+// tarjeta rasgada de color plano (el que llama ya puso el giro y el resorte)
+function placa(cx, cy, w, h, semilla, e, color, salto = 12) {
+  if (e <= 0) return;
+  pegar(ventana(cx, cy, w, h, semilla, salto, 18), e, () => {
+    g.fillStyle = color; g.fillRect(cx - w / 2 - 60, cy - h / 2 - 60, w + 120, h + 120);
+    if (color === TINTA) trama(cx - w / 2, cy - h / 2, w, h, 14, 0.2, 3, 'rgba(241,237,230,');
+  }, 12);
+}
+
+// ojo dibujado a mano: ab = 0 cerrado (una linea), ab = 1 abierto
+function ojoDibujo(cx, cy, rx, ab, semilla) {
+  const a = clamp(ab);
+  const ry = rx * 0.62 * (0.10 + a * 0.90);
+  const sup = [], inf = [];
+  for (let i = 0; i <= 10; i++) {
+    const u = i / 10, x = cx - rx + 2 * rx * u;
+    sup.push([x, cy - Math.sin(Math.PI * u) * ry]);
+    inf.push([x, cy + Math.sin(Math.PI * u) * ry * 0.9]);
+  }
+  const ancho = Math.max(5, rx * 0.05);
+  trazo(sup, 1, ancho, TINTA, rx * 0.035, semilla);
+  trazo(inf, 1, ancho, TINTA, rx * 0.035, semilla + 1);
+  if (a > 0.05) {
+    const r = rx * 0.32 * Math.min(1, a * 1.25);
+    g.save();
+    g.beginPath(); g.arc(cx, cy + ry * 0.08, r, 0, 6.2832); g.fillStyle = TINTA; g.fill();
+    g.beginPath(); g.arc(cx - r * 0.3, cy - r * 0.25, r * 0.3, 0, 6.2832); g.fillStyle = PAPEL; g.fill();
+    g.restore();
+  }
+}
+
+// la persona pegada en una ventana rasgada; debajo, la banda de tinta del pie
+// ojoY: donde caen los ojos en el lienzo · s: escala · w: ancho de la ventana
+function busto(pers, o) {
+  const s = o.s || 0.8, ojoY = o.ojoY || 620, cx = o.cx;
+  const w = o.w || 760, arriba = o.arriba || 200, abajo = o.abajo || 1152;
+  const dy = ojoY - 240 * s, dx = cx - 540 * s;
+  const top = dy + arriba * s, bot = dy + abajo * s;
+  const cy = (top + bot) / 2, h = bot - top;
+  const e = o.e === undefined ? 1 : clamp(o.e);
+  const pts = ventana(cx, cy, w, h, o.semilla, 22, 22), p = pathDe(pts);
+  g.save(); girado(cx, cy, o.giro || 0);
+  pegar(pts, e, () => {
+    // la sombra de pegar() tine el recorte entero: el interior vuelve a ser papel
+    g.fillStyle = PAPEL; g.fill(p);
+    g.drawImage(pers, dx, dy, AN * s, AL * s);
+    // el raw trae la cabeza cortada en su borde de arriba: un borde rasgado la remata
+    g.fillStyle = PAPEL;
+    g.fill(pathDe(ventana(cx, dy - 94, w + 90, 240, (o.semilla || 1) + 7, 20, 16)));
+    trama(cx - w / 2 - 20, cy - h / 2 - 20, w + 40, h + 40, 16, 0.10, 3.2);
+  }, 12);
+  g.restore();
+  banda(e);
+}
+
+// la tira de tinta del pie: va encima de la persona y debajo de todo lo demas
+function banda(e = 1) {
+  const r = rng(301), arriba = [], abajo = [];
+  for (let i = 0; i <= 12; i++) {
+    const x = -20 + (i / 12) * 1120;
+    arriba.push([x, BANDA_Y0 + (r() - 0.5) * 26]);
+    abajo.push([x, BANDA_Y1 + (r() - 0.5) * 30]);
+  }
+  const p = pathDe([...arriba, ...abajo.reverse()]);
+  g.save();
+  g.translate(0, (1 - e) * 120);
+  g.fillStyle = TINTA; g.fill(p);
+  g.save(); g.clip(p); trama(-20, BANDA_Y0 - 30, 1120, BANDA_Y1 - BANDA_Y0 + 60, 15, 0.15, 3.2, 'rgba(241,237,230,'); g.restore();
+  g.restore();
+}
+
+// ---------- la persona, siempre como recorte de foto a un lado ----------
+// El raw es un plano cerrado: la cara va de x 90 a 900 y de y 0 a 700 (los ojos en
+// 190-270, la boca en 500-580). A 0.52 el recorte entra entero en el lienzo y deja
+// libre la franja del otro lado, que es donde vive todo lo que se lee.
+const ESC = 0.52, VENT_W = 620, LADOS = { izq: 380, der: 700 };
+function recorte(pers, lado, o = {}) {
+  busto(pers, {
+    cx: LADOS[lado], ojoY: o.ojoY || 430, s: o.s || ESC, w: o.w || VENT_W,
+    semilla: o.semilla, giro: o.giro || 0, e: o.e, arriba: -600, abajo: 1890,
+  });
+}
+
+// la tira de papel rasgada con el titular encima: el pie de todos los graficos
+function cartel(s, cx, cy, w, h, semilla, e, letra, ancho, o = {}) {
+  g.save(); girado(cx, cy, o.giro || 0); placa(cx, cy, w, h, semilla, e, o.fondo || PAPEL, 12); g.restore();
+  if (e <= 0) return;
+  g.save(); g.translate(0, (1 - clamp(e)) * 70);
+  titular(s, cx, cy - h / 2 + 34, letra, ancho, { lineas_max: o.lineas_max || 1, color: o.color || TINTA });
+  g.restore();
+}
+
+// ---------- el cuadro en que no hay grafico: solo la persona y el papel ----------
+const HUECOS = [
+  { ini: 4.30, lado: 'izq', semilla: 101, giro: 2, ojoY: 430 },
+  { ini: 8.03, lado: 'der', semilla: 102, giro: -2, ojoY: 440 },
+  { ini: 15.95, lado: 'izq', semilla: 103, giro: 3, ojoY: 425 },
+  { ini: 18.86, lado: 'der', semilla: 104, giro: -3, ojoY: 435 },
+  { ini: 22.30, lado: 'izq', semilla: 105, giro: 2, ojoY: 430 },
+  { ini: 30.24, lado: 'der', semilla: 106, giro: -2, ojoY: 440 },
+  { ini: 35.60, lado: 'izq', semilla: 107, giro: 3, ojoY: 430 },
+  { ini: 39.90, lado: 'der', semilla: 108, giro: -3, ojoY: 435 },
+  { ini: 46.08, lado: 'izq', semilla: 109, giro: 2, ojoY: 430 },
+  { ini: 50.79, lado: 'der', semilla: 112, giro: -2, ojoY: 440 },
+];
+function hueco(t, pers, o) {
+  const e = springDe(t - o.ini, 'jugueton');
+  recorte(pers, o.lado, { semilla: o.semilla, ojoY: o.ojoY, giro: o.giro + (1 - e) * 6, e });
+}
+
+// ---------- g01 (0,00-4,30) el parteaguas: tajo, antes y despues ----------
+function g01(t, pers) {
+  const e = springDe(t - 1.364, 'jugueton');
+  const e2 = springDe(t - 1.812, 'jugueton');
+  const e3 = springDe(t - 3.388, 'jugueton');
+  recorte(pers, 'der', { semilla: 11, giro: 3 - 3 * clamp(e), e: springDe(t, 'jugueton') });
+  // el tajo: la raya roja temblorosa que separa el papel de la foto
+  trazo([[408, -20], [400, 460], [410, 900], [402, 1400], [409, 1940]], clamp((t - 1.364) / 0.7), 24, ROJO, 6, 3);
+  // ANTES, en la franja libre
+  g.save(); g.translate(-(1 - clamp(e2)) * 50, (1 - clamp(e2)) * 30); girado(230, 430, -4);
+  placa(230, 430, 270, 160, 12, e2, PAPEL, 10); g.restore();
+  g.save(); g.translate(-(1 - clamp(e2)) * 50, 0); etiqueta('ANTES', 230, 398, 62); g.restore();
+  // DESPUES, grande, bajo la barbilla
+  cartel('DESPUÉS', 540, 930, 960, 280, 14, e, 190, 860, { giro: 2 - (1 - clamp(e)) * 5 });
+  // los cuadraditos que caen encima
+  const cua = [[150, 560, 130, 120, ROJO], [330, 660, 110, 110, TINTA], [170, 1040, 150, 110, TINTA], [930, 1020, 130, 120, ROJO], [960, 820, 120, 130, TINTA]];
+  cua.forEach(([x, y, w, h, c], i) => {
+    const ei = Math.max(0, clamp(e3 - i * 0.07));
+    if (ei <= 0) return;
+    g.save(); girado(x, y, -7 + (1 - ei) * 12); placa(x, y, w, h, 30 + i, ei, c); g.restore();
+  });
+}
+
+// ---------- g02 (4,62-8,03) la promesa: el cuadernillo abierto ----------
+function g02(t, pers) {
+  const e = springDe(t - 4.625, 'jugueton');
+  const e2 = springDe(t - 7.03, 'jugueton');
+  recorte(pers, 'izq', { semilla: 21, giro: -5 + 5 * clamp(e), e });
+  // el cuadernillo abierto, en la franja libre
+  g.save(); girado(850, 480, -6 + (1 - clamp(e)) * 12); placa(850, 480, 300, 420, 22, e, PAPEL, 12); g.restore();
+  trazo([[850, 280], [846, 480], [853, 680]], clamp(e * 1.2), 6, TINTA, 5, 4);
+  // los renglones: la hoja es un cuaderno, no un papel en blanco
+  g.save(); girado(850, 480, -6 + (1 - clamp(e)) * 12);
+  for (let i = 0; i < 5; i++) {
+    const y = 368 + i * 62;
+    trazo([[762, y], [850, y - 3], [938, y + 2]], clamp(e * 1.6 - i * 0.08), 5, 'rgba(13,13,13,0.30)', 3, 6 + i);
+  }
+  g.restore();
+  cartel('MI HISTORIA', 540, 900, 900, 250, 23, e, 150, 840, { giro: 2 - (1 - clamp(e)) * 6 });
+  if (e2 > 0) {
+    g.save(); girado(860, 1010, 4 + (1 - clamp(e2)) * 9); placa(860, 1010, 300, 120, 24, e2, AMARILLO, 8); g.restore();
+    g.save(); g.translate((1 - clamp(e2)) * 70, 0); etiqueta('PARA TI', 860, 982, 58); g.restore();
+  }
+}
+
+// ---------- g03 (10,81-15,95) lo desconocido: el ojo que se abre ----------
+function g03(t, pers) {
+  const e = springDe(t - 10.813, 'jugueton');
+  const e2 = springDe(t - 11.709, 'jugueton');
+  const e3 = springDe(t - 13.816, 'jugueton');
+  recorte(pers, 'der', { semilla: 31, giro: 3 - 3 * clamp(e), e });
+  cartel('NADA', 540, 920, 760, 280, 33, e, 190, 620, { giro: -2 + (1 - clamp(e)) * 6, fondo: AMARILLO });
+  // NUEVO entra con el "sino" (golpe 2): NADA y NUEVO se leen juntos y el cartel no dice lo contrario de la voz (critica p1)
+  if (e2 > 0) cartel('NUEVO', 215, 680, 320, 200, 35, e2, 140, 290, { fondo: OCRE, giro: -7 + (1 - clamp(e2)) * 13 });
+  if (e2 > 0) trazo([[420, 1015], [540, 1044], [680, 1010]], clamp(e2 * 1.3), 8, ROJO, 6, 34);
+  // el ojo que se abre, en la franja libre (golpe 3, sobre "medicina")
+  if (e3 > 0) ojoDibujo(215, 470, 140, e3, 32);
+}
+
+// ---------- g04 (16,30-18,86) la confianza: el trazo que se endereza ----------
+function g04(t, pers) {
+  const e = springDe(t - 16.369, 'jugueton');
+  const e2 = springDe(t - 16.965, 'jugueton');
+  recorte(pers, 'izq', { semilla: 41, giro: 4 - 4 * clamp(e), e });
+  cartel('MÁS SUELTO', 540, 910, 920, 280, 42, e, 180, 860, { giro: -3 + (1 - clamp(e)) * 7 });
+  // el trazo: primero tembloroso, despues limpio, sobre el pie de la tarjeta
+  const mal = clamp((t - 16.4) / 0.4) * (1 - clamp(e2));
+  if (mal > 0) trazo([[180, 1032], [340, 998], [500, 1036], [660, 1000], [820, 1030]], mal, 9, TINTA, 14, 43);
+  const bien = clamp((t - 16.965) / 0.5);
+  if (bien > 0) trazo([[180, 1050], [340, 1030], [500, 1046], [660, 1028], [820, 1042]], bien, 9, TINTA, 5, 44);
+  if (e2 > 0) {
+    g.save(); girado(850, 420, -26 + (1 - clamp(e2)) * 12); placa(850, 420, 250, 180, 45, e2, OCRE, 8);
+    trazo([[810, 380], [890, 460]], 1, 12, PAPEL, 5, 46); g.restore();
+  }
+}
+
+// ---------- g05 (21,08-22,30) sin sobresaltos: la tira que se endereza ----------
+function g05(t, pers) {
+  const e = springDe(t - 21.177, 'jugueton');
+  const e2 = springDe(t - 21.857, 'jugueton');
+  recorte(pers, 'der', { semilla: 51, giro: 5 - 5 * clamp(e2), e });
+  // la tarjeta entra girada y se endereza: ese es el "sin sobresaltos"
+  g.save(); girado(540, 910, -5 + 5 * clamp(e2));
+  placa(540, 910, 950, 320, 52, e, PAPEL, 12);
+  g.save(); g.translate(0, (1 - clamp(e)) * 60);
+  titular('SIN', 540, 796, 140, 700);
+  titular('SOBRESALTOS', 540, 936, 140, 880); g.restore();
+  g.restore();
+  // sin placa negra en la franja de arriba: a esa altura la cabeza gira y la pisaba (critica p1)
+}
+
+// ---------- g06 (24,12-30,24) las especialidades: el camino con paradas ----------
+function g06(t, pers) {
+  const e = springDe(t - 24.217, 'jugueton');
+  const eC = springDe(t - 26.064, 'jugueton');
+  const eU = springDe(t - 27.127, 'jugueton');
+  const eP = springDe(t - 29.281, 'jugueton');
+  recorte(pers, 'izq', { semilla: 61, giro: -3 + 3 * clamp(e), e });
+  // el camino con paradas, por la franja libre
+  const camino = [[700, 300], [790, 500], [880, 700], [800, 900]];
+  g.save(); g.setLineDash([2, 24]);
+  trazo(camino, clamp((t - 24.217) / 1.6), 8, TINTA, 5, 62);
+  g.restore();
+  // parada 1: el corazon
+  if (eC > 0) {
+    g.save(); girado(770, 400, -8 + (1 - clamp(eC)) * 14); placa(770, 400, 230, 200, 63, eC, AMARILLO, 10);
+    trazo([[742, 400], [766, 376], [790, 400], [766, 440], [742, 400]], 1, 9, ROJO, 6, 64); g.restore();
+  }
+  // parada 2: la cruz
+  if (eU > 0) {
+    g.save(); girado(920, 630, 9 + (1 - clamp(eU)) * 14); placa(920, 630, 180, 180, 65, eU, OCRE, 10);
+    trazo([[920, 578], [920, 682]], 1, 18, PAPEL, 5, 66);
+    trazo([[874, 630], [966, 630]], 1, 18, PAPEL, 5, 67); g.restore();
+  }
+  // parada 3: el instrumento
+  if (eP > 0) {
+    g.save(); girado(800, 840, -6 + (1 - clamp(eP)) * 14); placa(800, 840, 220, 190, 68, eP, AZUL, 10);
+    trazo([[762, 808], [838, 872]], 1, 14, PAPEL, 6, 69);
+    trazo([[772, 876], [838, 806]], 1, 14, PAPEL, 6, 70); g.restore();
+  }
+  g.save(); girado(540, 930, -2 + (1 - clamp(e)) * 8); placa(540, 930, 940, 230, 71, e, PAPEL, 12); g.restore();
+  g.save(); g.translate(0, (1 - clamp(e)) * 60); titular('ROTACIONES', 540, 828, 180, 880); g.restore();
+  if (eP > 0) {
+    g.save(); g.translate(0, (1 - clamp(eP)) * 40); etiqueta('PRÁCTICA REAL', 540, 995, 58, ROJO); g.restore();
+  }
+}
+
+// ---------- g07 (31,80-35,60) la ultima rotacion: la tarjeta grande ----------
+function g07(t, pers) {
+  const e = springDe(t - 31.896, 'jugueton');
+  const e2 = springDe(t - 33.441, 'jugueton');
+  recorte(pers, 'der', { semilla: 81, giro: 4 - 4 * clamp(e), e });
+  // la marca del lugar, en la franja libre
+  if (e2 > 0) {
+    g.save(); girado(215, 500, 8 + (1 - clamp(e2)) * 12); placa(215, 500, 280, 300, 82, e2, OCRE, 10);
+    trazo([[215, 420], [215, 580]], 1, 20, PAPEL, 5, 83);
+    trazo([[155, 500], [275, 500]], 1, 20, PAPEL, 5, 84); g.restore();
+  }
+  // EL LUGAR: una linea medida, EL en tinta y LUGAR en rojo
+  g.save(); girado(540, 930, -4 + (1 - clamp(e)) * 9); placa(540, 930, 960, 280, 85, e, PAPEL, 14); g.restore();
+  g.save(); g.translate(0, (1 - clamp(e)) * 70);
+  let tam = 210;
+  const wT = (tp) => medirH('EL', tp) + medirH(' LUGAR', tp);
+  while (wT(tam) > 860 && tam > 60) tam -= 2;
+  const wE = medirH('EL', tam), x0 = 540 - wT(tam) / 2, y = 930 + tam * 0.36;
+  texto('EL', x0, y, 900, tam, 'Hanken', TINTA, 'left');
+  texto(' LUGAR', x0 + wE, y, 900, tam, 'Hanken', ROJO, 'left');
+  g.restore();
+  if (e2 > 0) {
+    g.save(); girado(215, 715, 8 + (1 - clamp(e2)) * 12); placa(215, 715, 300, 140, 86, e2, AMARILLO, 10); g.restore();
+    // en dos renglones: "DESDE AQUÍ" en una linea no cabe en la franja libre sin pisar el margen
+    g.save(); g.translate(0, (1 - clamp(e2)) * 30);
+    etiqueta('DESDE', 215, 668, 58); etiqueta('AQUÍ', 215, 734, 58); g.restore();
+  }
+  // el nombre del lugar, recien cuando el subtitulo ya lo dijo: el control no deja que el grafico lo repita (S-132)
+  const e3 = springDe(t - 34.70, 'jugueton');
+  if (e3 > 0) {
+    g.save(); girado(215, 500, 11 + (1 - clamp(e3)) * 8); placa(215, 500, 300, 250, 87, e3, TINTA, 10); g.restore();
+    g.save(); g.translate(0, (1 - clamp(e3)) * 40);
+    // la placa no se puede ensanchar sin salirse del margen: el nombre baja de tamano hasta entrar.
+    // etiqueta() no sirve aca: ajustarTexto tiene letra_min 56, asi que nunca dibuja mas chico que eso (critica p2)
+    let t3 = 52;
+    while (Math.max(medirA('URGENCIAS', t3), medirA('PEDIATRÍA', t3)) > 250 && t3 > 26) t3 -= 2;
+    const c3 = { ancho_max: 900, letra_max: t3, letra_min: t3, lineas_max: 1, alto_max: 4000 };
+    const y3 = 500 - t3 * 1.3;
+    pintar(ajustarTexto(medirA, 'URGENCIAS', c3), 215, y3, { fuente: 'ArchivoNarrow', peso: 700, color: PAPEL, track: true });
+    pintar(ajustarTexto(medirA, 'PEDIATRÍA', c3), 215, y3 + t3 * 1.46, { fuente: 'ArchivoNarrow', peso: 700, color: PAPEL, track: true }); g.restore();
+  }
+}
+
+// ---------- g08 (37,43-39,90) quien manda: el sello y la flecha ----------
+function g08(t, pers) {
+  const e = springDe(t - 37.43, 'pesado');
+  const e2 = springDe(t - 37.71, 'jugueton');
+  recorte(pers, 'izq', { semilla: 91, giro: -3 + 3 * clamp(e), e });
+  // la flecha que senala a la persona: ella es la que manda
+  if (e2 > 0) {
+    trazo([[900, 700], [780, 730], [662, 756]], clamp(e2 * 1.2), 9, TINTA, 7, 93);
+    trazo([[676, 726], [662, 756], [692, 764]], clamp((e2 - 0.2) * 1.4), 9, TINTA, 5, 94);
+  }
+  g.save(); girado(540, 930, -8 + (1 - clamp(e)) * 16); placa(540, 930, 960, 280, 92, e, PAPEL, 14); g.restore();
+  g.save(); g.translate(0, (1 - clamp(e)) * 70);
+  // MANDA en rojo y AQUI en tinta, en un renglon
+  let tam = 190;
+  const wT = (tp) => medirH('MANDA', tp) + medirH(' AQUÍ', tp);
+  while (wT(tam) > 860 && tam > 60) tam -= 2;
+  const wM = medirH('MANDA', tam), x0 = 540 - wT(tam) / 2, y = 930 + tam * 0.36;
+  texto('MANDA', x0, y, 900, tam, 'Hanken', ROJO, 'left');
+  if (e2 > 0) texto(' AQUÍ', x0 + wM, y, 900, tam, 'Hanken', TINTA, 'left');
+  g.restore();
+}
+
+// ---------- g09 (40,28-46,08) las notas, los pacientes y la supervision ----------
+function g09(t, pers) {
+  const e = springDe(t - 40.282, 'jugueton');
+  const e2 = springDe(t - 42.492, 'jugueton');
+  const e3 = springDe(t - 44.169, 'jugueton');
+  recorte(pers, 'der', { semilla: 110, giro: 3 - 3 * clamp(e), e });
+  // la hoja clinica, en la franja libre
+  g.save(); girado(215, 440, -5 + (1 - clamp(e)) * 12); placa(215, 440, 300, 340, 111, e, PAPEL, 12);
+  for (let i = 0; i < 4; i++) trazo([[105, 350 + i * 62], [215, 342 + i * 62], [330, 354 + i * 62]], clamp(e * 1.3 - i * 0.12), 7, TINTA, 7, 112 + i);
+  trazo([[130, 600], [200, 560], [260, 605], [320, 565]], clamp((e - 0.2) * 1.5), 8, ROJO, 8, 118); g.restore();
+  // la tarjeta del electro
+  if (e2 > 0) {
+    g.save(); girado(215, 760, 12 + (1 - clamp(e2)) * 12); placa(215, 760, 300, 180, 119, e2, AMARILLO, 10);
+    trazo([[112, 760], [158, 760], [178, 715], [202, 808], [226, 748], [256, 760], [318, 760]], 1, 8, TINTA, 4, 120); g.restore();
+  }
+  // el titular, con la O hueca donde va el ojo
+  if (e3 > 0) {
+    const yTop = 850, alto = 200;
+    g.save(); girado(540, 950, -1 + (1 - clamp(e3)) * 5); placa(540, 950, 960, 240, 123, e3, PAPEL, 10); g.restore();
+    g.save(); g.translate(0, (1 - clamp(e3)) * 60);
+    let tam = 130;
+    const anchoO = (tp) => tp * 0.86;
+    const total = (tp) => medirH('ALGUIEN MIRAND', tp) + anchoO(tp);
+    while (total(tam) > 800 && tam > 70) tam -= 2;
+    const w1 = medirH('ALGUIEN MIRAND', tam), wE = anchoO(tam);
+    const x0 = 540 - (w1 + wE) / 2, y = yTop + alto * 0.82;
+    texto('ALGUIEN MIRAND', x0, y, 900, tam, 'Hanken', TINTA, 'left');
+    // el ojo hace de O: ALGUIEN MIRAND(ojo)
+    ojoDibujo(x0 + w1 + wE / 2, y - tam * 0.32, wE * 0.52, e3, 124);
+    g.restore();
+  }
+}
+
+// ---------- g10 (46,43-50,79) las dos semanas: catorce cuadraditos ----------
+function g10(t, pers) {
+  const e = springDe(t - 46.434, 'jugueton');
+  const e2 = springDe(t - 47.87, 'jugueton');
+  const e3 = springDe(t - 49.126, 'jugueton');
+  recorte(pers, 'izq', { semilla: 130, giro: 4 - 4 * clamp(e), e });
+  // 14 DIAS, en la banda de lectura
+  g.save(); girado(540, 830, -4 + (1 - clamp(e)) * 10); placa(540, 830, 900, 170, 131, e, AMARILLO, 12); g.restore();
+  g.save(); g.translate(0, (1 - clamp(e)) * 70); titular('14 DÍAS', 540, 760, 150, 840); g.restore();
+  // los catorce cuadraditos, en dos filas de siete
+  for (let i = 0; i < 14; i++) {
+    const col = i % 7, fil = Math.floor(i / 7);
+    const x = 115 + col * 125, y = 940 + fil * 92;
+    const ei = Math.max(0, clamp((t - 46.5) / 0.35 - i * 0.13));
+    if (ei <= 0) continue;
+    g.save(); girado(x, y, -8 + (1 - ei) * 14); placa(x, y, 86, 86, 140 + i, ei, i === 13 ? ROJO : TINTA, 6); g.restore();
+  }
+  if (e2 > 0) {
+    g.save(); girado(860, 420, 16 + (1 - clamp(e2)) * 12); placa(860, 420, 260, 200, 155, e2, OCRE, 10);
+    trazo([[860, 350], [860, 490]], 1, 16, PAPEL, 5, 156);
+    trazo([[895, 370], [825, 470]], 1, 12, PAPEL, 5, 157); g.restore();
+  }
+  if (e3 > 0) {
+    g.save(); girado(700, 620, -2 + (1 - clamp(e3)) * 8);
+    placa(700, 620, 240, 180, 158, e3, PAPEL, 10);
+    trazo([[610, 620], [610, 700], [790, 700], [790, 620]], 1, 10, TINTA, 6, 159);
+    trazo([[605, 620], [700, 560], [795, 620]], 1, 10, TINTA, 6, 160);
+    placa(700, 650, 70, 70, 161, e3, AMARILLO, 6); g.restore();
+  }
+}
+
+// ---------- g11 (51,14-53,849) otra vez: la escalera ----------
+function g11(t, pers) {
+  const e = springDe(t - 51.14, 'jugueton');
+  const e2 = springDe(t - 51.551, 'jugueton');
+  recorte(pers, 'der', { semilla: 170, giro: 3 - 3 * clamp(e), e });
+  // la escalera, en la franja libre
+  const cua = [[140, 660], [230, 540], [320, 420]];
+  cua.forEach(([x, y], i) => {
+    const ei = i === 0 ? e : Math.max(0, clamp(e2 - (i - 1) * 0.1));
+    if (ei <= 0) return;
+    g.save(); girado(x, y, -7 + (1 - ei) * 12); placa(x, y, 130, 130, 180 + i, ei, AMARILLO, 8); g.restore();
+  });
+  trazo([[90, 730], [180, 620], [270, 500], [350, 400]], clamp(e2 * 1.2), 9, TINTA, 7, 184);
+  // OTRA VEZ: una linea medida, VEZ en rojo
+  g.save(); girado(540, 930, -3 + (1 - clamp(e)) * 9); placa(540, 930, 940, 260, 171, e, PAPEL, 12); g.restore();
+  g.save(); g.translate(0, (1 - clamp(e)) * 60);
+  let tam = 190;
+  const wT = (tp) => medirH('OTRA', tp) + medirH(' VEZ', tp);
+  while (wT(tam) > 860 && tam > 60) tam -= 2;
+  const wO = medirH('OTRA', tam), x0 = 540 - wT(tam) / 2, y = 930 + tam * 0.36;
+  texto('OTRA', x0, y, 900, tam, 'Hanken', TINTA, 'left');
+  if (e2 > 0) texto(' VEZ', x0 + wO, y, 900, tam, 'Hanken', ROJO, 'left');
+  g.restore();
+}
+
+// sin tarjeta de cierre: el montaje termina en 53,849 y la tarjeta dejaba 2,5 s fijos y sin audio,
+// y corria la duracion medida mas alla de paquetes.json (critica p1). Va al "Decidi yo" de B11.
+
+// se lee al primer cuadro y no en el import: asi un error del archivo lo dice seek(), no deja la pagina muda
+let subs = null;
+
+window.seek = async (t) => {
+  await letras;
+  if (!subs) subs = await cargarSubtitulos('subtitulos.json');
+  g.clearRect(0, 0, AN, AL);
+  g.drawImage(papelCapa, 0, 0);
+  const conGente = t < 53.90;
+  const pers = conGente ? await persona(Math.min(t, 53.80)) : null;
+  if (t < 4.30) g01(t, pers);
+  else if (t < 4.625) hueco(t, pers, HUECOS[0]);
+  else if (t < 8.03) g02(t, pers);
+  else if (t < 10.813) hueco(t, pers, HUECOS[1]);
+  else if (t < 15.95) g03(t, pers);
+  else if (t < 16.369) hueco(t, pers, HUECOS[2]);
+  else if (t < 18.86) g04(t, pers);
+  else if (t < 21.177) hueco(t, pers, HUECOS[3]);
+  else if (t < 22.30) g05(t, pers);
+  else if (t < 24.217) hueco(t, pers, HUECOS[4]);
+  else if (t < 30.24) g06(t, pers);
+  else if (t < 31.896) hueco(t, pers, HUECOS[5]);
+  else if (t < 35.60) g07(t, pers);
+  else if (t < 37.43) hueco(t, pers, HUECOS[6]);
+  else if (t < 39.90) g08(t, pers);
+  else if (t < 40.282) hueco(t, pers, HUECOS[7]);
+  else if (t < 46.08) g09(t, pers);
+  else if (t < 46.434) hueco(t, pers, HUECOS[8]);
+  else if (t < 50.79) g10(t, pers);
+  else if (t < 51.14) hueco(t, pers, HUECOS[9]);
+  else if (t < 53.90) g11(t, pers);
+  if (conGente) dibujarSubtitulo(g, t, subs, { y: SUB_Y });
+};
+</script>

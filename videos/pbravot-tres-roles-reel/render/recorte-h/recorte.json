@@ -1,0 +1,16 @@
+{
+  "video": {
+    "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravot-tres-roles-reel\\render\\persona-h.mp4",
+    "tamano": 178717031,
+    "fecha": 1791805399580.6863
+  },
+  "fps": 30.0,
+  "cuadros": 1757,
+  "ancho": 1920,
+  "alto": 1080,
+  "borde": 12,
+  "ratio": 0.25,
+  "hasta": null,
+  "segundos": 58.567,
+  "ms_por_cuadro": 300.3
+}

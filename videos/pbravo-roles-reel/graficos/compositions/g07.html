@@ -1,0 +1,50 @@
+<template id="g07-template">
+  <div id="root" data-composition-id="g07" data-width="1080" data-height="1920" data-duration="2.961">
+    <!-- g07: el segundo rol es el Director Técnico | definicion. Tarjeta blanca grande con su chip, la ficha del compás y el nombre. Pantalla clara. -->
+    <div id="g07-fondo" class="k-fondo-claro"></div>
+
+    <div id="g07-g1" class="g07-golpe">
+      <div class="k-tarjeta" id="g07-tarjeta"></div>
+      <div class="k-chip g07-texto" id="g07-chip">Rol 2</div>
+      <div class="k-numero" id="g07-dos">2</div>
+    </div>
+
+    <div id="g07-g2" class="g07-golpe">
+      <div class="k-ficha k-serie-2" id="g07-ficha"><div class="k-ficha-luz"></div>
+        <svg class="g07-pic" width="300" height="300"><use href="iconos/iconos.svg#i-compass-tool"/></svg></div>
+      <div id="g07-nombre"><div class="k-titulo g07-texto">Director Técnico</div></div>
+    </div>
+
+    <style>
+    [data-composition-id="g07"] #g07-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g07"] .g07-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g07"] #g07-tarjeta { position: absolute; left: 100px; right: 100px; top: 290px; height: 742px; }
+    [data-composition-id="g07"] #g07-chip { position: absolute; left: 150px; top: 340px; font-size: 54px; padding: 10px 30px; white-space: nowrap; }
+    [data-composition-id="g07"] #g07-dos { position: absolute; left: 100px; top: 430px; width: 880px; text-align: center; font-size: 460px; color: var(--color-serie-2); }
+    [data-composition-id="g07"] #g07-ficha { position: absolute; left: 350px; top: 460px; width: 380px; height: 380px; }
+    [data-composition-id="g07"] #g07-nombre { position: absolute; left: 140px; top: 870px; width: 800px; text-align: center; }
+    [data-composition-id="g07"] #g07-nombre .k-titulo { font-size: 100px; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g07"] ';
+        var tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(S + "#g07-g1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0);
+        tl.fromTo(S + "#g07-tarjeta", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        tl.fromTo(S + "#g07-chip", { opacity: 0, scale: 0.8, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, 0.15);
+
+        tl.fromTo(S + "#g07-dos", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 0.1);
+        tl.to(S + "#g07-dos", { opacity: 0, scale: 0.6, duration: 0.1, ease: "power2.in" }, 0.72);
+        tl.fromTo(S + "#g07-g2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.8);
+        tl.fromTo(S + "#g07-ficha", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 0.8);
+        tl.fromTo(S + "#g07-nombre", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.95);
+        tl.fromTo(S + "#g07-ficha svg", { rotation: -25, transformOrigin: "50% 50%" }, { rotation: 0, duration: 0.9, ease: "power2.out" }, 0.9);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g07"] = tl;
+      })();
+    </script>
+  </div>
+</template>

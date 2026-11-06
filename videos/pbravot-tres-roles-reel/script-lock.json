@@ -1,0 +1,77 @@
+{
+ "version": 1,
+ "aprobado": "2026-10-12, Pablo (parada B05: \"Aprobados los 6\")",
+ "tramos": [
+  {
+   "n": 1,
+   "funcion": "HOOK",
+   "desde": 219.0,
+   "hasta": 225.17,
+   "texto": "En este método no mezclamos todo el trabajo en una sola instrucción, sino que trabajamos en base a roles."
+  },
+  {
+   "n": 2,
+   "funcion": "PROMESA",
+   "desde": 225.41,
+   "hasta": 227.11,
+   "texto": "Entonces hay tres roles."
+  },
+  {
+   "n": 3,
+   "funcion": "DEMOSTRACION",
+   "desde": 228.03,
+   "hasta": 234.91,
+   "texto": "El primero eres tú, el Product Owner. Es eres tú, decides qué vas a construir y revisas el resultado."
+  },
+  {
+   "n": 4,
+   "funcion": "DEMOSTRACION",
+   "desde": 235.63,
+   "hasta": 249.08,
+   "texto": "El segundo rol es el director técnico. su trabajo es tomar tu decisión y convertirla en un plan claro, por ejemplo, qué debe hacer la aplicación, qué parte vamos a construir primero y qué otras partes podrían verse afectadas."
+  },
+  {
+   "n": 5,
+   "funcion": "DEMOSTRACION",
+   "desde": 259.91,
+   "hasta": 269.74,
+   "texto": "El tercer rol es el del programador. En el flujo de Pebrabot, ese trabajo lo hace Cloud Code. Cloud Code escribe el código siguiendo el plan."
+  },
+  {
+   "n": 6,
+   "funcion": "CONTEXTO",
+   "desde": 273.34,
+   "hasta": 278.5,
+   "texto": "Piensa o imagínate que estás construyendo una casa. Tú dices qué casa necesitas."
+  },
+  {
+   "n": 7,
+   "funcion": "CONTEXTO",
+   "desde": 278.88,
+   "hasta": 284.83,
+   "texto": "El arquitecto prepara los planos y el equipo de construcción la construye siguiendo esos planos."
+  },
+  {
+   "n": 8,
+   "funcion": "CONTRASTE",
+   "desde": 285.51,
+   "hasta": 290.35,
+   "texto": "Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema."
+  },
+  {
+   "n": 9,
+   "funcion": "CONTRASTE",
+   "desde": 291.17,
+   "hasta": 296.92,
+   "texto": "si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas."
+  },
+  {
+   "n": 10,
+   "funcion": "PAYOFF",
+   "desde": 298.47,
+   "hasta": 308.44,
+   "texto": "con el software ocurre algo parecido tu decides el director técnico ordena el plano y el programador ejecuta lo que está en el plano"
+  }
+ ],
+ "sin_voz": []
+}

@@ -1,0 +1,114 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\moohammad-hamze-DYEKcGnI57l\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 13
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 0.88,
+      "t_fin": 1.36,
+      "suma": 6.106,
+      "n": 1,
+      "palabra_antes": null,
+      "palabra_despues": "Hey,",
+      "delta_palabra_ms": 2261
+    },
+    {
+      "tipo": "gradual",
+      "t": 1.4,
+      "t_fin": 1.88,
+      "suma": 7.39,
+      "n": 2,
+      "palabra_antes": null,
+      "palabra_despues": "Hey,",
+      "delta_palabra_ms": 1741
+    },
+    {
+      "tipo": "gradual",
+      "t": 2.92,
+      "t_fin": 3.4,
+      "suma": 13.52,
+      "n": 3,
+      "palabra_antes": null,
+      "palabra_despues": "Hey,",
+      "delta_palabra_ms": 221
+    },
+    {
+      "tipo": "gradual",
+      "t": 3.44,
+      "t_fin": 3.92,
+      "suma": 6.387,
+      "n": 4,
+      "palabra_antes": "Castro,",
+      "palabra_despues": "go",
+      "delta_palabra_ms": -58
+    },
+    {
+      "tipo": "gradual",
+      "t": 4.68,
+      "t_fin": 5.16,
+      "suma": 6.034,
+      "n": 5,
+      "palabra_antes": "face.",
+      "palabra_despues": "Yeah.",
+      "delta_palabra_ms": -477
+    },
+    {
+      "tipo": "gradual",
+      "t": 6.24,
+      "t_fin": 6.72,
+      "suma": 13.738,
+      "n": 6,
+      "palabra_antes": "Yeah.",
+      "palabra_despues": "So",
+      "delta_palabra_ms": 268
+    },
+    {
+      "tipo": "gradual",
+      "t": 8.72,
+      "t_fin": 9.2,
+      "suma": 13.379,
+      "n": 7,
+      "palabra_antes": "stop.",
+      "palabra_despues": "We",
+      "delta_palabra_ms": 293
+    },
+    {
+      "tipo": "pico",
+      "t": 10.28,
+      "puntaje": 2.048,
+      "n": 8,
+      "palabra_antes": "Cheers.",
+      "palabra_despues": "We",
+      "delta_palabra_ms": -205
+    },
+    {
+      "tipo": "gradual",
+      "t": 11.72,
+      "t_fin": 12.2,
+      "suma": 12.542,
+      "n": 9,
+      "palabra_antes": "Cheers.",
+      "palabra_despues": "Scared.",
+      "delta_palabra_ms": 58
+    }
+  ],
+  "resumen": {
+    "n": 9,
+    "n_picos": 1,
+    "n_graduales": 8
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

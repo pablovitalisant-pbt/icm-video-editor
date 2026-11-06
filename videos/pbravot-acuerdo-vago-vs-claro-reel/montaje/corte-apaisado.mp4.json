@@ -1,0 +1,16 @@
+{
+  "duracion_video_s": 40.2333,
+  "duracion_audio_s": 40.259,
+  "cuadros": 1207,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 40.2319,
+  "diferencia_s": 0.0014,
+  "desvio_audio_s": -0.0257,
+  "velocidad": 1.15,
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pBravoT - 002\\VID_20261012_124041.mp4",
+  "cortes": "videos\\pbravot-acuerdo-vago-vs-claro-reel\\montaje\\cortes.json",
+  "salida": "videos\\pbravot-acuerdo-vago-vs-claro-reel\\montaje\\corte-apaisado.mp4",
+  "segmentos": 21
+}

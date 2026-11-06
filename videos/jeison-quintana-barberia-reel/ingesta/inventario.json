@@ -1,0 +1,501 @@
+{
+  "carpeta": "C:\\Users\\pablo\\Downloads\\barber",
+  "archivos": [
+    {
+      "ruta": "VID-20261030-WA0000.mp4",
+      "tipo": "video",
+      "tamano_bytes": 7818093,
+      "ficha": {
+        "archivo": "VID-20261030-WA0000.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0000.mp4",
+        "tamano_bytes": 7818093,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 40.210667,
+          "bitrate_bps": 1555426,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 40.210667
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 40.209688
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 478,
+          "alto_guardado": 850,
+          "rotacion": 0,
+          "ancho": 478,
+          "alto": 850,
+          "relacion_aspecto": "239:425",
+          "fps_nominal": "30/1",
+          "fps_promedio": "26625/887",
+          "fps": 30.016911,
+          "cfr": false,
+          "n_frames": 1207,
+          "duracion_s": 40.210667,
+          "bitrate_bps": 1389270
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 44100,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 163336,
+          "duracion_s": 40.209688,
+          "loudness": {
+            "integrado_lufs": -14.3,
+            "rango_lra": 2.9,
+            "pico_verdadero_dbtp": 0.2
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 30.016911,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261030-WA0001.mp4",
+      "tipo": "video",
+      "tamano_bytes": 885813,
+      "ficha": {
+        "archivo": "VID-20261030-WA0001.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0001.mp4",
+        "tamano_bytes": 885813,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 4.046089,
+          "bitrate_bps": 1751445,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 4.046089
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 4.031937
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 478,
+          "alto_guardado": 850,
+          "rotacion": 0,
+          "ancho": 478,
+          "alto": 850,
+          "relacion_aspecto": "239:425",
+          "fps_nominal": "30/1",
+          "fps_promedio": "2722500/91037",
+          "fps": 29.905423,
+          "cfr": false,
+          "n_frames": 121,
+          "duracion_s": 4.046089,
+          "bitrate_bps": 1489521
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 48000,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 256269,
+          "duracion_s": 4.031937,
+          "loudness": {
+            "integrado_lufs": -24.5,
+            "rango_lra": 0.6,
+            "pico_verdadero_dbtp": -12.2
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 29.905423,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261030-WA0002.mp4",
+      "tipo": "video",
+      "tamano_bytes": 25807744,
+      "ficha": {
+        "archivo": "VID-20261030-WA0002.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+        "tamano_bytes": 25807744,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 120.983433,
+          "bitrate_bps": 1706530,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 120.983433
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 120.958104
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 478,
+          "alto_guardado": 850,
+          "rotacion": 0,
+          "ancho": 478,
+          "alto": 850,
+          "relacion_aspecto": "239:425",
+          "fps_nominal": "30/1",
+          "fps_promedio": "108930000/3629503",
+          "fps": 30.012374,
+          "cfr": false,
+          "n_frames": 3631,
+          "duracion_s": 120.983433,
+          "bitrate_bps": 1446106
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 48000,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 256011,
+          "duracion_s": 120.958104,
+          "loudness": {
+            "integrado_lufs": -18.5,
+            "rango_lra": 6.3,
+            "pico_verdadero_dbtp": 1.9
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 30.012374,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261030-WA0003.mp4",
+      "tipo": "video",
+      "tamano_bytes": 1184261,
+      "ficha": {
+        "archivo": "VID-20261030-WA0003.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0003.mp4",
+        "tamano_bytes": 1184261,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 5.106144,
+          "bitrate_bps": 1855429,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 5.106144
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 5.098583
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 478,
+          "alto_guardado": 850,
+          "rotacion": 0,
+          "ancho": 478,
+          "alto": 850,
+          "relacion_aspecto": "239:425",
+          "fps_nominal": "30/1",
+          "fps_promedio": "13770000/459553",
+          "fps": 29.9639,
+          "cfr": false,
+          "n_frames": 153,
+          "duracion_s": 5.106144,
+          "bitrate_bps": 1593601
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 48000,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 256113,
+          "duracion_s": 5.098583,
+          "loudness": {
+            "integrado_lufs": -28.4,
+            "rango_lra": 1.0,
+            "pico_verdadero_dbtp": -7.7
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 29.9639,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261030-WA0004.mp4",
+      "tipo": "video",
+      "tamano_bytes": 1758017,
+      "ficha": {
+        "archivo": "VID-20261030-WA0004.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0004.mp4",
+        "tamano_bytes": 1758017,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 8.047922,
+          "bitrate_bps": 1747548,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 8.047922
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 8.021208
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 478,
+          "alto_guardado": 850,
+          "rotacion": 0,
+          "ancho": 478,
+          "alto": 850,
+          "relacion_aspecto": "239:425",
+          "fps_nominal": "120/1",
+          "fps_promedio": "21690000/724313",
+          "fps": 29.945617,
+          "cfr": false,
+          "n_frames": 241,
+          "duracion_s": 8.047922,
+          "bitrate_bps": 1487175
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 48000,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 256148,
+          "duracion_s": 8.021208,
+          "loudness": {
+            "integrado_lufs": -22.3,
+            "rango_lra": 2.1,
+            "pico_verdadero_dbtp": -10.4
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 29.945617,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261030-WA0005.mp4",
+      "tipo": "video",
+      "tamano_bytes": 2401377,
+      "ficha": {
+        "archivo": "VID-20261030-WA0005.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0005.mp4",
+        "tamano_bytes": 2401377,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 11.295189,
+          "bitrate_bps": 1700814,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 11.295189
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 11.266333
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 478,
+          "alto_guardado": 850,
+          "rotacion": 0,
+          "ancho": 478,
+          "alto": 850,
+          "relacion_aspecto": "239:425",
+          "fps_nominal": "30/1",
+          "fps_promedio": "30510000/1016567",
+          "fps": 30.012778,
+          "cfr": false,
+          "n_frames": 339,
+          "duracion_s": 11.295189,
+          "bitrate_bps": 1440699
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 48000,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 256073,
+          "duracion_s": 11.266333,
+          "loudness": {
+            "integrado_lufs": -25.6,
+            "rango_lra": 1.2,
+            "pico_verdadero_dbtp": -6.7
+          }
+        },
+        "tiempo": {
+          "base": "vfr",
+          "fps": 30.012778,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "VID-20261030-WA0006.mp4",
+      "tipo": "video",
+      "tamano_bytes": 10377004,
+      "ficha": {
+        "archivo": "VID-20261030-WA0006.mp4",
+        "ruta": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0006.mp4",
+        "tamano_bytes": 10377004,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 53.194896,
+          "bitrate_bps": 1560601,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 53.166667
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 53.194896
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 478,
+          "alto_guardado": 850,
+          "rotacion": 0,
+          "ancho": 478,
+          "alto": 850,
+          "relacion_aspecto": "239:425",
+          "fps_nominal": "30/1",
+          "fps_promedio": "30/1",
+          "fps": 30.0,
+          "cfr": true,
+          "n_frames": 1595,
+          "duracion_s": 53.166667,
+          "bitrate_bps": 1557281
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 44100,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 2755,
+          "duracion_s": 53.194896,
+          "loudness": null
+        },
+        "tiempo": {
+          "base": "cfr",
+          "fps": 30.0,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    }
+  ],
+  "resumen": {
+    "video": 7,
+    "audio": 0,
+    "imagen": 0,
+    "documento": 0,
+    "otro": 0,
+    "duracion_video_s": 242.856
+  },
+  "avisos": [
+    "VID-20261030-WA0000.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261030-WA0001.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261030-WA0002.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261030-WA0003.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261030-WA0004.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "VID-20261030-WA0005.mp4: frame rate variable, puede haber cuadros repetidos o faltantes",
+    "más de un video (7): pueden ser varias cámaras o tomas; sincronizar antes de transcribir (C-5)"
+  ]
+}

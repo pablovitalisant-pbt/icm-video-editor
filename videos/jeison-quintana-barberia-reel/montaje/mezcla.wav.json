@@ -1,0 +1,42 @@
+{
+  "voz": {
+    "archivo": "videos\\jeison-quintana-barberia-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 37.0
+  },
+  "efectos": [
+    {
+      "tipo": "magia",
+      "t": 23.8,
+      "ganancia_db": -16.85,
+      "sonoridad_lufs": -11.35,
+      "nivel_de": "estilo",
+      "inicio_s": 23.8
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.9,
+    "rango_lra": 6.4,
+    "piso_lufs": -20.2,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "limitador": true,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": {
+    "archivo": "videos\\jeison-quintana-barberia-reel\\ingesta\\Barbershop_Swagger.m4a",
+    "duracion_pista_s": 151.5735,
+    "vueltas": 1,
+    "ganancia_db": 0.1,
+    "con_voz_lufs": -26.7,
+    "en_pausas_lufs": null,
+    "entra_s": 0.0,
+    "fundidos_s": [
+      0.5,
+      1.5
+    ],
+    "desde_s": 2.2
+  },
+  "apilados": [],
+  "modo": "sin_voz"
+}

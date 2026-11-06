@@ -1,0 +1,80 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravot-contrato-antes-del-codigo-largo\\montaje\\corte-voz.mp4",
+    "duracion_s": 359.124,
+    "integrado_lufs": -14.4,
+    "rango_lra": 1.8,
+    "piso_lufs": -15.3,
+    "pico_verdadero_dbtp": -1.4
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 4.234,
+      "ganancia_db": -5.27,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 4.234
+    },
+    {
+      "tipo": "pop",
+      "t": 10.475,
+      "ganancia_db": -3.6,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "catalogo",
+      "inicio_s": 10.475
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 26.588,
+      "ganancia_db": -5.27,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 26.588
+    },
+    {
+      "tipo": "ping",
+      "t": 38.604,
+      "ganancia_db": -16.93,
+      "sonoridad_lufs": -11.47,
+      "nivel_de": "estilo",
+      "inicio_s": 38.604
+    },
+    {
+      "tipo": "ping",
+      "t": 83.973,
+      "ganancia_db": -16.93,
+      "sonoridad_lufs": -11.47,
+      "nivel_de": "estilo",
+      "inicio_s": 83.973
+    },
+    {
+      "tipo": "ping",
+      "t": 260.327,
+      "ganancia_db": -16.93,
+      "sonoridad_lufs": -11.47,
+      "nivel_de": "estilo",
+      "inicio_s": 260.327
+    },
+    {
+      "tipo": "cierre",
+      "t": 358.415,
+      "ganancia_db": -16.06,
+      "sonoridad_lufs": -10.34,
+      "nivel_de": "estilo",
+      "inicio_s": 358.415
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -14.4,
+    "rango_lra": 1.8,
+    "piso_lufs": -15.3,
+    "pico_verdadero_dbtp": -2.6
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

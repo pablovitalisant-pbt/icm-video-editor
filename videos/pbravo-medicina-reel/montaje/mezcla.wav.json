@@ -1,0 +1,64 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravo-medicina-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 59.104,
+    "integrado_lufs": -15.7,
+    "rango_lra": 3.2,
+    "piso_lufs": -17.0,
+    "pico_verdadero_dbtp": -4.6
+  },
+  "efectos": [
+    {
+      "tipo": "click",
+      "t": 27.175,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 27.175
+    },
+    {
+      "tipo": "click",
+      "t": 29.02,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 29.02
+    },
+    {
+      "tipo": "click",
+      "t": 29.943,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 29.943
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 45.294,
+      "ganancia_db": -8.57,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 45.294
+    },
+    {
+      "tipo": "ding",
+      "t": 57.817,
+      "ganancia_db": -14.79,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 57.817
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.7,
+    "rango_lra": 3.2,
+    "piso_lufs": -17.0,
+    "pico_verdadero_dbtp": -4.6
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

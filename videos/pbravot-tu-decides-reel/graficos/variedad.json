@@ -1,0 +1,123 @@
+{
+  "momentos": [
+    {
+      "id": "g01",
+      "desde_s": 0.0,
+      "hasta_s": 6.623,
+      "caja": [
+        0.0,
+        0.4765,
+        1.0,
+        0.5235000000000001
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": null,
+      "dif_con_anterior": null,
+      "repite": null,
+      "espejo": null
+    },
+    {
+      "id": "g02",
+      "desde_s": 6.973,
+      "hasta_s": 18.407,
+      "caja": [
+        0.0,
+        0.469,
+        1.0,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.9859,
+      "dif_con_anterior": 22.671,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g03",
+      "desde_s": 18.757,
+      "hasta_s": 29.71,
+      "caja": [
+        0.0,
+        0.469,
+        0.916,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.916,
+      "dif_con_anterior": 21.758,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g04",
+      "desde_s": 30.06,
+      "hasta_s": 40.006,
+      "caja": [
+        0.0,
+        0.281,
+        1.0,
+        0.7190000000000001
+      ],
+      "tipo": "grande-abajo",
+      "iou_con_anterior": 0.6765,
+      "dif_con_anterior": 30.7748,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g05",
+      "desde_s": 40.356,
+      "hasta_s": 47.961,
+      "caja": [
+        0.0,
+        0.469,
+        1.0,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.7385,
+      "dif_con_anterior": 28.6741,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "sin-grafico",
+      "desde_s": 47.961,
+      "hasta_s": 53.317,
+      "caja": [
+        0.0,
+        0.004,
+        1.0,
+        0.996
+      ],
+      "tipo": "grande-centro",
+      "iou_con_anterior": 0.5331,
+      "dif_con_anterior": 53.7203,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g06",
+      "desde_s": 53.317,
+      "hasta_s": 68.403,
+      "caja": [
+        0.0,
+        0.469,
+        0.905,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.4825,
+      "dif_con_anterior": 46.0885,
+      "repite": false,
+      "espejo": false
+    }
+  ],
+  "repetidos": 0,
+  "distintos": 6,
+  "tipos": {
+    "media-abajo": 5,
+    "grande-abajo": 1,
+    "grande-centro": 1
+  }
+}

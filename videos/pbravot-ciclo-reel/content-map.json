@@ -1,0 +1,403 @@
+{
+ "video": "pbravot-ciclo-reel",
+ "fecha": "2026-10-12",
+ "etapa": "B04",
+ "fuentes": [
+  "transcripcion/unidades-tramo.json",
+  "EDITING_STYLE.md §3"
+ ],
+ "tramo": [
+  412.5,
+  546.0
+ ],
+ "funciones": "estilos/edicion/reels-modernos-2026/EDITING_STYLE.md §3",
+ "ideas": [
+  {
+   "id": "I1",
+   "idea": "HOOK: Ahora, recorramos el ciclo con nuestro pedido de ejemplo.",
+   "unidades": "u1",
+   "desde": 413.63,
+   "hasta": 416.78
+  },
+  {
+   "id": "I2",
+   "idea": "DEMOSTRACION: Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y",
+   "unidades": "u2",
+   "desde": 420.28,
+   "hasta": 426.22
+  },
+  {
+   "id": "I3",
+   "idea": "DEMOSTRACION: Y antes de seguir, tú apruebas el plan.",
+   "unidades": "u4",
+   "desde": 434.16,
+   "hasta": 436.4
+  },
+  {
+   "id": "I4",
+   "idea": "DEMOSTRACION: no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría ",
+   "unidades": "u6",
+   "desde": 447.43,
+   "hasta": 452.95
+  },
+  {
+   "id": "I5",
+   "idea": "DEMOSTRACION: qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta",
+   "unidades": "u7",
+   "desde": 454.99,
+   "hasta": 463.8
+  },
+  {
+   "id": "I6",
+   "idea": "DEMOSTRACION: entonces según los registros de ese cambio se preparan pruebas para intentar enc",
+   "unidades": "u8",
+   "desde": 465.0,
+   "hasta": 470.61
+  },
+  {
+   "id": "I7",
+   "idea": "DEMOSTRACION: siempre se incluye una prueba de flujo al final y ahora sí",
+   "unidades": "u9",
+   "desde": 471.41,
+   "hasta": 475.35
+  },
+  {
+   "id": "I8",
+   "idea": "DEMOSTRACION: El programador escribe el código necesario para llevar a la realidad ese slice.",
+   "unidades": "u10,u11",
+   "desde": 476.51,
+   "hasta": 481.84
+  },
+  {
+   "id": "I9",
+   "idea": "DEMOSTRACION: No debería agregar funciones que no estaban en el plan.",
+   "unidades": "u12",
+   "desde": 482.86,
+   "hasta": 485.77
+  },
+  {
+   "id": "I10",
+   "idea": "DEMOSTRACION: Después se ejecutan los comandos apropiados para ese proyecto, se revisan los re",
+   "unidades": "u13",
+   "desde": 495.5,
+   "hasta": 500.53
+  },
+  {
+   "id": "I11",
+   "idea": "CONTRASTE: no basta con que alguien diga ya listo funciona",
+   "unidades": "u14",
+   "desde": 501.51,
+   "hasta": 504.45
+  },
+  {
+   "id": "I12",
+   "idea": "REVELACION: Y además, una función nueva puede quedar apagada mediante un interruptor llamado",
+   "unidades": "u15",
+   "desde": 518.82,
+   "hasta": 524.78
+  },
+  {
+   "id": "I13",
+   "idea": "REVELACION: En palabra simple, el código está preparado, pero la función no se activa hasta ",
+   "unidades": "u16",
+   "desde": 525.52,
+   "hasta": 533.04
+  },
+  {
+   "id": "I14",
+   "idea": "PAYOFF: Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y ",
+   "unidades": "u17",
+   "desde": 534.34,
+   "hasta": 540.52
+  },
+  {
+   "id": "I15",
+   "idea": "CTA: Y entonces decides si lo ajustas o si lo apruebas.",
+   "unidades": "u18",
+   "desde": 541.3,
+   "hasta": 544.86
+  }
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "texto": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo.",
+   "desde": 413.635,
+   "hasta": 416.777,
+   "duracion_s": 3.142,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 2,
+   "texto": "Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad.",
+   "desde": 420.277,
+   "hasta": 426.22,
+   "duracion_s": 5.943,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I2",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 3,
+   "texto": "También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien.",
+   "desde": 427.501,
+   "hasta": 433.323,
+   "duracion_s": 5.822,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 4,
+   "texto": "Y antes de seguir, tú apruebas el plan.",
+   "desde": 434.164,
+   "hasta": 436.405,
+   "duracion_s": 2.241,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I3",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 5,
+   "texto": "Si algo está mal, se corrige ahí mismo, entonces el programador todavía no empieza a programar.",
+   "desde": 437.045,
+   "hasta": 442.428,
+   "duracion_s": 5.383,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 6,
+   "texto": "no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir mal además ¿no?",
+   "desde": 447.426,
+   "hasta": 454.312,
+   "duracion_s": 6.886,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I4",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 7,
+   "texto": "qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido",
+   "desde": 454.993,
+   "hasta": 463.8,
+   "duracion_s": 8.807,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 8,
+   "texto": "entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas",
+   "desde": 465.001,
+   "hasta": 470.606,
+   "duracion_s": 5.605,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I6",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 9,
+   "texto": "siempre se incluye una prueba de flujo al final y ahora sí",
+   "desde": 471.406,
+   "hasta": 475.35,
+   "duracion_s": 3.944,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I7",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 10,
+   "texto": "El programador escribe el código necesario para",
+   "desde": 476.512,
+   "hasta": 479.237,
+   "duracion_s": 2.725,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I8",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 11,
+   "texto": "llevar a la realidad ese slice.",
+   "desde": 480.139,
+   "hasta": 481.842,
+   "duracion_s": 1.703,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I8",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 12,
+   "texto": "No debería agregar funciones que no estaban en el plan.",
+   "desde": 482.864,
+   "hasta": 485.77,
+   "duracion_s": 2.906,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I9",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 13,
+   "texto": "Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y",
+   "desde": 495.5,
+   "hasta": 500.527,
+   "duracion_s": 5.027,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I10",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 14,
+   "texto": "no basta con que alguien diga ya listo funciona, sino que además una función nueva puede quedar apagada mientras un interruptor llamado feature flag",
+   "desde": 501.508,
+   "hasta": 511.481,
+   "duracion_s": 9.973,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 15,
+   "texto": "Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag.",
+   "desde": 518.815,
+   "hasta": 524.776,
+   "duracion_s": 5.961,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I12",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 16,
+   "texto": "En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes.",
+   "desde": 525.517,
+   "hasta": 533.038,
+   "duracion_s": 7.521,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I13",
+   "funciones_posibles": [
+    "REVELACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 17,
+   "texto": "Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer.",
+   "desde": 534.339,
+   "hasta": 540.52,
+   "duracion_s": 6.181,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I14",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 18,
+   "texto": "Y entonces decides si lo ajustas o si lo apruebas.",
+   "desde": 541.3,
+   "hasta": 544.861,
+   "duracion_s": 3.561,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I15",
+   "funciones_posibles": [
+    "CTA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 19,
+   "texto": "¿Te",
+   "desde": 546.939,
+   "hasta": 546.999,
+   "duracion_s": 0.06,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  }
+ ],
+ "faltan": []
+}

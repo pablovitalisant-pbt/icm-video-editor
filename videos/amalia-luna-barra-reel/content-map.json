@@ -1,0 +1,110 @@
+{
+  "video": "amalia-luna-barra-reel",
+  "fecha": "2026-10-28",
+  "etapa": "B04",
+  "narracion": "texto",
+  "fuentes": [
+    "videos/amalia-luna-barra-reel/video.md (Visual B03, clips, guion)",
+    "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\ESTADO-reel-amalia-luna.md (seccion Guion, cierre cambiado a 'Sigueme para mas')",
+    "estilos/edicion/amalia-ballet/EDITING_STYLE.md seccion 3"
+  ],
+  "tramo": "todo el guion (gancho, 4 ejercicios y cierre)",
+  "ideas": [
+    {"id": "I1", "idea": "Gancho: piernas fuertes y mejor postura sin gimnasio", "planos": [1], "desde": 44.5, "hasta": 50.5},
+    {"id": "I2", "idea": "Ejercicio 1: equilibrio en passe", "planos": [2], "desde": 28.0, "hasta": 35.0},
+    {"id": "I3", "idea": "Ejercicio 2: arabesque inclinado", "planos": [3, 4], "desde": 72.0, "hasta": 148.5},
+    {"id": "I4", "idea": "Ejercicio 3: plie en segunda", "planos": [5], "desde": 88.0, "hasta": 95.0},
+    {"id": "I5", "idea": "Ejercicio 4: releves con la pelota entre los tobillos", "planos": [6], "desde": 164.0, "hasta": 171.5},
+    {"id": "I6", "idea": "Cierre: sigueme para mas", "planos": [7], "desde": 199.0, "hasta": 208.0}
+  ],
+  "planos": [
+    {
+      "n": 1,
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0000.mp4",
+      "desde": 44.5,
+      "hasta": 50.5,
+      "duracion_s": 6.0,
+      "visual": "Amalia hace penche: manos al piso, pierna casi a 180 grados, en la barra",
+      "idea": "I1",
+      "funciones_posibles": ["gancho", "definicion"],
+      "notas": "El momento mas llamativo del material, como pide la seccion 4 del estilo; abre el reel",
+      "material_apoyo": "ninguno"
+    },
+    {
+      "n": 2,
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "desde": 28.0,
+      "hasta": 35.0,
+      "duracion_s": 7.0,
+      "visual": "Passe sobre la pelota blanda con port de bras",
+      "idea": "I2",
+      "funciones_posibles": ["definicion", "enumeracion"],
+      "notas": "La correccion clave es la rodilla hacia afuera y el brazo sin subir los hombros",
+      "material_apoyo": "ninguno"
+    },
+    {
+      "n": 3,
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "desde": 72.0,
+      "hasta": 76.5,
+      "duracion_s": 4.5,
+      "visual": "Arabesque inclinado sobre la pelota, primer plano",
+      "idea": "I3",
+      "funciones_posibles": ["definicion", "enumeracion"],
+      "notas": "Torso y pierna en una linea; la pierna sube desde el gluteo",
+      "material_apoyo": "ninguno"
+    },
+    {
+      "n": 4,
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "desde": 144.0,
+      "hasta": 148.5,
+      "duracion_s": 4.5,
+      "visual": "Arabesque inclinado sobre la pelota, otra repeticion",
+      "idea": "I3",
+      "funciones_posibles": ["definicion"],
+      "notas": "Segundo plano para la misma idea; sirve si el texto dura mas de lo que dura el primero",
+      "material_apoyo": "ninguno"
+    },
+    {
+      "n": 5,
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0002.mp4",
+      "desde": 88.0,
+      "hasta": 95.0,
+      "duracion_s": 7.0,
+      "visual": "Plie en segunda con mancuerna y port de bras",
+      "idea": "I4",
+      "funciones_posibles": ["definicion", "enumeracion"],
+      "notas": "Rodillas en la misma direccion que los pies, espalda larga",
+      "material_apoyo": "ninguno"
+    },
+    {
+      "n": 6,
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0002.mp4",
+      "desde": 164.0,
+      "hasta": 171.5,
+      "duracion_s": 7.5,
+      "visual": "Releves apretando la pelota entre los tobillos",
+      "idea": "I5",
+      "funciones_posibles": ["definicion", "enumeracion"],
+      "notas": "Trabajan pantorrillas y parte interna del muslo",
+      "material_apoyo": "ninguno"
+    },
+    {
+      "n": 7,
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0004.mp4",
+      "desde": 199.0,
+      "hasta": 208.0,
+      "duracion_s": 9.0,
+      "visual": "La alumna cierra en la barra con cambre/penche",
+      "idea": "I6",
+      "funciones_posibles": ["cierre"],
+      "notas": "Cierre con la toma mas bonita; el texto es 'Sigueme para mas' (cambio pedido por Pablo)",
+      "material_apoyo": "ninguno"
+    }
+  ],
+  "faltan": [
+    "prueba (no hay cifras ni datos que la sostengan)",
+    "pantalla (no hay app ni celular en el material)"
+  ]
+}

@@ -1,0 +1,73 @@
+<template id="g04-template">
+  <div id="root" data-composition-id="g04" data-width="1080" data-height="1920" data-duration="5.206">
+    <!-- g04: el método se trabaja con roles y el primero eres tú | lista. Ventana Método pBRAVO con tres lugares; el 1 se ocupa. Panel claro. -->
+    <div id="g04-fondo" class="k-fondo-claro"></div>
+
+    <div id="g04-g1" class="g04-golpe">
+      <div id="g04-ventana" class="k-ventana">
+        <div class="k-puntos"><span></span><span></span><span></span></div>
+        <div class="k-texto g04-texto" id="g04-nombre">Método pBRAVO</div>
+      </div>
+    </div>
+
+    <div id="g04-g2" class="g04-golpe">
+      <div class="k-chip g04-texto" id="g04-chip">3 roles</div>
+      <div class="k-ficha g04-lugar" id="g04-l1"><div class="k-numero g04-num">1</div></div>
+      <div class="k-ficha g04-lugar" id="g04-l2"><div class="k-numero g04-num">2</div></div>
+      <div class="k-ficha g04-lugar" id="g04-l3"><div class="k-numero g04-num">3</div></div>
+    </div>
+
+    <div id="g04-g3" class="g04-golpe">
+      <div class="k-ficha k-serie-1 g04-lugar" id="g04-uno"><div class="k-ficha-luz"></div>
+        <svg class="g04-pic" width="180" height="180"><use href="iconos/iconos.svg#i-user"/></svg></div>
+    </div>
+
+    <div id="g04-g4" class="g04-golpe">
+      <div class="k-marco" id="g04-marco"></div>
+      <div id="g04-pie"><div class="k-pildora-acento g04-texto">Tú</div></div>
+    </div>
+
+    <style>
+    [data-composition-id="g04"] #g04-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    [data-composition-id="g04"] .g04-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g04"] #g04-ventana { position: absolute; left: 65px; right: 65px; top: 295px; height: 532px; padding: 34px 44px; display: flex; flex-direction: column; gap: 18px; }
+    [data-composition-id="g04"] #g04-nombre { font-size: 60px; font-weight: 800; }
+    [data-composition-id="g04"] #g04-chip { position: absolute; left: 770px; top: 372px; white-space: nowrap; }
+    [data-composition-id="g04"] .g04-lugar { position: absolute; top: 500px; width: 240px; height: 240px; }
+    [data-composition-id="g04"] #g04-l1, [data-composition-id="g04"] #g04-uno { left: 115px; }
+    [data-composition-id="g04"] #g04-l2 { left: 420px; }
+    [data-composition-id="g04"] #g04-l3 { left: 725px; }
+    [data-composition-id="g04"] .g04-num { position: relative; font-size: 130px; color: var(--color-tinta-tenue); }
+    [data-composition-id="g04"] #g04-marco { position: absolute; left: 109px; top: 494px; width: 252px; height: 252px; }
+    [data-composition-id="g04"] #g04-pie { position: absolute; left: 115px; top: 766px; width: 240px; display: flex; justify-content: center; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g04"] ';
+        var tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(S + "#g04-g1", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0);
+        tl.fromTo(S + "#g04-ventana", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        tl.fromTo(S + "#g04-nombre", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.18);
+
+        tl.fromTo(S + "#g04-g2", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 1.361);
+        tl.fromTo(S + ".g04-lugar:not(#g04-uno)", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out", stagger: 0.12 }, 1.361);
+        tl.fromTo(S + "#g04-chip", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, 1.5);
+
+        tl.fromTo(S + "#g04-g3", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 2.003);
+        tl.fromTo(S + "#g04-uno", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 2.003);
+        tl.to(S + "#g04-l1", { opacity: 0, duration: 0.05 }, 2.15);
+
+        tl.fromTo(S + "#g04-g4", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.664);
+        tl.fromTo(S + "#g04-marco", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out" }, 3.664);
+        tl.fromTo(S + "#g04-pie", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, 3.7);
+        tl.to(S + "#g04-l2, " + S + "#g04-l3", { opacity: 0.45, duration: 0.2, ease: "power1.out" }, 3.75);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g04"] = tl;
+      })();
+    </script>
+  </div>
+</template>

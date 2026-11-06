@@ -1,0 +1,189 @@
+{
+  "palabras": 156,
+  "lineas": [
+    {
+      "numero": 1,
+      "texto": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito",
+      "tomas": [
+        {
+          "desde_i": 0,
+          "hasta_i": 28,
+          "desde": 0.151,
+          "hasta": 8.0,
+          "similitud": 1.0,
+          "dicho": "tu sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "texto": "pero cuando lo vayas a probar te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos",
+      "tomas": [
+        {
+          "desde_i": 29,
+          "hasta_i": 69,
+          "desde": 8.201,
+          "hasta": 20.535,
+          "similitud": 0.976,
+          "dicho": "pero cuando la vayas a probar te vas a dar cuenta que en realidad nunca le dijiste exactamente que cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "texto": "sin decirle cuántas piezas necesitas y sin revisar su trabajo",
+      "tomas": [
+        {
+          "desde_i": 70,
+          "hasta_i": 79,
+          "desde": 20.675,
+          "hasta": 24.34,
+          "similitud": 1.0,
+          "dicho": "sin decirle cuántas piezas necesitas y sin revisar su trabajo."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "texto": "y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.",
+      "tomas": [
+        {
+          "desde_i": 80,
+          "hasta_i": 98,
+          "desde": 24.36,
+          "hasta": 28.585,
+          "similitud": 1.0,
+          "dicho": "Y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "texto": "Yo cuando construyo aplicaciones no lo hago así.",
+      "tomas": [
+        {
+          "desde_i": 99,
+          "hasta_i": 105,
+          "desde": 28.846,
+          "hasta": 31.009,
+          "similitud": 0.933,
+          "dicho": "Yo cuando construyo aplicaciones no lo hago."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "texto": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.",
+      "tomas": [
+        {
+          "desde_i": 106,
+          "hasta_i": 141,
+          "desde": 31.029,
+          "hasta": 41.222,
+          "similitud": 1.0,
+          "dicho": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería."
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "texto": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial",
+      "tomas": [
+        {
+          "desde_i": 142,
+          "hasta_i": 155,
+          "desde": 41.502,
+          "hasta": 46.449,
+          "similitud": 1.0,
+          "dicho": "Ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial."
+        }
+      ]
+    }
+  ],
+  "cadena": [
+    {
+      "desde_i": 0,
+      "hasta_i": 28,
+      "desde": 0.151,
+      "hasta": 8.0,
+      "similitud": 1.0,
+      "dicho": "tu sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito",
+      "numero": 1,
+      "texto": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito"
+    },
+    {
+      "desde_i": 29,
+      "hasta_i": 69,
+      "desde": 8.201,
+      "hasta": 20.535,
+      "similitud": 0.976,
+      "dicho": "pero cuando la vayas a probar te vas a dar cuenta que en realidad nunca le dijiste exactamente que cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos",
+      "numero": 2,
+      "texto": "pero cuando lo vayas a probar te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos"
+    },
+    {
+      "desde_i": 70,
+      "hasta_i": 79,
+      "desde": 20.675,
+      "hasta": 24.34,
+      "similitud": 1.0,
+      "dicho": "sin decirle cuántas piezas necesitas y sin revisar su trabajo.",
+      "numero": 3,
+      "texto": "sin decirle cuántas piezas necesitas y sin revisar su trabajo"
+    },
+    {
+      "desde_i": 80,
+      "hasta_i": 98,
+      "desde": 24.36,
+      "hasta": 28.585,
+      "similitud": 1.0,
+      "dicho": "Y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.",
+      "numero": 4,
+      "texto": "y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla."
+    },
+    {
+      "desde_i": 99,
+      "hasta_i": 105,
+      "desde": 28.846,
+      "hasta": 31.009,
+      "similitud": 0.933,
+      "dicho": "Yo cuando construyo aplicaciones no lo hago.",
+      "numero": 5,
+      "texto": "Yo cuando construyo aplicaciones no lo hago así."
+    },
+    {
+      "desde_i": 106,
+      "hasta_i": 141,
+      "desde": 31.029,
+      "hasta": 41.222,
+      "similitud": 1.0,
+      "dicho": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.",
+      "numero": 6,
+      "texto": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería."
+    },
+    {
+      "desde_i": 142,
+      "hasta_i": 155,
+      "desde": 41.502,
+      "hasta": 46.449,
+      "similitud": 1.0,
+      "dicho": "Ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial.",
+      "numero": 7,
+      "texto": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial"
+    }
+  ],
+  "tramo": {
+    "desde": 0.151,
+    "hasta": 46.449,
+    "desde_mmss": "00:00",
+    "hasta_mmss": "00:46",
+    "duracion_s": 46.298,
+    "lineas_cubiertas": 7,
+    "lineas_total": 7,
+    "sin_ubicar": []
+  },
+  "archivo": "videos\\pbravot-app-sin-plano-reel\\montaje\\qa-narrativo\\corte.json",
+  "texto": "videos\\pbravot-app-sin-plano-reel\\montaje\\guion-corte.txt",
+  "umbral": 0.6,
+  "ventana": 120.0
+}

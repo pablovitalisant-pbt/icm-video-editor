@@ -1,0 +1,11 @@
+Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir.
+Imagina que queremos crear una aplicación sencilla para registrar pedidos.
+Este es un ejemplo inventado, no es un sistema de una empresa ni nada.
+La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad.
+En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?
+Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio.
+¿Y quién decide ese tipo de cosas? Tú. En el método Pebrabot, tú eres el Product Owner.
+En palabras simples, eres la persona que decide qué necesita el producto.
+Tú eliges qué se construye primero. Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve.
+No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo que quieres.
+y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta

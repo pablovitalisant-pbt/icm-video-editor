@@ -1,0 +1,435 @@
+{
+  "video": "lyb-arica-limpieza-facial-reel",
+  "estilo": "limpieza-facial",
+  "formato": "reel",
+  "video_archivo": "corte-voz.mp4",
+  "audio_archivo": "mezcla.wav",
+  "adelanto": 0,
+  "solo_persona": true,
+  "encuadre": {
+    "origen_y": 1.0,
+    "cortes": [
+      {
+        "en": 0,
+        "escala": 1.0
+      }
+    ]
+  },
+  "fundido": false,
+  "entrada_desenfoque": true,
+  "momentos": [
+    {
+      "n": 1,
+      "desde": 0.0,
+      "hasta": 3.65,
+      "funcion": "HOOK",
+      "texto_hablado": "Limpieza facial hidrafacial deluxe",
+      "motivo": "El primer golpe nombra el servicio mientras se ve el plano más fuerte del tratamiento; el texto entra sobre el rostro con la paleta ultrasónica y dice qué están mirando.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "Es una limpieza facial hidrafacial deluxe",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Limpieza",
+              "desde_s": 0.0
+            },
+            "que": "que es una limpieza facial"
+          },
+          {
+            "en": {
+              "palabra": "hidrafacial",
+              "desde_s": 0.9
+            },
+            "que": "que es hidrafacial, no una limpieza común"
+          },
+          {
+            "en": {
+              "palabra": "deluxe",
+              "desde_s": 1.73
+            },
+            "que": "la versión deluxe del servicio"
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "desde": 4.0,
+      "hasta": 7.35,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Todo empieza en la piel",
+      "motivo": "Arranca el proceso desde la preparación; el texto da la idea que ordena el resto: se trabaja sobre la piel.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "El tratamiento empieza en la preparación de la piel",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Todo",
+              "desde_s": 4.0
+            },
+            "que": "que empieza una secuencia"
+          },
+          {
+            "en": {
+              "palabra": "en",
+              "desde_s": 4.83
+            },
+            "que": "que lo primero es la piel"
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "desde": 7.7,
+      "hasta": 11.35,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Limpieza y exfoliación",
+      "motivo": "Se ve la limpieza inicial con guantes; el texto nombra el paso para que no quede como imagen suelta.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "Primer paso: limpieza y exfoliación",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Limpieza",
+              "desde_s": 7.7
+            },
+            "que": "el primer paso: limpieza"
+          },
+          {
+            "en": {
+              "palabra": "y",
+              "desde_s": 8.53
+            },
+            "que": "a la limpieza se suma la exfoliación"
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "desde": 11.7,
+      "hasta": 13.35,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "capa por capa",
+      "motivo": "El algodón aplicando producto sobre el rostro se entiende mejor si el texto dice que es por partes.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "El producto se aplica por capas",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "capa",
+              "desde_s": 11.7
+            },
+            "que": "que la aplicación va por capas"
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "desde": 13.7,
+      "hasta": 16.55,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Paleta ultrasónica",
+      "motivo": "El aparato que se ve en primer plano no se reconoce sin nombrarlo.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "La paleta ultrasónica es la que trabaja la piel",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Paleta",
+              "desde_s": 13.7
+            },
+            "que": "qué aparato está sobre la piel"
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "desde": 16.9,
+      "hasta": 19.95,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Extracción de impurezas",
+      "motivo": "La pinza trabajando la nariz necesita que el texto diga qué está sacando.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "Se extraen las impurezas de la piel",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Extracción",
+              "desde_s": 16.9
+            },
+            "que": "qué se está haciendo con la pinza"
+          },
+          {
+            "en": {
+              "palabra": "de",
+              "desde_s": 17.73
+            },
+            "que": "qué se extrae"
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "desde": 20.3,
+      "hasta": 23.55,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "una por una",
+      "motivo": "La extracción sigue en la ceja y la frente; el texto explica que se hace punto por punto.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "La extracción se hace impureza por impureza",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "una",
+              "desde_s": 20.3
+            },
+            "que": "que la extracción es detallada, una por una"
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "desde": 23.9,
+      "hasta": 26.75,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Mascarilla que hidrata",
+      "motivo": "La brocha aplicando la mascarilla blanca se entiende mejor con su propósito.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "Se aplica una mascarilla que hidrata",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Mascarilla",
+              "desde_s": 23.9
+            },
+            "que": "qué se aplica con la brocha"
+          },
+          {
+            "en": {
+              "palabra": "que",
+              "desde_s": 24.73
+            },
+            "que": "para qué sirve la mascarilla"
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "desde": 27.1,
+      "hasta": 30.05,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "y trabaja en profundidad",
+      "motivo": "La gasa y el calor sobre la piel no se leen solos; el texto dice que el producto sigue actuando.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "La mascarilla trabaja en profundidad bajo la gasa",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "y",
+              "desde_s": 27.1
+            },
+            "que": "el paso continúa"
+          },
+          {
+            "en": {
+              "palabra": "en",
+              "desde_s": 27.93
+            },
+            "que": "que el trabajo llega a las capas profundas"
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "desde": 30.4,
+      "hasta": 33.55,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Martillo frío descongestiona",
+      "motivo": "El aparato azul sobre el rostro necesita su nombre y su efecto para no parecer un masajeador cualquiera.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "El martillo frío baja la inflamación de la piel",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Martillo",
+              "desde_s": 30.4
+            },
+            "que": "qué aparato se usa"
+          },
+          {
+            "en": {
+              "palabra": "descongestiona",
+              "desde_s": 31.23
+            },
+            "que": "qué efecto tiene"
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "desde": 33.9,
+      "hasta": 37.05,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Spray de oxígeno",
+      "motivo": "La botella pulverizando el rostro no dice qué es; el texto lo nombra.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "Se aplica un spray de oxígeno sobre el rostro",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Spray",
+              "desde_s": 33.9
+            },
+            "que": "qué se pulveriza sobre la piel"
+          }
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "desde": 37.4,
+      "hasta": 40.85,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Masaje y tonificación",
+      "motivo": "El masaje con guantes es un paso más del tratamiento y el texto lo nombra junto con su efecto.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "El masaje tonifica la piel",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Masaje",
+              "desde_s": 37.4
+            },
+            "que": "que hay un paso de masaje"
+          },
+          {
+            "en": {
+              "palabra": "y",
+              "desde_s": 38.23
+            },
+            "que": "que el masaje tonifica"
+          }
+        ]
+      }
+    },
+    {
+      "n": 13,
+      "desde": 41.2,
+      "hasta": 43.65,
+      "funcion": "DEMOSTRACION",
+      "texto_hablado": "Hidratación profunda",
+      "motivo": "La crema blanca sobre el rostro cierra la parte de tratamiento; el texto dice qué deja la piel.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "El tratamiento termina con hidratación profunda",
+        "funcion_grafico": "refuerzo de guion",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Hidratación",
+              "desde_s": 41.2
+            },
+            "que": "el resultado buscado: hidratación"
+          },
+          {
+            "en": {
+              "palabra": "profunda",
+              "desde_s": 42.03
+            },
+            "que": "que la hidratación llega a fondo"
+          }
+        ]
+      }
+    },
+    {
+      "n": 14,
+      "desde": 44.0,
+      "hasta": 48.5,
+      "funcion": "PAYOFF",
+      "texto_hablado": "Protección solar · 1 h 30 · $40.000 · Evaluación gratuita",
+      "motivo": "Cierre con el rostro terminado: el texto dice el último paso y los datos del servicio (duración y precio) que vienen de la lámina.",
+      "capas": [],
+      "efectos": [],
+      "grafico": {
+        "idea": "El servicio dura 1 h 30, cuesta $40.000 y la evaluación es gratuita",
+        "funcion_grafico": "simplificación de datos",
+        "golpes": [
+          {
+            "en": {
+              "palabra": "Protección",
+              "desde_s": 44.0
+            },
+            "que": "el último paso: protección solar"
+          },
+          {
+            "en": {
+              "palabra": "1",
+              "desde_s": 44.97
+            },
+            "que": "cuánto dura el servicio"
+          },
+          {
+            "en": {
+              "palabra": "$40.000",
+              "desde_s": 45.8
+            },
+            "que": "cuánto cuesta"
+          },
+          {
+            "en": {
+              "palabra": "Evaluación",
+              "desde_s": 46.63
+            },
+            "que": "que la evaluación es gratuita"
+          }
+        ]
+      }
+    }
+  ]
+}

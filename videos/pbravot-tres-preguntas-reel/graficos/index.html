@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Caveat';src:url('../../../_sistema/fuentes/Caveat-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'Hanken';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'Hanken Grotesk';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// Infografia y Pizarra en reel. Pantalla dividida: tablero blanco arriba (y 0-900), persona abajo con su fondo real.
+import { springDe, clamp, rng } from '../../../_sistema/motor/anima.mjs';
+import { medidor, ajustarTexto } from '../../../_sistema/motor/texto.mjs';
+import { cargarPictogramas } from '../../../_sistema/motor/pictogramas.mjs';
+import { cargarSubtitulos, dibujarSubtitulo } from '../../../_sistema/motor/subtitulos.mjs';
+
+const leer = (r) => new Promise((ok, mal) => { const x = new XMLHttpRequest(); x.open('GET', r); x.onload = () => ok(JSON.parse(x.responseText)); x.onerror = () => mal(new Error('no se pudo leer ' + r)); x.send(); }); // fetch no lee file://
+const W = 1080, H = 1920, CORTE = 900, DY = 720;
+const g = document.getElementById('c').getContext('2d');
+const TINTA = '#242424', AZUL = '#2563EB', ROJO = '#E11D48', RES = 'rgba(253,230,138,0.55)';
+const letras = Promise.all([document.fonts.load('700 80px "Caveat"'), document.fonts.load('400 60px "Caveat"'),
+  document.fonts.load('900 92px "Hanken Grotesk"'), document.fonts.load('600 40px "Hanken"')]);
+let pics, P, subs, DATA; const GOL = {}; let ENC = [];
+const escalaEn = (t) => { let e = 1; for (const c of ENC) { if (c.en <= t) e = c.escala; } return e; };
+const listo = (async () => {
+  pics = await cargarPictogramas('../../../_sistema/hyperframes/iconos/iconos-regular.svg');
+  P = await leer('paquetes.json'); ENC = (await leer('../visual-moments.json')).encuadre.cortes;
+  DATA = await leer('datos.json');
+  subs = await cargarSubtitulos('subtitulos.json');
+  for (const x of P.graficos) GOL[x.id] = x.golpes.map(k => k.t);
+})();
+function tablero() { g.fillStyle = '#FBFBF8'; g.fillRect(0, 0, W, CORTE); const r = rng(7); g.fillStyle = 'rgba(200,200,190,0.03)';
+  for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(r() * W, r() * CORTE, 60 + r() * 120, 0, 7); g.fill(); } }
+// trazo a mano: polilinea con temblor que se revela segun p (0-1)
+function trazo(pts, p, color, ancho, semilla) {
+  if (p <= 0) return; const r = rng(semilla); const q = pts.map(([x, y]) => [x + (r() - 0.5) * 4, y + (r() - 0.5) * 4]);
+  let L = 0; const seg = []; for (let i = 1; i < q.length; i++) { const d = Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); seg.push(d); L += d; }
+  let resto = L * clamp(p); g.save(); g.strokeStyle = color; g.lineWidth = ancho; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(q[0][0], q[0][1]); let fin = q[0];
+  for (let i = 1; i < q.length && resto > 0; i++) { const f = Math.min(1, resto / seg[i - 1]); fin = [q[i - 1][0] + (q[i][0] - q[i - 1][0]) * f, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * f]; g.lineTo(fin[0], fin[1]); resto -= seg[i - 1]; }
+  g.stroke(); if (p < 1) { g.fillStyle = color; g.beginPath(); g.arc(fin[0], fin[1], ancho * 0.9, 0, 7); g.fill(); } g.restore();
+}
+function lineaPts(x0, y0, x1, y1, n = 12) { const a = []; for (let i = 0; i <= n; i++) a.push([x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + Math.sin(i * 1.3) * 2]); return a; }
+function circuloPts(cx, cy, rx, ry, vueltas = 1.15) { const a = []; for (let i = 0; i <= 60; i++) { const th = -2.2 + i / 60 * Math.PI * 2 * vueltas; a.push([cx + Math.cos(th) * rx * (1 + 0.03 * Math.sin(i)), cy + Math.sin(th) * ry]); } return a; }
+function cajaPts(x, y, w, h) { return [[x + 6, y], [x + w, y + 3], [x + w - 3, y + h], [x, y + h - 4], [x + 2, y + 10]]; }
+// texto manuscrito que se escribe de izquierda a derecha
+function escribir(s, x, y, ancho, p, { max = 84, min = 56, color = TINTA, lineas = 2, peso = 700 } = {}) {
+  const aj = ajustarTexto(medidor(g, 'Caveat', peso), s, { ancho_max: ancho, letra_max: max, letra_min: min, lineas_max: lineas, interlineado: 1.05 });
+  if (p <= 0) return aj; const tot = aj.lineas.reduce((a, l) => a + l.length, 0); let quedan = tot * clamp(p);
+  g.save(); g.font = `${peso} ${aj.letra_px}px "Caveat"`; g.fillStyle = color; g.textBaseline = 'top';
+  aj.lineas.forEach((l, i) => { if (quedan <= 0) return; const n = Math.min(l.length, Math.ceil(quedan)); g.fillText(l.slice(0, n), x, y + i * aj.letra_px * 1.05); quedan -= l.length; });
+  g.restore(); return aj;
+}
+function picto(nombre, x, y, px, p, color, semilla) {
+  if (p <= 0) return; const img = pics.imagen(nombre, { px, linea: color, temblor: { amplitud: 2, onda: 18, semilla } });
+  g.save(); g.beginPath(); g.rect(x, y, px * clamp(p), px); g.clip(); g.drawImage(img, x, y); g.restore();
+}
+const pr = (t, t0, dur = 0.9) => clamp(springDe(t - t0, 'normal') * (t - t0 > 0 ? 1 : 0) * Math.min(1, (t - t0) / dur * 1.2));
+function dibLista(d, k, t, y0, y1) {
+  const n = d.items.length; const h = (y1 - y0) / n;
+  d.items.forEach((it, i) => {
+    if (t < k[i]) return; const y = y0 + i * h; const p = pr(t, k[i]);
+    if (it.num !== undefined) { trazo(circuloPts(130, y + h / 2, 52, 50), p, i === d.marca ? ROJO : AZUL, 9, 30 + i); escribir(String(it.num), 112, y + h / 2 - 46, 60, p, { max: 84, min: 84, lineas: 1 }); }
+    else if (it.ic) picto(it.ic, 72, y + h / 2 - 60, 120, p, i === d.marca ? ROJO : TINTA, 40 + i);
+    const aj = escribir(it.txt, 220, y + h / 2 - (it.sub ? 62 : 48), 780, clamp(p * 1.3 - 0.15), { max: 84, min: 58, lineas: 1 });
+    if (it.sub) escribir(it.sub, 230, y + h / 2 + 14, 770, clamp((p * 1.3 - 0.4) / 0.6), { max: 58, min: 44, lineas: 1, peso: 400, color: AZUL });
+    else trazo(lineaPts(220, y + h / 2 + 44, 220 + Math.min(760, aj.ancho), y + h / 2 + 46), clamp(p * 1.5 - 0.6), i === d.marca ? ROJO : AZUL, 8, 50 + i);
+  });
+}
+function dibFrase(d, k, t, y0, y1) {
+  const cy = (y0 + y1) / 2; const p0 = pr(t, k[0]);
+  if (d.ic) picto(d.ic, 90, cy - 150, 200, p0, d.rojo ? ROJO : TINTA, 11);
+  const x = d.ic ? 340 : 90, ancho = d.ic ? 670 : 900;
+  const aj = escribir(d.txt, x, cy - 160, ancho, clamp(p0 * 1.3 - 0.1), { max: 132, min: 80, lineas: 2 });
+  const yb = cy - 140 + aj.alto;
+  g.save(); g.globalAlpha = clamp(p0 * 2 - 1); g.fillStyle = RES; g.fillRect(x - 10, yb - aj.letra_px * 0.45, Math.min(ancho, aj.ancho) * clamp(p0 * 2 - 1) + 20, aj.letra_px * 0.5); g.restore();
+  if (d.sub && k[1] !== undefined && t >= k[1]) { const p1 = pr(t, k[1]);
+    trazo([[x, yb + 40], [x + 40, yb + 70], [x + 20, yb + 66]], p1, AZUL, 8, 77);
+    escribir(d.sub, x + 70, yb + 30, ancho - 70, clamp(p1 * 1.3 - 0.1), { max: 76, min: 52, lineas: 2, color: AZUL }); }
+}
+window.seek = async (t) => {
+  await letras; await listo;
+  const fr = await fondo(t);
+  const gr = P.graficos.find(x => t >= x.desde_s && t < x.hasta_s);
+  g.clearRect(0, 0, W, H);
+  if (!gr) { g.drawImage(fr, 0, 0, W, H); dibujarSubtitulo(g, t, subs, { y: 1180 }); return; }
+  const d = DATA[gr.id], k = GOL[gr.id], cabG = !!d.cabeza, cab = cabG && escalaEn(t) < 1.01;
+  const s = cabG ? 1.2 : 1, dx = (W - W * s) / 2, dy = cabG ? 545 : DY;
+  g.save(); g.beginPath(); g.rect(0, CORTE, W, H - CORTE); g.clip(); g.drawImage(fr, dx, dy, W * s, H * s); g.restore();
+  g.save(); g.beginPath(); g.rect(0, 0, W, CORTE); g.clip(); tablero();
+  const y0 = 285, y1 = cabG ? 660 : 840;
+  if (d.tipo === 'lista') dibLista(d, k, t, y0, y1); else dibFrase(d, k, t, y0, y1);
+  if (cab) { const per = await persona(t); g.drawImage(per, dx, dy, W * s, H * s); }
+  g.restore();
+  dibujarSubtitulo(g, t, subs, { y: CORTE });
+};
+</script>

@@ -1,0 +1,629 @@
+{
+  "video": "lyb-arica-limpieza-facial-reel",
+  "duracion_s": 48.5,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 1,
+      "funcion": "HOOK",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Es una limpieza facial hidrafacial deluxe",
+      "texto_hablado": "Limpieza facial hidrafacial deluxe",
+      "desde_s": 0.0,
+      "hasta_s": 3.65,
+      "duracion_s": 3.65,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "Limpieza",
+          "que": "que es una limpieza facial"
+        },
+        {
+          "n": 2,
+          "t": 0.9,
+          "palabra": "hidrafacial",
+          "que": "que es hidrafacial, no una limpieza común"
+        },
+        {
+          "n": 3,
+          "t": 1.733,
+          "palabra": "deluxe",
+          "que": "la versión deluxe del servicio"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Limpieza",
+          "inicio": 0.0,
+          "fin": 0.9
+        },
+        {
+          "texto": "facial",
+          "inicio": 0.0,
+          "fin": 0.9
+        },
+        {
+          "texto": "hidrafacial",
+          "inicio": 0.9,
+          "fin": 1.733
+        },
+        {
+          "texto": "deluxe",
+          "inicio": 1.733,
+          "fin": 4.0
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 2,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "El tratamiento empieza en la preparación de la piel",
+      "texto_hablado": "Todo empieza en la piel",
+      "desde_s": 4.0,
+      "hasta_s": 7.35,
+      "duracion_s": 3.35,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 4.0,
+          "palabra": "Todo",
+          "que": "que empieza una secuencia"
+        },
+        {
+          "n": 2,
+          "t": 4.833,
+          "palabra": "en",
+          "que": "que lo primero es la piel"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Todo",
+          "inicio": 4.0,
+          "fin": 4.833
+        },
+        {
+          "texto": "empieza",
+          "inicio": 4.0,
+          "fin": 4.833
+        },
+        {
+          "texto": "en",
+          "inicio": 4.833,
+          "fin": 7.7
+        },
+        {
+          "texto": "la",
+          "inicio": 4.833,
+          "fin": 7.7
+        },
+        {
+          "texto": "piel",
+          "inicio": 4.833,
+          "fin": 7.7
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 3,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Primer paso: limpieza y exfoliación",
+      "texto_hablado": "Limpieza y exfoliación",
+      "desde_s": 7.7,
+      "hasta_s": 11.35,
+      "duracion_s": 3.65,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 7.7,
+          "palabra": "Limpieza",
+          "que": "el primer paso: limpieza"
+        },
+        {
+          "n": 2,
+          "t": 8.533,
+          "palabra": "y",
+          "que": "a la limpieza se suma la exfoliación"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Limpieza",
+          "inicio": 7.7,
+          "fin": 8.533
+        },
+        {
+          "texto": "y",
+          "inicio": 8.533,
+          "fin": 11.7
+        },
+        {
+          "texto": "exfoliación",
+          "inicio": 8.533,
+          "fin": 11.7
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 4,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "El producto se aplica por capas",
+      "texto_hablado": "capa por capa",
+      "desde_s": 11.7,
+      "hasta_s": 13.35,
+      "duracion_s": 1.65,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 11.7,
+          "palabra": "capa",
+          "que": "que la aplicación va por capas"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "capa",
+          "inicio": 11.7,
+          "fin": 13.7
+        },
+        {
+          "texto": "por",
+          "inicio": 11.7,
+          "fin": 13.7
+        },
+        {
+          "texto": "capa",
+          "inicio": 11.7,
+          "fin": 13.7
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "momento": 5,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "La paleta ultrasónica es la que trabaja la piel",
+      "texto_hablado": "Paleta ultrasónica",
+      "desde_s": 13.7,
+      "hasta_s": 16.55,
+      "duracion_s": 2.85,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 13.7,
+          "palabra": "Paleta",
+          "que": "qué aparato está sobre la piel"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Paleta",
+          "inicio": 13.7,
+          "fin": 16.9
+        },
+        {
+          "texto": "ultrasónica",
+          "inicio": 13.7,
+          "fin": 16.9
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "momento": 6,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Se extraen las impurezas de la piel",
+      "texto_hablado": "Extracción de impurezas",
+      "desde_s": 16.9,
+      "hasta_s": 19.95,
+      "duracion_s": 3.05,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 16.9,
+          "palabra": "Extracción",
+          "que": "qué se está haciendo con la pinza"
+        },
+        {
+          "n": 2,
+          "t": 17.733,
+          "palabra": "de",
+          "que": "qué se extrae"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Extracción",
+          "inicio": 16.9,
+          "fin": 17.733
+        },
+        {
+          "texto": "de",
+          "inicio": 17.733,
+          "fin": 20.3
+        },
+        {
+          "texto": "impurezas",
+          "inicio": 17.733,
+          "fin": 20.3
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "momento": 7,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "La extracción se hace impureza por impureza",
+      "texto_hablado": "una por una",
+      "desde_s": 20.3,
+      "hasta_s": 23.55,
+      "duracion_s": 3.25,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 20.3,
+          "palabra": "una",
+          "que": "que la extracción es detallada, una por una"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "una",
+          "inicio": 20.3,
+          "fin": 23.9
+        },
+        {
+          "texto": "por",
+          "inicio": 20.3,
+          "fin": 23.9
+        },
+        {
+          "texto": "una",
+          "inicio": 20.3,
+          "fin": 23.9
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "momento": 8,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Se aplica una mascarilla que hidrata",
+      "texto_hablado": "Mascarilla que hidrata",
+      "desde_s": 23.9,
+      "hasta_s": 26.75,
+      "duracion_s": 2.85,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 23.9,
+          "palabra": "Mascarilla",
+          "que": "qué se aplica con la brocha"
+        },
+        {
+          "n": 2,
+          "t": 24.733,
+          "palabra": "que",
+          "que": "para qué sirve la mascarilla"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Mascarilla",
+          "inicio": 23.9,
+          "fin": 24.733
+        },
+        {
+          "texto": "que",
+          "inicio": 24.733,
+          "fin": 27.1
+        },
+        {
+          "texto": "hidrata",
+          "inicio": 24.733,
+          "fin": 27.1
+        }
+      ]
+    },
+    {
+      "id": "g09",
+      "momento": 9,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "La mascarilla trabaja en profundidad bajo la gasa",
+      "texto_hablado": "y trabaja en profundidad",
+      "desde_s": 27.1,
+      "hasta_s": 30.05,
+      "duracion_s": 2.95,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 27.1,
+          "palabra": "y",
+          "que": "el paso continúa"
+        },
+        {
+          "n": 2,
+          "t": 27.933,
+          "palabra": "en",
+          "que": "que el trabajo llega a las capas profundas"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "y",
+          "inicio": 27.1,
+          "fin": 27.933
+        },
+        {
+          "texto": "trabaja",
+          "inicio": 27.1,
+          "fin": 27.933
+        },
+        {
+          "texto": "en",
+          "inicio": 27.933,
+          "fin": 30.4
+        },
+        {
+          "texto": "profundidad",
+          "inicio": 27.933,
+          "fin": 30.4
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "momento": 10,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "El martillo frío baja la inflamación de la piel",
+      "texto_hablado": "Martillo frío descongestiona",
+      "desde_s": 30.4,
+      "hasta_s": 33.55,
+      "duracion_s": 3.15,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 30.4,
+          "palabra": "Martillo",
+          "que": "qué aparato se usa"
+        },
+        {
+          "n": 2,
+          "t": 31.233,
+          "palabra": "descongestiona",
+          "que": "qué efecto tiene"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Martillo",
+          "inicio": 30.4,
+          "fin": 31.233
+        },
+        {
+          "texto": "frío",
+          "inicio": 30.4,
+          "fin": 31.233
+        },
+        {
+          "texto": "descongestiona",
+          "inicio": 31.233,
+          "fin": 33.9
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "momento": 11,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Se aplica un spray de oxígeno sobre el rostro",
+      "texto_hablado": "Spray de oxígeno",
+      "desde_s": 33.9,
+      "hasta_s": 37.05,
+      "duracion_s": 3.15,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 33.9,
+          "palabra": "Spray",
+          "que": "qué se pulveriza sobre la piel"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Spray",
+          "inicio": 33.9,
+          "fin": 37.4
+        },
+        {
+          "texto": "de",
+          "inicio": 33.9,
+          "fin": 37.4
+        },
+        {
+          "texto": "oxígeno",
+          "inicio": 33.9,
+          "fin": 37.4
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "momento": 12,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "El masaje tonifica la piel",
+      "texto_hablado": "Masaje y tonificación",
+      "desde_s": 37.4,
+      "hasta_s": 40.85,
+      "duracion_s": 3.45,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 37.4,
+          "palabra": "Masaje",
+          "que": "que hay un paso de masaje"
+        },
+        {
+          "n": 2,
+          "t": 38.233,
+          "palabra": "y",
+          "que": "que el masaje tonifica"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Masaje",
+          "inicio": 37.4,
+          "fin": 38.233
+        },
+        {
+          "texto": "y",
+          "inicio": 38.233,
+          "fin": 41.2
+        },
+        {
+          "texto": "tonificación",
+          "inicio": 38.233,
+          "fin": 41.2
+        }
+      ]
+    },
+    {
+      "id": "g13",
+      "momento": 13,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "El tratamiento termina con hidratación profunda",
+      "texto_hablado": "Hidratación profunda",
+      "desde_s": 41.2,
+      "hasta_s": 43.65,
+      "duracion_s": 2.45,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 41.2,
+          "palabra": "Hidratación",
+          "que": "el resultado buscado: hidratación"
+        },
+        {
+          "n": 2,
+          "t": 42.033,
+          "palabra": "profunda",
+          "que": "que la hidratación llega a fondo"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Hidratación",
+          "inicio": 41.2,
+          "fin": 42.033
+        },
+        {
+          "texto": "profunda",
+          "inicio": 42.033,
+          "fin": 44.0
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "momento": 14,
+      "funcion": "PAYOFF",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "El servicio dura 1 h 30, cuesta $40.000 y la evaluación es gratuita",
+      "texto_hablado": "Protección solar · 1 h 30 · $40.000 · Evaluación gratuita",
+      "desde_s": 44.0,
+      "hasta_s": 48.5,
+      "duracion_s": 4.5,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 44.0,
+          "palabra": "Protección",
+          "que": "el último paso: protección solar"
+        },
+        {
+          "n": 2,
+          "t": 44.967,
+          "palabra": "1",
+          "que": "cuánto dura el servicio"
+        },
+        {
+          "n": 3,
+          "t": 45.8,
+          "palabra": "$40.000",
+          "que": "cuánto cuesta"
+        },
+        {
+          "n": 4,
+          "t": 46.633,
+          "palabra": "Evaluación",
+          "que": "que la evaluación es gratuita"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Protección",
+          "inicio": 44.0,
+          "fin": 44.967
+        },
+        {
+          "texto": "solar",
+          "inicio": 44.0,
+          "fin": 44.967
+        },
+        {
+          "texto": "1",
+          "inicio": 44.967,
+          "fin": 45.8
+        },
+        {
+          "texto": "h",
+          "inicio": 44.967,
+          "fin": 45.8
+        },
+        {
+          "texto": "30",
+          "inicio": 44.967,
+          "fin": 45.8
+        },
+        {
+          "texto": "$40.000",
+          "inicio": 45.8,
+          "fin": 46.633
+        },
+        {
+          "texto": "Evaluación",
+          "inicio": 46.633,
+          "fin": 48.5
+        },
+        {
+          "texto": "gratuita",
+          "inicio": 46.633,
+          "fin": 48.5
+        }
+      ]
+    }
+  ],
+  "broll": []
+}

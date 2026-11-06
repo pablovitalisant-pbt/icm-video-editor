@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\servicios-digitales-pbt-testimonio-pravin-reel\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\servicios-digitales-pbt-testimonio-pravin-reel\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -15.7,
+    "lra": 3.3,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -18.7,
+    "rango_lra": 4.8,
+    "piso_lufs": -21.6,
+    "pico_verdadero_dbtp": 0.0
+  },
+  "salida": {
+    "integrado_lufs": -15.7,
+    "rango_lra": 1.8,
+    "piso_lufs": -16.7,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "rama": "compresor",
+  "margen_db": 6.0,
+  "ganancia_db": 11.6,
+  "bajada_limitador_db": 4.5,
+  "aviso": null,
+  "cumple": true
+}

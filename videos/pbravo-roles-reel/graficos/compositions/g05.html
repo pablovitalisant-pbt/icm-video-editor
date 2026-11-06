@@ -1,0 +1,53 @@
+<template id="g05-template">
+  <div id="root" data-composition-id="g05" data-width="1080" data-height="1920" data-duration="2.312">
+    <!-- g05: tú eres el dueño del producto | definicion. Persona grande con corona; debajo, su producto. Pantalla clara. -->
+    <div id="g05-fondo" class="k-fondo-claro"></div>
+
+    <div id="g05-g1" class="g05-golpe">
+      <div class="k-ficha k-serie-1" id="g05-persona"><div class="k-ficha-luz"></div>
+        <svg class="g05-pic" width="300" height="300"><use href="iconos/iconos.svg#i-user"/></svg></div>
+      <div class="k-ficha k-serie-3" id="g05-corona"><div class="k-ficha-luz"></div>
+        <svg class="g05-pic" width="160" height="160"><use href="iconos/iconos.svg#i-crown"/></svg></div>
+      <div id="g05-titulo"><div class="k-tarjeta g05-caja"><div class="k-titulo g05-texto">Dueño</div></div></div>
+    </div>
+
+    <div id="g05-g2" class="g05-golpe">
+      <div class="k-ventana" id="g05-producto">
+        <div class="k-ficha k-serie-4" id="g05-app"><div class="k-ficha-luz"></div>
+          <svg class="g05-pic" width="160" height="160"><use href="iconos/iconos.svg#i-app-window"/></svg></div>
+        <div class="k-texto g05-texto" id="g05-del">del producto</div>
+      </div>
+    </div>
+
+    <style>
+    [data-composition-id="g05"] #g05-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g05"] .g05-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g05"] #g05-persona { position: absolute; left: 350px; top: 330px; width: 380px; height: 380px; }
+    [data-composition-id="g05"] #g05-corona { position: absolute; left: 630px; top: 280px; width: 200px; height: 200px; }
+    [data-composition-id="g05"] #g05-titulo { position: absolute; left: 0; top: 730px; width: 1080px; display: flex; justify-content: center; }
+    [data-composition-id="g05"] .g05-caja { padding: 10px 56px 18px; }
+    [data-composition-id="g05"] #g05-producto { position: absolute; left: 140px; right: 140px; top: 890px; display: flex; align-items: center; gap: 36px; padding: 26px 40px; }
+    [data-composition-id="g05"] #g05-app { width: 180px; height: 180px; flex: none; }
+    [data-composition-id="g05"] #g05-del { font-size: 68px; font-weight: 800; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g05"] ';
+        var tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(S + "#g05-g1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0);
+        tl.fromTo(S + "#g05-persona", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 0);
+        tl.fromTo(S + "#g05-corona", { opacity: 0, y: -60, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "power3.out" }, 0.14);
+        tl.fromTo(S + "#g05-titulo", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.1);
+
+        tl.fromTo(S + "#g05-g2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.52);
+        tl.fromTo(S + "#g05-producto", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.52);
+        tl.fromTo(S + "#g05-del", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.66);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g05"] = tl;
+      })();
+    </script>
+  </div>
+</template>

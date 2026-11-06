@@ -1,0 +1,33 @@
+{
+  "voz": {
+    "archivo": "videos\\podologia-angie-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 15.5
+  },
+  "efectos": [],
+  "mezcla": {
+    "integrado_lufs": -14.4,
+    "rango_lra": 10.2,
+    "piso_lufs": -22.1,
+    "pico_verdadero_dbtp": -1.2
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": {
+    "archivo": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\Clinical Precision.mp3",
+    "duracion_pista_s": 20.0135,
+    "vueltas": 1,
+    "ganancia_db": 0.4,
+    "con_voz_lufs": -14.2,
+    "en_pausas_lufs": null,
+    "entra_s": 0.0,
+    "fundidos_s": [
+      0.5,
+      1.5
+    ],
+    "desde_s": 2.6
+  },
+  "apilados": [],
+  "modo": "sin_voz"
+}

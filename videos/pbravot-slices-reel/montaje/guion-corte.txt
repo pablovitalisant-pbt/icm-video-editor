@@ -1,0 +1,10 @@
+como evitamos que un cambio se haga demasiado grande pues
+dividimos la construcción del software en partes pequeñas.
+En el método pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada.
+Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado.
+Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad.
+En ese caso no incluiría todavía reportes, usuarios, ni notificaciones, ni 20 cosas más que se te podrían ocurrir.
+La regla aquí es que cada slice tiene que tener máximo 200 líneas de código.
+Si hace falta más líneas de código se dividiría en sub slices.
+no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez.
+Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial.

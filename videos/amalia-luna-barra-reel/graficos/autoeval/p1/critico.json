@@ -1,0 +1,30 @@
+{
+  "quien": "aparte",
+  "veredicto": "No todavía: el cierre se arrastra 8 s con la misma tarjeta y termina con la persona doblada, la cara tapada y el audio ya plano; un cliente exigente pide cortarlo antes.",
+  "problemas": [
+    {
+      "t": 54.0,
+      "que": "El último cuadro (54,1-54,5 s) muestra a la persona doblada hacia adelante, con la cabeza baja y la cara tapada, mientras 'Sígueme para más' sigue en pantalla y la onda de audio está plana: el cierre queda en una pose de paso.",
+      "evidencia": "muestras/fin.png",
+      "arreglo": "Cortar el cierre sobre la pose erguida (antes de que se doble, cerca de 53,4 s) y hacer terminar el audio junto con la imagen."
+    },
+    {
+      "t": 14.6,
+      "que": "La corrección que enseña el ejercicio ('sin que suban los hombros') va en cuatro fichas apiladas a un tercio del tamaño de 'El brazo sube'; en el teléfono se lee el titular y la indicación, que es la que enseña, pesa menos.",
+      "evidencia": "muestras/medio-1.png",
+      "arreglo": "Subir la indicación al tamaño de la línea grande o agrandar las fichas y darles más contraste."
+    },
+    {
+      "t": 39.9,
+      "que": "La pelota rosa crece hasta un tercio del ancho del cuadro en la esquina superior derecha (38,5-40,3 s); queda del tamaño del bloque '4 relevés' y compite con el texto que explica la pelota entre los tobillos.",
+      "evidencia": "muestras/medio-3.png",
+      "arreglo": "Dejar la pelota entera y al tamaño de los otros iconos, junto a los tobillos o fuera del bloque de texto."
+    },
+    {
+      "t": 46.8,
+      "que": "En el corte de 46,5 s 'Sígueme' entra apenas visible y recién se lee cerca de 47,0 s; el primer medio segundo del cierre es un plano casi sin texto, justo cuando se dice la frase.",
+      "evidencia": "bordes/07.png",
+      "arreglo": "Entrar la tarjeta a opacidad plena en el corte, o adelantar el fundido para que 'Sígueme' esté legible cuando se dice."
+    }
+  ]
+}

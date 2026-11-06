@@ -1,0 +1,437 @@
+{
+  "palabras": 138,
+  "lineas": [
+    {
+      "numero": 1,
+      "texto": "Tienes que olvidarte por un momento de pensar en la inteligencia artificial como una herramienta",
+      "tomas": [
+        {
+          "desde_i": 0,
+          "hasta_i": 14,
+          "desde": 0.111,
+          "hasta": 5.393,
+          "similitud": 1.0,
+          "dicho": "tienes que olvidarte por un momento de pensar en la inteligencia artificial como una herramienta"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "texto": "y comenzar a pensar en ella como trabajadores que están trabajando para ti.",
+      "tomas": [
+        {
+          "desde_i": 15,
+          "hasta_i": 27,
+          "desde": 5.413,
+          "hasta": 10.995,
+          "similitud": 1.0,
+          "dicho": "y comenzar a pensar en ella como trabajadores que están trabajando para ti,"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "texto": "Entonces, en mi método se trabaja con roles",
+      "tomas": [
+        {
+          "desde_i": 28,
+          "hasta_i": 35,
+          "desde": 11.035,
+          "hasta": 13.775,
+          "similitud": 1.0,
+          "dicho": "entonces en mi método se trabaja con roles,"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "texto": "primer rol eres tú.",
+      "tomas": [
+        {
+          "desde_i": 36,
+          "hasta_i": 39,
+          "desde": 14.136,
+          "hasta": 15.996,
+          "similitud": 1.0,
+          "dicho": "primer rol eres Tú."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "texto": "Tú eres el dueño del producto.",
+      "tomas": [
+        {
+          "desde_i": 40,
+          "hasta_i": 45,
+          "desde": 16.177,
+          "hasta": 18.359,
+          "similitud": 1.0,
+          "dicho": "Tú eres el dueño del producto."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "texto": "Tú conoces el negocio. Tú conoces el problema. Tú sabes qué quieres que haga el producto.",
+      "tomas": [
+        {
+          "desde_i": 46,
+          "hasta_i": 61,
+          "desde": 18.579,
+          "hasta": 25.385,
+          "similitud": 1.0,
+          "dicho": "Tú conoces el negocio. Tú conoces el problema. Tú sabes que quieres que haga el producto."
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "texto": "El segundo rol es el de Director Técnico, que va a ser una inteligencia artificial como Claude o ChatGPT.",
+      "tomas": [
+        {
+          "desde_i": 62,
+          "hasta_i": 80,
+          "desde": 25.606,
+          "hasta": 32.953,
+          "similitud": 0.947,
+          "dicho": "El segundo rol es el de director técnico, que va a ser una inteligencia artificial como Cloud o ChatGPT."
+        },
+        {
+          "desde_i": 96,
+          "hasta_i": 112,
+          "desde": 40.86,
+          "hasta": 47.604,
+          "similitud": 0.611,
+          "dicho": "El tercer rol es el programador que va a hacer otra inteligencia artificial como Cloud Code o"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "texto": "Su trabajo es tomar tu visión y convertirla en una estrategia técnica para después construirla.",
+      "tomas": [
+        {
+          "desde_i": 81,
+          "hasta_i": 95,
+          "desde": 33.133,
+          "hasta": 40.139,
+          "similitud": 1.0,
+          "dicho": "Su trabajo es tomar tu visión y convertirla en una estrategia técnica para después construirla."
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "texto": "Y el tercer rol es el Programador, que va a ser otra inteligencia artificial como Claude Code o Codex.",
+      "tomas": [
+        {
+          "desde_i": 62,
+          "hasta_i": 79,
+          "desde": 25.606,
+          "hasta": 31.892,
+          "similitud": 0.649,
+          "dicho": "El segundo rol es el de director técnico, que va a ser una inteligencia artificial como Cloud o"
+        },
+        {
+          "desde_i": 96,
+          "hasta_i": 113,
+          "desde": 40.86,
+          "hasta": 48.345,
+          "similitud": 0.865,
+          "dicho": "El tercer rol es el programador que va a hacer otra inteligencia artificial como Cloud Code o Codex."
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "texto": "Su trabajo es ejecutar técnicamente lo que se ha definido.",
+      "tomas": [
+        {
+          "desde_i": 114,
+          "hasta_i": 122,
+          "desde": 48.645,
+          "hasta": 52.727,
+          "similitud": 0.842,
+          "dicho": "Su trabajo es ejecutar técnicamente lo que sea definido."
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "texto": "Entonces tenemos una división muy sencilla.",
+      "tomas": [
+        {
+          "desde_i": 123,
+          "hasta_i": 128,
+          "desde": 53.188,
+          "hasta": 55.909,
+          "similitud": 1.0,
+          "dicho": "Entonces tenemos una división muy sencilla."
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "texto": "Tú decides,",
+      "tomas": [
+        {
+          "desde_i": 39,
+          "hasta_i": 39,
+          "desde": 15.796,
+          "hasta": 15.996,
+          "similitud": 0.667,
+          "dicho": "Tú."
+        },
+        {
+          "desde_i": 40,
+          "hasta_i": 40,
+          "desde": 16.177,
+          "hasta": 16.377,
+          "similitud": 0.667,
+          "dicho": "Tú"
+        },
+        {
+          "desde_i": 46,
+          "hasta_i": 46,
+          "desde": 18.579,
+          "hasta": 18.739,
+          "similitud": 0.667,
+          "dicho": "Tú"
+        },
+        {
+          "desde_i": 50,
+          "hasta_i": 50,
+          "desde": 20.341,
+          "hasta": 20.541,
+          "similitud": 0.667,
+          "dicho": "Tú"
+        },
+        {
+          "desde_i": 54,
+          "hasta_i": 54,
+          "desde": 22.563,
+          "hasta": 22.743,
+          "similitud": 0.667,
+          "dicho": "Tú"
+        },
+        {
+          "desde_i": 85,
+          "hasta_i": 85,
+          "desde": 34.494,
+          "hasta": 34.594,
+          "similitud": 0.667,
+          "dicho": "tu"
+        },
+        {
+          "desde_i": 129,
+          "hasta_i": 130,
+          "desde": 56.089,
+          "hasta": 56.71,
+          "similitud": 1.0,
+          "dicho": "Tú decides,"
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "texto": "el Director Técnico traduce y",
+      "tomas": [
+        {
+          "desde_i": 66,
+          "hasta_i": 69,
+          "desde": 26.767,
+          "hasta": 28.528,
+          "similitud": 0.667,
+          "dicho": "el de director técnico,"
+        },
+        {
+          "desde_i": 131,
+          "hasta_i": 134,
+          "desde": 56.99,
+          "hasta": 58.471,
+          "similitud": 0.889,
+          "dicho": "el director técnico traduce,"
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "texto": "el Programador ejecuta.",
+      "tomas": [
+        {
+          "desde_i": 100,
+          "hasta_i": 101,
+          "desde": 42.581,
+          "hasta": 43.662,
+          "similitud": 0.8,
+          "dicho": "el programador"
+        },
+        {
+          "desde_i": 135,
+          "hasta_i": 137,
+          "desde": 58.651,
+          "hasta": 60.112,
+          "similitud": 1.0,
+          "dicho": "el programador ejecuta."
+        }
+      ]
+    }
+  ],
+  "cadena": [
+    {
+      "desde_i": 0,
+      "hasta_i": 14,
+      "desde": 0.111,
+      "hasta": 5.393,
+      "similitud": 1.0,
+      "dicho": "tienes que olvidarte por un momento de pensar en la inteligencia artificial como una herramienta",
+      "numero": 1,
+      "texto": "Tienes que olvidarte por un momento de pensar en la inteligencia artificial como una herramienta"
+    },
+    {
+      "desde_i": 15,
+      "hasta_i": 27,
+      "desde": 5.413,
+      "hasta": 10.995,
+      "similitud": 1.0,
+      "dicho": "y comenzar a pensar en ella como trabajadores que están trabajando para ti,",
+      "numero": 2,
+      "texto": "y comenzar a pensar en ella como trabajadores que están trabajando para ti."
+    },
+    {
+      "desde_i": 28,
+      "hasta_i": 35,
+      "desde": 11.035,
+      "hasta": 13.775,
+      "similitud": 1.0,
+      "dicho": "entonces en mi método se trabaja con roles,",
+      "numero": 3,
+      "texto": "Entonces, en mi método se trabaja con roles"
+    },
+    {
+      "desde_i": 36,
+      "hasta_i": 39,
+      "desde": 14.136,
+      "hasta": 15.996,
+      "similitud": 1.0,
+      "dicho": "primer rol eres Tú.",
+      "numero": 4,
+      "texto": "primer rol eres tú."
+    },
+    {
+      "desde_i": 40,
+      "hasta_i": 45,
+      "desde": 16.177,
+      "hasta": 18.359,
+      "similitud": 1.0,
+      "dicho": "Tú eres el dueño del producto.",
+      "numero": 5,
+      "texto": "Tú eres el dueño del producto."
+    },
+    {
+      "desde_i": 46,
+      "hasta_i": 61,
+      "desde": 18.579,
+      "hasta": 25.385,
+      "similitud": 1.0,
+      "dicho": "Tú conoces el negocio. Tú conoces el problema. Tú sabes que quieres que haga el producto.",
+      "numero": 6,
+      "texto": "Tú conoces el negocio. Tú conoces el problema. Tú sabes qué quieres que haga el producto."
+    },
+    {
+      "desde_i": 62,
+      "hasta_i": 80,
+      "desde": 25.606,
+      "hasta": 32.953,
+      "similitud": 0.947,
+      "dicho": "El segundo rol es el de director técnico, que va a ser una inteligencia artificial como Cloud o ChatGPT.",
+      "numero": 7,
+      "texto": "El segundo rol es el de Director Técnico, que va a ser una inteligencia artificial como Claude o ChatGPT."
+    },
+    {
+      "desde_i": 81,
+      "hasta_i": 95,
+      "desde": 33.133,
+      "hasta": 40.139,
+      "similitud": 1.0,
+      "dicho": "Su trabajo es tomar tu visión y convertirla en una estrategia técnica para después construirla.",
+      "numero": 8,
+      "texto": "Su trabajo es tomar tu visión y convertirla en una estrategia técnica para después construirla."
+    },
+    {
+      "desde_i": 96,
+      "hasta_i": 113,
+      "desde": 40.86,
+      "hasta": 48.345,
+      "similitud": 0.865,
+      "dicho": "El tercer rol es el programador que va a hacer otra inteligencia artificial como Cloud Code o Codex.",
+      "numero": 9,
+      "texto": "Y el tercer rol es el Programador, que va a ser otra inteligencia artificial como Claude Code o Codex."
+    },
+    {
+      "desde_i": 114,
+      "hasta_i": 122,
+      "desde": 48.645,
+      "hasta": 52.727,
+      "similitud": 0.842,
+      "dicho": "Su trabajo es ejecutar técnicamente lo que sea definido.",
+      "numero": 10,
+      "texto": "Su trabajo es ejecutar técnicamente lo que se ha definido."
+    },
+    {
+      "desde_i": 123,
+      "hasta_i": 128,
+      "desde": 53.188,
+      "hasta": 55.909,
+      "similitud": 1.0,
+      "dicho": "Entonces tenemos una división muy sencilla.",
+      "numero": 11,
+      "texto": "Entonces tenemos una división muy sencilla."
+    },
+    {
+      "desde_i": 129,
+      "hasta_i": 130,
+      "desde": 56.089,
+      "hasta": 56.71,
+      "similitud": 1.0,
+      "dicho": "Tú decides,",
+      "numero": 12,
+      "texto": "Tú decides,"
+    },
+    {
+      "desde_i": 131,
+      "hasta_i": 134,
+      "desde": 56.99,
+      "hasta": 58.471,
+      "similitud": 0.889,
+      "dicho": "el director técnico traduce,",
+      "numero": 13,
+      "texto": "el Director Técnico traduce y"
+    },
+    {
+      "desde_i": 135,
+      "hasta_i": 137,
+      "desde": 58.651,
+      "hasta": 60.112,
+      "similitud": 1.0,
+      "dicho": "el programador ejecuta.",
+      "numero": 14,
+      "texto": "el Programador ejecuta."
+    }
+  ],
+  "tramo": {
+    "desde": 0.111,
+    "hasta": 60.112,
+    "desde_mmss": "00:00",
+    "hasta_mmss": "01:00",
+    "duracion_s": 60.001,
+    "lineas_cubiertas": 14,
+    "lineas_total": 14,
+    "sin_ubicar": []
+  },
+  "archivo": "videos\\pbravo-roles-reel\\montaje\\qa-narrativo\\corte.json",
+  "texto": "videos\\pbravo-roles-reel\\montaje\\guion-corte.txt",
+  "umbral": 0.6,
+  "ventana": 120.0
+}

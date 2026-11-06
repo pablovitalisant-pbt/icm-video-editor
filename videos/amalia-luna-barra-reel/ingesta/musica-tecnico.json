@@ -1,0 +1,64 @@
+{
+  "archivo": "Brass_and_Bounce.mp3",
+  "ruta": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\Brass_and_Bounce.mp3",
+  "tamano_bytes": 3634234,
+  "contenedor": {
+    "formato": "mp3",
+    "duracion_s": 155.6935,
+    "bitrate_bps": 186737,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "audio",
+      "codec": "mp3",
+      "duracion_s": 155.6935
+    },
+    {
+      "index": 1,
+      "tipo": "video",
+      "codec": "mjpeg",
+      "duracion_s": 155.6935
+    }
+  ],
+  "video": {
+    "index": 1,
+    "codec": "mjpeg",
+    "perfil": "Baseline",
+    "pix_fmt": "yuvj420p",
+    "ancho_guardado": 360,
+    "alto_guardado": 360,
+    "rotacion": 0,
+    "ancho": 360,
+    "alto": 360,
+    "relacion_aspecto": "1:1",
+    "fps_nominal": "90000/1",
+    "fps_promedio": "0/0",
+    "fps": null,
+    "cfr": false,
+    "n_frames": 1,
+    "duracion_s": 155.6935,
+    "bitrate_bps": null
+  },
+  "audio": {
+    "index": 0,
+    "codec": "mp3",
+    "sample_rate": 48000,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 185451,
+    "duracion_s": 155.6935,
+    "loudness": {
+      "integrado_lufs": -14.4,
+      "rango_lra": 1.6,
+      "pico_verdadero_dbtp": -0.3
+    }
+  },
+  "tiempo": {
+    "base": "vfr",
+    "fps": null,
+    "regla": "cuadro = el de t_s más cercano sin pasarse, en archivo_frames",
+    "archivo_frames": "musica-tecnico.frames.csv"
+  }
+}

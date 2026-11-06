@@ -1,0 +1,45 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\green-eye-nails-DYX1hWsSyS4\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 0.0,
+      "t_fin": 0.466667,
+      "suma": 7.765,
+      "n": 1,
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "tipo": "gradual",
+      "t": 10.566667,
+      "t_fin": 11.033333,
+      "suma": 8.798,
+      "n": 2,
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "resumen": {
+    "n": 2,
+    "n_picos": 0,
+    "n_graduales": 2
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

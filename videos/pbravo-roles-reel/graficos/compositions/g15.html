@@ -1,0 +1,48 @@
+<template id="g15-template">
+  <div id="root" data-composition-id="g15" data-width="1080" data-height="1920" data-duration="1.711">
+    <!-- g15: todo se divide en tres partes simples | proporcion. Una barra entera que se parte en tres tramos con su número. Panel claro. -->
+    <div id="g15-fondo" class="k-fondo-claro"></div>
+
+    <div id="g15-g1" class="g15-golpe">
+      <div class="k-tarjeta" id="g15-tarjeta">
+        <div class="k-titulo g15-texto" id="g15-titulo">División</div>
+        <div id="g15-fila">
+          <div class="g15-parte"><div class="k-numero g15-num">1</div><div class="k-barra k-serie-1 g15-tramo"></div></div>
+          <div class="g15-parte"><div class="k-numero g15-num">2</div><div class="k-barra k-serie-2 g15-tramo"></div></div>
+          <div class="g15-parte"><div class="k-numero g15-num">3</div><div class="k-barra k-serie-4 g15-tramo"></div></div>
+          <div class="k-barra k-serie-1" id="g15-entera"></div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+    [data-composition-id="g15"] #g15-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    [data-composition-id="g15"] .g15-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g15"] #g15-tarjeta { position: absolute; left: 65px; right: 65px; top: 300px; display: flex; flex-direction: column; gap: 30px; padding: 40px 44px 54px; }
+    [data-composition-id="g15"] #g15-titulo { font-size: 120px; }
+    [data-composition-id="g15"] #g15-fila { position: relative; display: flex; gap: 0; }
+    [data-composition-id="g15"] .g15-parte { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    [data-composition-id="g15"] .g15-num { font-size: 130px; }
+    [data-composition-id="g15"] .g15-tramo { align-self: stretch; height: 70px; }
+    [data-composition-id="g15"] #g15-entera { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g15"] ';
+        var tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(S + "#g15-g1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0);
+        tl.fromTo(S + "#g15-tarjeta", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        tl.fromTo(S + "#g15-entera", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 0.1);
+        // la barra entera se abre en tres
+        tl.to(S + "#g15-entera", { opacity: 0, duration: 0.12, ease: "power1.out" }, 0.55);
+        tl.fromTo(S + ".g15-tramo", { scaleX: 1, transformOrigin: "50% 50%" }, { scaleX: 0.9, duration: 0.2, ease: "power3.out" }, 0.55);
+        tl.fromTo(S + ".g15-num", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out", stagger: 0.15 }, 0.65);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g15"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,109 @@
+{
+ "referencia": "gsharp-DSl1BsRERyu",
+ "fecha": "2026-10-31",
+ "formato_origen": "9:16 vertical",
+ "fuentes": [
+  "eventos.json",
+  "suaves.json",
+  "hojas mirradas",
+  "secuencias/"
+ ],
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 4,
+   "cambios_de_imagen": 3,
+   "sin_edicion": 1,
+   "por_minuto": 14.49,
+   "mediana_entre_cambios_s": 1.98,
+   "duracion_s": 12.42
+  },
+  "transiciones": {
+   "CORTE_SECO": 3
+  },
+  "gancho": "video corto (reel): todo el video es gancho + pago; ver eventos",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py, todos mirados",
+   "conteo": {}
+  },
+  "sincronia_palabra": {
+   "mediana_ms": null,
+   "n_con_palabra": 0,
+   "regla": "en la mayoría no hay voz: los cambios siguen el pulso de la música o el momento visual (antes/después), no la palabra"
+  }
+ },
+ "estados": [
+  "CAM_CLIENTE",
+  "DETALLE_OBJETO",
+  "PLANO_GENERAL"
+ ],
+ "camara": "Planos fijos de teléfono (sin gradación), alterna cliente cerrado, detalle de objeto y plano general con primer término. Cortes cada ~2-4 s. Sin texto en pantalla.",
+ "elementos": {
+  "plano_detalle_objeto": {
+   "donde": "pantalla completa",
+   "cuando": "entre dos planos del cliente, como respiro",
+   "ejemplo_s": 1.73
+  }
+ },
+ "animaciones": {
+  "zoom": "no observado",
+  "entradas_texto": "no hay texto"
+ },
+ "colores_observados": {
+  "nota": "material de teléfono o cámara sin gráficos de marca; el color lo da la escena. Texto: blanco con sombra; marcas ✓ verde / ✗ roja solo en jjota"
+ },
+ "composicion_9_16": "persona centrada, cabeza en el tercio superior; el corte de pelo siempre visible",
+ "no_observado": [
+  "gráficos animados",
+  "paneles",
+  "b-roll ajeno",
+  "pantalla dividida",
+  "quitar el fondo"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 1.733333,
+   "de": "CAM_CLIENTE",
+   "a": "DETALLE_OBJETO",
+   "que": "corte a plano detalle de un objeto de la barbería (cepillo) con fondo desenfocado",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 2,
+   "t": 3.7,
+   "de": "DETALLE_OBJETO",
+   "a": "CAM_CLIENTE",
+   "que": "vuelve al cliente en perfil cerrado mientras la barbera trabaja",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 3,
+   "t": 5.7,
+   "de": "CAM_CLIENTE",
+   "a": "PLANO_GENERAL",
+   "que": "plano general con el objeto en primer plano y la barbera al fondo",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 4,
+   "t": 8.666667,
+   "de": "PLANO_GENERAL",
+   "a": "PLANO_GENERAL",
+   "que": "movimiento de la barbera dentro del plano",
+   "transicion": "",
+   "palabra": null,
+   "delta_palabra_ms": null
+  }
+ ],
+ "suaves": []
+}

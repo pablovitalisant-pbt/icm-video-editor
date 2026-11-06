@@ -1,0 +1,154 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\green-eye-nails-DYX1hWsSyS4\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 13.956009,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 418,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 0.866667,
+      "fin_s": 0.866667,
+      "pico_s": 0.866667,
+      "pico": 9.05,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 2,
+      "inicio_s": 2.633333,
+      "fin_s": 2.633333,
+      "pico_s": 2.633333,
+      "pico": 9.907,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 3,
+      "inicio_s": 4.0,
+      "fin_s": 4.0,
+      "pico_s": 4.0,
+      "pico": 11.526,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 4,
+      "inicio_s": 5.433333,
+      "fin_s": 5.433333,
+      "pico_s": 5.433333,
+      "pico": 14.726,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 5,
+      "inicio_s": 6.233333,
+      "fin_s": 6.733333,
+      "pico_s": 6.5,
+      "pico": 15.287,
+      "n_cuadros": 8,
+      "clase": "animacion",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 6,
+      "inicio_s": 7.3,
+      "fin_s": 7.3,
+      "pico_s": 7.3,
+      "pico": 9.01,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 7,
+      "inicio_s": 8.433333,
+      "fin_s": 8.433333,
+      "pico_s": 8.433333,
+      "pico": 9.082,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 8,
+      "inicio_s": 9.4,
+      "fin_s": 9.4,
+      "pico_s": 9.4,
+      "pico": 12.886,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 9,
+      "inicio_s": 9.966667,
+      "fin_s": 10.0,
+      "pico_s": 9.966667,
+      "pico": 8.565,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 10,
+      "inicio_s": 11.266667,
+      "fin_s": 11.266667,
+      "pico_s": 11.266667,
+      "pico": 12.643,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 11,
+      "inicio_s": 13.833333,
+      "fin_s": 13.833333,
+      "pico_s": 13.833333,
+      "pico": 9.068,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 11,
+    "n_quietos": 0,
+    "n_cortes": 9,
+    "n_animaciones": 2,
+    "eventos_por_minuto": 47.291,
+    "mediana_entre_eventos_s": 1.217,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

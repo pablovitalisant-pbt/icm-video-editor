@@ -1,0 +1,64 @@
+<template id="g13-template">
+  <div id="root" data-composition-id="g13" data-width="1080" data-height="1920" data-duration="3.021">
+    <!-- g13: el Programador ejecuta lo definido | demostracion. Ventana con play, barra que se llena hasta 100 % y código que se escribe. Panel claro. -->
+    <div id="g13-fondo" class="k-fondo-claro"></div>
+
+    <div id="g13-g1" class="g13-golpe">
+      <div class="k-ventana" id="g13-ventana"></div>
+      <div class="k-ficha k-serie-4" id="g13-play"><div class="k-ficha-luz"></div>
+        <svg class="g13-pic" width="170" height="170"><use href="iconos/iconos.svg#i-play"/></svg></div>
+      <div class="k-titulo g13-texto" id="g13-nombre">Ejecutar</div>
+      <div class="k-numero" id="g13-pct">0%</div>
+      <div class="k-pista-oscura" id="g13-pista"><div class="k-relleno" id="g13-relleno"></div></div>
+    </div>
+
+    <div id="g13-g2" class="g13-golpe">
+      <div class="k-ficha k-serie-1" id="g13-code"><div class="k-ficha-luz"></div>
+        <svg class="g13-pic" width="160" height="160"><use href="iconos/iconos.svg#i-code"/></svg></div>
+      <div id="g13-lineas">
+        <div class="k-barra k-serie-1 g13-linea" id="g13-c1"></div>
+        <div class="k-barra k-serie-2 g13-linea" id="g13-c2"></div>
+        <div class="k-barra k-serie-4 g13-linea" id="g13-c3"></div>
+      </div>
+    </div>
+
+    <style>
+    [data-composition-id="g13"] #g13-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    [data-composition-id="g13"] .g13-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g13"] #g13-ventana { position: absolute; left: 65px; right: 65px; top: 285px; height: 530px; }
+    [data-composition-id="g13"] #g13-play { position: absolute; left: 110px; top: 325px; width: 210px; height: 210px; }
+    [data-composition-id="g13"] #g13-nombre { position: absolute; left: 360px; top: 318px; font-size: 100px; color: var(--color-tinta-clara); white-space: nowrap; }
+    [data-composition-id="g13"] #g13-pct { position: absolute; left: 770px; top: 340px; width: 200px; text-align: right; font-size: 76px; color: var(--color-acento-claro); }
+    [data-composition-id="g13"] #g13-pista { position: absolute; left: 360px; top: 470px; width: 610px; height: 40px; }
+    [data-composition-id="g13"] #g13-code { position: absolute; left: 125px; top: 650px; width: 180px; height: 180px; }
+    [data-composition-id="g13"] #g13-lineas { position: absolute; left: 360px; top: 660px; width: 610px; display: flex; flex-direction: column; gap: 26px; }
+    [data-composition-id="g13"] #g13-c1 { width: 70%; }
+    [data-composition-id="g13"] #g13-c2 { width: 100%; }
+    [data-composition-id="g13"] #g13-c3 { width: 52%; margin-left: 14%; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g13"] ';
+        var tl = gsap.timeline({ paused: true });
+        var pct = document.querySelector(S + "#g13-pct");
+
+        tl.fromTo(S + "#g13-g1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0);
+        tl.fromTo(S + "#g13-ventana", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        tl.fromTo(S + "#g13-play", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 0.1);
+        tl.fromTo(S + "#g13-nombre", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.2);
+        var n = { v: 0 };
+        tl.fromTo(S + "#g13-relleno", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 2.1, ease: "power1.inOut" }, 0.3);
+        tl.to(n, { v: 100, duration: 2.1, ease: "power1.inOut", onUpdate: function () { pct.textContent = Math.round(n.v) + "%"; } }, 0.3);
+
+        tl.fromTo(S + "#g13-g2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.74);
+        tl.fromTo(S + "#g13-code", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 0.74);
+        tl.fromTo(S + ".g13-linea", { scaleX: 0, opacity: 0, transformOrigin: "0% 50%" },
+          { scaleX: 1, opacity: 1, duration: 0.35, ease: "power2.inOut", stagger: 0.35 }, 0.9);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g13"] = tl;
+      })();
+    </script>
+  </div>
+</template>

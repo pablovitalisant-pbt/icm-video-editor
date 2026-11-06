@@ -1,0 +1,424 @@
+{
+ "video": "pbravot-tres-roles-reel",
+ "fecha": "2026-10-12",
+ "etapa": "B04",
+ "fuentes": [
+  "transcripcion/unidades-tramo.json",
+  "EDITING_STYLE.md §3"
+ ],
+ "tramo": [
+  215.5,
+  309.5
+ ],
+ "funciones": "estilos/edicion/reels-modernos-2026/EDITING_STYLE.md §3",
+ "ideas": [
+  {
+   "id": "I1",
+   "idea": "HOOK: En este método no mezclamos todo el trabajo en una sola instrucción, sino que tr",
+   "unidades": "u3",
+   "desde": 219.0,
+   "hasta": 225.17
+  },
+  {
+   "id": "I2",
+   "idea": "PROMESA: Entonces hay tres roles.",
+   "unidades": "u4",
+   "desde": 225.41,
+   "hasta": 227.11
+  },
+  {
+   "id": "I3",
+   "idea": "DEMOSTRACION: El primero eres tú, el Product Owner. Es eres tú, decides qué vas a construir y ",
+   "unidades": "u5,u6",
+   "desde": 228.03,
+   "hasta": 234.91
+  },
+  {
+   "id": "I4",
+   "idea": "DEMOSTRACION: El segundo rol es el director técnico. su trabajo es tomar tu decisión y convert",
+   "unidades": "u7,u8,u9",
+   "desde": 235.63,
+   "hasta": 249.08
+  },
+  {
+   "id": "I5",
+   "idea": "DEMOSTRACION: El tercer rol es el del programador. En el flujo de Pebrabot, ese trabajo lo hac",
+   "unidades": "u11,u12,u13",
+   "desde": 259.91,
+   "hasta": 269.74
+  },
+  {
+   "id": "I6",
+   "idea": "CONTEXTO: Piensa o imagínate que estás construyendo una casa. Tú dices qué casa necesitas.",
+   "unidades": "u14,u15",
+   "desde": 273.34,
+   "hasta": 278.5
+  },
+  {
+   "id": "I7",
+   "idea": "CONTEXTO: El arquitecto prepara los planos y el equipo de construcción la construye siguie",
+   "unidades": "u16,u17",
+   "desde": 278.88,
+   "hasta": 284.83
+  },
+  {
+   "id": "I8",
+   "idea": "CONTRASTE: Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran pr",
+   "unidades": "u18",
+   "desde": 285.51,
+   "hasta": 290.35
+  },
+  {
+   "id": "I9",
+   "idea": "CONTRASTE: si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivin",
+   "unidades": "u20",
+   "desde": 291.17,
+   "hasta": 296.92
+  },
+  {
+   "id": "I10",
+   "idea": "PAYOFF: con el software ocurre algo parecido tu decides el director técnico ordena el pl",
+   "unidades": "u21,u22",
+   "desde": 298.47,
+   "hasta": 308.44
+  }
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "texto": "por su cuenta",
+   "desde": 214.663,
+   "hasta": 215.344,
+   "duracion_s": 0.681,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 2,
+   "texto": "y ahora viene la segunda parte.",
+   "desde": 216.178,
+   "hasta": 218.22,
+   "duracion_s": 2.042,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 3,
+   "texto": "En este método no mezclamos todo el trabajo en una sola instrucción, sino que trabajamos en base a roles.",
+   "desde": 219.001,
+   "hasta": 225.166,
+   "duracion_s": 6.165,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 4,
+   "texto": "Entonces hay tres roles.",
+   "desde": 225.406,
+   "hasta": 227.107,
+   "duracion_s": 1.701,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I2",
+   "funciones_posibles": [
+    "PROMESA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 5,
+   "texto": "El primero eres tú, el Product Owner.",
+   "desde": 228.028,
+   "hasta": 230.831,
+   "duracion_s": 2.803,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I3",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 6,
+   "texto": "Es eres tú, decides qué vas a construir y revisas el resultado.",
+   "desde": 231.131,
+   "hasta": 234.914,
+   "duracion_s": 3.783,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I3",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 7,
+   "texto": "El segundo rol es el director técnico.",
+   "desde": 235.635,
+   "hasta": 237.657,
+   "duracion_s": 2.022,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I4",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 8,
+   "texto": "su trabajo es tomar tu decisión y",
+   "desde": 238.567,
+   "hasta": 240.409,
+   "duracion_s": 1.842,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I4",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 9,
+   "texto": "convertirla en un plan claro, por ejemplo, qué debe hacer la aplicación, qué parte vamos a construir primero y qué otras partes podrían verse afectadas.",
+   "desde": 241.109,
+   "hasta": 249.076,
+   "duracion_s": 7.967,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I4",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 10,
+   "texto": "El tercer rol es el del programador.",
+   "desde": 250.217,
+   "hasta": 252.379,
+   "duracion_s": 2.162,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 11,
+   "texto": "El tercer rol es el del programador.",
+   "desde": 259.914,
+   "hasta": 262.219,
+   "duracion_s": 2.305,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 12,
+   "texto": "En el flujo de Pebrabot, ese trabajo lo hace Cloud Code.",
+   "desde": 263.282,
+   "hasta": 267.19,
+   "duracion_s": 3.908,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 13,
+   "texto": "Cloud Code escribe el código siguiendo el plan.",
+   "desde": 267.21,
+   "hasta": 269.736,
+   "duracion_s": 2.526,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 14,
+   "texto": "Piensa o imagínate que estás construyendo una casa.",
+   "desde": 273.336,
+   "hasta": 276.059,
+   "duracion_s": 2.723,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I6",
+   "funciones_posibles": [
+    "CONTEXTO"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 15,
+   "texto": "Tú dices qué casa necesitas.",
+   "desde": 276.719,
+   "hasta": 278.501,
+   "duracion_s": 1.782,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I6",
+   "funciones_posibles": [
+    "CONTEXTO"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 16,
+   "texto": "El arquitecto prepara los planos y el equipo de construcción la",
+   "desde": 278.881,
+   "hasta": 282.284,
+   "duracion_s": 3.403,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I7",
+   "funciones_posibles": [
+    "CONTEXTO"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 17,
+   "texto": "construye siguiendo esos planos.",
+   "desde": 282.985,
+   "hasta": 284.827,
+   "duracion_s": 1.842,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I7",
+   "funciones_posibles": [
+    "CONTEXTO"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 18,
+   "texto": "Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema.",
+   "desde": 285.507,
+   "hasta": 290.352,
+   "duracion_s": 4.845,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 19,
+   "texto": "Y",
+   "desde": 290.372,
+   "hasta": 290.392,
+   "duracion_s": 0.02,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 20,
+   "texto": "si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas.",
+   "desde": 291.173,
+   "hasta": 296.918,
+   "duracion_s": 5.745,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I9",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 21,
+   "texto": "con el software ocurre algo parecido tu decides el director técnico ordena el plano y",
+   "desde": 298.468,
+   "hasta": 304.073,
+   "duracion_s": 5.605,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 22,
+   "texto": "el programador ejecuta lo que está en el plano",
+   "desde": 304.954,
+   "hasta": 308.437,
+   "duracion_s": 3.483,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 23,
+   "texto": "y como evitamos entonces",
+   "desde": 309.237,
+   "hasta": 310.578,
+   "duracion_s": 1.341,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  }
+ ],
+ "faltan": []
+}

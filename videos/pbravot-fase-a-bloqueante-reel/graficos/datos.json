@@ -1,0 +1,66 @@
+{
+  "g01": {
+    "modo": "cambia",
+    "golpes": [
+      {
+        "txt": "Alto",
+        "eti": "etapa uno",
+        "acento": 2
+      },
+      {
+        "txt": "Bloquea",
+        "eti": "etapa uno",
+        "acento": 2,
+        "ic": "lock"
+      }
+    ]
+  },
+  "g02": {
+    "modo": "cambia",
+    "golpes": [
+      {
+        "txt": "Tú",
+        "eti": "quien manda",
+        "acento": 1
+      },
+      {
+        "txt": "Firmas",
+        "acento": 1
+      }
+    ],
+    "pantalla": true
+  },
+  "g03": {
+    "modo": "cambia",
+    "golpes": [
+      {
+        "txt": "Tu criterio",
+        "acento": 1
+      }
+    ]
+  },
+  "g04": {
+    "modo": "pila",
+    "golpes": [
+      {
+        "txt": "Ahora = fácil",
+        "acento": 1
+      },
+      {
+        "txt": "Tarde = caro",
+        "acento": 2,
+        "ic": "hourglass"
+      }
+    ]
+  },
+  "g05": {
+    "modo": "cambia",
+    "golpes": [
+      {
+        "txt": "Primero revisar",
+        "acento": 1
+      }
+    ],
+    "pantalla": true
+  }
+}

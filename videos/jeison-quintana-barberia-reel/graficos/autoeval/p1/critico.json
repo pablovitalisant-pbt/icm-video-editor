@@ -1,0 +1,12 @@
+{
+ "quien": "mismo",
+ "veredicto": "se puede mostrar: cortes limpios, textos legibles y en su golpe; lo más débil es la resolución del material (478x850) y el cierre que repite el plano del barbero de espaldas",
+ "problemas": [
+  {
+   "t": 34.3,
+   "que": "el cierre vuelve al plano general del inicio de la capa: el nombre se lee, pero el último plano no remata (el barbero camina, sin mirar a cámara hasta 36 s)",
+   "evidencia": "muestras/fin.png",
+   "arreglo": "aceptable; el material no trae otro plano de cierre con el barbero a cámara salvo WA0006 49,5 s, ya usado"
+  }
+ ]
+}

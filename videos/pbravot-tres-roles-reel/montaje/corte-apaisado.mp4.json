@@ -1,0 +1,16 @@
+{
+  "duracion_video_s": 58.566,
+  "duracion_audio_s": 58.593,
+  "cuadros": 1757,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 58.5507,
+  "diferencia_s": 0.0153,
+  "desvio_audio_s": -0.027,
+  "velocidad": 1.15,
+  "archivo": "videos\\pBravoT-001\\VID_20261011_124845.mp4",
+  "cortes": "videos\\pbravot-tres-roles-reel\\montaje\\cortes.json",
+  "salida": "videos\\pbravot-tres-roles-reel\\montaje\\corte-apaisado.mp4",
+  "segmentos": 28
+}

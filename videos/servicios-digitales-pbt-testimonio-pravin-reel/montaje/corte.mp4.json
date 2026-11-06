@@ -1,0 +1,15 @@
+{
+  "duracion_video_s": 57.5,
+  "duracion_audio_s": 57.506,
+  "cuadros": 1725,
+  "fps": 30.0,
+  "ancho": 720,
+  "alto": 1280,
+  "duracion_esperada_s": 57.4333,
+  "diferencia_s": 0.0667,
+  "desvio_audio_s": -0.006,
+  "archivo": "C:\\Users\\pablo\\Videos\\Servicios Digitales PBT\\Videos Sitio Web\\Testimonio Pravin\\Screenrecorder-2026-06-25-16-52-50-954.mp4",
+  "cortes": "videos\\servicios-digitales-pbt-testimonio-pravin-reel\\montaje\\cortes.json",
+  "salida": "videos\\servicios-digitales-pbt-testimonio-pravin-reel\\montaje\\corte.mp4",
+  "segmentos": 15
+}

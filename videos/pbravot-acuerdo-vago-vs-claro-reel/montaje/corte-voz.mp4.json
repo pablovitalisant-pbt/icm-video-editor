@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\pbravot-acuerdo-vago-vs-claro-reel\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\pbravot-acuerdo-vago-vs-claro-reel\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -15.7,
+    "lra": 3.3,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -30.6,
+    "rango_lra": 2.4,
+    "piso_lufs": -31.9,
+    "pico_verdadero_dbtp": -8.7
+  },
+  "salida": {
+    "integrado_lufs": -15.9,
+    "rango_lra": 1.5,
+    "piso_lufs": -16.9,
+    "pico_verdadero_dbtp": -1.4
+  },
+  "rama": "sin_compresor",
+  "margen_db": null,
+  "ganancia_db": 15.6,
+  "bajada_limitador_db": 8.4,
+  "aviso": null,
+  "cumple": true
+}

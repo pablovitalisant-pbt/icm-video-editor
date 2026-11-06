@@ -1,0 +1,115 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\edgarblessyou-DdHgeueyOug\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 7.2,
+      "t_fin": 7.666667,
+      "suma": 6.375,
+      "n": 1,
+      "palabra_antes": null,
+      "palabra_despues": "Yeah,",
+      "delta_palabra_ms": 1087
+    },
+    {
+      "tipo": "gradual",
+      "t": 7.733333,
+      "t_fin": 8.2,
+      "suma": 6.533,
+      "n": 2,
+      "palabra_antes": null,
+      "palabra_despues": "Yeah,",
+      "delta_palabra_ms": 554
+    },
+    {
+      "tipo": "gradual",
+      "t": 9.266667,
+      "t_fin": 9.733333,
+      "suma": 9.676,
+      "n": 3,
+      "palabra_antes": "so",
+      "palabra_despues": "do",
+      "delta_palabra_ms": 261
+    },
+    {
+      "tipo": "gradual",
+      "t": 9.766667,
+      "t_fin": 10.233333,
+      "suma": 12.74,
+      "n": 4,
+      "palabra_antes": "we",
+      "palabra_despues": "got",
+      "delta_palabra_ms": -79
+    },
+    {
+      "tipo": "gradual",
+      "t": 11.466667,
+      "t_fin": 11.933333,
+      "suma": 6.35,
+      "n": 5,
+      "palabra_antes": "love",
+      "palabra_despues": "away?",
+      "delta_palabra_ms": 62
+    },
+    {
+      "tipo": "gradual",
+      "t": 11.966667,
+      "t_fin": 12.433333,
+      "suma": 6.464,
+      "n": 6,
+      "palabra_antes": "away?",
+      "palabra_despues": "So",
+      "delta_palabra_ms": -438
+    },
+    {
+      "tipo": "gradual",
+      "t": 15.3,
+      "t_fin": 15.766667,
+      "suma": 10.974,
+      "n": 7,
+      "palabra_antes": "hey,",
+      "palabra_despues": "hey,",
+      "delta_palabra_ms": 231
+    },
+    {
+      "tipo": "gradual",
+      "t": 15.8,
+      "t_fin": 16.266667,
+      "suma": 12.419,
+      "n": 8,
+      "palabra_antes": "hey,",
+      "palabra_despues": "hey,",
+      "delta_palabra_ms": -269
+    },
+    {
+      "tipo": "gradual",
+      "t": 17.333333,
+      "t_fin": 17.8,
+      "suma": 12.015,
+      "n": 9,
+      "palabra_antes": "yeah",
+      "palabra_despues": null,
+      "delta_palabra_ms": -581
+    }
+  ],
+  "resumen": {
+    "n": 9,
+    "n_picos": 0,
+    "n_graduales": 9
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

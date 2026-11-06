@@ -1,0 +1,14 @@
+[
+ {
+  "nombre": "Arranque",
+  "funcion": "HOOK",
+  "inicio_s": 0,
+  "fin_s": 1.73
+ },
+ {
+  "nombre": "Proceso",
+  "funcion": "DEMOSTRACION",
+  "inicio_s": 1.73,
+  "fin_s": 12.424
+ }
+]

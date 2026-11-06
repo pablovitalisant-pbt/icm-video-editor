@@ -1,0 +1,52 @@
+{
+  "etapas": [
+    {
+      "etapa": "B03",
+      "inicio": "2026-10-12T15:55:50",
+      "fin": "2026-10-12T15:58:43",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 173.0,
+      "trabajo_s": 173.0
+    },
+    {
+      "etapa": "B08",
+      "inicio": "2026-10-12T17:29:08",
+      "fin": "2026-10-12T17:33:01",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 233.0,
+      "trabajo_s": 233.0
+    },
+    {
+      "etapa": "B09",
+      "inicio": "2026-10-12T17:33:01",
+      "fin": "2026-10-12T17:33:23",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 22.0,
+      "trabajo_s": 22.0
+    },
+    {
+      "etapa": "B10",
+      "inicio": "2026-10-12T17:33:24",
+      "fin": "2026-10-12T17:38:11",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 287.0,
+      "trabajo_s": 287.0
+    },
+    {
+      "etapa": "B12",
+      "inicio": "2026-10-13T00:14:18",
+      "fin": "2026-10-13T00:14:18",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 0.0,
+      "trabajo_s": 0.0
+    }
+  ],
+  "total_s": 29908.0,
+  "espera_s": 0.0,
+  "trabajo_s": 29908.0
+}

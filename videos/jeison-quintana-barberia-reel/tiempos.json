@@ -1,0 +1,171 @@
+{
+  "etapas": [
+    {
+      "etapa": "inicio",
+      "inicio": "2026-10-31T18:27:34-03:00",
+      "fin": "2026-10-31T19:15:01-03:00",
+      "espera_s": 2847.0,
+      "vuelta": 1,
+      "total_s": 2847.0,
+      "trabajo_s": 0.0
+    },
+    {
+      "etapa": "B01",
+      "inicio": "2026-10-31T19:15:01-03:00",
+      "fin": "2026-10-31T19:16:11-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 70.0,
+      "trabajo_s": 70.0
+    },
+    {
+      "etapa": "B02",
+      "inicio": "2026-10-31T19:16:11-03:00",
+      "fin": "2026-10-31T19:47:22-03:00",
+      "espera_s": 1752.0,
+      "vuelta": 1,
+      "total_s": 1871.0,
+      "trabajo_s": 119.0
+    },
+    {
+      "etapa": "B03",
+      "inicio": "2026-10-31T19:47:22-03:00",
+      "fin": "2026-10-31T19:49:41-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 139.0,
+      "trabajo_s": 139.0
+    },
+    {
+      "etapa": "B04",
+      "inicio": "2026-10-31T19:49:41-03:00",
+      "fin": "2026-10-31T19:49:41-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 0.0,
+      "trabajo_s": 0.0
+    },
+    {
+      "etapa": "B05",
+      "inicio": "2026-10-31T19:49:41-03:00",
+      "fin": "2026-10-31T19:56:39-03:00",
+      "espera_s": 388.0,
+      "vuelta": 1,
+      "total_s": 418.0,
+      "trabajo_s": 30.0
+    },
+    {
+      "etapa": "B06",
+      "inicio": "2026-10-31T19:56:40-03:00",
+      "fin": "2026-10-31T19:58:07-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 87.0,
+      "trabajo_s": 87.0
+    },
+    {
+      "etapa": "B07",
+      "inicio": "2026-10-31T19:58:07-03:00",
+      "fin": "2026-10-31T19:58:21-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 14.0,
+      "trabajo_s": 14.0
+    },
+    {
+      "etapa": "B08",
+      "inicio": "2026-10-31T19:58:21-03:00",
+      "fin": "2026-10-31T20:01:05-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 164.0,
+      "trabajo_s": 164.0
+    },
+    {
+      "etapa": "B09",
+      "inicio": "2026-10-31T20:01:05-03:00",
+      "fin": "2026-10-31T20:01:28-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 23.0,
+      "trabajo_s": 23.0
+    },
+    {
+      "etapa": "B10",
+      "inicio": "2026-10-31T20:01:28-03:00",
+      "fin": "2026-10-31T20:03:05-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 97.0,
+      "trabajo_s": 97.0
+    },
+    {
+      "etapa": "B10b",
+      "inicio": "2026-10-31T20:03:05-03:00",
+      "fin": "2026-10-31T20:14:25-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 680.0,
+      "trabajo_s": 680.0
+    },
+    {
+      "etapa": "B10c",
+      "inicio": "2026-10-31T20:14:26-03:00",
+      "fin": "2026-10-31T20:18:55-03:00",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 269.0,
+      "trabajo_s": 269.0
+    },
+    {
+      "etapa": "B11",
+      "inicio": "2026-10-31T20:18:55-03:00",
+      "fin": "2026-10-31T21:30:52-03:00",
+      "espera_s": 4298.0,
+      "vuelta": 1,
+      "total_s": 4317.0,
+      "trabajo_s": 19.0
+    },
+    {
+      "etapa": "B10b",
+      "inicio": "2026-10-31T21:31:13-03:00",
+      "fin": "2026-10-31T21:35:11-03:00",
+      "espera_s": 0.0,
+      "vuelta": 2,
+      "total_s": 238.0,
+      "trabajo_s": 238.0
+    },
+    {
+      "etapa": "B11",
+      "inicio": "2026-10-31T21:35:12-03:00",
+      "fin": "2026-10-31T21:41:46-03:00",
+      "espera_s": 394.0,
+      "vuelta": 2,
+      "total_s": 394.0,
+      "trabajo_s": 0.0
+    },
+    {
+      "etapa": "B12",
+      "inicio": "2026-10-31T21:45:17-03:00",
+      "fin": null,
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 0.0,
+      "trabajo_s": 0.0
+    }
+  ],
+  "total_s": 11863.0,
+  "espera_s": 9679.0,
+  "trabajo_s": 2184.0,
+  "pedido": "2026-10-31T18:27:34-03:00",
+  "aprobado": "2026-10-31T21:41:46-03:00",
+  "hasta_aprobacion": {
+    "total_s": 11652.0,
+    "sin_registro_s": 24.0,
+    "trabajo_s": 1949.0,
+    "espera_s": 9679.0
+  },
+  "avisos": [
+    "B04 vuelta 1 dura 0 s (inicio y fin anotados juntos)"
+  ]
+}

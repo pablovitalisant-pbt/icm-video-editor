@@ -10,7 +10,7 @@ referencias:
 - referencia/f3
 - referencia/f4
 creado: 2026-10-28
-aprobado: 2026-10-28 (muestra de G02, sin parada: A-027)
+aprobado: 2026-10-28 (ajuste de U02, aprobado por Pablo)
 ---
 
 Tipografía cinética rosa sobre la sala de ballet: serif de alto contraste con caligráfica que se escribe encima, letras recortadas de diario que tiemblan, citas en cajas blancas con comillas magenta, horas en rosa neón y stickers de estrellas. El texto cuenta solo, sin voz. La gramática está en `guia.md`; las fuentes, en `referencia/`.

@@ -1,0 +1,202 @@
+# Guion — Video largo 01
+## Cómo desarrollar software con IA sin perder el control (método PBRAVOT)
+
+**Duración aproximada:** 8–10 minutos.  
+**Miniatura:** Pablo junto a “Decides → Dirige → Ejecuta”. Texto: **IA con control**.  
+**Hilo de todo el video:** crear, como ejemplo inventado, una pequeña app para registrar pedidos.  
+**CTA:** comentar qué software les gustaría construir.  
+**Nota:** las indicaciones entre corchetes son para grabación y no se leen.
+
+---
+
+## 0:00–0:20 — Hook
+
+**PABLO:**
+
+Imagina que le dices a una inteligencia artificial: “Hazme una app para mi negocio”.
+
+La IA trabaja. Te muestra algo bonito. Pero hay un problema: tú nunca le dijiste exactamente qué necesitabas.
+
+Es como pedirle a un maestro: “Constrúyeme una casa”. Sin plano. Sin decirle cuántas piezas. Sin revisar el trabajo.
+
+¿Le entregarías las llaves y volverías cuando esté terminada?
+
+**[Visual: frase “Hazme una app” en pantalla. Aparece una casa con piezas inesperadas. Corte rápido a Pablo.]**
+
+## 0:20–0:45 — Prueba y promesa
+
+**PABLO:**
+
+Yo no lo hago así. Uso un método que llamo PBRAVOT. Lo he usado para desarrollar software que hoy está en producción en empresas que mueven un alto volumen de mercadería.
+
+Hoy te voy a mostrar cómo funciona, quién hace cada parte y en qué momentos la IA tiene que parar para que tú revises.
+
+Y quédate, porque al final te voy a mostrar la regla que evita que un cambio pequeño se convierta en una modificación enorme.
+
+**[Texto en pantalla: “Decides → Dirige → Ejecuta”.]**
+
+## 0:45–1:20 — La app que usaremos como ejemplo
+
+**PABLO:**
+
+Para que esto no se quede en palabras, vamos a seguir un solo ejemplo durante todo el video.
+
+Imagina que queremos crear una app sencilla para registrar pedidos.
+
+Esto es un ejemplo inventado. No es un sistema de una empresa.
+
+La app debe guardar el nombre del cliente, el producto y la cantidad. Esa es la idea inicial. Pero todavía no sabemos qué tiene que hacer exactamente la app, ni cómo vamos a revisar el resultado.
+
+Ahí empieza PBRAVOT.
+
+**[Visual: tarjeta “Registrar pedidos”. Debajo: cliente / producto / cantidad. Etiqueta: “Ejemplo ilustrativo”.]**
+
+## 1:20–2:30 — Parte 1: tú decides qué se construye
+
+**PABLO:**
+
+Primero, una idea importante: usar IA para programar no significa dejar que la IA decida qué negocio vas a construir.
+
+En el ejemplo, la IA podría preguntarse: “¿Se puede editar un pedido después de guardarlo?”. Pero esa no es solo una pregunta técnica. Es una decisión sobre cómo funciona el negocio.
+
+¿Quién decide eso? Tú.
+
+En PBRAVOT, tú eres el Product Owner. En palabras simples: eres la persona que decide qué necesita el producto.
+
+Tú eliges qué se construye primero. Tú dices qué queda fuera. Después revisas si el resultado sirve.
+
+No necesitas escribir el código. Pero sí necesitas responder preguntas sobre lo que quieres.
+
+**[Visual: dos opciones grandes: “¿Se puede editar?” Sí / No. Aparece: “Esta decisión es del Product Owner”.]**
+
+Si todavía no sabes la respuesta, no pasa nada. Se deja marcada como pregunta pendiente. Lo importante es no fingir que ya está decidida.
+
+Así evitamos que la IA invente una regla del negocio por su cuenta.
+
+## 2:30–3:35 — Parte 2: tres roles para que la idea llegue al código
+
+**PABLO:**
+
+Ahora viene la segunda parte. En este método, no mezclamos todo el trabajo en una sola instrucción.
+
+Hay tres roles.
+
+Uno: el Product Owner. Ese eres tú. Decides qué construir y revisas el resultado.
+
+Dos: el Director Técnico. Su trabajo es tomar tu decisión y convertirla en un plan claro. Por ejemplo: qué debe hacer la app, qué parte vamos a construir primero y qué otras partes podrían verse afectadas.
+
+Tres: el Programador. En el flujo de la semilla PBRAVOT, ese trabajo lo hace Claude Code. Claude Code escribe el código siguiendo el plan.
+
+**[Visual: tres tarjetas aparecen una por una. Dejar cada tarjeta visible mientras se explica.]**
+
+Piensa en construir una casa.
+
+Tú dices qué casa necesitas. El arquitecto prepara los planos. El equipo de construcción la construye siguiendo esos planos.
+
+Si el equipo cambia la distribución sin preguntarte, hay un problema. Y si los planos no dicen dónde va la puerta, el equipo tendrá que adivinar.
+
+Con el software ocurre algo parecido: tú decides, el Director Técnico ordena el plan y Claude Code ejecuta.
+
+## 3:35–4:25 — Parte 3: no construimos todo de una vez
+
+**PABLO:**
+
+¿Y cómo evitamos que el cambio se haga demasiado grande?
+
+Lo dividimos en partes pequeñas. En PBRAVOT, a cada parte de trabajo la llamamos un slice. Puedes pensar en un slice como una tarea concreta que se puede revisar por separado.
+
+Por ejemplo, en nuestra app de pedidos, un primer slice podría ser: “guardar un pedido con cliente, producto y cantidad”.
+
+No incluiría todavía reportes, usuarios, notificaciones y veinte cosas más.
+
+La regla de la semilla es que cada slice tenga como máximo 200 líneas de cambio. Si hace falta más, se divide en tareas más pequeñas.
+
+**[Visual: una lista larga se separa en tarjetas. Resaltar solo “Guardar un pedido”.]**
+
+Esto no significa que tú tengas que contar líneas de código. Significa que no le pedimos a la IA que cambie medio sistema de una sola vez.
+
+Al final, se muestra una lista exacta de los cambios. Así puedes revisar qué hizo Claude Code.
+
+## 4:25–6:45 — Parte 4: el ciclo, paso a paso
+
+**PABLO:**
+
+Ahora recorramos el ciclo con nuestro pedido de ejemplo.
+
+**[Visual: barra de progreso: A → B → C → D → Cierre. Avanzar solo cuando Pablo nombra cada etapa.]**
+
+**Paso A: primero acordamos el trabajo.**
+
+Escribimos qué debe hacer el slice. Por ejemplo: “guardar un pedido con cliente, producto y cantidad”.
+
+También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien. Y antes de seguir, tú apruebas el plan.
+
+Si algo está mal, se corrige aquí. Claude Code todavía no empieza a programar.
+
+**[Visual: contrato simple con tres campos y botón “Aprobar”.]**
+
+**Paso B: pensamos cómo podría fallar.**
+
+No preguntamos solamente: “¿Qué debería hacer?”. Preguntamos: “¿Qué podría salir mal?”.
+
+¿Qué pasa si dejamos la cantidad vacía? ¿Qué pasa si alguien intenta guardar dos veces? ¿Qué pasa si el sistema no puede guardar el pedido?
+
+Según los riesgos de ese cambio, se preparan pruebas para intentar encontrar esos problemas. Siempre se incluye una prueba del flujo principal.
+
+**[Visual: tres tarjetas de riesgo. Aclaración pequeña: “Ejemplos ilustrativos”.]**
+
+**Paso C: Claude Code construye la parte acordada.**
+
+Ahora sí. Claude Code escribe el código necesario para ese slice. No debería agregar funciones que no estaban en el plan.
+
+**[Visual: mostrar un diff de demostración solo si está claramente rotulado como ejemplo.]**
+
+**Paso D: comprobamos el resultado.**
+
+Se ejecutan los comandos apropiados para ese proyecto. Se revisan los resultados. No basta con que alguien diga “listo, funciona”.
+
+Además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag. En simple: el código está preparado, pero la función no se activa hasta que tú la revisas y apruebas.
+
+**[Visual: interruptor apagado → revisión → interruptor disponible para activar.]**
+
+Al final recibes un resumen: qué cambió, qué pruebas se hicieron y qué falta. Entonces decides: ¿lo ajustamos o aprobamos el commit?
+
+## 6:45–7:35 — La regla que prometimos
+
+**PABLO:**
+
+¿Te acuerdas de la regla que te prometí al principio?
+
+Es esta: Claude Code no debe recibir permiso para cambiar todo el sistema de una vez.
+
+Primero se acuerda una parte pequeña. Después se prueba. Luego se construye y se revisa.
+
+Ese orden no hace que la IA sea perfecta. Pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos.
+
+**[Visual: “Acordar → Probar → Construir → Revisar”. Aparece una X sobre “Cambiar todo de una vez”.]**
+
+## 7:35–8:20 — Cierre y CTA
+
+**PABLO:**
+
+Ese es el mapa de PBRAVOT.
+
+Tú decides qué producto necesitas. El Director Técnico convierte esa decisión en un plan. Claude Code escribe el código. Y el trabajo avanza en partes pequeñas, con pruebas y revisión.
+
+No tienes que escribir cada línea de código. Pero sí tienes que participar en las decisiones importantes.
+
+Ahora cuéntame en los comentarios: ¿qué software te gustaría construir con IA?
+
+En el próximo video veremos el primer paso con más detalle: cómo acordar exactamente qué va a hacer un cambio antes de que Claude Code empiece a programar.
+
+**[Visual: texto grande: “¿Qué software te gustaría construir?”. Fin.]**
+
+---
+
+## Revisión antes de grabar
+
+- La app de pedidos es un ejemplo inventado; decirlo al presentarla.
+- La experiencia en producción es una afirmación personal de Pablo. Mantenerla solo si quiere publicarla tal como está.
+- No mostrar información confidencial de empresas o clientes.
+- No mostrar un test, diff o resultado de terminal como real si no se ejecutó.
+- Al editar, borrar cualquier frase que cueste decir o entender en una sola escucha.

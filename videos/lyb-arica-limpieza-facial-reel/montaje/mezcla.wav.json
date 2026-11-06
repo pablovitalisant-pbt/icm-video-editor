@@ -1,0 +1,32 @@
+{
+  "voz": {
+    "archivo": "videos/lyb-arica-limpieza-facial-reel/montaje/corte-voz.mp4",
+    "duracion_s": 48.5
+  },
+  "efectos": [],
+  "mezcla": {
+    "integrado_lufs": -20.2,
+    "rango_lra": 2.8,
+    "piso_lufs": -21.8,
+    "pico_verdadero_dbtp": -6.4
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": {
+    "archivo": "videos/lyb-arica-limpieza-facial-reel/montaje/musica-tramo.wav",
+    "duracion_pista_s": 48.5,
+    "vueltas": 1,
+    "ganancia_db": -6.4,
+    "con_voz_lufs": -22.1,
+    "en_pausas_lufs": null,
+    "entra_s": 0.0,
+    "fundidos_s": [
+      0.5,
+      1.5
+    ]
+  },
+  "apilados": [],
+  "modo": "sin_voz"
+}

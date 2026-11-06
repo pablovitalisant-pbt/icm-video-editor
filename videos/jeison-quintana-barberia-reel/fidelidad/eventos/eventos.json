@@ -1,0 +1,202 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\jeison-quintana-barberia-reel\\render\\candidato.mp4",
+  "desde": 0.0,
+  "hasta": 37.0,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 1110,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 2.6,
+      "fin_s": 2.6,
+      "pico_s": 2.6,
+      "pico": 26.438,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 2,
+      "inicio_s": 3.8,
+      "fin_s": 3.8,
+      "pico_s": 3.8,
+      "pico": 19.721,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 3,
+      "inicio_s": 4.366667,
+      "fin_s": 4.366667,
+      "pico_s": 4.366667,
+      "pico": 21.001,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 4,
+      "inicio_s": 5.1,
+      "fin_s": 5.1,
+      "pico_s": 5.1,
+      "pico": 21.699,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 5,
+      "inicio_s": 8.1,
+      "fin_s": 8.1,
+      "pico_s": 8.1,
+      "pico": 7.99,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 6,
+      "inicio_s": 11.1,
+      "fin_s": 11.1,
+      "pico_s": 11.1,
+      "pico": 23.693,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 7,
+      "inicio_s": 13.1,
+      "fin_s": 13.1,
+      "pico_s": 13.1,
+      "pico": 17.556,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 8,
+      "inicio_s": 14.9,
+      "fin_s": 14.9,
+      "pico_s": 14.9,
+      "pico": 21.521,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 9,
+      "inicio_s": 17.5,
+      "fin_s": 17.5,
+      "pico_s": 17.5,
+      "pico": 24.931,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 10,
+      "inicio_s": 20.5,
+      "fin_s": 20.5,
+      "pico_s": 20.5,
+      "pico": 28.16,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 11,
+      "inicio_s": 23.8,
+      "fin_s": 23.8,
+      "pico_s": 23.8,
+      "pico": 28.02,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 12,
+      "inicio_s": 26.8,
+      "fin_s": 26.8,
+      "pico_s": 26.8,
+      "pico": 19.548,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 13,
+      "inicio_s": 29.2,
+      "fin_s": 29.2,
+      "pico_s": 29.2,
+      "pico": 15.759,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 14,
+      "inicio_s": 31.2,
+      "fin_s": 31.2,
+      "pico_s": 31.2,
+      "pico": 13.563,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 15,
+      "inicio_s": 33.8,
+      "fin_s": 33.8,
+      "pico_s": 33.8,
+      "pico": 27.725,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 15,
+    "n_quietos": 0,
+    "n_cortes": 15,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 24.324,
+    "mediana_entre_eventos_s": 2.5,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

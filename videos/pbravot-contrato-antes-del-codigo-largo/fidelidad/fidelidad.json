@@ -1,0 +1,211 @@
+{
+  "medidas": "estilos\\edicion\\alex-hormozi\\medidas.json",
+  "duracion_s": 356.07,
+  "tolerancia": {
+    "relativa": 0.15,
+    "db": 1.5,
+    "minimos": {
+      "_s": 0.1,
+      "_pct": 3.0,
+      "_por_min": 1.0,
+      "habla.palabras_por_s": 0.1
+    }
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "video": 11.121,
+      "min": 6.764,
+      "max": 6.764,
+      "banda": [
+        5.749,
+        7.779
+      ],
+      "tolerancia": 1.015,
+      "estado": "sobre"
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "video": 2.167,
+      "min": 5.739,
+      "max": 5.739,
+      "banda": [
+        4.878,
+        6.6
+      ],
+      "tolerancia": 0.861,
+      "estado": "bajo"
+    },
+    "habla.palabras_por_s": {
+      "video": 3.2,
+      "min": 3.8,
+      "max": 3.8,
+      "banda": [
+        3.23,
+        4.37
+      ],
+      "tolerancia": 0.57,
+      "estado": "bajo"
+    },
+    "habla.tiempo_hablando_pct": {
+      "video": 68.1,
+      "min": 65.1,
+      "max": 65.1,
+      "banda": [
+        55.335,
+        74.865
+      ],
+      "tolerancia": 9.765,
+      "estado": "dentro"
+    },
+    "habla.pausa_mediana_s": {
+      "video": 0.1,
+      "min": 0.0,
+      "max": 0.0,
+      "banda": [
+        -0.1,
+        0.1
+      ],
+      "tolerancia": 0.1,
+      "estado": "dentro"
+    },
+    "habla.pausa_p90_s": {
+      "video": 0.2,
+      "min": 0.2,
+      "max": 0.2,
+      "banda": [
+        0.1,
+        0.3
+      ],
+      "tolerancia": 0.1,
+      "estado": "dentro"
+    },
+    "habla.pausas_mas_03_por_min": {
+      "video": 9.268,
+      "min": 18.265,
+      "max": 18.265,
+      "banda": [
+        15.525,
+        21.005
+      ],
+      "tolerancia": 2.74,
+      "estado": "bajo"
+    },
+    "voz.lufs": {
+      "video": -14.5,
+      "min": -16.7,
+      "max": -16.7,
+      "banda": [
+        -18.2,
+        -15.2
+      ],
+      "tolerancia": 1.5,
+      "estado": "sobre"
+    },
+    "efectos.por_min": {
+      "video": 1.18,
+      "min": 1.45,
+      "max": 1.45,
+      "banda": [
+        0.45,
+        2.45
+      ],
+      "tolerancia": 1.0,
+      "estado": "dentro"
+    },
+    "final.lufs": {
+      "video": -14.4,
+      "min": -16.6,
+      "max": -16.6,
+      "banda": [
+        -18.1,
+        -15.1
+      ],
+      "tolerancia": 1.5,
+      "estado": "sobre"
+    },
+    "color.luma_media": {
+      "video": 0.621,
+      "min": 0.293,
+      "max": 0.293,
+      "banda": [
+        0.249,
+        0.337
+      ],
+      "tolerancia": 0.044,
+      "estado": "sobre"
+    },
+    "color.contraste": {
+      "video": 0.836,
+      "min": 0.677,
+      "max": 0.677,
+      "banda": [
+        0.575,
+        0.779
+      ],
+      "tolerancia": 0.102,
+      "estado": "sobre"
+    },
+    "color.saturacion": {
+      "video": 0.294,
+      "min": 0.354,
+      "max": 0.354,
+      "banda": [
+        0.301,
+        0.407
+      ],
+      "tolerancia": 0.053,
+      "estado": "bajo"
+    },
+    "color.temperatura": {
+      "video": 0.086,
+      "min": -0.039,
+      "max": -0.039,
+      "banda": [
+        -0.069,
+        -0.009
+      ],
+      "tolerancia": 0.03,
+      "estado": "sobre"
+    },
+    "color.tinte": {
+      "video": -0.012,
+      "min": -0.03,
+      "max": -0.03,
+      "banda": [
+        -0.06,
+        0.0
+      ],
+      "tolerancia": 0.03,
+      "estado": "dentro"
+    },
+    "color.vineta": {
+      "video": 0.81,
+      "min": null,
+      "max": null,
+      "banda": null,
+      "tolerancia": null,
+      "estado": "sin_dato_estilo"
+    }
+  },
+  "musica": {
+    "estilo": false,
+    "video": false,
+    "estado": "dentro"
+  },
+  "subtitulos": {
+    "estilo": false,
+    "video": null,
+    "estado": "dentro"
+  },
+  "fuera": [
+    "ritmo.eventos_por_min: 11.121 sobre la banda 5.749–7.779",
+    "ritmo.mediana_entre_eventos_s: 2.167 bajo la banda 4.878–6.600",
+    "habla.palabras_por_s: 3.200 bajo la banda 3.230–4.370",
+    "habla.pausas_mas_03_por_min: 9.268 bajo la banda 15.525–21.005",
+    "voz.lufs: -14.500 sobre la banda -18.200–-15.200",
+    "final.lufs: -14.400 sobre la banda -18.100–-15.100",
+    "color.luma_media: 0.621 sobre la banda 0.249–0.337",
+    "color.contraste: 0.836 sobre la banda 0.575–0.779",
+    "color.saturacion: 0.294 bajo la banda 0.301–0.407",
+    "color.temperatura: 0.086 sobre la banda -0.069–-0.009"
+  ]
+}

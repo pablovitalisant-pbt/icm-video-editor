@@ -1,0 +1,20 @@
+[
+ {
+  "nombre": "Proceso arranca",
+  "funcion": "HOOK",
+  "inicio_s": 0,
+  "fin_s": 8.9
+ },
+ {
+  "nombre": "Proceso",
+  "funcion": "DEMOSTRACION",
+  "inicio_s": 8.9,
+  "fin_s": 21.59
+ },
+ {
+  "nombre": "Resultado",
+  "funcion": "PAYOFF",
+  "inicio_s": 21.59,
+  "fin_s": 22.9
+ }
+]

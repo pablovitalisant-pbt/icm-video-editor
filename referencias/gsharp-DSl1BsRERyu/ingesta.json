@@ -1,0 +1,31 @@
+{
+  "id": "gsharp-DSl1BsRERyu",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.instagram.com/reel/DSl1BsRERyu/",
+    "titulo": "Video by ___gsharp",
+    "canal": "___gsharp",
+    "fecha_publicacion": "2025-12-23",
+    "vistas_al_ingresar": null,
+    "duracion_informada_s": 12.4
+  },
+  "fecha_ingesta": "2026-10-31",
+  "archivo": "reference.mp4",
+  "formato_descargado": "dash vp09 + m4a (Instagram no ofrece avc1) -> reconvertido a H.264 crf 18 + AAC 192k desde original.mp4",
+  "tamano_bytes": 5317604,
+  "sha256": "063BD2EA465772CCF5C9CA4DE915F1DF3B2FBDD31399533FFFAA680D7B9AA7D8",
+  "duracion_medida_s": 12.423991,
+  "video": {
+    "codec": "h264",
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": "30/1"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2
+  },
+  "validacion": "ok: duración medida a menos de 1 s de la informada (Instagram no informa duración: se compara con la del original bajado)",
+  "musica_declarada": "si"
+}

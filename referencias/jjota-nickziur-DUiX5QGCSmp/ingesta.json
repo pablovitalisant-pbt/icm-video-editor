@@ -1,0 +1,31 @@
+{
+  "id": "jjota-nickziur-DUiX5QGCSmp",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.instagram.com/reel/DUiX5QGCSmp/",
+    "titulo": "Video by jjota_nickziur",
+    "canal": "jjota_nickziur",
+    "fecha_publicacion": "2026-02-09",
+    "vistas_al_ingresar": null,
+    "duracion_informada_s": 15.979
+  },
+  "fecha_ingesta": "2026-10-31",
+  "archivo": "reference.mp4",
+  "formato_descargado": "dash vp09 + m4a (Instagram no ofrece avc1) -> reconvertido a H.264 crf 18 + AAC 192k desde original.mp4",
+  "tamano_bytes": 11391258,
+  "sha256": "D572699C585EF3CAE6B6441EC952CDCAED6DAC74538C6B9423FC13451C05FA5C",
+  "duracion_medida_s": 15.98,
+  "video": {
+    "codec": "h264",
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": "24/1"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "canales": 2
+  },
+  "validacion": "ok: duración medida a menos de 1 s de la informada (Instagram no informa duración: se compara con la del original bajado)",
+  "musica_declarada": "si"
+}

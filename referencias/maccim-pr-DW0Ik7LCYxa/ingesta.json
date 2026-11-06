@@ -1,0 +1,31 @@
+{
+  "id": "maccim-pr-DW0Ik7LCYxa",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.instagram.com/reel/DW0Ik7LCYxa/",
+    "titulo": "Video by maccim_pr",
+    "canal": "maccim_pr",
+    "fecha_publicacion": "2026-04-07",
+    "vistas_al_ingresar": null,
+    "duracion_informada_s": 9.753
+  },
+  "fecha_ingesta": "2026-10-31",
+  "archivo": "reference.mp4",
+  "formato_descargado": "dash vp09 + m4a (Instagram no ofrece avc1) -> reconvertido a H.264 crf 18 + AAC 192k desde original.mp4",
+  "tamano_bytes": 5523173,
+  "sha256": "4781869DC863776EAA050486049E4197EC3002AD2E8EA3B4F749AEB04AEF48B2",
+  "duracion_medida_s": 9.777007,
+  "video": {
+    "codec": "h264",
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": "24/1"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2
+  },
+  "validacion": "ok: duración medida a menos de 1 s de la informada (Instagram no informa duración: se compara con la del original bajado)",
+  "musica_declarada": "si"
+}

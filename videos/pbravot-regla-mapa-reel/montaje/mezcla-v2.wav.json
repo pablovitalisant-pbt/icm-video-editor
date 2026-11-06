@@ -1,0 +1,136 @@
+{
+  "voz": {
+    "archivo": "videos/pbravot-regla-mapa-reel/montaje/corte-voz.mp4",
+    "duracion_s": 47.273,
+    "integrado_lufs": -15.8,
+    "rango_lra": 2.4,
+    "piso_lufs": -17.0,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "efectos": [
+    {
+      "tipo": "whoosh",
+      "t": 1.407,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 1.407
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 1.707,
+      "ganancia_db": -8.67,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 1.707
+    },
+    {
+      "tipo": "pop",
+      "t": 2.996,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 2.996
+    },
+    {
+      "tipo": "pop",
+      "t": 5.434,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 5.434
+    },
+    {
+      "tipo": "pop",
+      "t": 7.593,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 7.593
+    },
+    {
+      "tipo": "click",
+      "t": 8.455,
+      "ganancia_db": -19.06,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 8.455
+    },
+    {
+      "tipo": "click",
+      "t": 9.203,
+      "ganancia_db": -19.06,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 9.203
+    },
+    {
+      "tipo": "whoosh",
+      "t": 19.248,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 19.248
+    },
+    {
+      "tipo": "pop",
+      "t": 21.454,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 21.454
+    },
+    {
+      "tipo": "pop",
+      "t": 26.919,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 26.919
+    },
+    {
+      "tipo": "pop",
+      "t": 30.801,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 30.801
+    },
+    {
+      "tipo": "pop",
+      "t": 34.074,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 34.074
+    },
+    {
+      "tipo": "whoosh",
+      "t": 43.05,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 43.05
+    },
+    {
+      "tipo": "ding",
+      "t": 44.22,
+      "ganancia_db": -14.89,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 44.22
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.8,
+    "rango_lra": 2.4,
+    "piso_lufs": -17.0,
+    "pico_verdadero_dbtp": -4.4
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

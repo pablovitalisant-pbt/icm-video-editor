@@ -1,0 +1,81 @@
+{
+  "secciones": [
+    {
+      "nombre": "Antes",
+      "funcion": "HOOK",
+      "inicio_s": 0,
+      "fin_s": 4.0,
+      "duracion_s": 4.0,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 0,
+      "cambios_por_min": 0.0,
+      "s_por_cambio": 4.0,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "Revelación",
+      "funcion": "PAYOFF",
+      "inicio_s": 4.0,
+      "fin_s": 9.777,
+      "duracion_s": 5.78,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 1,
+      "cambios_por_min": 10.39,
+      "s_por_cambio": 2.89,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    }
+  ],
+  "global": {
+    "duracion_s": 9.78,
+    "palabras": 0,
+    "palabras_por_s": 0.0,
+    "oraciones": 0,
+    "cambios": 1,
+    "cambios_por_min": 6.14,
+    "s_por_cambio": 4.89,
+    "palabras_por_plano": 0.0,
+    "cambios_por_oracion": 0.0,
+    "efectos": 0,
+    "efectos_por_min": 0.0,
+    "cambios_entre_oraciones_pct": 0.0,
+    "cambios_en_enfasis_pct": 0.0
+  },
+  "criterios": {
+    "suaves_excluidos": [
+      "SIN_EDICION",
+      "MOV_3D",
+      "DESCARTE_VOZ"
+    ],
+    "efectos_incluidos": [
+      "GOLPE_GRAVE",
+      "DROP_BOOM",
+      "PING",
+      "CLICK",
+      "TICS_CONTADOR",
+      "WHOOSH",
+      "RISER",
+      "CIERRE"
+    ],
+    "fin_de_oracion": [
+      ".",
+      "?",
+      "!"
+    ],
+    "enfasis_percentil": 80,
+    "enfasis_ventana_s": [
+      -0.2,
+      0.4
+    ],
+    "palabra_en_limite": "una palabra que empieza en fin_s cuenta en la seccion siguiente (en la ultima, en la ultima)"
+  }
+}

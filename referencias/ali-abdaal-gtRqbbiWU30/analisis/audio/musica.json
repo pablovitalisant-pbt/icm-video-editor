@@ -1,0 +1,35 @@
+{
+  "resto": "referencias\\ali-abdaal-gtRqbbiWU30\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "voz": "referencias\\ali-abdaal-gtRqbbiWU30\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "duracion_s": 635.786,
+  "voz_ref_dbfs": -19.9,
+  "tramos": [
+    {
+      "desde_s": 0.0,
+      "tonal": 0.87,
+      "hasta_s": 6.0,
+      "pulso": 0.31,
+      "nivel_dbfs": -30.6,
+      "bajo_la_voz_db": 10.6
+    },
+    {
+      "desde_s": 625.0,
+      "tonal": 0.58,
+      "hasta_s": 633.5,
+      "pulso": 0.82,
+      "nivel_dbfs": -42.3,
+      "bajo_la_voz_db": 22.4
+    }
+  ],
+  "tempo_bpm": 125.0,
+  "cobertura": 0.023,
+  "hay_musica": false,
+  "bajo_la_voz": null,
+  "constantes": {
+    "nivel_bajo_voz_ref_db": 26,
+    "nivel_bajo_voz_ventana_db": 22,
+    "tonal_min": 0.45,
+    "pulso_min": 0.5,
+    "cobertura_min": 0.25
+  }
+}

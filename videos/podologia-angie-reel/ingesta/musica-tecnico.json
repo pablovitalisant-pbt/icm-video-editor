@@ -1,0 +1,64 @@
+{
+  "archivo": "Clinical Precision.mp3",
+  "ruta": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\Clinical Precision.mp3",
+  "tamano_bytes": 483261,
+  "contenedor": {
+    "formato": "mp3",
+    "duracion_s": 20.0135,
+    "bitrate_bps": 193174,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "audio",
+      "codec": "mp3",
+      "duracion_s": 20.0135
+    },
+    {
+      "index": 1,
+      "tipo": "video",
+      "codec": "mjpeg",
+      "duracion_s": 20.0135
+    }
+  ],
+  "video": {
+    "index": 1,
+    "codec": "mjpeg",
+    "perfil": "Baseline",
+    "pix_fmt": "yuvj420p",
+    "ancho_guardado": 360,
+    "alto_guardado": 360,
+    "rotacion": 0,
+    "ancho": 360,
+    "alto": 360,
+    "relacion_aspecto": "1:1",
+    "fps_nominal": "90000/1",
+    "fps_promedio": "0/0",
+    "fps": null,
+    "cfr": false,
+    "n_frames": 1,
+    "duracion_s": 20.0135,
+    "bitrate_bps": null
+  },
+  "audio": {
+    "index": 0,
+    "codec": "mp3",
+    "sample_rate": 48000,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 183626,
+    "duracion_s": 20.0135,
+    "loudness": {
+      "integrado_lufs": -15.0,
+      "rango_lra": 9.3,
+      "pico_verdadero_dbtp": -1.6
+    }
+  },
+  "tiempo": {
+    "base": "vfr",
+    "fps": null,
+    "regla": "cuadro = el de t_s más cercano sin pasarse, en archivo_frames",
+    "archivo_frames": "musica-tecnico.frames.csv"
+  }
+}

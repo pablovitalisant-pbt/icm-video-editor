@@ -1,0 +1,695 @@
+{
+  "video": "amalia-luna-barra-reel",
+  "duracion_s": 54.5,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 1,
+      "funcion": "gancho",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Se pueden tener piernas fuertes y mejor postura solo con una barra o el respaldo de una silla.",
+      "texto_hablado": "Cómo tener piernas fuertes y mejor postura. Solo necesitas una barra… …o el respaldo de una silla.",
+      "desde_s": 0.0,
+      "hasta_s": 9.5,
+      "duracion_s": 9.5,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.0,
+          "palabra": "Cómo",
+          "que": "Cómo tener piernas fuertes y mejor postura"
+        },
+        {
+          "n": 2,
+          "t": 2.433,
+          "palabra": "Solo",
+          "que": "Solo hace falta una barra"
+        },
+        {
+          "n": 3,
+          "t": 3.933,
+          "palabra": "respaldo",
+          "que": "O el respaldo de una silla"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Cómo",
+          "inicio": 0.0,
+          "fin": 2.533
+        },
+        {
+          "texto": "tener",
+          "inicio": 0.0,
+          "fin": 2.533
+        },
+        {
+          "texto": "piernas",
+          "inicio": 0.0,
+          "fin": 2.533
+        },
+        {
+          "texto": "fuertes",
+          "inicio": 0.0,
+          "fin": 2.533
+        },
+        {
+          "texto": "y",
+          "inicio": 0.0,
+          "fin": 2.533
+        },
+        {
+          "texto": "mejor",
+          "inicio": 0.0,
+          "fin": 2.533
+        },
+        {
+          "texto": "postura.",
+          "inicio": 0.0,
+          "fin": 2.533
+        },
+        {
+          "texto": "Solo",
+          "inicio": 2.533,
+          "fin": 4.033
+        },
+        {
+          "texto": "necesitas",
+          "inicio": 2.533,
+          "fin": 4.033
+        },
+        {
+          "texto": "una",
+          "inicio": 2.533,
+          "fin": 4.033
+        },
+        {
+          "texto": "barra…",
+          "inicio": 2.533,
+          "fin": 4.033
+        },
+        {
+          "texto": "…o",
+          "inicio": 4.033,
+          "fin": 10.0
+        },
+        {
+          "texto": "el",
+          "inicio": 4.033,
+          "fin": 10.0
+        },
+        {
+          "texto": "respaldo",
+          "inicio": 4.033,
+          "fin": 10.0
+        },
+        {
+          "texto": "de",
+          "inicio": 4.033,
+          "fin": 10.0
+        },
+        {
+          "texto": "una",
+          "inicio": 4.033,
+          "fin": 10.0
+        },
+        {
+          "texto": "silla.",
+          "inicio": 4.033,
+          "fin": 10.0
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 2,
+      "funcion": "definicion",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "El passé se hace con la rodilla hacia afuera y el brazo sube sin subir los hombros.",
+      "texto_hablado": "Uno: equilibrio en passé. La rodilla mira hacia afuera. El brazo sube sin que suban los hombros.",
+      "desde_s": 9.9,
+      "hasta_s": 19.5,
+      "duracion_s": 9.6,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 9.9,
+          "palabra": "Uno:",
+          "que": "Ejercicio uno: equilibrio en passé"
+        },
+        {
+          "n": 2,
+          "t": 11.4,
+          "palabra": "rodilla",
+          "que": "La rodilla mira hacia afuera"
+        },
+        {
+          "n": 3,
+          "t": 13.133,
+          "palabra": "brazo",
+          "que": "El brazo sube sin que suban los hombros"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Uno:",
+          "inicio": 10.0,
+          "fin": 11.5
+        },
+        {
+          "texto": "equilibrio",
+          "inicio": 10.0,
+          "fin": 11.5
+        },
+        {
+          "texto": "en",
+          "inicio": 10.0,
+          "fin": 11.5
+        },
+        {
+          "texto": "passé.",
+          "inicio": 10.0,
+          "fin": 11.5
+        },
+        {
+          "texto": "La",
+          "inicio": 11.5,
+          "fin": 13.233
+        },
+        {
+          "texto": "rodilla",
+          "inicio": 11.5,
+          "fin": 13.233
+        },
+        {
+          "texto": "mira",
+          "inicio": 11.5,
+          "fin": 13.233
+        },
+        {
+          "texto": "hacia",
+          "inicio": 11.5,
+          "fin": 13.233
+        },
+        {
+          "texto": "afuera.",
+          "inicio": 11.5,
+          "fin": 13.233
+        },
+        {
+          "texto": "El",
+          "inicio": 13.233,
+          "fin": 20.0
+        },
+        {
+          "texto": "brazo",
+          "inicio": 13.233,
+          "fin": 20.0
+        },
+        {
+          "texto": "sube",
+          "inicio": 13.233,
+          "fin": 20.0
+        },
+        {
+          "texto": "sin",
+          "inicio": 13.233,
+          "fin": 20.0
+        },
+        {
+          "texto": "que",
+          "inicio": 13.233,
+          "fin": 20.0
+        },
+        {
+          "texto": "suban",
+          "inicio": 13.233,
+          "fin": 20.0
+        },
+        {
+          "texto": "los",
+          "inicio": 13.233,
+          "fin": 20.0
+        },
+        {
+          "texto": "hombros.",
+          "inicio": 13.233,
+          "fin": 20.0
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 3,
+      "funcion": "definicion",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "El arabesque inclinado mantiene torso y pierna en una sola línea, como un balancín.",
+      "texto_hablado": "Dos: arabesque inclinado. Torso y pierna en una sola línea. Como un balancín.",
+      "desde_s": 19.9,
+      "hasta_s": 25.0,
+      "duracion_s": 5.1,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 19.9,
+          "palabra": "Dos:",
+          "que": "Ejercicio dos: arabesque inclinado"
+        },
+        {
+          "n": 2,
+          "t": 21.4,
+          "palabra": "Torso",
+          "que": "Torso y pierna en una sola línea"
+        },
+        {
+          "n": 3,
+          "t": 23.367,
+          "palabra": "Como",
+          "que": "Como un balancín"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Dos:",
+          "inicio": 20.0,
+          "fin": 21.5
+        },
+        {
+          "texto": "arabesque",
+          "inicio": 20.0,
+          "fin": 21.5
+        },
+        {
+          "texto": "inclinado.",
+          "inicio": 20.0,
+          "fin": 21.5
+        },
+        {
+          "texto": "Torso",
+          "inicio": 21.5,
+          "fin": 23.467
+        },
+        {
+          "texto": "y",
+          "inicio": 21.5,
+          "fin": 23.467
+        },
+        {
+          "texto": "pierna",
+          "inicio": 21.5,
+          "fin": 23.467
+        },
+        {
+          "texto": "en",
+          "inicio": 21.5,
+          "fin": 23.467
+        },
+        {
+          "texto": "una",
+          "inicio": 21.5,
+          "fin": 23.467
+        },
+        {
+          "texto": "sola",
+          "inicio": 21.5,
+          "fin": 23.467
+        },
+        {
+          "texto": "línea.",
+          "inicio": 21.5,
+          "fin": 23.467
+        },
+        {
+          "texto": "Como",
+          "inicio": 23.467,
+          "fin": 25.5
+        },
+        {
+          "texto": "un",
+          "inicio": 23.467,
+          "fin": 25.5
+        },
+        {
+          "texto": "balancín.",
+          "inicio": 23.467,
+          "fin": 25.5
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 4,
+      "funcion": "definicion",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "La pierna sube desde el glúteo, no desde la espalda.",
+      "texto_hablado": "La pierna sube desde el glúteo, no desde la espalda.",
+      "desde_s": 25.4,
+      "hasta_s": 30.0,
+      "duracion_s": 4.6,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 25.4,
+          "palabra": "pierna",
+          "que": "La pierna sube desde el glúteo"
+        },
+        {
+          "n": 2,
+          "t": 27.233,
+          "palabra": "espalda",
+          "que": "No desde la espalda"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "La",
+          "inicio": 25.5,
+          "fin": 27.333
+        },
+        {
+          "texto": "pierna",
+          "inicio": 25.5,
+          "fin": 27.333
+        },
+        {
+          "texto": "sube",
+          "inicio": 25.5,
+          "fin": 27.333
+        },
+        {
+          "texto": "desde",
+          "inicio": 25.5,
+          "fin": 27.333
+        },
+        {
+          "texto": "el",
+          "inicio": 25.5,
+          "fin": 27.333
+        },
+        {
+          "texto": "glúteo,",
+          "inicio": 25.5,
+          "fin": 27.333
+        },
+        {
+          "texto": "no",
+          "inicio": 27.333,
+          "fin": 30.5
+        },
+        {
+          "texto": "desde",
+          "inicio": 27.333,
+          "fin": 30.5
+        },
+        {
+          "texto": "la",
+          "inicio": 27.333,
+          "fin": 30.5
+        },
+        {
+          "texto": "espalda.",
+          "inicio": 27.333,
+          "fin": 30.5
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "momento": 5,
+      "funcion": "definicion",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "En el plié en segunda las rodillas siguen la dirección de los pies y la espalda se mantiene larga.",
+      "texto_hablado": "Tres: plié en segunda. Rodillas en la misma dirección que los pies. Y la espalda, larga.",
+      "desde_s": 30.4,
+      "hasta_s": 37.0,
+      "duracion_s": 6.6,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 30.4,
+          "palabra": "Tres:",
+          "que": "Ejercicio tres: plié en segunda"
+        },
+        {
+          "n": 2,
+          "t": 31.7,
+          "palabra": "Rodillas",
+          "que": "Rodillas en la misma dirección que los pies"
+        },
+        {
+          "n": 3,
+          "t": 34.3,
+          "palabra": "larga",
+          "que": "La espalda, larga"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Tres:",
+          "inicio": 30.5,
+          "fin": 31.8
+        },
+        {
+          "texto": "plié",
+          "inicio": 30.5,
+          "fin": 31.8
+        },
+        {
+          "texto": "en",
+          "inicio": 30.5,
+          "fin": 31.8
+        },
+        {
+          "texto": "segunda.",
+          "inicio": 30.5,
+          "fin": 31.8
+        },
+        {
+          "texto": "Rodillas",
+          "inicio": 31.8,
+          "fin": 34.4
+        },
+        {
+          "texto": "en",
+          "inicio": 31.8,
+          "fin": 34.4
+        },
+        {
+          "texto": "la",
+          "inicio": 31.8,
+          "fin": 34.4
+        },
+        {
+          "texto": "misma",
+          "inicio": 31.8,
+          "fin": 34.4
+        },
+        {
+          "texto": "dirección",
+          "inicio": 31.8,
+          "fin": 34.4
+        },
+        {
+          "texto": "que",
+          "inicio": 31.8,
+          "fin": 34.4
+        },
+        {
+          "texto": "los",
+          "inicio": 31.8,
+          "fin": 34.4
+        },
+        {
+          "texto": "pies.",
+          "inicio": 31.8,
+          "fin": 34.4
+        },
+        {
+          "texto": "Y",
+          "inicio": 34.4,
+          "fin": 37.5
+        },
+        {
+          "texto": "la",
+          "inicio": 34.4,
+          "fin": 37.5
+        },
+        {
+          "texto": "espalda,",
+          "inicio": 34.4,
+          "fin": 37.5
+        },
+        {
+          "texto": "larga.",
+          "inicio": 34.4,
+          "fin": 37.5
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "momento": 6,
+      "funcion": "definicion",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Los relevés con una pelota entre los tobillos trabajan las pantorrillas y la parte interna del muslo.",
+      "texto_hablado": "Cuatro: relevés con una pelota entre los tobillos. Aquí trabajan las pantorrillas y la parte interna del muslo.",
+      "desde_s": 37.4,
+      "hasta_s": 46.0,
+      "duracion_s": 8.6,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 37.4,
+          "palabra": "Cuatro:",
+          "que": "Ejercicio cuatro: relevés con una pelota entre los tobillos"
+        },
+        {
+          "n": 2,
+          "t": 40.367,
+          "palabra": "Aquí",
+          "que": "Aquí trabajan las pantorrillas"
+        },
+        {
+          "n": 3,
+          "t": 42.133,
+          "palabra": "parte",
+          "que": "Y la parte interna del muslo"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Cuatro:",
+          "inicio": 37.5,
+          "fin": 40.467
+        },
+        {
+          "texto": "relevés",
+          "inicio": 37.5,
+          "fin": 40.467
+        },
+        {
+          "texto": "con",
+          "inicio": 37.5,
+          "fin": 40.467
+        },
+        {
+          "texto": "una",
+          "inicio": 37.5,
+          "fin": 40.467
+        },
+        {
+          "texto": "pelota",
+          "inicio": 37.5,
+          "fin": 40.467
+        },
+        {
+          "texto": "entre",
+          "inicio": 37.5,
+          "fin": 40.467
+        },
+        {
+          "texto": "los",
+          "inicio": 37.5,
+          "fin": 40.467
+        },
+        {
+          "texto": "tobillos.",
+          "inicio": 37.5,
+          "fin": 40.467
+        },
+        {
+          "texto": "Aquí",
+          "inicio": 40.467,
+          "fin": 42.233
+        },
+        {
+          "texto": "trabajan",
+          "inicio": 40.467,
+          "fin": 42.233
+        },
+        {
+          "texto": "las",
+          "inicio": 40.467,
+          "fin": 42.233
+        },
+        {
+          "texto": "pantorrillas",
+          "inicio": 40.467,
+          "fin": 42.233
+        },
+        {
+          "texto": "y",
+          "inicio": 42.233,
+          "fin": 46.5
+        },
+        {
+          "texto": "la",
+          "inicio": 42.233,
+          "fin": 46.5
+        },
+        {
+          "texto": "parte",
+          "inicio": 42.233,
+          "fin": 46.5
+        },
+        {
+          "texto": "interna",
+          "inicio": 42.233,
+          "fin": 46.5
+        },
+        {
+          "texto": "del",
+          "inicio": 42.233,
+          "fin": 46.5
+        },
+        {
+          "texto": "muslo.",
+          "inicio": 42.233,
+          "fin": 46.5
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "momento": 7,
+      "funcion": "cierre",
+      "funcion_grafico": "segmentación del contenido",
+      "idea": "Cerrar invitando a seguir la cuenta para más ejercicios.",
+      "texto_hablado": "Sígueme para más.",
+      "desde_s": 46.4,
+      "hasta_s": 54.5,
+      "duracion_s": 8.1,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 46.4,
+          "palabra": "Sígueme",
+          "que": "Sígueme para más"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Sígueme",
+          "inicio": 46.5,
+          "fin": 54.5
+        },
+        {
+          "texto": "para",
+          "inicio": 46.5,
+          "fin": 54.5
+        },
+        {
+          "texto": "más.",
+          "inicio": 46.5,
+          "fin": 54.5
+        }
+      ]
+    }
+  ],
+  "broll": []
+}

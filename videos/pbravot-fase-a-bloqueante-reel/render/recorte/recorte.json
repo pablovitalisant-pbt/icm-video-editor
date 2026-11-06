@@ -1,0 +1,16 @@
+{
+  "video": {
+    "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravot-fase-a-bloqueante-reel\\render\\persona.mp4",
+    "tamano": 83189105,
+    "fecha": 1791837490017.1746
+  },
+  "fps": 30.0,
+  "cuadros": 1533,
+  "ancho": 1080,
+  "alto": 1920,
+  "borde": 12,
+  "ratio": 0.25,
+  "hasta": null,
+  "segundos": 51.1,
+  "ms_por_cuadro": 614.1
+}

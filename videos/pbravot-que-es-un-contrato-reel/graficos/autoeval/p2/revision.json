@@ -1,0 +1,92 @@
+{
+ "bordes": {
+  "01": {
+   "ok": true
+  },
+  "02": {
+   "ok": true
+  },
+  "03": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "04": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "05": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "06": {
+   "ok": true
+  },
+  "07": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "08": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "09": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "10": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "11": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "12": {
+   "ok": true
+  },
+  "13": {
+   "ok": true
+  },
+  "14": {
+   "ok": true
+  },
+  "15": {
+   "ok": true
+  },
+  "16": {
+   "ok": true
+  },
+  "17": {
+   "ok": true
+  },
+  "18": {
+   "ok": true
+  },
+  "19": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "20": {
+   "ok": true,
+   "heredado": "p1"
+  }
+ },
+ "muestras": {
+  "inicio": {
+   "ok": true
+  },
+  "fin": {
+   "ok": true,
+   "heredado": "p1"
+  },
+  "medio-1": {
+   "ok": true
+  },
+  "medio-2": {
+   "ok": true
+  },
+  "medio-3": {
+   "ok": true
+  }
+ }
+}

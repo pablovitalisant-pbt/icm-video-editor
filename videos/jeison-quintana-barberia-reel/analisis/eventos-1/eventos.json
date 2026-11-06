@@ -1,0 +1,19 @@
+{
+  "video": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0001.mp4",
+  "desde": 0.0,
+  "hasta": 4.046089,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 121,
+  "eventos": [],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 0,
+    "n_quietos": 0,
+    "n_cortes": 0,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 0.0,
+    "mediana_entre_eventos_s": null,
+    "s_quietos": 0
+  },
+  "hojas": []
+}

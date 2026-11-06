@@ -1,0 +1,6267 @@
+{
+  "video": "pbravot-software-ia-sin-perder-control-largo",
+  "duracion_s": 382.009,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 1,
+      "funcion": "HOOK",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Pedirle a la IA 'hazme una app para mi negocio' y recibir algo que se ve bonito",
+      "texto_hablado": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito pero cuando lo vayas a probar",
+      "desde_s": 2.63,
+      "hasta_s": 9.19,
+      "duracion_s": 6.56,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 2.676,
+          "palabra": "aplicación",
+          "que": "el pedido: una app para tu negocio"
+        },
+        {
+          "n": 2,
+          "t": 6.965,
+          "palabra": "bonito",
+          "que": "lo que entrega la IA se ve bonito"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "una",
+          "inicio": 2.654,
+          "fin": 2.741
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 2.776,
+          "fin": 3.141
+        },
+        {
+          "texto": "para",
+          "inicio": 3.158,
+          "fin": 3.367
+        },
+        {
+          "texto": "tu",
+          "inicio": 3.419,
+          "fin": 3.506
+        },
+        {
+          "texto": "negocio",
+          "inicio": 3.558,
+          "fin": 3.872
+        },
+        {
+          "texto": "la",
+          "inicio": 4.142,
+          "fin": 4.229
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 4.281,
+          "fin": 4.698
+        },
+        {
+          "texto": "artificial",
+          "inicio": 4.75,
+          "fin": 5.377
+        },
+        {
+          "texto": "va",
+          "inicio": 5.656,
+          "fin": 5.795
+        },
+        {
+          "texto": "a",
+          "inicio": 5.812,
+          "fin": 5.83
+        },
+        {
+          "texto": "trabajar",
+          "inicio": 5.882,
+          "fin": 6.195
+        },
+        {
+          "texto": "te",
+          "inicio": 6.335,
+          "fin": 6.403
+        },
+        {
+          "texto": "va",
+          "inicio": 6.438,
+          "fin": 6.491
+        },
+        {
+          "texto": "a",
+          "inicio": 6.509,
+          "fin": 6.526
+        },
+        {
+          "texto": "mostrar",
+          "inicio": 6.578,
+          "fin": 6.857
+        },
+        {
+          "texto": "algo",
+          "inicio": 6.909,
+          "fin": 7.03
+        },
+        {
+          "texto": "bonito",
+          "inicio": 7.065,
+          "fin": 7.361
+        },
+        {
+          "texto": "pero",
+          "inicio": 7.53,
+          "fin": 7.704
+        },
+        {
+          "texto": "cuando",
+          "inicio": 7.826,
+          "fin": 8.035
+        },
+        {
+          "texto": "lo",
+          "inicio": 8.104,
+          "fin": 8.226
+        },
+        {
+          "texto": "vayas",
+          "inicio": 8.278,
+          "fin": 8.522
+        },
+        {
+          "texto": "a",
+          "inicio": 8.539,
+          "fin": 8.557
+        },
+        {
+          "texto": "probar",
+          "inicio": 8.643,
+          "fin": 8.887
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 2,
+      "funcion": "HOOK",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Sin decir exactamente que necesitas, es como pedir una casa sin planos, sin decir cuantas piezas y sin revisar",
+      "texto_hablado": "te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos sin decirle cuántas piezas necesitas y sin revisar su trabajo y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.",
+      "desde_s": 10.32,
+      "hasta_s": 26.59,
+      "duracion_s": 16.27,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 10.37,
+          "palabra": "nunca",
+          "que": "nunca dijiste exactamente que necesitabas"
+        },
+        {
+          "n": 2,
+          "t": 17.853,
+          "palabra": "casa",
+          "que": "es como pedirle una casa a un maestro"
+        },
+        {
+          "n": 3,
+          "t": 18.583,
+          "palabra": "planos",
+          "que": "sin planos"
+        },
+        {
+          "n": 4,
+          "t": 19.796,
+          "palabra": "piezas",
+          "que": "sin decir cuantas piezas"
+        },
+        {
+          "n": 5,
+          "t": 21.101,
+          "palabra": "revisar",
+          "que": "sin revisar su trabajo"
+        },
+        {
+          "n": 6,
+          "t": 24.05,
+          "palabra": "llaves",
+          "que": "y esperar las llaves de una casa lista"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "nunca",
+          "inicio": 10.47,
+          "fin": 10.644
+        },
+        {
+          "texto": "le",
+          "inicio": 10.697,
+          "fin": 10.766
+        },
+        {
+          "texto": "dijiste",
+          "inicio": 10.818,
+          "fin": 11.183
+        },
+        {
+          "texto": "exactamente",
+          "inicio": 11.375,
+          "fin": 12.106
+        },
+        {
+          "texto": "qué",
+          "inicio": 12.158,
+          "fin": 12.245
+        },
+        {
+          "texto": "cosa",
+          "inicio": 12.315,
+          "fin": 12.523
+        },
+        {
+          "texto": "necesitabas",
+          "inicio": 12.593,
+          "fin": 13.132
+        },
+        {
+          "texto": "entonces",
+          "inicio": 13.307,
+          "fin": 13.777
+        },
+        {
+          "texto": "hacerlo",
+          "inicio": 14.124,
+          "fin": 14.35
+        },
+        {
+          "texto": "de",
+          "inicio": 14.368,
+          "fin": 14.403
+        },
+        {
+          "texto": "esa",
+          "inicio": 14.42,
+          "fin": 14.56
+        },
+        {
+          "texto": "manera",
+          "inicio": 14.734,
+          "fin": 15.03
+        },
+        {
+          "texto": "es",
+          "inicio": 15.238,
+          "fin": 15.412
+        },
+        {
+          "texto": "igual",
+          "inicio": 15.482,
+          "fin": 15.621
+        },
+        {
+          "texto": "que",
+          "inicio": 15.656,
+          "fin": 15.777
+        },
+        {
+          "texto": "pedirle",
+          "inicio": 15.812,
+          "fin": 16.091
+        },
+        {
+          "texto": "a",
+          "inicio": 16.109,
+          "fin": 16.126
+        },
+        {
+          "texto": "un",
+          "inicio": 16.178,
+          "fin": 16.23
+        },
+        {
+          "texto": "maestro",
+          "inicio": 16.283,
+          "fin": 16.596
+        },
+        {
+          "texto": "que",
+          "inicio": 16.613,
+          "fin": 16.665
+        },
+        {
+          "texto": "te",
+          "inicio": 16.683,
+          "fin": 16.874
+        },
+        {
+          "texto": "construya",
+          "inicio": 17.03,
+          "fin": 17.605
+        },
+        {
+          "texto": "una",
+          "inicio": 17.779,
+          "fin": 17.883
+        },
+        {
+          "texto": "casa",
+          "inicio": 17.953,
+          "fin": 18.144
+        },
+        {
+          "texto": "pero",
+          "inicio": 18.231,
+          "fin": 18.37
+        },
+        {
+          "texto": "sin",
+          "inicio": 18.475,
+          "fin": 18.614
+        },
+        {
+          "texto": "planos",
+          "inicio": 18.683,
+          "fin": 18.927
+        },
+        {
+          "texto": "sin",
+          "inicio": 19.043,
+          "fin": 19.165
+        },
+        {
+          "texto": "decirle",
+          "inicio": 19.217,
+          "fin": 19.478
+        },
+        {
+          "texto": "cuántas",
+          "inicio": 19.513,
+          "fin": 19.774
+        },
+        {
+          "texto": "piezas",
+          "inicio": 19.896,
+          "fin": 20.14
+        },
+        {
+          "texto": "necesitas",
+          "inicio": 20.21,
+          "fin": 20.888
+        },
+        {
+          "texto": "y",
+          "inicio": 20.957,
+          "fin": 20.992
+        },
+        {
+          "texto": "sin",
+          "inicio": 21.062,
+          "fin": 21.166
+        },
+        {
+          "texto": "revisar",
+          "inicio": 21.201,
+          "fin": 21.514
+        },
+        {
+          "texto": "su",
+          "inicio": 21.566,
+          "fin": 21.654
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 21.689,
+          "fin": 21.95
+        },
+        {
+          "texto": "y",
+          "inicio": 22.078,
+          "fin": 22.13
+        },
+        {
+          "texto": "luego",
+          "inicio": 22.183,
+          "fin": 22.426
+        },
+        {
+          "texto": "esperar",
+          "inicio": 22.461,
+          "fin": 22.827
+        },
+        {
+          "texto": "a",
+          "inicio": 23.123,
+          "fin": 23.157
+        },
+        {
+          "texto": "llegar",
+          "inicio": 23.192,
+          "fin": 23.436
+        },
+        {
+          "texto": "y",
+          "inicio": 23.453,
+          "fin": 23.47
+        },
+        {
+          "texto": "que",
+          "inicio": 23.557,
+          "fin": 23.645
+        },
+        {
+          "texto": "te",
+          "inicio": 23.663,
+          "fin": 23.732
+        },
+        {
+          "texto": "entreguen",
+          "inicio": 23.75,
+          "fin": 24.01
+        },
+        {
+          "texto": "las",
+          "inicio": 24.045,
+          "fin": 24.132
+        },
+        {
+          "texto": "llaves",
+          "inicio": 24.15,
+          "fin": 24.445
+        },
+        {
+          "texto": "y",
+          "inicio": 24.497,
+          "fin": 24.532
+        },
+        {
+          "texto": "que",
+          "inicio": 24.567,
+          "fin": 24.619
+        },
+        {
+          "texto": "tu",
+          "inicio": 24.689,
+          "fin": 24.759
+        },
+        {
+          "texto": "casa",
+          "inicio": 24.777,
+          "fin": 24.933
+        },
+        {
+          "texto": "esté",
+          "inicio": 24.968,
+          "fin": 25.194
+        },
+        {
+          "texto": "lista",
+          "inicio": 25.246,
+          "fin": 25.472
+        },
+        {
+          "texto": "para",
+          "inicio": 25.524,
+          "fin": 25.681
+        },
+        {
+          "texto": "habitarla.",
+          "inicio": 25.873,
+          "fin": 26.29
+        },
+        {
+          "texto": "Yo",
+          "inicio": 26.478,
+          "fin": 26.583
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 3,
+      "funcion": "PRUEBA",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Pablo no lo hace asi: usa su metodo PBRAVOT, con el que hizo software que hoy esta en produccion",
+      "texto_hablado": "Yo cuando construyo aplicaciones no lo hago así. Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.",
+      "desde_s": 29.65,
+      "hasta_s": 38.21,
+      "duracion_s": 8.56,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 29.701,
+          "palabra": "método",
+          "que": "el metodo se llama PBRAVOT"
+        },
+        {
+          "n": 2,
+          "t": 33.983,
+          "palabra": "producción",
+          "que": "software en produccion en empresas reales"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "un",
+          "inicio": 29.679,
+          "fin": 29.749
+        },
+        {
+          "texto": "método",
+          "inicio": 29.801,
+          "fin": 29.992
+        },
+        {
+          "texto": "que",
+          "inicio": 30.01,
+          "fin": 30.062
+        },
+        {
+          "texto": "le",
+          "inicio": 30.079,
+          "fin": 30.236
+        },
+        {
+          "texto": "llamo",
+          "inicio": 30.48,
+          "fin": 30.81
+        },
+        {
+          "texto": "Pebrabot",
+          "inicio": 30.915,
+          "fin": 31.332
+        },
+        {
+          "texto": "y",
+          "inicio": 31.49,
+          "fin": 31.524
+        },
+        {
+          "texto": "lo",
+          "inicio": 31.559,
+          "fin": 31.629
+        },
+        {
+          "texto": "he",
+          "inicio": 31.681,
+          "fin": 31.785
+        },
+        {
+          "texto": "utilizado",
+          "inicio": 31.837,
+          "fin": 32.203
+        },
+        {
+          "texto": "para",
+          "inicio": 32.29,
+          "fin": 32.447
+        },
+        {
+          "texto": "desarrollar",
+          "inicio": 32.517,
+          "fin": 32.917
+        },
+        {
+          "texto": "software",
+          "inicio": 32.934,
+          "fin": 33.457
+        },
+        {
+          "texto": "que",
+          "inicio": 33.526,
+          "fin": 33.613
+        },
+        {
+          "texto": "hoy",
+          "inicio": 33.648,
+          "fin": 33.77
+        },
+        {
+          "texto": "está",
+          "inicio": 33.822,
+          "fin": 33.943
+        },
+        {
+          "texto": "en",
+          "inicio": 33.961,
+          "fin": 34.03
+        },
+        {
+          "texto": "producción",
+          "inicio": 34.083,
+          "fin": 34.588
+        },
+        {
+          "texto": "en",
+          "inicio": 34.605,
+          "fin": 34.64
+        },
+        {
+          "texto": "empresas,",
+          "inicio": 34.675,
+          "fin": 35.057
+        },
+        {
+          "texto": "empresas",
+          "inicio": 35.318,
+          "fin": 35.563
+        },
+        {
+          "texto": "reales",
+          "inicio": 35.615,
+          "fin": 35.841
+        },
+        {
+          "texto": "que",
+          "inicio": 35.91,
+          "fin": 35.98
+        },
+        {
+          "texto": "mueven",
+          "inicio": 36.032,
+          "fin": 36.258
+        },
+        {
+          "texto": "un",
+          "inicio": 36.397,
+          "fin": 36.484
+        },
+        {
+          "texto": "alto",
+          "inicio": 36.694,
+          "fin": 36.937
+        },
+        {
+          "texto": "volumen",
+          "inicio": 37.024,
+          "fin": 37.32
+        },
+        {
+          "texto": "de",
+          "inicio": 37.355,
+          "fin": 37.424
+        },
+        {
+          "texto": "mercadería.",
+          "inicio": 37.477,
+          "fin": 37.912
+        },
+        {
+          "texto": "en",
+          "inicio": 38.035,
+          "fin": 38.104
+        },
+        {
+          "texto": "este",
+          "inicio": 38.139,
+          "fin": 38.243
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 4,
+      "funcion": "PROMESA",
+      "funcion_grafico": "segmentación del contenido",
+      "idea": "Lo que muestra el video: como funciona, quien hace cada parte, cuando para la IA, y una regla al final",
+      "texto_hablado": "en este vídeo te voy a mostrar cómo funciona, quién hace cada parte y en qué momento la inteligencia artificial tiene que parar para que tú revises el trabajo y así que quédate porque al final te voy a mostrar la regla que evita que un cambio pequeño se convierta en una modificación enorme",
+      "desde_s": 39.09,
+      "hasta_s": 50.85,
+      "duracion_s": 11.76,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 39.136,
+          "palabra": "funciona,",
+          "que": "como funciona"
+        },
+        {
+          "n": 2,
+          "t": 40.292,
+          "palabra": "parte",
+          "que": "quien hace cada parte: decides, dirige, ejecuta"
+        },
+        {
+          "n": 3,
+          "t": 43.006,
+          "palabra": "parar",
+          "que": "cuando la IA para para que revises"
+        },
+        {
+          "n": 4,
+          "t": 46.536,
+          "palabra": "regla",
+          "que": "al final: la regla que evita que un cambio chico se vuelva enorme"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "funciona,",
+          "inicio": 39.236,
+          "fin": 39.601
+        },
+        {
+          "texto": "quién",
+          "inicio": 39.783,
+          "fin": 39.923
+        },
+        {
+          "texto": "hace",
+          "inicio": 39.957,
+          "fin": 40.131
+        },
+        {
+          "texto": "cada",
+          "inicio": 40.183,
+          "fin": 40.34
+        },
+        {
+          "texto": "parte",
+          "inicio": 40.392,
+          "fin": 40.653
+        },
+        {
+          "texto": "y",
+          "inicio": 40.67,
+          "fin": 40.688
+        },
+        {
+          "texto": "en",
+          "inicio": 40.879,
+          "fin": 40.949
+        },
+        {
+          "texto": "qué",
+          "inicio": 40.983,
+          "fin": 41.088
+        },
+        {
+          "texto": "momento",
+          "inicio": 41.14,
+          "fin": 41.384
+        },
+        {
+          "texto": "la",
+          "inicio": 41.402,
+          "fin": 41.437
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 41.558,
+          "fin": 42.01
+        },
+        {
+          "texto": "artificial",
+          "inicio": 42.237,
+          "fin": 42.723
+        },
+        {
+          "texto": "tiene",
+          "inicio": 42.776,
+          "fin": 42.932
+        },
+        {
+          "texto": "que",
+          "inicio": 42.967,
+          "fin": 43.054
+        },
+        {
+          "texto": "parar",
+          "inicio": 43.106,
+          "fin": 43.28
+        },
+        {
+          "texto": "para",
+          "inicio": 43.367,
+          "fin": 43.506
+        },
+        {
+          "texto": "que",
+          "inicio": 43.558,
+          "fin": 43.645
+        },
+        {
+          "texto": "tú",
+          "inicio": 43.802,
+          "fin": 43.906
+        },
+        {
+          "texto": "revises",
+          "inicio": 43.993,
+          "fin": 44.324
+        },
+        {
+          "texto": "el",
+          "inicio": 44.359,
+          "fin": 44.429
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 44.446,
+          "fin": 44.724
+        },
+        {
+          "texto": "quédate",
+          "inicio": 44.965,
+          "fin": 45.209
+        },
+        {
+          "texto": "porque",
+          "inicio": 45.261,
+          "fin": 45.417
+        },
+        {
+          "texto": "al",
+          "inicio": 45.47,
+          "fin": 45.522
+        },
+        {
+          "texto": "final",
+          "inicio": 45.539,
+          "fin": 45.713
+        },
+        {
+          "texto": "te",
+          "inicio": 45.748,
+          "fin": 45.817
+        },
+        {
+          "texto": "voy",
+          "inicio": 45.835,
+          "fin": 45.939
+        },
+        {
+          "texto": "a",
+          "inicio": 45.957,
+          "fin": 45.991
+        },
+        {
+          "texto": "mostrar",
+          "inicio": 46.026,
+          "fin": 46.322
+        },
+        {
+          "texto": "la",
+          "inicio": 46.426,
+          "fin": 46.497
+        },
+        {
+          "texto": "regla",
+          "inicio": 46.636,
+          "fin": 46.862
+        },
+        {
+          "texto": "que",
+          "inicio": 46.914,
+          "fin": 47.001
+        },
+        {
+          "texto": "evita",
+          "inicio": 47.036,
+          "fin": 47.227
+        },
+        {
+          "texto": "que",
+          "inicio": 47.279,
+          "fin": 47.383
+        },
+        {
+          "texto": "un",
+          "inicio": 47.418,
+          "fin": 47.47
+        },
+        {
+          "texto": "cambio",
+          "inicio": 47.523,
+          "fin": 47.731
+        },
+        {
+          "texto": "pequeño",
+          "inicio": 47.818,
+          "fin": 48.149
+        },
+        {
+          "texto": "se",
+          "inicio": 48.323,
+          "fin": 48.41
+        },
+        {
+          "texto": "convierta",
+          "inicio": 48.462,
+          "fin": 48.827
+        },
+        {
+          "texto": "en",
+          "inicio": 49.001,
+          "fin": 49.07
+        },
+        {
+          "texto": "una",
+          "inicio": 49.123,
+          "fin": 49.21
+        },
+        {
+          "texto": "modificación",
+          "inicio": 49.262,
+          "fin": 49.819
+        },
+        {
+          "texto": "enorme",
+          "inicio": 50.15,
+          "fin": 50.55
+        },
+        {
+          "texto": "Para",
+          "inicio": 50.774,
+          "fin": 50.878
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "momento": 5,
+      "funcion": "CONTEXTO",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "El ejemplo de todo el video: una app sencilla para registrar pedidos, inventada, que guarda cliente, producto y cantidad",
+      "texto_hablado": "Para que esto no se queden palabras, vamos a seguir un solo ejemplo durante todo el video. Imagina que queremos crear una aplicación sencilla para registrar pedidos. Este es un ejemplo inventado, no es un sistema de una empresa ni nada. La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad. Esa es la idea inicial. pero todavía no sabemos qué tiene que hacer exactamente la aplicación ni cómo vamos a revisar el resultado. Y ahí es donde empieza el método PEVRABOTO.",
+      "desde_s": 58.08,
+      "hasta_s": 74.18,
+      "duracion_s": 16.1,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 58.128,
+          "palabra": "pedidos.",
+          "que": "una app para registrar pedidos"
+        },
+        {
+          "n": 2,
+          "t": 59.343,
+          "palabra": "inventado,",
+          "que": "es un ejemplo inventado"
+        },
+        {
+          "n": 3,
+          "t": 63.276,
+          "palabra": "cliente,",
+          "que": "guarda el cliente"
+        },
+        {
+          "n": 4,
+          "t": 64.077,
+          "palabra": "producto",
+          "que": "el producto"
+        },
+        {
+          "n": 5,
+          "t": 65.05,
+          "palabra": "cantidad.",
+          "que": "y la cantidad"
+        },
+        {
+          "n": 6,
+          "t": 68.511,
+          "palabra": "exactamente",
+          "que": "todavia no sabemos que tiene que hacer exactamente ni como revisarlo"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "pedidos.",
+          "inicio": 58.228,
+          "fin": 58.541
+        },
+        {
+          "texto": "Este",
+          "inicio": 58.817,
+          "fin": 58.939
+        },
+        {
+          "texto": "es",
+          "inicio": 58.974,
+          "fin": 59.043
+        },
+        {
+          "texto": "un",
+          "inicio": 59.078,
+          "fin": 59.13
+        },
+        {
+          "texto": "ejemplo",
+          "inicio": 59.165,
+          "fin": 59.391
+        },
+        {
+          "texto": "inventado,",
+          "inicio": 59.443,
+          "fin": 59.791
+        },
+        {
+          "texto": "no",
+          "inicio": 59.913,
+          "fin": 59.965
+        },
+        {
+          "texto": "es",
+          "inicio": 60.018,
+          "fin": 60.088
+        },
+        {
+          "texto": "un",
+          "inicio": 60.14,
+          "fin": 60.21
+        },
+        {
+          "texto": "sistema",
+          "inicio": 60.244,
+          "fin": 60.523
+        },
+        {
+          "texto": "de",
+          "inicio": 60.557,
+          "fin": 60.61
+        },
+        {
+          "texto": "una",
+          "inicio": 60.644,
+          "fin": 60.714
+        },
+        {
+          "texto": "empresa",
+          "inicio": 60.749,
+          "fin": 61.097
+        },
+        {
+          "texto": "ni",
+          "inicio": 61.131,
+          "fin": 61.201
+        },
+        {
+          "texto": "nada.",
+          "inicio": 61.236,
+          "fin": 61.393
+        },
+        {
+          "texto": "La",
+          "inicio": 61.53,
+          "fin": 61.583
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 61.618,
+          "fin": 62.036
+        },
+        {
+          "texto": "tiene",
+          "inicio": 62.053,
+          "fin": 62.14
+        },
+        {
+          "texto": "que",
+          "inicio": 62.418,
+          "fin": 62.505
+        },
+        {
+          "texto": "guardar",
+          "inicio": 62.557,
+          "fin": 62.818
+        },
+        {
+          "texto": "el",
+          "inicio": 62.871,
+          "fin": 62.923
+        },
+        {
+          "texto": "nombre",
+          "inicio": 62.976,
+          "fin": 63.15
+        },
+        {
+          "texto": "del",
+          "inicio": 63.202,
+          "fin": 63.306
+        },
+        {
+          "texto": "cliente,",
+          "inicio": 63.376,
+          "fin": 63.828
+        },
+        {
+          "texto": "el",
+          "inicio": 63.845,
+          "fin": 63.88
+        },
+        {
+          "texto": "producto",
+          "inicio": 64.177,
+          "fin": 64.577
+        },
+        {
+          "texto": "y",
+          "inicio": 64.594,
+          "fin": 64.611
+        },
+        {
+          "texto": "la",
+          "inicio": 64.629,
+          "fin": 64.924
+        },
+        {
+          "texto": "cantidad.",
+          "inicio": 65.15,
+          "fin": 65.517
+        },
+        {
+          "texto": "Esa",
+          "inicio": 65.583,
+          "fin": 65.739
+        },
+        {
+          "texto": "es",
+          "inicio": 65.861,
+          "fin": 65.983
+        },
+        {
+          "texto": "la",
+          "inicio": 66.157,
+          "fin": 66.226
+        },
+        {
+          "texto": "idea",
+          "inicio": 66.313,
+          "fin": 66.487
+        },
+        {
+          "texto": "inicial.",
+          "inicio": 66.557,
+          "fin": 66.87
+        },
+        {
+          "texto": "pero",
+          "inicio": 67.043,
+          "fin": 67.165
+        },
+        {
+          "texto": "todavía",
+          "inicio": 67.2,
+          "fin": 67.427
+        },
+        {
+          "texto": "no",
+          "inicio": 67.462,
+          "fin": 67.531
+        },
+        {
+          "texto": "sabemos",
+          "inicio": 67.583,
+          "fin": 67.879
+        },
+        {
+          "texto": "qué",
+          "inicio": 67.949,
+          "fin": 68.054
+        },
+        {
+          "texto": "tiene",
+          "inicio": 68.089,
+          "fin": 68.245
+        },
+        {
+          "texto": "que",
+          "inicio": 68.263,
+          "fin": 68.35
+        },
+        {
+          "texto": "hacer",
+          "inicio": 68.384,
+          "fin": 68.541
+        },
+        {
+          "texto": "exactamente",
+          "inicio": 68.611,
+          "fin": 69.116
+        },
+        {
+          "texto": "la",
+          "inicio": 69.15,
+          "fin": 69.203
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 69.221,
+          "fin": 69.638
+        },
+        {
+          "texto": "ni",
+          "inicio": 69.865,
+          "fin": 69.935
+        },
+        {
+          "texto": "cómo",
+          "inicio": 70.022,
+          "fin": 70.23
+        },
+        {
+          "texto": "vamos",
+          "inicio": 70.317,
+          "fin": 70.579
+        },
+        {
+          "texto": "a",
+          "inicio": 70.597,
+          "fin": 70.614
+        },
+        {
+          "texto": "revisar",
+          "inicio": 70.666,
+          "fin": 70.979
+        },
+        {
+          "texto": "el",
+          "inicio": 71.223,
+          "fin": 71.31
+        },
+        {
+          "texto": "resultado.",
+          "inicio": 71.38,
+          "fin": 71.781
+        },
+        {
+          "texto": "Y",
+          "inicio": 71.939,
+          "fin": 71.991
+        },
+        {
+          "texto": "ahí",
+          "inicio": 72.043,
+          "fin": 72.217
+        },
+        {
+          "texto": "es",
+          "inicio": 72.409,
+          "fin": 72.513
+        },
+        {
+          "texto": "donde",
+          "inicio": 72.566,
+          "fin": 72.757
+        },
+        {
+          "texto": "empieza",
+          "inicio": 72.792,
+          "fin": 73.176
+        },
+        {
+          "texto": "el",
+          "inicio": 73.532,
+          "fin": 73.602
+        },
+        {
+          "texto": "método",
+          "inicio": 73.637,
+          "fin": 73.933
+        },
+        {
+          "texto": "PEVRABOTO.",
+          "inicio": 74.037,
+          "fin": 74.595
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "momento": 6,
+      "funcion": "PUNTO",
+      "funcion_grafico": "segmentación del contenido",
+      "idea": "Parte 1: usar IA para programar no es dejar que la IA decida que negocio construyes",
+      "texto_hablado": "Primero, una idea importante. Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir.",
+      "desde_s": 74.58,
+      "hasta_s": 83.09,
+      "duracion_s": 8.51,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 74.63,
+          "palabra": "Primero,",
+          "que": "parte 1"
+        },
+        {
+          "n": 2,
+          "t": 80.99,
+          "palabra": "decida",
+          "que": "la IA no decide que negocio vas a construir"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Primero,",
+          "inicio": 74.73,
+          "fin": 74.939
+        },
+        {
+          "texto": "una",
+          "inicio": 75.183,
+          "fin": 75.27
+        },
+        {
+          "texto": "idea",
+          "inicio": 75.357,
+          "fin": 75.67
+        },
+        {
+          "texto": "importante.",
+          "inicio": 75.862,
+          "fin": 76.331
+        },
+        {
+          "texto": "Usar",
+          "inicio": 76.53,
+          "fin": 76.722
+        },
+        {
+          "texto": "la",
+          "inicio": 76.757,
+          "fin": 76.791
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 76.826,
+          "fin": 77.209
+        },
+        {
+          "texto": "artificial",
+          "inicio": 77.243,
+          "fin": 77.713
+        },
+        {
+          "texto": "para",
+          "inicio": 77.818,
+          "fin": 77.94
+        },
+        {
+          "texto": "programar",
+          "inicio": 78.027,
+          "fin": 78.444
+        },
+        {
+          "texto": "no",
+          "inicio": 78.862,
+          "fin": 78.949
+        },
+        {
+          "texto": "significa",
+          "inicio": 79.001,
+          "fin": 79.471
+        },
+        {
+          "texto": "dejar",
+          "inicio": 79.541,
+          "fin": 79.802
+        },
+        {
+          "texto": "que",
+          "inicio": 79.854,
+          "fin": 79.941
+        },
+        {
+          "texto": "la",
+          "inicio": 79.993,
+          "fin": 80.045
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 80.08,
+          "fin": 80.533
+        },
+        {
+          "texto": "artificial",
+          "inicio": 80.568,
+          "fin": 81.037
+        },
+        {
+          "texto": "decida",
+          "inicio": 81.09,
+          "fin": 81.455
+        },
+        {
+          "texto": "qué",
+          "inicio": 81.577,
+          "fin": 81.716
+        },
+        {
+          "texto": "negocio",
+          "inicio": 81.785,
+          "fin": 82.099
+        },
+        {
+          "texto": "vas",
+          "inicio": 82.151,
+          "fin": 82.308
+        },
+        {
+          "texto": "a",
+          "inicio": 82.325,
+          "fin": 82.343
+        },
+        {
+          "texto": "construir.",
+          "inicio": 82.412,
+          "fin": 82.795
+        },
+        {
+          "texto": "En",
+          "inicio": 83.009,
+          "fin": 83.061
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "momento": 7,
+      "funcion": "PUNTO",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "'¿Se puede editar un pedido despues de guardarlo?' no es una pregunta tecnica: es una decision de negocio, y la toma el dueño del producto",
+      "texto_hablado": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo? Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio. ¿Y quién decide ese tipo de cosas? Tú.",
+      "desde_s": 86.77,
+      "hasta_s": 96.63,
+      "duracion_s": 9.86,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 86.824,
+          "palabra": "editar",
+          "que": "¿se puede editar un pedido despues de guardarlo? si / no"
+        },
+        {
+          "n": 2,
+          "t": 92.703,
+          "palabra": "negocio.",
+          "que": "es una decision sobre como funciona el negocio"
+        },
+        {
+          "n": 3,
+          "t": 94.891,
+          "palabra": "Tú.",
+          "que": "la decides tu"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "editar",
+          "inicio": 86.924,
+          "fin": 87.185
+        },
+        {
+          "texto": "un",
+          "inicio": 87.22,
+          "fin": 87.29
+        },
+        {
+          "texto": "pedido",
+          "inicio": 87.342,
+          "fin": 87.603
+        },
+        {
+          "texto": "después",
+          "inicio": 87.673,
+          "fin": 87.899
+        },
+        {
+          "texto": "de",
+          "inicio": 87.934,
+          "fin": 87.986
+        },
+        {
+          "texto": "guardarlo?",
+          "inicio": 88.038,
+          "fin": 88.403
+        },
+        {
+          "texto": "Pero",
+          "inicio": 88.626,
+          "fin": 89.043
+        },
+        {
+          "texto": "esa",
+          "inicio": 89.27,
+          "fin": 89.443
+        },
+        {
+          "texto": "no",
+          "inicio": 89.513,
+          "fin": 89.583
+        },
+        {
+          "texto": "es",
+          "inicio": 89.635,
+          "fin": 89.704
+        },
+        {
+          "texto": "solo",
+          "inicio": 89.757,
+          "fin": 89.949
+        },
+        {
+          "texto": "una",
+          "inicio": 90.001,
+          "fin": 90.105
+        },
+        {
+          "texto": "pregunta",
+          "inicio": 90.14,
+          "fin": 90.401
+        },
+        {
+          "texto": "técnica,",
+          "inicio": 90.47,
+          "fin": 90.749
+        },
+        {
+          "texto": "es",
+          "inicio": 90.923,
+          "fin": 91.027
+        },
+        {
+          "texto": "una",
+          "inicio": 91.218,
+          "fin": 91.323
+        },
+        {
+          "texto": "decisión",
+          "inicio": 91.393,
+          "fin": 91.741
+        },
+        {
+          "texto": "sobre",
+          "inicio": 91.81,
+          "fin": 92.002
+        },
+        {
+          "texto": "cómo",
+          "inicio": 92.123,
+          "fin": 92.28
+        },
+        {
+          "texto": "funciona",
+          "inicio": 92.367,
+          "fin": 92.663
+        },
+        {
+          "texto": "el",
+          "inicio": 92.698,
+          "fin": 92.75
+        },
+        {
+          "texto": "negocio.",
+          "inicio": 92.803,
+          "fin": 93.081
+        },
+        {
+          "texto": "¿Y",
+          "inicio": 93.098,
+          "fin": 93.217
+        },
+        {
+          "texto": "quién",
+          "inicio": 93.47,
+          "fin": 93.627
+        },
+        {
+          "texto": "decide",
+          "inicio": 93.679,
+          "fin": 94.044
+        },
+        {
+          "texto": "ese",
+          "inicio": 94.201,
+          "fin": 94.323
+        },
+        {
+          "texto": "tipo",
+          "inicio": 94.357,
+          "fin": 94.479
+        },
+        {
+          "texto": "de",
+          "inicio": 94.514,
+          "fin": 94.566
+        },
+        {
+          "texto": "cosas?",
+          "inicio": 94.618,
+          "fin": 94.827
+        },
+        {
+          "texto": "Tú.",
+          "inicio": 94.991,
+          "fin": 95.104
+        },
+        {
+          "texto": "En",
+          "inicio": 95.27,
+          "fin": 95.339
+        },
+        {
+          "texto": "el",
+          "inicio": 95.374,
+          "fin": 95.426
+        },
+        {
+          "texto": "método",
+          "inicio": 95.461,
+          "fin": 95.688
+        },
+        {
+          "texto": "Pebrabot,",
+          "inicio": 95.74,
+          "fin": 96.157
+        },
+        {
+          "texto": "tú",
+          "inicio": 96.297,
+          "fin": 96.454
+        },
+        {
+          "texto": "eres",
+          "inicio": 96.558,
+          "fin": 96.75
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "momento": 8,
+      "funcion": "REVELACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Tu eres el Product Owner: eliges que se construye primero, que queda fuera y revisas el resultado",
+      "texto_hablado": "En el método Pebrabot, tú eres el Product Owner. En palabras simples, eres la persona que decide qué necesita el producto. Tú eliges qué se construye primero. Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve. No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo que quieres.",
+      "desde_s": 97.03,
+      "hasta_s": 114.05,
+      "duracion_s": 17.02,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 97.085,
+          "palabra": "Product",
+          "que": "Product Owner"
+        },
+        {
+          "n": 2,
+          "t": 103.275,
+          "palabra": "primero.",
+          "que": "eliges que se construye primero"
+        },
+        {
+          "n": 3,
+          "t": 105.066,
+          "palabra": "afuera",
+          "que": "que queda afuera"
+        },
+        {
+          "n": 4,
+          "t": 106.381,
+          "palabra": "revisas",
+          "que": "revisas si el resultado sirve"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Product",
+          "inicio": 97.185,
+          "fin": 97.55
+        },
+        {
+          "texto": "Owner.",
+          "inicio": 97.794,
+          "fin": 98.108
+        },
+        {
+          "texto": "En",
+          "inicio": 98.243,
+          "fin": 98.313
+        },
+        {
+          "texto": "palabras",
+          "inicio": 98.365,
+          "fin": 98.627
+        },
+        {
+          "texto": "simples,",
+          "inicio": 98.679,
+          "fin": 99.027
+        },
+        {
+          "texto": "eres",
+          "inicio": 99.27,
+          "fin": 99.497
+        },
+        {
+          "texto": "la",
+          "inicio": 99.55,
+          "fin": 99.602
+        },
+        {
+          "texto": "persona",
+          "inicio": 99.654,
+          "fin": 99.932
+        },
+        {
+          "texto": "que",
+          "inicio": 99.967,
+          "fin": 100.054
+        },
+        {
+          "texto": "decide",
+          "inicio": 100.106,
+          "fin": 100.403
+        },
+        {
+          "texto": "qué",
+          "inicio": 100.603,
+          "fin": 100.759
+        },
+        {
+          "texto": "necesita",
+          "inicio": 101.009,
+          "fin": 101.478
+        },
+        {
+          "texto": "el",
+          "inicio": 101.67,
+          "fin": 101.74
+        },
+        {
+          "texto": "producto.",
+          "inicio": 101.792,
+          "fin": 102.105
+        },
+        {
+          "texto": "Tú",
+          "inicio": 102.252,
+          "fin": 102.365
+        },
+        {
+          "texto": "eliges",
+          "inicio": 102.383,
+          "fin": 102.696
+        },
+        {
+          "texto": "qué",
+          "inicio": 102.73,
+          "fin": 102.817
+        },
+        {
+          "texto": "se",
+          "inicio": 102.852,
+          "fin": 102.922
+        },
+        {
+          "texto": "construye",
+          "inicio": 102.991,
+          "fin": 103.323
+        },
+        {
+          "texto": "primero.",
+          "inicio": 103.375,
+          "fin": 103.636
+        },
+        {
+          "texto": "Tú",
+          "inicio": 103.809,
+          "fin": 103.913
+        },
+        {
+          "texto": "decides",
+          "inicio": 103.948,
+          "fin": 104.383
+        },
+        {
+          "texto": "qué",
+          "inicio": 104.47,
+          "fin": 104.574
+        },
+        {
+          "texto": "cosas",
+          "inicio": 104.643,
+          "fin": 104.853
+        },
+        {
+          "texto": "quedan",
+          "inicio": 104.923,
+          "fin": 105.131
+        },
+        {
+          "texto": "afuera",
+          "inicio": 105.166,
+          "fin": 105.462
+        },
+        {
+          "texto": "y",
+          "inicio": 105.479,
+          "fin": 105.497
+        },
+        {
+          "texto": "después",
+          "inicio": 105.802,
+          "fin": 106.15
+        },
+        {
+          "texto": "revisas",
+          "inicio": 106.481,
+          "fin": 106.846
+        },
+        {
+          "texto": "el",
+          "inicio": 106.881,
+          "fin": 106.95
+        },
+        {
+          "texto": "resultado",
+          "inicio": 107.003,
+          "fin": 107.421
+        },
+        {
+          "texto": "para",
+          "inicio": 107.63,
+          "fin": 107.751
+        },
+        {
+          "texto": "ver",
+          "inicio": 107.803,
+          "fin": 107.891
+        },
+        {
+          "texto": "si",
+          "inicio": 107.926,
+          "fin": 107.978
+        },
+        {
+          "texto": "es",
+          "inicio": 108.013,
+          "fin": 108.065
+        },
+        {
+          "texto": "que",
+          "inicio": 108.083,
+          "fin": 108.152
+        },
+        {
+          "texto": "realmente",
+          "inicio": 108.204,
+          "fin": 108.517
+        },
+        {
+          "texto": "te",
+          "inicio": 108.587,
+          "fin": 108.657
+        },
+        {
+          "texto": "sirve.",
+          "inicio": 108.709,
+          "fin": 108.936
+        },
+        {
+          "texto": "No",
+          "inicio": 109.122,
+          "fin": 109.191
+        },
+        {
+          "texto": "necesitas",
+          "inicio": 109.243,
+          "fin": 109.661
+        },
+        {
+          "texto": "escribir",
+          "inicio": 109.748,
+          "fin": 110.079
+        },
+        {
+          "texto": "el",
+          "inicio": 110.131,
+          "fin": 110.201
+        },
+        {
+          "texto": "código,",
+          "inicio": 110.236,
+          "fin": 110.514
+        },
+        {
+          "texto": "pero",
+          "inicio": 110.67,
+          "fin": 110.845
+        },
+        {
+          "texto": "sí",
+          "inicio": 111.002,
+          "fin": 111.141
+        },
+        {
+          "texto": "necesitas",
+          "inicio": 111.297,
+          "fin": 111.716
+        },
+        {
+          "texto": "responder",
+          "inicio": 111.768,
+          "fin": 112.133
+        },
+        {
+          "texto": "preguntas",
+          "inicio": 112.237,
+          "fin": 112.638
+        },
+        {
+          "texto": "sobre",
+          "inicio": 112.899,
+          "fin": 113.16
+        },
+        {
+          "texto": "lo",
+          "inicio": 113.212,
+          "fin": 113.264
+        },
+        {
+          "texto": "que",
+          "inicio": 113.299,
+          "fin": 113.386
+        },
+        {
+          "texto": "quieres.",
+          "inicio": 113.439,
+          "fin": 113.752
+        },
+        {
+          "texto": "y",
+          "inicio": 113.878,
+          "fin": 113.948
+        }
+      ]
+    },
+    {
+      "id": "g09",
+      "momento": 9,
+      "funcion": "PUNTO",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Si no sabes la respuesta, queda marcada como pregunta pendiente y la IA no inventa una regla del negocio",
+      "texto_hablado": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta",
+      "desde_s": 117.83,
+      "hasta_s": 127.46,
+      "duracion_s": 9.63,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 117.88,
+          "palabra": "pendiente",
+          "que": "pregunta pendiente"
+        },
+        {
+          "n": 2,
+          "t": 124.777,
+          "palabra": "inventa",
+          "que": "la IA no inventa la regla por su cuenta"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "pendiente",
+          "inicio": 117.98,
+          "fin": 118.381
+        },
+        {
+          "texto": "y",
+          "inicio": 118.398,
+          "fin": 118.416
+        },
+        {
+          "texto": "lo",
+          "inicio": 118.886,
+          "fin": 118.956
+        },
+        {
+          "texto": "importante",
+          "inicio": 119.008,
+          "fin": 119.357
+        },
+        {
+          "texto": "aquí",
+          "inicio": 119.409,
+          "fin": 119.583
+        },
+        {
+          "texto": "es",
+          "inicio": 119.791,
+          "fin": 119.879
+        },
+        {
+          "texto": "no",
+          "inicio": 119.983,
+          "fin": 120.07
+        },
+        {
+          "texto": "pretender",
+          "inicio": 120.14,
+          "fin": 120.541
+        },
+        {
+          "texto": "que",
+          "inicio": 120.558,
+          "fin": 120.61
+        },
+        {
+          "texto": "ya",
+          "inicio": 120.784,
+          "fin": 120.976
+        },
+        {
+          "texto": "hay",
+          "inicio": 121.168,
+          "fin": 121.307
+        },
+        {
+          "texto": "algo",
+          "inicio": 121.446,
+          "fin": 121.603
+        },
+        {
+          "texto": "decidido",
+          "inicio": 121.673,
+          "fin": 122.073
+        },
+        {
+          "texto": "de",
+          "inicio": 122.23,
+          "fin": 122.3
+        },
+        {
+          "texto": "esta",
+          "inicio": 122.317,
+          "fin": 122.492
+        },
+        {
+          "texto": "manera",
+          "inicio": 122.544,
+          "fin": 122.857
+        },
+        {
+          "texto": "vamos",
+          "inicio": 123.031,
+          "fin": 123.189
+        },
+        {
+          "texto": "a",
+          "inicio": 123.223,
+          "fin": 123.241
+        },
+        {
+          "texto": "evitar",
+          "inicio": 123.276,
+          "fin": 123.537
+        },
+        {
+          "texto": "que",
+          "inicio": 123.606,
+          "fin": 123.693
+        },
+        {
+          "texto": "la",
+          "inicio": 123.729,
+          "fin": 123.763
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 123.798,
+          "fin": 124.233
+        },
+        {
+          "texto": "artificial",
+          "inicio": 124.268,
+          "fin": 124.721
+        },
+        {
+          "texto": "inventa",
+          "inicio": 124.877,
+          "fin": 125.261
+        },
+        {
+          "texto": "una",
+          "inicio": 125.296,
+          "fin": 125.4
+        },
+        {
+          "texto": "regla",
+          "inicio": 125.504,
+          "fin": 125.714
+        },
+        {
+          "texto": "del",
+          "inicio": 125.766,
+          "fin": 125.87
+        },
+        {
+          "texto": "negocio",
+          "inicio": 125.94,
+          "fin": 126.341
+        },
+        {
+          "texto": "por",
+          "inicio": 126.567,
+          "fin": 126.724
+        },
+        {
+          "texto": "su",
+          "inicio": 126.811,
+          "fin": 126.898
+        },
+        {
+          "texto": "cuenta",
+          "inicio": 126.968,
+          "fin": 127.159
+        },
+        {
+          "texto": "y",
+          "inicio": 127.357,
+          "fin": 127.426
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "momento": 10,
+      "funcion": "PUNTO",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "Parte 2: el trabajo se reparte en tres roles: Product Owner, Director Tecnico y Programador (Claude Code)",
+      "texto_hablado": "y ahora viene la segunda parte. En este método no mezclamos todo el trabajo en una sola instrucción, sino que trabajamos en base a roles. Entonces hay tres roles. El primero eres tú, el Product Owner. Es eres tú, decides qué vas a construir y revisas el resultado. El segundo rol es el director técnico. su trabajo es tomar tu decisión y convertirla en un plan claro, por ejemplo, qué debe hacer la aplicación, qué parte vamos a construir primero y qué otras partes podrían verse afectadas. El tercer rol es el del programador. En el flujo de Pebrabot, ese trabajo lo hace Cloud Code. Cloud Code escribe el código siguiendo el plan.",
+      "desde_s": 128.41,
+      "hasta_s": 161.38,
+      "duracion_s": 32.97,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 128.457,
+          "palabra": "segunda",
+          "que": "parte 2"
+        },
+        {
+          "n": 2,
+          "t": 135.927,
+          "palabra": "roles.",
+          "que": "tres roles"
+        },
+        {
+          "n": 3,
+          "t": 137.902,
+          "palabra": "Product",
+          "que": "1: Product Owner, tu: decides y revisas"
+        },
+        {
+          "n": 4,
+          "t": 143.223,
+          "palabra": "director",
+          "que": "2: Director Tecnico"
+        },
+        {
+          "n": 5,
+          "t": 146.797,
+          "palabra": "plan",
+          "que": "convierte tu decision en un plan claro"
+        },
+        {
+          "n": 6,
+          "t": 154.573,
+          "palabra": "programador.",
+          "que": "3: Programador"
+        },
+        {
+          "n": 7,
+          "t": 158.262,
+          "palabra": "Cloud",
+          "que": "lo hace Claude Code, que escribe el codigo siguiendo el plan"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "segunda",
+          "inicio": 128.557,
+          "fin": 128.837
+        },
+        {
+          "texto": "parte.",
+          "inicio": 128.889,
+          "fin": 129.132
+        },
+        {
+          "texto": "En",
+          "inicio": 129.287,
+          "fin": 129.357
+        },
+        {
+          "texto": "este",
+          "inicio": 129.391,
+          "fin": 129.548
+        },
+        {
+          "texto": "método",
+          "inicio": 129.583,
+          "fin": 129.861
+        },
+        {
+          "texto": "no",
+          "inicio": 130.052,
+          "fin": 130.122
+        },
+        {
+          "texto": "mezclamos",
+          "inicio": 130.174,
+          "fin": 130.679
+        },
+        {
+          "texto": "todo",
+          "inicio": 130.749,
+          "fin": 130.888
+        },
+        {
+          "texto": "el",
+          "inicio": 130.923,
+          "fin": 130.975
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 131.027,
+          "fin": 131.41
+        },
+        {
+          "texto": "en",
+          "inicio": 131.428,
+          "fin": 131.463
+        },
+        {
+          "texto": "una",
+          "inicio": 131.741,
+          "fin": 131.845
+        },
+        {
+          "texto": "sola",
+          "inicio": 131.915,
+          "fin": 132.123
+        },
+        {
+          "texto": "instrucción,",
+          "inicio": 132.176,
+          "fin": 132.629
+        },
+        {
+          "texto": "sino",
+          "inicio": 132.846,
+          "fin": 132.968
+        },
+        {
+          "texto": "que",
+          "inicio": 132.985,
+          "fin": 133.037
+        },
+        {
+          "texto": "trabajamos",
+          "inicio": 133.247,
+          "fin": 133.664
+        },
+        {
+          "texto": "en",
+          "inicio": 133.682,
+          "fin": 133.821
+        },
+        {
+          "texto": "base",
+          "inicio": 133.873,
+          "fin": 134.082
+        },
+        {
+          "texto": "a",
+          "inicio": 134.099,
+          "fin": 134.117
+        },
+        {
+          "texto": "roles.",
+          "inicio": 134.309,
+          "fin": 134.552
+        },
+        {
+          "texto": "Entonces",
+          "inicio": 134.761,
+          "fin": 134.774
+        },
+        {
+          "texto": "hay",
+          "inicio": 135.209,
+          "fin": 135.331
+        },
+        {
+          "texto": "tres",
+          "inicio": 135.557,
+          "fin": 135.766
+        },
+        {
+          "texto": "roles.",
+          "inicio": 136.027,
+          "fin": 136.253
+        },
+        {
+          "texto": "El",
+          "inicio": 136.443,
+          "fin": 136.513
+        },
+        {
+          "texto": "primero",
+          "inicio": 136.548,
+          "fin": 136.862
+        },
+        {
+          "texto": "eres",
+          "inicio": 137.088,
+          "fin": 137.297
+        },
+        {
+          "texto": "tú,",
+          "inicio": 137.418,
+          "fin": 137.557
+        },
+        {
+          "texto": "el",
+          "inicio": 137.845,
+          "fin": 137.915
+        },
+        {
+          "texto": "Product",
+          "inicio": 138.002,
+          "fin": 138.297
+        },
+        {
+          "texto": "Owner.",
+          "inicio": 138.402,
+          "fin": 138.681
+        },
+        {
+          "texto": "Es",
+          "inicio": 138.809,
+          "fin": 138.896
+        },
+        {
+          "texto": "eres",
+          "inicio": 138.93,
+          "fin": 139.157
+        },
+        {
+          "texto": "tú,",
+          "inicio": 139.174,
+          "fin": 139.33
+        },
+        {
+          "texto": "decides",
+          "inicio": 139.401,
+          "fin": 139.801
+        },
+        {
+          "texto": "qué",
+          "inicio": 139.94,
+          "fin": 140.079
+        },
+        {
+          "texto": "vas",
+          "inicio": 140.166,
+          "fin": 140.34
+        },
+        {
+          "texto": "a",
+          "inicio": 140.357,
+          "fin": 140.376
+        },
+        {
+          "texto": "construir",
+          "inicio": 140.428,
+          "fin": 140.793
+        },
+        {
+          "texto": "y",
+          "inicio": 140.81,
+          "fin": 140.828
+        },
+        {
+          "texto": "revisas",
+          "inicio": 141.193,
+          "fin": 141.542
+        },
+        {
+          "texto": "el",
+          "inicio": 141.594,
+          "fin": 141.663
+        },
+        {
+          "texto": "resultado.",
+          "inicio": 141.716,
+          "fin": 142.098
+        },
+        {
+          "texto": "El",
+          "inicio": 142.278,
+          "fin": 142.348
+        },
+        {
+          "texto": "segundo",
+          "inicio": 142.417,
+          "fin": 142.73
+        },
+        {
+          "texto": "rol",
+          "inicio": 142.817,
+          "fin": 142.957
+        },
+        {
+          "texto": "es",
+          "inicio": 143.062,
+          "fin": 143.166
+        },
+        {
+          "texto": "el",
+          "inicio": 143.218,
+          "fin": 143.288
+        },
+        {
+          "texto": "director",
+          "inicio": 143.323,
+          "fin": 143.653
+        },
+        {
+          "texto": "técnico.",
+          "inicio": 143.757,
+          "fin": 144.037
+        },
+        {
+          "texto": "su",
+          "inicio": 144.27,
+          "fin": 144.357
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 144.391,
+          "fin": 144.688
+        },
+        {
+          "texto": "es",
+          "inicio": 144.705,
+          "fin": 144.74
+        },
+        {
+          "texto": "tomar",
+          "inicio": 144.931,
+          "fin": 145.157
+        },
+        {
+          "texto": "tu",
+          "inicio": 145.331,
+          "fin": 145.401
+        },
+        {
+          "texto": "decisión",
+          "inicio": 145.453,
+          "fin": 145.837
+        },
+        {
+          "texto": "y",
+          "inicio": 145.854,
+          "fin": 145.871
+        },
+        {
+          "texto": "convertirla",
+          "inicio": 146.165,
+          "fin": 146.618
+        },
+        {
+          "texto": "en",
+          "inicio": 146.653,
+          "fin": 146.705
+        },
+        {
+          "texto": "un",
+          "inicio": 146.757,
+          "fin": 146.827
+        },
+        {
+          "texto": "plan",
+          "inicio": 146.897,
+          "fin": 147.053
+        },
+        {
+          "texto": "claro,",
+          "inicio": 147.227,
+          "fin": 147.506
+        },
+        {
+          "texto": "por",
+          "inicio": 147.697,
+          "fin": 147.802
+        },
+        {
+          "texto": "ejemplo,",
+          "inicio": 147.837,
+          "fin": 148.132
+        },
+        {
+          "texto": "qué",
+          "inicio": 148.283,
+          "fin": 148.368
+        },
+        {
+          "texto": "debe",
+          "inicio": 148.403,
+          "fin": 148.542
+        },
+        {
+          "texto": "hacer",
+          "inicio": 148.559,
+          "fin": 148.698
+        },
+        {
+          "texto": "la",
+          "inicio": 148.733,
+          "fin": 148.785
+        },
+        {
+          "texto": "aplicación,",
+          "inicio": 148.82,
+          "fin": 149.395
+        },
+        {
+          "texto": "qué",
+          "inicio": 149.569,
+          "fin": 149.656
+        },
+        {
+          "texto": "parte",
+          "inicio": 149.725,
+          "fin": 149.934
+        },
+        {
+          "texto": "vamos",
+          "inicio": 149.986,
+          "fin": 150.16
+        },
+        {
+          "texto": "a",
+          "inicio": 150.195,
+          "fin": 150.23
+        },
+        {
+          "texto": "construir",
+          "inicio": 150.282,
+          "fin": 150.578
+        },
+        {
+          "texto": "primero",
+          "inicio": 150.648,
+          "fin": 150.978
+        },
+        {
+          "texto": "y",
+          "inicio": 150.996,
+          "fin": 151.013
+        },
+        {
+          "texto": "qué",
+          "inicio": 151.309,
+          "fin": 151.396
+        },
+        {
+          "texto": "otras",
+          "inicio": 151.43,
+          "fin": 151.605
+        },
+        {
+          "texto": "partes",
+          "inicio": 151.675,
+          "fin": 151.918
+        },
+        {
+          "texto": "podrían",
+          "inicio": 151.988,
+          "fin": 152.231
+        },
+        {
+          "texto": "verse",
+          "inicio": 152.283,
+          "fin": 152.493
+        },
+        {
+          "texto": "afectadas.",
+          "inicio": 152.528,
+          "fin": 153.015
+        },
+        {
+          "texto": "El",
+          "inicio": 153.278,
+          "fin": 153.349
+        },
+        {
+          "texto": "tercer",
+          "inicio": 153.401,
+          "fin": 153.644
+        },
+        {
+          "texto": "rol",
+          "inicio": 153.697,
+          "fin": 153.837
+        },
+        {
+          "texto": "es",
+          "inicio": 153.976,
+          "fin": 154.063
+        },
+        {
+          "texto": "el",
+          "inicio": 154.307,
+          "fin": 154.377
+        },
+        {
+          "texto": "del",
+          "inicio": 154.429,
+          "fin": 154.569
+        },
+        {
+          "texto": "programador.",
+          "inicio": 154.673,
+          "fin": 155.283
+        },
+        {
+          "texto": "En",
+          "inicio": 155.661,
+          "fin": 155.852
+        },
+        {
+          "texto": "el",
+          "inicio": 155.922,
+          "fin": 155.991
+        },
+        {
+          "texto": "flujo",
+          "inicio": 156.044,
+          "fin": 156.288
+        },
+        {
+          "texto": "de",
+          "inicio": 156.323,
+          "fin": 156.48
+        },
+        {
+          "texto": "Pebrabot,",
+          "inicio": 156.584,
+          "fin": 157.037
+        },
+        {
+          "texto": "ese",
+          "inicio": 157.264,
+          "fin": 157.403
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 157.456,
+          "fin": 157.787
+        },
+        {
+          "texto": "lo",
+          "inicio": 157.857,
+          "fin": 157.909
+        },
+        {
+          "texto": "hace",
+          "inicio": 157.961,
+          "fin": 158.188
+        },
+        {
+          "texto": "Cloud",
+          "inicio": 158.362,
+          "fin": 158.571
+        },
+        {
+          "texto": "Code.",
+          "inicio": 158.623,
+          "fin": 158.896
+        },
+        {
+          "texto": "Cloud",
+          "inicio": 158.896,
+          "fin": 159.149
+        },
+        {
+          "texto": "Code",
+          "inicio": 159.166,
+          "fin": 159.34
+        },
+        {
+          "texto": "escribe",
+          "inicio": 159.55,
+          "fin": 159.829
+        },
+        {
+          "texto": "el",
+          "inicio": 159.846,
+          "fin": 159.898
+        },
+        {
+          "texto": "código",
+          "inicio": 159.968,
+          "fin": 160.264
+        },
+        {
+          "texto": "siguiendo",
+          "inicio": 160.334,
+          "fin": 160.665
+        },
+        {
+          "texto": "el",
+          "inicio": 160.717,
+          "fin": 160.787
+        },
+        {
+          "texto": "plan.",
+          "inicio": 160.874,
+          "fin": 161.083
+        },
+        {
+          "texto": "Piensa",
+          "inicio": 161.339,
+          "fin": 161.844
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "momento": 11,
+      "funcion": "PUNTO",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Como una casa: tu dices que casa, el arquitecto hace los planos y el equipo construye; si los planos no dicen donde va la puerta, adivinan",
+      "texto_hablado": "Piensa o imagínate que estás construyendo una casa. Tú dices qué casa necesitas. El arquitecto prepara los planos y el equipo de construcción la construye siguiendo esos planos. Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema. Y si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas. con el software ocurre algo parecido tu decides el director técnico ordena el plano y el programador ejecuta lo que está en el plano",
+      "desde_s": 163.33,
+      "hasta_s": 187.67,
+      "duracion_s": 24.34,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 163.38,
+          "palabra": "casa.",
+          "que": "construir una casa"
+        },
+        {
+          "n": 2,
+          "t": 164.579,
+          "palabra": "casa",
+          "que": "tu dices que casa necesitas"
+        },
+        {
+          "n": 3,
+          "t": 165.648,
+          "palabra": "arquitecto",
+          "que": "el arquitecto prepara los planos"
+        },
+        {
+          "n": 4,
+          "t": 167.859,
+          "palabra": "construcción",
+          "que": "el equipo construye siguiendo los planos"
+        },
+        {
+          "n": 5,
+          "t": 171.214,
+          "palabra": "distribución",
+          "que": "si el equipo cambia la distribucion sin preguntarte: problema"
+        },
+        {
+          "n": 6,
+          "t": 176.275,
+          "palabra": "puerta,",
+          "que": "si el plano no dice donde va la puerta, se adivina"
+        },
+        {
+          "n": 7,
+          "t": 180.03,
+          "palabra": "software",
+          "que": "en el software: tu decides, el director ordena el plan"
+        },
+        {
+          "n": 8,
+          "t": 185.57,
+          "palabra": "ejecuta",
+          "que": "el programador ejecuta lo del plan"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "casa.",
+          "inicio": 163.48,
+          "fin": 163.707
+        },
+        {
+          "texto": "Tú",
+          "inicio": 163.974,
+          "fin": 164.043
+        },
+        {
+          "texto": "dices",
+          "inicio": 164.078,
+          "fin": 164.357
+        },
+        {
+          "texto": "qué",
+          "inicio": 164.523,
+          "fin": 164.627
+        },
+        {
+          "texto": "casa",
+          "inicio": 164.679,
+          "fin": 164.888
+        },
+        {
+          "texto": "necesitas.",
+          "inicio": 164.94,
+          "fin": 165.393
+        },
+        {
+          "texto": "El",
+          "inicio": 165.643,
+          "fin": 165.713
+        },
+        {
+          "texto": "arquitecto",
+          "inicio": 165.748,
+          "fin": 166.27
+        },
+        {
+          "texto": "prepara",
+          "inicio": 166.323,
+          "fin": 166.653
+        },
+        {
+          "texto": "los",
+          "inicio": 166.688,
+          "fin": 166.775
+        },
+        {
+          "texto": "planos",
+          "inicio": 166.845,
+          "fin": 167.106
+        },
+        {
+          "texto": "y",
+          "inicio": 167.123,
+          "fin": 167.141
+        },
+        {
+          "texto": "el",
+          "inicio": 167.437,
+          "fin": 167.523
+        },
+        {
+          "texto": "equipo",
+          "inicio": 167.541,
+          "fin": 167.785
+        },
+        {
+          "texto": "de",
+          "inicio": 167.82,
+          "fin": 167.89
+        },
+        {
+          "texto": "construcción",
+          "inicio": 167.959,
+          "fin": 168.429
+        },
+        {
+          "texto": "la",
+          "inicio": 168.446,
+          "fin": 168.481
+        },
+        {
+          "texto": "construye",
+          "inicio": 168.53,
+          "fin": 168.93
+        },
+        {
+          "texto": "siguiendo",
+          "inicio": 169.001,
+          "fin": 169.418
+        },
+        {
+          "texto": "esos",
+          "inicio": 169.436,
+          "fin": 169.783
+        },
+        {
+          "texto": "planos.",
+          "inicio": 169.853,
+          "fin": 170.132
+        },
+        {
+          "texto": "Si",
+          "inicio": 170.27,
+          "fin": 170.322
+        },
+        {
+          "texto": "el",
+          "inicio": 170.357,
+          "fin": 170.427
+        },
+        {
+          "texto": "equipo",
+          "inicio": 170.462,
+          "fin": 170.775
+        },
+        {
+          "texto": "cambia",
+          "inicio": 170.897,
+          "fin": 171.175
+        },
+        {
+          "texto": "la",
+          "inicio": 171.21,
+          "fin": 171.262
+        },
+        {
+          "texto": "distribución",
+          "inicio": 171.314,
+          "fin": 171.819
+        },
+        {
+          "texto": "sin",
+          "inicio": 171.889,
+          "fin": 172.028
+        },
+        {
+          "texto": "preguntarte,",
+          "inicio": 172.097,
+          "fin": 172.69
+        },
+        {
+          "texto": "entonces",
+          "inicio": 172.829,
+          "fin": 173.247
+        },
+        {
+          "texto": "tenemos",
+          "inicio": 173.43,
+          "fin": 173.708
+        },
+        {
+          "texto": "un",
+          "inicio": 173.812,
+          "fin": 173.864
+        },
+        {
+          "texto": "gran",
+          "inicio": 173.917,
+          "fin": 174.073
+        },
+        {
+          "texto": "problema.",
+          "inicio": 174.125,
+          "fin": 174.422
+        },
+        {
+          "texto": "Y",
+          "inicio": 174.439,
+          "fin": 174.457
+        },
+        {
+          "texto": "si",
+          "inicio": 174.826,
+          "fin": 174.913
+        },
+        {
+          "texto": "los",
+          "inicio": 174.965,
+          "fin": 175.07
+        },
+        {
+          "texto": "planos",
+          "inicio": 175.122,
+          "fin": 175.365
+        },
+        {
+          "texto": "no",
+          "inicio": 175.417,
+          "fin": 175.504
+        },
+        {
+          "texto": "dicen",
+          "inicio": 175.557,
+          "fin": 175.836
+        },
+        {
+          "texto": "dónde",
+          "inicio": 175.888,
+          "fin": 176.079
+        },
+        {
+          "texto": "va",
+          "inicio": 176.114,
+          "fin": 176.201
+        },
+        {
+          "texto": "la",
+          "inicio": 176.236,
+          "fin": 176.305
+        },
+        {
+          "texto": "puerta,",
+          "inicio": 176.375,
+          "fin": 176.706
+        },
+        {
+          "texto": "el",
+          "inicio": 176.984,
+          "fin": 177.071
+        },
+        {
+          "texto": "equipo",
+          "inicio": 177.123,
+          "fin": 177.437
+        },
+        {
+          "texto": "va",
+          "inicio": 177.489,
+          "fin": 177.559
+        },
+        {
+          "texto": "a",
+          "inicio": 177.577,
+          "fin": 177.594
+        },
+        {
+          "texto": "tener",
+          "inicio": 177.646,
+          "fin": 177.82
+        },
+        {
+          "texto": "que",
+          "inicio": 177.872,
+          "fin": 177.942
+        },
+        {
+          "texto": "andar",
+          "inicio": 178.011,
+          "fin": 178.22
+        },
+        {
+          "texto": "adivinando",
+          "inicio": 178.377,
+          "fin": 178.934
+        },
+        {
+          "texto": "dónde",
+          "inicio": 178.969,
+          "fin": 179.108
+        },
+        {
+          "texto": "poner",
+          "inicio": 179.16,
+          "fin": 179.351
+        },
+        {
+          "texto": "las",
+          "inicio": 179.403,
+          "fin": 179.491
+        },
+        {
+          "texto": "puertas.",
+          "inicio": 179.526,
+          "fin": 179.77
+        },
+        {
+          "texto": "con",
+          "inicio": 179.887,
+          "fin": 179.974
+        },
+        {
+          "texto": "el",
+          "inicio": 179.991,
+          "fin": 180.061
+        },
+        {
+          "texto": "software",
+          "inicio": 180.13,
+          "fin": 180.444
+        },
+        {
+          "texto": "ocurre",
+          "inicio": 180.479,
+          "fin": 180.792
+        },
+        {
+          "texto": "algo",
+          "inicio": 180.81,
+          "fin": 180.996
+        },
+        {
+          "texto": "parecido",
+          "inicio": 181.28,
+          "fin": 181.645
+        },
+        {
+          "texto": "tu",
+          "inicio": 181.932,
+          "fin": 182.019
+        },
+        {
+          "texto": "decides",
+          "inicio": 182.055,
+          "fin": 182.42
+        },
+        {
+          "texto": "el",
+          "inicio": 182.629,
+          "fin": 182.681
+        },
+        {
+          "texto": "director",
+          "inicio": 182.716,
+          "fin": 183.03
+        },
+        {
+          "texto": "técnico",
+          "inicio": 183.099,
+          "fin": 183.43
+        },
+        {
+          "texto": "ordena",
+          "inicio": 183.447,
+          "fin": 183.83
+        },
+        {
+          "texto": "el",
+          "inicio": 183.864,
+          "fin": 183.935
+        },
+        {
+          "texto": "plano",
+          "inicio": 183.97,
+          "fin": 184.213
+        },
+        {
+          "texto": "y",
+          "inicio": 184.23,
+          "fin": 184.248
+        },
+        {
+          "texto": "el",
+          "inicio": 184.557,
+          "fin": 184.591
+        },
+        {
+          "texto": "programador",
+          "inicio": 184.991,
+          "fin": 185.443
+        },
+        {
+          "texto": "ejecuta",
+          "inicio": 185.67,
+          "fin": 186.123
+        },
+        {
+          "texto": "lo",
+          "inicio": 186.332,
+          "fin": 186.402
+        },
+        {
+          "texto": "que",
+          "inicio": 186.437,
+          "fin": 186.523
+        },
+        {
+          "texto": "está",
+          "inicio": 186.558,
+          "fin": 186.784
+        },
+        {
+          "texto": "en",
+          "inicio": 186.958,
+          "fin": 187.028
+        },
+        {
+          "texto": "el",
+          "inicio": 187.045,
+          "fin": 187.115
+        },
+        {
+          "texto": "plano",
+          "inicio": 187.15,
+          "fin": 187.359
+        },
+        {
+          "texto": "y",
+          "inicio": 187.504,
+          "fin": 187.539
+        },
+        {
+          "texto": "como",
+          "inicio": 187.591,
+          "fin": 187.817
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "momento": 12,
+      "funcion": "PUNTO",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Parte 3: para que un cambio no crezca, se divide en partes pequeñas llamadas slices (rebanadas), que se revisan por separado",
+      "texto_hablado": "y como evitamos que un cambio se haga demasiado grande pues dividimos la construcción del software en partes pequeñas. En el método pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada. Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado.",
+      "desde_s": 189.86,
+      "hasta_s": 206.91,
+      "duracion_s": 17.05,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 189.911,
+          "palabra": "grande",
+          "que": "parte 3: que el cambio no se haga demasiado grande"
+        },
+        {
+          "n": 2,
+          "t": 193.557,
+          "palabra": "pequeñas.",
+          "que": "partes pequeñas"
+        },
+        {
+          "n": 3,
+          "t": 197.637,
+          "palabra": "slice,",
+          "que": "cada parte es un slice"
+        },
+        {
+          "n": 4,
+          "t": 199.414,
+          "palabra": "rebanada.",
+          "que": "una rebanada"
+        },
+        {
+          "n": 5,
+          "t": 204.81,
+          "palabra": "separado.",
+          "que": "una tarea que se revisa por separado"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "grande",
+          "inicio": 190.011,
+          "fin": 190.324
+        },
+        {
+          "texto": "pues",
+          "inicio": 190.516,
+          "fin": 190.69
+        },
+        {
+          "texto": "dividimos",
+          "inicio": 191.043,
+          "fin": 191.531
+        },
+        {
+          "texto": "la",
+          "inicio": 191.549,
+          "fin": 191.583
+        },
+        {
+          "texto": "construcción",
+          "inicio": 191.845,
+          "fin": 192.298
+        },
+        {
+          "texto": "del",
+          "inicio": 192.35,
+          "fin": 192.472
+        },
+        {
+          "texto": "software",
+          "inicio": 192.559,
+          "fin": 193.082
+        },
+        {
+          "texto": "en",
+          "inicio": 193.099,
+          "fin": 193.134
+        },
+        {
+          "texto": "partes",
+          "inicio": 193.186,
+          "fin": 193.517
+        },
+        {
+          "texto": "pequeñas.",
+          "inicio": 193.657,
+          "fin": 194.057
+        },
+        {
+          "texto": "En",
+          "inicio": 194.252,
+          "fin": 194.322
+        },
+        {
+          "texto": "el",
+          "inicio": 194.339,
+          "fin": 194.41
+        },
+        {
+          "texto": "método",
+          "inicio": 194.444,
+          "fin": 194.74
+        },
+        {
+          "texto": "pebrabot,",
+          "inicio": 194.827,
+          "fin": 195.245
+        },
+        {
+          "texto": "a",
+          "inicio": 195.42,
+          "fin": 195.455
+        },
+        {
+          "texto": "cada",
+          "inicio": 195.524,
+          "fin": 195.717
+        },
+        {
+          "texto": "parte",
+          "inicio": 195.803,
+          "fin": 196.03
+        },
+        {
+          "texto": "de",
+          "inicio": 196.064,
+          "fin": 196.151
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 196.204,
+          "fin": 196.535
+        },
+        {
+          "texto": "la",
+          "inicio": 196.552,
+          "fin": 196.587
+        },
+        {
+          "texto": "llamamos",
+          "inicio": 196.936,
+          "fin": 197.319
+        },
+        {
+          "texto": "un",
+          "inicio": 197.423,
+          "fin": 197.545
+        },
+        {
+          "texto": "slice,",
+          "inicio": 197.737,
+          "fin": 198.19
+        },
+        {
+          "texto": "que",
+          "inicio": 198.277,
+          "fin": 198.382
+        },
+        {
+          "texto": "quiere",
+          "inicio": 198.417,
+          "fin": 198.608
+        },
+        {
+          "texto": "decir",
+          "inicio": 198.677,
+          "fin": 198.887
+        },
+        {
+          "texto": "una",
+          "inicio": 199.043,
+          "fin": 199.2
+        },
+        {
+          "texto": "rebanada.",
+          "inicio": 199.514,
+          "fin": 200.141
+        },
+        {
+          "texto": "Entonces",
+          "inicio": 200.217,
+          "fin": 200.549
+        },
+        {
+          "texto": "puedes",
+          "inicio": 200.618,
+          "fin": 200.792
+        },
+        {
+          "texto": "pensar",
+          "inicio": 200.879,
+          "fin": 201.175
+        },
+        {
+          "texto": "en",
+          "inicio": 201.454,
+          "fin": 201.523
+        },
+        {
+          "texto": "un",
+          "inicio": 201.576,
+          "fin": 201.645
+        },
+        {
+          "texto": "slice",
+          "inicio": 201.75,
+          "fin": 202.115
+        },
+        {
+          "texto": "como",
+          "inicio": 202.219,
+          "fin": 202.446
+        },
+        {
+          "texto": "una",
+          "inicio": 202.637,
+          "fin": 202.759
+        },
+        {
+          "texto": "tarea",
+          "inicio": 202.829,
+          "fin": 203.037
+        },
+        {
+          "texto": "concreta",
+          "inicio": 203.125,
+          "fin": 203.49
+        },
+        {
+          "texto": "que",
+          "inicio": 203.508,
+          "fin": 203.56
+        },
+        {
+          "texto": "se",
+          "inicio": 203.847,
+          "fin": 203.935
+        },
+        {
+          "texto": "puede",
+          "inicio": 204.004,
+          "fin": 204.196
+        },
+        {
+          "texto": "revisar",
+          "inicio": 204.248,
+          "fin": 204.561
+        },
+        {
+          "texto": "por",
+          "inicio": 204.717,
+          "fin": 204.84
+        },
+        {
+          "texto": "separado.",
+          "inicio": 204.91,
+          "fin": 205.292
+        },
+        {
+          "texto": "Por",
+          "inicio": 205.4,
+          "fin": 205.496
+        },
+        {
+          "texto": "ejemplo,",
+          "inicio": 205.53,
+          "fin": 205.809
+        },
+        {
+          "texto": "en",
+          "inicio": 206.018,
+          "fin": 206.088
+        },
+        {
+          "texto": "nuestra",
+          "inicio": 206.123,
+          "fin": 206.523
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 206.575,
+          "fin": 206.993
+        }
+      ]
+    },
+    {
+      "id": "g13",
+      "momento": 13,
+      "funcion": "CONTRASTE",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "El primer slice es solo guardar un pedido; reportes, usuarios y notificaciones quedan fuera",
+      "texto_hablado": "Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad. En ese caso no incluiría todavía reportes, usuarios, ni notificaciones, ni 20 cosas más que se te podrían ocurrir.",
+      "desde_s": 209.73,
+      "hasta_s": 218.96,
+      "duracion_s": 9.23,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 209.783,
+          "palabra": "guardar",
+          "que": "primer slice: guardar un pedido con cliente, producto y cantidad"
+        },
+        {
+          "n": 2,
+          "t": 214.31,
+          "palabra": "reportes,",
+          "que": "fuera: reportes"
+        },
+        {
+          "n": 3,
+          "t": 215.129,
+          "palabra": "usuarios,",
+          "que": "usuarios"
+        },
+        {
+          "n": 4,
+          "t": 215.825,
+          "palabra": "notificaciones,",
+          "que": "notificaciones y veinte cosas mas"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "guardar",
+          "inicio": 209.883,
+          "fin": 210.266
+        },
+        {
+          "texto": "un",
+          "inicio": 210.283,
+          "fin": 210.318
+        },
+        {
+          "texto": "pedido",
+          "inicio": 210.684,
+          "fin": 211.032
+        },
+        {
+          "texto": "con",
+          "inicio": 211.05,
+          "fin": 211.102
+        },
+        {
+          "texto": "cliente,",
+          "inicio": 211.416,
+          "fin": 211.833
+        },
+        {
+          "texto": "producto",
+          "inicio": 211.92,
+          "fin": 212.269
+        },
+        {
+          "texto": "y",
+          "inicio": 212.286,
+          "fin": 212.321
+        },
+        {
+          "texto": "cantidad.",
+          "inicio": 212.39,
+          "fin": 212.738
+        },
+        {
+          "texto": "En",
+          "inicio": 212.896,
+          "fin": 212.965
+        },
+        {
+          "texto": "ese",
+          "inicio": 213.0,
+          "fin": 213.122
+        },
+        {
+          "texto": "caso",
+          "inicio": 213.174,
+          "fin": 213.349
+        },
+        {
+          "texto": "no",
+          "inicio": 213.436,
+          "fin": 213.505
+        },
+        {
+          "texto": "incluiría",
+          "inicio": 213.575,
+          "fin": 214.044
+        },
+        {
+          "texto": "todavía",
+          "inicio": 214.097,
+          "fin": 214.393
+        },
+        {
+          "texto": "reportes,",
+          "inicio": 214.41,
+          "fin": 215.055
+        },
+        {
+          "texto": "usuarios,",
+          "inicio": 215.229,
+          "fin": 215.698
+        },
+        {
+          "texto": "ni",
+          "inicio": 215.716,
+          "fin": 215.75
+        },
+        {
+          "texto": "notificaciones,",
+          "inicio": 215.925,
+          "fin": 216.743
+        },
+        {
+          "texto": "ni",
+          "inicio": 216.761,
+          "fin": 216.796
+        },
+        {
+          "texto": "20",
+          "inicio": 216.813,
+          "fin": 216.987
+        },
+        {
+          "texto": "cosas",
+          "inicio": 217.317,
+          "fin": 217.474
+        },
+        {
+          "texto": "más",
+          "inicio": 217.597,
+          "fin": 217.683
+        },
+        {
+          "texto": "que",
+          "inicio": 217.718,
+          "fin": 217.805
+        },
+        {
+          "texto": "se",
+          "inicio": 217.84,
+          "fin": 217.892
+        },
+        {
+          "texto": "te",
+          "inicio": 217.944,
+          "fin": 218.014
+        },
+        {
+          "texto": "podrían",
+          "inicio": 218.049,
+          "fin": 218.344
+        },
+        {
+          "texto": "ocurrir.",
+          "inicio": 218.362,
+          "fin": 218.658
+        },
+        {
+          "texto": "La",
+          "inicio": 218.896,
+          "fin": 218.965
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "momento": 14,
+      "funcion": "PRUEBA",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "Cada slice tiene como maximo 200 lineas de codigo; si necesita mas, se divide",
+      "texto_hablado": "La regla aquí es que cada slice tiene que tener máximo 200 líneas de código. Si hace falta más líneas de código se dividiría en sub slices.",
+      "desde_s": 221.95,
+      "hasta_s": 230.25,
+      "duracion_s": 8.3,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 221.997,
+          "palabra": "200",
+          "que": "maximo 200 lineas de codigo por slice"
+        },
+        {
+          "n": 2,
+          "t": 228.154,
+          "palabra": "sub",
+          "que": "si hace falta mas, se divide en sub-slices"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "200",
+          "inicio": 222.097,
+          "fin": 222.654
+        },
+        {
+          "texto": "líneas",
+          "inicio": 222.794,
+          "fin": 223.107
+        },
+        {
+          "texto": "de",
+          "inicio": 223.211,
+          "fin": 223.42
+        },
+        {
+          "texto": "código.",
+          "inicio": 223.82,
+          "fin": 224.168
+        },
+        {
+          "texto": "Si",
+          "inicio": 224.322,
+          "fin": 224.443
+        },
+        {
+          "texto": "hace",
+          "inicio": 224.513,
+          "fin": 224.757
+        },
+        {
+          "texto": "falta",
+          "inicio": 225.087,
+          "fin": 225.365
+        },
+        {
+          "texto": "más",
+          "inicio": 225.435,
+          "fin": 225.609
+        },
+        {
+          "texto": "líneas",
+          "inicio": 226.149,
+          "fin": 226.357
+        },
+        {
+          "texto": "de",
+          "inicio": 226.392,
+          "fin": 226.462
+        },
+        {
+          "texto": "código",
+          "inicio": 226.514,
+          "fin": 226.81
+        },
+        {
+          "texto": "se",
+          "inicio": 226.931,
+          "fin": 227.053
+        },
+        {
+          "texto": "dividiría",
+          "inicio": 227.176,
+          "fin": 227.663
+        },
+        {
+          "texto": "en",
+          "inicio": 227.871,
+          "fin": 227.993
+        },
+        {
+          "texto": "sub",
+          "inicio": 228.254,
+          "fin": 228.446
+        },
+        {
+          "texto": "slices.",
+          "inicio": 228.603,
+          "fin": 229.02
+        },
+        {
+          "texto": "Ahora,",
+          "inicio": 229.27,
+          "fin": 229.461
+        },
+        {
+          "texto": "esto",
+          "inicio": 229.652,
+          "fin": 229.896
+        },
+        {
+          "texto": "no",
+          "inicio": 230.017,
+          "fin": 230.088
+        },
+        {
+          "texto": "significa",
+          "inicio": 230.157,
+          "fin": 230.61
+        }
+      ]
+    },
+    {
+      "id": "g15",
+      "momento": 15,
+      "funcion": "PUNTO",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "No se le pide a la IA cambiar medio sistema de una vez, y al final se muestra la lista exacta de cambios para revisar",
+      "texto_hablado": "Ahora, esto no significa que tú tengas que estar contando líneas de código, sino que significa que no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez. Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial.",
+      "desde_s": 237.09,
+      "hasta_s": 246.51,
+      "duracion_s": 9.42,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 237.137,
+          "palabra": "medio",
+          "que": "no: cambiar medio sistema de una vez"
+        },
+        {
+          "n": 2,
+          "t": 240.266,
+          "palabra": "lista",
+          "que": "la lista exacta de los cambios para revisarla"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "medio",
+          "inicio": 237.237,
+          "fin": 237.428
+        },
+        {
+          "texto": "sistema",
+          "inicio": 237.497,
+          "fin": 237.845
+        },
+        {
+          "texto": "de",
+          "inicio": 237.916,
+          "fin": 237.985
+        },
+        {
+          "texto": "una",
+          "inicio": 238.02,
+          "fin": 238.124
+        },
+        {
+          "texto": "sola",
+          "inicio": 238.177,
+          "fin": 238.35
+        },
+        {
+          "texto": "vez.",
+          "inicio": 238.403,
+          "fin": 238.577
+        },
+        {
+          "texto": "Entonces,",
+          "inicio": 238.765,
+          "fin": 239.096
+        },
+        {
+          "texto": "al",
+          "inicio": 239.148,
+          "fin": 239.235
+        },
+        {
+          "texto": "final",
+          "inicio": 239.27,
+          "fin": 239.514
+        },
+        {
+          "texto": "se",
+          "inicio": 239.757,
+          "fin": 239.844
+        },
+        {
+          "texto": "muestra",
+          "inicio": 239.914,
+          "fin": 240.157
+        },
+        {
+          "texto": "una",
+          "inicio": 240.192,
+          "fin": 240.297
+        },
+        {
+          "texto": "lista",
+          "inicio": 240.366,
+          "fin": 240.644
+        },
+        {
+          "texto": "exacta",
+          "inicio": 240.853,
+          "fin": 241.376
+        },
+        {
+          "texto": "de",
+          "inicio": 241.428,
+          "fin": 241.515
+        },
+        {
+          "texto": "los",
+          "inicio": 241.55,
+          "fin": 241.637
+        },
+        {
+          "texto": "cambios",
+          "inicio": 241.758,
+          "fin": 242.019
+        },
+        {
+          "texto": "y",
+          "inicio": 242.037,
+          "fin": 242.054
+        },
+        {
+          "texto": "así",
+          "inicio": 242.071,
+          "fin": 242.367
+        },
+        {
+          "texto": "puede",
+          "inicio": 242.419,
+          "fin": 242.593
+        },
+        {
+          "texto": "revisar",
+          "inicio": 242.663,
+          "fin": 242.959
+        },
+        {
+          "texto": "exactamente",
+          "inicio": 243.011,
+          "fin": 243.637
+        },
+        {
+          "texto": "qué",
+          "inicio": 243.724,
+          "fin": 243.829
+        },
+        {
+          "texto": "cosa",
+          "inicio": 243.881,
+          "fin": 244.107
+        },
+        {
+          "texto": "ha",
+          "inicio": 244.281,
+          "fin": 244.368
+        },
+        {
+          "texto": "hecho",
+          "inicio": 244.403,
+          "fin": 244.612
+        },
+        {
+          "texto": "tu",
+          "inicio": 244.717,
+          "fin": 244.873
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 245.012,
+          "fin": 245.603
+        },
+        {
+          "texto": "artificial.",
+          "inicio": 245.725,
+          "fin": 246.212
+        },
+        {
+          "texto": "Ahora,",
+          "inicio": 246.417,
+          "fin": 246.627
+        }
+      ]
+    },
+    {
+      "id": "g16",
+      "momento": 16,
+      "funcion": "PASOS",
+      "funcion_grafico": "segmentación del contenido",
+      "idea": "El ciclo A-B-C-D; paso A: se escribe que hace el slice, que partes toca, y tu apruebas el plan antes de programar",
+      "texto_hablado": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo. Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad. También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien. Y antes de seguir, tú apruebas el plan. Si algo está mal, se corrige ahí mismo, entonces el programador todavía no empieza a programar.",
+      "desde_s": 247.4,
+      "hasta_s": 266.59,
+      "duracion_s": 19.19,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 247.449,
+          "palabra": "ciclo",
+          "que": "el ciclo: A, B, C, D, cierre"
+        },
+        {
+          "n": 2,
+          "t": 249.335,
+          "palabra": "Escribimos",
+          "que": "paso A: acordar que hace el slice"
+        },
+        {
+          "n": 3,
+          "t": 256.126,
+          "palabra": "existentes",
+          "que": "que partes existentes podrian cambiar"
+        },
+        {
+          "n": 4,
+          "t": 261.153,
+          "palabra": "apruebas",
+          "que": "tu apruebas el plan"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "ciclo",
+          "inicio": 247.549,
+          "fin": 247.844
+        },
+        {
+          "texto": "con",
+          "inicio": 247.983,
+          "fin": 248.07
+        },
+        {
+          "texto": "nuestro",
+          "inicio": 248.123,
+          "fin": 248.349
+        },
+        {
+          "texto": "pedido",
+          "inicio": 248.454,
+          "fin": 248.715
+        },
+        {
+          "texto": "de",
+          "inicio": 248.75,
+          "fin": 248.819
+        },
+        {
+          "texto": "ejemplo.",
+          "inicio": 248.854,
+          "fin": 249.15
+        },
+        {
+          "texto": "Escribimos",
+          "inicio": 249.435,
+          "fin": 249.87
+        },
+        {
+          "texto": "que",
+          "inicio": 249.939,
+          "fin": 250.043
+        },
+        {
+          "texto": "debe",
+          "inicio": 250.096,
+          "fin": 250.253
+        },
+        {
+          "texto": "hacer",
+          "inicio": 250.27,
+          "fin": 250.479
+        },
+        {
+          "texto": "un",
+          "inicio": 250.549,
+          "fin": 250.601
+        },
+        {
+          "texto": "slice,",
+          "inicio": 250.688,
+          "fin": 251.018
+        },
+        {
+          "texto": "por",
+          "inicio": 251.175,
+          "fin": 251.279
+        },
+        {
+          "texto": "ejemplo,",
+          "inicio": 251.314,
+          "fin": 251.627
+        },
+        {
+          "texto": "guardar",
+          "inicio": 251.801,
+          "fin": 252.097
+        },
+        {
+          "texto": "un",
+          "inicio": 252.15,
+          "fin": 252.202
+        },
+        {
+          "texto": "pedido",
+          "inicio": 252.254,
+          "fin": 252.515
+        },
+        {
+          "texto": "con",
+          "inicio": 252.584,
+          "fin": 252.689
+        },
+        {
+          "texto": "cliente",
+          "inicio": 252.723,
+          "fin": 253.071
+        },
+        {
+          "texto": "y",
+          "inicio": 253.089,
+          "fin": 253.106
+        },
+        {
+          "texto": "producto",
+          "inicio": 253.35,
+          "fin": 253.768
+        },
+        {
+          "texto": "y",
+          "inicio": 253.785,
+          "fin": 253.803
+        },
+        {
+          "texto": "cantidad.",
+          "inicio": 254.15,
+          "fin": 254.603
+        },
+        {
+          "texto": "También",
+          "inicio": 254.774,
+          "fin": 254.991
+        },
+        {
+          "texto": "revisamos",
+          "inicio": 255.009,
+          "fin": 255.583
+        },
+        {
+          "texto": "qué",
+          "inicio": 255.67,
+          "fin": 255.774
+        },
+        {
+          "texto": "partes",
+          "inicio": 255.843,
+          "fin": 256.139
+        },
+        {
+          "texto": "existentes",
+          "inicio": 256.226,
+          "fin": 256.783
+        },
+        {
+          "texto": "podrían",
+          "inicio": 256.87,
+          "fin": 257.131
+        },
+        {
+          "texto": "necesitar",
+          "inicio": 257.183,
+          "fin": 257.636
+        },
+        {
+          "texto": "cambios",
+          "inicio": 257.862,
+          "fin": 258.141
+        },
+        {
+          "texto": "para",
+          "inicio": 258.263,
+          "fin": 258.419
+        },
+        {
+          "texto": "que",
+          "inicio": 258.541,
+          "fin": 258.75
+        },
+        {
+          "texto": "esto",
+          "inicio": 259.01,
+          "fin": 259.254
+        },
+        {
+          "texto": "funcione",
+          "inicio": 259.341,
+          "fin": 259.654
+        },
+        {
+          "texto": "bien.",
+          "inicio": 259.689,
+          "fin": 259.828
+        },
+        {
+          "texto": "Y",
+          "inicio": 260.017,
+          "fin": 260.07
+        },
+        {
+          "texto": "antes",
+          "inicio": 260.122,
+          "fin": 260.278
+        },
+        {
+          "texto": "de",
+          "inicio": 260.33,
+          "fin": 260.4
+        },
+        {
+          "texto": "seguir,",
+          "inicio": 260.47,
+          "fin": 260.713
+        },
+        {
+          "texto": "tú",
+          "inicio": 261.096,
+          "fin": 261.236
+        },
+        {
+          "texto": "apruebas",
+          "inicio": 261.253,
+          "fin": 261.618
+        },
+        {
+          "texto": "el",
+          "inicio": 261.67,
+          "fin": 261.74
+        },
+        {
+          "texto": "plan.",
+          "inicio": 261.792,
+          "fin": 261.966
+        },
+        {
+          "texto": "Si",
+          "inicio": 262.13,
+          "fin": 262.217
+        },
+        {
+          "texto": "algo",
+          "inicio": 262.252,
+          "fin": 262.374
+        },
+        {
+          "texto": "está",
+          "inicio": 262.426,
+          "fin": 262.566
+        },
+        {
+          "texto": "mal,",
+          "inicio": 262.618,
+          "fin": 262.775
+        },
+        {
+          "texto": "se",
+          "inicio": 263.018,
+          "fin": 263.088
+        },
+        {
+          "texto": "corrige",
+          "inicio": 263.157,
+          "fin": 263.523
+        },
+        {
+          "texto": "ahí",
+          "inicio": 263.697,
+          "fin": 263.87
+        },
+        {
+          "texto": "mismo,",
+          "inicio": 263.923,
+          "fin": 264.183
+        },
+        {
+          "texto": "entonces",
+          "inicio": 264.341,
+          "fin": 264.706
+        },
+        {
+          "texto": "el",
+          "inicio": 264.776,
+          "fin": 264.845
+        },
+        {
+          "texto": "programador",
+          "inicio": 264.88,
+          "fin": 265.384
+        },
+        {
+          "texto": "todavía",
+          "inicio": 265.602,
+          "fin": 265.932
+        },
+        {
+          "texto": "no",
+          "inicio": 265.984,
+          "fin": 266.055
+        },
+        {
+          "texto": "empieza",
+          "inicio": 266.107,
+          "fin": 266.333
+        },
+        {
+          "texto": "a",
+          "inicio": 266.35,
+          "fin": 266.368
+        },
+        {
+          "texto": "programar.",
+          "inicio": 266.403,
+          "fin": 266.75
+        }
+      ]
+    },
+    {
+      "id": "g17",
+      "momento": 17,
+      "funcion": "PASOS",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Paso B: se pregunta que podria salir mal (cantidad vacia, guardar dos veces, no poder guardar) y se preparan pruebas",
+      "texto_hablado": "no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir mal además ¿no? qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas siempre se incluye una prueba de flujo al final y ahora sí",
+      "desde_s": 266.99,
+      "hasta_s": 287.69,
+      "duracion_s": 20.7,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 267.039,
+          "palabra": "preguntamos",
+          "que": "paso B: ¿que podria salir mal?"
+        },
+        {
+          "n": 2,
+          "t": 273.431,
+          "palabra": "vacía",
+          "que": "riesgo: cantidad vacia"
+        },
+        {
+          "n": 3,
+          "t": 276.408,
+          "palabra": "dos",
+          "que": "riesgo: guardar dos veces"
+        },
+        {
+          "n": 4,
+          "t": 278.688,
+          "palabra": "guardar",
+          "que": "riesgo: el sistema no puede guardar"
+        },
+        {
+          "n": 5,
+          "t": 282.128,
+          "palabra": "pruebas",
+          "que": "se preparan pruebas para encontrar esos problemas, siempre con una del flujo principal"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "no",
+          "inicio": 267.035,
+          "fin": 267.087
+        },
+        {
+          "texto": "preguntamos",
+          "inicio": 267.139,
+          "fin": 267.575
+        },
+        {
+          "texto": "solamente",
+          "inicio": 267.644,
+          "fin": 268.166
+        },
+        {
+          "texto": "qué",
+          "inicio": 268.392,
+          "fin": 268.48
+        },
+        {
+          "texto": "debería",
+          "inicio": 268.532,
+          "fin": 268.845
+        },
+        {
+          "texto": "hacer",
+          "inicio": 268.88,
+          "fin": 269.106
+        },
+        {
+          "texto": "sino",
+          "inicio": 269.245,
+          "fin": 269.367
+        },
+        {
+          "texto": "que",
+          "inicio": 269.384,
+          "fin": 269.437
+        },
+        {
+          "texto": "preguntamos",
+          "inicio": 269.611,
+          "fin": 270.185
+        },
+        {
+          "texto": "qué",
+          "inicio": 270.385,
+          "fin": 270.508
+        },
+        {
+          "texto": "cosa",
+          "inicio": 270.647,
+          "fin": 270.908
+        },
+        {
+          "texto": "podría",
+          "inicio": 270.96,
+          "fin": 271.203
+        },
+        {
+          "texto": "salir",
+          "inicio": 271.273,
+          "fin": 271.517
+        },
+        {
+          "texto": "mal",
+          "inicio": 271.604,
+          "fin": 271.761
+        },
+        {
+          "texto": "qué",
+          "inicio": 271.957,
+          "fin": 272.035
+        },
+        {
+          "texto": "pasa",
+          "inicio": 272.087,
+          "fin": 272.278
+        },
+        {
+          "texto": "si",
+          "inicio": 272.313,
+          "fin": 272.383
+        },
+        {
+          "texto": "dejamos",
+          "inicio": 272.435,
+          "fin": 272.957
+        },
+        {
+          "texto": "una",
+          "inicio": 273.044,
+          "fin": 273.149
+        },
+        {
+          "texto": "cantidad",
+          "inicio": 273.201,
+          "fin": 273.462
+        },
+        {
+          "texto": "vacía",
+          "inicio": 273.531,
+          "fin": 273.931
+        },
+        {
+          "texto": "por",
+          "inicio": 274.158,
+          "fin": 274.245
+        },
+        {
+          "texto": "ejemplo",
+          "inicio": 274.28,
+          "fin": 274.61
+        },
+        {
+          "texto": "o",
+          "inicio": 274.628,
+          "fin": 274.645
+        },
+        {
+          "texto": "qué",
+          "inicio": 274.958,
+          "fin": 275.046
+        },
+        {
+          "texto": "pasa",
+          "inicio": 275.116,
+          "fin": 275.272
+        },
+        {
+          "texto": "si",
+          "inicio": 275.377,
+          "fin": 275.446
+        },
+        {
+          "texto": "alguien",
+          "inicio": 275.481,
+          "fin": 275.69
+        },
+        {
+          "texto": "intenta",
+          "inicio": 275.742,
+          "fin": 276.003
+        },
+        {
+          "texto": "guardar",
+          "inicio": 276.073,
+          "fin": 276.386
+        },
+        {
+          "texto": "dos",
+          "inicio": 276.508,
+          "fin": 276.647
+        },
+        {
+          "texto": "veces",
+          "inicio": 276.734,
+          "fin": 277.012
+        },
+        {
+          "texto": "o",
+          "inicio": 277.03,
+          "fin": 277.047
+        },
+        {
+          "texto": "qué",
+          "inicio": 277.343,
+          "fin": 277.43
+        },
+        {
+          "texto": "pasaría",
+          "inicio": 277.5,
+          "fin": 277.813
+        },
+        {
+          "texto": "si",
+          "inicio": 277.865,
+          "fin": 277.935
+        },
+        {
+          "texto": "el",
+          "inicio": 277.97,
+          "fin": 278.023
+        },
+        {
+          "texto": "sistema",
+          "inicio": 278.04,
+          "fin": 278.318
+        },
+        {
+          "texto": "no",
+          "inicio": 278.388,
+          "fin": 278.457
+        },
+        {
+          "texto": "puede",
+          "inicio": 278.544,
+          "fin": 278.718
+        },
+        {
+          "texto": "guardar",
+          "inicio": 278.788,
+          "fin": 279.032
+        },
+        {
+          "texto": "el",
+          "inicio": 279.084,
+          "fin": 279.154
+        },
+        {
+          "texto": "pedido",
+          "inicio": 279.206,
+          "fin": 279.484
+        },
+        {
+          "texto": "entonces",
+          "inicio": 279.687,
+          "fin": 279.983
+        },
+        {
+          "texto": "según",
+          "inicio": 280.052,
+          "fin": 280.244
+        },
+        {
+          "texto": "los",
+          "inicio": 280.279,
+          "fin": 280.366
+        },
+        {
+          "texto": "registros",
+          "inicio": 280.436,
+          "fin": 280.836
+        },
+        {
+          "texto": "de",
+          "inicio": 280.888,
+          "fin": 280.957
+        },
+        {
+          "texto": "ese",
+          "inicio": 280.975,
+          "fin": 281.114
+        },
+        {
+          "texto": "cambio",
+          "inicio": 281.166,
+          "fin": 281.376
+        },
+        {
+          "texto": "se",
+          "inicio": 281.393,
+          "fin": 281.428
+        },
+        {
+          "texto": "preparan",
+          "inicio": 281.706,
+          "fin": 282.054
+        },
+        {
+          "texto": "pruebas",
+          "inicio": 282.228,
+          "fin": 282.542
+        },
+        {
+          "texto": "para",
+          "inicio": 282.646,
+          "fin": 282.768
+        },
+        {
+          "texto": "intentar",
+          "inicio": 282.82,
+          "fin": 283.133
+        },
+        {
+          "texto": "encontrar",
+          "inicio": 283.185,
+          "fin": 283.551
+        },
+        {
+          "texto": "todos",
+          "inicio": 283.656,
+          "fin": 283.864
+        },
+        {
+          "texto": "esos",
+          "inicio": 283.951,
+          "fin": 284.125
+        },
+        {
+          "texto": "problemas",
+          "inicio": 284.177,
+          "fin": 284.561
+        },
+        {
+          "texto": "siempre",
+          "inicio": 284.748,
+          "fin": 284.957
+        },
+        {
+          "texto": "se",
+          "inicio": 285.01,
+          "fin": 285.079
+        },
+        {
+          "texto": "incluye",
+          "inicio": 285.114,
+          "fin": 285.427
+        },
+        {
+          "texto": "una",
+          "inicio": 285.67,
+          "fin": 285.792
+        },
+        {
+          "texto": "prueba",
+          "inicio": 285.897,
+          "fin": 286.106
+        },
+        {
+          "texto": "de",
+          "inicio": 286.141,
+          "fin": 286.228
+        },
+        {
+          "texto": "flujo",
+          "inicio": 286.297,
+          "fin": 286.558
+        },
+        {
+          "texto": "al",
+          "inicio": 286.819,
+          "fin": 286.959
+        },
+        {
+          "texto": "final",
+          "inicio": 287.046,
+          "fin": 287.307
+        },
+        {
+          "texto": "y",
+          "inicio": 287.516,
+          "fin": 287.55
+        },
+        {
+          "texto": "ahora",
+          "inicio": 287.603,
+          "fin": 287.76
+        }
+      ]
+    },
+    {
+      "id": "g18",
+      "momento": 18,
+      "funcion": "PASOS",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Paso C: el programador escribe el codigo del slice y no agrega funciones fuera del plan",
+      "texto_hablado": "El programador escribe el código necesario para llevar a la realidad ese slice. No debería agregar funciones que no estaban en el plan.",
+      "desde_s": 288.09,
+      "hasta_s": 295.05,
+      "duracion_s": 6.96,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 288.143,
+          "palabra": "programador",
+          "que": "paso C: construir el slice"
+        },
+        {
+          "n": 2,
+          "t": 292.945,
+          "palabra": "funciones",
+          "que": "nada que no estaba en el plan"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "El",
+          "inicio": 288.157,
+          "fin": 288.209
+        },
+        {
+          "texto": "programador",
+          "inicio": 288.243,
+          "fin": 288.697
+        },
+        {
+          "texto": "escribe",
+          "inicio": 288.714,
+          "fin": 289.237
+        },
+        {
+          "texto": "el",
+          "inicio": 289.272,
+          "fin": 289.324
+        },
+        {
+          "texto": "código",
+          "inicio": 289.394,
+          "fin": 289.672
+        },
+        {
+          "texto": "necesario",
+          "inicio": 289.743,
+          "fin": 290.178
+        },
+        {
+          "texto": "para",
+          "inicio": 290.3,
+          "fin": 290.513
+        },
+        {
+          "texto": "llevar",
+          "inicio": 290.513,
+          "fin": 290.74
+        },
+        {
+          "texto": "a",
+          "inicio": 290.757,
+          "fin": 290.81
+        },
+        {
+          "texto": "la",
+          "inicio": 290.844,
+          "fin": 290.914
+        },
+        {
+          "texto": "realidad",
+          "inicio": 290.966,
+          "fin": 291.21
+        },
+        {
+          "texto": "ese",
+          "inicio": 291.28,
+          "fin": 291.489
+        },
+        {
+          "texto": "slice.",
+          "inicio": 291.629,
+          "fin": 291.977
+        },
+        {
+          "texto": "No",
+          "inicio": 292.261,
+          "fin": 292.33
+        },
+        {
+          "texto": "debería",
+          "inicio": 292.383,
+          "fin": 292.644
+        },
+        {
+          "texto": "agregar",
+          "inicio": 292.679,
+          "fin": 292.976
+        },
+        {
+          "texto": "funciones",
+          "inicio": 293.045,
+          "fin": 293.429
+        },
+        {
+          "texto": "que",
+          "inicio": 293.446,
+          "fin": 293.498
+        },
+        {
+          "texto": "no",
+          "inicio": 293.803,
+          "fin": 293.873
+        },
+        {
+          "texto": "estaban",
+          "inicio": 293.908,
+          "fin": 294.187
+        },
+        {
+          "texto": "en",
+          "inicio": 294.239,
+          "fin": 294.309
+        },
+        {
+          "texto": "el",
+          "inicio": 294.343,
+          "fin": 294.413
+        },
+        {
+          "texto": "plan.",
+          "inicio": 294.465,
+          "fin": 294.605
+        },
+        {
+          "texto": "Después",
+          "inicio": 294.843,
+          "fin": 295.157
+        }
+      ]
+    },
+    {
+      "id": "g19",
+      "momento": 19,
+      "funcion": "PASOS",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Paso D: se corren los comandos y se revisan resultados; la funcion nueva queda apagada con un feature flag hasta que la apruebas",
+      "texto_hablado": "Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y no basta con que alguien diga ya listo funciona, sino que además una función nueva puede quedar apagada mientras un interruptor llamado feature flag Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag. En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes.",
+      "desde_s": 295.74,
+      "hasta_s": 314.23,
+      "duracion_s": 18.49,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 295.789,
+          "palabra": "comandos",
+          "que": "paso D: se ejecutan los comandos y se revisan los resultados"
+        },
+        {
+          "n": 2,
+          "t": 301.398,
+          "palabra": "funciona,",
+          "que": "no basta con decir 'listo, funciona'"
+        },
+        {
+          "n": 3,
+          "t": 305.197,
+          "palabra": "interruptor",
+          "que": "feature flag: la funcion queda apagada"
+        },
+        {
+          "n": 4,
+          "t": 312.127,
+          "palabra": "revises",
+          "que": "se enciende cuando tu la revisas y apruebas"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "comandos",
+          "inicio": 295.889,
+          "fin": 296.306
+        },
+        {
+          "texto": "apropiados",
+          "inicio": 296.376,
+          "fin": 296.898
+        },
+        {
+          "texto": "para",
+          "inicio": 296.985,
+          "fin": 297.108
+        },
+        {
+          "texto": "ese",
+          "inicio": 297.143,
+          "fin": 297.264
+        },
+        {
+          "texto": "proyecto,",
+          "inicio": 297.334,
+          "fin": 297.717
+        },
+        {
+          "texto": "se",
+          "inicio": 297.891,
+          "fin": 297.978
+        },
+        {
+          "texto": "revisan",
+          "inicio": 298.048,
+          "fin": 298.344
+        },
+        {
+          "texto": "los",
+          "inicio": 298.397,
+          "fin": 298.483
+        },
+        {
+          "texto": "resultados",
+          "inicio": 298.536,
+          "fin": 299.023
+        },
+        {
+          "texto": "y",
+          "inicio": 299.041,
+          "fin": 299.058
+        },
+        {
+          "texto": "no",
+          "inicio": 299.357,
+          "fin": 299.443
+        },
+        {
+          "texto": "basta",
+          "inicio": 299.496,
+          "fin": 299.704
+        },
+        {
+          "texto": "con",
+          "inicio": 299.739,
+          "fin": 299.844
+        },
+        {
+          "texto": "que",
+          "inicio": 299.879,
+          "fin": 299.949
+        },
+        {
+          "texto": "alguien",
+          "inicio": 299.983,
+          "fin": 300.227
+        },
+        {
+          "texto": "diga",
+          "inicio": 300.366,
+          "fin": 300.854
+        },
+        {
+          "texto": "ya",
+          "inicio": 300.941,
+          "fin": 301.08
+        },
+        {
+          "texto": "listo",
+          "inicio": 301.168,
+          "fin": 301.411
+        },
+        {
+          "texto": "funciona,",
+          "inicio": 301.498,
+          "fin": 301.864
+        },
+        {
+          "texto": "Y",
+          "inicio": 302.026,
+          "fin": 302.096
+        },
+        {
+          "texto": "además,",
+          "inicio": 302.165,
+          "fin": 302.478
+        },
+        {
+          "texto": "una",
+          "inicio": 302.583,
+          "fin": 302.67
+        },
+        {
+          "texto": "función",
+          "inicio": 302.722,
+          "fin": 303.017
+        },
+        {
+          "texto": "nueva",
+          "inicio": 303.104,
+          "fin": 303.348
+        },
+        {
+          "texto": "puede",
+          "inicio": 303.539,
+          "fin": 303.73
+        },
+        {
+          "texto": "quedar",
+          "inicio": 303.8,
+          "fin": 304.01
+        },
+        {
+          "texto": "apagada",
+          "inicio": 304.062,
+          "fin": 304.497
+        },
+        {
+          "texto": "mediante",
+          "inicio": 304.601,
+          "fin": 305.088
+        },
+        {
+          "texto": "un",
+          "inicio": 305.175,
+          "fin": 305.244
+        },
+        {
+          "texto": "interruptor",
+          "inicio": 305.297,
+          "fin": 305.801
+        },
+        {
+          "texto": "llamado",
+          "inicio": 305.818,
+          "fin": 306.253
+        },
+        {
+          "texto": "feature",
+          "inicio": 306.531,
+          "fin": 306.897
+        },
+        {
+          "texto": "flag.",
+          "inicio": 306.931,
+          "fin": 307.21
+        },
+        {
+          "texto": "En",
+          "inicio": 307.374,
+          "fin": 307.461
+        },
+        {
+          "texto": "palabra",
+          "inicio": 307.496,
+          "fin": 307.739
+        },
+        {
+          "texto": "simple,",
+          "inicio": 307.826,
+          "fin": 308.191
+        },
+        {
+          "texto": "el",
+          "inicio": 308.513,
+          "fin": 308.635
+        },
+        {
+          "texto": "código",
+          "inicio": 308.739,
+          "fin": 309.035
+        },
+        {
+          "texto": "está",
+          "inicio": 309.07,
+          "fin": 309.261
+        },
+        {
+          "texto": "preparado,",
+          "inicio": 309.313,
+          "fin": 309.73
+        },
+        {
+          "texto": "pero",
+          "inicio": 309.8,
+          "fin": 309.939
+        },
+        {
+          "texto": "la",
+          "inicio": 310.009,
+          "fin": 310.061
+        },
+        {
+          "texto": "función",
+          "inicio": 310.113,
+          "fin": 310.357
+        },
+        {
+          "texto": "no",
+          "inicio": 310.409,
+          "fin": 310.461
+        },
+        {
+          "texto": "se",
+          "inicio": 310.513,
+          "fin": 310.583
+        },
+        {
+          "texto": "activa",
+          "inicio": 310.617,
+          "fin": 310.966
+        },
+        {
+          "texto": "hasta",
+          "inicio": 311.218,
+          "fin": 311.444
+        },
+        {
+          "texto": "que",
+          "inicio": 311.531,
+          "fin": 311.688
+        },
+        {
+          "texto": "tú",
+          "inicio": 311.705,
+          "fin": 311.74
+        },
+        {
+          "texto": "la",
+          "inicio": 312.053,
+          "fin": 312.14
+        },
+        {
+          "texto": "revises",
+          "inicio": 312.227,
+          "fin": 312.644
+        },
+        {
+          "texto": "y",
+          "inicio": 312.783,
+          "fin": 312.836
+        },
+        {
+          "texto": "la",
+          "inicio": 312.888,
+          "fin": 313.01
+        },
+        {
+          "texto": "apruebes.",
+          "inicio": 313.149,
+          "fin": 313.497
+        },
+        {
+          "texto": "Entonces,",
+          "inicio": 313.73,
+          "fin": 314.148
+        },
+        {
+          "texto": "al",
+          "inicio": 314.2,
+          "fin": 314.27
+        }
+      ]
+    },
+    {
+      "id": "g20",
+      "momento": 20,
+      "funcion": "PASOS",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "Al final del ciclo recibes un resumen (que cambio, que pruebas, que falta) y decides ajustar o aprobar",
+      "texto_hablado": "Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer. Y entonces decides si lo ajustas o si lo apruebas.",
+      "desde_s": 314.99,
+      "hasta_s": 321.82,
+      "duracion_s": 6.83,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 315.039,
+          "palabra": "resumen,",
+          "que": "cierre: resumen de que cambio, que pruebas y que falta"
+        },
+        {
+          "n": 2,
+          "t": 320.204,
+          "palabra": "ajustas",
+          "que": "tu decides: ajustar o aprobar"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "un",
+          "inicio": 315.017,
+          "fin": 315.087
+        },
+        {
+          "texto": "resumen,",
+          "inicio": 315.139,
+          "fin": 315.522
+        },
+        {
+          "texto": "qué",
+          "inicio": 315.683,
+          "fin": 315.783
+        },
+        {
+          "texto": "cosa",
+          "inicio": 315.835,
+          "fin": 316.009
+        },
+        {
+          "texto": "cambió,",
+          "inicio": 316.061,
+          "fin": 316.374
+        },
+        {
+          "texto": "qué",
+          "inicio": 316.391,
+          "fin": 316.443
+        },
+        {
+          "texto": "pruebas",
+          "inicio": 316.791,
+          "fin": 317.017
+        },
+        {
+          "texto": "hicieron",
+          "inicio": 317.052,
+          "fin": 317.453
+        },
+        {
+          "texto": "y",
+          "inicio": 317.47,
+          "fin": 317.488
+        },
+        {
+          "texto": "qué",
+          "inicio": 317.766,
+          "fin": 317.87
+        },
+        {
+          "texto": "cosa",
+          "inicio": 317.94,
+          "fin": 318.166
+        },
+        {
+          "texto": "falta",
+          "inicio": 318.236,
+          "fin": 318.497
+        },
+        {
+          "texto": "por",
+          "inicio": 318.549,
+          "fin": 318.67
+        },
+        {
+          "texto": "hacer.",
+          "inicio": 318.705,
+          "fin": 318.931
+        },
+        {
+          "texto": "Y",
+          "inicio": 319.052,
+          "fin": 319.104
+        },
+        {
+          "texto": "entonces",
+          "inicio": 319.157,
+          "fin": 319.435
+        },
+        {
+          "texto": "decides",
+          "inicio": 319.487,
+          "fin": 319.887
+        },
+        {
+          "texto": "si",
+          "inicio": 319.991,
+          "fin": 320.096
+        },
+        {
+          "texto": "lo",
+          "inicio": 320.148,
+          "fin": 320.252
+        },
+        {
+          "texto": "ajustas",
+          "inicio": 320.304,
+          "fin": 320.81
+        },
+        {
+          "texto": "o",
+          "inicio": 321.157,
+          "fin": 321.262
+        },
+        {
+          "texto": "si",
+          "inicio": 321.349,
+          "fin": 321.505
+        },
+        {
+          "texto": "lo",
+          "inicio": 321.697,
+          "fin": 321.766
+        },
+        {
+          "texto": "apruebas.",
+          "inicio": 321.818,
+          "fin": 322.149
+        }
+      ]
+    },
+    {
+      "id": "g21",
+      "momento": 22,
+      "funcion": "PAYOFF",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "La regla: primero se acuerda una parte pequeña, despues se prueba, luego se construye y se revisa; nunca cambiar todo de una vez",
+      "texto_hablado": "Primero, se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa. Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos de los cambios.",
+      "desde_s": 329.54,
+      "hasta_s": 343.75,
+      "duracion_s": 14.21,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 329.587,
+          "palabra": "Primero,",
+          "que": "no cambiar todo de una vez: primero..."
+        },
+        {
+          "n": 2,
+          "t": 331.005,
+          "palabra": "acuerdo",
+          "que": "acordar una parte pequeña"
+        },
+        {
+          "n": 3,
+          "t": 333.156,
+          "palabra": "prueba",
+          "que": "probar"
+        },
+        {
+          "n": 4,
+          "t": 334.017,
+          "palabra": "construye",
+          "que": "construir"
+        },
+        {
+          "n": 5,
+          "t": 334.766,
+          "palabra": "revisa.",
+          "que": "revisar"
+        },
+        {
+          "n": 6,
+          "t": 341.654,
+          "palabra": "evidencia",
+          "que": "no hace perfecta a la IA: deja ver que decidio, que cambio y la evidencia"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Primero,",
+          "inicio": 329.687,
+          "fin": 330.07
+        },
+        {
+          "texto": "se",
+          "inicio": 330.443,
+          "fin": 330.636
+        },
+        {
+          "texto": "llega",
+          "inicio": 330.705,
+          "fin": 330.914
+        },
+        {
+          "texto": "a",
+          "inicio": 330.931,
+          "fin": 330.949
+        },
+        {
+          "texto": "un",
+          "inicio": 330.983,
+          "fin": 331.053
+        },
+        {
+          "texto": "acuerdo",
+          "inicio": 331.105,
+          "fin": 331.454
+        },
+        {
+          "texto": "de",
+          "inicio": 331.558,
+          "fin": 331.663
+        },
+        {
+          "texto": "una",
+          "inicio": 331.784,
+          "fin": 331.906
+        },
+        {
+          "texto": "parte",
+          "inicio": 331.958,
+          "fin": 332.203
+        },
+        {
+          "texto": "pequeña,",
+          "inicio": 332.272,
+          "fin": 332.55
+        },
+        {
+          "texto": "después",
+          "inicio": 332.768,
+          "fin": 333.064
+        },
+        {
+          "texto": "se",
+          "inicio": 333.117,
+          "fin": 333.203
+        },
+        {
+          "texto": "prueba",
+          "inicio": 333.256,
+          "fin": 333.499
+        },
+        {
+          "texto": "y",
+          "inicio": 333.7,
+          "fin": 333.735
+        },
+        {
+          "texto": "luego",
+          "inicio": 333.77,
+          "fin": 333.943
+        },
+        {
+          "texto": "se",
+          "inicio": 333.978,
+          "fin": 334.065
+        },
+        {
+          "texto": "construye",
+          "inicio": 334.117,
+          "fin": 334.501
+        },
+        {
+          "texto": "y",
+          "inicio": 334.518,
+          "fin": 334.536
+        },
+        {
+          "texto": "se",
+          "inicio": 334.727,
+          "fin": 334.814
+        },
+        {
+          "texto": "revisa.",
+          "inicio": 334.866,
+          "fin": 335.128
+        },
+        {
+          "texto": "Ese",
+          "inicio": 335.339,
+          "fin": 335.478
+        },
+        {
+          "texto": "orden",
+          "inicio": 335.548,
+          "fin": 335.757
+        },
+        {
+          "texto": "no",
+          "inicio": 335.827,
+          "fin": 335.897
+        },
+        {
+          "texto": "hace",
+          "inicio": 335.966,
+          "fin": 336.157
+        },
+        {
+          "texto": "que",
+          "inicio": 336.227,
+          "fin": 336.331
+        },
+        {
+          "texto": "la",
+          "inicio": 336.383,
+          "fin": 336.436
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 336.488,
+          "fin": 337.01
+        },
+        {
+          "texto": "artificial",
+          "inicio": 337.063,
+          "fin": 337.584
+        },
+        {
+          "texto": "sea",
+          "inicio": 337.671,
+          "fin": 337.846
+        },
+        {
+          "texto": "perfecta,",
+          "inicio": 337.95,
+          "fin": 338.42
+        },
+        {
+          "texto": "pero",
+          "inicio": 338.62,
+          "fin": 338.847
+        },
+        {
+          "texto": "te",
+          "inicio": 338.969,
+          "fin": 339.056
+        },
+        {
+          "texto": "permite",
+          "inicio": 339.125,
+          "fin": 339.508
+        },
+        {
+          "texto": "ver",
+          "inicio": 339.595,
+          "fin": 339.717
+        },
+        {
+          "texto": "qué",
+          "inicio": 339.943,
+          "fin": 340.083
+        },
+        {
+          "texto": "decidió",
+          "inicio": 340.135,
+          "fin": 340.517
+        },
+        {
+          "texto": "hacer,",
+          "inicio": 340.535,
+          "fin": 340.796
+        },
+        {
+          "texto": "qué",
+          "inicio": 340.857,
+          "fin": 340.962
+        },
+        {
+          "texto": "cambió",
+          "inicio": 341.049,
+          "fin": 341.31
+        },
+        {
+          "texto": "y",
+          "inicio": 341.327,
+          "fin": 341.344
+        },
+        {
+          "texto": "qué",
+          "inicio": 341.615,
+          "fin": 341.719
+        },
+        {
+          "texto": "evidencia",
+          "inicio": 341.754,
+          "fin": 342.102
+        },
+        {
+          "texto": "tenemos",
+          "inicio": 342.171,
+          "fin": 342.485
+        },
+        {
+          "texto": "de",
+          "inicio": 342.572,
+          "fin": 342.746
+        },
+        {
+          "texto": "los",
+          "inicio": 342.92,
+          "fin": 343.042
+        },
+        {
+          "texto": "cambios.",
+          "inicio": 343.111,
+          "fin": 343.373
+        },
+        {
+          "texto": "Eso",
+          "inicio": 343.496,
+          "fin": 343.67
+        }
+      ]
+    },
+    {
+      "id": "g22",
+      "momento": 23,
+      "funcion": "PAYOFF",
+      "funcion_grafico": "segmentación del contenido",
+      "idea": "El mapa de PBRAVOT: tu decides, un director tecnico (IA) hace el plan, otra IA programa, en partes pequeñas con pruebas; tu participas en las decisiones",
+      "texto_hablado": "Eso es, en palabras simples, el mapa del método PEBRABOT. Tú decides qué producto necesitas, un director técnico que es una inteligencia artificial convierte esa decisión en un plan, Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas y revisiones. No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes.",
+      "desde_s": 345.02,
+      "hasta_s": 368.36,
+      "duracion_s": 23.34,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 345.067,
+          "palabra": "mapa",
+          "que": "el mapa de PBRAVOT"
+        },
+        {
+          "n": 2,
+          "t": 346.978,
+          "palabra": "decides",
+          "que": "tu decides que producto necesitas"
+        },
+        {
+          "n": 3,
+          "t": 348.954,
+          "palabra": "director",
+          "que": "un director tecnico (IA) lo convierte en un plan"
+        },
+        {
+          "n": 4,
+          "t": 355.007,
+          "palabra": "programador",
+          "que": "otra IA, el programador, escribe el codigo"
+        },
+        {
+          "n": 5,
+          "t": 359.577,
+          "palabra": "pequeñas",
+          "que": "en partes pequeñas, con pruebas y revisiones"
+        },
+        {
+          "n": 6,
+          "t": 366.41,
+          "palabra": "decisiones",
+          "que": "tu participas en las decisiones importantes"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "el",
+          "inicio": 345.027,
+          "fin": 345.097
+        },
+        {
+          "texto": "mapa",
+          "inicio": 345.167,
+          "fin": 345.41
+        },
+        {
+          "texto": "del",
+          "inicio": 345.497,
+          "fin": 345.706
+        },
+        {
+          "texto": "método",
+          "inicio": 345.845,
+          "fin": 346.123
+        },
+        {
+          "texto": "PEBRABOT.",
+          "inicio": 346.211,
+          "fin": 346.733
+        },
+        {
+          "texto": "Tú",
+          "inicio": 346.957,
+          "fin": 347.043
+        },
+        {
+          "texto": "decides",
+          "inicio": 347.078,
+          "fin": 347.496
+        },
+        {
+          "texto": "qué",
+          "inicio": 347.583,
+          "fin": 347.705
+        },
+        {
+          "texto": "producto",
+          "inicio": 347.74,
+          "fin": 348.018
+        },
+        {
+          "texto": "necesitas,",
+          "inicio": 348.07,
+          "fin": 348.557
+        },
+        {
+          "texto": "un",
+          "inicio": 348.915,
+          "fin": 349.002
+        },
+        {
+          "texto": "director",
+          "inicio": 349.054,
+          "fin": 349.384
+        },
+        {
+          "texto": "técnico",
+          "inicio": 349.489,
+          "fin": 349.75
+        },
+        {
+          "texto": "que",
+          "inicio": 349.768,
+          "fin": 349.82
+        },
+        {
+          "texto": "es",
+          "inicio": 349.907,
+          "fin": 350.046
+        },
+        {
+          "texto": "una",
+          "inicio": 350.081,
+          "fin": 350.15
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 350.203,
+          "fin": 350.603
+        },
+        {
+          "texto": "artificial",
+          "inicio": 350.638,
+          "fin": 351.09
+        },
+        {
+          "texto": "convierte",
+          "inicio": 351.247,
+          "fin": 351.7
+        },
+        {
+          "texto": "esa",
+          "inicio": 351.717,
+          "fin": 351.891
+        },
+        {
+          "texto": "decisión",
+          "inicio": 351.961,
+          "fin": 352.274
+        },
+        {
+          "texto": "en",
+          "inicio": 352.309,
+          "fin": 352.378
+        },
+        {
+          "texto": "un",
+          "inicio": 352.413,
+          "fin": 352.5
+        },
+        {
+          "texto": "plan,",
+          "inicio": 352.535,
+          "fin": 352.657
+        },
+        {
+          "texto": "Otra",
+          "inicio": 353.0,
+          "fin": 353.278
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 353.296,
+          "fin": 353.731
+        },
+        {
+          "texto": "artificial",
+          "inicio": 353.975,
+          "fin": 354.445
+        },
+        {
+          "texto": "que",
+          "inicio": 354.497,
+          "fin": 354.567
+        },
+        {
+          "texto": "va",
+          "inicio": 354.584,
+          "fin": 354.654
+        },
+        {
+          "texto": "a",
+          "inicio": 354.671,
+          "fin": 354.689
+        },
+        {
+          "texto": "ser",
+          "inicio": 354.706,
+          "fin": 354.863
+        },
+        {
+          "texto": "tu",
+          "inicio": 354.968,
+          "fin": 355.072
+        },
+        {
+          "texto": "programador",
+          "inicio": 355.107,
+          "fin": 355.577
+        },
+        {
+          "texto": "escribe",
+          "inicio": 355.595,
+          "fin": 356.099
+        },
+        {
+          "texto": "el",
+          "inicio": 356.238,
+          "fin": 356.309
+        },
+        {
+          "texto": "código",
+          "inicio": 356.413,
+          "fin": 356.709
+        },
+        {
+          "texto": "y",
+          "inicio": 356.726,
+          "fin": 356.743
+        },
+        {
+          "texto": "de",
+          "inicio": 357.014,
+          "fin": 357.083
+        },
+        {
+          "texto": "esta",
+          "inicio": 357.118,
+          "fin": 357.257
+        },
+        {
+          "texto": "forma",
+          "inicio": 357.327,
+          "fin": 357.501
+        },
+        {
+          "texto": "el",
+          "inicio": 357.536,
+          "fin": 357.588
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 357.623,
+          "fin": 357.919
+        },
+        {
+          "texto": "avanza",
+          "inicio": 358.284,
+          "fin": 358.772
+        },
+        {
+          "texto": "en",
+          "inicio": 359.016,
+          "fin": 359.121
+        },
+        {
+          "texto": "partes",
+          "inicio": 359.295,
+          "fin": 359.59
+        },
+        {
+          "texto": "pequeñas",
+          "inicio": 359.677,
+          "fin": 360.13
+        },
+        {
+          "texto": "con",
+          "inicio": 360.357,
+          "fin": 360.53
+        },
+        {
+          "texto": "pruebas",
+          "inicio": 360.775,
+          "fin": 361.123
+        },
+        {
+          "texto": "y",
+          "inicio": 361.426,
+          "fin": 361.497
+        },
+        {
+          "texto": "revisiones.",
+          "inicio": 361.566,
+          "fin": 362.036
+        },
+        {
+          "texto": "No",
+          "inicio": 362.243,
+          "fin": 362.313
+        },
+        {
+          "texto": "tienes",
+          "inicio": 362.365,
+          "fin": 362.575
+        },
+        {
+          "texto": "que",
+          "inicio": 362.592,
+          "fin": 362.679
+        },
+        {
+          "texto": "escribir",
+          "inicio": 362.714,
+          "fin": 363.044
+        },
+        {
+          "texto": "cada",
+          "inicio": 363.131,
+          "fin": 363.306
+        },
+        {
+          "texto": "línea",
+          "inicio": 363.358,
+          "fin": 363.55
+        },
+        {
+          "texto": "de",
+          "inicio": 363.584,
+          "fin": 363.671
+        },
+        {
+          "texto": "código",
+          "inicio": 363.828,
+          "fin": 364.124
+        },
+        {
+          "texto": "pero",
+          "inicio": 364.35,
+          "fin": 364.507
+        },
+        {
+          "texto": "sí",
+          "inicio": 364.594,
+          "fin": 364.699
+        },
+        {
+          "texto": "tienes",
+          "inicio": 364.751,
+          "fin": 364.943
+        },
+        {
+          "texto": "que",
+          "inicio": 364.995,
+          "fin": 365.082
+        },
+        {
+          "texto": "participar",
+          "inicio": 365.151,
+          "fin": 365.709
+        },
+        {
+          "texto": "en",
+          "inicio": 365.726,
+          "fin": 365.761
+        },
+        {
+          "texto": "las",
+          "inicio": 366.318,
+          "fin": 366.44
+        },
+        {
+          "texto": "decisiones",
+          "inicio": 366.51,
+          "fin": 367.015
+        },
+        {
+          "texto": "importantes.",
+          "inicio": 367.137,
+          "fin": 367.711
+        },
+        {
+          "texto": "ahora",
+          "inicio": 367.983,
+          "fin": 368.174
+        },
+        {
+          "texto": "cuéntame",
+          "inicio": 368.244,
+          "fin": 368.627
+        }
+      ]
+    },
+    {
+      "id": "g23",
+      "momento": 24,
+      "funcion": "CTA",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Pregunta para los comentarios: ¿que software te gustaria construir con IA?",
+      "texto_hablado": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial y en el próximo vídeo vamos a ver el primer paso con más detalles",
+      "desde_s": 368.76,
+      "hasta_s": 376.29,
+      "duracion_s": 7.53,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 368.806,
+          "palabra": "comentarios",
+          "que": "comentalo"
+        },
+        {
+          "n": 2,
+          "t": 369.677,
+          "palabra": "software",
+          "que": "¿que software te gustaria construir?"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "comentarios",
+          "inicio": 368.906,
+          "fin": 369.428
+        },
+        {
+          "texto": "qué",
+          "inicio": 369.532,
+          "fin": 369.655
+        },
+        {
+          "texto": "software",
+          "inicio": 369.777,
+          "fin": 370.264
+        },
+        {
+          "texto": "te",
+          "inicio": 370.282,
+          "fin": 370.317
+        },
+        {
+          "texto": "gustaría",
+          "inicio": 370.334,
+          "fin": 370.682
+        },
+        {
+          "texto": "construir",
+          "inicio": 370.699,
+          "fin": 371.117
+        },
+        {
+          "texto": "con",
+          "inicio": 371.222,
+          "fin": 371.361
+        },
+        {
+          "texto": "una",
+          "inicio": 371.552,
+          "fin": 371.64
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 371.692,
+          "fin": 372.092
+        },
+        {
+          "texto": "artificial",
+          "inicio": 372.127,
+          "fin": 372.563
+        },
+        {
+          "texto": "y",
+          "inicio": 372.772,
+          "fin": 372.859
+        },
+        {
+          "texto": "en",
+          "inicio": 373.033,
+          "fin": 373.103
+        },
+        {
+          "texto": "el",
+          "inicio": 373.12,
+          "fin": 373.19
+        },
+        {
+          "texto": "próximo",
+          "inicio": 373.224,
+          "fin": 373.503
+        },
+        {
+          "texto": "vídeo",
+          "inicio": 373.556,
+          "fin": 373.782
+        },
+        {
+          "texto": "vamos",
+          "inicio": 374.13,
+          "fin": 374.27
+        },
+        {
+          "texto": "a",
+          "inicio": 374.287,
+          "fin": 374.304
+        },
+        {
+          "texto": "ver",
+          "inicio": 374.426,
+          "fin": 374.565
+        },
+        {
+          "texto": "el",
+          "inicio": 374.723,
+          "fin": 374.775
+        },
+        {
+          "texto": "primer",
+          "inicio": 374.81,
+          "fin": 375.018
+        },
+        {
+          "texto": "paso",
+          "inicio": 375.123,
+          "fin": 375.402
+        },
+        {
+          "texto": "con",
+          "inicio": 375.715,
+          "fin": 375.837
+        },
+        {
+          "texto": "más",
+          "inicio": 375.958,
+          "fin": 376.081
+        },
+        {
+          "texto": "detalles",
+          "inicio": 376.116,
+          "fin": 376.55
+        }
+      ]
+    },
+    {
+      "id": "g24",
+      "momento": 25,
+      "funcion": "Cierre",
+      "funcion_grafico": "segmentación del contenido",
+      "idea": "Proximo video: como acordar exactamente que hara un cambio antes de programar",
+      "texto_hablado": "cómo acordar exactamente qué va a hacer un cambio antes de que el programador empiece a programarlo",
+      "desde_s": 376.69,
+      "hasta_s": 381.61,
+      "duracion_s": 4.92,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 376.736,
+          "palabra": "acordar",
+          "que": "proximo video: como acordar un cambio antes de programar"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "acordar",
+          "inicio": 376.836,
+          "fin": 377.201
+        },
+        {
+          "texto": "exactamente",
+          "inicio": 377.253,
+          "fin": 377.845
+        },
+        {
+          "texto": "qué",
+          "inicio": 377.863,
+          "fin": 377.915
+        },
+        {
+          "texto": "va",
+          "inicio": 378.139,
+          "fin": 378.279
+        },
+        {
+          "texto": "a",
+          "inicio": 378.47,
+          "fin": 378.523
+        },
+        {
+          "texto": "hacer",
+          "inicio": 378.54,
+          "fin": 378.749
+        },
+        {
+          "texto": "un",
+          "inicio": 378.783,
+          "fin": 378.87
+        },
+        {
+          "texto": "cambio",
+          "inicio": 378.94,
+          "fin": 379.219
+        },
+        {
+          "texto": "antes",
+          "inicio": 379.428,
+          "fin": 379.637
+        },
+        {
+          "texto": "de",
+          "inicio": 379.69,
+          "fin": 379.777
+        },
+        {
+          "texto": "que",
+          "inicio": 379.811,
+          "fin": 379.898
+        },
+        {
+          "texto": "el",
+          "inicio": 379.916,
+          "fin": 379.985
+        },
+        {
+          "texto": "programador",
+          "inicio": 380.02,
+          "fin": 380.525
+        },
+        {
+          "texto": "empiece",
+          "inicio": 380.543,
+          "fin": 381.1
+        },
+        {
+          "texto": "a",
+          "inicio": 381.17,
+          "fin": 381.222
+        },
+        {
+          "texto": "programarlo",
+          "inicio": 381.396,
+          "fin": 381.901
+        }
+      ]
+    }
+  ]
+}

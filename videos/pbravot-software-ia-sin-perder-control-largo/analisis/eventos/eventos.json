@@ -1,0 +1,58 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pBravoT-001\\VID_20261011_124845.mp4",
+  "desde": 0.0,
+  "hasta": 634.0,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 19023,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 129.082656,
+      "fin_s": 129.082656,
+      "pico_s": 129.082656,
+      "pico": 4.358,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 2,
+      "inicio_s": 130.849067,
+      "fin_s": 130.849067,
+      "pico_s": 130.849067,
+      "pico": 4.295,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 3,
+      "inicio_s": 633.914878,
+      "fin_s": 633.914878,
+      "pico_s": 633.914878,
+      "pico": 5.13,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 3,
+    "n_quietos": 0,
+    "n_cortes": 3,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 0.284,
+    "mediana_entre_eventos_s": 252.416,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

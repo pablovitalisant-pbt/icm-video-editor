@@ -1,0 +1,256 @@
+{
+ "referencia": "edgarblessyou-DdHgeueyOug",
+ "fecha": "2026-10-31",
+ "formato_origen": "9:16 vertical",
+ "fuentes": [
+  "eventos.json",
+  "suaves.json",
+  "hojas mirradas",
+  "secuencias/"
+ ],
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 11,
+   "cambios_de_imagen": 8,
+   "sin_edicion": 3,
+   "por_minuto": 21.2,
+   "mediana_entre_cambios_s": 1.93,
+   "duracion_s": 22.64
+  },
+  "transiciones": {
+   "TRANS_NEGRO": 1,
+   "CORTE_SECO": 6,
+   "TRANS_DESENFOQUE": 1
+  },
+  "gancho": "video corto (reel): todo el video es gancho + pago; ver eventos",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py, todos mirados",
+   "conteo": {
+    "SIN_EDICION": 9
+   }
+  },
+  "sincronia_palabra": {
+   "mediana_ms": 19,
+   "n_con_palabra": 11,
+   "regla": "los cambios caen en la oración nueva"
+  }
+ },
+ "estados": [
+  "ANTES_CENITAL",
+  "ANTES_FRENTE",
+  "ANTES_INTRO",
+  "ANTES_PERFIL",
+  "ANTES_PERFIL_2",
+  "DESPUES",
+  "DESPUES_2",
+  "DESPUES_3",
+  "DESPUES_4",
+  "DESPUES_5",
+  "DESPUES_PERFIL"
+ ],
+ "camara": "Intro con el pedido del cliente escrito al centro entre comillas (texto fijo blanco con sombra), fundido a negro, antes en 3 ángulos, revelación con desenfoque/destello, y después en 5 ángulos cada ~1,5-2 s. Cámara en mano.",
+ "elementos": {
+  "texto_pedido": {
+   "donde": "centro, ~55 % del alto, 2 líneas, blanco con sombra, entre comillas",
+   "cuando": "la intro, sale con el fundido",
+   "ejemplo_s": 0.0
+  },
+  "transicion_revelacion": {
+   "donde": "pantalla completa",
+   "cuando": "del antes al después",
+   "ejemplo_s": 14.7
+  },
+  "transicion_negro": {
+   "donde": "pantalla completa",
+   "cuando": "de la intro al antes",
+   "ejemplo_s": 8.63
+  }
+ },
+ "animaciones": {
+  "zoom": "no observado",
+  "entradas_texto": "de golpe, sin animación"
+ },
+ "colores_observados": {
+  "nota": "material de teléfono o cámara sin gráficos de marca; el color lo da la escena. Texto: blanco con sombra; marcas ✓ verde / ✗ roja solo en jjota"
+ },
+ "composicion_9_16": "persona centrada, cabeza en el tercio superior; el corte de pelo siempre visible",
+ "no_observado": [
+  "gráficos animados",
+  "paneles",
+  "b-roll ajeno",
+  "pantalla dividida",
+  "quitar el fondo"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 1.233333,
+   "de": "ANTES_INTRO",
+   "a": "ANTES_INTRO",
+   "que": "gesto del cliente (sin edición)",
+   "transicion": "",
+   "palabra": "Yeah,",
+   "delta_palabra_ms": 7054
+  },
+  {
+   "n": 2,
+   "t": 3.2,
+   "de": "ANTES_INTRO",
+   "a": "ANTES_INTRO",
+   "que": "gesto (sin edición)",
+   "transicion": "",
+   "palabra": "Yeah,",
+   "delta_palabra_ms": 5087
+  },
+  {
+   "n": 3,
+   "t": 5.966667,
+   "de": "ANTES_INTRO",
+   "a": "ANTES_INTRO",
+   "que": "gesto del barbero (sin edición)",
+   "transicion": "",
+   "palabra": "Yeah,",
+   "delta_palabra_ms": 2320
+  },
+  {
+   "n": 4,
+   "t": 8.633333,
+   "de": "ANTES_INTRO",
+   "a": "ANTES_PERFIL",
+   "que": "fundido a negro de ~0,25 s y abre el antes de perfil",
+   "transicion": "TRANS_NEGRO",
+   "palabra": "so",
+   "delta_palabra_ms": 195
+  },
+  {
+   "n": 5,
+   "t": 10.833333,
+   "de": "ANTES_PERFIL",
+   "a": "ANTES_PERFIL_2",
+   "que": "otro ángulo del antes",
+   "transicion": "CORTE_SECO",
+   "palabra": "love",
+   "delta_palabra_ms": -44
+  },
+  {
+   "n": 6,
+   "t": 12.833333,
+   "de": "ANTES_PERFIL_2",
+   "a": "ANTES_CENITAL",
+   "que": "antes visto desde arriba",
+   "transicion": "CORTE_SECO",
+   "palabra": "So",
+   "delta_palabra_ms": 897
+  },
+  {
+   "n": 7,
+   "t": 14.833333,
+   "de": "ANTES_FRENTE",
+   "a": "DESPUES_PERFIL",
+   "que": "revelación: desenfoque + destello de color al después",
+   "transicion": "TRANS_DESENFOQUE",
+   "palabra": "hey,",
+   "delta_palabra_ms": -190
+  },
+  {
+   "n": 8,
+   "t": 16.733333,
+   "de": "DESPUES",
+   "a": "DESPUES_2",
+   "que": "otro ángulo del resultado",
+   "transicion": "CORTE_SECO",
+   "palabra": "yeah",
+   "delta_palabra_ms": 19
+  },
+  {
+   "n": 9,
+   "t": 18.0,
+   "de": "DESPUES_2",
+   "a": "DESPUES_3",
+   "que": "otro ángulo del resultado",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": -1248
+  },
+  {
+   "n": 10,
+   "t": 19.866667,
+   "de": "DESPUES_3",
+   "a": "DESPUES_4",
+   "que": "otro ángulo del resultado",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": -3115
+  },
+  {
+   "n": 11,
+   "t": 21.8,
+   "de": "DESPUES_4",
+   "a": "DESPUES_5",
+   "que": "otro ángulo del resultado",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": -5048
+  }
+ ],
+ "suaves": [
+  {
+   "n": 1,
+   "t": 7.2,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 2,
+   "t": 7.733333,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 3,
+   "t": 9.266667,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 4,
+   "t": 9.766667,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 5,
+   "t": 11.466667,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 6,
+   "t": 11.966667,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 7,
+   "t": 15.3,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 8,
+   "t": 15.8,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 9,
+   "t": 17.333333,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  }
+ ]
+}

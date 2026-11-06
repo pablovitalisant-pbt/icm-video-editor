@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "aprobado": "2026-10-12, Pablo (parada B05: \"Aprobados los 6\")",
+ "tramos": [
+  {
+   "n": 1,
+   "funcion": "HOOK",
+   "desde": 413.63,
+   "hasta": 416.78,
+   "texto": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo."
+  },
+  {
+   "n": 2,
+   "funcion": "DEMOSTRACION",
+   "desde": 420.28,
+   "hasta": 426.22,
+   "texto": "Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad."
+  },
+  {
+   "n": 3,
+   "funcion": "DEMOSTRACION",
+   "desde": 434.16,
+   "hasta": 436.4,
+   "texto": "Y antes de seguir, tú apruebas el plan."
+  },
+  {
+   "n": 4,
+   "funcion": "DEMOSTRACION",
+   "desde": 447.43,
+   "hasta": 452.95,
+   "texto": "no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir mal"
+  },
+  {
+   "n": 5,
+   "funcion": "DEMOSTRACION",
+   "desde": 454.99,
+   "hasta": 463.8,
+   "texto": "qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido"
+  },
+  {
+   "n": 6,
+   "funcion": "DEMOSTRACION",
+   "desde": 465.0,
+   "hasta": 470.61,
+   "texto": "entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas"
+  },
+  {
+   "n": 7,
+   "funcion": "DEMOSTRACION",
+   "desde": 471.41,
+   "hasta": 475.35,
+   "texto": "siempre se incluye una prueba de flujo al final y ahora sí"
+  },
+  {
+   "n": 8,
+   "funcion": "DEMOSTRACION",
+   "desde": 476.51,
+   "hasta": 481.84,
+   "texto": "El programador escribe el código necesario para llevar a la realidad ese slice."
+  },
+  {
+   "n": 9,
+   "funcion": "DEMOSTRACION",
+   "desde": 482.86,
+   "hasta": 485.77,
+   "texto": "No debería agregar funciones que no estaban en el plan."
+  },
+  {
+   "n": 10,
+   "funcion": "DEMOSTRACION",
+   "desde": 495.5,
+   "hasta": 500.53,
+   "texto": "Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y"
+  },
+  {
+   "n": 11,
+   "funcion": "CONTRASTE",
+   "desde": 501.51,
+   "hasta": 504.45,
+   "texto": "no basta con que alguien diga ya listo funciona"
+  },
+  {
+   "n": 12,
+   "funcion": "REVELACION",
+   "desde": 518.82,
+   "hasta": 524.78,
+   "texto": "Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag."
+  },
+  {
+   "n": 13,
+   "funcion": "REVELACION",
+   "desde": 525.52,
+   "hasta": 533.04,
+   "texto": "En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes."
+  },
+  {
+   "n": 14,
+   "funcion": "PAYOFF",
+   "desde": 534.34,
+   "hasta": 540.52,
+   "texto": "Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer."
+  },
+  {
+   "n": 15,
+   "funcion": "CTA",
+   "desde": 541.3,
+   "hasta": 544.86,
+   "texto": "Y entonces decides si lo ajustas o si lo apruebas."
+  }
+ ],
+ "sin_voz": []
+}

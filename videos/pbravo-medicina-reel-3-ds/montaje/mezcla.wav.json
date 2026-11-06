@@ -1,0 +1,96 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravo-medicina-reel-3\\montaje\\corte-voz.mp4",
+    "duracion_s": 56.619,
+    "integrado_lufs": -15.7,
+    "rango_lra": 1.9,
+    "piso_lufs": -16.5,
+    "pico_verdadero_dbtp": -4.5
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 1.829,
+      "ganancia_db": -8.57,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 1.829
+    },
+    {
+      "tipo": "click",
+      "t": 27.036,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 27.036
+    },
+    {
+      "tipo": "click",
+      "t": 28.481,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 28.481
+    },
+    {
+      "tipo": "click",
+      "t": 29.665,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 29.665
+    },
+    {
+      "tipo": "click",
+      "t": 50.129,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 50.129
+    },
+    {
+      "tipo": "click",
+      "t": 51.051,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 51.051
+    },
+    {
+      "tipo": "click",
+      "t": 52.112,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 52.112
+    },
+    {
+      "tipo": "click",
+      "t": 52.93,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 52.93
+    },
+    {
+      "tipo": "pop",
+      "t": 55.53,
+      "ganancia_db": -4.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 55.53
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.7,
+    "rango_lra": 1.9,
+    "piso_lufs": -16.5,
+    "pico_verdadero_dbtp": -4.3
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

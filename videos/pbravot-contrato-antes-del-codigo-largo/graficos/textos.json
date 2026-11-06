@@ -1,0 +1,382 @@
+{
+ "textos": [
+  {
+   "desde_s": 4.234,
+   "hasta_s": 16.667,
+   "texto": "Tu pedido a la IA",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 4.234,
+   "hasta_s": 16.667,
+   "texto": "“Exporta mis pedidos”",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 10.475,
+   "hasta_s": 16.667,
+   "texto": "La IA exporta",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 10.475,
+   "hasta_s": 16.667,
+   "texto": "TODOS",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 14.147,
+   "hasta_s": 16.667,
+   "texto": "Tú querías",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 14.147,
+   "hasta_s": 16.667,
+   "texto": "Solo los de la pantalla",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 26.588,
+   "hasta_s": 44.707,
+   "texto": "Método pBravoT",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 26.588,
+   "hasta_s": 44.707,
+   "texto": "Pausa obligatoria antes del código",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 30.388,
+   "hasta_s": 44.707,
+   "texto": "Qué debe quedar claro",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 38.604,
+   "hasta_s": 44.707,
+   "texto": "1",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 38.604,
+   "hasta_s": 44.707,
+   "texto": "2",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 38.604,
+   "hasta_s": 44.707,
+   "texto": "3",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 38.604,
+   "hasta_s": 44.707,
+   "texto": "3 preguntas",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 56.782,
+   "hasta_s": 79.901,
+   "texto": "Lo que no sabes",
+   "grafico": "g03"
+  },
+  {
+   "desde_s": 56.782,
+   "hasta_s": 79.901,
+   "texto": "¿Todos los pedidos?",
+   "grafico": "g03"
+  },
+  {
+   "desde_s": 59.88,
+   "hasta_s": 79.901,
+   "texto": "¿Solo los filtrados?",
+   "grafico": "g03"
+  },
+  {
+   "desde_s": 62.69,
+   "hasta_s": 79.901,
+   "texto": "¿Excel o CSV?",
+   "grafico": "g03"
+  },
+  {
+   "desde_s": 65.075,
+   "hasta_s": 79.901,
+   "texto": "¿Quién puede usarlo?",
+   "grafico": "g03"
+  },
+  {
+   "desde_s": 83.973,
+   "hasta_s": 99.448,
+   "texto": "Antes de programar",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 83.973,
+   "hasta_s": 99.448,
+   "texto": "CONTRATO",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 87.833,
+   "hasta_s": 99.448,
+   "texto": "Qué se va a construir",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 90.061,
+   "hasta_s": 99.448,
+   "texto": "Cómo sabremos si quedó bien",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 95.126,
+   "hasta_s": 99.448,
+   "texto": "Sin malentendidos",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 103.736,
+   "hasta_s": 128.268,
+   "texto": "El contrato del ejemplo",
+   "grafico": "g05"
+  },
+  {
+   "desde_s": 103.736,
+   "hasta_s": 128.268,
+   "texto": "Un botón para exportar los pedidos",
+   "grafico": "g05"
+  },
+  {
+   "desde_s": 107.096,
+   "hasta_s": 128.268,
+   "texto": "Solo los que pasan tus filtros",
+   "grafico": "g05"
+  },
+  {
+   "desde_s": 110.319,
+   "hasta_s": 128.268,
+   "texto": "El archivo sale en CSV",
+   "grafico": "g05"
+  },
+  {
+   "desde_s": 114.25,
+   "hasta_s": 128.268,
+   "texto": "Sin pedidos: un mensaje, sin archivo vacío",
+   "grafico": "g05"
+  },
+  {
+   "desde_s": 134.557,
+   "hasta_s": 172.272,
+   "texto": "Pregunta 1",
+   "grafico": "g06"
+  },
+  {
+   "desde_s": 134.557,
+   "hasta_s": 172.272,
+   "texto": "¿Qué hará exactamente?",
+   "grafico": "g06"
+  },
+  {
+   "desde_s": 141.136,
+   "hasta_s": 172.272,
+   "texto": "Pregunta 2",
+   "grafico": "g06"
+  },
+  {
+   "desde_s": 141.136,
+   "hasta_s": 172.272,
+   "texto": "¿Qué recibirá la persona?",
+   "grafico": "g06"
+  },
+  {
+   "desde_s": 148.743,
+   "hasta_s": 172.272,
+   "texto": "Pregunta 3",
+   "grafico": "g06"
+  },
+  {
+   "desde_s": 148.743,
+   "hasta_s": 172.272,
+   "texto": "¿Qué pasa si algo sale distinto?",
+   "grafico": "g06"
+  },
+  {
+   "desde_s": 162.444,
+   "hasta_s": 172.272,
+   "texto": "Sin respuesta: falta decidir",
+   "grafico": "g06"
+  },
+  {
+   "desde_s": 179.788,
+   "hasta_s": 195.073,
+   "texto": "Botón nuevo",
+   "grafico": "g07"
+  },
+  {
+   "desde_s": 179.788,
+   "hasta_s": 195.073,
+   "texto": "¿Afecta otras partes?",
+   "grafico": "g07"
+  },
+  {
+   "desde_s": 183.5,
+   "hasta_s": 195.073,
+   "texto": "Menú",
+   "grafico": "g07"
+  },
+  {
+   "desde_s": 185.779,
+   "hasta_s": 195.073,
+   "texto": "Permisos",
+   "grafico": "g07"
+  },
+  {
+   "desde_s": 188.563,
+   "hasta_s": 195.073,
+   "texto": "Filtros",
+   "grafico": "g07"
+  },
+  {
+   "desde_s": 218.091,
+   "hasta_s": 247.594,
+   "texto": "Acuerdo vago",
+   "grafico": "g08"
+  },
+  {
+   "desde_s": 218.091,
+   "hasta_s": 247.594,
+   "texto": "“Agrega un botón para exportar pedidos”",
+   "grafico": "g08"
+  },
+  {
+   "desde_s": 228.605,
+   "hasta_s": 247.594,
+   "texto": "Demasiadas preguntas",
+   "grafico": "g08"
+  },
+  {
+   "desde_s": 234.552,
+   "hasta_s": 247.594,
+   "texto": "Acuerdo claro",
+   "grafico": "g08"
+  },
+  {
+   "desde_s": 234.552,
+   "hasta_s": 247.594,
+   "texto": "Un Excel con los pedidos visibles después de aplicar los filtros",
+   "grafico": "g08"
+  },
+  {
+   "desde_s": 239.51,
+   "hasta_s": 247.594,
+   "texto": "Sin resultados: mensaje y ningún archivo",
+   "grafico": "g08"
+  },
+  {
+   "desde_s": 260.327,
+   "hasta_s": 273.682,
+   "texto": "Fase A",
+   "grafico": "g09"
+  },
+  {
+   "desde_s": 260.327,
+   "hasta_s": 273.682,
+   "texto": "BLOQUEANTE",
+   "grafico": "g09"
+  },
+  {
+   "desde_s": 265.217,
+   "hasta_s": 273.682,
+   "texto": "Product Owner",
+   "grafico": "g09"
+  },
+  {
+   "desde_s": 265.217,
+   "hasta_s": 273.682,
+   "texto": "Tú apruebas el contrato",
+   "grafico": "g09"
+  },
+  {
+   "desde_s": 287.083,
+   "hasta_s": 305.21,
+   "texto": "Cambiar una frase ahora: muy sencillo",
+   "grafico": "g10"
+  },
+  {
+   "desde_s": 297.984,
+   "hasta_s": 305.21,
+   "texto": "Descubrirlo después: mucho trabajo",
+   "grafico": "g10"
+  },
+  {
+   "desde_s": 310.814,
+   "hasta_s": 326.087,
+   "texto": "Aclarar",
+   "grafico": "g11"
+  },
+  {
+   "desde_s": 310.814,
+   "hasta_s": 326.087,
+   "texto": "qué exporta, qué entrega y qué pasa sin resultados",
+   "grafico": "g11"
+  },
+  {
+   "desde_s": 316.422,
+   "hasta_s": 326.087,
+   "texto": "Revisar",
+   "grafico": "g11"
+  },
+  {
+   "desde_s": 316.422,
+   "hasta_s": 326.087,
+   "texto": "qué otras partes se ven afectadas",
+   "grafico": "g11"
+  },
+  {
+   "desde_s": 322.991,
+   "hasta_s": 326.087,
+   "texto": "Aprobar",
+   "grafico": "g11"
+  },
+  {
+   "desde_s": 322.991,
+   "hasta_s": 326.087,
+   "texto": "tú apruebas el contrato",
+   "grafico": "g11"
+  },
+  {
+   "desde_s": 341.745,
+   "hasta_s": 358.515,
+   "texto": "Tu ejemplo",
+   "grafico": "g12"
+  },
+  {
+   "desde_s": 341.745,
+   "hasta_s": 358.515,
+   "texto": "Quiero que mi aplicación ___ haga ___",
+   "grafico": "g12"
+  },
+  {
+   "desde_s": 345.59,
+   "hasta_s": 358.515,
+   "texto": "Y si ocurre ___, entonces debe hacer ___",
+   "grafico": "g12"
+  },
+  {
+   "desde_s": 351.474,
+   "hasta_s": 358.515,
+   "texto": "Próximo video",
+   "grafico": "g12"
+  },
+  {
+   "desde_s": 351.474,
+   "hasta_s": 358.515,
+   "texto": "Riesgos y pruebas",
+   "grafico": "g12"
+  }
+ ]
+}

@@ -1,0 +1,1887 @@
+{
+ "video": "pbravot-contrato-antes-del-codigo-largo",
+ "fecha": "2026-10-12",
+ "etapa": "B04",
+ "fuentes": [
+  "transcripcion/unidades-tramo.json",
+  "video.md",
+  "estilos/edicion/alex-hormozi/EDITING_STYLE.md §3"
+ ],
+ "tramo": {
+  "desde": 7.955,
+  "hasta": 521.467
+ },
+ "funciones": "estilos/edicion/alex-hormozi/EDITING_STYLE.md §3",
+ "ideas": [
+  {
+   "id": "I1",
+   "idea": "Le pides algo a la IA y hace otra cosa: no le dijiste con claridad",
+   "unidades": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "desde": 7.074,
+   "hasta": 35.738
+  },
+  {
+   "id": "I2",
+   "idea": "En el metodo pBravoT, antes del codigo hay una pausa obligatoria (promesa: tres preguntas)",
+   "unidades": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "desde": 37.006,
+   "hasta": 63.816
+  },
+  {
+   "id": "I3",
+   "idea": "\"Agrega un boton para exportar\" parece clara pero no lo es: cuatro dudas sin responder",
+   "unidades": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "desde": 65.822,
+   "hasta": 126.235
+  },
+  {
+   "id": "I4",
+   "idea": "El contrato: un acuerdo claro de que se construye y como se sabe si quedo bien",
+   "unidades": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "desde": 127.657,
+   "hasta": 152.318
+  },
+  {
+   "id": "I5",
+   "idea": "El contrato del ejemplo: filtrados, CSV, mensaje si no hay pedidos",
+   "unidades": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "desde": 153.259,
+   "hasta": 193.975
+  },
+  {
+   "id": "I6",
+   "idea": "Las tres preguntas para saber si el contrato esta claro",
+   "unidades": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+   ],
+   "desde": 195.387,
+   "hasta": 255.133
+  },
+  {
+   "id": "I7",
+   "idea": "La pregunta extra: el boton afecta otras partes? el Director Tecnico lo revisa",
+   "unidades": [
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+   ],
+   "desde": 256.433,
+   "hasta": 312.029
+  },
+  {
+   "id": "I8",
+   "idea": "Acuerdo vago vs acuerdo claro",
+   "unidades": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "desde": 312.77,
+   "hasta": 370.568
+  },
+  {
+   "id": "I9",
+   "idea": "La Fase A es bloqueante: el Product Owner (tu) aprueba antes del codigo",
+   "unidades": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "desde": 371.469,
+   "hasta": 443.167
+  },
+  {
+   "id": "I10",
+   "idea": "Repaso del ejemplo",
+   "unidades": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+   ],
+   "desde": 446.067,
+   "hasta": 473.183
+  },
+  {
+   "id": "I11",
+   "idea": "Tu turno: escribe tu ejemplo + proximo video + sigueme",
+   "unidades": [
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "desde": 476.067,
+   "hasta": 521.467
+  }
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "texto": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos.",
+   "desde": 7.074,
+   "hasta": 14.26,
+   "duracion_s": 7.186,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 2,
+   "texto": "Y",
+   "desde": 14.28,
+   "hasta": 14.3,
+   "duracion_s": 0.02,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "\"Y\" suelto: va unido a la 3",
+   "material_apoyo": null
+  },
+  {
+   "n": 3,
+   "texto": "la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla.",
+   "desde": 15.021,
+   "hasta": 24.468,
+   "duracion_s": 9.447,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 4,
+   "texto": "¿Y entonces qué pasó en este caso?",
+   "desde": 24.488,
+   "hasta": 26.57,
+   "duracion_s": 2.082,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 5,
+   "texto": "¿Será que la Inteligencia Artificial falló?",
+   "desde": 26.59,
+   "hasta": 28.812,
+   "duracion_s": 2.222,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 6,
+   "texto": "Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+   "desde": 29.653,
+   "hasta": 35.738,
+   "duracion_s": 6.085,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 7,
+   "texto": "En el método pebrabot, antes del código hay una pausa obligatoria.",
+   "desde": 37.006,
+   "hasta": 41.708,
+   "duracion_s": 4.702,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I2",
+   "funciones_posibles": [
+    "PROMESA / loop abierto"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 8,
+   "texto": "Hoy te voy a mostrar qué cosas deben quedar claras antes de que la IA se ponga a programar.",
+   "desde": 43.088,
+   "hasta": 49.231,
+   "duracion_s": 6.143,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I2",
+   "funciones_posibles": [
+    "PROMESA / loop abierto"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 9,
+   "texto": "Así que vamos a usar el mismo ejemplo del principio, exportar pedidos.",
+   "desde": 50.271,
+   "hasta": 54.272,
+   "duracion_s": 4.001,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I2",
+   "funciones_posibles": [
+    "PROMESA / loop abierto"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 10,
+   "texto": "Al final vas a poder hacer tres preguntas para revisar si una tarea está lista para pasar a código o si todavía falta responder algunas dudas.",
+   "desde": 55.313,
+   "hasta": 63.816,
+   "duracion_s": 8.503,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I2",
+   "funciones_posibles": [
+    "PROMESA / loop abierto"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 11,
+   "texto": "Si tú le dices a la IA, agrega un botón para exportar.",
+   "desde": 65.822,
+   "hasta": 69.945,
+   "duracion_s": 4.123,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "toma 1 de la frase; se repite en 13 (toma 2). Toma 1 dice \"exportar\" como el guion",
+   "material_apoyo": null
+  },
+  {
+   "n": 12,
+   "texto": "Parece que está muy clara la instrucción, pero no lo está.",
+   "desde": 70.766,
+   "hasta": 79.533,
+   "duracion_s": 8.767,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "toma 1; pausa larga dentro (70,8-79,5 s): recortar",
+   "material_apoyo": null
+  },
+  {
+   "n": 13,
+   "texto": "Si tú le dices a la Inteligencia Artificial, agrégame un botón para exportar los datos.",
+   "desde": 79.573,
+   "hasta": 84.757,
+   "duracion_s": 5.184,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "toma 2 (repeticion de 11): dice \"agregame un boton para exportar los datos\"",
+   "material_apoyo": null
+  },
+  {
+   "n": 14,
+   "texto": "Parece que está muy clara la instrucción, pero no, no lo está.",
+   "desde": 85.077,
+   "hasta": 88.4,
+   "duracion_s": 3.323,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "toma 2 (repeticion de 12), \"no, no lo esta\"",
+   "material_apoyo": null
+  },
+  {
+   "n": 15,
+   "texto": "Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o",
+   "desde": 89.559,
+   "hasta": 96.584,
+   "duracion_s": 7.025,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "enumeracion de dudas: cada \"o\" es un golpe",
+   "material_apoyo": null
+  },
+  {
+   "n": 16,
+   "texto": "si solo va a exportar los pedidos que filtraste",
+   "desde": 97.564,
+   "hasta": 100.406,
+   "duracion_s": 2.842,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 17,
+   "texto": "o si el archivo lo va a exportar en Excel o en CSV",
+   "desde": 101.107,
+   "hasta": 105.47,
+   "duracion_s": 4.363,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 18,
+   "texto": "o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación.",
+   "desde": 106.53,
+   "hasta": 113.135,
+   "duracion_s": 6.605,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "fuerte: \"quien puede usar ese boton\"; frase final enredada (\"o solo alguna o usuarios\")",
+   "material_apoyo": null
+  },
+  {
+   "n": 19,
+   "texto": "Te das cuenta entonces si no respondes estas preguntas, alguien va a tener que adivinar.",
+   "desde": 114.296,
+   "hasta": 118.979,
+   "duracion_s": 4.683,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 20,
+   "texto": "Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+   "desde": 120.109,
+   "hasta": 126.235,
+   "duracion_s": 6.126,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "remate de I3: la IA decide por ti",
+   "material_apoyo": null
+  },
+  {
+   "n": 21,
+   "texto": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato.",
+   "desde": 127.657,
+   "hasta": 132.962,
+   "duracion_s": 5.305,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "nombre del concepto: contrato",
+   "material_apoyo": null
+  },
+  {
+   "n": 22,
+   "texto": "Un contrato es un acuerdo claro sobre lo que se va a construir y cómo sabremos si es que quedó bien o no quedó bien.",
+   "desde": 134.223,
+   "hasta": 141.809,
+   "duracion_s": 7.586,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 23,
+   "texto": "No es un documento para impresionar a nadie, es una forma de evitar los malentendidos.",
+   "desde": 142.53,
+   "hasta": 147.394,
+   "duracion_s": 4.864,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 24,
+   "texto": "¿Te das cuenta?",
+   "desde": 147.414,
+   "hasta": 148.455,
+   "duracion_s": 1.041,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 25,
+   "texto": "El típico, ah, es que yo pensé.",
+   "desde": 148.475,
+   "hasta": 150.376,
+   "duracion_s": 1.901,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "\"ah, es que yo pense\": humor, linea fuerte",
+   "material_apoyo": null
+  },
+  {
+   "n": 26,
+   "texto": "Yo pensé que hacía otra cosa.",
+   "desde": 151.077,
+   "hasta": 152.318,
+   "duracion_s": 1.241,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I4",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 27,
+   "texto": "Para nuestro ejemplo, el contrato podría decir algo así.",
+   "desde": 153.259,
+   "hasta": 156.541,
+   "duracion_s": 3.282,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 28,
+   "texto": "El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros.",
+   "desde": 158.022,
+   "hasta": 163.367,
+   "duracion_s": 5.345,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION",
+    "PASOS"
+   ],
+   "notas": "transcripcion dice \"haber\" (ver)",
+   "material_apoyo": null
+  },
+  {
+   "n": 29,
+   "texto": "El archivo va a descargar",
+   "desde": 164.497,
+   "hasta": 166.118,
+   "duracion_s": 1.621,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION",
+    "PASOS"
+   ],
+   "notas": "unida a 30",
+   "material_apoyo": null
+  },
+  {
+   "n": 30,
+   "texto": "en formato CSV.",
+   "desde": 166.919,
+   "hasta": 168.66,
+   "duracion_s": 1.741,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION",
+    "PASOS"
+   ],
+   "notas": "CSV: contradice el \"Excel\" de 42 y 71 (inconsistencia del guion)",
+   "material_apoyo": null
+  },
+  {
+   "n": 31,
+   "texto": "Y si no hay pedidos en pantalla, la aplicación va a mostrar un mensaje y no va a descargar un archivo vacío.",
+   "desde": 169.74,
+   "hasta": 176.364,
+   "duracion_s": 6.624,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 32,
+   "texto": "¿Te das cuenta?",
+   "desde": 176.785,
+   "hasta": 177.445,
+   "duracion_s": 0.66,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION",
+    "PASOS"
+   ],
+   "notas": "muletilla",
+   "material_apoyo": null
+  },
+  {
+   "n": 33,
+   "texto": "Ahora ya no le estamos diciendo a la inteligencia artificial solamente agrega la función de exportar.",
+   "desde": 180.487,
+   "hasta": 187.191,
+   "duracion_s": 6.704,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 34,
+   "texto": "Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+   "desde": 187.691,
+   "hasta": 193.975,
+   "duracion_s": 6.284,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I5",
+   "funciones_posibles": [
+    "DEMOSTRACION",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 35,
+   "texto": "Entonces, para saber si el contrato, o sea el acuerdo, está claro, puedes usar estas tres preguntas.",
+   "desde": 195.387,
+   "hasta": 201.911,
+   "duracion_s": 6.524,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 36,
+   "texto": "La primera pregunta.",
+   "desde": 202.872,
+   "hasta": 203.792,
+   "duracion_s": 0.92,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "rotulo numero 1",
+   "material_apoyo": null
+  },
+  {
+   "n": 37,
+   "texto": "¿Qué vamos a hacer exactamente?",
+   "desde": 203.812,
+   "hasta": 206.474,
+   "duracion_s": 2.662,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 38,
+   "texto": "En nuestro ejemplo,",
+   "desde": 207.074,
+   "hasta": 207.835,
+   "duracion_s": 0.761,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 39,
+   "texto": "vamos a exportar los pedidos que cumplen ciertos filtros.",
+   "desde": 208.755,
+   "hasta": 211.737,
+   "duracion_s": 2.982,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 40,
+   "texto": "La segunda pregunta.",
+   "desde": 212.678,
+   "hasta": 213.618,
+   "duracion_s": 0.94,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "rotulo numero 2",
+   "material_apoyo": null
+  },
+  {
+   "n": 41,
+   "texto": "¿Qué va a recibir la persona después de que ocurre la acción?",
+   "desde": 213.638,
+   "hasta": 218.281,
+   "duracion_s": 4.643,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 42,
+   "texto": "En nuestro ejemplo, la persona va a recibir un archivo de Excel que puede descargar.",
+   "desde": 218.741,
+   "hasta": 223.064,
+   "duracion_s": 4.323,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "dice Excel (el contrato dijo CSV)",
+   "material_apoyo": null
+  },
+  {
+   "n": 43,
+   "texto": "La tercera pregunta, ¿qué pasa cuando algo sale distinto a lo esperado?",
+   "desde": 224.093,
+   "hasta": 228.437,
+   "duracion_s": 4.344,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "rotulo numero 3",
+   "material_apoyo": null
+  },
+  {
+   "n": 44,
+   "texto": "Por ejemplo, si no hay pedidos, ¿qué pasaría en ese caso?",
+   "desde": 229.338,
+   "hasta": 232.2,
+   "duracion_s": 2.862,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 45,
+   "texto": "Pues va a aparecer un mensaje.",
+   "desde": 232.921,
+   "hasta": 234.402,
+   "duracion_s": 1.481,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 46,
+   "texto": "Y si no tienes la respuesta todavía a alguna de estas preguntas, significa que todavía quedan cosas por decidir.",
+   "desde": 235.663,
+   "hasta": 242.769,
+   "duracion_s": 7.106,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 47,
+   "texto": "No es necesario usar palabras complicadas, lo que sí es necesario es que dos personas puedan leer el contrato",
+   "desde": 243.99,
+   "hasta": 251.097,
+   "duracion_s": 7.107,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 48,
+   "texto": "o sea el acuerdo y entiendan exactamente lo mismo",
+   "desde": 251.852,
+   "hasta": 255.133,
+   "duracion_s": 3.281,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 49,
+   "texto": "pero ojo que",
+   "desde": 256.433,
+   "hasta": 256.953,
+   "duracion_s": 0.52,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "loop: falta una pregunta",
+   "material_apoyo": null
+  },
+  {
+   "n": 50,
+   "texto": "eso no es todo todavía falta una pregunta",
+   "desde": 257.853,
+   "hasta": 260.494,
+   "duracion_s": 2.641,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 51,
+   "texto": "muy muy muy importante y esa pregunta es",
+   "desde": 261.274,
+   "hasta": 264.034,
+   "duracion_s": 2.76,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 52,
+   "texto": "el botón nuevo afecta otras partes de la aplicación",
+   "desde": 265.114,
+   "hasta": 268.455,
+   "duracion_s": 3.341,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "la pregunta extra",
+   "material_apoyo": null
+  },
+  {
+   "n": 53,
+   "texto": "tal vez haya que agregarlo al menú o tal vez tiene que respetar los permisos de cada usuario o tal vez la pantalla ya tiene filtros que el archivo tiene que usar",
+   "desde": 270.015,
+   "hasta": 279.417,
+   "duracion_s": 9.402,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "tres ejemplos: menu, permisos, filtros",
+   "material_apoyo": null
+  },
+  {
+   "n": 54,
+   "texto": "Por eso, en el método PEBRABOT, antes de cerrar el contrato, o sea el acuerdo, el director técnico, que es una inteligencia artificial, revisa el proyecto y busca qué partes existentes podrían necesitar cambios para que todo funcione bien en conjunto.",
+   "desde": 280.317,
+   "hasta": 295.563,
+   "duracion_s": 15.246,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "concepto: Director Tecnico (IA) revisa el proyecto",
+   "material_apoyo": null
+  },
+  {
+   "n": 55,
+   "texto": "Entonces, si encuentran archivos o partes relacionadas, los incluyen el alcance de esa tarea.",
+   "desde": 296.463,
+   "hasta": 301.785,
+   "duracion_s": 5.322,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 56,
+   "texto": "Y si no encuentran ninguna, simplemente te lo dice y te explica por qué.",
+   "desde": 302.185,
+   "hasta": 305.847,
+   "duracion_s": 3.662,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 57,
+   "texto": "Así, no queda ninguna parte importante bajo un misterioso lo veremos después.",
+   "desde": 306.925,
+   "hasta": 312.029,
+   "duracion_s": 5.104,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I7",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "REVELACION / concepto con nombre"
+   ],
+   "notas": "remate: \"lo veremos despues\"",
+   "material_apoyo": null
+  },
+  {
+   "n": 58,
+   "texto": "Por ejemplo,",
+   "desde": 312.77,
+   "hasta": 313.29,
+   "duracion_s": 0.52,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 59,
+   "texto": "mira este acuerdo.",
+   "desde": 314.191,
+   "hasta": 315.091,
+   "duracion_s": 0.9,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 60,
+   "texto": "Agrega un botón para exportar pedidos.",
+   "desde": 317.093,
+   "hasta": 319.074,
+   "duracion_s": 1.981,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "acuerdo vago, se puede mostrar escrito",
+   "material_apoyo": null
+  },
+  {
+   "n": 61,
+   "texto": "¿Sabes qué archivo crea?",
+   "desde": 319.094,
+   "hasta": 321.516,
+   "duracion_s": 2.422,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 62,
+   "texto": "No.",
+   "desde": 322.257,
+   "hasta": 322.417,
+   "duracion_s": 0.16,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "golpe \"No\"",
+   "material_apoyo": null
+  },
+  {
+   "n": 63,
+   "texto": "¿Sabes si exporta a todos",
+   "desde": 323.598,
+   "hasta": 325.099,
+   "duracion_s": 1.501,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 64,
+   "texto": "o solo a los filtrados?",
+   "desde": 325.899,
+   "hasta": 326.92,
+   "duracion_s": 1.021,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 65,
+   "texto": "Tampoco.",
+   "desde": 327.561,
+   "hasta": 327.941,
+   "duracion_s": 0.38,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "golpe \"Tampoco\"",
+   "material_apoyo": null
+  },
+  {
+   "n": 66,
+   "texto": "¿Sabes qué pasa si no hay pedidos?",
+   "desde": 327.961,
+   "hasta": 330.443,
+   "duracion_s": 2.482,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 67,
+   "texto": "No.",
+   "desde": 331.224,
+   "hasta": 331.464,
+   "duracion_s": 0.24,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "golpe \"No\"",
+   "material_apoyo": null
+  },
+  {
+   "n": 68,
+   "texto": "Cacha y todavía hay demasiadas preguntas.",
+   "desde": 333.405,
+   "hasta": 335.687,
+   "duracion_s": 2.282,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "\"Cacha\": chilenismo",
+   "material_apoyo": null
+  },
+  {
+   "n": 69,
+   "texto": "Ahora mira esta otra versión de",
+   "desde": 336.416,
+   "hasta": 338.117,
+   "duracion_s": 1.701,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 70,
+   "texto": "ese acuerdo.",
+   "desde": 339.017,
+   "hasta": 339.537,
+   "duracion_s": 0.52,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 71,
+   "texto": "Agrega un botón que descargue un Excel con los pedidos visibles después de aplicar los filtros.",
+   "desde": 340.958,
+   "hasta": 346.399,
+   "duracion_s": 5.441,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "acuerdo claro, se puede mostrar escrito",
+   "material_apoyo": null
+  },
+  {
+   "n": 72,
+   "texto": "Si no hay resultados,",
+   "desde": 346.919,
+   "hasta": 348.0,
+   "duracion_s": 1.081,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 73,
+   "texto": "muéstrame un mensaje y no descargues ningún archivo.",
+   "desde": 348.86,
+   "hasta": 351.901,
+   "duracion_s": 3.041,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 74,
+   "texto": "Cachai, este segundo acuerdo es mucho más claro.",
+   "desde": 353.061,
+   "hasta": 356.042,
+   "duracion_s": 2.981,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "\"Cachai\": chilenismo",
+   "material_apoyo": null
+  },
+  {
+   "n": 75,
+   "texto": "Podemos revisarlo y decir si eso es exactamente lo que quiero.",
+   "desde": 356.983,
+   "hasta": 360.764,
+   "duracion_s": 3.781,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 76,
+   "texto": "esto no significa que ya la función está construida sino que significa que ahora tienes una descripción",
+   "desde": 361.982,
+   "hasta": 367.666,
+   "duracion_s": 5.684,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 77,
+   "texto": "muy detallada que puedes aprobar",
+   "desde": 368.527,
+   "hasta": 370.568,
+   "duracion_s": 2.041,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I8",
+   "funciones_posibles": [
+    "CONTRASTE / negación",
+    "DEMOSTRACION"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 78,
+   "texto": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad",
+   "desde": 371.469,
+   "hasta": 389.341,
+   "duracion_s": 17.872,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "regla clave: Fase A bloqueante; frase larga sin pausas",
+   "material_apoyo": null
+  },
+  {
+   "n": 79,
+   "texto": "es este acuerdo.",
+   "desde": 390.527,
+   "hasta": 391.268,
+   "duracion_s": 0.741,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 80,
+   "texto": "En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú,",
+   "desde": 392.008,
+   "hasta": 396.032,
+   "duracion_s": 4.024,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "Product Owner = tu",
+   "material_apoyo": null
+  },
+  {
+   "n": 81,
+   "texto": "eres la persona que decide qué cosa, qué funciones necesita el producto.",
+   "desde": 396.913,
+   "hasta": 401.597,
+   "duracion_s": 4.684,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 82,
+   "texto": "Si el contrato dice todos los pedidos y tú querías solo los que están filtrados,",
+   "desde": 402.118,
+   "hasta": 406.141,
+   "duracion_s": 4.023,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 83,
+   "texto": "lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código.",
+   "desde": 406.862,
+   "hasta": 411.666,
+   "duracion_s": 4.804,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 84,
+   "texto": "¿Por qué?",
+   "desde": 411.686,
+   "hasta": 412.867,
+   "duracion_s": 1.181,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "toma 1 de \"Por que?\", cortada (repetida en 86-87)",
+   "material_apoyo": null
+  },
+  {
+   "n": 85,
+   "texto": "Porque cambiar una frase en este punto es muy sencillo.",
+   "desde": 413.087,
+   "hasta": 415.99,
+   "duracion_s": 2.903,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "toma 1 (repetida en 87)",
+   "material_apoyo": null
+  },
+  {
+   "n": 86,
+   "texto": "¿Por qué?",
+   "desde": 419.556,
+   "hasta": 419.916,
+   "duracion_s": 0.36,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "toma 2",
+   "material_apoyo": null
+  },
+  {
+   "n": 87,
+   "texto": "Porque cambiar una frase en este punto es muy sencillo,",
+   "desde": 420.276,
+   "hasta": 423.518,
+   "duracion_s": 3.242,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 88,
+   "texto": "pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo.",
+   "desde": 424.298,
+   "hasta": 434.183,
+   "duracion_s": 9.885,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "remate: cuesta mucho mas despues",
+   "material_apoyo": null
+  },
+  {
+   "n": 89,
+   "texto": "Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+   "desde": 435.063,
+   "hasta": 443.167,
+   "duracion_s": 8.104,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "cierre de la idea del metodo",
+   "material_apoyo": null
+  },
+  {
+   "n": 90,
+   "texto": "Ahora repasemos el ejemplo.",
+   "desde": 446.067,
+   "hasta": 447.928,
+   "duracion_s": 1.861,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 91,
+   "texto": "Queríamos un botón para exportar pedidos.",
+   "desde": 448.528,
+   "hasta": 450.73,
+   "duracion_s": 2.202,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 92,
+   "texto": "Ok.",
+   "desde": 451.35,
+   "hasta": 452.731,
+   "duracion_s": 1.381,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF",
+    "PASOS"
+   ],
+   "notas": "\"Ok.\" muletilla",
+   "material_apoyo": null
+  },
+  {
+   "n": 93,
+   "texto": "Antes del código,",
+   "desde": 452.811,
+   "hasta": 453.611,
+   "duracion_s": 0.8,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 94,
+   "texto": "aclaramos qué pedidos va a exportar, qué archivos va a entregar y qué pasa si no hay resultados.",
+   "desde": 454.492,
+   "hasta": 460.455,
+   "duracion_s": 5.963,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 95,
+   "texto": "Después revisamos qué otras partes de la aplicación podrían verse afectadas por este cambio.",
+   "desde": 461.576,
+   "hasta": 466.239,
+   "duracion_s": 4.663,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 96,
+   "texto": "Y recién cuando el product owner, o sea tú, aprueba ese contrato, el trabajo puede avanzar.",
+   "desde": 467.019,
+   "hasta": 473.183,
+   "duracion_s": 6.164,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I10",
+   "funciones_posibles": [
+    "PAYOFF",
+    "PASOS"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 97,
+   "texto": "Ahora piensen una función que quieras agregar a tu aplicación",
+   "desde": 476.067,
+   "hasta": 479.19,
+   "duracion_s": 3.123,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "\"piensen\" (plural, el resto es tu)",
+   "material_apoyo": null
+  },
+  {
+   "n": 98,
+   "texto": "y preguntate ¿Puedo explicar en detalle qué debe hacer, qué resultado debe entregar y qué pasa si algo sale mal?",
+   "desde": 482.893,
+   "hasta": 490.04,
+   "duracion_s": 7.147,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 99,
+   "texto": "y si quieres practicar puedes escribir tu ejemplo acá en los comentarios y",
+   "desde": 491.201,
+   "hasta": 495.442,
+   "duracion_s": 4.241,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 100,
+   "texto": "puedes utilizar esta frase algo así como quiero que mi aplicación XXX haga",
+   "desde": 496.282,
+   "hasta": 501.463,
+   "duracion_s": 5.181,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "plantilla de la frase: se puede mostrar escrita",
+   "material_apoyo": null
+  },
+  {
+   "n": 101,
+   "texto": "tal cosa y si ocurre",
+   "desde": 502.423,
+   "hasta": 504.164,
+   "duracion_s": 1.741,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 102,
+   "texto": "esto entonces debe hacer esto otro",
+   "desde": 505.024,
+   "hasta": 507.424,
+   "duracion_s": 2.4,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 103,
+   "texto": "en el próximo vídeo vamos a ver cómo pensar en los riesgos",
+   "desde": 509.065,
+   "hasta": 512.786,
+   "duracion_s": 3.721,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "loop al proximo video",
+   "material_apoyo": null
+  },
+  {
+   "n": 104,
+   "texto": "para mitigarlos y cómo preparar pruebas para intentar encontrar fallas antes de construir nada",
+   "desde": 513.526,
+   "hasta": 519.487,
+   "duracion_s": 5.961,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 105,
+   "texto": "Sígueme para más.",
+   "desde": 520.731,
+   "hasta": 521.467,
+   "duracion_s": 0.736,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "CTA final",
+   "material_apoyo": null
+  }
+ ],
+ "faltan": [
+  "PRUEBA: no hay cifras ni autoridad en el material",
+  "HISTORIA: no hay historia personal",
+  "b-roll y capturas: el material no trae ninguno; todo apoyo visual sale de graficos"
+ ]
+}

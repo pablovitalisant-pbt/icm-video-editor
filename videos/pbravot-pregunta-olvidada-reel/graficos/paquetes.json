@@ -1,0 +1,642 @@
+{
+  "video": "pbravot-pregunta-olvidada-reel",
+  "duracion_s": 43.687,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 2,
+      "funcion": "PUNTO numerado / REVELACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Falta una pregunta muy importante",
+      "texto_hablado": "eso no es todo todavía falta una pregunta muy muy muy importante y esa pregunta es",
+      "desde_s": 2.167,
+      "hasta_s": 5.87,
+      "duracion_s": 3.703,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 2.317,
+          "palabra": "pregunta",
+          "que": "falta una pregunta"
+        },
+        {
+          "n": 2,
+          "t": 3.813,
+          "palabra": "importante",
+          "que": "muy, muy, muy importante"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "una",
+          "inicio": 2.278,
+          "fin": 2.365
+        },
+        {
+          "texto": "pregunta",
+          "inicio": 2.417,
+          "fin": 2.87
+        },
+        {
+          "texto": "muy",
+          "inicio": 3.148,
+          "fin": 3.287
+        },
+        {
+          "texto": "muy",
+          "inicio": 3.409,
+          "fin": 3.548
+        },
+        {
+          "texto": "muy",
+          "inicio": 3.739,
+          "fin": 3.843
+        },
+        {
+          "texto": "importante",
+          "inicio": 3.913,
+          "fin": 4.383
+        },
+        {
+          "texto": "y",
+          "inicio": 4.4,
+          "fin": 4.417
+        },
+        {
+          "texto": "esa",
+          "inicio": 4.73,
+          "fin": 4.887
+        },
+        {
+          "texto": "pregunta",
+          "inicio": 4.957,
+          "fin": 5.322
+        },
+        {
+          "texto": "es",
+          "inicio": 5.426,
+          "fin": 5.548
+        },
+        {
+          "texto": "el",
+          "inicio": 5.87,
+          "fin": 5.922
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 4,
+      "funcion": "PUNTO numerado / REVELACION",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "La pregunta: ¿el botón nuevo afecta otras partes de la aplicación? Menú, permisos, filtros",
+      "texto_hablado": "el botón nuevo afecta otras partes de la aplicación tal vez haya que agregarlo al menú o tal vez tiene que respetar los permisos de cada usuario o tal vez la pantalla ya tiene filtros que el archivo tiene que usar",
+      "desde_s": 6.525,
+      "hasta_s": 17.252,
+      "duracion_s": 10.727,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 6.675,
+          "palabra": "afecta",
+          "que": "¿el botón nuevo afecta otras partes de la app?"
+        },
+        {
+          "n": 2,
+          "t": 10.187,
+          "palabra": "menú",
+          "que": "el menú"
+        },
+        {
+          "n": 3,
+          "t": 12.466,
+          "palabra": "permisos",
+          "que": "los permisos de cada usuario"
+        },
+        {
+          "n": 4,
+          "t": 15.232,
+          "palabra": "filtros",
+          "que": "los filtros de la pantalla"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "afecta",
+          "inicio": 6.775,
+          "fin": 7.192
+        },
+        {
+          "texto": "otras",
+          "inicio": 7.436,
+          "fin": 7.662
+        },
+        {
+          "texto": "partes",
+          "inicio": 7.853,
+          "fin": 8.131
+        },
+        {
+          "texto": "de",
+          "inicio": 8.166,
+          "fin": 8.236
+        },
+        {
+          "texto": "la",
+          "inicio": 8.27,
+          "fin": 8.323
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 8.357,
+          "fin": 8.775
+        },
+        {
+          "texto": "tal",
+          "inicio": 9.017,
+          "fin": 9.139
+        },
+        {
+          "texto": "vez",
+          "inicio": 9.174,
+          "fin": 9.278
+        },
+        {
+          "texto": "haya",
+          "inicio": 9.33,
+          "fin": 9.504
+        },
+        {
+          "texto": "que",
+          "inicio": 9.539,
+          "fin": 9.609
+        },
+        {
+          "texto": "agregarlo",
+          "inicio": 9.643,
+          "fin": 10.061
+        },
+        {
+          "texto": "al",
+          "inicio": 10.183,
+          "fin": 10.252
+        },
+        {
+          "texto": "menú",
+          "inicio": 10.287,
+          "fin": 10.601
+        },
+        {
+          "texto": "o",
+          "inicio": 10.931,
+          "fin": 10.966
+        },
+        {
+          "texto": "tal",
+          "inicio": 11.018,
+          "fin": 11.192
+        },
+        {
+          "texto": "vez",
+          "inicio": 11.227,
+          "fin": 11.366
+        },
+        {
+          "texto": "tiene",
+          "inicio": 11.54,
+          "fin": 11.749
+        },
+        {
+          "texto": "que",
+          "inicio": 11.801,
+          "fin": 11.888
+        },
+        {
+          "texto": "respetar",
+          "inicio": 11.957,
+          "fin": 12.357
+        },
+        {
+          "texto": "los",
+          "inicio": 12.427,
+          "fin": 12.497
+        },
+        {
+          "texto": "permisos",
+          "inicio": 12.566,
+          "fin": 12.897
+        },
+        {
+          "texto": "de",
+          "inicio": 12.931,
+          "fin": 13.001
+        },
+        {
+          "texto": "cada",
+          "inicio": 13.07,
+          "fin": 13.192
+        },
+        {
+          "texto": "usuario",
+          "inicio": 13.227,
+          "fin": 13.662
+        },
+        {
+          "texto": "o",
+          "inicio": 13.957,
+          "fin": 13.992
+        },
+        {
+          "texto": "tal",
+          "inicio": 14.027,
+          "fin": 14.149
+        },
+        {
+          "texto": "vez",
+          "inicio": 14.166,
+          "fin": 14.27
+        },
+        {
+          "texto": "la",
+          "inicio": 14.323,
+          "fin": 14.357
+        },
+        {
+          "texto": "pantalla",
+          "inicio": 14.41,
+          "fin": 14.81
+        },
+        {
+          "texto": "ya",
+          "inicio": 14.879,
+          "fin": 14.983
+        },
+        {
+          "texto": "tiene",
+          "inicio": 15.036,
+          "fin": 15.21
+        },
+        {
+          "texto": "filtros",
+          "inicio": 15.332,
+          "fin": 15.61
+        },
+        {
+          "texto": "que",
+          "inicio": 15.628,
+          "fin": 15.68
+        },
+        {
+          "texto": "el",
+          "inicio": 15.767,
+          "fin": 15.889
+        },
+        {
+          "texto": "archivo",
+          "inicio": 15.923,
+          "fin": 16.323
+        },
+        {
+          "texto": "tiene",
+          "inicio": 16.532,
+          "fin": 16.723
+        },
+        {
+          "texto": "que",
+          "inicio": 16.776,
+          "fin": 16.845
+        },
+        {
+          "texto": "usar",
+          "inicio": 16.897,
+          "fin": 17.037
+        },
+        {
+          "texto": "Por",
+          "inicio": 17.252,
+          "fin": 17.357
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 6,
+      "funcion": "PUNTO numerado / REVELACION",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "El Director Técnico, una IA, revisa el proyecto y busca qué partes podrían cambiar",
+      "texto_hablado": "Por eso, en el método PEBRABOT, antes de cerrar el contrato, o sea el acuerdo, el director técnico, que es una inteligencia artificial, revisa el proyecto y busca qué partes existentes podrían necesitar cambios para que todo funcione bien en conjunto.",
+      "desde_s": 21.456,
+      "hasta_s": 30.174,
+      "duracion_s": 8.718,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 21.606,
+          "palabra": "técnico",
+          "que": "el Director Técnico es una IA"
+        },
+        {
+          "n": 2,
+          "t": 23.903,
+          "palabra": "revisa",
+          "que": "revisa el proyecto y busca partes afectadas"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "técnico,",
+          "inicio": 21.706,
+          "fin": 22.106
+        },
+        {
+          "texto": "que",
+          "inicio": 22.385,
+          "fin": 22.472
+        },
+        {
+          "texto": "es",
+          "inicio": 22.524,
+          "fin": 22.629
+        },
+        {
+          "texto": "una",
+          "inicio": 22.663,
+          "fin": 22.768
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 22.803,
+          "fin": 23.22
+        },
+        {
+          "texto": "artificial,",
+          "inicio": 23.237,
+          "fin": 23.707
+        },
+        {
+          "texto": "revisa",
+          "inicio": 24.003,
+          "fin": 24.35
+        },
+        {
+          "texto": "el",
+          "inicio": 24.42,
+          "fin": 24.472
+        },
+        {
+          "texto": "proyecto",
+          "inicio": 24.542,
+          "fin": 24.977
+        },
+        {
+          "texto": "y",
+          "inicio": 24.995,
+          "fin": 25.012
+        },
+        {
+          "texto": "busca",
+          "inicio": 25.308,
+          "fin": 25.603
+        },
+        {
+          "texto": "qué",
+          "inicio": 25.673,
+          "fin": 25.777
+        },
+        {
+          "texto": "partes",
+          "inicio": 25.847,
+          "fin": 26.143
+        },
+        {
+          "texto": "existentes",
+          "inicio": 26.23,
+          "fin": 26.804
+        },
+        {
+          "texto": "podrían",
+          "inicio": 26.874,
+          "fin": 27.152
+        },
+        {
+          "texto": "necesitar",
+          "inicio": 27.204,
+          "fin": 27.639
+        },
+        {
+          "texto": "cambios",
+          "inicio": 27.778,
+          "fin": 28.039
+        },
+        {
+          "texto": "para",
+          "inicio": 28.109,
+          "fin": 28.23
+        },
+        {
+          "texto": "que",
+          "inicio": 28.3,
+          "fin": 28.387
+        },
+        {
+          "texto": "todo",
+          "inicio": 28.439,
+          "fin": 28.596
+        },
+        {
+          "texto": "funcione",
+          "inicio": 28.683,
+          "fin": 29.066
+        },
+        {
+          "texto": "bien",
+          "inicio": 29.136,
+          "fin": 29.292
+        },
+        {
+          "texto": "en",
+          "inicio": 29.466,
+          "fin": 29.536
+        },
+        {
+          "texto": "conjunto.",
+          "inicio": 29.588,
+          "fin": 29.988
+        },
+        {
+          "texto": "Entonces,",
+          "inicio": 30.174,
+          "fin": 30.557
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 8,
+      "funcion": "PUNTO numerado / REVELACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Si encuentra partes relacionadas, entran en la tarea; si no, te explica por qué",
+      "texto_hablado": "Entonces, si encuentran archivos o partes relacionadas, los incluyen el alcance de esa tarea. Y si no encuentran ninguna, simplemente te lo dice y te explica por qué.",
+      "desde_s": 33.247,
+      "hasta_s": 38.417,
+      "duracion_s": 5.17,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 33.397,
+          "palabra": "alcance",
+          "que": "lo que encuentra entra en el alcance de la tarea"
+        },
+        {
+          "n": 2,
+          "t": 37.337,
+          "palabra": "explica",
+          "que": "si no encuentra nada, te explica por qué"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "el",
+          "inicio": 33.358,
+          "fin": 33.428
+        },
+        {
+          "texto": "alcance",
+          "inicio": 33.497,
+          "fin": 33.95
+        },
+        {
+          "texto": "de",
+          "inicio": 34.002,
+          "fin": 34.089
+        },
+        {
+          "texto": "esa",
+          "inicio": 34.297,
+          "fin": 34.471
+        },
+        {
+          "texto": "tarea.",
+          "inicio": 34.523,
+          "fin": 34.802
+        },
+        {
+          "texto": "Y",
+          "inicio": 34.965,
+          "fin": 35.0
+        },
+        {
+          "texto": "si",
+          "inicio": 35.053,
+          "fin": 35.105
+        },
+        {
+          "texto": "no",
+          "inicio": 35.123,
+          "fin": 35.175
+        },
+        {
+          "texto": "encuentran",
+          "inicio": 35.192,
+          "fin": 35.523
+        },
+        {
+          "texto": "ninguna,",
+          "inicio": 35.575,
+          "fin": 35.818
+        },
+        {
+          "texto": "simplemente",
+          "inicio": 36.149,
+          "fin": 36.636
+        },
+        {
+          "texto": "te",
+          "inicio": 36.723,
+          "fin": 36.81
+        },
+        {
+          "texto": "lo",
+          "inicio": 36.844,
+          "fin": 36.897
+        },
+        {
+          "texto": "dice",
+          "inicio": 36.949,
+          "fin": 37.157
+        },
+        {
+          "texto": "y",
+          "inicio": 37.175,
+          "fin": 37.192
+        },
+        {
+          "texto": "te",
+          "inicio": 37.35,
+          "fin": 37.419
+        },
+        {
+          "texto": "explica",
+          "inicio": 37.437,
+          "fin": 37.784
+        },
+        {
+          "texto": "por",
+          "inicio": 37.837,
+          "fin": 37.941
+        },
+        {
+          "texto": "qué.",
+          "inicio": 37.993,
+          "fin": 38.15
+        },
+        {
+          "texto": "Así,",
+          "inicio": 38.417,
+          "fin": 38.609
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "momento": 10,
+      "funcion": "PUNTO numerado / REVELACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Nada queda bajo un misterioso 'lo veremos después'",
+      "texto_hablado": "Así, no queda ninguna parte importante bajo un misterioso lo veremos después.",
+      "desde_s": 41.622,
+      "hasta_s": 42.861,
+      "duracion_s": 1.239,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 41.772,
+          "palabra": "veremos",
+          "que": "nada queda para 'lo veremos después'"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "veremos",
+          "inicio": 41.872,
+          "fin": 42.203
+        },
+        {
+          "texto": "después.",
+          "inicio": 42.273,
+          "fin": 42.621
+        },
+        {
+          "texto": "Sígueme",
+          "inicio": 42.861,
+          "fin": 43.145
+        }
+      ]
+    }
+  ]
+}

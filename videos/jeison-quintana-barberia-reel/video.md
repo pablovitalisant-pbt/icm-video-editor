@@ -1,0 +1,38 @@
+# jeison-quintana-barberia-reel
+
+- id: jeison-quintana-barberia-reel
+- fecha: 2026-10-31
+- idioma: es
+- estilo_edicion: maccim-pr
+- estilo_graficos: maccim-pr
+- marca: ninguna
+- logo: no
+- formato: reel
+- carpeta del material: C:\Users\pablo\Downloads\barber
+- video principal: ninguno (sin voz)
+- material de apoyo (todos 478 × 850 vertical, VFR, de WhatsApp):
+  - VID-20261030-WA0000.mp4 (40,2 s): perfilado de barba con máquina roja y verde, cliente con mechón rojo; al final, navaja con el cliente recostado. Proceso.
+  - VID-20261030-WA0001.mp4 (4,0 s): cliente de frente sin cortar (antes).
+  - VID-20261030-WA0003.mp4 (5,1 s): toalla roja caliente sobre la cara. Detalle.
+  - VID-20261030-WA0004.mp4 (8,0 s): cliente joven con fade terminado, giro de perfil. Resultado.
+  - VID-20261030-WA0005.mp4 (11,3 s): cliente con barba terminada, giros. Resultado.
+  - VID-20261030-WA0006.mp4 (53,2 s, sin audio, marca de agua de CapCut): ritual de toalla y café, plano general. Proceso / ambiente.
+- musica: C:\Users\pablo\Documents\icm-video-editor\videos\jeison-quintana-barberia-reel\ingesta\Barbershop_Swagger.m4a (Suno, de Pablo; 151,6 s, opus 48 kHz). Golpes graves medidos: 7,2 s (primer boom), 12,0 s, 15,8 s (entra el beat entero). Pablo: recortar el principio y entrar con fundido
+- que parte se edita: todo el material (reel de presentación de la barbería)
+- avisos: todos VFR (montar.py los normaliza a 30 fps); resolución baja 478 × 850 (se escala a 1080 × 1920); WA0006 trae la marca de agua de CapCut abajo a la izquierda.
+- broll_ia: 0
+- broll_propio: todos
+- broll_ia_modo: texto
+- broll_referencias: ninguna
+- broll_clips: ninguno (todo el material es de la barbería y se usa como planos del montaje)
+- narracion: texto (B02: el material no trae habla a cámara; A-052)
+- cliente: barbería de Jeison Quintana, Arica (dato del pedido)
+- clips:
+  - C:\Users\pablo\Downloads\barber\VID-20261030-WA0000.mp4 · 40,2 s · 478x850 · con audio (canción ajena de fondo)
+  - C:\Users\pablo\Downloads\barber\VID-20261030-WA0001.mp4 · 4,0 s · 478x850 · con audio
+  - C:\Users\pablo\Downloads\barber\VID-20261030-WA0002.mp4 · 121,0 s · 478x850 · con audio (ambiente)
+  - C:\Users\pablo\Downloads\barber\VID-20261030-WA0003.mp4 · 5,1 s · 478x850 · con audio
+  - C:\Users\pablo\Downloads\barber\VID-20261030-WA0004.mp4 · 8,0 s · 478x850 · con audio
+  - C:\Users\pablo\Downloads\barber\VID-20261030-WA0005.mp4 · 11,3 s · 478x850 · con audio
+  - C:\Users\pablo\Downloads\barber\VID-20261030-WA0006.mp4 · 53,2 s · 478x850 · sin audio
+- musica_desde: 2.2 (la pista arranca en su segundo 2,2 con fundido de entrada de 1,5 s: primer golpe en el 5,0 s del video, beat entero en el 13,6 s; medido con paso bajo 120 Hz)

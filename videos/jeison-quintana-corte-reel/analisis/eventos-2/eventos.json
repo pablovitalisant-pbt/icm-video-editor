@@ -1,0 +1,34 @@
+{
+  "video": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.21.08 PM.mp4",
+  "desde": 0.0,
+  "hasta": 710.603438,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 21310,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 202.930011,
+      "fin_s": 202.930011,
+      "pico_s": 202.930011,
+      "pico": 4.262,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 1,
+    "n_quietos": 0,
+    "n_cortes": 1,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 0.084,
+    "mediana_entre_eventos_s": null,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

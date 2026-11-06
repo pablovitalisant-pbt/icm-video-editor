@@ -1,0 +1,53 @@
+{
+ "referencia": "tayloredbeauty-il-C_jOqyIyEvs",
+ "fecha": "2026-11-04",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -20.3,
+   "rango_lra": 19.6,
+   "pico_verdadero_dbtp": -1.0
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": -22.1,
+   "resto_con_voz_dbfs": -30.7,
+   "voz_dbfs": -26.9,
+   "voz_sobre_fondo_db": -4.8
+  },
+  "habla": {
+   "palabras": 14,
+   "duracion_s": 13.3,
+   "palabras_por_s": 1.05,
+   "tiempo_hablando_pct": 77.5
+  },
+  "lectura": "diálogo en inglés de un audio en tendencia desde 8,9 s, no es narración de quien hace el video"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [],
+  "bajo_la_voz_db": 1.8,
+  "ducking_db": null,
+  "tempo_bpm": null,
+  "medida": {
+   "hay_musica_herramienta": false,
+   "cobertura": 0.0
+  },
+  "lectura": "Música sostenida de principio a fin (cama grave/media continua en el espectrograma, sin cortes); encima va un audio de diálogo en inglés desde 8,9 s (audio en tendencia, no narración). Los cortes caen cada ~1,0 s, regulares: siguen el pulso de la pista, no las palabras.",
+  "nota": "musica.py no dio tramos (la pista y el diálogo quedan mezclados en el resto). Manda lo declarado (A-030). Nivel estimado con voz.json: resto -22,1 LUFS contra voz -20,3 LUFS -> la música va ~1,8 dB bajo el diálogo; tempo no medido."
+ },
+ "efectos": {
+  "candidatos": 4,
+  "clasificados": {
+   "FOLEY": 4
+  },
+  "disenados": 0,
+  "lectura": "ningún efecto diseñado: los 4 candidatos son sonido real de los aparatos (espátula ultrasónica 1,2 s; alta frecuencia 13,8-14,9 s)"
+ },
+ "reglas_sincronia": [
+  "los cambios de imagen caen en el pulso de la música, cada ~1 s, aunque haya diálogo encima"
+ ],
+ "mezcla": {
+  "resto_lufs": -22.1,
+  "voz_lufs": -20.3
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\pbravot-software-ia-sin-perder-control-largo\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\pbravot-software-ia-sin-perder-control-largo\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -14.0,
+    "lra": 4.2,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -29.9,
+    "rango_lra": 4.1,
+    "piso_lufs": -32.1,
+    "pico_verdadero_dbtp": -7.4
+  },
+  "salida": {
+    "integrado_lufs": -14.5,
+    "rango_lra": 2.7,
+    "piso_lufs": -15.9,
+    "pico_verdadero_dbtp": -1.4
+  },
+  "rama": "sin_compresor",
+  "margen_db": null,
+  "ganancia_db": 17.1,
+  "bajada_limitador_db": 10.8,
+  "aviso": null,
+  "cumple": true
+}

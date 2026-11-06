@@ -1,0 +1,16 @@
+{
+  "video": {
+    "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravot-tres-preguntas-reel\\render\\persona.mp4",
+    "tamano": 74605121,
+    "fecha": 1791833824334.0662
+  },
+  "fps": 30.0,
+  "cuadros": 1343,
+  "ancho": 1080,
+  "alto": 1920,
+  "borde": 12,
+  "ratio": 0.25,
+  "hasta": null,
+  "segundos": 44.767,
+  "ms_por_cuadro": 623.7
+}

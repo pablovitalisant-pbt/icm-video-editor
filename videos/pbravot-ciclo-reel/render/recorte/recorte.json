@@ -1,0 +1,16 @@
+{
+  "video": {
+    "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravot-ciclo-reel\\render\\persona.mp4",
+    "tamano": 116006708,
+    "fecha": 1791780170297.055
+  },
+  "fps": 30.0,
+  "cuadros": 1998,
+  "ancho": 1080,
+  "alto": 1920,
+  "borde": 12,
+  "ratio": 0.25,
+  "hasta": null,
+  "segundos": 66.6,
+  "ms_por_cuadro": 289.8
+}

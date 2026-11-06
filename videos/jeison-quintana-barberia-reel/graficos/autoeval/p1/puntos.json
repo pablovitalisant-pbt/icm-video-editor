@@ -1,0 +1,357 @@
+{
+  "video": "jeison-quintana-barberia-reel",
+  "pasada": 1,
+  "candidato": "render/candidato.mp4",
+  "bordes": [
+    {
+      "id": "g01-entra",
+      "nn": "01",
+      "t": 0.0,
+      "desde": 0.0,
+      "hasta": 1.5,
+      "que": [
+        "grafico g01 entra"
+      ],
+      "marcas": [
+        0.0
+      ],
+      "imagen": "bordes/01.png"
+    },
+    {
+      "id": "g01-sale+corte-1+g02-entra",
+      "nn": "02",
+      "t": 2.28,
+      "desde": 0.78,
+      "hasta": 4.1,
+      "que": [
+        "grafico g01 sale",
+        "corte entre_tramos, tramo 2.6 → 5.1",
+        "grafico g02 entra"
+      ],
+      "marcas": [
+        2.28,
+        2.6
+      ],
+      "imagen": "bordes/02.png"
+    },
+    {
+      "id": "g02-sale+corte-2+g03-entra",
+      "nn": "03",
+      "t": 4.78,
+      "desde": 3.28,
+      "hasta": 6.6,
+      "que": [
+        "grafico g02 sale",
+        "corte entre_tramos, tramo 5.1 → 8.1",
+        "grafico g03 entra"
+      ],
+      "marcas": [
+        4.78,
+        5.1,
+        6.533
+      ],
+      "imagen": "bordes/03.png"
+    },
+    {
+      "id": "g03-sale+corte-3+g04-entra",
+      "nn": "04",
+      "t": 7.78,
+      "desde": 6.28,
+      "hasta": 9.6,
+      "que": [
+        "grafico g03 sale",
+        "corte entre_tramos, tramo 8.1 → 11.1",
+        "grafico g04 entra"
+      ],
+      "marcas": [
+        6.533,
+        7.78,
+        8.1
+      ],
+      "imagen": "bordes/04.png"
+    },
+    {
+      "id": "g04-sale+corte-4+g05-entra",
+      "nn": "05",
+      "t": 10.78,
+      "desde": 9.28,
+      "hasta": 12.6,
+      "que": [
+        "grafico g04 sale",
+        "corte entre_tramos, tramo 11.1 → 13.1",
+        "grafico g05 entra"
+      ],
+      "marcas": [
+        10.78,
+        11.1
+      ],
+      "imagen": "bordes/05.png"
+    },
+    {
+      "id": "g05-sale+corte-5+g06-entra",
+      "nn": "06",
+      "t": 12.78,
+      "desde": 11.28,
+      "hasta": 14.6,
+      "que": [
+        "grafico g05 sale",
+        "corte entre_tramos, tramo 13.1 → 14.9",
+        "grafico g06 entra"
+      ],
+      "marcas": [
+        12.78,
+        13.1
+      ],
+      "imagen": "bordes/06.png"
+    },
+    {
+      "id": "g06-sale+corte-6+g07-entra",
+      "nn": "07",
+      "t": 14.58,
+      "desde": 13.08,
+      "hasta": 16.4,
+      "que": [
+        "grafico g06 sale",
+        "corte entre_tramos, tramo 14.9 → 17.5",
+        "grafico g07 entra"
+      ],
+      "marcas": [
+        13.1,
+        14.58,
+        14.9
+      ],
+      "imagen": "bordes/07.png"
+    },
+    {
+      "id": "g07-sale+corte-7+g08-entra",
+      "nn": "08",
+      "t": 17.18,
+      "desde": 15.68,
+      "hasta": 19.0,
+      "que": [
+        "grafico g07 sale",
+        "corte entre_tramos, tramo 17.5 → 20.5",
+        "grafico g08 entra"
+      ],
+      "marcas": [
+        17.18,
+        17.5
+      ],
+      "imagen": "bordes/08.png"
+    },
+    {
+      "id": "g08-sale+corte-8+g09-entra",
+      "nn": "09",
+      "t": 20.18,
+      "desde": 18.68,
+      "hasta": 22.0,
+      "que": [
+        "grafico g08 sale",
+        "corte entre_tramos, tramo 20.5 → 23.8",
+        "grafico g09 entra"
+      ],
+      "marcas": [
+        20.18,
+        20.5
+      ],
+      "imagen": "bordes/09.png"
+    },
+    {
+      "id": "g09-sale+corte-9+g10-entra",
+      "nn": "10",
+      "t": 23.48,
+      "desde": 21.98,
+      "hasta": 25.3,
+      "que": [
+        "grafico g09 sale",
+        "corte entre_tramos, tramo 23.8 → 26.8",
+        "grafico g10 entra"
+      ],
+      "marcas": [
+        23.48,
+        23.8
+      ],
+      "imagen": "bordes/10.png"
+    },
+    {
+      "id": "g10-sale+corte-10+g11-entra",
+      "nn": "11",
+      "t": 26.48,
+      "desde": 24.98,
+      "hasta": 28.3,
+      "que": [
+        "grafico g10 sale",
+        "corte entre_tramos, tramo 26.8 → 29.2",
+        "grafico g11 entra"
+      ],
+      "marcas": [
+        26.48,
+        26.8
+      ],
+      "imagen": "bordes/11.png"
+    },
+    {
+      "id": "g11-sale+corte-11+g12-entra",
+      "nn": "12",
+      "t": 28.88,
+      "desde": 27.38,
+      "hasta": 30.7,
+      "que": [
+        "grafico g11 sale",
+        "corte entre_tramos, tramo 29.2 → 31.2",
+        "grafico g12 entra"
+      ],
+      "marcas": [
+        28.88,
+        29.2
+      ],
+      "imagen": "bordes/12.png"
+    },
+    {
+      "id": "g12-sale+corte-12+g13-entra",
+      "nn": "13",
+      "t": 30.88,
+      "desde": 29.38,
+      "hasta": 32.7,
+      "que": [
+        "grafico g12 sale",
+        "corte entre_tramos, tramo 31.2 → 33.8",
+        "grafico g13 entra"
+      ],
+      "marcas": [
+        30.88,
+        31.2
+      ],
+      "imagen": "bordes/13.png"
+    },
+    {
+      "id": "g13-sale+corte-13+g14-entra",
+      "nn": "14",
+      "t": 33.48,
+      "desde": 31.98,
+      "hasta": 35.3,
+      "que": [
+        "grafico g13 sale",
+        "corte entre_tramos, tramo 33.8 → 37",
+        "grafico g14 entra"
+      ],
+      "marcas": [
+        33.48,
+        33.8
+      ],
+      "imagen": "bordes/14.png"
+    }
+  ],
+  "muestras": [
+    {
+      "id": "inicio",
+      "desde": 0.0,
+      "hasta": 2.0,
+      "imagen": "muestras/inicio.png"
+    },
+    {
+      "id": "fin",
+      "desde": 35.0,
+      "hasta": 37.0,
+      "imagen": "muestras/fin.png"
+    },
+    {
+      "id": "medio-1",
+      "desde": 8.25,
+      "hasta": 10.25,
+      "imagen": "muestras/medio-1.png"
+    },
+    {
+      "id": "medio-2",
+      "desde": 17.5,
+      "hasta": 19.5,
+      "imagen": "muestras/medio-2.png"
+    },
+    {
+      "id": "medio-3",
+      "desde": 26.75,
+      "hasta": 28.75,
+      "imagen": "muestras/medio-3.png"
+    }
+  ],
+  "medidas": {
+    "duracion_s": 37.0,
+    "duracion_esperada_s": 37.0,
+    "diferencia_s": 0.0,
+    "lufs": -21.0,
+    "pico_dbtp": -4.4,
+    "tramos": [
+      {
+        "desde": 0.0,
+        "hasta": 2.6,
+        "rms_db": -29.8
+      },
+      {
+        "desde": 2.6,
+        "hasta": 5.1,
+        "rms_db": -30.1
+      },
+      {
+        "desde": 5.1,
+        "hasta": 8.1,
+        "rms_db": -25.2
+      },
+      {
+        "desde": 8.1,
+        "hasta": 11.1,
+        "rms_db": -27.2
+      },
+      {
+        "desde": 11.1,
+        "hasta": 13.1,
+        "rms_db": -23.9
+      },
+      {
+        "desde": 13.1,
+        "hasta": 14.9,
+        "rms_db": -19.4
+      },
+      {
+        "desde": 14.9,
+        "hasta": 17.5,
+        "rms_db": -20.7
+      },
+      {
+        "desde": 17.5,
+        "hasta": 20.5,
+        "rms_db": -20.5
+      },
+      {
+        "desde": 20.5,
+        "hasta": 23.8,
+        "rms_db": -20.2
+      },
+      {
+        "desde": 23.8,
+        "hasta": 26.8,
+        "rms_db": -19.5
+      },
+      {
+        "desde": 26.8,
+        "hasta": 29.2,
+        "rms_db": -25.1
+      },
+      {
+        "desde": 29.2,
+        "hasta": 31.2,
+        "rms_db": -20.9
+      },
+      {
+        "desde": 31.2,
+        "hasta": 33.8,
+        "rms_db": -19.4
+      },
+      {
+        "desde": 33.8,
+        "hasta": 37.0,
+        "rms_db": -24.3
+      }
+    ],
+    "fallas": []
+  }
+}

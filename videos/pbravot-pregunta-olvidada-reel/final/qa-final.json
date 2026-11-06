@@ -1,0 +1,105 @@
+{
+  "archivo": "videos/pbravot-pregunta-olvidada-reel/final/FINAL.mp4",
+  "formato": "reel",
+  "ok": true,
+  "controles": [
+    {
+      "nombre": "dimensiones",
+      "ok": true,
+      "medido": "1080x1920",
+      "esperado": "1080x1920",
+      "detalle": ""
+    },
+    {
+      "nombre": "rotación",
+      "ok": true,
+      "medido": 0,
+      "esperado": 0,
+      "detalle": ""
+    },
+    {
+      "nombre": "fps",
+      "ok": true,
+      "medido": 30.0,
+      "esperado": 30,
+      "detalle": ""
+    },
+    {
+      "nombre": "códec de video",
+      "ok": true,
+      "medido": "h264",
+      "esperado": "h264",
+      "detalle": ""
+    },
+    {
+      "nombre": "pix_fmt",
+      "ok": true,
+      "medido": "yuv420p",
+      "esperado": "yuv420p",
+      "detalle": ""
+    },
+    {
+      "nombre": "códec de audio",
+      "ok": true,
+      "medido": "aac",
+      "esperado": "aac",
+      "detalle": ""
+    },
+    {
+      "nombre": "sample rate",
+      "ok": true,
+      "medido": 48000,
+      "esperado": 48000,
+      "detalle": ""
+    },
+    {
+      "nombre": "estéreo",
+      "ok": true,
+      "medido": 2,
+      "esperado": 2,
+      "detalle": ""
+    },
+    {
+      "nombre": "faststart",
+      "ok": true,
+      "medido": true,
+      "esperado": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "duración",
+      "ok": true,
+      "medido": 43.7,
+      "esperado": "≤ 180 s",
+      "detalle": ""
+    },
+    {
+      "nombre": "sincronía a/v",
+      "ok": true,
+      "medido": 0.013,
+      "esperado": "≤ 0.0333 s",
+      "detalle": ""
+    },
+    {
+      "nombre": "primer cuadro",
+      "ok": true,
+      "medido": 149.8,
+      "esperado": "no negro",
+      "detalle": ""
+    },
+    {
+      "nombre": "sonoridad",
+      "ok": true,
+      "medido": -15.9,
+      "esperado": "-15.7 ±1.0 LU",
+      "detalle": ""
+    },
+    {
+      "nombre": "pico",
+      "ok": true,
+      "medido": -4.1,
+      "esperado": "≤ -1.0 dBTP",
+      "detalle": ""
+    }
+  ]
+}

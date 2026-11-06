@@ -1,0 +1,196 @@
+{
+  "video": "podologia-angie-reel",
+  "pasada": 2,
+  "candidato": "render/candidato.mp4",
+  "bordes": [
+    {
+      "id": "g01-entra",
+      "nn": "01",
+      "t": 0.0,
+      "desde": 0.0,
+      "hasta": 1.5,
+      "que": [
+        "grafico g01 entra"
+      ],
+      "marcas": [
+        0.0,
+        0.833
+      ],
+      "imagen": "bordes/01.png"
+    },
+    {
+      "id": "g01-sale+corte-1+g02-entra",
+      "nn": "02",
+      "t": 2.6,
+      "desde": 1.1,
+      "hasta": 4.5,
+      "que": [
+        "grafico g01 sale",
+        "corte entre_tramos, tramo 3 → 6",
+        "grafico g02 entra"
+      ],
+      "marcas": [
+        2.6,
+        3.0,
+        4.0
+      ],
+      "imagen": "bordes/02.png"
+    },
+    {
+      "id": "g02-sale+corte-2+g03-entra",
+      "nn": "03",
+      "t": 5.6,
+      "desde": 4.1,
+      "hasta": 7.5,
+      "que": [
+        "grafico g02 sale",
+        "corte entre_tramos, tramo 6 → 10",
+        "grafico g03 entra"
+      ],
+      "marcas": [
+        5.6,
+        6.0,
+        6.9
+      ],
+      "imagen": "bordes/03.png"
+    },
+    {
+      "id": "g03-sale+corte-3+g04-entra",
+      "nn": "04",
+      "t": 9.6,
+      "desde": 8.1,
+      "hasta": 11.5,
+      "que": [
+        "grafico g03 sale",
+        "corte entre_tramos, tramo 10 → 12",
+        "grafico g04 entra"
+      ],
+      "marcas": [
+        9.6,
+        10.0
+      ],
+      "imagen": "bordes/04.png"
+    },
+    {
+      "id": "g04-sale+corte-4+g05-entra",
+      "nn": "05",
+      "t": 11.6,
+      "desde": 10.1,
+      "hasta": 13.5,
+      "que": [
+        "grafico g04 sale",
+        "corte entre_tramos, tramo 12 → 14.4",
+        "grafico g05 entra"
+      ],
+      "marcas": [
+        11.6,
+        12.0,
+        12.833
+      ],
+      "imagen": "bordes/05.png"
+    },
+    {
+      "id": "g05-sale+corte-5+g06-entra",
+      "nn": "06",
+      "t": 14.0,
+      "desde": 12.5,
+      "hasta": 15.5,
+      "que": [
+        "grafico g05 sale",
+        "corte entre_tramos, tramo 14.4 → 15.5",
+        "grafico g06 entra"
+      ],
+      "marcas": [
+        12.833,
+        14.0,
+        14.4
+      ],
+      "imagen": "bordes/06.png"
+    }
+  ],
+  "muestras": [
+    {
+      "id": "inicio",
+      "desde": 0.0,
+      "hasta": 2.0,
+      "imagen": "muestras/inicio.png"
+    },
+    {
+      "id": "fin",
+      "desde": 13.5,
+      "hasta": 15.5,
+      "imagen": "muestras/fin.png"
+    },
+    {
+      "id": "medio-1",
+      "desde": 2.875,
+      "hasta": 4.875,
+      "imagen": "muestras/medio-1.png"
+    },
+    {
+      "id": "medio-2",
+      "desde": 6.75,
+      "hasta": 8.75,
+      "imagen": "muestras/medio-2.png"
+    },
+    {
+      "id": "medio-3",
+      "desde": 10.625,
+      "hasta": 12.625,
+      "imagen": "muestras/medio-3.png"
+    }
+  ],
+  "medidas": {
+    "duracion_s": 15.5,
+    "duracion_esperada_s": 15.5,
+    "diferencia_s": 0.0,
+    "lufs": -14.4,
+    "pico_dbtp": -1.2,
+    "tramos": [
+      {
+        "desde": 0.0,
+        "hasta": 3.0,
+        "rms_db": -21.3
+      },
+      {
+        "desde": 3.0,
+        "hasta": 6.0,
+        "rms_db": -25.2
+      },
+      {
+        "desde": 6.0,
+        "hasta": 10.0,
+        "rms_db": -13.4
+      },
+      {
+        "desde": 10.0,
+        "hasta": 12.0,
+        "rms_db": -12.2
+      },
+      {
+        "desde": 12.0,
+        "hasta": 14.4,
+        "rms_db": -11.7
+      },
+      {
+        "desde": 14.4,
+        "hasta": 15.5,
+        "rms_db": -20.3
+      }
+    ],
+    "fallas": []
+  },
+  "heredados": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "inicio",
+    "fin",
+    "medio-1",
+    "medio-2",
+    "medio-3"
+  ]
+}

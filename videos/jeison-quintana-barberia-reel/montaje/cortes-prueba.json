@@ -1,0 +1,584 @@
+{
+  "narracion": "texto",
+  "segmentos": [
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+      "raw_desde": 8.0,
+      "raw_hasta": 10.6,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 2.6,
+      "tramo": 1,
+      "corte_antes": "inicio"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0001.mp4",
+      "raw_desde": 0.4,
+      "raw_hasta": 2.9,
+      "montaje_desde": 2.6,
+      "montaje_hasta": 5.1,
+      "tramo": 2,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+      "raw_desde": 31.0,
+      "raw_hasta": 34.0,
+      "montaje_desde": 5.1,
+      "montaje_hasta": 8.1,
+      "tramo": 3,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0000.mp4",
+      "raw_desde": 9.6,
+      "raw_hasta": 11.6,
+      "montaje_desde": 8.1,
+      "montaje_hasta": 10.1,
+      "tramo": 4,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0000.mp4",
+      "raw_desde": 12.4,
+      "raw_hasta": 14.2,
+      "montaje_desde": 10.1,
+      "montaje_hasta": 11.9,
+      "tramo": 5,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0003.mp4",
+      "raw_desde": 1.0,
+      "raw_hasta": 2.8,
+      "montaje_desde": 11.9,
+      "montaje_hasta": 13.7,
+      "tramo": 6,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0004.mp4",
+      "raw_desde": 0.0,
+      "raw_hasta": 3.0,
+      "montaje_desde": 13.7,
+      "montaje_hasta": 16.7,
+      "tramo": 7,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0005.mp4",
+      "raw_desde": 1.0,
+      "raw_hasta": 3.4,
+      "montaje_desde": 16.7,
+      "montaje_hasta": 19.1,
+      "tramo": 8,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0006.mp4",
+      "raw_desde": 40.0,
+      "raw_hasta": 42.4,
+      "montaje_desde": 19.1,
+      "montaje_hasta": 21.5,
+      "tramo": 9,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+      "raw_desde": 112.8,
+      "raw_hasta": 116.0,
+      "montaje_desde": 21.5,
+      "montaje_hasta": 24.7,
+      "tramo": 10,
+      "corte_antes": "entre_tramos"
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "¿Cuándo",
+      "raw_inicio": 8.0,
+      "raw_fin": 10.6,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.6,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "fue",
+      "raw_inicio": 8.0,
+      "raw_fin": 10.6,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.6,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "tu",
+      "raw_inicio": 8.0,
+      "raw_fin": 10.6,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.6,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "último",
+      "raw_inicio": 8.0,
+      "raw_fin": 10.6,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.6,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "buen",
+      "raw_inicio": 8.0,
+      "raw_fin": 10.6,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.6,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "corte?",
+      "raw_inicio": 8.0,
+      "raw_fin": 10.6,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.6,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "Así",
+      "raw_inicio": 0.4,
+      "raw_fin": 2.9,
+      "montaje_inicio": 2.6,
+      "montaje_fin": 5.1,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "llegó.",
+      "raw_inicio": 0.4,
+      "raw_fin": 2.9,
+      "montaje_inicio": 2.6,
+      "montaje_fin": 5.1,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "Barbería",
+      "raw_inicio": 31.0,
+      "raw_fin": 32.433,
+      "montaje_inicio": 5.1,
+      "montaje_fin": 6.533,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "Jeison",
+      "raw_inicio": 31.0,
+      "raw_fin": 32.433,
+      "montaje_inicio": 5.1,
+      "montaje_fin": 6.533,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "Quintana",
+      "raw_inicio": 31.0,
+      "raw_fin": 32.433,
+      "montaje_inicio": 5.1,
+      "montaje_fin": 6.533,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "Arica",
+      "raw_inicio": 32.433,
+      "raw_fin": 34.0,
+      "montaje_inicio": 6.533,
+      "montaje_fin": 8.1,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "Cada",
+      "raw_inicio": 9.6,
+      "raw_fin": 11.6,
+      "montaje_inicio": 8.1,
+      "montaje_fin": 10.1,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "detalle,",
+      "raw_inicio": 9.6,
+      "raw_fin": 11.6,
+      "montaje_inicio": 8.1,
+      "montaje_fin": 10.1,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "a",
+      "raw_inicio": 12.4,
+      "raw_fin": 14.2,
+      "montaje_inicio": 10.1,
+      "montaje_fin": 11.9,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "máquina",
+      "raw_inicio": 12.4,
+      "raw_fin": 14.2,
+      "montaje_inicio": 10.1,
+      "montaje_fin": 11.9,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 12.4,
+      "raw_fin": 14.2,
+      "montaje_inicio": 10.1,
+      "montaje_fin": 11.9,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "a",
+      "raw_inicio": 12.4,
+      "raw_fin": 14.2,
+      "montaje_inicio": 10.1,
+      "montaje_fin": 11.9,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "mano.",
+      "raw_inicio": 12.4,
+      "raw_fin": 14.2,
+      "montaje_inicio": 10.1,
+      "montaje_fin": 11.9,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "Toalla",
+      "raw_inicio": 1.0,
+      "raw_fin": 2.8,
+      "montaje_inicio": 11.9,
+      "montaje_fin": 13.7,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "caliente.",
+      "raw_inicio": 1.0,
+      "raw_fin": 2.8,
+      "montaje_inicio": 11.9,
+      "montaje_fin": 13.7,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "Y",
+      "raw_inicio": 0.0,
+      "raw_fin": 3.0,
+      "montaje_inicio": 13.7,
+      "montaje_fin": 16.7,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "así",
+      "raw_inicio": 0.0,
+      "raw_fin": 3.0,
+      "montaje_inicio": 13.7,
+      "montaje_fin": 16.7,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "se",
+      "raw_inicio": 0.0,
+      "raw_fin": 3.0,
+      "montaje_inicio": 13.7,
+      "montaje_fin": 16.7,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "fue.",
+      "raw_inicio": 0.0,
+      "raw_fin": 3.0,
+      "montaje_inicio": 13.7,
+      "montaje_fin": 16.7,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "Corte",
+      "raw_inicio": 1.0,
+      "raw_fin": 3.4,
+      "montaje_inicio": 16.7,
+      "montaje_fin": 19.1,
+      "tramo": 8,
+      "golpe": 1
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 1.0,
+      "raw_fin": 3.4,
+      "montaje_inicio": 16.7,
+      "montaje_fin": 19.1,
+      "tramo": 8,
+      "golpe": 1
+    },
+    {
+      "texto": "barba.",
+      "raw_inicio": 1.0,
+      "raw_fin": 3.4,
+      "montaje_inicio": 16.7,
+      "montaje_fin": 19.1,
+      "tramo": 8,
+      "golpe": 1
+    },
+    {
+      "texto": "Con",
+      "raw_inicio": 40.0,
+      "raw_fin": 42.4,
+      "montaje_inicio": 19.1,
+      "montaje_fin": 21.5,
+      "tramo": 9,
+      "golpe": 1
+    },
+    {
+      "texto": "su",
+      "raw_inicio": 40.0,
+      "raw_fin": 42.4,
+      "montaje_inicio": 19.1,
+      "montaje_fin": 21.5,
+      "tramo": 9,
+      "golpe": 1
+    },
+    {
+      "texto": "café,",
+      "raw_inicio": 40.0,
+      "raw_fin": 42.4,
+      "montaje_inicio": 19.1,
+      "montaje_fin": 21.5,
+      "tramo": 9,
+      "golpe": 1
+    },
+    {
+      "texto": "como",
+      "raw_inicio": 40.0,
+      "raw_fin": 42.4,
+      "montaje_inicio": 19.1,
+      "montaje_fin": 21.5,
+      "tramo": 9,
+      "golpe": 1
+    },
+    {
+      "texto": "debe",
+      "raw_inicio": 40.0,
+      "raw_fin": 42.4,
+      "montaje_inicio": 19.1,
+      "montaje_fin": 21.5,
+      "tramo": 9,
+      "golpe": 1
+    },
+    {
+      "texto": "ser.",
+      "raw_inicio": 40.0,
+      "raw_fin": 42.4,
+      "montaje_inicio": 19.1,
+      "montaje_fin": 21.5,
+      "tramo": 9,
+      "golpe": 1
+    },
+    {
+      "texto": "Te",
+      "raw_inicio": 112.8,
+      "raw_fin": 113.633,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 22.333,
+      "tramo": 10,
+      "golpe": 1
+    },
+    {
+      "texto": "esperamos.",
+      "raw_inicio": 112.8,
+      "raw_fin": 113.633,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 22.333,
+      "tramo": 10,
+      "golpe": 1
+    },
+    {
+      "texto": "Barbería",
+      "raw_inicio": 113.633,
+      "raw_fin": 116.0,
+      "montaje_inicio": 22.333,
+      "montaje_fin": 24.7,
+      "tramo": 10,
+      "golpe": 2
+    },
+    {
+      "texto": "Jeison",
+      "raw_inicio": 113.633,
+      "raw_fin": 116.0,
+      "montaje_inicio": 22.333,
+      "montaje_fin": 24.7,
+      "tramo": 10,
+      "golpe": 2
+    },
+    {
+      "texto": "Quintana",
+      "raw_inicio": 113.633,
+      "raw_fin": 116.0,
+      "montaje_inicio": 22.333,
+      "montaje_fin": 24.7,
+      "tramo": 10,
+      "golpe": 2
+    },
+    {
+      "texto": "·",
+      "raw_inicio": 113.633,
+      "raw_fin": 116.0,
+      "montaje_inicio": 22.333,
+      "montaje_fin": 24.7,
+      "tramo": 10,
+      "golpe": 2
+    },
+    {
+      "texto": "Arica",
+      "raw_inicio": 113.633,
+      "raw_fin": 116.0,
+      "montaje_inicio": 22.333,
+      "montaje_fin": 24.7,
+      "tramo": 10,
+      "golpe": 2
+    }
+  ],
+  "golpes": [
+    {
+      "tramo": 1,
+      "i": 1,
+      "texto": "¿Cuándo fue tu último buen corte?",
+      "caracteres": 33,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 2.6,
+      "cps": 12.692
+    },
+    {
+      "tramo": 2,
+      "i": 1,
+      "texto": "Así llegó.",
+      "caracteres": 10,
+      "montaje_desde": 2.6,
+      "montaje_hasta": 5.1,
+      "cps": 4.0
+    },
+    {
+      "tramo": 3,
+      "i": 1,
+      "texto": "Barbería Jeison Quintana",
+      "caracteres": 24,
+      "montaje_desde": 5.1,
+      "montaje_hasta": 6.533,
+      "cps": 16.744
+    },
+    {
+      "tramo": 3,
+      "i": 2,
+      "texto": "Arica",
+      "caracteres": 5,
+      "montaje_desde": 6.533,
+      "montaje_hasta": 8.1,
+      "cps": 3.191
+    },
+    {
+      "tramo": 4,
+      "i": 1,
+      "texto": "Cada detalle,",
+      "caracteres": 13,
+      "montaje_desde": 8.1,
+      "montaje_hasta": 10.1,
+      "cps": 6.5
+    },
+    {
+      "tramo": 5,
+      "i": 1,
+      "texto": "a máquina y a mano.",
+      "caracteres": 19,
+      "montaje_desde": 10.1,
+      "montaje_hasta": 11.9,
+      "cps": 10.556
+    },
+    {
+      "tramo": 6,
+      "i": 1,
+      "texto": "Toalla caliente.",
+      "caracteres": 16,
+      "montaje_desde": 11.9,
+      "montaje_hasta": 13.7,
+      "cps": 8.889
+    },
+    {
+      "tramo": 7,
+      "i": 1,
+      "texto": "Y así se fue.",
+      "caracteres": 13,
+      "montaje_desde": 13.7,
+      "montaje_hasta": 16.7,
+      "cps": 4.333
+    },
+    {
+      "tramo": 8,
+      "i": 1,
+      "texto": "Corte y barba.",
+      "caracteres": 14,
+      "montaje_desde": 16.7,
+      "montaje_hasta": 19.1,
+      "cps": 5.833
+    },
+    {
+      "tramo": 9,
+      "i": 1,
+      "texto": "Con su café, como debe ser.",
+      "caracteres": 27,
+      "montaje_desde": 19.1,
+      "montaje_hasta": 21.5,
+      "cps": 11.25
+    },
+    {
+      "tramo": 10,
+      "i": 1,
+      "texto": "Te esperamos.",
+      "caracteres": 13,
+      "montaje_desde": 21.5,
+      "montaje_hasta": 22.333,
+      "cps": 15.6
+    },
+    {
+      "tramo": 10,
+      "i": 2,
+      "texto": "Barbería Jeison Quintana · Arica",
+      "caracteres": 32,
+      "montaje_desde": 22.333,
+      "montaje_hasta": 24.7,
+      "cps": 13.521
+    }
+  ],
+  "resumen": {
+    "bloques": 10,
+    "golpes": 12,
+    "palabras": 41,
+    "duracion_s": 24.7,
+    "cps_max": 16.744
+  },
+  "avisos": []
+}

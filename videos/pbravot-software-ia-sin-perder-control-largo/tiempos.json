@@ -1,0 +1,178 @@
+{
+  "etapas": [
+    {
+      "etapa": "B01",
+      "inicio": "2026-10-11T13:31:41",
+      "fin": "2026-10-11T13:32:05",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 24.0,
+      "trabajo_s": 24.0
+    },
+    {
+      "etapa": "B02",
+      "inicio": "2026-10-11T13:32:05",
+      "fin": "2026-10-11T13:38:56",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 411.0,
+      "trabajo_s": 411.0
+    },
+    {
+      "etapa": "B03",
+      "inicio": "2026-10-11T13:38:56",
+      "fin": "2026-10-11T13:38:56",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 0.0,
+      "trabajo_s": 0.0
+    },
+    {
+      "etapa": "B04",
+      "inicio": "2026-10-11T13:38:56",
+      "fin": "2026-10-11T13:39:22",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 26.0,
+      "trabajo_s": 26.0
+    },
+    {
+      "etapa": "B05",
+      "inicio": "2026-10-11T13:39:22",
+      "fin": "2026-10-11T13:42:25",
+      "espera_s": 134.0,
+      "vuelta": 1,
+      "total_s": 183.0,
+      "trabajo_s": 49.0
+    },
+    {
+      "etapa": "B06",
+      "inicio": "2026-10-11T13:42:25",
+      "fin": "2026-10-11T13:48:08",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 343.0,
+      "trabajo_s": 343.0
+    },
+    {
+      "etapa": "B07",
+      "inicio": "2026-10-11T13:48:08",
+      "fin": "2026-10-11T13:48:14",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 6.0,
+      "trabajo_s": 6.0
+    },
+    {
+      "etapa": "B08",
+      "inicio": "2026-10-11T13:48:14",
+      "fin": "2026-10-11T14:01:01",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 767.0,
+      "trabajo_s": 767.0
+    },
+    {
+      "etapa": "B09",
+      "inicio": "2026-10-11T14:01:01",
+      "fin": "2026-10-11T14:11:21",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 620.0,
+      "trabajo_s": 620.0
+    },
+    {
+      "etapa": "B10",
+      "inicio": "2026-10-11T14:11:21",
+      "fin": "2026-10-11T14:25:39",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 858.0,
+      "trabajo_s": 858.0
+    },
+    {
+      "etapa": "B10b",
+      "inicio": "2026-10-11T14:25:39",
+      "fin": "2026-10-11T17:12:01",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 9982.0,
+      "trabajo_s": 9982.0
+    },
+    {
+      "etapa": "B10",
+      "inicio": "2026-10-11T15:03:13",
+      "fin": "2026-10-11T15:18:17",
+      "espera_s": 0.0,
+      "vuelta": 2,
+      "total_s": 904.0,
+      "trabajo_s": 904.0
+    },
+    {
+      "etapa": "B10c",
+      "inicio": "2026-10-11T17:12:01",
+      "fin": "2026-10-11T18:08:06",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 3365.0,
+      "trabajo_s": 3365.0
+    },
+    {
+      "etapa": "B11",
+      "inicio": "2026-10-11T18:08:06",
+      "fin": "2026-10-11T21:56:17",
+      "espera_s": 13331.0,
+      "vuelta": 1,
+      "total_s": 13691.0,
+      "trabajo_s": 360.0
+    },
+    {
+      "etapa": "B08",
+      "inicio": "2026-10-11T21:56:18",
+      "fin": "2026-10-11T22:02:21",
+      "espera_s": 0.0,
+      "vuelta": 2,
+      "total_s": 363.0,
+      "trabajo_s": 363.0
+    },
+    {
+      "etapa": "B09",
+      "inicio": "2026-10-11T22:02:22",
+      "fin": "2026-10-11T22:04:51",
+      "espera_s": 0.0,
+      "vuelta": 2,
+      "total_s": 149.0,
+      "trabajo_s": 149.0
+    },
+    {
+      "etapa": "B10",
+      "inicio": "2026-10-11T22:04:51",
+      "fin": "2026-10-11T23:45:50",
+      "espera_s": 0.0,
+      "vuelta": 3,
+      "total_s": 6059.0,
+      "trabajo_s": 6059.0
+    },
+    {
+      "etapa": "B11",
+      "inicio": "2026-10-11T23:45:50",
+      "fin": "2026-10-12T00:13:47",
+      "espera_s": 1541.0,
+      "vuelta": 2,
+      "total_s": 1677.0,
+      "trabajo_s": 136.0
+    },
+    {
+      "etapa": "B12",
+      "inicio": "2026-10-12T00:13:48",
+      "fin": "2026-10-12T00:14:07",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 19.0,
+      "trabajo_s": 19.0
+    }
+  ],
+  "total_s": 38546.0,
+  "espera_s": 15006.0,
+  "trabajo_s": 23540.0
+}

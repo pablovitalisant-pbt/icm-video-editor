@@ -1,0 +1,176 @@
+{
+  "voz": {
+    "archivo": "videos/pbravot-tres-roles-reel/montaje/corte-voz.mp4",
+    "duracion_s": 58.593,
+    "integrado_lufs": -15.9,
+    "rango_lra": 2.4,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": -1.4
+  },
+  "efectos": [
+    {
+      "tipo": "whoosh",
+      "t": 0.497,
+      "ganancia_db": -12.84,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 0.497
+    },
+    {
+      "tipo": "golpe_grave",
+      "t": 0.797,
+      "ganancia_db": -8.77,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 0.797
+    },
+    {
+      "tipo": "pop",
+      "t": 2.798,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 2.798
+    },
+    {
+      "tipo": "pop",
+      "t": 4.914,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 4.914
+    },
+    {
+      "tipo": "whoosh",
+      "t": 8.696,
+      "ganancia_db": -12.84,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 8.696
+    },
+    {
+      "tipo": "pop",
+      "t": 11.807,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 11.807
+    },
+    {
+      "tipo": "pop",
+      "t": 13.931,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 13.931
+    },
+    {
+      "tipo": "pop",
+      "t": 17.535,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 17.535
+    },
+    {
+      "tipo": "whoosh",
+      "t": 24.981,
+      "ganancia_db": -12.84,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 24.981
+    },
+    {
+      "tipo": "pop",
+      "t": 29.247,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 29.247
+    },
+    {
+      "tipo": "pop",
+      "t": 31.513,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 31.513
+    },
+    {
+      "tipo": "pop",
+      "t": 33.49,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 33.49
+    },
+    {
+      "tipo": "click",
+      "t": 34.116,
+      "ganancia_db": -19.16,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 34.116
+    },
+    {
+      "tipo": "pop",
+      "t": 36.379,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 36.379
+    },
+    {
+      "tipo": "whoosh",
+      "t": 42.207,
+      "ganancia_db": -12.84,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 42.207
+    },
+    {
+      "tipo": "pop",
+      "t": 47.417,
+      "ganancia_db": -9.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 47.417
+    },
+    {
+      "tipo": "whoosh",
+      "t": 52.688,
+      "ganancia_db": -12.84,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 52.688
+    },
+    {
+      "tipo": "click",
+      "t": 53.64,
+      "ganancia_db": -19.16,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 53.64
+    },
+    {
+      "tipo": "ding",
+      "t": 56.609,
+      "ganancia_db": -14.99,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 56.609
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.8,
+    "rango_lra": 2.4,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": -3.3
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

@@ -1,0 +1,124 @@
+{
+  "referencia": "ali-abdaal-gtRqbbiWU30",
+  "fecha": "2026-10-01",
+  "formato_origen": "largo 16:9, 1920x1080, 25 fps constantes, 635,8 s",
+  "fuentes": {
+    "eventos": "eventos/eventos.json",
+    "hojas_eventos": ["eventos/hojas/eventos_01.png", "eventos/hojas/eventos_02.png"],
+    "hojas_suaves": ["eventos/hojas/suaves_01.png", "eventos/hojas/suaves_02.png"],
+    "secuencias": ["secuencias/pildoras_ccore.png", "secuencias/lista_capture.png", "secuencias/tarjeta_act.png", "secuencias/jumpcut.png"],
+    "transcript": "reference-transcript.json"
+  },
+  "metricas": {
+    "eventos_umbral_4": {"total": 38, "cortes": 28, "animaciones": 10, "por_minuto": 3.59, "mediana_entre_eventos_s": 3.32},
+    "gancho": "el gancho (0-12,6 s) es una toma unica a camara con el grafico de las cinco pildoras C-C-O-R-E que entran una por una; no hay cortes. Despues, la seccion de patrocinio (12,6-98 s) concentra 23 de los 38 eventos (uno cada ~3,7 s). En el tramo de la clase (98-634 s) quedan 15 eventos: uno cada ~36 s de mediana real, con rafagas cuando entra una tarjeta o una captura.",
+    "tramos_quietos": {"n": 2, "s": 3.32, "que": "la tarjeta a pantalla completa del cierre (ACTIONABLE TASK, ~534-537 s)"},
+    "cambios_bajo_umbral": {"candidatos": 30, "clasificados": 30, "que": "15 sin edicion (movimiento de la persona), 9 entradas o cambios de rotulo de paso, 3 entradas de captura, 3 salidas de rotulo"},
+    "sincronia": {
+      "mediana_delta_palabra_ms": 63,
+      "dentro_de_200_ms": "31 de 38 (82 %)",
+      "antes_de_la_palabra": "11 de 38 (29 %)",
+      "lectura": "el corte cae practicamente encima de la palabra que arranca la idea nueva (mediana +63 ms): no adelanta ni atrasa, corta en el golpe de voz"
+    }
+  },
+  "estados": {
+    "PERSONA_A": "toma unica frontal, plano medio, sentado a la mesa, sudadera roja, fondo con monitor, teclado y estanteria (escena del gancho y del patrocinio, 0-98 s)",
+    "PERSONA_B": "toma unica frontal, plano medio, sentado a la mesa, camiseta azul, fondo con posters y planta (escena del tramo de la clase, 98-634 s)",
+    "GRAFICO_PILDORAS": "cinco pildoras de color en fila abajo al centro, una por palabra del acronimo (CAPTURE, CLARIFY, ORGANIZE, REFLECT, ENGAGE)",
+    "GRAFICO_LISTA": "lista de pasos arriba a la izquierda: 'N. NOMBRE' en blanco mayusculas, una linea por paso, se acumulan hacia abajo",
+    "GRAFICO_ROTULO": "rotulo abajo a la izquierda con el resumen del paso en curso, blanco mayusculas",
+    "GRAFICO_TARJETA": "tarjeta a pantalla completa de fondo azul marino con titulo y cuerpo en blanco mayusculas",
+    "PANTALLA": "captura de pantalla (app movil, web o escritorio) a pantalla completa",
+    "TARJETA_AD": "tarjeta del patrocinador a pantalla completa",
+    "NEGRO": "negro"
+  },
+  "camara": {
+    "planos": "una sola camara, plano medio fijo; no hay camara B ni movimiento de camara",
+    "jump_cuts": "los 28 cortes son jump cuts hacia adelante o cambios de elemento, sin transicion: 28 en 636 s (uno cada ~23 s), nunca dos seguidos",
+    "zoom_enfasis": "no observado",
+    "reencuadre": "no observado"
+  },
+  "elementos": {
+    "pildoras_acronimo": {
+      "donde": "abajo al centro, en fila",
+      "forma": "rectangulos redondeados de color plano, uno por letra del acronimo, texto blanco en mayusculas negrita adentro",
+      "cuando": "solo en el gancho (4,5-7 s), para presentar las cinco palabras",
+      "entrada": "una pildora por vez, de izquierda a derecha, deslizando desde abajo/afuera",
+      "salida": "la fila entera se corre y sale junta",
+      "ejemplos_s": [4.5, 5.6, 7.0]
+    },
+    "lista_de_pasos": {
+      "donde": "arriba a la izquierda, desde y ~22 % del alto",
+      "forma": "'N. NOMBRE' en blanco, mayusculas, negrita, alineado a la izquierda; la linea del paso en curso es la mas brillante, las siguientes entran despues",
+      "cuando": "durante el desarrollo, cuando se abre cada paso numerado",
+      "entrada": "linea por linea, cuando se nombra el paso",
+      "salida": "no se desarma: queda hasta que el tramo termina",
+      "ejemplos_s": [265, 286, 410, 475]
+    },
+    "rotulo_de_descripcion": {
+      "donde": "abajo a la izquierda",
+      "forma": "una linea en blanco, mayusculas, negrita, mas grande que la lista",
+      "cuando": "al abrir un paso, resume en una linea que hay que hacer",
+      "entrada": "aparece con el paso y queda mientras se explica",
+      "salida": "sale cuando cambia el paso",
+      "ejemplos_s": [266, 560]
+    },
+    "tarjeta_a_pantalla_completa": {
+      "donde": "toda la pantalla",
+      "forma": "fondo azul marino plano #303453, titulo en blanco mayusculas negrita arriba, cuerpo en blanco mayusculas negrita mas chico centrado",
+      "cuando": "para el cierre accionable (una sola vez en el video)",
+      "entrada": "corte seco desde la persona (33: corte a la tarjeta)",
+      "salida": "corte seco de vuelta a la persona",
+      "ejemplos_s": [534.5]
+    },
+    "captura_de_pantalla": {
+      "donde": "toda la pantalla",
+      "forma": "captura de una app movil, una web o el escritorio, encuadrada al ras",
+      "cuando": "cuando se nombra un ejemplo concreto (la app Things, un tablero de Pinterest, una maqueta)",
+      "entrada": "corte seco",
+      "salida": "corte seco de vuelta a la persona",
+      "ejemplos_s": [286, 414, 427]
+    },
+    "sin_frase_clave": "no observado: no hay subtitulos ni frases clave sobre la persona en todo el video"
+  },
+  "animaciones": {
+    "pildoras": "entran deslizando desde abajo, una por vez, ~0,2 s cada una, sin rebote",
+    "rotulos": "aparecen con un fundido corto; la lista crece hacia abajo agregando lineas",
+    "asentamiento": "no observable a 25 fps; los rotulos entran en 1-2 cuadros, sin escala ni rebote",
+    "palabra_por_palabra": "no aplica: no hay frases clave",
+    "zoom": "no observado",
+    "transiciones": "ninguna: todos los cambios de escena son corte seco"
+  },
+  "colores_observados": {
+    "nota": "medidos con Pillow sobre cuadros a resolucion completa: son los del referente. En el estilo se reemplazan por la marca (A-011); aca importa el ROL de cada color.",
+    "fondo_tarjeta": "#303453 azul marino (fondo de la tarjeta a pantalla completa)",
+    "pildora_1": "#00314C azul muy oscuro (CAPTURE)",
+    "pildora_2": "#017EDA azul (CLARIFY)",
+    "pildora_3": "#0F842F verde (ORGANIZE)",
+    "pildora_4": "#BEC901 lima (REFLECT)",
+    "pildora_5": "#83898B gris (ENGAGE)",
+    "texto": "#FFFFFF blanco, siempre sobre color plano",
+    "nota_rol": "el referente usa un color distinto por paso (codigo de color del acronimo). Ese es el rol que la marca debe cubrir: un color de acento para el paso en curso y un color apagado para los demas."
+  },
+  "composicion_16_9": {
+    "persona": "centrada, plano medio, fondo real sin recortar",
+    "rotulos": "lista arriba a la izquierda, resumen abajo a la izquierda; nunca encima de la cara",
+    "tarjeta": "texto centrado con margenes amplios (~10 % a los lados)"
+  },
+  "composicion_reel": {
+    "persona": "el raw vertical a pantalla completa; ojos entre y 560 y 760 (perfil reel)",
+    "lista_de_pasos": "arriba, y 270-560, dentro de la zona segura (x 65-1015)",
+    "rotulo_de_descripcion": "banda de frase clave del perfil reel (y 880-1250), centrada, o sustituida por la frase clave del estilo",
+    "tarjeta": "todo el contenido dentro de x 65-1015 e y 270-1250",
+    "pildoras": "fila abajo del centro, o arriba si la banda de abajo la tapa el texto de la publicacion"
+  },
+  "no_observado": [
+    "camara B o cambio de camara",
+    "zoom animado de enfasis",
+    "frases clave o subtitulos sobre la persona",
+    "música de fondo audible",
+    "transiciones (barridos, deslizamientos, destellos)",
+    "pantalla dividida",
+    "emojis"
+  ]
+}

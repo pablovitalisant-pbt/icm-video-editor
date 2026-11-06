@@ -1,0 +1,72 @@
+{
+ "regla": "A-015: se toma la gramática (cómo se edita cada función), no el orden ni las proporciones",
+ "estructura": [
+  {
+   "funcion": "HOOK",
+   "que_hace": "arranca directo en el proceso, sin premisa: un paso del tratamiento por plano, al pulso",
+   "inicio_s": 0,
+   "fin_s": 8.9
+  },
+  {
+   "funcion": "DEMOSTRACION",
+   "que_hace": "sigue paso a paso el tratamiento, cada plano un paso distinto, mismo pulso",
+   "inicio_s": 8.9,
+   "fin_s": 21.59
+  },
+  {
+   "funcion": "PAYOFF",
+   "que_hace": "muestra el resultado: la clienta sonríe con la piel limpia",
+   "inicio_s": 21.59,
+   "fin_s": 22.9
+  }
+ ],
+ "gramatica": {
+  "orden": [
+   "HOOK",
+   "DEMOSTRACION",
+   "PAYOFF"
+  ],
+  "hitos_pct": [
+   0,
+   39,
+   94
+  ],
+  "gancho": "visual: el aparato trabajando sobre la piel desde el primer cuadro; sin texto ni voz los primeros 8,9 s"
+ },
+ "densidad": {
+  "global": {
+   "duracion_s": 22.9,
+   "palabras": 14,
+   "palabras_por_s": 0.61,
+   "oraciones": 4,
+   "cambios": 20,
+   "cambios_por_min": 52.4,
+   "s_por_cambio": 1.09,
+   "palabras_por_plano": 0.67,
+   "cambios_por_oracion": 5.0,
+   "efectos": 0,
+   "efectos_por_min": 0.0,
+   "cambios_entre_oraciones_pct": 20.0,
+   "cambios_en_enfasis_pct": 0.0
+  },
+  "lectura": "reel corto de proceso: un cambio cada ~1 s parejo, sin efectos diseñados"
+ },
+ "dispositivos_de_retencion": [
+  {
+   "t": 0.0,
+   "dispositivo": "arranque en acción: primer plano del aparato trabajando desde el cuadro 1",
+   "frase": ""
+  },
+  {
+   "t": 8.9,
+   "dispositivo": "audio en tendencia con diálogo que comenta lo que se ve",
+   "frase": "But that's hard."
+  },
+  {
+   "t": 20.87,
+   "dispositivo": "revelación del resultado (sonrisa)",
+   "frase": "She's glowing."
+  }
+ ],
+ "patron_de_retencion": "proceso satisfactorio en planos de ~1 s -> resultado; menos de 25 s"
+}

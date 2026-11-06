@@ -1,0 +1,213 @@
+{
+  "archivo": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.20.52 PM.mp4",
+  "video": {
+    "ancho": 478,
+    "alto": 850
+  },
+  "desde": null,
+  "hasta": null,
+  "cada": 0.5,
+  "muestras": [
+    {
+      "t": 0.0,
+      "cara": null
+    },
+    {
+      "t": 0.5,
+      "cara": null
+    },
+    {
+      "t": 1.0,
+      "cara": {
+        "x": 228.66,
+        "y": 105.85,
+        "ancho": 20.76,
+        "alto": 29.88,
+        "ojo_der": [
+          232.75,
+          119.11
+        ],
+        "ojo_izq": [
+          237.47,
+          119.2
+        ],
+        "nariz": [
+          232.51,
+          124.45
+        ],
+        "boca_der": [
+          234.48,
+          128.95
+        ],
+        "boca_izq": [
+          237.62,
+          130.0
+        ],
+        "confianza": 0.746,
+        "caras_extra": 0
+      }
+    },
+    {
+      "t": 1.5,
+      "cara": {
+        "x": 223.17,
+        "y": 97.57,
+        "ancho": 26.04,
+        "alto": 38.39,
+        "ojo_der": [
+          227.35,
+          113.13
+        ],
+        "ojo_izq": [
+          235.03,
+          112.77
+        ],
+        "nariz": [
+          227.48,
+          119.39
+        ],
+        "boca_der": [
+          229.22,
+          125.8
+        ],
+        "boca_izq": [
+          234.98,
+          126.45
+        ],
+        "confianza": 0.73,
+        "caras_extra": 0
+      }
+    },
+    {
+      "t": 2.0,
+      "cara": {
+        "x": 222.7,
+        "y": 94.67,
+        "ancho": 21.79,
+        "alto": 31.45,
+        "ojo_der": [
+          225.54,
+          107.8
+        ],
+        "ojo_izq": [
+          230.31,
+          106.78
+        ],
+        "nariz": [
+          224.37,
+          113.03
+        ],
+        "boca_der": [
+          227.02,
+          118.51
+        ],
+        "boca_izq": [
+          230.29,
+          118.97
+        ],
+        "confianza": 0.712,
+        "caras_extra": 0
+      }
+    },
+    {
+      "t": 2.5,
+      "cara": null
+    },
+    {
+      "t": 3.0,
+      "cara": null
+    },
+    {
+      "t": 3.5,
+      "cara": null
+    },
+    {
+      "t": 4.0,
+      "cara": null
+    },
+    {
+      "t": 4.5,
+      "cara": null
+    },
+    {
+      "t": 5.0,
+      "cara": null
+    },
+    {
+      "t": 5.5,
+      "cara": null
+    },
+    {
+      "t": 6.0,
+      "cara": null
+    },
+    {
+      "t": 6.5,
+      "cara": null
+    },
+    {
+      "t": 7.0,
+      "cara": null
+    },
+    {
+      "t": 7.5,
+      "cara": null
+    },
+    {
+      "t": 8.0,
+      "cara": null
+    },
+    {
+      "t": 8.5,
+      "cara": null
+    },
+    {
+      "t": 9.0,
+      "cara": null
+    },
+    {
+      "t": 9.5,
+      "cara": null
+    },
+    {
+      "t": 10.0,
+      "cara": null
+    },
+    {
+      "t": 10.5,
+      "cara": null
+    },
+    {
+      "t": 11.0,
+      "cara": null
+    },
+    {
+      "t": 11.5,
+      "cara": null
+    },
+    {
+      "t": 12.0,
+      "cara": null
+    },
+    {
+      "t": 12.5,
+      "cara": null
+    }
+  ],
+  "resumen": {
+    "muestras": 26,
+    "con_cara": 3,
+    "sin_cara": 23,
+    "ojos_y_mediana": 112.95,
+    "ojos_x_mediana": 231.19,
+    "ojos_y_p10_p90": [
+      108.42,
+      117.91
+    ],
+    "alto_cara_mediana": 31.45,
+    "movimiento_px": {
+      "x": 2.94,
+      "y": 4.85
+    }
+  }
+}

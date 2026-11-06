@@ -1,0 +1,21 @@
+n	t	de	a	que	transicion
+1	1.0	CARA_PROCESO	CARA_PROCESO	espátula ultrasónica sobre la espuma: mismo paso, otro encuadre	CORTE_SECO
+2	2.0	CARA_PROCESO	CARA_PROCESO	espátula -> toalla tibia envolviendo la cara (paso nuevo)	CORTE_SECO
+3	3.0	CARA_PROCESO	CARA_PROCESO	toalla -> manos ajustando la toalla	CORTE_SECO
+4	4.033333	CARA_PROCESO	CARA_PROCESO	toalla -> limpieza con esponja/toalla	CORTE_SECO
+5	4.966667	CARA_PROCESO	CARA_PROCESO	limpieza -> algodón en la frente	CORTE_SECO
+6	6.633333	CARA_PROCESO	CARA_PROCESO	algodón -> pincel con mascarilla (corte con movimiento de mano)	CORTE_SECO
+7	7.8	CARA_PROCESO	CARA_PROCESO	pincel en la mejilla -> mascarilla cubriendo la cara	CORTE_SECO
+8	8.8	CARA_PROCESO	CARA_PROCESO	mascarilla blanca -> mascarilla verde con toalla	CORTE_SECO
+9	9.766667	CARA_PROCESO	CARA_PROCESO	mascarilla -> retirándola con toalla	CORTE_SECO
+10	10.766667	CARA_PROCESO	CARA_PROCESO	toalla -> extracción en la nariz	CORTE_SECO
+11	11.766667	CARA_PROCESO	CARA_PROCESO	extracción -> toalla tibia (corte con movimiento)	CORTE_SECO
+12	12.766667	CARA_PROCESO	CARA_PROCESO	toalla -> gasa sobre la cara para alta frecuencia	CORTE_SECO
+13	14.9	CARA_PROCESO	CARA_PROCESO	varita de alta frecuencia (luz violeta) -> piel limpia con masaje	CORTE_SECO
+14	15.9	CARA_PROCESO	CARA_PROCESO	masaje -> manos en la frente	CORTE_SECO
+15	16.833333	CARA_PROCESO	CARA_PROCESO	masaje -> rodillo en la mandíbula	CORTE_SECO
+16	17.733333	CARA_PROCESO	CARA_PROCESO	rodillo -> pincel con producto en la ceja	CORTE_SECO
+17	18.9	CARA_PROCESO	CARA_PROCESO	pincel en ceja: mismo paso, otro momento (jump cut)	CORTE_SECO
+18	19.866667	CARA_PROCESO	CARA_PROCESO	producto en ceja -> otro ángulo del mismo paso	CORTE_SECO
+19	20.866667	CARA_PROCESO	CARA_RESULTADO	producto -> la clienta abre los ojos y sonríe (resultado)	CORTE_SECO
+20	22.866667	CARA_RESULTADO	FIN	último cuadro del video	

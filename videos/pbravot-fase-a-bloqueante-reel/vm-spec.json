@@ -1,0 +1,16 @@
+{
+ "graficos": [
+  {"idea": "Regla clave: la Fase A, la del contrato, es bloqueante", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[1, "regla", "una regla clave"], [1, "bloqueante", "Fase A: bloqueante"]],
+   "hasta": [1, "hasta"]},
+  {"idea": "Hasta que tú, el Product Owner, apruebas el contrato", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[1, "owner", "el Product Owner: tú"], [1, "apruebes", "apruebas el contrato"]], "hasta": [3, "en"]},
+  {"idea": "Tú decides qué funciones necesita el producto", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[4, "decide", "tú decides qué funciones necesita el producto"]], "hasta": [5, "si"]},
+  {"idea": "Corregir una frase ahora es sencillo; descubrirlo después cuesta mucho trabajo", "funcion_grafico": "simplificación de datos",
+   "golpes": [[8, "sencillo", "cambiar una frase ahora: muy sencillo"], [9, "trabajo", "descubrirlo después: mucho trabajo"]], "hasta": [10, "por"]},
+  {"idea": "Por eso se hace la pausa de revisión del contrato antes del código", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[10, "pausa", "pausa de revisión del contrato antes del código"]], "hasta": "fin"}
+ ],
+ "efectos": [["golpe_grave", 1, "y"], ["ding", 11, "sígueme"]]
+}

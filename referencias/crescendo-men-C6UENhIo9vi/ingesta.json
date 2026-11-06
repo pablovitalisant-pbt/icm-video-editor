@@ -1,0 +1,31 @@
+{
+  "id": "crescendo-men-C6UENhIo9vi",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.instagram.com/reel/C6UENhIo9vi/",
+    "titulo": "Video by crescendo_men",
+    "canal": "crescendo_men",
+    "fecha_publicacion": "2024-04-28",
+    "vistas_al_ingresar": null,
+    "duracion_informada_s": 5.572
+  },
+  "fecha_ingesta": "2026-10-31",
+  "archivo": "reference.mp4",
+  "formato_descargado": "dash vp09 + m4a (Instagram no ofrece avc1) -> reconvertido a H.264 crf 18 + AAC 192k desde original.mp4",
+  "tamano_bytes": 2161637,
+  "sha256": "BEA3764023E71A2622E507B11BCF09C418B97959417519FC40F1CA3976559E87",
+  "duracion_medida_s": 5.597007,
+  "video": {
+    "codec": "h264",
+    "ancho": 720,
+    "alto": 1280,
+    "fps": "30/1"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 44100,
+    "canales": 2
+  },
+  "validacion": "ok: duración medida a menos de 1 s de la informada (Instagram no informa duración: se compara con la del original bajado)",
+  "musica_declarada": "si"
+}

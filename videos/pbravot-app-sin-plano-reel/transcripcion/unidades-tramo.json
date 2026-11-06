@@ -1,0 +1,176 @@
+{
+  "archivo": "videos\\pbravot-app-sin-plano-reel\\transcripcion\\raw-transcript.json",
+  "unidades": [
+    {
+      "n": 1,
+      "texto": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito",
+      "desde": 5.751,
+      "hasta": 14.336,
+      "duracion_s": 8.585,
+      "palabras": 29,
+      "desde_i": 0,
+      "hasta_i": 28,
+      "pausa_antes_s": null,
+      "pausa_despues_s": 0.761,
+      "palabras_por_s": 3.378,
+      "pausas_internas": [
+        {
+          "desde": 9.954,
+          "hasta": 10.374,
+          "duracion_s": 0.42
+        },
+        {
+          "desde": 11.795,
+          "hasta": 12.115,
+          "duracion_s": 0.32
+        },
+        {
+          "desde": 12.735,
+          "hasta": 13.135,
+          "duracion_s": 0.4
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "texto": "pero cuando lo vayas a probar",
+      "desde": 15.097,
+      "hasta": 16.657,
+      "duracion_s": 1.56,
+      "palabras": 6,
+      "desde_i": 29,
+      "hasta_i": 34,
+      "pausa_antes_s": 0.761,
+      "pausa_despues_s": 0.701,
+      "palabras_por_s": 3.846,
+      "pausas_internas": []
+    },
+    {
+      "n": 3,
+      "texto": "te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos",
+      "desde": 17.358,
+      "hasta": 28.884,
+      "duracion_s": 11.526,
+      "palabras": 35,
+      "desde_i": 35,
+      "hasta_i": 69,
+      "pausa_antes_s": 0.701,
+      "pausa_despues_s": 0.701,
+      "palabras_por_s": 3.037,
+      "pausas_internas": [
+        {
+          "desde": 21.76,
+          "hasta": 22.261,
+          "duracion_s": 0.501
+        },
+        {
+          "desde": 22.801,
+          "hasta": 23.361,
+          "duracion_s": 0.56
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "texto": "sin decirle cuántas piezas necesitas y sin revisar su trabajo",
+      "desde": 29.585,
+      "hasta": 32.927,
+      "duracion_s": 3.342,
+      "palabras": 10,
+      "desde_i": 70,
+      "hasta_i": 79,
+      "pausa_antes_s": 0.701,
+      "pausa_despues_s": 1.018,
+      "palabras_por_s": 2.992,
+      "pausas_internas": []
+    },
+    {
+      "n": 5,
+      "texto": "y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.",
+      "desde": 33.945,
+      "hasta": 38.789,
+      "duracion_s": 4.844,
+      "palabras": 19,
+      "desde_i": 80,
+      "hasta_i": 98,
+      "pausa_antes_s": 1.018,
+      "pausa_despues_s": 0.941,
+      "palabras_por_s": 3.922,
+      "pausas_internas": [
+        {
+          "desde": 34.806,
+          "hasta": 35.146,
+          "duracion_s": 0.34
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "texto": "Yo cuando construyo aplicaciones no lo hago así.",
+      "desde": 39.73,
+      "hasta": 42.252,
+      "duracion_s": 2.522,
+      "palabras": 8,
+      "desde_i": 99,
+      "hasta_i": 106,
+      "pausa_antes_s": 0.941,
+      "pausa_despues_s": 0.18,
+      "palabras_por_s": 3.172,
+      "pausas_internas": []
+    },
+    {
+      "n": 7,
+      "texto": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.",
+      "desde": 42.432,
+      "hasta": 53.401,
+      "duracion_s": 10.969,
+      "palabras": 36,
+      "desde_i": 107,
+      "hasta_i": 142,
+      "pausa_antes_s": 0.18,
+      "pausa_despues_s": 0.936,
+      "palabras_por_s": 3.282,
+      "pausas_internas": [
+        {
+          "desde": 45.514,
+          "hasta": 46.015,
+          "duracion_s": 0.501
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "texto": "así que",
+      "desde": 54.337,
+      "hasta": 54.697,
+      "duracion_s": 0.36,
+      "palabras": 2,
+      "desde_i": 143,
+      "hasta_i": 144,
+      "pausa_antes_s": 0.936,
+      "pausa_despues_s": 0.72,
+      "palabras_por_s": 5.556,
+      "pausas_internas": []
+    },
+    {
+      "n": 9,
+      "texto": "en",
+      "desde": 55.417,
+      "hasta": 55.497,
+      "duracion_s": 0.08,
+      "palabras": 1,
+      "desde_i": 145,
+      "hasta_i": 145,
+      "pausa_antes_s": 0.72,
+      "pausa_despues_s": null,
+      "palabras_por_s": 12.5,
+      "pausas_internas": []
+    }
+  ],
+  "resumen": {
+    "unidades": 9,
+    "duracion_tramo_s": 49.746,
+    "duracion_hablada_s": 43.788,
+    "pausas_entre_s": 5.958
+  }
+}

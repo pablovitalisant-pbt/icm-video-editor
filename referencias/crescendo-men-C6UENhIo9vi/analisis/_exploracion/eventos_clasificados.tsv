@@ -1,0 +1,4 @@
+n	t	de	a	que	transicion
+1	2.666667	CAM_ANTES	CAM_DESPUES	jump cut del antes al después, misma cámara	CORTE_SECO
+2	3.533333	PLANO_GENERAL	PRIMER_PLANO	corte a plano cerrado del resultado	CORTE_SECO
+3	4.5	PRIMER_PLANO	PRIMER_PLANO_ANGULO	otro ángulo del resultado	CORTE_SECO

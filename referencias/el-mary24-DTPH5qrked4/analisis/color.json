@@ -1,0 +1,931 @@
+{
+  "video": "referencias\\el-mary24-DTPH5qrked4\\reference.mp4",
+  "duracion_s": 13.26,
+  "muestras": 48,
+  "con_persona": 48,
+  "medidas": {
+    "luma_media": 0.4568,
+    "luma_p05": 0.0645,
+    "luma_p95": 0.8761,
+    "contraste": 0.8075,
+    "saturacion": 0.1909,
+    "temperatura": 0.059,
+    "tinte": -0.02,
+    "vineta": 1.0389,
+    "piel_luma": 0.6074
+  },
+  "por_cuadro": [
+    {
+      "t": 0.138,
+      "persona": true,
+      "region": [
+        124,
+        160,
+        201,
+        342
+      ],
+      "luma_media": 0.4459,
+      "luma_p05": 0.0479,
+      "luma_p95": 0.8694,
+      "contraste": 0.8215,
+      "saturacion": 0.2019,
+      "temperatura": 0.0579,
+      "tinte": -0.0185,
+      "vineta": null,
+      "piel_luma": 0.6643
+    },
+    {
+      "t": 0.414,
+      "persona": true,
+      "region": [
+        131,
+        159,
+        197,
+        350
+      ],
+      "luma_media": 0.4549,
+      "luma_p05": 0.0602,
+      "luma_p95": 0.8676,
+      "contraste": 0.8074,
+      "saturacion": 0.1952,
+      "temperatura": 0.0595,
+      "tinte": -0.0194,
+      "vineta": null,
+      "piel_luma": 0.6596
+    },
+    {
+      "t": 0.691,
+      "persona": true,
+      "region": [
+        128,
+        153,
+        205,
+        365
+      ],
+      "luma_media": 0.4569,
+      "luma_p05": 0.0602,
+      "luma_p95": 0.8679,
+      "contraste": 0.8077,
+      "saturacion": 0.1898,
+      "temperatura": 0.0563,
+      "tinte": -0.0194,
+      "vineta": null,
+      "piel_luma": 0.6529
+    },
+    {
+      "t": 0.967,
+      "persona": true,
+      "region": [
+        133,
+        162,
+        208,
+        362
+      ],
+      "luma_media": 0.4524,
+      "luma_p05": 0.0636,
+      "luma_p95": 0.8682,
+      "contraste": 0.8046,
+      "saturacion": 0.1914,
+      "temperatura": 0.0557,
+      "tinte": -0.0197,
+      "vineta": null,
+      "piel_luma": 0.6245
+    },
+    {
+      "t": 1.243,
+      "persona": true,
+      "region": [
+        144,
+        176,
+        209,
+        343
+      ],
+      "luma_media": 0.4578,
+      "luma_p05": 0.0655,
+      "luma_p95": 0.8774,
+      "contraste": 0.812,
+      "saturacion": 0.1978,
+      "temperatura": 0.0586,
+      "tinte": -0.0206,
+      "vineta": null,
+      "piel_luma": 0.6183
+    },
+    {
+      "t": 1.519,
+      "persona": true,
+      "region": [
+        138,
+        174,
+        212,
+        349
+      ],
+      "luma_media": 0.4465,
+      "luma_p05": 0.0602,
+      "luma_p95": 0.8759,
+      "contraste": 0.8156,
+      "saturacion": 0.1933,
+      "temperatura": 0.0558,
+      "tinte": -0.0185,
+      "vineta": null,
+      "piel_luma": 0.6149
+    },
+    {
+      "t": 1.796,
+      "persona": true,
+      "region": [
+        122,
+        169,
+        216,
+        366
+      ],
+      "luma_media": 0.4236,
+      "luma_p05": 0.0488,
+      "luma_p95": 0.8713,
+      "contraste": 0.8225,
+      "saturacion": 0.1891,
+      "temperatura": 0.0475,
+      "tinte": -0.019,
+      "vineta": null,
+      "piel_luma": 0.5955
+    },
+    {
+      "t": 2.072,
+      "persona": true,
+      "region": [
+        121,
+        164,
+        213,
+        376
+      ],
+      "luma_media": 0.4157,
+      "luma_p05": 0.0359,
+      "luma_p95": 0.8721,
+      "contraste": 0.8363,
+      "saturacion": 0.1916,
+      "temperatura": 0.0403,
+      "tinte": -0.0179,
+      "vineta": null,
+      "piel_luma": 0.5955
+    },
+    {
+      "t": 2.348,
+      "persona": true,
+      "region": [
+        123,
+        166,
+        212,
+        372
+      ],
+      "luma_media": 0.4166,
+      "luma_p05": 0.037,
+      "luma_p95": 0.8715,
+      "contraste": 0.8346,
+      "saturacion": 0.1927,
+      "temperatura": 0.0417,
+      "tinte": -0.0181,
+      "vineta": null,
+      "piel_luma": 0.5927
+    },
+    {
+      "t": 2.624,
+      "persona": true,
+      "region": [
+        122,
+        167,
+        213,
+        369
+      ],
+      "luma_media": 0.4215,
+      "luma_p05": 0.0518,
+      "luma_p95": 0.8711,
+      "contraste": 0.8192,
+      "saturacion": 0.1943,
+      "temperatura": 0.0494,
+      "tinte": -0.0197,
+      "vineta": null,
+      "piel_luma": 0.5922
+    },
+    {
+      "t": 2.901,
+      "persona": true,
+      "region": [
+        127,
+        175,
+        205,
+        349
+      ],
+      "luma_media": 0.4188,
+      "luma_p05": 0.0506,
+      "luma_p95": 0.8764,
+      "contraste": 0.8257,
+      "saturacion": 0.2001,
+      "temperatura": 0.0492,
+      "tinte": -0.0199,
+      "vineta": null,
+      "piel_luma": 0.6051
+    },
+    {
+      "t": 3.177,
+      "persona": true,
+      "region": [
+        126,
+        171,
+        209,
+        354
+      ],
+      "luma_media": 0.4187,
+      "luma_p05": 0.0437,
+      "luma_p95": 0.8747,
+      "contraste": 0.831,
+      "saturacion": 0.1965,
+      "temperatura": 0.0454,
+      "tinte": -0.0192,
+      "vineta": null,
+      "piel_luma": 0.6082
+    },
+    {
+      "t": 3.453,
+      "persona": true,
+      "region": [
+        125,
+        169,
+        213,
+        358
+      ],
+      "luma_media": 0.4159,
+      "luma_p05": 0.0348,
+      "luma_p95": 0.8712,
+      "contraste": 0.8364,
+      "saturacion": 0.2008,
+      "temperatura": 0.0446,
+      "tinte": -0.0187,
+      "vineta": null,
+      "piel_luma": 0.6095
+    },
+    {
+      "t": 3.729,
+      "persona": true,
+      "region": [
+        131,
+        169,
+        213,
+        357
+      ],
+      "luma_media": 0.4122,
+      "luma_p05": 0.0381,
+      "luma_p95": 0.8688,
+      "contraste": 0.8307,
+      "saturacion": 0.1959,
+      "temperatura": 0.0457,
+      "tinte": -0.0207,
+      "vineta": null,
+      "piel_luma": 0.6113
+    },
+    {
+      "t": 4.006,
+      "persona": true,
+      "region": [
+        137,
+        171,
+        207,
+        356
+      ],
+      "luma_media": 0.4119,
+      "luma_p05": 0.0488,
+      "luma_p95": 0.866,
+      "contraste": 0.8172,
+      "saturacion": 0.1966,
+      "temperatura": 0.0474,
+      "tinte": -0.0235,
+      "vineta": null,
+      "piel_luma": 0.6039
+    },
+    {
+      "t": 4.282,
+      "persona": true,
+      "region": [
+        132,
+        175,
+        207,
+        349
+      ],
+      "luma_media": 0.4085,
+      "luma_p05": 0.0507,
+      "luma_p95": 0.8646,
+      "contraste": 0.8139,
+      "saturacion": 0.1924,
+      "temperatura": 0.0475,
+      "tinte": -0.0231,
+      "vineta": null,
+      "piel_luma": 0.6087
+    },
+    {
+      "t": 4.558,
+      "persona": true,
+      "region": [
+        127,
+        170,
+        215,
+        359
+      ],
+      "luma_media": 0.4111,
+      "luma_p05": 0.0509,
+      "luma_p95": 0.8634,
+      "contraste": 0.8126,
+      "saturacion": 0.1893,
+      "temperatura": 0.0472,
+      "tinte": -0.022,
+      "vineta": null,
+      "piel_luma": 0.6101
+    },
+    {
+      "t": 4.834,
+      "persona": true,
+      "region": [
+        126,
+        170,
+        211,
+        360
+      ],
+      "luma_media": 0.4154,
+      "luma_p05": 0.0555,
+      "luma_p95": 0.8668,
+      "contraste": 0.8114,
+      "saturacion": 0.1877,
+      "temperatura": 0.0458,
+      "tinte": -0.023,
+      "vineta": null,
+      "piel_luma": 0.6177
+    },
+    {
+      "t": 5.111,
+      "persona": true,
+      "region": [
+        125,
+        171,
+        202,
+        351
+      ],
+      "luma_media": 0.4173,
+      "luma_p05": 0.0527,
+      "luma_p95": 0.8718,
+      "contraste": 0.8192,
+      "saturacion": 0.1907,
+      "temperatura": 0.0473,
+      "tinte": -0.0227,
+      "vineta": null,
+      "piel_luma": 0.6231
+    },
+    {
+      "t": 5.387,
+      "persona": true,
+      "region": [
+        115,
+        169,
+        208,
+        350
+      ],
+      "luma_media": 0.4156,
+      "luma_p05": 0.0482,
+      "luma_p95": 0.8713,
+      "contraste": 0.8231,
+      "saturacion": 0.1919,
+      "temperatura": 0.0468,
+      "tinte": -0.0221,
+      "vineta": null,
+      "piel_luma": 0.6146
+    },
+    {
+      "t": 5.663,
+      "persona": true,
+      "region": [
+        107,
+        162,
+        205,
+        356
+      ],
+      "luma_media": 0.412,
+      "luma_p05": 0.0479,
+      "luma_p95": 0.8674,
+      "contraste": 0.8195,
+      "saturacion": 0.1955,
+      "temperatura": 0.048,
+      "tinte": -0.0224,
+      "vineta": null,
+      "piel_luma": 0.608
+    },
+    {
+      "t": 5.939,
+      "persona": true,
+      "region": [
+        101,
+        147,
+        212,
+        381
+      ],
+      "luma_media": 0.4147,
+      "luma_p05": 0.0448,
+      "luma_p95": 0.8579,
+      "contraste": 0.8131,
+      "saturacion": 0.1955,
+      "temperatura": 0.0483,
+      "tinte": -0.0225,
+      "vineta": null,
+      "piel_luma": 0.6146
+    },
+    {
+      "t": 6.216,
+      "persona": true,
+      "region": [
+        104,
+        161,
+        204,
+        355
+      ],
+      "luma_media": 0.4145,
+      "luma_p05": 0.0448,
+      "luma_p95": 0.8677,
+      "contraste": 0.8229,
+      "saturacion": 0.1977,
+      "temperatura": 0.0485,
+      "tinte": -0.0212,
+      "vineta": null,
+      "piel_luma": 0.6104
+    },
+    {
+      "t": 6.492,
+      "persona": true,
+      "region": [
+        95,
+        153,
+        212,
+        368
+      ],
+      "luma_media": 0.4567,
+      "luma_p05": 0.0662,
+      "luma_p95": 0.8831,
+      "contraste": 0.8169,
+      "saturacion": 0.1837,
+      "temperatura": 0.0543,
+      "tinte": -0.02,
+      "vineta": null,
+      "piel_luma": 0.5992
+    },
+    {
+      "t": 6.768,
+      "persona": true,
+      "region": [
+        0,
+        0,
+        176,
+        264
+      ],
+      "luma_media": 0.3123,
+      "luma_p05": 0.0148,
+      "luma_p95": 0.8923,
+      "contraste": 0.8775,
+      "saturacion": 0.2589,
+      "temperatura": 0.0564,
+      "tinte": -0.0207,
+      "vineta": null,
+      "piel_luma": 0.3823
+    },
+    {
+      "t": 7.044,
+      "persona": true,
+      "region": [
+        0,
+        0,
+        151,
+        257
+      ],
+      "luma_media": 0.3442,
+      "luma_p05": 0.0174,
+      "luma_p95": 0.8923,
+      "contraste": 0.8749,
+      "saturacion": 0.2575,
+      "temperatura": 0.0673,
+      "tinte": -0.0196,
+      "vineta": null,
+      "piel_luma": 0.3647
+    },
+    {
+      "t": 7.321,
+      "persona": true,
+      "region": [
+        117,
+        164,
+        198,
+        336
+      ],
+      "luma_media": 0.4878,
+      "luma_p05": 0.0964,
+      "luma_p95": 0.8873,
+      "contraste": 0.7909,
+      "saturacion": 0.1815,
+      "temperatura": 0.0674,
+      "tinte": -0.0185,
+      "vineta": null,
+      "piel_luma": 0.6275
+    },
+    {
+      "t": 7.597,
+      "persona": true,
+      "region": [
+        119,
+        151,
+        206,
+        359
+      ],
+      "luma_media": 0.493,
+      "luma_p05": 0.093,
+      "luma_p95": 0.8833,
+      "contraste": 0.7903,
+      "saturacion": 0.1732,
+      "temperatura": 0.0645,
+      "tinte": -0.0177,
+      "vineta": null,
+      "piel_luma": 0.6398
+    },
+    {
+      "t": 7.873,
+      "persona": true,
+      "region": [
+        123,
+        154,
+        205,
+        361
+      ],
+      "luma_media": 0.4853,
+      "luma_p05": 0.0877,
+      "luma_p95": 0.8833,
+      "contraste": 0.7956,
+      "saturacion": 0.1753,
+      "temperatura": 0.0616,
+      "tinte": -0.0184,
+      "vineta": null,
+      "piel_luma": 0.6216
+    },
+    {
+      "t": 8.149,
+      "persona": true,
+      "region": [
+        119,
+        164,
+        206,
+        347
+      ],
+      "luma_media": 0.4805,
+      "luma_p05": 0.093,
+      "luma_p95": 0.8833,
+      "contraste": 0.7903,
+      "saturacion": 0.1839,
+      "temperatura": 0.0641,
+      "tinte": -0.0196,
+      "vineta": null,
+      "piel_luma": 0.6017
+    },
+    {
+      "t": 8.426,
+      "persona": true,
+      "region": [
+        119,
+        148,
+        210,
+        378
+      ],
+      "luma_media": 0.4905,
+      "luma_p05": 0.1006,
+      "luma_p95": 0.8827,
+      "contraste": 0.7822,
+      "saturacion": 0.1778,
+      "temperatura": 0.0637,
+      "tinte": -0.0187,
+      "vineta": null,
+      "piel_luma": 0.6068
+    },
+    {
+      "t": 8.702,
+      "persona": true,
+      "region": [
+        127,
+        157,
+        211,
+        361
+      ],
+      "luma_media": 0.4852,
+      "luma_p05": 0.0937,
+      "luma_p95": 0.8827,
+      "contraste": 0.789,
+      "saturacion": 0.1848,
+      "temperatura": 0.065,
+      "tinte": -0.0203,
+      "vineta": null,
+      "piel_luma": 0.5971
+    },
+    {
+      "t": 8.978,
+      "persona": true,
+      "region": [
+        137,
+        157,
+        211,
+        359
+      ],
+      "luma_media": 0.4828,
+      "luma_p05": 0.089,
+      "luma_p95": 0.8827,
+      "contraste": 0.7937,
+      "saturacion": 0.1846,
+      "temperatura": 0.0633,
+      "tinte": -0.02,
+      "vineta": null,
+      "piel_luma": 0.618
+    },
+    {
+      "t": 9.254,
+      "persona": true,
+      "region": [
+        146,
+        160,
+        212,
+        361
+      ],
+      "luma_media": 0.4757,
+      "luma_p05": 0.0823,
+      "luma_p95": 0.8819,
+      "contraste": 0.7996,
+      "saturacion": 0.1826,
+      "temperatura": 0.0608,
+      "tinte": -0.02,
+      "vineta": null,
+      "piel_luma": 0.616
+    },
+    {
+      "t": 9.531,
+      "persona": true,
+      "region": [
+        153,
+        161,
+        206,
+        361
+      ],
+      "luma_media": 0.4736,
+      "luma_p05": 0.082,
+      "luma_p95": 0.8808,
+      "contraste": 0.7988,
+      "saturacion": 0.1826,
+      "temperatura": 0.0599,
+      "tinte": -0.0199,
+      "vineta": null,
+      "piel_luma": 0.6041
+    },
+    {
+      "t": 9.807,
+      "persona": true,
+      "region": [
+        132,
+        153,
+        216,
+        369
+      ],
+      "luma_media": 0.4941,
+      "luma_p05": 0.1037,
+      "luma_p95": 0.8833,
+      "contraste": 0.7796,
+      "saturacion": 0.1806,
+      "temperatura": 0.0653,
+      "tinte": -0.0205,
+      "vineta": null,
+      "piel_luma": 0.5964
+    },
+    {
+      "t": 10.083,
+      "persona": true,
+      "region": [
+        119,
+        165,
+        232,
+        352
+      ],
+      "luma_media": 0.4864,
+      "luma_p05": 0.0915,
+      "luma_p95": 0.8858,
+      "contraste": 0.7944,
+      "saturacion": 0.1863,
+      "temperatura": 0.0692,
+      "tinte": -0.0202,
+      "vineta": null,
+      "piel_luma": 0.587
+    },
+    {
+      "t": 10.359,
+      "persona": true,
+      "region": [
+        123,
+        171,
+        222,
+        349
+      ],
+      "luma_media": 0.4776,
+      "luma_p05": 0.0919,
+      "luma_p95": 0.8861,
+      "contraste": 0.7943,
+      "saturacion": 0.1906,
+      "temperatura": 0.0678,
+      "tinte": -0.0199,
+      "vineta": null,
+      "piel_luma": 0.5852
+    },
+    {
+      "t": 10.636,
+      "persona": true,
+      "region": [
+        124,
+        162,
+        214,
+        374
+      ],
+      "luma_media": 0.477,
+      "luma_p05": 0.0958,
+      "luma_p95": 0.8828,
+      "contraste": 0.7869,
+      "saturacion": 0.1861,
+      "temperatura": 0.0637,
+      "tinte": -0.021,
+      "vineta": null,
+      "piel_luma": 0.5814
+    },
+    {
+      "t": 10.912,
+      "persona": true,
+      "region": [
+        128,
+        165,
+        214,
+        373
+      ],
+      "luma_media": 0.4768,
+      "luma_p05": 0.0997,
+      "luma_p95": 0.8858,
+      "contraste": 0.7861,
+      "saturacion": 0.1843,
+      "temperatura": 0.0628,
+      "tinte": -0.02,
+      "vineta": null,
+      "piel_luma": 0.5718
+    },
+    {
+      "t": 11.188,
+      "persona": true,
+      "region": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "luma_media": 0.464,
+      "luma_p05": 0.079,
+      "luma_p95": 0.8713,
+      "contraste": 0.7923,
+      "saturacion": 0.2178,
+      "temperatura": 0.0729,
+      "tinte": -0.0202,
+      "vineta": 0.9985,
+      "piel_luma": 0.569
+    },
+    {
+      "t": 11.464,
+      "persona": true,
+      "region": [
+        0,
+        9,
+        360,
+        631
+      ],
+      "luma_media": 0.4692,
+      "luma_p05": 0.0852,
+      "luma_p95": 0.8749,
+      "contraste": 0.7897,
+      "saturacion": 0.2223,
+      "temperatura": 0.0776,
+      "tinte": -0.0214,
+      "vineta": 1.0432,
+      "piel_luma": 0.588
+    },
+    {
+      "t": 11.741,
+      "persona": true,
+      "region": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "luma_media": 0.4774,
+      "luma_p05": 0.0868,
+      "luma_p95": 0.8721,
+      "contraste": 0.7853,
+      "saturacion": 0.2182,
+      "temperatura": 0.0791,
+      "tinte": -0.0211,
+      "vineta": 1.0389,
+      "piel_luma": 0.5944
+    },
+    {
+      "t": 12.017,
+      "persona": true,
+      "region": [
+        161,
+        169,
+        199,
+        355
+      ],
+      "luma_media": 0.4734,
+      "luma_p05": 0.0902,
+      "luma_p95": 0.878,
+      "contraste": 0.7878,
+      "saturacion": 0.1859,
+      "temperatura": 0.0645,
+      "tinte": -0.0198,
+      "vineta": null,
+      "piel_luma": 0.6156
+    },
+    {
+      "t": 12.293,
+      "persona": true,
+      "region": [
+        170,
+        173,
+        190,
+        345
+      ],
+      "luma_media": 0.4674,
+      "luma_p05": 0.0877,
+      "luma_p95": 0.8781,
+      "contraste": 0.7904,
+      "saturacion": 0.1911,
+      "temperatura": 0.0659,
+      "tinte": -0.0209,
+      "vineta": null,
+      "piel_luma": 0.6212
+    },
+    {
+      "t": 12.569,
+      "persona": true,
+      "region": [
+        157,
+        162,
+        203,
+        364
+      ],
+      "luma_media": 0.4805,
+      "luma_p05": 0.0964,
+      "luma_p95": 0.8797,
+      "contraste": 0.7833,
+      "saturacion": 0.1786,
+      "temperatura": 0.0621,
+      "tinte": -0.0199,
+      "vineta": null,
+      "piel_luma": 0.5977
+    },
+    {
+      "t": 12.846,
+      "persona": true,
+      "region": [
+        140,
+        168,
+        209,
+        361
+      ],
+      "luma_media": 0.4807,
+      "luma_p05": 0.107,
+      "luma_p95": 0.8833,
+      "contraste": 0.7763,
+      "saturacion": 0.1776,
+      "temperatura": 0.0613,
+      "tinte": -0.019,
+      "vineta": null,
+      "piel_luma": 0.5818
+    },
+    {
+      "t": 13.122,
+      "persona": true,
+      "region": [
+        126,
+        180,
+        218,
+        354
+      ],
+      "luma_media": 0.4667,
+      "luma_p05": 0.1011,
+      "luma_p95": 0.8833,
+      "contraste": 0.7822,
+      "saturacion": 0.1879,
+      "temperatura": 0.0643,
+      "tinte": -0.0196,
+      "vineta": null,
+      "piel_luma": 0.5675
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "graficos": [
+  {"idea": "Falta una pregunta muy importante", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[2, "pregunta", "falta una pregunta"], [3, "importante", "muy, muy, muy importante"]], "hasta": [4, "el"]},
+  {"idea": "La pregunta: ¿el botón nuevo afecta otras partes de la aplicación? Menú, permisos, filtros", "funcion_grafico": "sustitución de lo invisible", "catalogo": true,
+   "golpes": [[4, "afecta", "¿el botón nuevo afecta otras partes de la app?"], [5, "menú", "el menú"], [5, "permisos", "los permisos de cada usuario"], [5, "filtros", "los filtros de la pantalla"]],
+   "hasta": [6, "por"]},
+  {"idea": "El Director Técnico, una IA, revisa el proyecto y busca qué partes podrían cambiar", "funcion_grafico": "sustitución de lo invisible",
+   "golpes": [[6, "técnico", "el Director Técnico es una IA"], [6, "revisa", "revisa el proyecto y busca partes afectadas"]], "hasta": [7, "entonces"]},
+  {"idea": "Si encuentra partes relacionadas, entran en la tarea; si no, te explica por qué", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[7, "alcance", "lo que encuentra entra en el alcance de la tarea"], [8, "explica", "si no encuentra nada, te explica por qué"]], "hasta": [9, "así"]},
+  {"idea": "Nada queda bajo un misterioso 'lo veremos después'", "funcion_grafico": "refuerzo de guion",
+   "golpes": [[9, "veremos", "nada queda para 'lo veremos después'"]], "hasta": [10, "sígueme"]}
+ ],
+ "efectos": [["golpe_grave", 1, "pero"], ["ding", 10, "sígueme"]]
+}

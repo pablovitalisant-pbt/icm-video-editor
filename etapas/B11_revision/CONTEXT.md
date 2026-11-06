@@ -21,6 +21,16 @@ Un solo trabajo: comprobar que el candidato cumple los dos estilos, el formato y
    - del montaje en general o de los sonidos ("otros whoosh", "menos zoom") → `etapas/U01_actualizar-edicion/CONTEXT.md`, y al volver se sigue desde la etapa que corresponda (B06, B07 o B09).
    Tiempos de una vuelta de cambios: `sigue B11` y `fin B11 cambios`; cada etapa que se rehace anota su `inicio` y su `fin`; al volver a revisar, `inicio B11` abre la vuelta 2, y al mostrar otra vez, `espera B11`.
    Después de cada vuelta se repiten los pasos 1 y 2 antes de volver a mostrar.
+   Si al aprobar Pablo dice que el video va al cliente y cuántas tandas de correcciones puede pedir, se anota en `video.md` como `correcciones_cliente: <n>` (A-053).
+
+### Correcciones del cliente (A-053)
+
+Para un video ya entregado (`videos/<id>/final/FINAL.mp4` existe) que Pablo reabre con lo que pidió el cliente.
+
+1. Antes de tocar nada, escribir las correcciones tal como las trajo Pablo en `videos\<id>\correcciones\cliente-<N>.md` (`<N>` = 1 la primera tanda; si ya existe, el siguiente número; crear la carpeta con `New-Item -ItemType Directory -Force`). Si Pablo adjuntó algo (captura, audio), se guarda en esa carpeta y se nombra en el archivo.
+2. Si `video.md` tiene `correcciones_cliente` y esta tanda pasa de ese número, se dice en el "Decidí yo" de la parada (se hace igual: lo pidió Pablo).
+3. Tiempos: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\tiempos.py videos\<id> inicio B11` (es otra vuelta) y, al mostrar, `espera B11`.
+4. Cada corrección se trata como en el paso 5 (de este video, del look de los gráficos, del montaje), después los pasos 1 y 2, y la parada del paso 4 con "tanda <N> del cliente" en la primera línea. Si Pablo aprueba, `aprobado B11` y B12.
 
 ## Salidas
 

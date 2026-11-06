@@ -1,0 +1,103 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\tayloredbeauty-il-C_jOqyIyEvs\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 41.854,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 1.5,
+      "sobre_base_db": 20.946,
+      "banda": "agudo",
+      "inicio_s": 1.2,
+      "dur_s": 0.8,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 1,
+        "t": 1.0
+      },
+      "delta_evento_ms": -200,
+      "palabra_antes": null,
+      "palabra_despues": "But",
+      "delta_palabra_ms": 7700
+    },
+    {
+      "n": 2,
+      "pico_s": 13.9,
+      "sobre_base_db": 22.745,
+      "banda": "agudo",
+      "inicio_s": 13.8,
+      "dur_s": 1.1,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 1,
+        "t": 13.4
+      },
+      "delta_evento_ms": -400,
+      "palabra_antes": "weird.",
+      "palabra_despues": "I",
+      "delta_palabra_ms": -129
+    },
+    {
+      "n": 3,
+      "pico_s": 14.3,
+      "sobre_base_db": 24.218,
+      "banda": "agudo",
+      "inicio_s": 14.0,
+      "dur_s": 0.9,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 1,
+        "t": 13.4
+      },
+      "delta_evento_ms": -600,
+      "palabra_antes": "weird.",
+      "palabra_despues": "I",
+      "delta_palabra_ms": -329
+    },
+    {
+      "n": 4,
+      "pico_s": 14.65,
+      "sobre_base_db": 26.345,
+      "banda": "agudo",
+      "inicio_s": 14.35,
+      "dur_s": 0.55,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 13,
+        "t": 14.9
+      },
+      "delta_evento_ms": 550,
+      "palabra_antes": "weird.",
+      "palabra_despues": "I",
+      "delta_palabra_ms": 584
+    }
+  ],
+  "resumen": {
+    "n": 4,
+    "por_banda": {
+      "sub": 0,
+      "medio": 0,
+      "agudo": 4
+    },
+    "con_evento_cercano": 4,
+    "en_primeros_35s": 4,
+    "mediana_delta_evento_ms": -300.0
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

@@ -1,0 +1,290 @@
+{
+ "referencia": "tayloredbeauty-il-C_jOqyIyEvs",
+ "fecha": "2026-11-04",
+ "formato_origen": "9:16 vertical",
+ "fuentes": [
+  "eventos.json",
+  "suaves.json",
+  "hojas mirradas"
+ ],
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 20,
+   "cambios_de_imagen": 19,
+   "sin_edicion": 0,
+   "por_minuto": 49.78,
+   "mediana_entre_cambios_s": 1.0,
+   "duracion_s": 22.9
+  },
+  "transiciones": {
+   "CORTE_SECO": 19
+  },
+  "gancho": "video corto (reel): el ritmo es parejo de principio a fin; ver eventos",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py, todos mirados",
+   "conteo": {
+    "SIN_EDICION": 2
+   }
+  },
+  "sincronia_palabra": {
+   "mediana_ms": 64,
+   "n_con_palabra": 13,
+   "regla": "los cambios siguen el pulso de la música, no la palabra"
+  }
+ },
+ "estados": [
+  "CARA_PROCESO",
+  "CARA_RESULTADO",
+  "FIN"
+ ],
+ "camara": "Primeros planos cenitales/laterales de la cara de la clienta recostada, cámara en mano casi fija; un paso del tratamiento por plano. Luz clara de cabina, guantes rosados, toallas blancas. Sin texto ni gráficos.",
+ "elementos": {
+  "corte_al_pulso": {
+   "donde": "pantalla completa",
+   "cuando": "cada ~1 s durante todo el video, un paso del tratamiento por plano",
+   "ejemplo_s": 4.03
+  },
+  "revelacion": {
+   "donde": "pantalla completa",
+   "cuando": "al final, la clienta sonríe (resultado)",
+   "ejemplo_s": 20.87
+  }
+ },
+ "animaciones": {
+  "zoom": "no observado",
+  "entradas_texto": "no hay texto"
+ },
+ "colores_observados": {
+  "nota": "material sin gráficos: el color lo da la escena (piel cálida, guantes rosados, toallas blancas, fondo de cabina oscuro). Sin texto en pantalla."
+ },
+ "composicion_9_16": "cara de la clienta llenando el cuadro, ojos en el tercio medio; las manos y la herramienta siempre dentro del cuadro",
+ "no_observado": [
+  "texto en pantalla",
+  "subtítulos",
+  "gráficos",
+  "zoom animado",
+  "transiciones",
+  "pantalla dividida",
+  "b-roll ajeno"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 1.0,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "espátula ultrasónica sobre la espuma: mismo paso, otro encuadre",
+   "transicion": "CORTE_SECO",
+   "palabra": "But",
+   "delta_palabra_ms": 7900
+  },
+  {
+   "n": 2,
+   "t": 2.0,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "espátula -> toalla tibia envolviendo la cara (paso nuevo)",
+   "transicion": "CORTE_SECO",
+   "palabra": "But",
+   "delta_palabra_ms": 6900
+  },
+  {
+   "n": 3,
+   "t": 3.0,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "toalla -> manos ajustando la toalla",
+   "transicion": "CORTE_SECO",
+   "palabra": "But",
+   "delta_palabra_ms": 5900
+  },
+  {
+   "n": 4,
+   "t": 4.033333,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "toalla -> limpieza con esponja/toalla",
+   "transicion": "CORTE_SECO",
+   "palabra": "But",
+   "delta_palabra_ms": 4867
+  },
+  {
+   "n": 5,
+   "t": 4.966667,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "limpieza -> algodón en la frente",
+   "transicion": "CORTE_SECO",
+   "palabra": "But",
+   "delta_palabra_ms": 3933
+  },
+  {
+   "n": 6,
+   "t": 6.633333,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "algodón -> pincel con mascarilla (corte con movimiento de mano)",
+   "transicion": "CORTE_SECO",
+   "palabra": "But",
+   "delta_palabra_ms": 2267
+  },
+  {
+   "n": 7,
+   "t": 7.8,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "pincel en la mejilla -> mascarilla cubriendo la cara",
+   "transicion": "CORTE_SECO",
+   "palabra": "But",
+   "delta_palabra_ms": 1100
+  },
+  {
+   "n": 8,
+   "t": 8.8,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "mascarilla blanca -> mascarilla verde con toalla",
+   "transicion": "CORTE_SECO",
+   "palabra": "But",
+   "delta_palabra_ms": 100
+  },
+  {
+   "n": 9,
+   "t": 9.766667,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "mascarilla -> retirándola con toalla",
+   "transicion": "CORTE_SECO",
+   "palabra": "hard.",
+   "delta_palabra_ms": -626
+  },
+  {
+   "n": 10,
+   "t": 10.766667,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "toalla -> extracción en la nariz",
+   "transicion": "CORTE_SECO",
+   "palabra": "That's",
+   "delta_palabra_ms": -2
+  },
+  {
+   "n": 11,
+   "t": 11.766667,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "extracción -> toalla tibia (corte con movimiento)",
+   "transicion": "CORTE_SECO",
+   "palabra": "so",
+   "delta_palabra_ms": -802
+  },
+  {
+   "n": 12,
+   "t": 12.766667,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "toalla -> gasa sobre la cara para alta frecuencia",
+   "transicion": "CORTE_SECO",
+   "palabra": "so",
+   "delta_palabra_ms": 644
+  },
+  {
+   "n": 13,
+   "t": 14.9,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "varita de alta frecuencia (luz violeta) -> piel limpia con masaje",
+   "transicion": "CORTE_SECO",
+   "palabra": "I",
+   "delta_palabra_ms": 34
+  },
+  {
+   "n": 14,
+   "t": 15.9,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "masaje -> manos en la frente",
+   "transicion": "CORTE_SECO",
+   "palabra": "probably",
+   "delta_palabra_ms": 57
+  },
+  {
+   "n": 15,
+   "t": 16.833333,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "masaje -> rodillo en la mandíbula",
+   "transicion": "CORTE_SECO",
+   "palabra": "like,",
+   "delta_palabra_ms": -876
+  },
+  {
+   "n": 16,
+   "t": 17.733333,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "rodillo -> pincel con producto en la ceja",
+   "transicion": "CORTE_SECO",
+   "palabra": "like,",
+   "delta_palabra_ms": 1231
+  },
+  {
+   "n": 17,
+   "t": 18.9,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "pincel en ceja: mismo paso, otro momento (jump cut)",
+   "transicion": "CORTE_SECO",
+   "palabra": "like,",
+   "delta_palabra_ms": 64
+  },
+  {
+   "n": 18,
+   "t": 19.866667,
+   "de": "CARA_PROCESO",
+   "a": "CARA_PROCESO",
+   "que": "producto en ceja -> otro ángulo del mismo paso",
+   "transicion": "CORTE_SECO",
+   "palabra": "I'm",
+   "delta_palabra_ms": 420
+  },
+  {
+   "n": 19,
+   "t": 20.866667,
+   "de": "CARA_PROCESO",
+   "a": "CARA_RESULTADO",
+   "que": "producto -> la clienta abre los ojos y sonríe (resultado)",
+   "transicion": "CORTE_SECO",
+   "palabra": "ready.",
+   "delta_palabra_ms": 101
+  },
+  {
+   "n": 20,
+   "t": 22.866667,
+   "de": "CARA_RESULTADO",
+   "a": "FIN",
+   "que": "último cuadro del video",
+   "transicion": null,
+   "palabra": null,
+   "delta_palabra_ms": -1057
+  }
+ ],
+ "suaves": [
+  {
+   "n": 1,
+   "t": 13.4,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 2,
+   "t": 21.933333,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  }
+ ]
+}

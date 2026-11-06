@@ -1,0 +1,309 @@
+{
+ "video": "pbravot-ia-no-fallo-reel",
+ "fecha": "2026-10-12",
+ "etapa": "B04",
+ "fuentes": [
+  "content-map del largo (mismo raw), filtrado a las oraciones del reel"
+ ],
+ "tramo": {
+  "desde": 7.074,
+  "hasta": 521.467
+ },
+ "funciones": "estilos/edicion/reels-modernos-2026/EDITING_STYLE.md §3",
+ "ideas": [
+  {
+   "id": "I1",
+   "idea": "Le pides algo a la IA y hace otra cosa: no le dijiste con claridad",
+   "unidades": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "desde": 7.074,
+   "hasta": 35.738
+  },
+  {
+   "id": "I3",
+   "idea": "\"Agrega un boton para exportar\" parece clara pero no lo es: cuatro dudas sin responder",
+   "unidades": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "desde": 65.822,
+   "hasta": 126.235
+  },
+  {
+   "id": "I11",
+   "idea": "Tu turno: escribe tu ejemplo + proximo video + sigueme",
+   "unidades": [
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "desde": 476.067,
+   "hasta": 521.467
+  }
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "texto": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos.",
+   "desde": 7.074,
+   "hasta": 14.26,
+   "duracion_s": 7.186,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 2,
+   "texto": "Y",
+   "desde": 14.28,
+   "hasta": 14.3,
+   "duracion_s": 0.02,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "\"Y\" suelto: va unido a la 3",
+   "material_apoyo": null
+  },
+  {
+   "n": 3,
+   "texto": "la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla.",
+   "desde": 15.021,
+   "hasta": 24.468,
+   "duracion_s": 9.447,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 4,
+   "texto": "¿Y entonces qué pasó en este caso?",
+   "desde": 24.488,
+   "hasta": 26.57,
+   "duracion_s": 2.082,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 5,
+   "texto": "¿Será que la Inteligencia Artificial falló?",
+   "desde": 26.59,
+   "hasta": 28.812,
+   "duracion_s": 2.222,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 6,
+   "texto": "Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+   "desde": 29.653,
+   "hasta": 35.738,
+   "duracion_s": 6.085,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 11,
+   "texto": "Si tú le dices a la IA, agrega un botón para exportar.",
+   "desde": 65.822,
+   "hasta": 69.945,
+   "duracion_s": 4.123,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "toma 1 de la frase; se repite en 13 (toma 2). Toma 1 dice \"exportar\" como el guion",
+   "material_apoyo": null
+  },
+  {
+   "n": 12,
+   "texto": "Parece que está muy clara la instrucción, pero no lo está.",
+   "desde": 70.766,
+   "hasta": 79.533,
+   "duracion_s": 8.767,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "toma 1; pausa larga dentro (70,8-79,5 s): recortar",
+   "material_apoyo": null
+  },
+  {
+   "n": 15,
+   "texto": "Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o",
+   "desde": 89.559,
+   "hasta": 96.584,
+   "duracion_s": 7.025,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "enumeracion de dudas: cada \"o\" es un golpe",
+   "material_apoyo": null
+  },
+  {
+   "n": 16,
+   "texto": "si solo va a exportar los pedidos que filtraste",
+   "desde": 97.564,
+   "hasta": 100.406,
+   "duracion_s": 2.842,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 17,
+   "texto": "o si el archivo lo va a exportar en Excel o en CSV",
+   "desde": 101.107,
+   "hasta": 105.47,
+   "duracion_s": 4.363,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 18,
+   "texto": "o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación.",
+   "desde": 106.53,
+   "hasta": 113.135,
+   "duracion_s": 6.605,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "fuerte: \"quien puede usar ese boton\"; frase final enredada (\"o solo alguna o usuarios\")",
+   "material_apoyo": null
+  },
+  {
+   "n": 19,
+   "texto": "Te das cuenta entonces si no respondes estas preguntas, alguien va a tener que adivinar.",
+   "desde": 114.296,
+   "hasta": 118.979,
+   "duracion_s": 4.683,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 20,
+   "texto": "Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+   "desde": 120.109,
+   "hasta": 126.235,
+   "duracion_s": 6.126,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PUNTO numerado / CONTEXTO",
+    "CONTRASTE / negación"
+   ],
+   "notas": "remate de I3: la IA decide por ti",
+   "material_apoyo": null
+  },
+  {
+   "n": 105,
+   "texto": "Sígueme para más.",
+   "desde": 520.731,
+   "hasta": 521.467,
+   "duracion_s": 0.736,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "CTA final",
+   "material_apoyo": null
+  }
+ ],
+ "faltan": [
+  "PRUEBA: sin cifras en el material"
+ ]
+}

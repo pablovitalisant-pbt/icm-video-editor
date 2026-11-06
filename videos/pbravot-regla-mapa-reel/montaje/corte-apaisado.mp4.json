@@ -1,0 +1,16 @@
+{
+  "duracion_video_s": 47.2667,
+  "duracion_audio_s": 47.273,
+  "cuadros": 1418,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 47.2754,
+  "diferencia_s": -0.0087,
+  "desvio_audio_s": -0.0063,
+  "velocidad": 1.15,
+  "archivo": "videos\\pBravoT-001\\VID_20261011_124845.mp4",
+  "cortes": "videos\\pbravot-regla-mapa-reel\\montaje\\cortes.json",
+  "salida": "videos\\pbravot-regla-mapa-reel\\montaje\\corte-apaisado.mp4",
+  "segmentos": 19
+}

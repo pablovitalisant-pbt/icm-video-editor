@@ -1,0 +1,1088 @@
+{
+  "narracion": "texto",
+  "segmentos": [
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0000.mp4",
+      "raw_desde": 43.0,
+      "raw_hasta": 53.0,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 10.0,
+      "tramo": 1,
+      "corte_antes": "inicio"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "raw_desde": 28.0,
+      "raw_hasta": 38.0,
+      "montaje_desde": 10.0,
+      "montaje_hasta": 20.0,
+      "tramo": 2,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "raw_desde": 72.0,
+      "raw_hasta": 77.5,
+      "montaje_desde": 20.0,
+      "montaje_hasta": 25.5,
+      "tramo": 3,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "raw_desde": 144.0,
+      "raw_hasta": 149.0,
+      "montaje_desde": 25.5,
+      "montaje_hasta": 30.5,
+      "tramo": 4,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0002.mp4",
+      "raw_desde": 88.0,
+      "raw_hasta": 95.0,
+      "montaje_desde": 30.5,
+      "montaje_hasta": 37.5,
+      "tramo": 5,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0002.mp4",
+      "raw_desde": 164.0,
+      "raw_hasta": 173.0,
+      "montaje_desde": 37.5,
+      "montaje_hasta": 46.5,
+      "tramo": 6,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0004.mp4",
+      "raw_desde": 199.0,
+      "raw_hasta": 207.0,
+      "montaje_desde": 46.5,
+      "montaje_hasta": 54.5,
+      "tramo": 7,
+      "corte_antes": "entre_tramos"
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "Cómo",
+      "raw_inicio": 43.0,
+      "raw_fin": 45.533,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.533,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "tener",
+      "raw_inicio": 43.0,
+      "raw_fin": 45.533,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.533,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "piernas",
+      "raw_inicio": 43.0,
+      "raw_fin": 45.533,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.533,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "fuertes",
+      "raw_inicio": 43.0,
+      "raw_fin": 45.533,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.533,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 43.0,
+      "raw_fin": 45.533,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.533,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "mejor",
+      "raw_inicio": 43.0,
+      "raw_fin": 45.533,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.533,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "postura.",
+      "raw_inicio": 43.0,
+      "raw_fin": 45.533,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 2.533,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "Solo",
+      "raw_inicio": 45.533,
+      "raw_fin": 47.033,
+      "montaje_inicio": 2.533,
+      "montaje_fin": 4.033,
+      "tramo": 1,
+      "golpe": 2
+    },
+    {
+      "texto": "necesitas",
+      "raw_inicio": 45.533,
+      "raw_fin": 47.033,
+      "montaje_inicio": 2.533,
+      "montaje_fin": 4.033,
+      "tramo": 1,
+      "golpe": 2
+    },
+    {
+      "texto": "una",
+      "raw_inicio": 45.533,
+      "raw_fin": 47.033,
+      "montaje_inicio": 2.533,
+      "montaje_fin": 4.033,
+      "tramo": 1,
+      "golpe": 2
+    },
+    {
+      "texto": "barra…",
+      "raw_inicio": 45.533,
+      "raw_fin": 47.033,
+      "montaje_inicio": 2.533,
+      "montaje_fin": 4.033,
+      "tramo": 1,
+      "golpe": 2
+    },
+    {
+      "texto": "…o",
+      "raw_inicio": 47.033,
+      "raw_fin": 53.0,
+      "montaje_inicio": 4.033,
+      "montaje_fin": 10.0,
+      "tramo": 1,
+      "golpe": 3
+    },
+    {
+      "texto": "el",
+      "raw_inicio": 47.033,
+      "raw_fin": 53.0,
+      "montaje_inicio": 4.033,
+      "montaje_fin": 10.0,
+      "tramo": 1,
+      "golpe": 3
+    },
+    {
+      "texto": "respaldo",
+      "raw_inicio": 47.033,
+      "raw_fin": 53.0,
+      "montaje_inicio": 4.033,
+      "montaje_fin": 10.0,
+      "tramo": 1,
+      "golpe": 3
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 47.033,
+      "raw_fin": 53.0,
+      "montaje_inicio": 4.033,
+      "montaje_fin": 10.0,
+      "tramo": 1,
+      "golpe": 3
+    },
+    {
+      "texto": "una",
+      "raw_inicio": 47.033,
+      "raw_fin": 53.0,
+      "montaje_inicio": 4.033,
+      "montaje_fin": 10.0,
+      "tramo": 1,
+      "golpe": 3
+    },
+    {
+      "texto": "silla.",
+      "raw_inicio": 47.033,
+      "raw_fin": 53.0,
+      "montaje_inicio": 4.033,
+      "montaje_fin": 10.0,
+      "tramo": 1,
+      "golpe": 3
+    },
+    {
+      "texto": "Uno:",
+      "raw_inicio": 28.0,
+      "raw_fin": 29.5,
+      "montaje_inicio": 10.0,
+      "montaje_fin": 11.5,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "equilibrio",
+      "raw_inicio": 28.0,
+      "raw_fin": 29.5,
+      "montaje_inicio": 10.0,
+      "montaje_fin": 11.5,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 28.0,
+      "raw_fin": 29.5,
+      "montaje_inicio": 10.0,
+      "montaje_fin": 11.5,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "passé.",
+      "raw_inicio": 28.0,
+      "raw_fin": 29.5,
+      "montaje_inicio": 10.0,
+      "montaje_fin": 11.5,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "La",
+      "raw_inicio": 29.5,
+      "raw_fin": 31.233,
+      "montaje_inicio": 11.5,
+      "montaje_fin": 13.233,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "rodilla",
+      "raw_inicio": 29.5,
+      "raw_fin": 31.233,
+      "montaje_inicio": 11.5,
+      "montaje_fin": 13.233,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "mira",
+      "raw_inicio": 29.5,
+      "raw_fin": 31.233,
+      "montaje_inicio": 11.5,
+      "montaje_fin": 13.233,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "hacia",
+      "raw_inicio": 29.5,
+      "raw_fin": 31.233,
+      "montaje_inicio": 11.5,
+      "montaje_fin": 13.233,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "afuera.",
+      "raw_inicio": 29.5,
+      "raw_fin": 31.233,
+      "montaje_inicio": 11.5,
+      "montaje_fin": 13.233,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "El",
+      "raw_inicio": 31.233,
+      "raw_fin": 38.0,
+      "montaje_inicio": 13.233,
+      "montaje_fin": 20.0,
+      "tramo": 2,
+      "golpe": 3
+    },
+    {
+      "texto": "brazo",
+      "raw_inicio": 31.233,
+      "raw_fin": 38.0,
+      "montaje_inicio": 13.233,
+      "montaje_fin": 20.0,
+      "tramo": 2,
+      "golpe": 3
+    },
+    {
+      "texto": "sube",
+      "raw_inicio": 31.233,
+      "raw_fin": 38.0,
+      "montaje_inicio": 13.233,
+      "montaje_fin": 20.0,
+      "tramo": 2,
+      "golpe": 3
+    },
+    {
+      "texto": "sin",
+      "raw_inicio": 31.233,
+      "raw_fin": 38.0,
+      "montaje_inicio": 13.233,
+      "montaje_fin": 20.0,
+      "tramo": 2,
+      "golpe": 3
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 31.233,
+      "raw_fin": 38.0,
+      "montaje_inicio": 13.233,
+      "montaje_fin": 20.0,
+      "tramo": 2,
+      "golpe": 3
+    },
+    {
+      "texto": "suban",
+      "raw_inicio": 31.233,
+      "raw_fin": 38.0,
+      "montaje_inicio": 13.233,
+      "montaje_fin": 20.0,
+      "tramo": 2,
+      "golpe": 3
+    },
+    {
+      "texto": "los",
+      "raw_inicio": 31.233,
+      "raw_fin": 38.0,
+      "montaje_inicio": 13.233,
+      "montaje_fin": 20.0,
+      "tramo": 2,
+      "golpe": 3
+    },
+    {
+      "texto": "hombros.",
+      "raw_inicio": 31.233,
+      "raw_fin": 38.0,
+      "montaje_inicio": 13.233,
+      "montaje_fin": 20.0,
+      "tramo": 2,
+      "golpe": 3
+    },
+    {
+      "texto": "Dos:",
+      "raw_inicio": 72.0,
+      "raw_fin": 73.5,
+      "montaje_inicio": 20.0,
+      "montaje_fin": 21.5,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "arabesque",
+      "raw_inicio": 72.0,
+      "raw_fin": 73.5,
+      "montaje_inicio": 20.0,
+      "montaje_fin": 21.5,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "inclinado.",
+      "raw_inicio": 72.0,
+      "raw_fin": 73.5,
+      "montaje_inicio": 20.0,
+      "montaje_fin": 21.5,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "Torso",
+      "raw_inicio": 73.5,
+      "raw_fin": 75.467,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 23.467,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 73.5,
+      "raw_fin": 75.467,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 23.467,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "pierna",
+      "raw_inicio": 73.5,
+      "raw_fin": 75.467,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 23.467,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 73.5,
+      "raw_fin": 75.467,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 23.467,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "una",
+      "raw_inicio": 73.5,
+      "raw_fin": 75.467,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 23.467,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "sola",
+      "raw_inicio": 73.5,
+      "raw_fin": 75.467,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 23.467,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "línea.",
+      "raw_inicio": 73.5,
+      "raw_fin": 75.467,
+      "montaje_inicio": 21.5,
+      "montaje_fin": 23.467,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "Como",
+      "raw_inicio": 75.467,
+      "raw_fin": 77.5,
+      "montaje_inicio": 23.467,
+      "montaje_fin": 25.5,
+      "tramo": 3,
+      "golpe": 3
+    },
+    {
+      "texto": "un",
+      "raw_inicio": 75.467,
+      "raw_fin": 77.5,
+      "montaje_inicio": 23.467,
+      "montaje_fin": 25.5,
+      "tramo": 3,
+      "golpe": 3
+    },
+    {
+      "texto": "balancín.",
+      "raw_inicio": 75.467,
+      "raw_fin": 77.5,
+      "montaje_inicio": 23.467,
+      "montaje_fin": 25.5,
+      "tramo": 3,
+      "golpe": 3
+    },
+    {
+      "texto": "La",
+      "raw_inicio": 144.0,
+      "raw_fin": 145.833,
+      "montaje_inicio": 25.5,
+      "montaje_fin": 27.333,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "pierna",
+      "raw_inicio": 144.0,
+      "raw_fin": 145.833,
+      "montaje_inicio": 25.5,
+      "montaje_fin": 27.333,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "sube",
+      "raw_inicio": 144.0,
+      "raw_fin": 145.833,
+      "montaje_inicio": 25.5,
+      "montaje_fin": 27.333,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "desde",
+      "raw_inicio": 144.0,
+      "raw_fin": 145.833,
+      "montaje_inicio": 25.5,
+      "montaje_fin": 27.333,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "el",
+      "raw_inicio": 144.0,
+      "raw_fin": 145.833,
+      "montaje_inicio": 25.5,
+      "montaje_fin": 27.333,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "glúteo,",
+      "raw_inicio": 144.0,
+      "raw_fin": 145.833,
+      "montaje_inicio": 25.5,
+      "montaje_fin": 27.333,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "no",
+      "raw_inicio": 145.833,
+      "raw_fin": 149.0,
+      "montaje_inicio": 27.333,
+      "montaje_fin": 30.5,
+      "tramo": 4,
+      "golpe": 2
+    },
+    {
+      "texto": "desde",
+      "raw_inicio": 145.833,
+      "raw_fin": 149.0,
+      "montaje_inicio": 27.333,
+      "montaje_fin": 30.5,
+      "tramo": 4,
+      "golpe": 2
+    },
+    {
+      "texto": "la",
+      "raw_inicio": 145.833,
+      "raw_fin": 149.0,
+      "montaje_inicio": 27.333,
+      "montaje_fin": 30.5,
+      "tramo": 4,
+      "golpe": 2
+    },
+    {
+      "texto": "espalda.",
+      "raw_inicio": 145.833,
+      "raw_fin": 149.0,
+      "montaje_inicio": 27.333,
+      "montaje_fin": 30.5,
+      "tramo": 4,
+      "golpe": 2
+    },
+    {
+      "texto": "Tres:",
+      "raw_inicio": 88.0,
+      "raw_fin": 89.3,
+      "montaje_inicio": 30.5,
+      "montaje_fin": 31.8,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "plié",
+      "raw_inicio": 88.0,
+      "raw_fin": 89.3,
+      "montaje_inicio": 30.5,
+      "montaje_fin": 31.8,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 88.0,
+      "raw_fin": 89.3,
+      "montaje_inicio": 30.5,
+      "montaje_fin": 31.8,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "segunda.",
+      "raw_inicio": 88.0,
+      "raw_fin": 89.3,
+      "montaje_inicio": 30.5,
+      "montaje_fin": 31.8,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "Rodillas",
+      "raw_inicio": 89.3,
+      "raw_fin": 91.9,
+      "montaje_inicio": 31.8,
+      "montaje_fin": 34.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 89.3,
+      "raw_fin": 91.9,
+      "montaje_inicio": 31.8,
+      "montaje_fin": 34.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "la",
+      "raw_inicio": 89.3,
+      "raw_fin": 91.9,
+      "montaje_inicio": 31.8,
+      "montaje_fin": 34.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "misma",
+      "raw_inicio": 89.3,
+      "raw_fin": 91.9,
+      "montaje_inicio": 31.8,
+      "montaje_fin": 34.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "dirección",
+      "raw_inicio": 89.3,
+      "raw_fin": 91.9,
+      "montaje_inicio": 31.8,
+      "montaje_fin": 34.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 89.3,
+      "raw_fin": 91.9,
+      "montaje_inicio": 31.8,
+      "montaje_fin": 34.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "los",
+      "raw_inicio": 89.3,
+      "raw_fin": 91.9,
+      "montaje_inicio": 31.8,
+      "montaje_fin": 34.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "pies.",
+      "raw_inicio": 89.3,
+      "raw_fin": 91.9,
+      "montaje_inicio": 31.8,
+      "montaje_fin": 34.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "Y",
+      "raw_inicio": 91.9,
+      "raw_fin": 95.0,
+      "montaje_inicio": 34.4,
+      "montaje_fin": 37.5,
+      "tramo": 5,
+      "golpe": 3
+    },
+    {
+      "texto": "la",
+      "raw_inicio": 91.9,
+      "raw_fin": 95.0,
+      "montaje_inicio": 34.4,
+      "montaje_fin": 37.5,
+      "tramo": 5,
+      "golpe": 3
+    },
+    {
+      "texto": "espalda,",
+      "raw_inicio": 91.9,
+      "raw_fin": 95.0,
+      "montaje_inicio": 34.4,
+      "montaje_fin": 37.5,
+      "tramo": 5,
+      "golpe": 3
+    },
+    {
+      "texto": "larga.",
+      "raw_inicio": 91.9,
+      "raw_fin": 95.0,
+      "montaje_inicio": 34.4,
+      "montaje_fin": 37.5,
+      "tramo": 5,
+      "golpe": 3
+    },
+    {
+      "texto": "Cuatro:",
+      "raw_inicio": 164.0,
+      "raw_fin": 166.967,
+      "montaje_inicio": 37.5,
+      "montaje_fin": 40.467,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "relevés",
+      "raw_inicio": 164.0,
+      "raw_fin": 166.967,
+      "montaje_inicio": 37.5,
+      "montaje_fin": 40.467,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "con",
+      "raw_inicio": 164.0,
+      "raw_fin": 166.967,
+      "montaje_inicio": 37.5,
+      "montaje_fin": 40.467,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "una",
+      "raw_inicio": 164.0,
+      "raw_fin": 166.967,
+      "montaje_inicio": 37.5,
+      "montaje_fin": 40.467,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "pelota",
+      "raw_inicio": 164.0,
+      "raw_fin": 166.967,
+      "montaje_inicio": 37.5,
+      "montaje_fin": 40.467,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "entre",
+      "raw_inicio": 164.0,
+      "raw_fin": 166.967,
+      "montaje_inicio": 37.5,
+      "montaje_fin": 40.467,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "los",
+      "raw_inicio": 164.0,
+      "raw_fin": 166.967,
+      "montaje_inicio": 37.5,
+      "montaje_fin": 40.467,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "tobillos.",
+      "raw_inicio": 164.0,
+      "raw_fin": 166.967,
+      "montaje_inicio": 37.5,
+      "montaje_fin": 40.467,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "Aquí",
+      "raw_inicio": 166.967,
+      "raw_fin": 168.733,
+      "montaje_inicio": 40.467,
+      "montaje_fin": 42.233,
+      "tramo": 6,
+      "golpe": 2
+    },
+    {
+      "texto": "trabajan",
+      "raw_inicio": 166.967,
+      "raw_fin": 168.733,
+      "montaje_inicio": 40.467,
+      "montaje_fin": 42.233,
+      "tramo": 6,
+      "golpe": 2
+    },
+    {
+      "texto": "las",
+      "raw_inicio": 166.967,
+      "raw_fin": 168.733,
+      "montaje_inicio": 40.467,
+      "montaje_fin": 42.233,
+      "tramo": 6,
+      "golpe": 2
+    },
+    {
+      "texto": "pantorrillas",
+      "raw_inicio": 166.967,
+      "raw_fin": 168.733,
+      "montaje_inicio": 40.467,
+      "montaje_fin": 42.233,
+      "tramo": 6,
+      "golpe": 2
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 168.733,
+      "raw_fin": 173.0,
+      "montaje_inicio": 42.233,
+      "montaje_fin": 46.5,
+      "tramo": 6,
+      "golpe": 3
+    },
+    {
+      "texto": "la",
+      "raw_inicio": 168.733,
+      "raw_fin": 173.0,
+      "montaje_inicio": 42.233,
+      "montaje_fin": 46.5,
+      "tramo": 6,
+      "golpe": 3
+    },
+    {
+      "texto": "parte",
+      "raw_inicio": 168.733,
+      "raw_fin": 173.0,
+      "montaje_inicio": 42.233,
+      "montaje_fin": 46.5,
+      "tramo": 6,
+      "golpe": 3
+    },
+    {
+      "texto": "interna",
+      "raw_inicio": 168.733,
+      "raw_fin": 173.0,
+      "montaje_inicio": 42.233,
+      "montaje_fin": 46.5,
+      "tramo": 6,
+      "golpe": 3
+    },
+    {
+      "texto": "del",
+      "raw_inicio": 168.733,
+      "raw_fin": 173.0,
+      "montaje_inicio": 42.233,
+      "montaje_fin": 46.5,
+      "tramo": 6,
+      "golpe": 3
+    },
+    {
+      "texto": "muslo.",
+      "raw_inicio": 168.733,
+      "raw_fin": 173.0,
+      "montaje_inicio": 42.233,
+      "montaje_fin": 46.5,
+      "tramo": 6,
+      "golpe": 3
+    },
+    {
+      "texto": "Sígueme",
+      "raw_inicio": 199.0,
+      "raw_fin": 207.0,
+      "montaje_inicio": 46.5,
+      "montaje_fin": 54.5,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "para",
+      "raw_inicio": 199.0,
+      "raw_fin": 207.0,
+      "montaje_inicio": 46.5,
+      "montaje_fin": 54.5,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "más.",
+      "raw_inicio": 199.0,
+      "raw_fin": 207.0,
+      "montaje_inicio": 46.5,
+      "montaje_fin": 54.5,
+      "tramo": 7,
+      "golpe": 1
+    }
+  ],
+  "golpes": [
+    {
+      "tramo": 1,
+      "i": 1,
+      "texto": "Cómo tener piernas fuertes y mejor postura.",
+      "caracteres": 43,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 2.533,
+      "cps": 16.974
+    },
+    {
+      "tramo": 1,
+      "i": 2,
+      "texto": "Solo necesitas una barra…",
+      "caracteres": 25,
+      "montaje_desde": 2.533,
+      "montaje_hasta": 4.033,
+      "cps": 16.667
+    },
+    {
+      "tramo": 1,
+      "i": 3,
+      "texto": "…o el respaldo de una silla.",
+      "caracteres": 28,
+      "montaje_desde": 4.033,
+      "montaje_hasta": 10.0,
+      "cps": 4.693
+    },
+    {
+      "tramo": 2,
+      "i": 1,
+      "texto": "Uno: equilibrio en passé.",
+      "caracteres": 25,
+      "montaje_desde": 10.0,
+      "montaje_hasta": 11.5,
+      "cps": 16.667
+    },
+    {
+      "tramo": 2,
+      "i": 2,
+      "texto": "La rodilla mira hacia afuera.",
+      "caracteres": 29,
+      "montaje_desde": 11.5,
+      "montaje_hasta": 13.233,
+      "cps": 16.731
+    },
+    {
+      "tramo": 2,
+      "i": 3,
+      "texto": "El brazo sube sin que suban los hombros.",
+      "caracteres": 40,
+      "montaje_desde": 13.233,
+      "montaje_hasta": 20.0,
+      "cps": 5.911
+    },
+    {
+      "tramo": 3,
+      "i": 1,
+      "texto": "Dos: arabesque inclinado.",
+      "caracteres": 25,
+      "montaje_desde": 20.0,
+      "montaje_hasta": 21.5,
+      "cps": 16.667
+    },
+    {
+      "tramo": 3,
+      "i": 2,
+      "texto": "Torso y pierna en una sola línea.",
+      "caracteres": 33,
+      "montaje_desde": 21.5,
+      "montaje_hasta": 23.467,
+      "cps": 16.78
+    },
+    {
+      "tramo": 3,
+      "i": 3,
+      "texto": "Como un balancín.",
+      "caracteres": 17,
+      "montaje_desde": 23.467,
+      "montaje_hasta": 25.5,
+      "cps": 8.361
+    },
+    {
+      "tramo": 4,
+      "i": 1,
+      "texto": "La pierna sube desde el glúteo,",
+      "caracteres": 31,
+      "montaje_desde": 25.5,
+      "montaje_hasta": 27.333,
+      "cps": 16.909
+    },
+    {
+      "tramo": 4,
+      "i": 2,
+      "texto": "no desde la espalda.",
+      "caracteres": 20,
+      "montaje_desde": 27.333,
+      "montaje_hasta": 30.5,
+      "cps": 6.316
+    },
+    {
+      "tramo": 5,
+      "i": 1,
+      "texto": "Tres: plié en segunda.",
+      "caracteres": 22,
+      "montaje_desde": 30.5,
+      "montaje_hasta": 31.8,
+      "cps": 16.923
+    },
+    {
+      "tramo": 5,
+      "i": 2,
+      "texto": "Rodillas en la misma dirección que los pies.",
+      "caracteres": 44,
+      "montaje_desde": 31.8,
+      "montaje_hasta": 34.4,
+      "cps": 16.923
+    },
+    {
+      "tramo": 5,
+      "i": 3,
+      "texto": "Y la espalda, larga.",
+      "caracteres": 20,
+      "montaje_desde": 34.4,
+      "montaje_hasta": 37.5,
+      "cps": 6.452
+    },
+    {
+      "tramo": 6,
+      "i": 1,
+      "texto": "Cuatro: relevés con una pelota entre los tobillos.",
+      "caracteres": 50,
+      "montaje_desde": 37.5,
+      "montaje_hasta": 40.467,
+      "cps": 16.854
+    },
+    {
+      "tramo": 6,
+      "i": 2,
+      "texto": "Aquí trabajan las pantorrillas",
+      "caracteres": 30,
+      "montaje_desde": 40.467,
+      "montaje_hasta": 42.233,
+      "cps": 16.981
+    },
+    {
+      "tramo": 6,
+      "i": 3,
+      "texto": "y la parte interna del muslo.",
+      "caracteres": 29,
+      "montaje_desde": 42.233,
+      "montaje_hasta": 46.5,
+      "cps": 6.797
+    },
+    {
+      "tramo": 7,
+      "i": 1,
+      "texto": "Sígueme para más.",
+      "caracteres": 17,
+      "montaje_desde": 46.5,
+      "montaje_hasta": 54.5,
+      "cps": 2.125
+    }
+  ],
+  "resumen": {
+    "bloques": 7,
+    "golpes": 18,
+    "palabras": 94,
+    "duracion_s": 54.5,
+    "cps_max": 16.981
+  },
+  "avisos": []
+}

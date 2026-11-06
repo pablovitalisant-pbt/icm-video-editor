@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\pbravot-regla-mapa-reel\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\pbravot-regla-mapa-reel\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -15.7,
+    "lra": 3.3,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -29.6,
+    "rango_lra": 3.0,
+    "piso_lufs": -31.3,
+    "pico_verdadero_dbtp": -9.4
+  },
+  "salida": {
+    "integrado_lufs": -15.8,
+    "rango_lra": 2.4,
+    "piso_lufs": -17.0,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "rama": "sin_compresor",
+  "margen_db": null,
+  "ganancia_db": 14.5,
+  "bajada_limitador_db": 6.8,
+  "aviso": null,
+  "cumple": true
+}

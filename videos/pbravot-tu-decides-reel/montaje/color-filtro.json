@@ -1,0 +1,39 @@
+{
+  "video": "videos\\pbravot-tu-decides-reel\\montaje\\corte.mp4",
+  "objetivo": {
+    "luma_media": 0.461,
+    "contraste": 0.782,
+    "saturacion": 0.258,
+    "temperatura": 0.049,
+    "tinte": 0.001,
+    "vineta": null
+  },
+  "antes": {
+    "luma_media": 0.4209,
+    "contraste": 0.7905,
+    "saturacion": 0.3707,
+    "temperatura": 0.0276,
+    "tinte": -0.0363,
+    "vineta": 1.0043
+  },
+  "despues": {
+    "luma_media": 0.4524,
+    "contraste": 0.7853,
+    "saturacion": 0.2777,
+    "temperatura": 0.0432,
+    "tinte": -0.0063,
+    "vineta": 0.9963
+  },
+  "parametros": {
+    "B": 0.0257,
+    "C": 0.9734,
+    "S": 0.7145,
+    "T": 0.0234,
+    "G": 0.0196,
+    "V": 0.0
+  },
+  "filtro": "eq=brightness=0.0257:contrast=0.9734:saturation=0.7145,colorchannelmixer=rr=1.0234:gg=1.0196:bb=0.9766",
+  "vueltas": 3,
+  "en_limite": [],
+  "fuerza": 0.8
+}

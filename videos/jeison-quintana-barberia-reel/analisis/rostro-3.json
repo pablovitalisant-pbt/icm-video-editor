@@ -1,0 +1,99 @@
+{
+  "archivo": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0003.mp4",
+  "video": {
+    "ancho": 478,
+    "alto": 850
+  },
+  "desde": null,
+  "hasta": null,
+  "cada": 0.5,
+  "muestras": [
+    {
+      "t": 0.0,
+      "cara": null
+    },
+    {
+      "t": 0.5,
+      "cara": {
+        "x": 332.61,
+        "y": 1.94,
+        "ancho": 45.8,
+        "alto": 62.62,
+        "ojo_der": [
+          344.87,
+          17.07
+        ],
+        "ojo_izq": [
+          351.81,
+          18.47
+        ],
+        "nariz": [
+          341.0,
+          28.05
+        ],
+        "boca_der": [
+          343.35,
+          42.63
+        ],
+        "boca_izq": [
+          350.12,
+          44.06
+        ],
+        "confianza": 0.742,
+        "caras_extra": 1
+      }
+    },
+    {
+      "t": 1.0,
+      "cara": null
+    },
+    {
+      "t": 1.5,
+      "cara": null
+    },
+    {
+      "t": 2.0,
+      "cara": null
+    },
+    {
+      "t": 2.5,
+      "cara": null
+    },
+    {
+      "t": 3.0,
+      "cara": null
+    },
+    {
+      "t": 3.5,
+      "cara": null
+    },
+    {
+      "t": 4.0,
+      "cara": null
+    },
+    {
+      "t": 4.5,
+      "cara": null
+    },
+    {
+      "t": 5.0,
+      "cara": null
+    }
+  ],
+  "resumen": {
+    "muestras": 11,
+    "con_cara": 1,
+    "sin_cara": 10,
+    "ojos_y_mediana": 17.77,
+    "ojos_x_mediana": 348.34,
+    "ojos_y_p10_p90": [
+      17.77,
+      17.77
+    ],
+    "alto_cara_mediana": 62.62,
+    "movimiento_px": {
+      "x": 0.0,
+      "y": 0.0
+    }
+  }
+}

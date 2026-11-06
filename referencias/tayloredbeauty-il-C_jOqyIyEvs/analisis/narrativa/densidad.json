@@ -1,0 +1,98 @@
+{
+  "secciones": [
+    {
+      "nombre": "Proceso arranca",
+      "funcion": "HOOK",
+      "inicio_s": 0,
+      "fin_s": 8.9,
+      "duracion_s": 8.9,
+      "palabras": 0,
+      "palabras_por_s": 0.0,
+      "oraciones": 0,
+      "cambios": 8,
+      "cambios_por_min": 53.93,
+      "s_por_cambio": 0.99,
+      "palabras_por_plano": 0.0,
+      "cambios_por_oracion": 0.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "Proceso",
+      "funcion": "DEMOSTRACION",
+      "inicio_s": 8.9,
+      "fin_s": 21.59,
+      "duracion_s": 12.69,
+      "palabras": 12,
+      "palabras_por_s": 0.95,
+      "oraciones": 3,
+      "cambios": 11,
+      "cambios_por_min": 52.01,
+      "s_por_cambio": 1.06,
+      "palabras_por_plano": 1.0,
+      "cambios_por_oracion": 3.67,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    },
+    {
+      "nombre": "Resultado",
+      "funcion": "PAYOFF",
+      "inicio_s": 21.59,
+      "fin_s": 22.9,
+      "duracion_s": 1.31,
+      "palabras": 2,
+      "palabras_por_s": 1.53,
+      "oraciones": 1,
+      "cambios": 1,
+      "cambios_por_min": 45.8,
+      "s_por_cambio": 0.65,
+      "palabras_por_plano": 1.0,
+      "cambios_por_oracion": 1.0,
+      "efectos": 0,
+      "efectos_por_min": 0.0
+    }
+  ],
+  "global": {
+    "duracion_s": 22.9,
+    "palabras": 14,
+    "palabras_por_s": 0.61,
+    "oraciones": 4,
+    "cambios": 20,
+    "cambios_por_min": 52.4,
+    "s_por_cambio": 1.09,
+    "palabras_por_plano": 0.67,
+    "cambios_por_oracion": 5.0,
+    "efectos": 0,
+    "efectos_por_min": 0.0,
+    "cambios_entre_oraciones_pct": 20.0,
+    "cambios_en_enfasis_pct": 0.0
+  },
+  "criterios": {
+    "suaves_excluidos": [
+      "SIN_EDICION",
+      "MOV_3D",
+      "DESCARTE_VOZ"
+    ],
+    "efectos_incluidos": [
+      "GOLPE_GRAVE",
+      "DROP_BOOM",
+      "PING",
+      "CLICK",
+      "TICS_CONTADOR",
+      "WHOOSH",
+      "RISER",
+      "CIERRE"
+    ],
+    "fin_de_oracion": [
+      ".",
+      "?",
+      "!"
+    ],
+    "enfasis_percentil": 80,
+    "enfasis_ventana_s": [
+      -0.2,
+      0.4
+    ],
+    "palabra_en_limite": "una palabra que empieza en fin_s cuenta en la seccion siguiente (en la ultima, en la ultima)"
+  }
+}

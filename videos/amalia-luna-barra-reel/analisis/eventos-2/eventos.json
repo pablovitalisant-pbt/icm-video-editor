@@ -1,0 +1,34 @@
+{
+  "video": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+  "desde": 0.0,
+  "hasta": 212.5,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 6372,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 6.266667,
+      "fin_s": 6.266667,
+      "pico_s": 6.266667,
+      "pico": 5.602,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 1,
+    "n_quietos": 0,
+    "n_cortes": 1,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 0.282,
+    "mediana_entre_eventos_s": null,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

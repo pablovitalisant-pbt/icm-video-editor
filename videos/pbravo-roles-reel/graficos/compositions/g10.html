@@ -1,0 +1,56 @@
+<template id="g10-template">
+  <div id="root" data-composition-id="g10" data-width="1080" data-height="1920" data-duration="3.184">
+    <!-- g10: tu visión sale convertida en una estrategia técnica para construir | transformacion. Panel de plan con barras por etapas; debajo, el martillo. Pantalla clara. -->
+    <div id="g10-fondo" class="k-fondo-claro"></div>
+
+    <div id="g10-g1" class="g10-golpe">
+      <div class="k-panel" id="g10-plan">
+        <div class="k-titulo g10-texto" id="g10-titulo">Estrategia técnica</div>
+        <div class="g10-carril"><div class="k-barra k-serie-1 g10-barra" id="g10-b1"></div></div>
+        <div class="g10-carril"><div class="k-barra k-serie-2 g10-barra" id="g10-b2"></div></div>
+        <div class="g10-carril"><div class="k-barra k-serie-3 g10-barra" id="g10-b3"></div></div>
+        <div class="g10-carril"><div class="k-barra k-serie-4 g10-barra" id="g10-b4"></div></div>
+      </div>
+    </div>
+
+    <div id="g10-g2" class="g10-golpe">
+      <div class="k-ficha k-serie-4" id="g10-martillo"><div class="k-ficha-luz"></div>
+        <svg class="g10-pic" width="180" height="180"><use href="iconos/iconos.svg#i-hammer"/></svg></div>
+      <div class="k-tarjeta" id="g10-rotulo"><div class="k-titulo g10-texto">Construir</div></div>
+    </div>
+
+    <style>
+    [data-composition-id="g10"] #g10-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g10"] .g10-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g10"] #g10-plan { position: absolute; left: 65px; right: 65px; top: 290px; display: flex; flex-direction: column; gap: 30px; padding: 40px 44px 50px; }
+    [data-composition-id="g10"] #g10-titulo { font-size: 96px; margin-bottom: 10px; }
+    [data-composition-id="g10"] .g10-barra { height: 44px; }
+    [data-composition-id="g10"] #g10-b1 { margin-right: 62%; }
+    [data-composition-id="g10"] #g10-b2 { margin-left: 22%; margin-right: 38%; }
+    [data-composition-id="g10"] #g10-b3 { margin-left: 46%; margin-right: 18%; }
+    [data-composition-id="g10"] #g10-b4 { margin-left: 68%; }
+    [data-composition-id="g10"] #g10-martillo { position: absolute; left: 110px; top: 880px; width: 230px; height: 230px; }
+    [data-composition-id="g10"] #g10-rotulo { position: absolute; left: 380px; top: 915px; padding: 22px 48px 30px; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g10"] ';
+        var tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(S + "#g10-g1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0);
+        tl.fromTo(S + "#g10-plan", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        tl.fromTo(S + ".g10-barra", { scaleX: 0, opacity: 0, transformOrigin: "0% 50%" },
+          { scaleX: 1, opacity: 1, duration: 0.45, ease: "power2.inOut", stagger: 0.28 }, 0.25);
+
+        tl.fromTo(S + "#g10-g2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 1.641);
+        tl.fromTo(S + "#g10-martillo", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 1.641);
+        tl.fromTo(S + "#g10-martillo svg", { rotation: -30, transformOrigin: "30% 80%" }, { rotation: 0, duration: 0.25, ease: "power3.in" }, 1.8);
+        tl.fromTo(S + "#g10-rotulo", { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 1.75);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g10"] = tl;
+      })();
+    </script>
+  </div>
+</template>

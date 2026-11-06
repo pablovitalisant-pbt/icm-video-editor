@@ -1,0 +1,3101 @@
+{
+  "palabras": 1260,
+  "lineas": [
+    {
+      "numero": 1,
+      "texto": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito",
+      "tomas": [
+        {
+          "desde_i": 0,
+          "hasta_i": 29,
+          "desde": 0.151,
+          "hasta": 7.393,
+          "similitud": 0.983,
+          "dicho": "tu sabes que si le pides a una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "texto": "pero cuando lo vayas a probar",
+      "tomas": [
+        {
+          "desde_i": 30,
+          "hasta_i": 35,
+          "desde": 7.573,
+          "hasta": 8.933,
+          "similitud": 0.833,
+          "dicho": "pero cuando la vayas a probar"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "texto": "te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos",
+      "tomas": [
+        {
+          "desde_i": 36,
+          "hasta_i": 70,
+          "desde": 9.333,
+          "hasta": 18.955,
+          "similitud": 1.0,
+          "dicho": "te vas a dar cuenta que en realidad nunca le dijiste exactamente que cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "texto": "sin decirle cuántas piezas necesitas y sin revisar su trabajo",
+      "tomas": [
+        {
+          "desde_i": 71,
+          "hasta_i": 80,
+          "desde": 19.095,
+          "hasta": 22.016,
+          "similitud": 1.0,
+          "dicho": "sin decirle cuántas piezas necesitas y sin revisar su trabajo"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "texto": "y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.",
+      "tomas": [
+        {
+          "desde_i": 81,
+          "hasta_i": 99,
+          "desde": 22.116,
+          "hasta": 26.297,
+          "similitud": 0.842,
+          "dicho": "y luego esperar a llegar y que te entregue la llave y que tu casa esté lista para habitarla"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "texto": "Yo cuando construyo aplicaciones no lo hago así.",
+      "tomas": [
+        {
+          "desde_i": 100,
+          "hasta_i": 106,
+          "desde": 26.537,
+          "hasta": 28.539,
+          "similitud": 0.933,
+          "dicho": "Yo cuando construyo aplicaciones no lo hago,"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "texto": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.",
+      "tomas": [
+        {
+          "desde_i": 107,
+          "hasta_i": 142,
+          "desde": 28.559,
+          "hasta": 38.09,
+          "similitud": 0.972,
+          "dicho": "yo lo que hago es que utilice un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería."
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "texto": "en este vídeo te voy a mostrar cómo funciona, quién hace cada parte y en qué momento la inteligencia artificial tiene que parar para que tú revises el trabajo",
+      "tomas": [
+        {
+          "desde_i": 143,
+          "hasta_i": 171,
+          "desde": 38.13,
+          "hasta": 44.818,
+          "similitud": 1.0,
+          "dicho": "En este video te voy a mostrar cómo funciona, quién hace cada parte y en qué momento la inteligencia artificial tiene que parar para que tú revises el trabajo."
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "texto": "quédate porque al final te voy a mostrar la regla que evita que un cambio pequeño se convierta en una modificación enorme",
+      "tomas": [
+        {
+          "desde_i": 172,
+          "hasta_i": 193,
+          "desde": 45.278,
+          "hasta": 50.686,
+          "similitud": 1.0,
+          "dicho": "Quédate porque al final te voy a mostrar la regla que evita que un cambio pequeño se convierta en una modificación enorme."
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "texto": "Para que esto no se queden palabras, vamos a seguir un solo ejemplo durante todo el video.",
+      "tomas": [
+        {
+          "desde_i": 194,
+          "hasta_i": 210,
+          "desde": 50.846,
+          "hasta": 54.951,
+          "similitud": 1.0,
+          "dicho": "Para que esto no se queden palabras, vamos a seguir un solo ejemplo durante todo el vídeo."
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "texto": "Imagina que queremos crear una aplicación sencilla para registrar pedidos.",
+      "tomas": [
+        {
+          "desde_i": 211,
+          "hasta_i": 220,
+          "desde": 55.152,
+          "hasta": 58.636,
+          "similitud": 1.0,
+          "dicho": "Imagina que queremos crear una aplicación sencilla para registrar pedidos."
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "texto": "Este es un ejemplo inventado, no es un sistema de una empresa ni nada.",
+      "tomas": [
+        {
+          "desde_i": 221,
+          "hasta_i": 234,
+          "desde": 58.897,
+          "hasta": 61.48,
+          "similitud": 1.0,
+          "dicho": "Este es un ejemplo inventado, no es un sistema de una empresa ni nada."
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "texto": "La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad.",
+      "tomas": [
+        {
+          "desde_i": 235,
+          "hasta_i": 248,
+          "desde": 61.64,
+          "hasta": 65.603,
+          "similitud": 1.0,
+          "dicho": "La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad."
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "texto": "Esa es la idea inicial.",
+      "tomas": [
+        {
+          "desde_i": 249,
+          "hasta_i": 253,
+          "desde": 65.663,
+          "hasta": 66.964,
+          "similitud": 1.0,
+          "dicho": "Esa es la idea inicial."
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "texto": "pero todavía no sabemos qué tiene que hacer exactamente la aplicación ni cómo vamos a revisar el resultado.",
+      "tomas": [
+        {
+          "desde_i": 254,
+          "hasta_i": 271,
+          "desde": 67.124,
+          "hasta": 71.867,
+          "similitud": 1.0,
+          "dicho": "Pero todavía no sabemos qué tiene que hacer exactamente la aplicación ni cómo vamos a revisar el resultado."
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "texto": "Y ahí es donde empieza el método PEVRABOTO.",
+      "tomas": [
+        {
+          "desde_i": 272,
+          "hasta_i": 278,
+          "desde": 72.027,
+          "hasta": 74.009,
+          "similitud": 0.933,
+          "dicho": "Y ahí es donde empieza el método"
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "texto": "Primero, una idea importante.",
+      "tomas": [
+        {
+          "desde_i": 280,
+          "hasta_i": 283,
+          "desde": 74.769,
+          "hasta": 76.37,
+          "similitud": 1.0,
+          "dicho": "Primero, una idea importante."
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "texto": "Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir.",
+      "tomas": [
+        {
+          "desde_i": 284,
+          "hasta_i": 302,
+          "desde": 76.611,
+          "hasta": 82.835,
+          "similitud": 1.0,
+          "dicho": "Usar la Inteligencia Artificial para programar no significa dejar que la Inteligencia Artificial decida qué negocio vas a construir."
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "texto": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?",
+      "tomas": [
+        {
+          "desde_i": 303,
+          "hasta_i": 321,
+          "desde": 83.075,
+          "hasta": 88.476,
+          "similitud": 1.0,
+          "dicho": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?"
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "texto": "Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio.",
+      "tomas": [
+        {
+          "desde_i": 322,
+          "hasta_i": 337,
+          "desde": 88.677,
+          "hasta": 93.158,
+          "similitud": 1.0,
+          "dicho": "Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio."
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "texto": "¿Y quién decide ese tipo de cosas?",
+      "tomas": [
+        {
+          "desde_i": 338,
+          "hasta_i": 344,
+          "desde": 93.178,
+          "hasta": 94.958,
+          "similitud": 1.0,
+          "dicho": "¿Y quién decide ese tipo de cosas?"
+        }
+      ]
+    },
+    {
+      "numero": 22,
+      "texto": "Tú.",
+      "tomas": [
+        {
+          "desde_i": 0,
+          "hasta_i": 0,
+          "desde": 0.151,
+          "hasta": 0.211,
+          "similitud": 1.0,
+          "dicho": "tu"
+        },
+        {
+          "desde_i": 16,
+          "hasta_i": 16,
+          "desde": 3.492,
+          "hasta": 3.592,
+          "similitud": 1.0,
+          "dicho": "tu"
+        },
+        {
+          "desde_i": 94,
+          "hasta_i": 94,
+          "desde": 24.757,
+          "hasta": 24.817,
+          "similitud": 1.0,
+          "dicho": "tu"
+        },
+        {
+          "desde_i": 168,
+          "hasta_i": 168,
+          "desde": 43.897,
+          "hasta": 43.997,
+          "similitud": 1.0,
+          "dicho": "tú"
+        },
+        {
+          "desde_i": 345,
+          "hasta_i": 345,
+          "desde": 95.118,
+          "hasta": 95.258,
+          "similitud": 1.0,
+          "dicho": "Tú."
+        },
+        {
+          "desde_i": 350,
+          "hasta_i": 350,
+          "desde": 96.459,
+          "hasta": 96.599,
+          "similitud": 1.0,
+          "dicho": "tú"
+        },
+        {
+          "desde_i": 367,
+          "hasta_i": 367,
+          "desde": 102.38,
+          "hasta": 102.5,
+          "similitud": 1.0,
+          "dicho": "Tú"
+        },
+        {
+          "desde_i": 373,
+          "hasta_i": 373,
+          "desde": 103.941,
+          "hasta": 104.041,
+          "similitud": 1.0,
+          "dicho": "tú"
+        },
+        {
+          "desde_i": 486,
+          "hasta_i": 486,
+          "desde": 137.564,
+          "hasta": 137.724,
+          "similitud": 1.0,
+          "dicho": "tú,"
+        },
+        {
+          "desde_i": 492,
+          "hasta_i": 492,
+          "desde": 139.304,
+          "hasta": 139.464,
+          "similitud": 1.0,
+          "dicho": "tú,"
+        },
+        {
+          "desde_i": 513,
+          "hasta_i": 513,
+          "desde": 145.467,
+          "hasta": 145.547,
+          "similitud": 1.0,
+          "dicho": "tu"
+        },
+        {
+          "desde_i": 575,
+          "hasta_i": 575,
+          "desde": 164.155,
+          "hasta": 164.235,
+          "similitud": 1.0,
+          "dicho": "Tú"
+        },
+        {
+          "desde_i": 635,
+          "hasta_i": 635,
+          "desde": 182.098,
+          "hasta": 182.178,
+          "similitud": 1.0,
+          "dicho": "Tú"
+        },
+        {
+          "desde_i": 777,
+          "hasta_i": 777,
+          "desde": 231.032,
+          "hasta": 231.133,
+          "similitud": 1.0,
+          "dicho": "tú"
+        },
+        {
+          "desde_i": 824,
+          "hasta_i": 824,
+          "desde": 244.871,
+          "hasta": 245.011,
+          "similitud": 1.0,
+          "dicho": "tu"
+        },
+        {
+          "desde_i": 870,
+          "hasta_i": 870,
+          "desde": 261.287,
+          "hasta": 261.427,
+          "similitud": 1.0,
+          "dicho": "tú"
+        },
+        {
+          "desde_i": 1036,
+          "hasta_i": 1036,
+          "desde": 312.146,
+          "hasta": 312.346,
+          "similitud": 1.0,
+          "dicho": "tú"
+        },
+        {
+          "desde_i": 1083,
+          "hasta_i": 1083,
+          "desde": 325.797,
+          "hasta": 325.897,
+          "similitud": 1.0,
+          "dicho": "Tu"
+        },
+        {
+          "desde_i": 1154,
+          "hasta_i": 1154,
+          "desde": 346.903,
+          "hasta": 347.223,
+          "similitud": 1.0,
+          "dicho": "¿Tú"
+        },
+        {
+          "desde_i": 1180,
+          "hasta_i": 1180,
+          "desde": 355.173,
+          "hasta": 355.273,
+          "similitud": 1.0,
+          "dicho": "tu"
+        }
+      ]
+    },
+    {
+      "numero": 23,
+      "texto": "En el método Pebrabot, tú eres el Product Owner.",
+      "tomas": [
+        {
+          "desde_i": 346,
+          "hasta_i": 354,
+          "desde": 95.418,
+          "hasta": 98.259,
+          "similitud": 1.0,
+          "dicho": "En el método Pebrabot, tú eres el Product Owner."
+        },
+        {
+          "desde_i": 483,
+          "hasta_i": 489,
+          "desde": 136.623,
+          "hasta": 138.824,
+          "similitud": 0.625,
+          "dicho": "El primero eres tú, el product owner."
+        }
+      ]
+    },
+    {
+      "numero": 24,
+      "texto": "En palabras simples, eres la persona que decide qué",
+      "tomas": [
+        {
+          "desde_i": 355,
+          "hasta_i": 363,
+          "desde": 98.419,
+          "hasta": 100.9,
+          "similitud": 1.0,
+          "dicho": "En palabras simples, eres la persona que decide qué"
+        }
+      ]
+    },
+    {
+      "numero": 25,
+      "texto": "necesita el producto.",
+      "tomas": [
+        {
+          "desde_i": 244,
+          "hasta_i": 245,
+          "desde": 63.942,
+          "hasta": 64.662,
+          "similitud": 0.8,
+          "dicho": "el producto"
+        },
+        {
+          "desde_i": 364,
+          "hasta_i": 366,
+          "desde": 101.16,
+          "hasta": 102.24,
+          "similitud": 1.0,
+          "dicho": "necesita el producto."
+        }
+      ]
+    },
+    {
+      "numero": 26,
+      "texto": "Tú eliges qué se construye primero.",
+      "tomas": [
+        {
+          "desde_i": 367,
+          "hasta_i": 372,
+          "desde": 102.38,
+          "hasta": 103.761,
+          "similitud": 1.0,
+          "dicho": "Tú eliges que se construye primero,"
+        }
+      ]
+    },
+    {
+      "numero": 27,
+      "texto": "Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve.",
+      "tomas": [
+        {
+          "desde_i": 373,
+          "hasta_i": 391,
+          "desde": 103.941,
+          "hasta": 109.042,
+          "similitud": 1.0,
+          "dicho": "tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve."
+        }
+      ]
+    },
+    {
+      "numero": 28,
+      "texto": "No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo que quieres.",
+      "tomas": [
+        {
+          "desde_i": 392,
+          "hasta_i": 405,
+          "desde": 109.242,
+          "hasta": 113.806,
+          "similitud": 1.0,
+          "dicho": "no necesitas escribir el código pero si necesitas responder preguntas sobre lo que quieres"
+        }
+      ]
+    },
+    {
+      "numero": 29,
+      "texto": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta",
+      "tomas": [
+        {
+          "desde_i": 406,
+          "hasta_i": 453,
+          "desde": 113.986,
+          "hasta": 127.296,
+          "similitud": 1.0,
+          "dicho": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta"
+        }
+      ]
+    },
+    {
+      "numero": 30,
+      "texto": "y ahora viene la segunda parte.",
+      "tomas": [
+        {
+          "desde_i": 454,
+          "hasta_i": 459,
+          "desde": 127.476,
+          "hasta": 129.258,
+          "similitud": 1.0,
+          "dicho": "y ahora viene la segunda parte"
+        }
+      ]
+    },
+    {
+      "numero": 31,
+      "texto": "En este método no mezclamos todo el trabajo en una sola instrucción, sino que trabajamos en base a roles.",
+      "tomas": [
+        {
+          "desde_i": 460,
+          "hasta_i": 478,
+          "desde": 129.438,
+          "hasta": 134.722,
+          "similitud": 1.0,
+          "dicho": "en este método no mezclamos todo el trabajo en una sola instrucción sino que trabajamos en base a roles"
+        }
+      ]
+    },
+    {
+      "numero": 32,
+      "texto": "Entonces hay tres roles.",
+      "tomas": [
+        {
+          "desde_i": 479,
+          "hasta_i": 482,
+          "desde": 134.942,
+          "hasta": 136.443,
+          "similitud": 1.0,
+          "dicho": "entonces hay tres roles."
+        }
+      ]
+    },
+    {
+      "numero": 33,
+      "texto": "El primero eres tú, el Product Owner.",
+      "tomas": [
+        {
+          "desde_i": 351,
+          "hasta_i": 354,
+          "desde": 96.719,
+          "hasta": 98.259,
+          "similitud": 0.727,
+          "dicho": "eres el Product Owner."
+        },
+        {
+          "desde_i": 483,
+          "hasta_i": 489,
+          "desde": 136.623,
+          "hasta": 138.824,
+          "similitud": 1.0,
+          "dicho": "El primero eres tú, el product owner."
+        }
+      ]
+    },
+    {
+      "numero": 34,
+      "texto": "Es eres tú, decides qué vas a construir y revisas el resultado.",
+      "tomas": [
+        {
+          "desde_i": 373,
+          "hasta_i": 383,
+          "desde": 103.941,
+          "hasta": 107.542,
+          "similitud": 0.609,
+          "dicho": "tú decides qué cosas quedan afuera y después revisas el resultado"
+        },
+        {
+          "desde_i": 490,
+          "hasta_i": 501,
+          "desde": 138.944,
+          "hasta": 142.226,
+          "similitud": 1.0,
+          "dicho": "Es eres tú, decides qué vas a construir y revisas el resultado."
+        }
+      ]
+    },
+    {
+      "numero": 35,
+      "texto": "El segundo rol es el director técnico.",
+      "tomas": [
+        {
+          "desde_i": 502,
+          "hasta_i": 508,
+          "desde": 142.426,
+          "hasta": 144.207,
+          "similitud": 1.0,
+          "dicho": "El segundo rol es el director técnico."
+        },
+        {
+          "desde_i": 541,
+          "hasta_i": 545,
+          "desde": 153.37,
+          "hasta": 154.531,
+          "similitud": 0.667,
+          "dicho": "El tercer rol es el"
+        },
+        {
+          "desde_i": 637,
+          "hasta_i": 639,
+          "desde": 182.759,
+          "hasta": 183.559,
+          "similitud": 0.6,
+          "dicho": "el director técnico"
+        }
+      ]
+    },
+    {
+      "numero": 36,
+      "texto": "su trabajo es tomar tu decisión y",
+      "tomas": [
+        {
+          "desde_i": 79,
+          "hasta_i": 81,
+          "desde": 21.616,
+          "hasta": 22.176,
+          "similitud": 0.6,
+          "dicho": "su trabajo y"
+        },
+        {
+          "desde_i": 509,
+          "hasta_i": 515,
+          "desde": 144.367,
+          "hasta": 145.987,
+          "similitud": 1.0,
+          "dicho": "Su trabajo es tomar tu decisión y"
+        }
+      ]
+    },
+    {
+      "numero": 37,
+      "texto": "convertirla en un plan claro, por ejemplo, qué debe hacer la aplicación, qué parte vamos a construir primero y qué otras partes podrían verse afectadas.",
+      "tomas": [
+        {
+          "desde_i": 516,
+          "hasta_i": 540,
+          "desde": 146.287,
+          "hasta": 153.13,
+          "similitud": 1.0,
+          "dicho": "convertirla en un plan claro. Por ejemplo, ¿qué debe hacer la aplicación? ¿Qué parte vamos a construir primero? ¿Y qué otras partes podrían verse afectadas?"
+        }
+      ]
+    },
+    {
+      "numero": 38,
+      "texto": "El tercer rol es el del programador.",
+      "tomas": [
+        {
+          "desde_i": 502,
+          "hasta_i": 506,
+          "desde": 142.426,
+          "hasta": 143.426,
+          "similitud": 0.667,
+          "dicho": "El segundo rol es el"
+        },
+        {
+          "desde_i": 541,
+          "hasta_i": 547,
+          "desde": 153.37,
+          "hasta": 155.431,
+          "similitud": 1.0,
+          "dicho": "El tercer rol es el del programador."
+        }
+      ]
+    },
+    {
+      "numero": 39,
+      "texto": "En el flujo de Pebrabot, ese trabajo lo hace Cloud Code.",
+      "tomas": [
+        {
+          "desde_i": 548,
+          "hasta_i": 558,
+          "desde": 155.771,
+          "hasta": 158.993,
+          "similitud": 1.0,
+          "dicho": "En el flujo de Pebrabot, ese trabajo lo hace Cloud Code."
+        }
+      ]
+    },
+    {
+      "numero": 40,
+      "texto": "Cloud Code escribe el código siguiendo el plan.",
+      "tomas": [
+        {
+          "desde_i": 559,
+          "hasta_i": 566,
+          "desde": 159.013,
+          "hasta": 161.294,
+          "similitud": 1.0,
+          "dicho": "Cloud Code escribe el código siguiendo el plan."
+        }
+      ]
+    },
+    {
+      "numero": 41,
+      "texto": "Piensa o imagínate que estás construyendo una casa.",
+      "tomas": [
+        {
+          "desde_i": 567,
+          "hasta_i": 574,
+          "desde": 161.334,
+          "hasta": 163.835,
+          "similitud": 1.0,
+          "dicho": "Piensa o imagínate que estás construyendo una casa."
+        }
+      ]
+    },
+    {
+      "numero": 42,
+      "texto": "Tú dices qué casa necesitas.",
+      "tomas": [
+        {
+          "desde_i": 575,
+          "hasta_i": 579,
+          "desde": 164.155,
+          "hasta": 165.475,
+          "similitud": 1.0,
+          "dicho": "Tú dices qué casa necesitas."
+        },
+        {
+          "desde_i": 1154,
+          "hasta_i": 1158,
+          "desde": 346.903,
+          "hasta": 348.686,
+          "similitud": 0.6,
+          "dicho": "¿Tú decides qué producto necesitas?"
+        }
+      ]
+    },
+    {
+      "numero": 43,
+      "texto": "El arquitecto prepara los planos y el equipo de construcción la",
+      "tomas": [
+        {
+          "desde_i": 580,
+          "hasta_i": 589,
+          "desde": 165.715,
+          "hasta": 168.496,
+          "similitud": 0.952,
+          "dicho": "El arquitecto prepara los planos y el equipo de construcción"
+        }
+      ]
+    },
+    {
+      "numero": 44,
+      "texto": "construye siguiendo esos planos.",
+      "tomas": [
+        {
+          "desde_i": 590,
+          "hasta_i": 593,
+          "desde": 168.596,
+          "hasta": 170.176,
+          "similitud": 1.0,
+          "dicho": "construye siguiendo esos planos."
+        }
+      ]
+    },
+    {
+      "numero": 45,
+      "texto": "Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema.",
+      "tomas": [
+        {
+          "desde_i": 594,
+          "hasta_i": 606,
+          "desde": 170.336,
+          "hasta": 174.537,
+          "similitud": 1.0,
+          "dicho": "Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema."
+        }
+      ]
+    },
+    {
+      "numero": 46,
+      "texto": "Y",
+      "tomas": [
+        {
+          "desde_i": 76,
+          "hasta_i": 76,
+          "desde": 20.996,
+          "hasta": 21.056,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 81,
+          "hasta_i": 81,
+          "desde": 22.116,
+          "hasta": 22.176,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 86,
+          "hasta_i": 86,
+          "desde": 23.516,
+          "hasta": 23.536,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 92,
+          "hasta_i": 92,
+          "desde": 24.497,
+          "hasta": 24.517,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 120,
+          "hasta_i": 120,
+          "desde": 31.563,
+          "hasta": 31.583,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 156,
+          "hasta_i": 156,
+          "desde": 40.773,
+          "hasta": 40.793,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 246,
+          "hasta_i": 246,
+          "desde": 64.682,
+          "hasta": 64.702,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 272,
+          "hasta_i": 272,
+          "desde": 72.027,
+          "hasta": 72.087,
+          "similitud": 1.0,
+          "dicho": "Y"
+        },
+        {
+          "desde_i": 338,
+          "hasta_i": 338,
+          "desde": 93.178,
+          "hasta": 93.558,
+          "similitud": 1.0,
+          "dicho": "¿Y"
+        },
+        {
+          "desde_i": 379,
+          "hasta_i": 379,
+          "desde": 105.621,
+          "hasta": 105.641,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 406,
+          "hasta_i": 406,
+          "desde": 113.986,
+          "hasta": 114.086,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 424,
+          "hasta_i": 424,
+          "desde": 118.509,
+          "hasta": 118.529,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 454,
+          "hasta_i": 454,
+          "desde": 127.476,
+          "hasta": 127.536,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 498,
+          "hasta_i": 498,
+          "desde": 140.945,
+          "hasta": 140.965,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 515,
+          "hasta_i": 515,
+          "desde": 145.967,
+          "hasta": 145.987,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 534,
+          "hasta_i": 534,
+          "desde": 151.149,
+          "hasta": 151.39,
+          "similitud": 1.0,
+          "dicho": "¿Y"
+        },
+        {
+          "desde_i": 585,
+          "hasta_i": 585,
+          "desde": 167.216,
+          "hasta": 167.236,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 607,
+          "hasta_i": 607,
+          "desde": 174.837,
+          "hasta": 174.877,
+          "similitud": 1.0,
+          "dicho": "Y"
+        },
+        {
+          "desde_i": 643,
+          "hasta_i": 643,
+          "desde": 184.579,
+          "hasta": 184.699,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 653,
+          "hasta_i": 653,
+          "desde": 187.619,
+          "hasta": 187.679,
+          "similitud": 1.0,
+          "dicho": "¿Y"
+        },
+        {
+          "desde_i": 725,
+          "hasta_i": 725,
+          "desde": 212.413,
+          "hasta": 212.453,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 815,
+          "hasta_i": 815,
+          "desde": 242.187,
+          "hasta": 242.207,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 849,
+          "hasta_i": 849,
+          "desde": 253.239,
+          "hasta": 253.259,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 851,
+          "hasta_i": 851,
+          "desde": 253.92,
+          "hasta": 253.94,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 866,
+          "hasta_i": 866,
+          "desde": 260.206,
+          "hasta": 260.266,
+          "similitud": 1.0,
+          "dicho": "Y"
+        },
+        {
+          "desde_i": 958,
+          "hasta_i": 958,
+          "desde": 287.632,
+          "hasta": 287.692,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 997,
+          "hasta_i": 997,
+          "desde": 299.498,
+          "hasta": 299.538,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1007,
+          "hasta_i": 1007,
+          "desde": 302.24,
+          "hasta": 302.3,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1039,
+          "hasta_i": 1039,
+          "desde": 313.007,
+          "hasta": 313.047,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1054,
+          "hasta_i": 1054,
+          "desde": 317.691,
+          "hasta": 317.711,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1060,
+          "hasta_i": 1060,
+          "desde": 319.252,
+          "hasta": 319.292,
+          "similitud": 1.0,
+          "dicho": "Y"
+        },
+        {
+          "desde_i": 1110,
+          "hasta_i": 1110,
+          "desde": 333.824,
+          "hasta": 333.864,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1114,
+          "hasta_i": 1114,
+          "desde": 334.666,
+          "hasta": 334.686,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1136,
+          "hasta_i": 1136,
+          "desde": 341.495,
+          "hasta": 341.515,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1185,
+          "hasta_i": 1185,
+          "desde": 356.935,
+          "hasta": 356.955,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1197,
+          "hasta_i": 1197,
+          "desde": 361.34,
+          "hasta": 361.36,
+          "similitud": 1.0,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1230,
+          "hasta_i": 1230,
+          "desde": 372.938,
+          "hasta": 373.038,
+          "similitud": 1.0,
+          "dicho": "y"
+        }
+      ]
+    },
+    {
+      "numero": 47,
+      "texto": "si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas.",
+      "tomas": [
+        {
+          "desde_i": 608,
+          "hasta_i": 628,
+          "desde": 174.917,
+          "hasta": 179.918,
+          "similitud": 1.0,
+          "dicho": "si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas."
+        }
+      ]
+    },
+    {
+      "numero": 48,
+      "texto": "con el software ocurre algo parecido tu decides el director técnico ordena el plano y",
+      "tomas": [
+        {
+          "desde_i": 629,
+          "hasta_i": 643,
+          "desde": 179.998,
+          "hasta": 184.699,
+          "similitud": 1.0,
+          "dicho": "Con el software ocurre algo parecido. Tú decides, el director técnico ordena el plano y"
+        }
+      ]
+    },
+    {
+      "numero": 49,
+      "texto": "el programador ejecuta lo que está en el plano",
+      "tomas": [
+        {
+          "desde_i": 644,
+          "hasta_i": 652,
+          "desde": 184.999,
+          "hasta": 187.459,
+          "similitud": 1.0,
+          "dicho": "el programador ejecuta lo que está en el plano."
+        }
+      ]
+    },
+    {
+      "numero": 50,
+      "texto": "y como evitamos que un cambio se haga demasiado grande pues",
+      "tomas": [
+        {
+          "desde_i": 653,
+          "hasta_i": 663,
+          "desde": 187.619,
+          "hasta": 191.22,
+          "similitud": 1.0,
+          "dicho": "¿Y cómo evitamos que un cambio se haga demasiado grande? pues"
+        }
+      ]
+    },
+    {
+      "numero": 51,
+      "texto": "dividimos la construcción del software en partes pequeñas.",
+      "tomas": [
+        {
+          "desde_i": 664,
+          "hasta_i": 671,
+          "desde": 191.24,
+          "hasta": 194.222,
+          "similitud": 1.0,
+          "dicho": "dividimos la construcción del software en partes pequeñas."
+        }
+      ]
+    },
+    {
+      "numero": 52,
+      "texto": "En el método pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada.",
+      "tomas": [
+        {
+          "desde_i": 672,
+          "hasta_i": 689,
+          "desde": 194.402,
+          "hasta": 200.166,
+          "similitud": 1.0,
+          "dicho": "En el método Pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada."
+        }
+      ]
+    },
+    {
+      "numero": 53,
+      "texto": "Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado.",
+      "tomas": [
+        {
+          "desde_i": 690,
+          "hasta_i": 705,
+          "desde": 200.386,
+          "hasta": 205.469,
+          "similitud": 1.0,
+          "dicho": "Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado."
+        }
+      ]
+    },
+    {
+      "numero": 54,
+      "texto": "Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad.",
+      "tomas": [
+        {
+          "desde_i": 706,
+          "hasta_i": 726,
+          "desde": 205.549,
+          "hasta": 212.833,
+          "similitud": 1.0,
+          "dicho": "Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad."
+        }
+      ]
+    },
+    {
+      "numero": 55,
+      "texto": "En ese caso no incluiría todavía reportes, usuarios, ni notificaciones, ni 20 cosas más que se te podrían ocurrir.",
+      "tomas": [
+        {
+          "desde_i": 727,
+          "hasta_i": 744,
+          "desde": 213.013,
+          "hasta": 218.999,
+          "similitud": 0.973,
+          "dicho": "En ese caso no incluiría todavía reportes, usuarios, notificaciones ni 20 cosas más que se te podrían ocurrir."
+        }
+      ]
+    },
+    {
+      "numero": 56,
+      "texto": "La regla aquí es que cada slice tiene que tener máximo 200 líneas de código.",
+      "tomas": [
+        {
+          "desde_i": 745,
+          "hasta_i": 759,
+          "desde": 219.039,
+          "hasta": 224.325,
+          "similitud": 1.0,
+          "dicho": "La regla aquí es que cada slice tiene que tener máximo 200 líneas de código."
+        }
+      ]
+    },
+    {
+      "numero": 57,
+      "texto": "Si hace falta más líneas de código se dividiría en sub slices.",
+      "tomas": [
+        {
+          "desde_i": 760,
+          "hasta_i": 771,
+          "desde": 224.465,
+          "hasta": 229.15,
+          "similitud": 1.0,
+          "dicho": "Si hace falta más líneas de código se dividiría en sub slices."
+        }
+      ]
+    },
+    {
+      "numero": 58,
+      "texto": "Ahora, esto no significa que tú tengas que estar contando líneas de código, sino que significa que",
+      "tomas": [
+        {
+          "desde_i": 772,
+          "hasta_i": 788,
+          "desde": 229.39,
+          "hasta": 234.137,
+          "similitud": 1.0,
+          "dicho": "Ahora, esto no significa que tú tengas que estar contando líneas de código, sino que significa que"
+        }
+      ]
+    },
+    {
+      "numero": 59,
+      "texto": "no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez.",
+      "tomas": [
+        {
+          "desde_i": 789,
+          "hasta_i": 803,
+          "desde": 234.457,
+          "hasta": 238.703,
+          "similitud": 1.0,
+          "dicho": "no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez."
+        }
+      ]
+    },
+    {
+      "numero": 60,
+      "texto": "Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial.",
+      "tomas": [
+        {
+          "desde_i": 804,
+          "hasta_i": 826,
+          "desde": 238.903,
+          "hasta": 246.333,
+          "similitud": 1.0,
+          "dicho": "Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial."
+        }
+      ]
+    },
+    {
+      "numero": 61,
+      "texto": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo.",
+      "tomas": [
+        {
+          "desde_i": 827,
+          "hasta_i": 835,
+          "desde": 246.533,
+          "hasta": 249.276,
+          "similitud": 1.0,
+          "dicho": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo."
+        }
+      ]
+    },
+    {
+      "numero": 62,
+      "texto": "Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad.",
+      "tomas": [
+        {
+          "desde_i": 714,
+          "hasta_i": 726,
+          "desde": 208.43,
+          "hasta": 212.833,
+          "similitud": 0.667,
+          "dicho": "un primer slice podría ser guardar un pedido con cliente, producto y cantidad."
+        },
+        {
+          "desde_i": 836,
+          "hasta_i": 852,
+          "desde": 249.536,
+          "hasta": 254.721,
+          "similitud": 1.0,
+          "dicho": "Escribimos qué debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad."
+        }
+      ]
+    },
+    {
+      "numero": 63,
+      "texto": "También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien.",
+      "tomas": [
+        {
+          "desde_i": 853,
+          "hasta_i": 865,
+          "desde": 254.921,
+          "hasta": 260.005,
+          "similitud": 1.0,
+          "dicho": "También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien."
+        }
+      ]
+    },
+    {
+      "numero": 64,
+      "texto": "Y antes de seguir, tú apruebas el plan.",
+      "tomas": [
+        {
+          "desde_i": 866,
+          "hasta_i": 873,
+          "desde": 260.206,
+          "hasta": 262.147,
+          "similitud": 1.0,
+          "dicho": "Y antes de seguir, tú apruebas el plan."
+        }
+      ]
+    },
+    {
+      "numero": 65,
+      "texto": "Si algo está mal, se corrige ahí mismo, entonces el programador todavía no empieza a programar.",
+      "tomas": [
+        {
+          "desde_i": 874,
+          "hasta_i": 889,
+          "desde": 262.348,
+          "hasta": 266.952,
+          "similitud": 1.0,
+          "dicho": "Si algo está mal, se corrige ahí mismo. Entonces el programador todavía no empieza a programar."
+        }
+      ]
+    },
+    {
+      "numero": 66,
+      "texto": "no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir",
+      "tomas": [
+        {
+          "desde_i": 890,
+          "hasta_i": 902,
+          "desde": 267.232,
+          "hasta": 271.697,
+          "similitud": 1.0,
+          "dicho": "No preguntamos solamente qué debería hacer, sino que preguntamos qué cosa podría salir"
+        }
+      ]
+    },
+    {
+      "numero": 67,
+      "texto": "qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido",
+      "tomas": [
+        {
+          "desde_i": 904,
+          "hasta_i": 932,
+          "desde": 272.137,
+          "hasta": 279.645,
+          "similitud": 1.0,
+          "dicho": "qué pasa si dejamos una cantidad vacía, por ejemplo, o qué pasa si alguien intenta guardar dos veces, o qué pasaría si el sistema no puede guardar el pedido."
+        }
+      ]
+    },
+    {
+      "numero": 68,
+      "texto": "entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas",
+      "tomas": [
+        {
+          "desde_i": 933,
+          "hasta_i": 948,
+          "desde": 279.845,
+          "hasta": 284.69,
+          "similitud": 1.0,
+          "dicho": "Entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas."
+        }
+      ]
+    },
+    {
+      "numero": 69,
+      "texto": "siempre se incluye una prueba de flujo al final y ahora sí",
+      "tomas": [
+        {
+          "desde_i": 949,
+          "hasta_i": 960,
+          "desde": 284.93,
+          "hasta": 288.092,
+          "similitud": 1.0,
+          "dicho": "siempre se incluye una prueba de flujo al final y ahora si,"
+        }
+      ]
+    },
+    {
+      "numero": 70,
+      "texto": "El programador escribe el código necesario para",
+      "tomas": [
+        {
+          "desde_i": 561,
+          "hasta_i": 563,
+          "desde": 159.653,
+          "hasta": 160.393,
+          "similitud": 0.6,
+          "dicho": "escribe el código"
+        },
+        {
+          "desde_i": 961,
+          "hasta_i": 967,
+          "desde": 288.272,
+          "hasta": 290.573,
+          "similitud": 1.0,
+          "dicho": "el programador escribe el código necesario para"
+        },
+        {
+          "desde_i": 1181,
+          "hasta_i": 1184,
+          "desde": 355.313,
+          "hasta": 356.915,
+          "similitud": 0.727,
+          "dicho": "programador escribe el código"
+        }
+      ]
+    },
+    {
+      "numero": 71,
+      "texto": "llevar a la realidad ese slice.",
+      "tomas": [
+        {
+          "desde_i": 968,
+          "hasta_i": 973,
+          "desde": 290.653,
+          "hasta": 292.134,
+          "similitud": 1.0,
+          "dicho": "llevar a la realidad ese slice,"
+        }
+      ]
+    },
+    {
+      "numero": 72,
+      "texto": "No debería agregar funciones que no estaban en el plan.",
+      "tomas": [
+        {
+          "desde_i": 974,
+          "hasta_i": 983,
+          "desde": 292.414,
+          "hasta": 294.795,
+          "similitud": 1.0,
+          "dicho": "no debería agregar funciones que no estaban en el plan,"
+        }
+      ]
+    },
+    {
+      "numero": 73,
+      "texto": "Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y",
+      "tomas": [
+        {
+          "desde_i": 984,
+          "hasta_i": 997,
+          "desde": 294.996,
+          "hasta": 299.538,
+          "similitud": 1.0,
+          "dicho": "después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y"
+        }
+      ]
+    },
+    {
+      "numero": 74,
+      "texto": "no basta con que alguien diga ya listo funciona,",
+      "tomas": [
+        {
+          "desde_i": 998,
+          "hasta_i": 1006,
+          "desde": 299.578,
+          "hasta": 302.059,
+          "similitud": 1.0,
+          "dicho": "no basta con que alguien diga ya listo funciona"
+        }
+      ]
+    },
+    {
+      "numero": 75,
+      "texto": "Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag.",
+      "tomas": [
+        {
+          "desde_i": 1007,
+          "hasta_i": 1020,
+          "desde": 302.24,
+          "hasta": 307.422,
+          "similitud": 1.0,
+          "dicho": "y además una función nueva puede quedar apagada mediante un interruptor llamado feature flag,"
+        }
+      ]
+    },
+    {
+      "numero": 76,
+      "texto": "En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes.",
+      "tomas": [
+        {
+          "desde_i": 1021,
+          "hasta_i": 1041,
+          "desde": 307.582,
+          "hasta": 313.687,
+          "similitud": 1.0,
+          "dicho": "en palabra simple el código está preparado pero la función no se activa hasta que tú la revises y la apruebes."
+        }
+      ]
+    },
+    {
+      "numero": 77,
+      "texto": "Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer.",
+      "tomas": [
+        {
+          "desde_i": 1042,
+          "hasta_i": 1059,
+          "desde": 313.947,
+          "hasta": 319.132,
+          "similitud": 1.0,
+          "dicho": "Entonces al final recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer."
+        }
+      ]
+    },
+    {
+      "numero": 78,
+      "texto": "Y entonces decides si lo ajustas o si lo apruebas.",
+      "tomas": [
+        {
+          "desde_i": 1060,
+          "hasta_i": 1069,
+          "desde": 319.252,
+          "hasta": 322.374,
+          "similitud": 1.0,
+          "dicho": "Y entonces decides si lo ajustas o si lo apruebas."
+        }
+      ]
+    },
+    {
+      "numero": 79,
+      "texto": "¿Te acuerdas de la regla que te prometí al principio?",
+      "tomas": [
+        {
+          "desde_i": 1070,
+          "hasta_i": 1079,
+          "desde": 322.515,
+          "hasta": 324.776,
+          "similitud": 1.0,
+          "dicho": "¿Te acuerdas de la regla que te prometí al principio?"
+        }
+      ]
+    },
+    {
+      "numero": 80,
+      "texto": "Pues es esta.",
+      "tomas": [
+        {
+          "desde_i": 1080,
+          "hasta_i": 1082,
+          "desde": 324.957,
+          "hasta": 325.657,
+          "similitud": 1.0,
+          "dicho": "Pues es ésta."
+        }
+      ]
+    },
+    {
+      "numero": 81,
+      "texto": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez.",
+      "tomas": [
+        {
+          "desde_i": 1083,
+          "hasta_i": 1096,
+          "desde": 325.797,
+          "hasta": 329.64,
+          "similitud": 1.0,
+          "dicho": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez."
+        }
+      ]
+    },
+    {
+      "numero": 82,
+      "texto": "Primero,",
+      "tomas": [
+        {
+          "desde_i": 280,
+          "hasta_i": 280,
+          "desde": 74.769,
+          "hasta": 75.029,
+          "similitud": 1.0,
+          "dicho": "Primero,"
+        },
+        {
+          "desde_i": 372,
+          "hasta_i": 372,
+          "desde": 103.52,
+          "hasta": 103.761,
+          "similitud": 1.0,
+          "dicho": "primero,"
+        },
+        {
+          "desde_i": 484,
+          "hasta_i": 484,
+          "desde": 136.723,
+          "hasta": 137.003,
+          "similitud": 1.0,
+          "dicho": "primero"
+        },
+        {
+          "desde_i": 533,
+          "hasta_i": 533,
+          "desde": 150.769,
+          "hasta": 151.129,
+          "similitud": 1.0,
+          "dicho": "primero?"
+        },
+        {
+          "desde_i": 1097,
+          "hasta_i": 1097,
+          "desde": 329.881,
+          "hasta": 330.221,
+          "similitud": 1.0,
+          "dicho": "Primero"
+        }
+      ]
+    },
+    {
+      "numero": 83,
+      "texto": "se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa.",
+      "tomas": [
+        {
+          "desde_i": 1098,
+          "hasta_i": 1116,
+          "desde": 330.621,
+          "hasta": 335.287,
+          "similitud": 1.0,
+          "dicho": "se llega a un acuerdo de una parte pequeña después se prueba y luego se construye y se revisa."
+        }
+      ]
+    },
+    {
+      "numero": 84,
+      "texto": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos de los cambios.",
+      "tomas": [
+        {
+          "desde_i": 1117,
+          "hasta_i": 1142,
+          "desde": 335.467,
+          "hasta": 343.618,
+          "similitud": 1.0,
+          "dicho": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambio y qué evidencia tenemos de los cambios."
+        }
+      ]
+    },
+    {
+      "numero": 85,
+      "texto": "Eso es, en palabras simples, el mapa del método PEBRABOT.",
+      "tomas": [
+        {
+          "desde_i": 1143,
+          "hasta_i": 1151,
+          "desde": 343.678,
+          "hasta": 346.322,
+          "similitud": 0.947,
+          "dicho": "Eso es, en palabras simples, el mapa del método"
+        }
+      ]
+    },
+    {
+      "numero": 86,
+      "texto": "Tú decides qué producto necesitas, un director técnico que es una inteligencia artificial convierte esa decisión en un plan,",
+      "tomas": [
+        {
+          "desde_i": 1154,
+          "hasta_i": 1172,
+          "desde": 346.903,
+          "hasta": 352.91,
+          "similitud": 1.0,
+          "dicho": "¿Tú decides qué producto necesitas? un director técnico que es una inteligencia artificial convierte esa decisión en un plan,"
+        }
+      ]
+    },
+    {
+      "numero": 87,
+      "texto": "Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas",
+      "tomas": [
+        {
+          "desde_i": 1173,
+          "hasta_i": 1196,
+          "desde": 353.251,
+          "hasta": 361.32,
+          "similitud": 1.0,
+          "dicho": "otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas"
+        }
+      ]
+    },
+    {
+      "numero": 88,
+      "texto": "y revisiones.",
+      "tomas": [
+        {
+          "desde_i": 76,
+          "hasta_i": 76,
+          "desde": 20.996,
+          "hasta": 21.056,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 81,
+          "hasta_i": 81,
+          "desde": 22.116,
+          "hasta": 22.176,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 86,
+          "hasta_i": 86,
+          "desde": 23.516,
+          "hasta": 23.536,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 92,
+          "hasta_i": 92,
+          "desde": 24.497,
+          "hasta": 24.517,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 120,
+          "hasta_i": 120,
+          "desde": 31.563,
+          "hasta": 31.583,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 156,
+          "hasta_i": 156,
+          "desde": 40.773,
+          "hasta": 40.793,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 246,
+          "hasta_i": 246,
+          "desde": 64.682,
+          "hasta": 64.702,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 272,
+          "hasta_i": 272,
+          "desde": 72.027,
+          "hasta": 72.087,
+          "similitud": 0.667,
+          "dicho": "Y"
+        },
+        {
+          "desde_i": 338,
+          "hasta_i": 338,
+          "desde": 93.178,
+          "hasta": 93.558,
+          "similitud": 0.667,
+          "dicho": "¿Y"
+        },
+        {
+          "desde_i": 379,
+          "hasta_i": 379,
+          "desde": 105.621,
+          "hasta": 105.641,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 406,
+          "hasta_i": 406,
+          "desde": 113.986,
+          "hasta": 114.086,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 424,
+          "hasta_i": 424,
+          "desde": 118.509,
+          "hasta": 118.529,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 454,
+          "hasta_i": 454,
+          "desde": 127.476,
+          "hasta": 127.536,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 498,
+          "hasta_i": 498,
+          "desde": 140.945,
+          "hasta": 140.965,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 515,
+          "hasta_i": 515,
+          "desde": 145.967,
+          "hasta": 145.987,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 534,
+          "hasta_i": 534,
+          "desde": 151.149,
+          "hasta": 151.39,
+          "similitud": 0.667,
+          "dicho": "¿Y"
+        },
+        {
+          "desde_i": 585,
+          "hasta_i": 585,
+          "desde": 167.216,
+          "hasta": 167.236,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 607,
+          "hasta_i": 607,
+          "desde": 174.837,
+          "hasta": 174.877,
+          "similitud": 0.667,
+          "dicho": "Y"
+        },
+        {
+          "desde_i": 643,
+          "hasta_i": 643,
+          "desde": 184.579,
+          "hasta": 184.699,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 653,
+          "hasta_i": 653,
+          "desde": 187.619,
+          "hasta": 187.679,
+          "similitud": 0.667,
+          "dicho": "¿Y"
+        },
+        {
+          "desde_i": 725,
+          "hasta_i": 725,
+          "desde": 212.413,
+          "hasta": 212.453,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 815,
+          "hasta_i": 815,
+          "desde": 242.187,
+          "hasta": 242.207,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 849,
+          "hasta_i": 849,
+          "desde": 253.239,
+          "hasta": 253.259,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 851,
+          "hasta_i": 851,
+          "desde": 253.92,
+          "hasta": 253.94,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 866,
+          "hasta_i": 866,
+          "desde": 260.206,
+          "hasta": 260.266,
+          "similitud": 0.667,
+          "dicho": "Y"
+        },
+        {
+          "desde_i": 958,
+          "hasta_i": 958,
+          "desde": 287.632,
+          "hasta": 287.692,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 997,
+          "hasta_i": 997,
+          "desde": 299.498,
+          "hasta": 299.538,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1007,
+          "hasta_i": 1007,
+          "desde": 302.24,
+          "hasta": 302.3,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1039,
+          "hasta_i": 1039,
+          "desde": 313.007,
+          "hasta": 313.047,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1054,
+          "hasta_i": 1054,
+          "desde": 317.691,
+          "hasta": 317.711,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1060,
+          "hasta_i": 1060,
+          "desde": 319.252,
+          "hasta": 319.292,
+          "similitud": 0.667,
+          "dicho": "Y"
+        },
+        {
+          "desde_i": 1110,
+          "hasta_i": 1110,
+          "desde": 333.824,
+          "hasta": 333.864,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1114,
+          "hasta_i": 1114,
+          "desde": 334.666,
+          "hasta": 334.686,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1136,
+          "hasta_i": 1136,
+          "desde": 341.495,
+          "hasta": 341.515,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1185,
+          "hasta_i": 1185,
+          "desde": 356.935,
+          "hasta": 356.955,
+          "similitud": 0.667,
+          "dicho": "y"
+        },
+        {
+          "desde_i": 1197,
+          "hasta_i": 1198,
+          "desde": 361.34,
+          "hasta": 362.261,
+          "similitud": 1.0,
+          "dicho": "y revisiones."
+        },
+        {
+          "desde_i": 1230,
+          "hasta_i": 1230,
+          "desde": 372.938,
+          "hasta": 373.038,
+          "similitud": 0.667,
+          "dicho": "y"
+        }
+      ]
+    },
+    {
+      "numero": 89,
+      "texto": "No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes.",
+      "tomas": [
+        {
+          "desde_i": 1199,
+          "hasta_i": 1215,
+          "desde": 362.461,
+          "hasta": 367.927,
+          "similitud": 1.0,
+          "dicho": "No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes."
+        }
+      ]
+    },
+    {
+      "numero": 90,
+      "texto": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial y en el próximo vídeo vamos a ver el primer paso con más detalles",
+      "tomas": [
+        {
+          "desde_i": 1216,
+          "hasta_i": 1243,
+          "desde": 368.147,
+          "hasta": 376.746,
+          "similitud": 1.0,
+          "dicho": "ahora cuéntame en los comentarios que software te gustaría construir con una inteligencia artificial y en el próximo vídeo vamos a ver el primer paso con más detalles"
+        }
+      ]
+    },
+    {
+      "numero": 91,
+      "texto": "cómo acordar exactamente qué",
+      "tomas": [
+        {
+          "desde_i": 47,
+          "hasta_i": 48,
+          "desde": 11.414,
+          "hasta": 12.294,
+          "similitud": 0.667,
+          "dicho": "exactamente que"
+        },
+        {
+          "desde_i": 819,
+          "hasta_i": 820,
+          "desde": 243.149,
+          "hasta": 243.97,
+          "similitud": 0.667,
+          "dicho": "exactamente qué"
+        },
+        {
+          "desde_i": 1244,
+          "hasta_i": 1246,
+          "desde": 376.826,
+          "hasta": 378.049,
+          "similitud": 0.857,
+          "dicho": "como acordar exactamente"
+        }
+      ]
+    },
+    {
+      "numero": 92,
+      "texto": "va a hacer un cambio antes de que el programador empiece a programarlo",
+      "tomas": [
+        {
+          "desde_i": 1247,
+          "hasta_i": 1259,
+          "desde": 378.29,
+          "hasta": 382.058,
+          "similitud": 1.0,
+          "dicho": "va a hacer un cambio antes de que el programador empiece a programarlo"
+        }
+      ]
+    }
+  ],
+  "cadena": [
+    {
+      "desde_i": 0,
+      "hasta_i": 29,
+      "desde": 0.151,
+      "hasta": 7.393,
+      "similitud": 0.983,
+      "dicho": "tu sabes que si le pides a una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito",
+      "numero": 1,
+      "texto": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito"
+    },
+    {
+      "desde_i": 30,
+      "hasta_i": 35,
+      "desde": 7.573,
+      "hasta": 8.933,
+      "similitud": 0.833,
+      "dicho": "pero cuando la vayas a probar",
+      "numero": 2,
+      "texto": "pero cuando lo vayas a probar"
+    },
+    {
+      "desde_i": 36,
+      "hasta_i": 70,
+      "desde": 9.333,
+      "hasta": 18.955,
+      "similitud": 1.0,
+      "dicho": "te vas a dar cuenta que en realidad nunca le dijiste exactamente que cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos",
+      "numero": 3,
+      "texto": "te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos"
+    },
+    {
+      "desde_i": 71,
+      "hasta_i": 80,
+      "desde": 19.095,
+      "hasta": 22.016,
+      "similitud": 1.0,
+      "dicho": "sin decirle cuántas piezas necesitas y sin revisar su trabajo",
+      "numero": 4,
+      "texto": "sin decirle cuántas piezas necesitas y sin revisar su trabajo"
+    },
+    {
+      "desde_i": 81,
+      "hasta_i": 99,
+      "desde": 22.116,
+      "hasta": 26.297,
+      "similitud": 0.842,
+      "dicho": "y luego esperar a llegar y que te entregue la llave y que tu casa esté lista para habitarla",
+      "numero": 5,
+      "texto": "y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla."
+    },
+    {
+      "desde_i": 100,
+      "hasta_i": 106,
+      "desde": 26.537,
+      "hasta": 28.539,
+      "similitud": 0.933,
+      "dicho": "Yo cuando construyo aplicaciones no lo hago,",
+      "numero": 6,
+      "texto": "Yo cuando construyo aplicaciones no lo hago así."
+    },
+    {
+      "desde_i": 107,
+      "hasta_i": 142,
+      "desde": 28.559,
+      "hasta": 38.09,
+      "similitud": 0.972,
+      "dicho": "yo lo que hago es que utilice un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.",
+      "numero": 7,
+      "texto": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería."
+    },
+    {
+      "desde_i": 143,
+      "hasta_i": 171,
+      "desde": 38.13,
+      "hasta": 44.818,
+      "similitud": 1.0,
+      "dicho": "En este video te voy a mostrar cómo funciona, quién hace cada parte y en qué momento la inteligencia artificial tiene que parar para que tú revises el trabajo.",
+      "numero": 8,
+      "texto": "en este vídeo te voy a mostrar cómo funciona, quién hace cada parte y en qué momento la inteligencia artificial tiene que parar para que tú revises el trabajo"
+    },
+    {
+      "desde_i": 172,
+      "hasta_i": 193,
+      "desde": 45.278,
+      "hasta": 50.686,
+      "similitud": 1.0,
+      "dicho": "Quédate porque al final te voy a mostrar la regla que evita que un cambio pequeño se convierta en una modificación enorme.",
+      "numero": 9,
+      "texto": "quédate porque al final te voy a mostrar la regla que evita que un cambio pequeño se convierta en una modificación enorme"
+    },
+    {
+      "desde_i": 194,
+      "hasta_i": 210,
+      "desde": 50.846,
+      "hasta": 54.951,
+      "similitud": 1.0,
+      "dicho": "Para que esto no se queden palabras, vamos a seguir un solo ejemplo durante todo el vídeo.",
+      "numero": 10,
+      "texto": "Para que esto no se queden palabras, vamos a seguir un solo ejemplo durante todo el video."
+    },
+    {
+      "desde_i": 211,
+      "hasta_i": 220,
+      "desde": 55.152,
+      "hasta": 58.636,
+      "similitud": 1.0,
+      "dicho": "Imagina que queremos crear una aplicación sencilla para registrar pedidos.",
+      "numero": 11,
+      "texto": "Imagina que queremos crear una aplicación sencilla para registrar pedidos."
+    },
+    {
+      "desde_i": 221,
+      "hasta_i": 234,
+      "desde": 58.897,
+      "hasta": 61.48,
+      "similitud": 1.0,
+      "dicho": "Este es un ejemplo inventado, no es un sistema de una empresa ni nada.",
+      "numero": 12,
+      "texto": "Este es un ejemplo inventado, no es un sistema de una empresa ni nada."
+    },
+    {
+      "desde_i": 235,
+      "hasta_i": 248,
+      "desde": 61.64,
+      "hasta": 65.603,
+      "similitud": 1.0,
+      "dicho": "La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad.",
+      "numero": 13,
+      "texto": "La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad."
+    },
+    {
+      "desde_i": 249,
+      "hasta_i": 253,
+      "desde": 65.663,
+      "hasta": 66.964,
+      "similitud": 1.0,
+      "dicho": "Esa es la idea inicial.",
+      "numero": 14,
+      "texto": "Esa es la idea inicial."
+    },
+    {
+      "desde_i": 254,
+      "hasta_i": 271,
+      "desde": 67.124,
+      "hasta": 71.867,
+      "similitud": 1.0,
+      "dicho": "Pero todavía no sabemos qué tiene que hacer exactamente la aplicación ni cómo vamos a revisar el resultado.",
+      "numero": 15,
+      "texto": "pero todavía no sabemos qué tiene que hacer exactamente la aplicación ni cómo vamos a revisar el resultado."
+    },
+    {
+      "desde_i": 272,
+      "hasta_i": 278,
+      "desde": 72.027,
+      "hasta": 74.009,
+      "similitud": 0.933,
+      "dicho": "Y ahí es donde empieza el método",
+      "numero": 16,
+      "texto": "Y ahí es donde empieza el método PEVRABOTO."
+    },
+    {
+      "desde_i": 280,
+      "hasta_i": 283,
+      "desde": 74.769,
+      "hasta": 76.37,
+      "similitud": 1.0,
+      "dicho": "Primero, una idea importante.",
+      "numero": 17,
+      "texto": "Primero, una idea importante."
+    },
+    {
+      "desde_i": 284,
+      "hasta_i": 302,
+      "desde": 76.611,
+      "hasta": 82.835,
+      "similitud": 1.0,
+      "dicho": "Usar la Inteligencia Artificial para programar no significa dejar que la Inteligencia Artificial decida qué negocio vas a construir.",
+      "numero": 18,
+      "texto": "Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir."
+    },
+    {
+      "desde_i": 303,
+      "hasta_i": 321,
+      "desde": 83.075,
+      "hasta": 88.476,
+      "similitud": 1.0,
+      "dicho": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?",
+      "numero": 19,
+      "texto": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?"
+    },
+    {
+      "desde_i": 322,
+      "hasta_i": 337,
+      "desde": 88.677,
+      "hasta": 93.158,
+      "similitud": 1.0,
+      "dicho": "Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio.",
+      "numero": 20,
+      "texto": "Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio."
+    },
+    {
+      "desde_i": 338,
+      "hasta_i": 344,
+      "desde": 93.178,
+      "hasta": 94.958,
+      "similitud": 1.0,
+      "dicho": "¿Y quién decide ese tipo de cosas?",
+      "numero": 21,
+      "texto": "¿Y quién decide ese tipo de cosas?"
+    },
+    {
+      "desde_i": 345,
+      "hasta_i": 345,
+      "desde": 95.118,
+      "hasta": 95.258,
+      "similitud": 1.0,
+      "dicho": "Tú.",
+      "numero": 22,
+      "texto": "Tú."
+    },
+    {
+      "desde_i": 346,
+      "hasta_i": 354,
+      "desde": 95.418,
+      "hasta": 98.259,
+      "similitud": 1.0,
+      "dicho": "En el método Pebrabot, tú eres el Product Owner.",
+      "numero": 23,
+      "texto": "En el método Pebrabot, tú eres el Product Owner."
+    },
+    {
+      "desde_i": 355,
+      "hasta_i": 363,
+      "desde": 98.419,
+      "hasta": 100.9,
+      "similitud": 1.0,
+      "dicho": "En palabras simples, eres la persona que decide qué",
+      "numero": 24,
+      "texto": "En palabras simples, eres la persona que decide qué"
+    },
+    {
+      "desde_i": 364,
+      "hasta_i": 366,
+      "desde": 101.16,
+      "hasta": 102.24,
+      "similitud": 1.0,
+      "dicho": "necesita el producto.",
+      "numero": 25,
+      "texto": "necesita el producto."
+    },
+    {
+      "desde_i": 367,
+      "hasta_i": 372,
+      "desde": 102.38,
+      "hasta": 103.761,
+      "similitud": 1.0,
+      "dicho": "Tú eliges que se construye primero,",
+      "numero": 26,
+      "texto": "Tú eliges qué se construye primero."
+    },
+    {
+      "desde_i": 373,
+      "hasta_i": 391,
+      "desde": 103.941,
+      "hasta": 109.042,
+      "similitud": 1.0,
+      "dicho": "tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve.",
+      "numero": 27,
+      "texto": "Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve."
+    },
+    {
+      "desde_i": 392,
+      "hasta_i": 405,
+      "desde": 109.242,
+      "hasta": 113.806,
+      "similitud": 1.0,
+      "dicho": "no necesitas escribir el código pero si necesitas responder preguntas sobre lo que quieres",
+      "numero": 28,
+      "texto": "No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo que quieres."
+    },
+    {
+      "desde_i": 406,
+      "hasta_i": 453,
+      "desde": 113.986,
+      "hasta": 127.296,
+      "similitud": 1.0,
+      "dicho": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta",
+      "numero": 29,
+      "texto": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta"
+    },
+    {
+      "desde_i": 454,
+      "hasta_i": 459,
+      "desde": 127.476,
+      "hasta": 129.258,
+      "similitud": 1.0,
+      "dicho": "y ahora viene la segunda parte",
+      "numero": 30,
+      "texto": "y ahora viene la segunda parte."
+    },
+    {
+      "desde_i": 460,
+      "hasta_i": 478,
+      "desde": 129.438,
+      "hasta": 134.722,
+      "similitud": 1.0,
+      "dicho": "en este método no mezclamos todo el trabajo en una sola instrucción sino que trabajamos en base a roles",
+      "numero": 31,
+      "texto": "En este método no mezclamos todo el trabajo en una sola instrucción, sino que trabajamos en base a roles."
+    },
+    {
+      "desde_i": 479,
+      "hasta_i": 482,
+      "desde": 134.942,
+      "hasta": 136.443,
+      "similitud": 1.0,
+      "dicho": "entonces hay tres roles.",
+      "numero": 32,
+      "texto": "Entonces hay tres roles."
+    },
+    {
+      "desde_i": 483,
+      "hasta_i": 489,
+      "desde": 136.623,
+      "hasta": 138.824,
+      "similitud": 1.0,
+      "dicho": "El primero eres tú, el product owner.",
+      "numero": 33,
+      "texto": "El primero eres tú, el Product Owner."
+    },
+    {
+      "desde_i": 490,
+      "hasta_i": 501,
+      "desde": 138.944,
+      "hasta": 142.226,
+      "similitud": 1.0,
+      "dicho": "Es eres tú, decides qué vas a construir y revisas el resultado.",
+      "numero": 34,
+      "texto": "Es eres tú, decides qué vas a construir y revisas el resultado."
+    },
+    {
+      "desde_i": 502,
+      "hasta_i": 508,
+      "desde": 142.426,
+      "hasta": 144.207,
+      "similitud": 1.0,
+      "dicho": "El segundo rol es el director técnico.",
+      "numero": 35,
+      "texto": "El segundo rol es el director técnico."
+    },
+    {
+      "desde_i": 509,
+      "hasta_i": 515,
+      "desde": 144.367,
+      "hasta": 145.987,
+      "similitud": 1.0,
+      "dicho": "Su trabajo es tomar tu decisión y",
+      "numero": 36,
+      "texto": "su trabajo es tomar tu decisión y"
+    },
+    {
+      "desde_i": 516,
+      "hasta_i": 540,
+      "desde": 146.287,
+      "hasta": 153.13,
+      "similitud": 1.0,
+      "dicho": "convertirla en un plan claro. Por ejemplo, ¿qué debe hacer la aplicación? ¿Qué parte vamos a construir primero? ¿Y qué otras partes podrían verse afectadas?",
+      "numero": 37,
+      "texto": "convertirla en un plan claro, por ejemplo, qué debe hacer la aplicación, qué parte vamos a construir primero y qué otras partes podrían verse afectadas."
+    },
+    {
+      "desde_i": 541,
+      "hasta_i": 547,
+      "desde": 153.37,
+      "hasta": 155.431,
+      "similitud": 1.0,
+      "dicho": "El tercer rol es el del programador.",
+      "numero": 38,
+      "texto": "El tercer rol es el del programador."
+    },
+    {
+      "desde_i": 548,
+      "hasta_i": 558,
+      "desde": 155.771,
+      "hasta": 158.993,
+      "similitud": 1.0,
+      "dicho": "En el flujo de Pebrabot, ese trabajo lo hace Cloud Code.",
+      "numero": 39,
+      "texto": "En el flujo de Pebrabot, ese trabajo lo hace Cloud Code."
+    },
+    {
+      "desde_i": 559,
+      "hasta_i": 566,
+      "desde": 159.013,
+      "hasta": 161.294,
+      "similitud": 1.0,
+      "dicho": "Cloud Code escribe el código siguiendo el plan.",
+      "numero": 40,
+      "texto": "Cloud Code escribe el código siguiendo el plan."
+    },
+    {
+      "desde_i": 567,
+      "hasta_i": 574,
+      "desde": 161.334,
+      "hasta": 163.835,
+      "similitud": 1.0,
+      "dicho": "Piensa o imagínate que estás construyendo una casa.",
+      "numero": 41,
+      "texto": "Piensa o imagínate que estás construyendo una casa."
+    },
+    {
+      "desde_i": 575,
+      "hasta_i": 579,
+      "desde": 164.155,
+      "hasta": 165.475,
+      "similitud": 1.0,
+      "dicho": "Tú dices qué casa necesitas.",
+      "numero": 42,
+      "texto": "Tú dices qué casa necesitas."
+    },
+    {
+      "desde_i": 580,
+      "hasta_i": 589,
+      "desde": 165.715,
+      "hasta": 168.496,
+      "similitud": 0.952,
+      "dicho": "El arquitecto prepara los planos y el equipo de construcción",
+      "numero": 43,
+      "texto": "El arquitecto prepara los planos y el equipo de construcción la"
+    },
+    {
+      "desde_i": 590,
+      "hasta_i": 593,
+      "desde": 168.596,
+      "hasta": 170.176,
+      "similitud": 1.0,
+      "dicho": "construye siguiendo esos planos.",
+      "numero": 44,
+      "texto": "construye siguiendo esos planos."
+    },
+    {
+      "desde_i": 594,
+      "hasta_i": 606,
+      "desde": 170.336,
+      "hasta": 174.537,
+      "similitud": 1.0,
+      "dicho": "Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema.",
+      "numero": 45,
+      "texto": "Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema."
+    },
+    {
+      "desde_i": 607,
+      "hasta_i": 607,
+      "desde": 174.837,
+      "hasta": 174.877,
+      "similitud": 1.0,
+      "dicho": "Y",
+      "numero": 46,
+      "texto": "Y"
+    },
+    {
+      "desde_i": 608,
+      "hasta_i": 628,
+      "desde": 174.917,
+      "hasta": 179.918,
+      "similitud": 1.0,
+      "dicho": "si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas.",
+      "numero": 47,
+      "texto": "si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas."
+    },
+    {
+      "desde_i": 629,
+      "hasta_i": 643,
+      "desde": 179.998,
+      "hasta": 184.699,
+      "similitud": 1.0,
+      "dicho": "Con el software ocurre algo parecido. Tú decides, el director técnico ordena el plano y",
+      "numero": 48,
+      "texto": "con el software ocurre algo parecido tu decides el director técnico ordena el plano y"
+    },
+    {
+      "desde_i": 644,
+      "hasta_i": 652,
+      "desde": 184.999,
+      "hasta": 187.459,
+      "similitud": 1.0,
+      "dicho": "el programador ejecuta lo que está en el plano.",
+      "numero": 49,
+      "texto": "el programador ejecuta lo que está en el plano"
+    },
+    {
+      "desde_i": 653,
+      "hasta_i": 663,
+      "desde": 187.619,
+      "hasta": 191.22,
+      "similitud": 1.0,
+      "dicho": "¿Y cómo evitamos que un cambio se haga demasiado grande? pues",
+      "numero": 50,
+      "texto": "y como evitamos que un cambio se haga demasiado grande pues"
+    },
+    {
+      "desde_i": 664,
+      "hasta_i": 671,
+      "desde": 191.24,
+      "hasta": 194.222,
+      "similitud": 1.0,
+      "dicho": "dividimos la construcción del software en partes pequeñas.",
+      "numero": 51,
+      "texto": "dividimos la construcción del software en partes pequeñas."
+    },
+    {
+      "desde_i": 672,
+      "hasta_i": 689,
+      "desde": 194.402,
+      "hasta": 200.166,
+      "similitud": 1.0,
+      "dicho": "En el método Pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada.",
+      "numero": 52,
+      "texto": "En el método pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada."
+    },
+    {
+      "desde_i": 690,
+      "hasta_i": 705,
+      "desde": 200.386,
+      "hasta": 205.469,
+      "similitud": 1.0,
+      "dicho": "Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado.",
+      "numero": 53,
+      "texto": "Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado."
+    },
+    {
+      "desde_i": 706,
+      "hasta_i": 726,
+      "desde": 205.549,
+      "hasta": 212.833,
+      "similitud": 1.0,
+      "dicho": "Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad.",
+      "numero": 54,
+      "texto": "Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad."
+    },
+    {
+      "desde_i": 727,
+      "hasta_i": 744,
+      "desde": 213.013,
+      "hasta": 218.999,
+      "similitud": 0.973,
+      "dicho": "En ese caso no incluiría todavía reportes, usuarios, notificaciones ni 20 cosas más que se te podrían ocurrir.",
+      "numero": 55,
+      "texto": "En ese caso no incluiría todavía reportes, usuarios, ni notificaciones, ni 20 cosas más que se te podrían ocurrir."
+    },
+    {
+      "desde_i": 745,
+      "hasta_i": 759,
+      "desde": 219.039,
+      "hasta": 224.325,
+      "similitud": 1.0,
+      "dicho": "La regla aquí es que cada slice tiene que tener máximo 200 líneas de código.",
+      "numero": 56,
+      "texto": "La regla aquí es que cada slice tiene que tener máximo 200 líneas de código."
+    },
+    {
+      "desde_i": 760,
+      "hasta_i": 771,
+      "desde": 224.465,
+      "hasta": 229.15,
+      "similitud": 1.0,
+      "dicho": "Si hace falta más líneas de código se dividiría en sub slices.",
+      "numero": 57,
+      "texto": "Si hace falta más líneas de código se dividiría en sub slices."
+    },
+    {
+      "desde_i": 772,
+      "hasta_i": 788,
+      "desde": 229.39,
+      "hasta": 234.137,
+      "similitud": 1.0,
+      "dicho": "Ahora, esto no significa que tú tengas que estar contando líneas de código, sino que significa que",
+      "numero": 58,
+      "texto": "Ahora, esto no significa que tú tengas que estar contando líneas de código, sino que significa que"
+    },
+    {
+      "desde_i": 789,
+      "hasta_i": 803,
+      "desde": 234.457,
+      "hasta": 238.703,
+      "similitud": 1.0,
+      "dicho": "no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez.",
+      "numero": 59,
+      "texto": "no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez."
+    },
+    {
+      "desde_i": 804,
+      "hasta_i": 826,
+      "desde": 238.903,
+      "hasta": 246.333,
+      "similitud": 1.0,
+      "dicho": "Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial.",
+      "numero": 60,
+      "texto": "Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial."
+    },
+    {
+      "desde_i": 827,
+      "hasta_i": 835,
+      "desde": 246.533,
+      "hasta": 249.276,
+      "similitud": 1.0,
+      "dicho": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo.",
+      "numero": 61,
+      "texto": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo."
+    },
+    {
+      "desde_i": 836,
+      "hasta_i": 852,
+      "desde": 249.536,
+      "hasta": 254.721,
+      "similitud": 1.0,
+      "dicho": "Escribimos qué debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad.",
+      "numero": 62,
+      "texto": "Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad."
+    },
+    {
+      "desde_i": 853,
+      "hasta_i": 865,
+      "desde": 254.921,
+      "hasta": 260.005,
+      "similitud": 1.0,
+      "dicho": "También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien.",
+      "numero": 63,
+      "texto": "También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien."
+    },
+    {
+      "desde_i": 866,
+      "hasta_i": 873,
+      "desde": 260.206,
+      "hasta": 262.147,
+      "similitud": 1.0,
+      "dicho": "Y antes de seguir, tú apruebas el plan.",
+      "numero": 64,
+      "texto": "Y antes de seguir, tú apruebas el plan."
+    },
+    {
+      "desde_i": 874,
+      "hasta_i": 889,
+      "desde": 262.348,
+      "hasta": 266.952,
+      "similitud": 1.0,
+      "dicho": "Si algo está mal, se corrige ahí mismo. Entonces el programador todavía no empieza a programar.",
+      "numero": 65,
+      "texto": "Si algo está mal, se corrige ahí mismo, entonces el programador todavía no empieza a programar."
+    },
+    {
+      "desde_i": 890,
+      "hasta_i": 902,
+      "desde": 267.232,
+      "hasta": 271.697,
+      "similitud": 1.0,
+      "dicho": "No preguntamos solamente qué debería hacer, sino que preguntamos qué cosa podría salir",
+      "numero": 66,
+      "texto": "no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir"
+    },
+    {
+      "desde_i": 904,
+      "hasta_i": 932,
+      "desde": 272.137,
+      "hasta": 279.645,
+      "similitud": 1.0,
+      "dicho": "qué pasa si dejamos una cantidad vacía, por ejemplo, o qué pasa si alguien intenta guardar dos veces, o qué pasaría si el sistema no puede guardar el pedido.",
+      "numero": 67,
+      "texto": "qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido"
+    },
+    {
+      "desde_i": 933,
+      "hasta_i": 948,
+      "desde": 279.845,
+      "hasta": 284.69,
+      "similitud": 1.0,
+      "dicho": "Entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas.",
+      "numero": 68,
+      "texto": "entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas"
+    },
+    {
+      "desde_i": 949,
+      "hasta_i": 960,
+      "desde": 284.93,
+      "hasta": 288.092,
+      "similitud": 1.0,
+      "dicho": "siempre se incluye una prueba de flujo al final y ahora si,",
+      "numero": 69,
+      "texto": "siempre se incluye una prueba de flujo al final y ahora sí"
+    },
+    {
+      "desde_i": 961,
+      "hasta_i": 967,
+      "desde": 288.272,
+      "hasta": 290.573,
+      "similitud": 1.0,
+      "dicho": "el programador escribe el código necesario para",
+      "numero": 70,
+      "texto": "El programador escribe el código necesario para"
+    },
+    {
+      "desde_i": 968,
+      "hasta_i": 973,
+      "desde": 290.653,
+      "hasta": 292.134,
+      "similitud": 1.0,
+      "dicho": "llevar a la realidad ese slice,",
+      "numero": 71,
+      "texto": "llevar a la realidad ese slice."
+    },
+    {
+      "desde_i": 974,
+      "hasta_i": 983,
+      "desde": 292.414,
+      "hasta": 294.795,
+      "similitud": 1.0,
+      "dicho": "no debería agregar funciones que no estaban en el plan,",
+      "numero": 72,
+      "texto": "No debería agregar funciones que no estaban en el plan."
+    },
+    {
+      "desde_i": 984,
+      "hasta_i": 997,
+      "desde": 294.996,
+      "hasta": 299.538,
+      "similitud": 1.0,
+      "dicho": "después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y",
+      "numero": 73,
+      "texto": "Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y"
+    },
+    {
+      "desde_i": 998,
+      "hasta_i": 1006,
+      "desde": 299.578,
+      "hasta": 302.059,
+      "similitud": 1.0,
+      "dicho": "no basta con que alguien diga ya listo funciona",
+      "numero": 74,
+      "texto": "no basta con que alguien diga ya listo funciona,"
+    },
+    {
+      "desde_i": 1007,
+      "hasta_i": 1020,
+      "desde": 302.24,
+      "hasta": 307.422,
+      "similitud": 1.0,
+      "dicho": "y además una función nueva puede quedar apagada mediante un interruptor llamado feature flag,",
+      "numero": 75,
+      "texto": "Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag."
+    },
+    {
+      "desde_i": 1021,
+      "hasta_i": 1041,
+      "desde": 307.582,
+      "hasta": 313.687,
+      "similitud": 1.0,
+      "dicho": "en palabra simple el código está preparado pero la función no se activa hasta que tú la revises y la apruebes.",
+      "numero": 76,
+      "texto": "En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes."
+    },
+    {
+      "desde_i": 1042,
+      "hasta_i": 1059,
+      "desde": 313.947,
+      "hasta": 319.132,
+      "similitud": 1.0,
+      "dicho": "Entonces al final recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer.",
+      "numero": 77,
+      "texto": "Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer."
+    },
+    {
+      "desde_i": 1060,
+      "hasta_i": 1069,
+      "desde": 319.252,
+      "hasta": 322.374,
+      "similitud": 1.0,
+      "dicho": "Y entonces decides si lo ajustas o si lo apruebas.",
+      "numero": 78,
+      "texto": "Y entonces decides si lo ajustas o si lo apruebas."
+    },
+    {
+      "desde_i": 1070,
+      "hasta_i": 1079,
+      "desde": 322.515,
+      "hasta": 324.776,
+      "similitud": 1.0,
+      "dicho": "¿Te acuerdas de la regla que te prometí al principio?",
+      "numero": 79,
+      "texto": "¿Te acuerdas de la regla que te prometí al principio?"
+    },
+    {
+      "desde_i": 1080,
+      "hasta_i": 1082,
+      "desde": 324.957,
+      "hasta": 325.657,
+      "similitud": 1.0,
+      "dicho": "Pues es ésta.",
+      "numero": 80,
+      "texto": "Pues es esta."
+    },
+    {
+      "desde_i": 1083,
+      "hasta_i": 1096,
+      "desde": 325.797,
+      "hasta": 329.64,
+      "similitud": 1.0,
+      "dicho": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez.",
+      "numero": 81,
+      "texto": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez."
+    },
+    {
+      "desde_i": 1097,
+      "hasta_i": 1097,
+      "desde": 329.881,
+      "hasta": 330.221,
+      "similitud": 1.0,
+      "dicho": "Primero",
+      "numero": 82,
+      "texto": "Primero,"
+    },
+    {
+      "desde_i": 1098,
+      "hasta_i": 1116,
+      "desde": 330.621,
+      "hasta": 335.287,
+      "similitud": 1.0,
+      "dicho": "se llega a un acuerdo de una parte pequeña después se prueba y luego se construye y se revisa.",
+      "numero": 83,
+      "texto": "se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa."
+    },
+    {
+      "desde_i": 1117,
+      "hasta_i": 1142,
+      "desde": 335.467,
+      "hasta": 343.618,
+      "similitud": 1.0,
+      "dicho": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambio y qué evidencia tenemos de los cambios.",
+      "numero": 84,
+      "texto": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos de los cambios."
+    },
+    {
+      "desde_i": 1143,
+      "hasta_i": 1151,
+      "desde": 343.678,
+      "hasta": 346.322,
+      "similitud": 0.947,
+      "dicho": "Eso es, en palabras simples, el mapa del método",
+      "numero": 85,
+      "texto": "Eso es, en palabras simples, el mapa del método PEBRABOT."
+    },
+    {
+      "desde_i": 1154,
+      "hasta_i": 1172,
+      "desde": 346.903,
+      "hasta": 352.91,
+      "similitud": 1.0,
+      "dicho": "¿Tú decides qué producto necesitas? un director técnico que es una inteligencia artificial convierte esa decisión en un plan,",
+      "numero": 86,
+      "texto": "Tú decides qué producto necesitas, un director técnico que es una inteligencia artificial convierte esa decisión en un plan,"
+    },
+    {
+      "desde_i": 1173,
+      "hasta_i": 1196,
+      "desde": 353.251,
+      "hasta": 361.32,
+      "similitud": 1.0,
+      "dicho": "otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas",
+      "numero": 87,
+      "texto": "Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas"
+    },
+    {
+      "desde_i": 1197,
+      "hasta_i": 1198,
+      "desde": 361.34,
+      "hasta": 362.261,
+      "similitud": 1.0,
+      "dicho": "y revisiones.",
+      "numero": 88,
+      "texto": "y revisiones."
+    },
+    {
+      "desde_i": 1199,
+      "hasta_i": 1215,
+      "desde": 362.461,
+      "hasta": 367.927,
+      "similitud": 1.0,
+      "dicho": "No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes.",
+      "numero": 89,
+      "texto": "No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes."
+    },
+    {
+      "desde_i": 1216,
+      "hasta_i": 1243,
+      "desde": 368.147,
+      "hasta": 376.746,
+      "similitud": 1.0,
+      "dicho": "ahora cuéntame en los comentarios que software te gustaría construir con una inteligencia artificial y en el próximo vídeo vamos a ver el primer paso con más detalles",
+      "numero": 90,
+      "texto": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial y en el próximo vídeo vamos a ver el primer paso con más detalles"
+    },
+    {
+      "desde_i": 1244,
+      "hasta_i": 1246,
+      "desde": 376.826,
+      "hasta": 378.049,
+      "similitud": 0.857,
+      "dicho": "como acordar exactamente",
+      "numero": 91,
+      "texto": "cómo acordar exactamente qué"
+    },
+    {
+      "desde_i": 1247,
+      "hasta_i": 1259,
+      "desde": 378.29,
+      "hasta": 382.058,
+      "similitud": 1.0,
+      "dicho": "va a hacer un cambio antes de que el programador empiece a programarlo",
+      "numero": 92,
+      "texto": "va a hacer un cambio antes de que el programador empiece a programarlo"
+    }
+  ],
+  "tramo": {
+    "desde": 0.151,
+    "hasta": 382.058,
+    "desde_mmss": "00:00",
+    "hasta_mmss": "06:22",
+    "duracion_s": 381.907,
+    "lineas_cubiertas": 92,
+    "lineas_total": 92,
+    "sin_ubicar": []
+  },
+  "archivo": "videos\\pbravot-software-ia-sin-perder-control-largo\\montaje\\qa-narrativo\\corte-sin-color.json",
+  "texto": "videos\\pbravot-software-ia-sin-perder-control-largo\\montaje\\guion-corte.txt",
+  "umbral": 0.6,
+  "ventana": 120.0
+}

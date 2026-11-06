@@ -1,0 +1,301 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Hanken';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'Narrow';src:url('../../../_sistema/fuentes/ArchivoNarrow-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { springDe, track, clamp } from '../../../_sistema/motor/anima.mjs';
+import { medidor, ajustarTexto, cajaTexto, dibujarTexto } from '../../../_sistema/motor/texto.mjs';
+import { cargarPictogramas } from '../../../_sistema/motor/pictogramas.mjs';
+
+const leer = (r) => new Promise((ok, mal) => { const x = new XMLHttpRequest(); x.open('GET', r); x.onload = () => ok(JSON.parse(x.responseText)); x.onerror = () => mal(new Error('no se pudo leer ' + r)); x.send(); }); // fetch no lee file://
+const W = 1920, H = 1080;
+const g = document.getElementById('c').getContext('2d');
+const INK = '#2A0A5E', LAB = '#7A2BBF', MAG = '#FF2E9A', NAR = '#FFB21A', VIO = '#8E5CFF';
+const letras = Promise.all([
+  document.fonts.load('700 64px "Hanken"'), document.fonts.load('800 64px "Hanken"'),
+  document.fonts.load('600 40px "Narrow"')]);
+let pics, P; const GOL = {};
+const listo = (async () => {
+  pics = await cargarPictogramas('../../../_sistema/hyperframes/iconos/iconos-fill.svg');
+  P = await leer('paquetes.json');
+  for (const x of P.graficos) GOL[x.id] = { d: x.desde_s, h: x.hasta_s, t: x.golpes.map(k => k.t) };
+})();
+
+// lienzos chicos para el vidrio (desenfoque a un cuarto del tamano)
+const sm = document.createElement('canvas'); sm.width = 480; sm.height = 270; const smg = sm.getContext('2d');
+const sb = document.createElement('canvas'); sb.width = 480; sb.height = 270; const sbg = sb.getContext('2d');
+
+function pastel(c, t, k) {
+  const w = W * k, h = H * k;
+  const lg = c.createLinearGradient(0, 0, w, h);
+  lg.addColorStop(0, '#FBF7FF'); lg.addColorStop(1, '#FFF0F6');
+  c.fillStyle = lg; c.fillRect(0, 0, w, h);
+  const manchas = [[MAG, 0.20, 0.18, 0.22, 520], [NAR, 0.22, 0.82, 0.78, 560], [VIO, 0.18, 0.62, 0.12, 480], [MAG, 0.12, 0.88, 0.30, 380]];
+  manchas.forEach(([col, a, fx, fy, r], i) => {
+    const x = (fx + 0.04 * Math.sin(t * 0.13 + i * 1.7)) * w, y = (fy + 0.05 * Math.cos(t * 0.11 + i)) * h, rr = r * k;
+    const rg = c.createRadialGradient(x, y, 0, x, y, rr);
+    const hex = Math.round(a * 255).toString(16).padStart(2, '0');
+    rg.addColorStop(0, col + hex); rg.addColorStop(1, col + '00');
+    c.fillStyle = rg; c.fillRect(0, 0, w, h);
+  });
+}
+function prepararVidrio(fuente) { // fuente: canvas/imagen del tamano del lienzo o null (pastel ya dibujado en sm)
+  if (fuente) smg.drawImage(fuente, 0, 0, 480, 270);
+  sbg.filter = 'blur(7px)'; sbg.clearRect(0, 0, 480, 270); sbg.drawImage(sm, 0, 0); sbg.filter = 'none';
+}
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function vidrio(x, y, w, h, a, tIn, t, r = 44) {
+  if (a <= 0) return;
+  const e = springDe(t - tIn, 'ui'); const s = 0.94 + 0.06 * e;
+  g.save(); g.globalAlpha = a * clamp(e * 1.4);
+  g.translate(x + w / 2, y + h / 2); g.scale(s, s); g.translate(-(x + w / 2), -(y + h / 2));
+  g.shadowColor = 'rgba(90,30,160,0.20)'; g.shadowBlur = 40; g.shadowOffsetY = 14;
+  rr(x, y, w, h, r); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill();
+  g.shadowColor = 'transparent';
+  g.save(); rr(x, y, w, h, r); g.clip(); g.drawImage(sb, 0, 0, W, H);
+  g.fillStyle = 'rgba(255,255,255,0.58)'; g.fillRect(x, y, w, h);
+  const b = clamp((t - tIn) / 0.7); // brillo diagonal al entrar
+  if (b > 0 && b < 1) {
+    const bx = x - 300 + (w + 600) * b; const lg = g.createLinearGradient(bx - 160, y, bx + 160, y + h);
+    lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,0.55)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = lg; g.fillRect(x, y, w, h);
+  }
+  g.restore();
+  rr(x + 1, y + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 2; g.stroke();
+  g.beginPath(); g.moveTo(x + r, y + 4); g.lineTo(x + w - r, y + 4); g.strokeStyle = 'rgba(255,255,255,1)'; g.lineWidth = 3; g.stroke();
+  g.restore();
+}
+function grad(x0, y0, x1, y1) { const lg = g.createLinearGradient(x0, y0, x1, y1); lg.addColorStop(0, NAR); lg.addColorStop(1, MAG); return lg; }
+function icono(nombre, cx, cy, d, tIn, t) {
+  const e = springDe(t - tIn, 'pesado'); if (e <= 0) return;
+  g.save(); g.globalAlpha = clamp(e * 1.5); g.translate(cx, cy); g.scale(e, e);
+  g.beginPath(); g.arc(0, 0, d / 2, 0, Math.PI * 2); g.fillStyle = grad(-d / 2, -d / 2, d / 2, d / 2); g.fill();
+  const px = Math.round(d * 0.56); g.drawImage(pics.imagen(nombre, { px, linea: '#FFFFFF' }), -px / 2, -px / 2);
+  g.restore();
+}
+function numero(n, cx, cy, d, tIn, t) {
+  const e = springDe(t - tIn, 'pesado'); if (e <= 0) return;
+  g.save(); g.globalAlpha = clamp(e * 1.5); g.translate(cx, cy); g.scale(e, e);
+  g.beginPath(); g.arc(0, 0, d / 2, 0, Math.PI * 2); g.fillStyle = grad(-d / 2, -d / 2, d / 2, d / 2); g.fill();
+  g.font = `800 ${Math.round(d * 0.55)}px "Hanken"`; g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 0, d * 0.03);
+  g.restore();
+}
+const MH = () => medidor(g, 'Hanken', 700), MH8 = () => medidor(g, 'Hanken', 800);
+function texto(s, x, y, ancho, { max = 60, min = 40, lineas = 2, peso = 700, color = INK, alinear = 'izq', a = 1 } = {}) {
+  const aj = ajustarTexto(medidor(g, 'Hanken', peso), s, { ancho_max: ancho, letra_max: max, letra_min: min, lineas_max: lineas });
+  const caja = cajaTexto(aj, x, y, { alinear });
+  if (a > 0) { g.save(); g.globalAlpha = a; dibujarTexto(g, aj, caja, { fuente: 'Hanken', peso, color, alinear }); g.restore(); }
+  return caja;
+}
+function etiqueta(s, x, y, a = 1, color = LAB, px = 36) {
+  if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = `600 ${px}px "Narrow"`; g.letterSpacing = '5px';
+  g.fillStyle = color; g.textBaseline = 'top'; g.fillText(s.toUpperCase(), x, y); g.restore();
+}
+const ap = (t, tIn) => clamp((t - tIn - 0.06) / 0.18); // texto: entra apenas despues del cambio
+
+// composiciones (B10b, 2a version): la persona nunca se achica ni se corre (su encuadre la corta en los costados y arriba,
+// A-045). 'real': la persona tal cual y los paneles en la franja libre de la izquierda; 'vder'/'vizq': la persona con su
+// fondo real dentro de una ventana de vidrio (derecha o izquierda) sobre el fondo pastel, y el grafico en el resto.
+const COMP = { g01: 'vgd', g02: 'vder', g03: 'vizq', g04: 'vgi', g05: 'vder', g06: 'vizq', g07: 'vder', g08: 'vizq', g09: 'vgd', g10: 'vder', g11: 'vgi', g12: 'vizq' };
+const REG = { real: { x: 96, w: 450 }, vder: { x: 96, w: 940 }, vizq: { x: 884, w: 940 }, vgd: { x: 96, w: 640 }, vgi: { x: 1184, w: 640 } };
+const VENT = { vder: { x: 1100, y: 300, w: 724, h: 407 }, vizq: { x: 96, y: 300, w: 724, h: 407 }, vgd: { x: 790, y: 222, w: 1034, h: 582 }, vgi: { x: 96, y: 222, w: 1034, h: 582 } };
+
+window.seek = async (t) => {
+  await letras; await listo;
+  const fr = await fondo(t);
+  const gr = P.graficos.find(x => t >= x.desde_s && t < x.hasta_s);
+  g.clearRect(0, 0, W, H);
+  if (!gr) { g.drawImage(fr, 0, 0, W, H); return; }
+  const id = gr.id, c = COMP[id], k = GOL[id].t, R = REG[c];
+  if (c === 'real') { g.drawImage(fr, 0, 0, W, H); prepararVidrio(fr); }
+  else { pastel(smg, t, 0.25); g.drawImage(sm, 0, 0, W, H); prepararVidrio(null); }
+  DIB[id](t, k, R);
+  if (c === 'real') { const per = await persona(t); g.drawImage(per, 0, 0, W, H); return; }
+  const v = VENT[c], e = springDe(t - gr.desde_s, 'ui'), s = 0.96 + 0.04 * e;
+  g.save(); g.translate(v.x + v.w / 2, v.y + v.h / 2); g.scale(s, s); g.translate(-(v.x + v.w / 2), -(v.y + v.h / 2));
+  g.shadowColor = 'rgba(90,30,160,0.22)'; g.shadowBlur = 40; g.shadowOffsetY = 14; rr(v.x, v.y, v.w, v.h, 44); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent';
+  g.save(); rr(v.x, v.y, v.w, v.h, 44); g.clip(); g.drawImage(fr, v.x, v.y, v.w, v.h); g.restore();
+  rr(v.x + 1, v.y + 1, v.w - 2, v.h - 2, 44); g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 3; g.stroke();
+  g.restore();
+};
+
+const DIB = {
+  g01(t, k, R) {
+    const X = R.x, Wc = R.w, tx = X + 175, an = Wc - 205;
+    vidrio(X, 80, Wc, 270, 1, k[0], t); icono('chat-text', X + 90, 215, 110, k[0], t);
+    etiqueta('Tu pedido a la IA', tx, 125, ap(t, k[0]));
+    texto('“Exporta mis pedidos”', tx, 175, an, { max: 46, min: 38, lineas: 3, a: ap(t, k[0]) });
+    if (t >= k[1]) {
+      vidrio(X, 380, Wc, 280, 1, k[1], t); icono('file-xls', X + 90, 470, 110, k[1], t);
+      etiqueta('La IA exporta', tx, 420, ap(t, k[1]));
+      texto('TODOS', tx, 465, an, { max: 72, min: 56, lineas: 1, peso: 800, a: ap(t, k[1]) });
+      for (let i = 0; i < 6; i++) {
+        const e = springDe(t - k[1] - 0.15 - i * 0.08, 'ui'); const vivo = i < 2 || t < k[2] ? 1 : 1 - 0.75 * springDe(t - k[2], 'ui');
+        g.save(); g.globalAlpha = e * vivo; rr(X + 40 + i * 72, 580, 58 * e, 50, 12); g.fillStyle = grad(X + 40, 0, X + 470, 0); g.fill(); g.restore();
+      }
+    }
+    if (t >= k[2]) {
+      vidrio(X, 690, Wc, 270, 1, k[2], t); icono('funnel', X + 90, 825, 110, k[2], t);
+      etiqueta('Tú querías', tx, 735, ap(t, k[2]));
+      texto('Solo los de la pantalla', tx, 785, an, { max: 46, min: 38, lineas: 3, a: ap(t, k[2]) });
+    }
+  },
+  g02(t, k, R) {
+    const X = R.x, Wc = R.w;
+    vidrio(X, 90, Wc, 260, 1, k[0], t); icono('hand-palm', X + 110, 220, 140, k[0], t);
+    etiqueta('Método pBravoT', X + 220, 150, ap(t, k[0]));
+    texto('Pausa obligatoria antes del código', X + 220, 200, Wc - 260, { max: 58, min: 44, a: ap(t, k[0]) });
+    if (t >= k[1]) {
+      vidrio(X, 390, Wc, 220, 1, k[1], t); icono('list-checks', X + 110, 500, 130, k[1], t);
+      texto('Qué debe quedar claro', X + 220, 465, Wc - 260, { max: 58, min: 44, a: ap(t, k[1]) });
+    }
+    if (t >= k[2]) {
+      vidrio(X, 650, Wc, 300, 1, k[2], t);
+      [1, 2, 3].forEach((n, i) => numero(n, X + 130 + i * 170, 800, 140, k[2] + i * 0.12, t));
+      texto('3 preguntas', X + 600, 760, Wc - 640, { max: 72, min: 54, lineas: 1, peso: 800, a: ap(t, k[2]) });
+    }
+  },
+  g03(t, k, R) {
+    const X0 = R.x, cw = 455, ch = 380, gap = 30;
+    etiqueta('Lo que no sabes', X0, 60, ap(t, k[0]));
+    const items = [['list', '¿Todos los pedidos?'], ['funnel', '¿Solo los filtrados?'], ['file-xls', '¿Excel o CSV?'], ['users', '¿Quién puede usarlo?']];
+    items.forEach(([ic, s], i) => {
+      if (t < k[i]) return;
+      const x = X0 + (i % 2) * (cw + gap), y = 115 + Math.floor(i / 2) * (ch + gap);
+      vidrio(x, y, cw, ch, 1, k[i], t); icono(ic, x + cw / 2, y + 115, 140, k[i], t);
+      texto(s, x + cw / 2, y + 215, cw - 50, { max: 52, min: 40, alinear: 'centro', a: ap(t, k[i]) });
+    });
+  },
+  g04(t, k, R) {
+    const X = R.x, Wc = R.w;
+    const filas = k.slice(1).filter(x => t >= x).length;
+    const h = track(t, [[k[0], 330], [k[1], 520], [k[2], 690], [k[3], 860]], 320, 30);
+    vidrio(X, 100, Wc, h, 1, k[0], t);
+    icono('handshake', X + 105, 230, 140, k[0], t);
+    etiqueta('Antes de programar', X + 40, 330, ap(t, k[0]));
+    texto('CONTRATO', X + 200, 190, Wc - 230, { max: 76, min: 56, lineas: 1, peso: 800, a: ap(t, k[0]) });
+    const rows = [['note-pencil', 'Qué se va a construir'], ['check-circle', 'Cómo sabremos si quedó bien'], ['chat-text', 'Sin malentendidos']];
+    rows.forEach(([ic, s], i) => {
+      if (i >= filas) return; const y = 440 + i * 170;
+      icono(ic, X + 80, y + 50, 90, k[i + 1], t);
+      texto(s, X + 150, y + 8, Wc - 180, { max: 44, min: 36, lineas: 2, a: ap(t, k[i + 1]) });
+    });
+  },
+  g05(t, k, R) {
+    const X = R.x, Wc = R.w;
+    vidrio(X, 90, Wc, 880, 1, k[0] - 0.12, t);
+    icono('clipboard-text', X + 100, 190, 120, k[0] - 0.12, t);
+    etiqueta('El contrato del ejemplo', X + 190, 165, ap(t, k[0] - 0.12));
+    const rows = [['cursor-click', 'Un botón para exportar los pedidos'], ['funnel', 'Solo los que pasan tus filtros'], ['file-csv', 'El archivo sale en CSV'], ['chat-text', 'Sin pedidos: un mensaje, sin archivo vacío']];
+    rows.forEach(([ic, s], i) => {
+      if (t < k[i]) return; const y = 300 + i * 165;
+      icono(ic, X + 100, y + 60, 100, k[i], t);
+      texto(s, X + 180, y + 18, Wc - 220, { max: 50, min: 38, a: ap(t, k[i]) });
+    });
+  },
+  g06(t, k, R) {
+    const X = R.x, Wc = R.w;
+    const qs = ['¿Qué hará exactamente?', '¿Qué recibirá la persona?', '¿Qué pasa si algo sale distinto?'];
+    qs.forEach((s, i) => {
+      if (t < k[i]) return; const y = 80 + i * 300;
+      vidrio(X, y, Wc, 270, 1, k[i], t); numero(i + 1, X + 110, y + 135, 140, k[i], t);
+      etiqueta('Pregunta ' + (i + 1), X + 220, y + 55, ap(t, k[i]));
+      texto(s, X + 220, y + 105, Wc - 260, { max: 58, min: 44, a: ap(t, k[i]) });
+    });
+    if (t >= k[3]) {
+      const v = VENT.vizq; vidrio(v.x, 740, v.w, 230, 1, k[3], t); icono('question', v.x + 100, 855, 120, k[3], t);
+      texto('Sin respuesta: falta decidir', v.x + 190, 815, v.w - 230, { max: 52, min: 40, lineas: 2, a: ap(t, k[3]) });
+    }
+  },
+  g07(t, k, R) {
+    const cx = R.x + R.w / 2, cy = 210;
+    vidrio(cx - 330, cy - 140, 660, 280, 1, k[0], t); icono('cursor-click', cx - 200, cy, 140, k[0], t);
+    etiqueta('Botón nuevo', cx - 100, cy - 75, ap(t, k[0]));
+    texto('¿Afecta otras partes?', cx - 100, cy - 25, 400, { max: 52, min: 40, a: ap(t, k[0]) });
+    const nodos = [['list', 'Menú', cx - 310], ['lock', 'Permisos', cx], ['funnel', 'Filtros', cx + 310]];
+    nodos.forEach(([ic, s, x], i) => {
+      const tt = k[i + 1]; if (t < tt) return; const y = 760;
+      const e = springDe(t - tt, 'ui');
+      g.save(); g.strokeStyle = grad(cx, cy, x, y); g.lineWidth = 6; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(cx, cy + 140); g.lineTo(cx + (x - cx) * e, cy + 140 + (y - 150 - cy - 140) * e); g.stroke(); g.restore();
+      vidrio(x - 140, y - 150, 280, 300, 1, tt + 0.1, t); icono(ic, x, y - 40, 120, tt + 0.1, t);
+      texto(s, x, y + 50, 250, { max: 50, min: 38, lineas: 1, alinear: 'centro', a: ap(t, tt + 0.1) });
+    });
+  },
+  g08(t, k, R) {
+    const L = R.x, Rr = R.x + 485, Wc = 455;
+    vidrio(L, 90, Wc, 470, 1, k[0], t); etiqueta('Acuerdo vago', L + 40, 130, ap(t, k[0]));
+    texto('“Agrega un botón para exportar pedidos”', L + 40, 185, Wc - 80, { max: 48, min: 38, lineas: 5, a: ap(t, k[0]) });
+    if (t >= k[1]) {
+      vidrio(L, 600, Wc, 360, 1, k[1], t);
+      [0, 1, 2].forEach(i => numeroQ(L + 100 + i * 130, 720, 100, k[1] + i * 0.12, t));
+      texto('Demasiadas preguntas', L + 40, 810, Wc - 80, { max: 46, min: 36, lineas: 2, a: ap(t, k[1]) });
+      icono('x-circle', L + Wc - 50, 615, 90, k[1] + 0.4, t);
+    }
+    if (t >= k[2]) {
+      vidrio(Rr, 90, Wc, 520, 1, k[2], t); etiqueta('Acuerdo claro', Rr + 40, 130, ap(t, k[2]));
+      texto('Un Excel con los pedidos visibles después de aplicar los filtros', Rr + 40, 185, Wc - 80, { max: 44, min: 36, lineas: 7, a: ap(t, k[2]) });
+    }
+    if (t >= k[3]) {
+      vidrio(Rr, 650, Wc, 310, 1, k[3], t); icono('seal-check', Rr + 85, 805, 110, k[3], t);
+      texto('Sin resultados: mensaje y ningún archivo', Rr + 160, 700, Wc - 190, { max: 42, min: 36, lineas: 5, a: ap(t, k[3]) });
+    }
+  },
+  g09(t, k, R) {
+    const X = R.x, Wc = R.w;
+    vidrio(X, 100, Wc, 390, 1, k[0], t); icono('lock', X + 110, 240, 150, k[0], t);
+    etiqueta('Fase A', X + 220, 190, ap(t, k[0]));
+    texto('BLOQUEANTE', X + 40, 360, Wc - 80, { max: 76, min: 56, lineas: 1, peso: 800, a: ap(t, k[0]) });
+    if (t >= k[1]) {
+      vidrio(X, 530, Wc, 420, 1, k[1], t); icono('user', X + 110, 660, 140, k[1], t); icono('seal-check', X + 240, 660, 100, k[1] + 0.25, t);
+      etiqueta('Product Owner', X + 40, 760, ap(t, k[1]));
+      texto('Tú apruebas el contrato', X + 40, 810, Wc - 80, { max: 50, min: 40, a: ap(t, k[1]) });
+    }
+  },
+  g10(t, k, R) {
+    const X = R.x, Wc = R.w;
+    const fila = (i, s, largo, ic) => {
+      const tt = k[i]; if (t < tt) return; const y = 130 + i * 420;
+      vidrio(X, y, Wc, 360, 1, tt, t); icono(ic, X + 105, y + 105, 140, tt, t);
+      texto(s, X + 210, y + 60, Wc - 250, { max: 56, min: 42, a: ap(t, tt) });
+      const e = springDe(t - tt - 0.2, 'pesado');
+      rr(X + 50, y + 240, (Wc - 100), 70, 35); g.fillStyle = 'rgba(42,10,94,0.08)'; g.fill();
+      rr(X + 50, y + 240, Math.max(70, (Wc - 100) * largo * e), 70, 35); g.fillStyle = grad(X + 50, 0, X + Wc - 50, 0); g.fill();
+    };
+    fila(0, 'Cambiar una frase ahora: muy sencillo', 0.12, 'pencil-simple');
+    fila(1, 'Descubrirlo después: mucho trabajo', 1.0, 'hourglass');
+  },
+  g11(t, k, R) {
+    const X = R.x, Wc = R.w;
+    const rows = [['Aclarar', 'qué exporta, qué entrega y qué pasa sin resultados'], ['Revisar', 'qué otras partes se ven afectadas'], ['Aprobar', 'tú apruebas el contrato']];
+    rows.forEach(([a, b], i) => {
+      if (t < k[i]) return; const y = 80 + i * 300;
+      vidrio(X, y, Wc, 275, 1, k[i], t); icono('check-circle', X + 85, y + 80, 100, k[i], t);
+      texto(a, X + 160, y + 45, Wc - 190, { max: 56, min: 46, lineas: 1, peso: 800, a: ap(t, k[i]) });
+      texto(b, X + 40, y + 150, Wc - 80, { max: 38, min: 36, lineas: 2, color: LAB, a: ap(t, k[i]) });
+    });
+  },
+  g12(t, k, R) {
+    const X = R.x, Wc = R.w;
+    vidrio(X, 90, Wc, 540, 1, k[0], t); icono('chat-text', X + 100, 200, 130, k[0], t);
+    etiqueta('Tu ejemplo', X + 200, 175, ap(t, k[0]));
+    texto('Quiero que mi aplicación ___ haga ___', X + 50, 300, Wc - 100, { max: 56, min: 42, lineas: 2, a: ap(t, k[0]) });
+    if (t >= k[1]) texto('Y si ocurre ___, entonces debe hacer ___', X + 50, 460, Wc - 100, { max: 56, min: 42, lineas: 2, color: LAB, a: ap(t, k[1]) });
+    if (t >= k[2]) {
+      vidrio(X, 680, Wc, 260, 1, k[2], t); icono('warning', X + 100, 810, 130, k[2], t);
+      etiqueta('Próximo video', X + 200, 750, ap(t, k[2]));
+      texto('Riesgos y pruebas', X + 200, 800, Wc - 240, { max: 64, min: 48, lineas: 1, peso: 800, a: ap(t, k[2]) });
+    }
+  },
+};
+function numeroQ(cx, cy, d, tIn, t) {
+  const e = springDe(t - tIn, 'jugueton'); if (e <= 0) return;
+  g.save(); g.globalAlpha = clamp(e * 1.5); g.translate(cx, cy); g.scale(e, e);
+  g.beginPath(); g.arc(0, 0, d / 2, 0, Math.PI * 2); g.fillStyle = grad(-d / 2, -d / 2, d / 2, d / 2); g.fill();
+  g.font = `800 ${Math.round(d * 0.6)}px "Hanken"`; g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 0, d * 0.04);
+  g.restore();
+}
+</script>

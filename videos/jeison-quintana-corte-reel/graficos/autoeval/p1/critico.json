@@ -1,0 +1,36 @@
+{
+  "quien": "aparte",
+  "veredicto": "Todavía no se le puede mostrar a un cliente exigente: el gancho abre con 0,78 s de silencio, el flash de 44 s borra la revelación y el cierre termina con el cliente agachado de espaldas.",
+  "problemas": [
+    {
+      "t": 0.0,
+      "que": "de 0,00 a 0,78 s la onda está en silencio: el gancho 'Un solo corte.' está en pantalla pero no se oye; la voz recién entra en 0,78 con 'De principio a fin.'",
+      "evidencia": "critico/detalle-00.png",
+      "arreglo": "recuperar el audio de 'Un solo corte.' y que la voz entre desde el cuadro 0, o sacar esa línea y abrir con 'De principio a fin.' ya sonando"
+    },
+    {
+      "t": 43.97,
+      "que": "a 43,97-44,08 s un flash blanco de casi 0,2 s tapa el corte y los primeros cuadros de 'EL RESULTADO.'; en el teléfono parece un cuadro quemado",
+      "evidencia": "bordes/08.png",
+      "arreglo": "acortar el destello a 1-2 cuadros (o bajarlo a un flash parcial) y que 'EL RESULTADO.' entre con el flash ya terminado"
+    },
+    {
+      "t": 55.0,
+      "que": "de 54,8 a 55,9 s el cliente se agacha y queda de espaldas, y el cuadro se funde a negro: el reel cierra sin sostener el resultado ni la cara",
+      "evidencia": "muestras/fin.png",
+      "arreglo": "cortar antes del agachado o cerrar con el plano frontal del resultado (44-49,6 s) sostenido hasta el final"
+    },
+    {
+      "t": 18.0,
+      "que": "de 18,0 a 23,8 s el rótulo 'TOALLA CALIENTE.' está sobre el barbero cortando; la toalla aparece recién en 23,8, en el último segundo del gráfico",
+      "evidencia": "bordes/04.png",
+      "arreglo": "mover la entrada del rótulo a 23,8 s, cuando aparece la toalla, o acortar el gráfico a ese tramo"
+    },
+    {
+      "t": 45.05,
+      "que": "a 45,05 s, con 'EL RESULTADO.' en pantalla, el barbero sigue cortando la parte de arriba con tijera: el resultado todavía no está terminado",
+      "evidencia": "critico/cara-45.png",
+      "arreglo": "mover 'El resultado.' al plano donde el corte ya está terminado (48-49,6 s) o usar ese plano para la revelación"
+    }
+  ]
+}

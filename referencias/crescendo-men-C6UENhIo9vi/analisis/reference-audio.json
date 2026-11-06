@@ -1,0 +1,55 @@
+{
+ "referencia": "crescendo-men-C6UENhIo9vi",
+ "fecha": "2026-10-31",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -13.3,
+   "rango_lra": 1.2,
+   "pico_verdadero_dbtp": -0.0
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": null,
+   "resto_con_voz_dbfs": -17.7,
+   "voz_dbfs": -16.5,
+   "voz_sobre_fondo_db": null
+  },
+  "lectura": "sin voz salvo en el-mary24 y jjota (diálogo / a cámara); en el resto, Demucs separa letras de la música"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [
+   {
+    "desde_s": 0.5,
+    "tonal": 0.64,
+    "hasta_s": 5.5,
+    "pulso": 0.24,
+    "nivel_dbfs": -16.7,
+    "bajo_la_voz_db": 0.7
+   }
+  ],
+  "bajo_la_voz_db": 0.7,
+  "ducking_db": null,
+  "tempo_bpm": 107.1,
+  "medida": {
+   "hay_musica_herramienta": true,
+   "cobertura": 0.89
+  },
+  "lectura": "Música (107 bpm) con letra; el tema cambia/entra fuerte en el corte del antes al después (3,6 s)."
+ },
+ "efectos": {
+  "candidatos": 1,
+  "clasificados": {
+   "1": "MUSICA"
+  },
+  "disenados": 0,
+  "lectura": "ningún efecto diseñado: los acentos son de la música; los cambios de imagen caen en el pulso"
+ },
+ "reglas_sincronia": [
+  "el cambio de imagen grande (antes->después) cae en el golpe/drop de la música"
+ ],
+ "mezcla": {
+  "resto_lufs": -14.5,
+  "voz_lufs": -13.3
+ }
+}

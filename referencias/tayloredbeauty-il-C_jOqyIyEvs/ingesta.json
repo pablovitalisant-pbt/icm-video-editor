@@ -1,0 +1,22 @@
+{
+  "id": "tayloredbeauty-il-C_jOqyIyEvs",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.instagram.com/reel/C_jOqyIyEvs/",
+    "titulo": "Video by tayloredbeauty.il",
+    "canal": "tayloredbeauty.il",
+    "fecha_publicacion": "2024-09-05",
+    "vistas_al_ingresar": null,
+    "duracion_informada_s": 22.9
+  },
+  "fecha_ingesta": "2026-11-04",
+  "archivo": "reference.mp4",
+  "formato_descargado": "dash vp09 + m4a (Instagram no ofrece avc1) -> reconvertido a H.264 crf 18 + AAC 192k desde original.mp4",
+  "tamano_bytes": 18340620,
+  "sha256": "E981AE0D4543CDAFEA990CFF028FF3E0BBFB607F49BC98A78D41116FD5086BCA",
+  "duracion_medida_s": 22.9,
+  "video": { "codec": "h264", "ancho": 1080, "alto": 1920, "fps": "30/1" },
+  "audio": { "codec": "aac", "sample_rate": 44100, "canales": 2 },
+  "validacion": "ok: H.264 + AAC; duracion medida a menos de 1 s de la del original bajado (Instagram no informa duracion)",
+  "musica_declarada": "si"
+}

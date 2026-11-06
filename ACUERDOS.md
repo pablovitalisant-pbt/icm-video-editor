@@ -341,6 +341,22 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
   - Sin subtítulos: el texto en pantalla ya es la narración. B10b dibuja los golpes de texto con el estilo de gráficos.
 - Estado: en construcción (S-161 a S-163).
 
+**A-053** (2026-10-28, Pablo) — Un video entregado se puede reabrir con las correcciones del cliente final, por vueltas de B11, y se vuelve a entregar sin perder la versión anterior.
+- (Pablo) El reel de Amalia Luna se aprobó para mandárselo a ella como primera revisión: "posiblemente me pida correcciones y vamos a tener que ejecutar esas correcciones. En este caso vamos a tener dos tandas de correcciones posibles." Lo que faltaba: la ruta "seguir un video a medias" sigue con la primera etapa sin salidas, y un video entregado ya las tiene todas; un agente nuevo no sabía que tenía que volver a B11.
+- Se adopta:
+  - Cuántas tandas de correcciones del cliente lleva un video lo dice Pablo (en el pedido o al aprobar en B11) y queda en `video.md` como `correcciones_cliente: <n>`. Sin ese dato, el video no espera correcciones.
+  - Las correcciones llegan siempre por Pablo. Cada tanda se escribe tal cual llegó en `videos/<id>/correcciones/cliente-<N>.md` antes de tocar nada, y se trata como una vuelta de cambios de B11 (paso 5: de este video, del look de los gráficos o del montaje).
+  - Al volver a entregar, el `FINAL.mp4` anterior se guarda como `final/FINAL-v<N>.mp4`; nada se borra.
+  - Un video que espera correcciones no se limpia (B14) hasta que Pablo lo pide.
+- Sin probar: cómo `tiempos.py --resumen` y `costo.py` cuentan una segunda aprobación de B11 (la ventana de costo va de `pedido` a `aprobado B11`).
+
+**A-054** (2026-11-05, Pablo) — El video final de un cliente del agente de ventas queda de inmediato en su carpeta de entrega.
+- (Pablo) "Debemos modificar el ICM para que el video final quede de inmediato en la carpeta de entrega correspondiente para que Andrés los pueda detectar de inmediato y enviárselo al cliente."
+- Se adopta:
+  - B01 busca el negocio (el que nombra Pablo o el nombre de la carpeta del material) en el índice de prospectos del agente de ventas y anota `entrega_andres` en `video.md`: la carpeta `prospectos/<id>/entregas` de ese prospecto, o `ninguna` si no hay un solo resultado. Va en el "Decidí yo" de B05, donde Pablo lo corrige.
+  - B12, con el QA en `ok`, copia `FINAL.mp4` a esa carpeta con un nombre que no se repite (`<id>-<AAAAMMDD-HHMM>.mp4`), así una corrección del cliente (A-053) nunca pisa una entrega anterior. El agente de ventas lo detecta y lo envía.
+- Sin probar: la copia de B12 con un video real.
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -385,3 +401,5 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-23 — A-050 b-roll IA (kie.ai) o propio, con la cantidad que elige Pablo para cada video (cambia A-040: generar b-roll ya no queda para más adelante).
 - 2026-10-23 — A-051 b-roll IA de imagen a video con el método UGC real (foto real transformada en una sola pasada, sin deepfake, y animada); `ia_imagen` cuenta para el mismo tope que `ia`.
 - 2026-10-28 — A-052 un video sin voz se edita por la misma ruta: el texto en pantalla narra (sus palabras toman el lugar de las dichas en `cortes.json`) y la música es el audio.
+- 2026-10-28 — A-053 correcciones del cliente sobre un video entregado: vueltas de B11 anotadas en `correcciones/cliente-<N>.md`, nueva entrega sin perder `FINAL-v<N>.mp4`.
+- 2026-11-05 — A-054 el video final de un cliente del agente de ventas se copia en B12 a su carpeta de entrega (`entrega_andres` de `video.md`, que busca B01).

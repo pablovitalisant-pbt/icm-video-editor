@@ -1,0 +1,114 @@
+{
+ "referencia": "el-mary24-DTPH5qrked4",
+ "fecha": "2026-10-31",
+ "formato_origen": "9:16 vertical",
+ "fuentes": [
+  "eventos.json",
+  "suaves.json",
+  "hojas mirradas",
+  "secuencias/"
+ ],
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 4,
+   "cambios_de_imagen": 4,
+   "sin_edicion": 0,
+   "por_minuto": 18.1,
+   "mediana_entre_cambios_s": 1.49,
+   "duracion_s": 13.26
+  },
+  "transiciones": {
+   "CORTE_SECO": 4
+  },
+  "gancho": "video corto (reel): todo el video es gancho + pago; ver eventos",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py, todos mirados",
+   "conteo": {}
+  },
+  "sincronia_palabra": {
+   "mediana_ms": -947.5,
+   "n_con_palabra": 4,
+   "regla": "los cambios caen en la oración nueva"
+  }
+ },
+ "estados": [
+  "PLANO_MEDIO",
+  "PRIMER_PLANO_BARBERO",
+  "PRIMER_PLANO_CLIENTE"
+ ],
+ "camara": "Un solo plano fijo (sketch con diálogo) con texto fijo arriba 'Pov: ...' blanco con sombra todo el video; punch-ins de golpe de ~0,5 s a la reacción y vuelta.",
+ "elementos": {
+  "texto_fijo_arriba": {
+   "donde": "arriba, ~15 % del alto, centrado, 2 líneas, blanco con sombra",
+   "cuando": "todo el video, el gancho escrito",
+   "ejemplo_s": 0.0
+  },
+  "punch_in_reaccion": {
+   "donde": "zoom digital ~2x sobre la cara",
+   "cuando": "en la reacción, ~0,45-0,75 s y vuelve",
+   "ejemplo_s": 6.77
+  }
+ },
+ "animaciones": {
+  "zoom": "punch-in de golpe",
+  "entradas_texto": "de golpe, sin animación"
+ },
+ "colores_observados": {
+  "nota": "material de teléfono o cámara sin gráficos de marca; el color lo da la escena. Texto: blanco con sombra; marcas ✓ verde / ✗ roja solo en jjota"
+ },
+ "composicion_9_16": "persona centrada, cabeza en el tercio superior; el corte de pelo siempre visible",
+ "no_observado": [
+  "gráficos animados",
+  "paneles",
+  "b-roll ajeno",
+  "pantalla dividida",
+  "quitar el fondo"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 6.766667,
+   "de": "PLANO_MEDIO",
+   "a": "PRIMER_PLANO_BARBERO",
+   "que": "punch-in de golpe (zoom digital ~2x) a la reacción del barbero",
+   "transicion": "CORTE_SECO",
+   "palabra": "es",
+   "delta_palabra_ms": 236
+  },
+  {
+   "n": 2,
+   "t": 7.233333,
+   "de": "PRIMER_PLANO_BARBERO",
+   "a": "PLANO_MEDIO",
+   "que": "vuelve al plano abierto",
+   "transicion": "CORTE_SECO",
+   "palabra": "se",
+   "delta_palabra_ms": -29
+  },
+  {
+   "n": 3,
+   "t": 11.033333,
+   "de": "PLANO_MEDIO",
+   "a": "PRIMER_PLANO_CLIENTE",
+   "que": "punch-in de golpe al cliente",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": -1866
+  },
+  {
+   "n": 4,
+   "t": 11.766667,
+   "de": "PRIMER_PLANO_CLIENTE",
+   "a": "PLANO_MEDIO",
+   "que": "vuelve al plano abierto",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": -2600
+  }
+ ],
+ "suaves": []
+}

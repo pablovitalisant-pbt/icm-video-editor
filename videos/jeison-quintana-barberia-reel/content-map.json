@@ -1,0 +1,237 @@
+{
+ "narracion": "texto",
+ "planos": [
+  {
+   "n": 1,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+   "desde": 0,
+   "hasta": 22,
+   "duracion_s": 22,
+   "visual": "barbero entra; cliente esperando en el sillón; plano general del local",
+   "idea": "",
+   "funciones_posibles": [
+    "HOOK"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 2,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+   "desde": 7.5,
+   "hasta": 30,
+   "duracion_s": 22.5,
+   "visual": "cliente sentado de espaldas, local con luces y espejos (plano general fijo)",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 3,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+   "desde": 30,
+   "hasta": 40,
+   "duracion_s": 10,
+   "visual": "el barbero pone la capa con calavera (ritual de inicio)",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 4,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+   "desde": 40,
+   "hasta": 110,
+   "duracion_s": 70,
+   "visual": "corte de fondo, plano general lejano",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 5,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0002.mp4",
+   "desde": 110,
+   "hasta": 121,
+   "duracion_s": 11,
+   "visual": "el barbero (camisa floreada) camina hacia la cámara y sale",
+   "idea": "",
+   "funciones_posibles": [
+    "CTA"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 6,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0001.mp4",
+   "desde": 0,
+   "hasta": 4.05,
+   "duracion_s": 4.05,
+   "visual": "cliente de frente con barba sin arreglar (antes)",
+   "idea": "",
+   "funciones_posibles": [
+    "HOOK"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 7,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0000.mp4",
+   "desde": 0,
+   "hasta": 9.5,
+   "duracion_s": 9.5,
+   "visual": "perfilado de barba con máquina roja, cliente con mechón rojo",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 8,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0000.mp4",
+   "desde": 9.6,
+   "hasta": 11.8,
+   "duracion_s": 2.2,
+   "visual": "máquina verde en la patilla",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 9,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0000.mp4",
+   "desde": 12.0,
+   "hasta": 16.0,
+   "duracion_s": 4.0,
+   "visual": "máquina dorada en la mejilla",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 10,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0000.mp4",
+   "desde": 29.5,
+   "hasta": 40.2,
+   "duracion_s": 10.7,
+   "visual": "cliente recostado, navaja y tijera en la barba",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 11,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0003.mp4",
+   "desde": 0,
+   "hasta": 5.11,
+   "duracion_s": 5.11,
+   "visual": "toalla roja caliente cubriendo la cara",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 12,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0004.mp4",
+   "desde": 0,
+   "hasta": 8.05,
+   "duracion_s": 8.05,
+   "visual": "cliente con fade terminado, giro de perfil (resultado)",
+   "idea": "",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 13,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0005.mp4",
+   "desde": 0,
+   "hasta": 11.3,
+   "duracion_s": 11.3,
+   "visual": "cliente con barba terminada, giros (resultado)",
+   "idea": "",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 14,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0006.mp4",
+   "desde": 0,
+   "hasta": 3.0,
+   "duracion_s": 3.0,
+   "visual": "cliente con café antes del servicio (marca de agua CapCut abajo izq.)",
+   "idea": "",
+   "funciones_posibles": [
+    "HOOK"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 15,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0006.mp4",
+   "desde": 13.0,
+   "hasta": 20.0,
+   "duracion_s": 7.0,
+   "visual": "toalla blanca, ritual",
+   "idea": "",
+   "funciones_posibles": [
+    "DEMOSTRACION"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 16,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0006.mp4",
+   "desde": 39.8,
+   "hasta": 48.0,
+   "duracion_s": 8.2,
+   "visual": "cliente terminado tomando café",
+   "idea": "",
+   "funciones_posibles": [
+    "PAYOFF"
+   ],
+   "notas": ""
+  },
+  {
+   "n": 17,
+   "clip": "C:\\Users\\pablo\\Downloads\\barber\\VID-20261030-WA0006.mp4",
+   "desde": 49.5,
+   "hasta": 53.19,
+   "duracion_s": 3.69,
+   "visual": "barbero de camisa celeste recibe con los brazos abiertos",
+   "idea": "",
+   "funciones_posibles": [
+    "CTA"
+   ],
+   "notas": ""
+  }
+ ],
+ "ideas": [
+  "llegar a la barbería",
+  "antes",
+  "el proceso con detalle (máquinas, navaja, toalla caliente)",
+  "la revelación del resultado",
+  "la experiencia (café)",
+  "el barbero / invitación"
+ ],
+ "faltan": [
+  "dirección exacta, teléfono, horarios y precios (no vienen en el material ni en el pedido: no se escriben)"
+ ]
+}

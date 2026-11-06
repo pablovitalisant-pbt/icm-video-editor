@@ -1,0 +1,827 @@
+{
+  "narracion": "texto",
+  "segmentos": [
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 17.7,
+      "raw_hasta": 21.7,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 4.0,
+      "tramo": 1,
+      "corte_antes": "inicio"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 2.35,
+      "raw_hasta": 6.05,
+      "montaje_desde": 4.0,
+      "montaje_hasta": 7.7,
+      "tramo": 2,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 6.1,
+      "raw_hasta": 10.1,
+      "montaje_desde": 7.7,
+      "montaje_hasta": 11.7,
+      "tramo": 3,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 15.7,
+      "raw_hasta": 17.7,
+      "montaje_desde": 11.7,
+      "montaje_hasta": 13.7,
+      "tramo": 4,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 21.7,
+      "raw_hasta": 24.9,
+      "montaje_desde": 13.7,
+      "montaje_hasta": 16.9,
+      "tramo": 5,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 28.8,
+      "raw_hasta": 32.2,
+      "montaje_desde": 16.9,
+      "montaje_hasta": 20.3,
+      "tramo": 6,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 32.2,
+      "raw_hasta": 35.8,
+      "montaje_desde": 20.3,
+      "montaje_hasta": 23.9,
+      "tramo": 7,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 39.4,
+      "raw_hasta": 42.6,
+      "montaje_desde": 23.9,
+      "montaje_hasta": 27.1,
+      "tramo": 8,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 43.7,
+      "raw_hasta": 47.0,
+      "montaje_desde": 27.1,
+      "montaje_hasta": 30.4,
+      "tramo": 9,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 54.0,
+      "raw_hasta": 57.5,
+      "montaje_desde": 30.4,
+      "montaje_hasta": 33.9,
+      "tramo": 10,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 57.5,
+      "raw_hasta": 61.0,
+      "montaje_desde": 33.9,
+      "montaje_hasta": 37.4,
+      "tramo": 11,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 65.2,
+      "raw_hasta": 69.0,
+      "montaje_desde": 37.4,
+      "montaje_hasta": 41.2,
+      "tramo": 12,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 72.2,
+      "raw_hasta": 75.0,
+      "montaje_desde": 41.2,
+      "montaje_hasta": 44.0,
+      "tramo": 13,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Centro Integral LyB Arica\\WhatsApp Video 2026-11-04 at 1.17.45 PM.mp4",
+      "raw_desde": 76.0,
+      "raw_hasta": 80.5,
+      "montaje_desde": 44.0,
+      "montaje_hasta": 48.5,
+      "tramo": 14,
+      "corte_antes": "entre_tramos"
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "Limpieza",
+      "raw_inicio": 17.7,
+      "raw_fin": 18.6,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 0.9,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "facial",
+      "raw_inicio": 17.7,
+      "raw_fin": 18.6,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 0.9,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "hidrafacial",
+      "raw_inicio": 18.6,
+      "raw_fin": 19.433,
+      "montaje_inicio": 0.9,
+      "montaje_fin": 1.733,
+      "tramo": 1,
+      "golpe": 2
+    },
+    {
+      "texto": "deluxe",
+      "raw_inicio": 19.433,
+      "raw_fin": 21.7,
+      "montaje_inicio": 1.733,
+      "montaje_fin": 4.0,
+      "tramo": 1,
+      "golpe": 3
+    },
+    {
+      "texto": "Todo",
+      "raw_inicio": 1.7,
+      "raw_fin": 2.533,
+      "montaje_inicio": 4.0,
+      "montaje_fin": 4.833,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "empieza",
+      "raw_inicio": 1.7,
+      "raw_fin": 2.533,
+      "montaje_inicio": 4.0,
+      "montaje_fin": 4.833,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 2.533,
+      "raw_fin": 5.4,
+      "montaje_inicio": 4.833,
+      "montaje_fin": 7.7,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "la",
+      "raw_inicio": 2.533,
+      "raw_fin": 5.4,
+      "montaje_inicio": 4.833,
+      "montaje_fin": 7.7,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "piel",
+      "raw_inicio": 2.533,
+      "raw_fin": 5.4,
+      "montaje_inicio": 4.833,
+      "montaje_fin": 7.7,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "Limpieza",
+      "raw_inicio": 6.1,
+      "raw_fin": 6.933,
+      "montaje_inicio": 7.7,
+      "montaje_fin": 8.533,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 6.933,
+      "raw_fin": 10.1,
+      "montaje_inicio": 8.533,
+      "montaje_fin": 11.7,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "exfoliación",
+      "raw_inicio": 6.933,
+      "raw_fin": 10.1,
+      "montaje_inicio": 8.533,
+      "montaje_fin": 11.7,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "capa",
+      "raw_inicio": 15.7,
+      "raw_fin": 17.7,
+      "montaje_inicio": 11.7,
+      "montaje_fin": 13.7,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "por",
+      "raw_inicio": 15.7,
+      "raw_fin": 17.7,
+      "montaje_inicio": 11.7,
+      "montaje_fin": 13.7,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "capa",
+      "raw_inicio": 15.7,
+      "raw_fin": 17.7,
+      "montaje_inicio": 11.7,
+      "montaje_fin": 13.7,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "Paleta",
+      "raw_inicio": 21.7,
+      "raw_fin": 24.9,
+      "montaje_inicio": 13.7,
+      "montaje_fin": 16.9,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "ultrasónica",
+      "raw_inicio": 21.7,
+      "raw_fin": 24.9,
+      "montaje_inicio": 13.7,
+      "montaje_fin": 16.9,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "Extracción",
+      "raw_inicio": 28.8,
+      "raw_fin": 29.633,
+      "montaje_inicio": 16.9,
+      "montaje_fin": 17.733,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 29.633,
+      "raw_fin": 32.2,
+      "montaje_inicio": 17.733,
+      "montaje_fin": 20.3,
+      "tramo": 6,
+      "golpe": 2
+    },
+    {
+      "texto": "impurezas",
+      "raw_inicio": 29.633,
+      "raw_fin": 32.2,
+      "montaje_inicio": 17.733,
+      "montaje_fin": 20.3,
+      "tramo": 6,
+      "golpe": 2
+    },
+    {
+      "texto": "una",
+      "raw_inicio": 32.2,
+      "raw_fin": 35.8,
+      "montaje_inicio": 20.3,
+      "montaje_fin": 23.9,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "por",
+      "raw_inicio": 32.2,
+      "raw_fin": 35.8,
+      "montaje_inicio": 20.3,
+      "montaje_fin": 23.9,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "una",
+      "raw_inicio": 32.2,
+      "raw_fin": 35.8,
+      "montaje_inicio": 20.3,
+      "montaje_fin": 23.9,
+      "tramo": 7,
+      "golpe": 1
+    },
+    {
+      "texto": "Mascarilla",
+      "raw_inicio": 39.4,
+      "raw_fin": 40.233,
+      "montaje_inicio": 23.9,
+      "montaje_fin": 24.733,
+      "tramo": 8,
+      "golpe": 1
+    },
+    {
+      "texto": "que",
+      "raw_inicio": 40.233,
+      "raw_fin": 42.6,
+      "montaje_inicio": 24.733,
+      "montaje_fin": 27.1,
+      "tramo": 8,
+      "golpe": 2
+    },
+    {
+      "texto": "hidrata",
+      "raw_inicio": 40.233,
+      "raw_fin": 42.6,
+      "montaje_inicio": 24.733,
+      "montaje_fin": 27.1,
+      "tramo": 8,
+      "golpe": 2
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 43.7,
+      "raw_fin": 44.533,
+      "montaje_inicio": 27.1,
+      "montaje_fin": 27.933,
+      "tramo": 9,
+      "golpe": 1
+    },
+    {
+      "texto": "trabaja",
+      "raw_inicio": 43.7,
+      "raw_fin": 44.533,
+      "montaje_inicio": 27.1,
+      "montaje_fin": 27.933,
+      "tramo": 9,
+      "golpe": 1
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 44.533,
+      "raw_fin": 47.0,
+      "montaje_inicio": 27.933,
+      "montaje_fin": 30.4,
+      "tramo": 9,
+      "golpe": 2
+    },
+    {
+      "texto": "profundidad",
+      "raw_inicio": 44.533,
+      "raw_fin": 47.0,
+      "montaje_inicio": 27.933,
+      "montaje_fin": 30.4,
+      "tramo": 9,
+      "golpe": 2
+    },
+    {
+      "texto": "Martillo",
+      "raw_inicio": 53.6,
+      "raw_fin": 54.433,
+      "montaje_inicio": 30.4,
+      "montaje_fin": 31.233,
+      "tramo": 10,
+      "golpe": 1
+    },
+    {
+      "texto": "frío",
+      "raw_inicio": 53.6,
+      "raw_fin": 54.433,
+      "montaje_inicio": 30.4,
+      "montaje_fin": 31.233,
+      "tramo": 10,
+      "golpe": 1
+    },
+    {
+      "texto": "descongestiona",
+      "raw_inicio": 54.433,
+      "raw_fin": 57.1,
+      "montaje_inicio": 31.233,
+      "montaje_fin": 33.9,
+      "tramo": 10,
+      "golpe": 2
+    },
+    {
+      "texto": "Spray",
+      "raw_inicio": 57.1,
+      "raw_fin": 60.6,
+      "montaje_inicio": 33.9,
+      "montaje_fin": 37.4,
+      "tramo": 11,
+      "golpe": 1
+    },
+    {
+      "texto": "de",
+      "raw_inicio": 57.1,
+      "raw_fin": 60.6,
+      "montaje_inicio": 33.9,
+      "montaje_fin": 37.4,
+      "tramo": 11,
+      "golpe": 1
+    },
+    {
+      "texto": "oxígeno",
+      "raw_inicio": 57.1,
+      "raw_fin": 60.6,
+      "montaje_inicio": 33.9,
+      "montaje_fin": 37.4,
+      "tramo": 11,
+      "golpe": 1
+    },
+    {
+      "texto": "Masaje",
+      "raw_inicio": 65.2,
+      "raw_fin": 66.033,
+      "montaje_inicio": 37.4,
+      "montaje_fin": 38.233,
+      "tramo": 12,
+      "golpe": 1
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 66.033,
+      "raw_fin": 69.0,
+      "montaje_inicio": 38.233,
+      "montaje_fin": 41.2,
+      "tramo": 12,
+      "golpe": 2
+    },
+    {
+      "texto": "tonificación",
+      "raw_inicio": 66.033,
+      "raw_fin": 69.0,
+      "montaje_inicio": 38.233,
+      "montaje_fin": 41.2,
+      "tramo": 12,
+      "golpe": 2
+    },
+    {
+      "texto": "Hidratación",
+      "raw_inicio": 72.2,
+      "raw_fin": 73.033,
+      "montaje_inicio": 41.2,
+      "montaje_fin": 42.033,
+      "tramo": 13,
+      "golpe": 1
+    },
+    {
+      "texto": "profunda",
+      "raw_inicio": 73.033,
+      "raw_fin": 75.0,
+      "montaje_inicio": 42.033,
+      "montaje_fin": 44.0,
+      "tramo": 13,
+      "golpe": 2
+    },
+    {
+      "texto": "Protección",
+      "raw_inicio": 76.0,
+      "raw_fin": 76.967,
+      "montaje_inicio": 44.0,
+      "montaje_fin": 44.967,
+      "tramo": 14,
+      "golpe": 1
+    },
+    {
+      "texto": "solar",
+      "raw_inicio": 76.0,
+      "raw_fin": 76.967,
+      "montaje_inicio": 44.0,
+      "montaje_fin": 44.967,
+      "tramo": 14,
+      "golpe": 1
+    },
+    {
+      "texto": "1",
+      "raw_inicio": 76.967,
+      "raw_fin": 77.8,
+      "montaje_inicio": 44.967,
+      "montaje_fin": 45.8,
+      "tramo": 14,
+      "golpe": 2
+    },
+    {
+      "texto": "h",
+      "raw_inicio": 76.967,
+      "raw_fin": 77.8,
+      "montaje_inicio": 44.967,
+      "montaje_fin": 45.8,
+      "tramo": 14,
+      "golpe": 2
+    },
+    {
+      "texto": "30",
+      "raw_inicio": 76.967,
+      "raw_fin": 77.8,
+      "montaje_inicio": 44.967,
+      "montaje_fin": 45.8,
+      "tramo": 14,
+      "golpe": 2
+    },
+    {
+      "texto": "$40.000",
+      "raw_inicio": 77.8,
+      "raw_fin": 78.633,
+      "montaje_inicio": 45.8,
+      "montaje_fin": 46.633,
+      "tramo": 14,
+      "golpe": 3
+    },
+    {
+      "texto": "Evaluación",
+      "raw_inicio": 78.633,
+      "raw_fin": 80.5,
+      "montaje_inicio": 46.633,
+      "montaje_fin": 48.5,
+      "tramo": 14,
+      "golpe": 4
+    },
+    {
+      "texto": "gratuita",
+      "raw_inicio": 78.633,
+      "raw_fin": 80.5,
+      "montaje_inicio": 46.633,
+      "montaje_fin": 48.5,
+      "tramo": 14,
+      "golpe": 4
+    }
+  ],
+  "golpes": [
+    {
+      "tramo": 1,
+      "i": 1,
+      "texto": "Limpieza facial",
+      "caracteres": 15,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 0.9,
+      "cps": 16.667
+    },
+    {
+      "tramo": 1,
+      "i": 2,
+      "texto": "hidrafacial",
+      "caracteres": 11,
+      "montaje_desde": 0.9,
+      "montaje_hasta": 1.733,
+      "cps": 13.2
+    },
+    {
+      "tramo": 1,
+      "i": 3,
+      "texto": "deluxe",
+      "caracteres": 6,
+      "montaje_desde": 1.733,
+      "montaje_hasta": 4.0,
+      "cps": 2.647
+    },
+    {
+      "tramo": 2,
+      "i": 1,
+      "texto": "Todo empieza",
+      "caracteres": 12,
+      "montaje_desde": 4.0,
+      "montaje_hasta": 4.833,
+      "cps": 14.4
+    },
+    {
+      "tramo": 2,
+      "i": 2,
+      "texto": "en la piel",
+      "caracteres": 10,
+      "montaje_desde": 4.833,
+      "montaje_hasta": 7.7,
+      "cps": 3.488
+    },
+    {
+      "tramo": 3,
+      "i": 1,
+      "texto": "Limpieza",
+      "caracteres": 8,
+      "montaje_desde": 7.7,
+      "montaje_hasta": 8.533,
+      "cps": 9.6
+    },
+    {
+      "tramo": 3,
+      "i": 2,
+      "texto": "y exfoliación",
+      "caracteres": 13,
+      "montaje_desde": 8.533,
+      "montaje_hasta": 11.7,
+      "cps": 4.105
+    },
+    {
+      "tramo": 4,
+      "i": 1,
+      "texto": "capa por capa",
+      "caracteres": 13,
+      "montaje_desde": 11.7,
+      "montaje_hasta": 13.7,
+      "cps": 6.5
+    },
+    {
+      "tramo": 5,
+      "i": 1,
+      "texto": "Paleta ultrasónica",
+      "caracteres": 18,
+      "montaje_desde": 13.7,
+      "montaje_hasta": 16.9,
+      "cps": 5.625
+    },
+    {
+      "tramo": 6,
+      "i": 1,
+      "texto": "Extracción",
+      "caracteres": 10,
+      "montaje_desde": 16.9,
+      "montaje_hasta": 17.733,
+      "cps": 12.0
+    },
+    {
+      "tramo": 6,
+      "i": 2,
+      "texto": "de impurezas",
+      "caracteres": 12,
+      "montaje_desde": 17.733,
+      "montaje_hasta": 20.3,
+      "cps": 4.675
+    },
+    {
+      "tramo": 7,
+      "i": 1,
+      "texto": "una por una",
+      "caracteres": 11,
+      "montaje_desde": 20.3,
+      "montaje_hasta": 23.9,
+      "cps": 3.056
+    },
+    {
+      "tramo": 8,
+      "i": 1,
+      "texto": "Mascarilla",
+      "caracteres": 10,
+      "montaje_desde": 23.9,
+      "montaje_hasta": 24.733,
+      "cps": 12.0
+    },
+    {
+      "tramo": 8,
+      "i": 2,
+      "texto": "que hidrata",
+      "caracteres": 11,
+      "montaje_desde": 24.733,
+      "montaje_hasta": 27.1,
+      "cps": 4.648
+    },
+    {
+      "tramo": 9,
+      "i": 1,
+      "texto": "y trabaja",
+      "caracteres": 9,
+      "montaje_desde": 27.1,
+      "montaje_hasta": 27.933,
+      "cps": 10.8
+    },
+    {
+      "tramo": 9,
+      "i": 2,
+      "texto": "en profundidad",
+      "caracteres": 14,
+      "montaje_desde": 27.933,
+      "montaje_hasta": 30.4,
+      "cps": 5.676
+    },
+    {
+      "tramo": 10,
+      "i": 1,
+      "texto": "Martillo frío",
+      "caracteres": 13,
+      "montaje_desde": 30.4,
+      "montaje_hasta": 31.233,
+      "cps": 15.6
+    },
+    {
+      "tramo": 10,
+      "i": 2,
+      "texto": "descongestiona",
+      "caracteres": 14,
+      "montaje_desde": 31.233,
+      "montaje_hasta": 33.9,
+      "cps": 5.25
+    },
+    {
+      "tramo": 11,
+      "i": 1,
+      "texto": "Spray de oxígeno",
+      "caracteres": 16,
+      "montaje_desde": 33.9,
+      "montaje_hasta": 37.4,
+      "cps": 4.571
+    },
+    {
+      "tramo": 12,
+      "i": 1,
+      "texto": "Masaje",
+      "caracteres": 6,
+      "montaje_desde": 37.4,
+      "montaje_hasta": 38.233,
+      "cps": 7.2
+    },
+    {
+      "tramo": 12,
+      "i": 2,
+      "texto": "y tonificación",
+      "caracteres": 14,
+      "montaje_desde": 38.233,
+      "montaje_hasta": 41.2,
+      "cps": 4.719
+    },
+    {
+      "tramo": 13,
+      "i": 1,
+      "texto": "Hidratación",
+      "caracteres": 11,
+      "montaje_desde": 41.2,
+      "montaje_hasta": 42.033,
+      "cps": 13.2
+    },
+    {
+      "tramo": 13,
+      "i": 2,
+      "texto": "profunda",
+      "caracteres": 8,
+      "montaje_desde": 42.033,
+      "montaje_hasta": 44.0,
+      "cps": 4.068
+    },
+    {
+      "tramo": 14,
+      "i": 1,
+      "texto": "Protección solar",
+      "caracteres": 16,
+      "montaje_desde": 44.0,
+      "montaje_hasta": 44.967,
+      "cps": 16.552
+    },
+    {
+      "tramo": 14,
+      "i": 2,
+      "texto": "1 h 30",
+      "caracteres": 6,
+      "montaje_desde": 44.967,
+      "montaje_hasta": 45.8,
+      "cps": 7.2
+    },
+    {
+      "tramo": 14,
+      "i": 3,
+      "texto": "$40.000",
+      "caracteres": 7,
+      "montaje_desde": 45.8,
+      "montaje_hasta": 46.633,
+      "cps": 8.4
+    },
+    {
+      "tramo": 14,
+      "i": 4,
+      "texto": "Evaluación gratuita",
+      "caracteres": 19,
+      "montaje_desde": 46.633,
+      "montaje_hasta": 48.5,
+      "cps": 10.179
+    }
+  ],
+  "resumen": {
+    "bloques": 14,
+    "golpes": 27,
+    "palabras": 49,
+    "duracion_s": 48.5,
+    "cps_max": 16.667
+  },
+  "avisos": []
+}

@@ -1,0 +1,752 @@
+{
+ "version": 1,
+ "aprobado": "2026-10-11, Pablo (opcion 1)",
+ "tramos": [
+  {
+   "n": 1,
+   "unidad": 1,
+   "funcion": "HOOK",
+   "desde": 5.751,
+   "hasta": 14.336,
+   "texto": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito"
+  },
+  {
+   "n": 2,
+   "unidad": 2,
+   "funcion": "HOOK",
+   "desde": 15.097,
+   "hasta": 16.657,
+   "texto": "pero cuando lo vayas a probar"
+  },
+  {
+   "n": 3,
+   "unidad": 3,
+   "funcion": "HOOK",
+   "desde": 17.358,
+   "hasta": 28.884,
+   "texto": "te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos"
+  },
+  {
+   "n": 4,
+   "unidad": 4,
+   "funcion": "HOOK",
+   "desde": 29.585,
+   "hasta": 32.927,
+   "texto": "sin decirle cuántas piezas necesitas y sin revisar su trabajo"
+  },
+  {
+   "n": 5,
+   "unidad": 5,
+   "funcion": "HOOK",
+   "desde": 33.945,
+   "hasta": 38.789,
+   "texto": "y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla."
+  },
+  {
+   "n": 6,
+   "unidad": 6,
+   "funcion": "PRUEBA",
+   "desde": 39.73,
+   "hasta": 42.252,
+   "texto": "Yo cuando construyo aplicaciones no lo hago así."
+  },
+  {
+   "n": 7,
+   "unidad": 7,
+   "funcion": "PRUEBA",
+   "desde": 42.432,
+   "hasta": 53.401,
+   "texto": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería."
+  },
+  {
+   "n": 8,
+   "unidad": 9,
+   "funcion": "PROMESA",
+   "desde": 55.417,
+   "hasta": 63.18,
+   "texto": "en este vídeo te voy a mostrar cómo funciona, quién hace cada parte y en qué momento la inteligencia artificial tiene que parar para que tú revises el trabajo"
+  },
+  {
+   "n": 9,
+   "unidad": 10,
+   "funcion": "PROMESA",
+   "desde": 64.3,
+   "hasta": 70.822,
+   "texto": "quédate porque al final te voy a mostrar la regla que evita que un cambio pequeño se convierta en una modificación enorme"
+  },
+  {
+   "n": 10,
+   "unidad": 11,
+   "funcion": "CONTEXTO",
+   "desde": 72.431,
+   "hasta": 77.134,
+   "texto": "Para que esto no se queden palabras, vamos a seguir un solo ejemplo durante todo el video."
+  },
+  {
+   "n": 11,
+   "unidad": 12,
+   "funcion": "CONTEXTO",
+   "desde": 77.535,
+   "hasta": 81.517,
+   "texto": "Imagina que queremos crear una aplicación sencilla para registrar pedidos."
+  },
+  {
+   "n": 12,
+   "unidad": 13,
+   "funcion": "CONTEXTO",
+   "desde": 81.918,
+   "hasta": 84.88,
+   "texto": "Este es un ejemplo inventado, no es un sistema de una empresa ni nada."
+  },
+  {
+   "n": 13,
+   "unidad": 14,
+   "funcion": "CONTEXTO",
+   "desde": 86.12,
+   "hasta": 90.704,
+   "texto": "La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad."
+  },
+  {
+   "n": 14,
+   "unidad": 15,
+   "funcion": "CONTEXTO",
+   "desde": 90.904,
+   "hasta": 92.385,
+   "texto": "Esa es la idea inicial."
+  },
+  {
+   "n": 15,
+   "unidad": 16,
+   "funcion": "CONTEXTO",
+   "desde": 93.39,
+   "hasta": 99.038,
+   "texto": "pero todavía no sabemos qué tiene que hacer exactamente la aplicación ni cómo vamos a revisar el resultado."
+  },
+  {
+   "n": 16,
+   "unidad": 17,
+   "funcion": "CONTEXTO",
+   "desde": 99.579,
+   "hasta": 102.703,
+   "texto": "Y ahí es donde empieza el método PEVRABOTO."
+  },
+  {
+   "n": 17,
+   "unidad": 18,
+   "funcion": "PUNTO",
+   "desde": 105.6,
+   "hasta": 107.441,
+   "texto": "Primero, una idea importante."
+  },
+  {
+   "n": 18,
+   "unidad": 19,
+   "funcion": "CONTRASTE",
+   "desde": 108.162,
+   "hasta": 115.446,
+   "texto": "Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir."
+  },
+  {
+   "n": 19,
+   "unidad": 22,
+   "funcion": "PUNTO",
+   "desde": 157.088,
+   "hasta": 163.292,
+   "texto": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo?"
+  },
+  {
+   "n": 20,
+   "unidad": 23,
+   "funcion": "PUNTO",
+   "desde": 163.773,
+   "hasta": 168.896,
+   "texto": "Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio."
+  },
+  {
+   "n": 21,
+   "unidad": 24,
+   "funcion": "PUNTO",
+   "desde": 168.916,
+   "hasta": 171.197,
+   "texto": "¿Y quién decide ese tipo de cosas?"
+  },
+  {
+   "n": 22,
+   "unidad": 25,
+   "funcion": "PUNTO",
+   "desde": 171.658,
+   "hasta": 171.798,
+   "texto": "Tú."
+  },
+  {
+   "n": 23,
+   "unidad": 26,
+   "funcion": "REVELACION",
+   "desde": 173.498,
+   "hasta": 177.082,
+   "texto": "En el método Pebrabot, tú eres el Product Owner."
+  },
+  {
+   "n": 24,
+   "unidad": 27,
+   "funcion": "PUNTO",
+   "desde": 177.642,
+   "hasta": 180.765,
+   "texto": "En palabras simples, eres la persona que decide qué"
+  },
+  {
+   "n": 25,
+   "unidad": 28,
+   "funcion": "PUNTO",
+   "desde": 181.466,
+   "hasta": 182.727,
+   "texto": "necesita el producto."
+  },
+  {
+   "n": 26,
+   "unidad": 29,
+   "funcion": "PUNTO",
+   "desde": 183.308,
+   "hasta": 184.909,
+   "texto": "Tú eliges qué se construye primero."
+  },
+  {
+   "n": 27,
+   "unidad": 30,
+   "funcion": "PUNTO",
+   "desde": 185.25,
+   "hasta": 191.636,
+   "texto": "Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve."
+  },
+  {
+   "n": 28,
+   "unidad": 31,
+   "funcion": "PUNTO",
+   "desde": 192.577,
+   "hasta": 197.902,
+   "texto": "No necesitas escribir el código, pero sí necesitas responder preguntas sobre lo que quieres."
+  },
+  {
+   "n": 29,
+   "unidad": 32,
+   "funcion": "PUNTO",
+   "desde": 199.121,
+   "hasta": 215.344,
+   "texto": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta"
+  },
+  {
+   "n": 30,
+   "unidad": 33,
+   "funcion": "PUNTO",
+   "desde": 216.178,
+   "hasta": 218.22,
+   "texto": "y ahora viene la segunda parte."
+  },
+  {
+   "n": 31,
+   "unidad": 34,
+   "funcion": "PUNTO",
+   "desde": 219.001,
+   "hasta": 225.166,
+   "texto": "En este método no mezclamos todo el trabajo en una sola instrucción, sino que trabajamos en base a roles."
+  },
+  {
+   "n": 32,
+   "unidad": 35,
+   "funcion": "PUNTO",
+   "desde": 225.406,
+   "hasta": 227.107,
+   "texto": "Entonces hay tres roles."
+  },
+  {
+   "n": 33,
+   "unidad": 36,
+   "funcion": "PUNTO",
+   "desde": 228.028,
+   "hasta": 230.831,
+   "texto": "El primero eres tú, el Product Owner."
+  },
+  {
+   "n": 34,
+   "unidad": 37,
+   "funcion": "PUNTO",
+   "desde": 231.131,
+   "hasta": 234.914,
+   "texto": "Es eres tú, decides qué vas a construir y revisas el resultado."
+  },
+  {
+   "n": 35,
+   "unidad": 38,
+   "funcion": "PUNTO",
+   "desde": 235.635,
+   "hasta": 237.657,
+   "texto": "El segundo rol es el director técnico."
+  },
+  {
+   "n": 36,
+   "unidad": 39,
+   "funcion": "PUNTO",
+   "desde": 238.567,
+   "hasta": 240.409,
+   "texto": "su trabajo es tomar tu decisión y"
+  },
+  {
+   "n": 37,
+   "unidad": 40,
+   "funcion": "PUNTO",
+   "desde": 241.109,
+   "hasta": 249.076,
+   "texto": "convertirla en un plan claro, por ejemplo, qué debe hacer la aplicación, qué parte vamos a construir primero y qué otras partes podrían verse afectadas."
+  },
+  {
+   "n": 38,
+   "unidad": 42,
+   "funcion": "PUNTO",
+   "desde": 259.914,
+   "hasta": 262.219,
+   "texto": "El tercer rol es el del programador."
+  },
+  {
+   "n": 39,
+   "unidad": 43,
+   "funcion": "PUNTO",
+   "desde": 263.282,
+   "hasta": 267.19,
+   "texto": "En el flujo de Pebrabot, ese trabajo lo hace Cloud Code."
+  },
+  {
+   "n": 40,
+   "unidad": 44,
+   "funcion": "PUNTO",
+   "desde": 267.21,
+   "hasta": 269.736,
+   "texto": "Cloud Code escribe el código siguiendo el plan."
+  },
+  {
+   "n": 41,
+   "unidad": 45,
+   "funcion": "PUNTO",
+   "desde": 273.336,
+   "hasta": 276.059,
+   "texto": "Piensa o imagínate que estás construyendo una casa."
+  },
+  {
+   "n": 42,
+   "unidad": 46,
+   "funcion": "PUNTO",
+   "desde": 276.719,
+   "hasta": 278.501,
+   "texto": "Tú dices qué casa necesitas."
+  },
+  {
+   "n": 43,
+   "unidad": 47,
+   "funcion": "PUNTO",
+   "desde": 278.881,
+   "hasta": 282.284,
+   "texto": "El arquitecto prepara los planos y el equipo de construcción la"
+  },
+  {
+   "n": 44,
+   "unidad": 48,
+   "funcion": "PUNTO",
+   "desde": 282.985,
+   "hasta": 284.827,
+   "texto": "construye siguiendo esos planos."
+  },
+  {
+   "n": 45,
+   "unidad": 49,
+   "funcion": "PUNTO",
+   "desde": 285.507,
+   "hasta": 290.352,
+   "texto": "Si el equipo cambia la distribución sin preguntarte, entonces tenemos un gran problema."
+  },
+  {
+   "n": 46,
+   "unidad": 50,
+   "funcion": "PUNTO",
+   "desde": 290.372,
+   "hasta": 290.392,
+   "texto": "Y"
+  },
+  {
+   "n": 47,
+   "unidad": 51,
+   "funcion": "PUNTO",
+   "desde": 291.173,
+   "hasta": 296.918,
+   "texto": "si los planos no dicen dónde va la puerta, el equipo va a tener que andar adivinando dónde poner las puertas."
+  },
+  {
+   "n": 48,
+   "unidad": 52,
+   "funcion": "PUNTO",
+   "desde": 298.468,
+   "hasta": 304.073,
+   "texto": "con el software ocurre algo parecido tu decides el director técnico ordena el plano y"
+  },
+  {
+   "n": 49,
+   "unidad": 53,
+   "funcion": "PUNTO",
+   "desde": 304.954,
+   "hasta": 308.437,
+   "texto": "el programador ejecuta lo que está en el plano"
+  },
+  {
+   "n": 50,
+   "unidad": 55,
+   "funcion": "PUNTO",
+   "desde": 321.768,
+   "hasta": 325.912,
+   "texto": "y como evitamos que un cambio se haga demasiado grande pues"
+  },
+  {
+   "n": 51,
+   "unidad": 56,
+   "funcion": "PUNTO",
+   "desde": 327.827,
+   "hasta": 331.293,
+   "texto": "dividimos la construcción del software en partes pequeñas."
+  },
+  {
+   "n": 52,
+   "unidad": 57,
+   "funcion": "REVELACION",
+   "desde": 331.553,
+   "hasta": 338.645,
+   "texto": "En el método pebrabot, a cada parte de trabajo la llamamos un slice, que quiere decir una rebanada."
+  },
+  {
+   "n": 53,
+   "unidad": 58,
+   "funcion": "PUNTO",
+   "desde": 346.358,
+   "hasta": 352.324,
+   "texto": "Entonces puedes pensar en un slice como una tarea concreta que se puede revisar por separado."
+  },
+  {
+   "n": 54,
+   "unidad": 59,
+   "funcion": "PUNTO",
+   "desde": 352.985,
+   "hasta": 362.294,
+   "texto": "Por ejemplo, en nuestra aplicación imaginaria de pedidos, un primer slice podría ser guardar un pedido con cliente, producto y cantidad."
+  },
+  {
+   "n": 55,
+   "unidad": 60,
+   "funcion": "CONTRASTE",
+   "desde": 363.115,
+   "hasta": 369.742,
+   "texto": "En ese caso no incluiría todavía reportes, usuarios, ni notificaciones, ni 20 cosas más que se te podrían ocurrir."
+  },
+  {
+   "n": 56,
+   "unidad": 61,
+   "funcion": "PRUEBA",
+   "desde": 371.165,
+   "hasta": 377.228,
+   "texto": "La regla aquí es que cada slice tiene que tener máximo 200 líneas de código."
+  },
+  {
+   "n": 57,
+   "unidad": 62,
+   "funcion": "PUNTO",
+   "desde": 377.589,
+   "hasta": 383.352,
+   "texto": "Si hace falta más líneas de código se dividiría en sub slices."
+  },
+  {
+   "n": 58,
+   "unidad": 63,
+   "funcion": "PUNTO",
+   "desde": 390.804,
+   "hasta": 396.687,
+   "texto": "Ahora, esto no significa que tú tengas que estar contando líneas de código, sino que significa que"
+  },
+  {
+   "n": 59,
+   "unidad": 64,
+   "funcion": "PUNTO",
+   "desde": 397.667,
+   "hasta": 402.55,
+   "texto": "no le pedimos a la inteligencia artificial que cambie medio sistema de una sola vez."
+  },
+  {
+   "n": 60,
+   "unidad": 65,
+   "funcion": "PUNTO",
+   "desde": 403.23,
+   "hasta": 411.794,
+   "texto": "Entonces, al final se muestra una lista exacta de los cambios y así puede revisar exactamente qué cosa ha hecho tu inteligencia artificial."
+  },
+  {
+   "n": 61,
+   "unidad": 66,
+   "funcion": "PASOS",
+   "desde": 413.635,
+   "hasta": 416.777,
+   "texto": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo."
+  },
+  {
+   "n": 62,
+   "unidad": 67,
+   "funcion": "PASOS",
+   "desde": 420.277,
+   "hasta": 426.22,
+   "texto": "Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad."
+  },
+  {
+   "n": 63,
+   "unidad": 68,
+   "funcion": "PASOS",
+   "desde": 427.501,
+   "hasta": 433.323,
+   "texto": "También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien."
+  },
+  {
+   "n": 64,
+   "unidad": 69,
+   "funcion": "PASOS",
+   "desde": 434.164,
+   "hasta": 436.405,
+   "texto": "Y antes de seguir, tú apruebas el plan."
+  },
+  {
+   "n": 65,
+   "unidad": 70,
+   "funcion": "PASOS",
+   "desde": 437.045,
+   "hasta": 442.428,
+   "texto": "Si algo está mal, se corrige ahí mismo, entonces el programador todavía no empieza a programar."
+  },
+  {
+   "n": 66,
+   "unidad": 71,
+   "funcion": "PASOS",
+   "desde": 447.426,
+   "hasta": 452.95,
+   "texto": "no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir"
+  },
+  {
+   "n": 67,
+   "unidad": 72,
+   "funcion": "PASOS",
+   "desde": 454.993,
+   "hasta": 463.8,
+   "texto": "qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido"
+  },
+  {
+   "n": 68,
+   "unidad": 73,
+   "funcion": "PASOS",
+   "desde": 465.001,
+   "hasta": 470.606,
+   "texto": "entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas"
+  },
+  {
+   "n": 69,
+   "unidad": 74,
+   "funcion": "PASOS",
+   "desde": 471.406,
+   "hasta": 475.35,
+   "texto": "siempre se incluye una prueba de flujo al final y ahora sí"
+  },
+  {
+   "n": 70,
+   "unidad": 75,
+   "funcion": "PASOS",
+   "desde": 476.512,
+   "hasta": 479.237,
+   "texto": "El programador escribe el código necesario para"
+  },
+  {
+   "n": 71,
+   "unidad": 76,
+   "funcion": "PASOS",
+   "desde": 480.139,
+   "hasta": 481.842,
+   "texto": "llevar a la realidad ese slice."
+  },
+  {
+   "n": 72,
+   "unidad": 77,
+   "funcion": "PASOS",
+   "desde": 482.864,
+   "hasta": 485.77,
+   "texto": "No debería agregar funciones que no estaban en el plan."
+  },
+  {
+   "n": 73,
+   "unidad": 78,
+   "funcion": "PASOS",
+   "desde": 495.5,
+   "hasta": 500.527,
+   "texto": "Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y"
+  },
+  {
+   "n": 74,
+   "unidad": 79,
+   "funcion": "PASOS",
+   "desde": 501.508,
+   "hasta": 504.45,
+   "texto": "no basta con que alguien diga ya listo funciona,"
+  },
+  {
+   "n": 75,
+   "unidad": 80,
+   "funcion": "PASOS",
+   "desde": 518.815,
+   "hasta": 524.776,
+   "texto": "Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag."
+  },
+  {
+   "n": 76,
+   "unidad": 81,
+   "funcion": "PASOS",
+   "desde": 525.517,
+   "hasta": 533.038,
+   "texto": "En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes."
+  },
+  {
+   "n": 77,
+   "unidad": 82,
+   "funcion": "PASOS",
+   "desde": 534.339,
+   "hasta": 540.52,
+   "texto": "Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer."
+  },
+  {
+   "n": 78,
+   "unidad": 83,
+   "funcion": "PASOS",
+   "desde": 541.3,
+   "hasta": 544.861,
+   "texto": "Y entonces decides si lo ajustas o si lo apruebas."
+  },
+  {
+   "n": 79,
+   "unidad": 84,
+   "funcion": "PAYOFF",
+   "desde": 546.939,
+   "hasta": 549.482,
+   "texto": "¿Te acuerdas de la regla que te prometí al principio?"
+  },
+  {
+   "n": 80,
+   "unidad": 85,
+   "funcion": "PAYOFF",
+   "desde": 551.204,
+   "hasta": 552.025,
+   "texto": "Pues es esta."
+  },
+  {
+   "n": 81,
+   "unidad": 86,
+   "funcion": "CONTRASTE",
+   "desde": 552.906,
+   "hasta": 557.531,
+   "texto": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez."
+  },
+  {
+   "n": 82,
+   "unidad": 87,
+   "funcion": "PAYOFF",
+   "desde": 558.272,
+   "hasta": 558.712,
+   "texto": "Primero,"
+  },
+  {
+   "n": 83,
+   "unidad": 88,
+   "funcion": "PAYOFF",
+   "desde": 559.833,
+   "hasta": 565.6,
+   "texto": "se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa."
+  },
+  {
+   "n": 84,
+   "unidad": 89,
+   "funcion": "PAYOFF",
+   "desde": 566.833,
+   "hasta": 577.022,
+   "texto": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos de los cambios."
+  },
+  {
+   "n": 85,
+   "unidad": 90,
+   "funcion": "PAYOFF",
+   "desde": 578.563,
+   "hasta": 582.286,
+   "texto": "Eso es, en palabras simples, el mapa del método PEBRABOT."
+  },
+  {
+   "n": 86,
+   "unidad": 91,
+   "funcion": "PAYOFF",
+   "desde": 583.267,
+   "hasta": 590.012,
+   "texto": "Tú decides qué producto necesitas, un director técnico que es una inteligencia artificial convierte esa decisión en un plan,"
+  },
+  {
+   "n": 87,
+   "unidad": 92,
+   "funcion": "PAYOFF",
+   "desde": 591.121,
+   "hasta": 600.572,
+   "texto": "Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas"
+  },
+  {
+   "n": 88,
+   "unidad": 93,
+   "funcion": "PAYOFF",
+   "desde": 601.593,
+   "hasta": 602.294,
+   "texto": "y revisiones."
+  },
+  {
+   "n": 89,
+   "unidad": 94,
+   "funcion": "PAYOFF",
+   "desde": 603.896,
+   "hasta": 610.264,
+   "texto": "No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes."
+  },
+  {
+   "n": 90,
+   "unidad": 95,
+   "funcion": "CTA",
+   "desde": 612.815,
+   "hasta": 623.028,
+   "texto": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial y en el próximo vídeo vamos a ver el primer paso con más detalles"
+  },
+  {
+   "n": 91,
+   "unidad": 96,
+   "funcion": "Cierre",
+   "desde": 623.729,
+   "hasta": 625.191,
+   "texto": "cómo acordar exactamente qué"
+  },
+  {
+   "n": 92,
+   "unidad": 97,
+   "funcion": "Cierre",
+   "desde": 626.092,
+   "hasta": 630.418,
+   "texto": "va a hacer un cambio antes de que el programador empiece a programarlo"
+  }
+ ],
+ "sin_voz": [
+  {
+   "que": "rotulos Paso A/B/C/D del ciclo",
+   "donde": "tramos de las unidades 67, 71, 74 y 78"
+  },
+  {
+   "que": "fundido a negro con sonido de cierre",
+   "donde": "final, despues de la unidad 97"
+  }
+ ]
+}

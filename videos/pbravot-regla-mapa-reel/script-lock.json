@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "aprobado": "2026-10-12, Pablo (parada B05: \"Aprobados los 6\")",
+ "tramos": [
+  {
+   "n": 1,
+   "funcion": "HOOK",
+   "desde": 552.91,
+   "hasta": 557.53,
+   "texto": "Tu programador no debe recibir permiso para cambiar todo el sistema de una vez."
+  },
+  {
+   "n": 2,
+   "funcion": "DEMOSTRACION",
+   "desde": 558.27,
+   "hasta": 565.6,
+   "texto": "Primero, se llega a un acuerdo de una parte pequeña, después se prueba y luego se construye y se revisa."
+  },
+  {
+   "n": 3,
+   "funcion": "MATIZ",
+   "desde": 566.83,
+   "hasta": 577.02,
+   "texto": "Ese orden no hace que la inteligencia artificial sea perfecta, pero te permite ver qué decidió hacer, qué cambió y qué evidencia tenemos de los cambios."
+  },
+  {
+   "n": 4,
+   "funcion": "REVELACION",
+   "desde": 578.56,
+   "hasta": 582.29,
+   "texto": "Eso es, en palabras simples, el mapa del método PEBRABOT."
+  },
+  {
+   "n": 5,
+   "funcion": "REVELACION",
+   "desde": 583.27,
+   "hasta": 590.01,
+   "texto": "Tú decides qué producto necesitas, un director técnico que es una inteligencia artificial convierte esa decisión en un plan,"
+  },
+  {
+   "n": 6,
+   "funcion": "REVELACION",
+   "desde": 591.12,
+   "hasta": 602.29,
+   "texto": "Otra inteligencia artificial que va a ser tu programador escribe el código y de esta forma el trabajo avanza en partes pequeñas con pruebas y revisiones."
+  },
+  {
+   "n": 7,
+   "funcion": "PAYOFF",
+   "desde": 603.9,
+   "hasta": 610.26,
+   "texto": "No tienes que escribir cada línea de código pero sí tienes que participar en las decisiones importantes."
+  },
+  {
+   "n": 8,
+   "funcion": "CTA",
+   "desde": 612.82,
+   "hasta": 618.08,
+   "texto": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial"
+  }
+ ],
+ "sin_voz": []
+}

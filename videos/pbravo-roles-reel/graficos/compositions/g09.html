@@ -1,0 +1,60 @@
+<template id="g09-template">
+  <div id="root" data-composition-id="g09" data-width="1080" data-height="1920" data-duration="3.191">
+    <!-- g09: el Director Técnico recibe tu visión | demostracion. Se escribe "Tu visión" en la caja de pedido y una línea la lleva al compás. Panel oscuro. -->
+    <div id="g09-fondo" class="k-fondo-oscuro"></div>
+
+    <div id="g09-g1" class="g09-golpe">
+      <div class="k-pedido" id="g09-caja">
+        <div class="k-ficha k-serie-1" id="g09-idea"><div class="k-ficha-luz"></div>
+          <svg class="g09-pic" width="160" height="160"><use href="iconos/iconos.svg#i-lightbulb"/></svg></div>
+        <div class="k-titulo g09-texto" id="g09-letras">Tu visión</div>
+      </div>
+    </div>
+
+    <div id="g09-g2" class="g09-golpe">
+      <svg id="g09-cable" width="80" height="150" viewBox="0 0 80 150">
+        <path id="g09-linea" d="M40 4 L40 120" fill="none" stroke="var(--color-acento-claro)" stroke-width="8" stroke-linecap="round" />
+        <path id="g09-punta" d="M18 112 L40 146 L62 112 Z" fill="var(--color-acento-claro)" />
+      </svg>
+      <div class="k-ficha k-serie-2" id="g09-dt"><div class="k-ficha-luz"></div>
+        <svg class="g09-pic" width="170" height="170"><use href="iconos/iconos.svg#i-compass-tool"/></svg></div>
+    </div>
+
+    <style>
+    [data-composition-id="g09"] #g09-fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+    [data-composition-id="g09"] .g09-golpe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    [data-composition-id="g09"] #g09-caja { position: absolute; left: 65px; right: 65px; top: 290px; display: flex; align-items: center; gap: 40px; padding: 30px 40px; }
+    [data-composition-id="g09"] #g09-idea { width: 190px; height: 190px; flex: none; }
+    [data-composition-id="g09"] #g09-letras { font-size: 120px; }
+    [data-composition-id="g09"] #g09-cable { position: absolute; left: 500px; top: 540px; }
+    [data-composition-id="g09"] #g09-dt { position: absolute; left: 430px; top: 690px; width: 220px; height: 220px; }
+    </style>
+    <script src="estilo/vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="g09"] ';
+        var tl = gsap.timeline({ paused: true });
+        var letras = document.querySelector(S + "#g09-letras");
+        var frase = "Tu visión";
+
+        tl.fromTo(S + "#g09-g1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0);
+        tl.fromTo(S + "#g09-caja", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+        var n = { v: 0 };
+        tl.fromTo(n, { v: 2 }, { v: frase.length, duration: 0.3, ease: "none",
+          onUpdate: function () { letras.textContent = frase.slice(0, Math.round(n.v)); } }, 0.15);
+
+        var linea = document.querySelector(S + "#g09-linea");
+        var largo = linea.getTotalLength();
+        tl.fromTo(S + "#g09-g2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.831);
+        tl.fromTo(linea, { strokeDasharray: largo, strokeDashoffset: largo }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.inOut" }, 0.831);
+        tl.fromTo(S + "#g09-punta", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.1);
+        tl.fromTo(S + "#g09-dt", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out" }, 0.9);
+        tl.fromTo(S + "#g09-dt .k-ficha-luz", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out" }, 1.2);
+        tl.fromTo(S + "#g09-dt svg", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 20, duration: 1.6, ease: "power1.inOut" }, 1.3);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["g09"] = tl;
+      })();
+    </script>
+  </div>
+</template>

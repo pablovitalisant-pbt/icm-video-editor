@@ -1,0 +1,128 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravot-que-es-un-contrato-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 49.571,
+    "integrado_lufs": -15.8,
+    "rango_lra": 1.9,
+    "piso_lufs": -16.7,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 0.0,
+      "ganancia_db": -8.67,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 0.0
+    },
+    {
+      "tipo": "whoosh",
+      "t": 3.721,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 3.721
+    },
+    {
+      "tipo": "pop",
+      "t": 7.581,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 7.581
+    },
+    {
+      "tipo": "pop",
+      "t": 9.809,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 9.809
+    },
+    {
+      "tipo": "whoosh",
+      "t": 14.874,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 14.874
+    },
+    {
+      "tipo": "pop",
+      "t": 17.633,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 17.633
+    },
+    {
+      "tipo": "whoosh",
+      "t": 23.483,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 23.483
+    },
+    {
+      "tipo": "pop",
+      "t": 26.843,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 26.843
+    },
+    {
+      "tipo": "pop",
+      "t": 30.067,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 30.067
+    },
+    {
+      "tipo": "pop",
+      "t": 33.997,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 33.997
+    },
+    {
+      "tipo": "ding",
+      "t": 48.57,
+      "ganancia_db": -14.89,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 48.57
+    },
+    {
+      "tipo": "whoosh",
+      "t": 44.765,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 44.765
+    },
+    {
+      "tipo": "pop",
+      "t": 47.393,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 47.393
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.8,
+    "rango_lra": 1.9,
+    "piso_lufs": -16.7,
+    "pico_verdadero_dbtp": -3.3
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

@@ -1,0 +1,233 @@
+{
+ "video": "pbravot-fase-a-bloqueante-reel",
+ "fecha": "2026-10-12",
+ "etapa": "B04",
+ "fuentes": [
+  "content-map del largo (mismo raw), filtrado a las oraciones del reel"
+ ],
+ "tramo": {
+  "desde": 371.469,
+  "hasta": 521.467
+ },
+ "funciones": "estilos/edicion/reels-modernos-2026/EDITING_STYLE.md §3",
+ "ideas": [
+  {
+   "id": "I9",
+   "idea": "La Fase A es bloqueante: el Product Owner (tu) aprueba antes del codigo",
+   "unidades": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "desde": 371.469,
+   "hasta": 443.167
+  },
+  {
+   "id": "I11",
+   "idea": "Tu turno: escribe tu ejemplo + proximo video + sigueme",
+   "unidades": [
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "desde": 476.067,
+   "hasta": 521.467
+  }
+ ],
+ "unidades": [
+  {
+   "n": 78,
+   "texto": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad",
+   "desde": 371.469,
+   "hasta": 389.341,
+   "duracion_s": 17.872,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "regla clave: Fase A bloqueante; frase larga sin pausas",
+   "material_apoyo": null
+  },
+  {
+   "n": 79,
+   "texto": "es este acuerdo.",
+   "desde": 390.527,
+   "hasta": 391.268,
+   "duracion_s": 0.741,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 80,
+   "texto": "En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú,",
+   "desde": 392.008,
+   "hasta": 396.032,
+   "duracion_s": 4.024,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "Product Owner = tu",
+   "material_apoyo": null
+  },
+  {
+   "n": 81,
+   "texto": "eres la persona que decide qué cosa, qué funciones necesita el producto.",
+   "desde": 396.913,
+   "hasta": 401.597,
+   "duracion_s": 4.684,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 82,
+   "texto": "Si el contrato dice todos los pedidos y tú querías solo los que están filtrados,",
+   "desde": 402.118,
+   "hasta": 406.141,
+   "duracion_s": 4.023,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 83,
+   "texto": "lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código.",
+   "desde": 406.862,
+   "hasta": 411.666,
+   "duracion_s": 4.804,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 86,
+   "texto": "¿Por qué?",
+   "desde": 419.556,
+   "hasta": 419.916,
+   "duracion_s": 0.36,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "toma 2",
+   "material_apoyo": null
+  },
+  {
+   "n": 87,
+   "texto": "Porque cambiar una frase en este punto es muy sencillo,",
+   "desde": 420.276,
+   "hasta": 423.518,
+   "duracion_s": 3.242,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 88,
+   "texto": "pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo.",
+   "desde": 424.298,
+   "hasta": 434.183,
+   "duracion_s": 9.885,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "remate: cuesta mucho mas despues",
+   "material_apoyo": null
+  },
+  {
+   "n": 89,
+   "texto": "Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+   "desde": 435.063,
+   "hasta": 443.167,
+   "duracion_s": 8.104,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I9",
+   "funciones_posibles": [
+    "REVELACION / concepto con nombre",
+    "MATIZ (responde una objeción)"
+   ],
+   "notas": "cierre de la idea del metodo",
+   "material_apoyo": null
+  },
+  {
+   "n": 105,
+   "texto": "Sígueme para más.",
+   "desde": 520.731,
+   "hasta": 521.467,
+   "duracion_s": 0.736,
+   "clip": "VID_20261012_124041.mp4",
+   "visual": "persona a camara, plano medio corto fijo, fondo claro (pared crema, plantas, girasoles)",
+   "idea": "I11",
+   "funciones_posibles": [
+    "CTA intermedio",
+    "Cierre"
+   ],
+   "notas": "CTA final",
+   "material_apoyo": null
+  }
+ ],
+ "faltan": [
+  "PRUEBA: sin cifras en el material"
+ ]
+}

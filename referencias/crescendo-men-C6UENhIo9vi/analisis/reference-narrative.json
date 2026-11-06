@@ -1,0 +1,54 @@
+{
+ "regla": "A-015: se toma la gramática (cómo se edita cada función), no el orden ni las proporciones",
+ "estructura": [
+  {
+   "funcion": "HOOK",
+   "que_hace": "plantea el antes o la premisa en pantalla, sin explicar",
+   "inicio_s": 0,
+   "fin_s": 2.67
+  },
+  {
+   "funcion": "PAYOFF",
+   "que_hace": "muestra el resultado / remate",
+   "inicio_s": 2.67,
+   "fin_s": 5.597
+  }
+ ],
+ "gramatica": {
+  "orden": [
+   "HOOK",
+   "PAYOFF"
+  ],
+  "hitos_pct": [
+   0,
+   48
+  ],
+  "gancho": "sin voz o con texto fijo: el gancho es visual (el antes, la premisa escrita); el pago llega a los 2.7 s"
+ },
+ "densidad": {
+  "global": {
+   "duracion_s": 5.6,
+   "palabras": 12,
+   "palabras_por_s": 2.14,
+   "oraciones": 1,
+   "cambios": 3,
+   "cambios_por_min": 32.16,
+   "s_por_cambio": 1.4,
+   "palabras_por_plano": 3.0,
+   "cambios_por_oracion": 3.0,
+   "efectos": 0,
+   "efectos_por_min": 0.0,
+   "cambios_entre_oraciones_pct": 0.0,
+   "cambios_en_enfasis_pct": 0.0
+  },
+  "lectura": "reel corto: un cambio cada ~1-4 s; la revelación concentra el golpe"
+ },
+ "dispositivos_de_retencion": [
+  {
+   "t": 2.67,
+   "dispositivo": "revelación antes/después",
+   "frase": ""
+  }
+ ],
+ "patron_de_retencion": "antes -> (proceso) -> revelación; todo en menos de 25 s"
+}

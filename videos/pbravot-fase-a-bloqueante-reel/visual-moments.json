@@ -1,0 +1,396 @@
+{
+ "video": "pbravot-fase-a-bloqueante-reel",
+ "estilo": "reels-modernos-2026",
+ "formato": "reel",
+ "video_archivo": "corte-voz.mp4",
+ "audio_archivo": "mezcla.wav",
+ "adelanto": -0.1,
+ "solo_persona": true,
+ "encuadre": {
+  "origen_y": 0.55,
+  "cortes": [
+   {
+    "en": 0,
+    "escala": 1.0
+   },
+   {
+    "en": 2.178,
+    "escala": 1.25
+   },
+   {
+    "en": 3.6,
+    "escala": 1.0
+   },
+   {
+    "en": 4.97,
+    "escala": 1.25
+   },
+   {
+    "en": 5.891,
+    "escala": 1.0
+   },
+   {
+    "en": 7.934,
+    "escala": 1.25
+   },
+   {
+    "en": 8.839,
+    "escala": 1.0
+   },
+   {
+    "en": 12.004,
+    "escala": 1.25
+   },
+   {
+    "en": 14.33,
+    "escala": 1.0
+   },
+   {
+    "en": 15.252,
+    "escala": 1.25
+   },
+   {
+    "en": 17.417,
+    "escala": 1.0
+   },
+   {
+    "en": 18.913,
+    "escala": 1.25
+   },
+   {
+    "en": 20.726,
+    "escala": 1.0
+   },
+   {
+    "en": 22.791,
+    "escala": 1.25
+   },
+   {
+    "en": 24.329,
+    "escala": 1.0
+   },
+   {
+    "en": 26.47,
+    "escala": 1.25
+   },
+   {
+    "en": 28.225,
+    "escala": 1.0
+   },
+   {
+    "en": 29.843,
+    "escala": 1.25
+   },
+   {
+    "en": 30.843,
+    "escala": 1.0
+   },
+   {
+    "en": 31.435,
+    "escala": 1.25
+   },
+   {
+    "en": 34.391,
+    "escala": 1.0
+   },
+   {
+    "en": 36.068,
+    "escala": 1.25
+   },
+   {
+    "en": 37.53,
+    "escala": 1.0
+   },
+   {
+    "en": 39.583,
+    "escala": 1.25
+   },
+   {
+    "en": 40.465,
+    "escala": 1.0
+   },
+   {
+    "en": 43.009,
+    "escala": 1.25
+   },
+   {
+    "en": 46.999,
+    "escala": 1.0
+   },
+   {
+    "en": 48.426,
+    "escala": 1.25
+   },
+   {
+    "en": 50.191,
+    "escala": 1.0
+   }
+  ]
+ },
+ "fundido": false,
+ "entrada_desenfoque": false,
+ "momentos": [
+  {
+   "desde": 0.0,
+   "hasta": 0.907,
+   "n": 1,
+   "funcion": "HOOK",
+   "texto_hablado": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "golpe_grave",
+     "en": {
+      "palabra": "y",
+      "desde_s": 0.011
+     }
+    }
+   ]
+  },
+  {
+   "desde": 0.907,
+   "hasta": 8.911,
+   "grafico": {
+    "idea": "Regla clave: la Fase A, la del contrato, es bloqueante",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "regla",
+       "desde_s": 1.107
+      },
+      "que": "una regla clave"
+     },
+     {
+      "en": {
+       "palabra": "bloqueante",
+       "desde_s": 5.11
+      },
+      "que": "Fase A: bloqueante"
+     }
+    ]
+   },
+   "n": 2,
+   "funcion": "HOOK",
+   "texto_hablado": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad",
+   "motivo": "Regla clave: la Fase A, la del contrato, es bloqueante",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "regla",
+      "desde_s": 1.107
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "bloqueante",
+      "desde_s": 5.11
+     }
+    }
+   ]
+  },
+  {
+   "desde": 8.911,
+   "hasta": 9.809,
+   "n": 3,
+   "funcion": "HOOK",
+   "texto_hablado": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": []
+  },
+  {
+   "desde": 9.809,
+   "hasta": 15.296,
+   "grafico": {
+    "idea": "Hasta que tú, el Product Owner, apruebas el contrato",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "Owner",
+       "desde_s": 10.009
+      },
+      "que": "el Product Owner: tú"
+     },
+     {
+      "en": {
+       "palabra": "apruebes",
+       "desde_s": 12.054
+      },
+      "que": "apruebas el contrato"
+     }
+    ]
+   },
+   "n": 4,
+   "funcion": "HOOK",
+   "texto_hablado": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad es este acuerdo.",
+   "motivo": "Hasta que tú, el Product Owner, apruebas el contrato",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "Owner",
+      "desde_s": 10.009
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "apruebes",
+      "desde_s": 12.054
+     }
+    }
+   ]
+  },
+  {
+   "desde": 15.296,
+   "hasta": 19.438,
+   "n": 5,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú, eres la persona que decide qué cosa, qué funciones necesita el producto.",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": []
+  },
+  {
+   "desde": 19.438,
+   "hasta": 22.817,
+   "grafico": {
+    "idea": "Tú decides qué funciones necesita el producto",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "decide",
+       "desde_s": 19.638
+      },
+      "que": "tú decides qué funciones necesita el producto"
+     }
+    ]
+   },
+   "n": 6,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "eres la persona que decide qué cosa, qué funciones necesita el producto.",
+   "motivo": "Tú decides qué funciones necesita el producto",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "decide",
+      "desde_s": 19.638
+     }
+    }
+   ]
+  },
+  {
+   "desde": 22.817,
+   "hasta": 33.587,
+   "n": 7,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "Si el contrato dice todos los pedidos y tú querías solo los que están filtrados, lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código. ¿Por qué? Porque cambiar una frase en este punto es muy sencillo,",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": []
+  },
+  {
+   "desde": 33.587,
+   "hasta": 43.017,
+   "grafico": {
+    "idea": "Corregir una frase ahora es sencillo; descubrirlo después cuesta mucho trabajo",
+    "funcion_grafico": "simplificación de datos",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "sencillo",
+       "desde_s": 33.787
+      },
+      "que": "cambiar una frase ahora: muy sencillo"
+     },
+     {
+      "en": {
+       "palabra": "trabajo",
+       "desde_s": 42.546
+      },
+      "que": "descubrirlo después: mucho trabajo"
+     }
+    ]
+   },
+   "n": 8,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "Porque cambiar una frase en este punto es muy sencillo, pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo.",
+   "motivo": "Corregir una frase ahora es sencillo; descubrirlo después cuesta mucho trabajo",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "sencillo",
+      "desde_s": 33.787
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "trabajo",
+      "desde_s": 42.546
+     }
+    }
+   ]
+  },
+  {
+   "desde": 43.017,
+   "hasta": 45.221,
+   "n": 9,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": []
+  },
+  {
+   "desde": 45.221,
+   "hasta": 51.104,
+   "grafico": {
+    "idea": "Por eso se hace la pausa de revisión del contrato antes del código",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "pausa",
+       "desde_s": 45.421
+      },
+      "que": "pausa de revisión del contrato antes del código"
+     }
+    ]
+   },
+   "n": 10,
+   "funcion": "REVELACION / MATIZ",
+   "texto_hablado": "Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código. Sígueme para más.",
+   "motivo": "Por eso se hace la pausa de revisión del contrato antes del código",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "ding",
+     "en": {
+      "palabra": "Sígueme",
+      "desde_s": 50.228
+     }
+    },
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "pausa",
+      "desde_s": 45.421
+     }
+    }
+   ]
+  }
+ ]
+}

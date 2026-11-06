@@ -1,0 +1,331 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Hanken Grotesk';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'Archivo Narrow';src:url('../../../_sistema/fuentes/ArchivoNarrow-wght.ttf');font-weight:400 700;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, rng, clamp } from '../../../_sistema/motor/anima.mjs';
+import { cargarPictogramas } from '../../../_sistema/motor/pictogramas.mjs';
+import { cargarSubtitulos, dibujarSubtitulo } from '../../../_sistema/motor/subtitulos.mjs';
+import { medidor, ajustarTexto, cajaTexto, dibujarTexto } from '../../../_sistema/motor/texto.mjs';
+
+const g = document.getElementById('c').getContext('2d');
+
+const PAPEL='#F1EDE6', CLARO='#FFFDF8', TINTA='#0D0D0D';
+const AZUL='#484890', OCRE='#C07848', LADRILLO='#C06048', ROJO='#E61316', AMAR='#FCC304';
+const HANK='"Hanken Grotesk"', ARCH='"Archivo Narrow"';
+
+let PICS=null, SUBS=null;
+const letras = Promise.all([
+  document.fonts.load('900 64px "Hanken Grotesk"'),
+  document.fonts.load('700 64px "Hanken Grotesk"'),
+  document.fonts.load('400 64px "Hanken Grotesk"'),
+  document.fonts.load('700 64px "Archivo Narrow"'),
+]);
+const listo = (async () => {
+  await letras;
+  PICS = await cargarPictogramas('../../../_sistema/hyperframes/iconos/iconos-fill.svg');
+  SUBS = await cargarSubtitulos('subtitulos.json');
+})();
+
+// ---------- papel ----------
+const textura = (() => {
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
+  const x = cv.getContext('2d');
+  x.fillStyle = PAPEL; x.fillRect(0, 0, 1080, 1920);
+  const r = rng(7);
+  x.fillStyle = 'rgba(13,13,13,0.055)';
+  for (let i = 0; i < 46000; i++) x.fillRect((r() * 1080) | 0, (r() * 1920) | 0, 1, 1);
+  // manchas de tinta claras, de borde irregular (nunca un circulo liso)
+  x.fillStyle = 'rgba(13,13,13,0.055)';
+  for (let k = 0; k < 6; k++) {
+    const cx = 120 + r() * 840, cy = 200 + r() * 1500, rr = 40 + r() * 90;
+    x.beginPath();
+    const lados = 18;
+    for (let i = 0; i < lados; i++) {
+      const a = (i / lados) * Math.PI * 2, d = rr * (0.65 + r() * 0.7);
+      const px = cx + Math.cos(a) * d, py = cy + Math.sin(a) * d;
+      if (i === 0) x.moveTo(px, py); else x.lineTo(px, py);
+    }
+    x.closePath(); x.fill();
+  }
+  return cv;
+})();
+
+const trama = (() => {
+  const cv = document.createElement('canvas'); cv.width = 18; cv.height = 18;
+  const x = cv.getContext('2d');
+  x.fillStyle = 'rgba(13,13,13,0.13)';
+  x.beginPath(); x.arc(5, 5, 1.9, 0, 7); x.fill();
+  return g.createPattern(cv, 'repeat');
+})();
+
+// ---------- geometria ----------
+function tornRect(x, y, w, h, n, seed, amp) {
+  const r = rng(seed); const pts = []; const per = 2 * (w + h);
+  for (let i = 0; i < n; i++) {
+    const d = (i / n) * per;
+    let X, Y;
+    if (d < w) { X = x + d; Y = y; }
+    else if (d < w + h) { X = x + w; Y = y + (d - w); }
+    else if (d < w + h + w) { X = x + w - (d - w - h); Y = y + h; }
+    else { X = x; Y = y + h - (d - w - h - w); }
+    pts.push([X + (r() - 0.5) * amp, Y + (r() - 0.5) * amp]);
+  }
+  return pts;
+}
+function gira(pts, deg, cx, cy) {
+  if (!deg) return pts;
+  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return pts.map(([x, y]) => { const dx = x - cx, dy = y - cy; return [cx + dx * c - dy * s, cy + dx * s + dy * c]; });
+}
+function mueve(pts, dx, dy) { return pts.map(([x, y]) => [x + dx, y + dy]); }
+function encoge(pts, cx, cy, s) { return pts.map(([x, y]) => [cx + (x - cx) * s, cy + (y - cy) * s]); }
+function camino(pts) {
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.closePath();
+}
+const aparece = (t, t0) => springDe(t - t0, 'jugueton');
+
+// ---------- piezas ----------
+function picto(t, p) {
+  const a = aparece(t, p.t0); if (a <= 0) return;
+  const img = PICS.imagen(p.nombre, {
+    px: p.px, silueta: p.color,
+    temblor: { amplitud: 3, semilla: p.seed || 1 },
+    recorte: { borde: 12, color: CLARO, sombra: { x: 12, y: 16, blur: 0, color: 'rgba(13,13,13,0.22)' } },
+  });
+  g.save();
+  g.translate(p.x + p.px / 2, p.y + p.px / 2);
+  g.rotate(((p.giro || 0) + (1 - Math.min(a, 1)) * 8) * Math.PI / 180);
+  const s = 0.88 + 0.12 * a; g.scale(s, s);
+  g.globalAlpha = clamp(a * 1.8);
+  g.drawImage(img, -img.width / 2, -img.height / 2);
+  g.restore();
+}
+
+function placa(t, p) {
+  const a = aparece(t, p.t0); if (a <= 0) return;
+  const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+  let pts = tornRect(p.x, p.y, p.w, p.h, p.n || 16, p.seed || 1, p.amp || 11);
+  pts = gira(pts, (p.giro || 0) + (1 - Math.min(a, 1)) * 8, cx, cy);
+  const s = 0.9 + 0.1 * a;
+  pts = encoge(pts, cx, cy, s);
+  camino(mueve(pts, 10, 14)); g.fillStyle = 'rgba(13,13,13,0.22)'; g.fill();
+  camino(pts); g.lineWidth = 22; g.strokeStyle = CLARO; g.stroke();
+  camino(pts); g.fillStyle = p.color; g.fill();
+  if (p.txt) {
+    const fam = p.fam || HANK, peso = p.peso || 900;
+    const aj = ajustarTexto(medidor(g, fam, peso), p.txt,
+      { ancho_max: p.w - 46, alto_max: p.h - 34, letra_max: p.letra || 110, letra_min: 36, lineas_max: p.lineas || 2, interlineado: 1.05 });
+    const caja = cajaTexto(aj, cx, cy - aj.alto / 2, { alinear: 'centro' });
+    dibujarTexto(g, aj, caja, { fuente: fam, peso, color: p.colorTxt || TINTA, alinear: 'centro' });
+  }
+}
+
+function texto(t, p) {
+  const a = aparece(t, p.t0); if (a <= 0) return;
+  const fam = p.fam || HANK, peso = p.peso || 900;
+  const aj = ajustarTexto(medidor(g, fam, peso), p.txt,
+    { ancho_max: p.ancho || 420, alto_max: p.alto || 300, letra_max: p.letra || 96, letra_min: 40, lineas_max: p.lineas || 2, interlineado: 1.05 });
+  g.save();
+  g.translate(p.x, p.y + (1 - Math.min(a, 1)) * -20);
+  g.rotate(((p.giro || 0) + (1 - Math.min(a, 1)) * 8) * Math.PI / 180);
+  const s = 0.9 + 0.1 * a; g.scale(s, s);
+  g.lineJoin = 'round'; g.lineWidth = 18; g.strokeStyle = CLARO;
+  g.font = `${peso} ${aj.letra_px}px ${fam}`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  aj.lineas.forEach((l, k) => {
+    const y = (k - (aj.lineas.length - 1) / 2) * aj.letra_px * 1.05;
+    g.strokeText(l, 0, y); g.fillStyle = p.color || TINTA; g.fillText(l, 0, y);
+  });
+  g.restore();
+}
+
+// trazo a mano alzada: los puntos se subdividen y se les da temblor
+function temblorPts(pts, amp, sem) {
+  const salida = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+    const d = Math.hypot(x1 - x0, y1 - y0), pasos = Math.max(2, Math.round(d / 26));
+    for (let k = 0; k < pasos; k++) {
+      const f = k / pasos, x = x0 + (x1 - x0) * f, y = y0 + (y1 - y0) * f;
+      const nx = -(y1 - y0) / (d || 1), ny = (x1 - x0) / (d || 1);
+      const o = amp * (Math.sin((salida.length + sem) * 1.7) * 0.6 + Math.sin((salida.length + sem) * 0.53) * 0.4);
+      salida.push([x + nx * o, y + ny * o]);
+    }
+  }
+  salida.push(pts[pts.length - 1]);
+  return salida;
+}
+
+function trazo(t, p) {
+  const a = clamp(springDe(t - p.t0, 'normal')); if (a <= 0) return;
+  const pts = temblorPts(p.pts, p.amp == null ? 3.2 : p.amp, p.seed || 1);
+  let total = 0; const seg = [];
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); total += d; }
+  const objetivo = total * a;
+  g.save();
+  g.strokeStyle = p.color || TINTA; g.lineWidth = p.ancho || 6; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  let hecho = 0, px = pts[0][0], py = pts[0][1];
+  for (let i = 0; i < seg.length; i++) {
+    if (hecho + seg[i] <= objetivo) { g.lineTo(pts[i + 1][0], pts[i + 1][1]); hecho += seg[i]; px = pts[i + 1][0]; py = pts[i + 1][1]; }
+    else { const r = (objetivo - hecho) / seg[i]; if (r > 0) g.lineTo(px + (pts[i + 1][0] - px) * r, py + (pts[i + 1][1] - py) * r); break; }
+  }
+  g.stroke();
+  if (p.flecha && a > 0.85) {
+    const [ax, ay] = pts[pts.length - 1], [bx, by] = pts[pts.length - 2];
+    const ang = Math.atan2(ay - by, ax - bx), L = p.flechaL || 34;
+    g.beginPath();
+    g.moveTo(ax, ay); g.lineTo(ax - L * Math.cos(ang - 0.5), ay - L * Math.sin(ang - 0.5));
+    g.moveTo(ax, ay); g.lineTo(ax - L * Math.cos(ang + 0.5), ay - L * Math.sin(ang + 0.5));
+    g.stroke();
+  }
+  g.restore();
+}
+
+// ---------- la ventana y la persona ----------
+const LAY = {
+  l: { x: 40, y: 290, w: 700, h: 1430, rot: -2.5, seed: 17, n: 17, caraX: 340, caraY: 680, esc: 0.8 },
+  r: { x: 350, y: 290, w: 700, h: 1430, rot: 2.5, seed: 23, n: 17, caraX: 740, caraY: 680, esc: 0.8 },
+  c: { x: 60, y: 300, w: 960, h: 1420, rot: 1.5, seed: 29, n: 18, caraX: 540, caraY: 730, esc: 0.95 },
+  cta: { x: 240, y: 900, w: 600, h: 860, rot: -2, seed: 31, n: 16, caraX: 540, caraY: 1250, esc: 0.62 },
+};
+
+function ventanaPts(L) {
+  const cx = L.x + L.w / 2, cy = L.y + L.h / 2;
+  return gira(tornRect(L.x, L.y, L.w, L.h, L.n, L.seed, 14), L.rot, cx, cy);
+}
+
+async function personaEn(t, L) {
+  const pts = ventanaPts(L);
+  // sombra dura de la ventana
+  camino(mueve(pts, 12, 16)); g.fillStyle = 'rgba(13,13,13,0.22)'; g.fill();
+  // el filo oscuro del recorte, el borde de papel y el papel (trama de imprenta como material)
+  camino(pts); g.lineWidth = 32; g.strokeStyle = TINTA; g.stroke();
+  camino(pts); g.lineWidth = 20; g.strokeStyle = CLARO; g.stroke();
+  camino(pts); g.fillStyle = trama; g.fill();
+  // la persona, recortada por la ventana (nunca se ve el borde de su cuadro)
+  g.save();
+  camino(pts); g.clip();
+  const esc = L.esc;
+  const px = L.caraX - 550 * esc, py = L.caraY - 540 * esc;
+  const cont = await contorno(t, CLARO);
+  g.drawImage(cont, px, py, 1080 * esc, 1920 * esc);
+  const per = await persona(t);
+  g.drawImage(per, px, py, 1080 * esc, 1920 * esc);
+  g.restore();
+}
+
+// ---------- las tomas ----------
+// Las tomas van de corte a corte del montaje (los tramos de cortes.json): la ventana no cambia
+// de lugar dentro de un plano, solo en un corte. La piecería de cada gráfico entra en el segundo
+// de su golpe, dentro de la toma que le toca.
+const TOMAS = [
+  { id: null,  desde: 0.000,  hasta: 1.374,  lay: 'c',   subY: 1190 },
+  { id: 'g01', desde: 1.374,  hasta: 5.791,  lay: 'r',   subY: 1190 },
+  { id: 'g02', desde: 5.791,  hasta: 10.322, lay: 'l',   subY: 1190 },
+  { id: 'g03', desde: 10.322, hasta: 13.270, lay: 'r',   subY: 1190 },
+  { id: 'g04', desde: 13.270, hasta: 18.730, lay: 'l',   subY: 1190 },
+  { id: 'g05', desde: 18.730, hasta: 23.635, lay: 'r',   subY: 1190 },
+  { id: null,  desde: 23.635, hasta: 26.817, lay: 'c',   subY: 1190 },
+  { id: 'g06', desde: 26.817, hasta: 30.922, lay: 'l',   subY: 1190 },
+  { id: null,  desde: 30.922, hasta: 34.470, lay: 'c',   subY: 1190 },
+  { id: 'g07', desde: 34.470, hasta: 37.678, lay: 'r',   subY: 1190 },
+  { id: 'g08', desde: 37.678, hasta: 42.426, lay: 'l',   subY: 1190 },
+  { id: 'g09', desde: 42.426, hasta: 47.609, lay: 'r',   subY: 1190 },
+  { id: 'g10', desde: 47.609, hasta: 54.061, lay: 'l',   subY: 1190 },
+  { id: 'CTA', desde: 54.061, hasta: 56.417, lay: 'cta', subY: 930 },
+];
+
+function pintar(t, id) {
+  switch (id) {
+    case 'g01':
+      picto(t, { nombre: 'hospital', x: 70, y: 340, px: 250, color: AZUL, t0: 1.829, seed: 2 });
+      placa(t, { x: 70, y: 680, w: 280, h: 190, color: AMAR, t0: 2.611, seed: 5, txt: '¿CUÁL?', letra: 72, fam: ARCH, peso: 700 });
+      trazo(t, { pts: [[80, 1010], [170, 900], [320, 880]], t0: 4.046, flecha: true, seed: 3 });
+      break;
+    case 'g02':
+      trazo(t, { pts: [[900, 360], [900, 600], [820, 720]], t0: 6.551, seed: 4 });
+      trazo(t, { pts: [[900, 600], [985, 720]], t0: 6.551, seed: 4.5 });
+      placa(t, { x: 790, y: 760, w: 240, h: 170, color: AMAR, t0: 8.499, seed: 6, txt: '3.º', letra: 96, fam: ARCH, peso: 700, giro: -2 });
+      placa(t, { x: 790, y: 970, w: 240, h: 170, color: AMAR, t0: 9.726, seed: 7, txt: '2.º', letra: 96, fam: ARCH, peso: 700, giro: 2 });
+      break;
+    case 'g03':
+      picto(t, { nombre: 'hospital', x: 70, y: 340, px: 250, color: LADRILLO, t0: 10.583, seed: 8 });
+      picto(t, { nombre: 'virus', x: 70, y: 660, px: 250, color: AZUL, t0: 11.043, seed: 9 });
+      trazo(t, { pts: [[70, 940], [320, 640]], t0: 12.070, color: ROJO, ancho: 14, seed: 10 });
+      texto(t, { x: 195, y: 1060, txt: 'RARAS', color: TINTA, letra: 84, ancho: 320, alto: 170, t0: 12.070, fam: HANK, peso: 900 });
+      break;
+    case 'g04':
+      placa(t, { x: 760, y: 330, w: 250, h: 210, color: AMAR, t0: 14.090, seed: 11, txt: '1.º', letra: 130, fam: ARCH, peso: 700 });
+      picto(t, { nombre: 'thermometer', x: 780, y: 640, px: 230, color: LADRILLO, t0: 15.656, seed: 12 });
+      picto(t, { nombre: 'first-aid', x: 780, y: 920, px: 230, color: AZUL, t0: 17.787, seed: 13 });
+      break;
+    case 'g05':
+      placa(t, { x: 70, y: 330, w: 280, h: 190, color: OCRE, t0: 19.132, seed: 14, txt: 'PERMISO', letra: 62, fam: ARCH, peso: 700, colorTxt: CLARO });
+      picto(t, { nombre: 'syringe', x: 70, y: 620, px: 250, color: AZUL, t0: 20.646, seed: 15 });
+      picto(t, { nombre: 'arrow-up', x: 200, y: 940, px: 180, color: LADRILLO, t0: 22.178, seed: 16 });
+      trazo(t, { pts: [[90, 1130], [260, 1080]], t0: 22.178, seed: 17 });
+      break;
+    case 'g06':
+      picto(t, { nombre: 'notepad', x: 790, y: 340, px: 200, color: OCRE, t0: 27.036, seed: 18 });
+      placa(t, { x: 746, y: 300, w: 96, h: 96, color: AMAR, t0: 27.036, seed: 19, txt: '1', letra: 62, fam: ARCH, peso: 700, amp: 6 });
+      picto(t, { nombre: 'test-tube', x: 790, y: 620, px: 200, color: AZUL, t0: 28.481, seed: 20 });
+      placa(t, { x: 746, y: 580, w: 96, h: 96, color: AMAR, t0: 28.481, seed: 21, txt: '2', letra: 62, fam: ARCH, peso: 700, amp: 6 });
+      picto(t, { nombre: 'drop', x: 790, y: 900, px: 200, color: LADRILLO, t0: 29.665, seed: 22 });
+      placa(t, { x: 746, y: 860, w: 96, h: 96, color: AMAR, t0: 29.665, seed: 23, txt: '3', letra: 62, fam: ARCH, peso: 700, amp: 6 });
+      break;
+    case 'g07':
+      picto(t, { nombre: 'ambulance', x: 70, y: 350, px: 250, color: OCRE, t0: 34.670, seed: 24 });
+      picto(t, { nombre: 'hospital', x: 70, y: 700, px: 250, color: AZUL, t0: 36.238, seed: 25 });
+      trazo(t, { pts: [[80, 1040], [310, 1040]], t0: 36.708, seed: 26 });
+      break;
+    case 'g08':
+      trazo(t, { pts: [[790, 470], [900, 470], [1000, 380]], t0: 39.442, seed: 27, flecha: true });
+      trazo(t, { pts: [[900, 470], [1000, 560]], t0: 39.442, seed: 28, flecha: true });
+      picto(t, { nombre: 'path', x: 790, y: 660, px: 220, color: AZUL, t0: 41.330, seed: 29 });
+      break;
+    case 'g09':
+      trazo(t, { pts: [[90, 560], [270, 470]], t0: 42.984, seed: 30, flecha: true });
+      picto(t, { nombre: 'calendar-dots', x: 70, y: 660, px: 250, color: AZUL, t0: 44.823, seed: 31 });
+      trazo(t, { pts: [[90, 1150], [320, 1150]], t0: 44.823, seed: 32 });
+      picto(t, { nombre: 'arrow-up', x: 90, y: 900, px: 190, color: LADRILLO, t0: 45.989, seed: 33 });
+      break;
+    case 'g10':
+      picto(t, { nombre: 'student', x: 790, y: 330, px: 170, color: OCRE, t0: 50.129, seed: 34 });
+      placa(t, { x: 754, y: 296, w: 84, h: 84, color: AMAR, t0: 50.129, seed: 35, txt: '1', letra: 56, fam: ARCH, peso: 700, amp: 5 });
+      picto(t, { nombre: 'chalkboard', x: 790, y: 530, px: 170, color: AZUL, t0: 51.051, seed: 36 });
+      placa(t, { x: 754, y: 496, w: 84, h: 84, color: AMAR, t0: 51.051, seed: 37, txt: '2', letra: 56, fam: ARCH, peso: 700, amp: 5 });
+      picto(t, { nombre: 'house', x: 790, y: 730, px: 170, color: LADRILLO, t0: 52.112, seed: 38 });
+      placa(t, { x: 754, y: 696, w: 84, h: 84, color: AMAR, t0: 52.112, seed: 39, txt: '3', letra: 56, fam: ARCH, peso: 700, amp: 5 });
+      picto(t, { nombre: 'book-open', x: 790, y: 930, px: 170, color: OCRE, t0: 52.930, seed: 40 });
+      placa(t, { x: 754, y: 896, w: 84, h: 84, color: AMAR, t0: 52.930, seed: 41, txt: '4', letra: 56, fam: ARCH, peso: 700, amp: 5 });
+      break;
+    case 'CTA':
+      placa(t, { x: 70, y: 300, w: 940, h: 520, color: AMAR, t0: 54.400, seed: 42, n: 18, amp: 14, giro: -1,
+        txt: '¿Y tú, qué hospital elegiste? Cuéntame en los comentarios.', letra: 88, lineas: 5, fam: ARCH, peso: 700 });
+      break;
+  }
+}
+
+function tomaEn(t) {
+  for (const T of TOMAS) if (t >= T.desde && t < T.hasta) return T;
+  return TOMAS[TOMAS.length - 1];
+}
+
+window.seek = async (t) => {
+  await listo;
+  const T = tomaEn(t);
+  const L = LAY[T ? T.lay : 'c'];
+  g.clearRect(0, 0, 1080, 1920);
+  g.drawImage(textura, 0, 0);
+  if (T.id) pintar(t, T.id);
+  await personaEn(t, L);
+  dibujarSubtitulo(g, t, SUBS, { y: T.subY });
+};
+</script>

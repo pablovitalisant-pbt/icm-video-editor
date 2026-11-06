@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\pbravot-ia-no-fallo-reel\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\pbravot-ia-no-fallo-reel\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -15.7,
+    "lra": 3.3,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -31.4,
+    "rango_lra": 1.9,
+    "piso_lufs": -32.3,
+    "pico_verdadero_dbtp": -10.1
+  },
+  "salida": {
+    "integrado_lufs": -15.8,
+    "rango_lra": 1.9,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "rama": "sin_compresor",
+  "margen_db": null,
+  "ganancia_db": 16.2,
+  "bajada_limitador_db": 7.9,
+  "aviso": null,
+  "cumple": true
+}

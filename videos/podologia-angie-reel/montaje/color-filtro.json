@@ -1,0 +1,39 @@
+{
+  "video": "videos\\podologia-angie-reel\\montaje\\corte-sin-color.mp4",
+  "objetivo": {
+    "luma_media": 0.45,
+    "contraste": 0.55,
+    "saturacion": 0.38,
+    "temperatura": 0.02,
+    "tinte": -0.016,
+    "vineta": null
+  },
+  "antes": {
+    "luma_media": 0.5558,
+    "contraste": 0.6718,
+    "saturacion": 0.1766,
+    "temperatura": -0.0178,
+    "tinte": -0.0167,
+    "vineta": null
+  },
+  "despues": {
+    "luma_media": 0.4556,
+    "contraste": 0.5611,
+    "saturacion": 0.3168,
+    "temperatura": 0.0173,
+    "tinte": -0.0134,
+    "vineta": null
+  },
+  "parametros": {
+    "B": -0.0736,
+    "C": 0.8304,
+    "S": 1.72,
+    "T": 0.0455,
+    "G": 0.0011,
+    "V": 0.0
+  },
+  "filtro": "eq=brightness=-0.0736:contrast=0.8304:saturation=1.7200,colorchannelmixer=rr=1.0455:gg=1.0011:bb=0.9545",
+  "vueltas": 8,
+  "en_limite": [],
+  "fuerza": 0.9
+}

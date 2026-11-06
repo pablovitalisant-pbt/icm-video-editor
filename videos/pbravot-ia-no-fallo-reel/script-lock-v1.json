@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "aprobado": "2026-10-12 Pablo (plan de reels R1-R6 aprobado en la parada de B05 del largo)",
+ "tramos": [
+  {
+   "n": 1,
+   "funcion": "HOOK",
+   "desde": 7.074,
+   "hasta": 14.26,
+   "texto": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos.",
+   "oracion": 1
+  },
+  {
+   "n": 2,
+   "funcion": "HOOK",
+   "desde": 14.28,
+   "hasta": 14.3,
+   "texto": "Y",
+   "oracion": 2
+  },
+  {
+   "n": 3,
+   "funcion": "HOOK",
+   "desde": 15.021,
+   "hasta": 24.468,
+   "texto": "la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla.",
+   "oracion": 3
+  },
+  {
+   "n": 4,
+   "funcion": "HOOK",
+   "desde": 24.488,
+   "hasta": 26.57,
+   "texto": "¿Y entonces qué pasó en este caso?",
+   "oracion": 4
+  },
+  {
+   "n": 5,
+   "funcion": "HOOK",
+   "desde": 26.59,
+   "hasta": 28.812,
+   "texto": "¿Será que la Inteligencia Artificial falló?",
+   "oracion": 5
+  },
+  {
+   "n": 6,
+   "funcion": "HOOK",
+   "desde": 29.653,
+   "hasta": 35.738,
+   "texto": "Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+   "oracion": 6
+  },
+  {
+   "n": 7,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 65.822,
+   "hasta": 69.945,
+   "texto": "Si tú le dices a la IA, agrega un botón para exportar.",
+   "oracion": 11
+  },
+  {
+   "n": 8,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 70.766,
+   "hasta": 73.7,
+   "texto": "Parece que está muy clara la instrucción, pero no lo está.",
+   "oracion": 12
+  },
+  {
+   "n": 9,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 89.559,
+   "hasta": 96.584,
+   "texto": "Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o",
+   "oracion": 15
+  },
+  {
+   "n": 10,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 97.564,
+   "hasta": 100.406,
+   "texto": "si solo va a exportar los pedidos que filtraste",
+   "oracion": 16
+  },
+  {
+   "n": 11,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 101.107,
+   "hasta": 105.47,
+   "texto": "o si el archivo lo va a exportar en Excel o en CSV",
+   "oracion": 17
+  },
+  {
+   "n": 12,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 106.53,
+   "hasta": 113.135,
+   "texto": "o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación.",
+   "oracion": 18
+  },
+  {
+   "n": 13,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 114.296,
+   "hasta": 118.979,
+   "texto": "Te das cuenta entonces si no respondes estas preguntas, alguien va a tener que adivinar.",
+   "oracion": 19
+  },
+  {
+   "n": 14,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 120.109,
+   "hasta": 126.235,
+   "texto": "Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+   "oracion": 20
+  },
+  {
+   "n": 15,
+   "funcion": "CTA",
+   "desde": 520.731,
+   "hasta": 521.467,
+   "texto": "Sígueme para más.",
+   "oracion": 105
+  }
+ ],
+ "sin_voz": []
+}

@@ -1,0 +1,54 @@
+{
+ "g01": {
+  "tipo": "lista",
+  "items": [
+   {
+    "ic": "handshake",
+    "txt": "El acuerdo previo"
+   },
+   {
+    "ic": "note-pencil",
+    "txt": "Qué se hace"
+   },
+   {
+    "ic": "check-circle",
+    "txt": "Cómo se comprueba"
+   }
+  ]
+ },
+ "g02": {
+  "tipo": "frase",
+  "ic": "chat-text",
+  "eti": "Lo que evita",
+  "txt": "Las sorpresas",
+  "sub": "Cada uno imaginaba algo distinto"
+ },
+ "g03": {
+  "tipo": "lista",
+  "items": [
+   {
+    "ic": "cursor-click",
+    "txt": "Una descarga"
+   },
+   {
+    "ic": "funnel",
+    "txt": "Respeta la búsqueda"
+   },
+   {
+    "ic": "file-csv",
+    "txt": "Sale un .csv"
+   },
+   {
+    "ic": "warning",
+    "txt": "Vacío → aviso"
+   }
+  ]
+ },
+ "g04": {
+  "tipo": "frase",
+  "ic": "list-checks",
+  "eti": "Ahora la IA sabe",
+  "txt": "Su tarea exacta",
+  "sub": "y la reacción ante cada caso"
+ }
+}

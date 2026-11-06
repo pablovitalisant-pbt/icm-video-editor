@@ -1,0 +1,162 @@
+{
+  "archivo": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+  "video": {
+    "ancho": 478,
+    "alto": 850
+  },
+  "desde": null,
+  "hasta": null,
+  "cada": 0.5,
+  "muestras": [
+    {
+      "t": 0.0,
+      "cara": null
+    },
+    {
+      "t": 0.5,
+      "cara": null
+    },
+    {
+      "t": 1.0,
+      "cara": null
+    },
+    {
+      "t": 1.5,
+      "cara": null
+    },
+    {
+      "t": 2.0,
+      "cara": null
+    },
+    {
+      "t": 2.5,
+      "cara": null
+    },
+    {
+      "t": 3.0,
+      "cara": null
+    },
+    {
+      "t": 3.5,
+      "cara": null
+    },
+    {
+      "t": 4.0,
+      "cara": null
+    },
+    {
+      "t": 4.5,
+      "cara": null
+    },
+    {
+      "t": 5.0,
+      "cara": null
+    },
+    {
+      "t": 5.5,
+      "cara": null
+    },
+    {
+      "t": 6.0,
+      "cara": null
+    },
+    {
+      "t": 6.5,
+      "cara": null
+    },
+    {
+      "t": 7.0,
+      "cara": null
+    },
+    {
+      "t": 7.5,
+      "cara": null
+    },
+    {
+      "t": 8.0,
+      "cara": null
+    },
+    {
+      "t": 8.5,
+      "cara": null
+    },
+    {
+      "t": 9.0,
+      "cara": null
+    },
+    {
+      "t": 9.5,
+      "cara": null
+    },
+    {
+      "t": 10.0,
+      "cara": null
+    },
+    {
+      "t": 10.5,
+      "cara": null
+    },
+    {
+      "t": 11.0,
+      "cara": null
+    },
+    {
+      "t": 11.5,
+      "cara": null
+    },
+    {
+      "t": 12.0,
+      "cara": null
+    },
+    {
+      "t": 12.5,
+      "cara": null
+    },
+    {
+      "t": 13.0,
+      "cara": null
+    },
+    {
+      "t": 13.5,
+      "cara": null
+    },
+    {
+      "t": 14.0,
+      "cara": null
+    },
+    {
+      "t": 14.5,
+      "cara": null
+    },
+    {
+      "t": 15.0,
+      "cara": null
+    },
+    {
+      "t": 15.5,
+      "cara": null
+    },
+    {
+      "t": 16.0,
+      "cara": null
+    },
+    {
+      "t": 16.5,
+      "cara": null
+    },
+    {
+      "t": 17.0,
+      "cara": null
+    }
+  ],
+  "resumen": {
+    "muestras": 35,
+    "con_cara": 0,
+    "sin_cara": 35,
+    "ojos_y_mediana": null,
+    "ojos_x_mediana": null,
+    "ojos_y_p10_p90": null,
+    "alto_cara_mediana": null,
+    "movimiento_px": null
+  }
+}

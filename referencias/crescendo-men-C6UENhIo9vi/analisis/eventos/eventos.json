@@ -1,0 +1,58 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\crescendo-men-C6UENhIo9vi\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 5.597007,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 167,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 2.666667,
+      "fin_s": 2.666667,
+      "pico_s": 2.666667,
+      "pico": 11.142,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "that",
+      "palabra_despues": "I",
+      "delta_palabra_ms": -7
+    },
+    {
+      "n": 2,
+      "inicio_s": 3.533333,
+      "fin_s": 3.533333,
+      "pico_s": 3.533333,
+      "pico": 21.799,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "that",
+      "palabra_despues": "I",
+      "delta_palabra_ms": 311
+    },
+    {
+      "n": 3,
+      "inicio_s": 4.5,
+      "fin_s": 4.5,
+      "pico_s": 4.5,
+      "pico": 13.852,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "like",
+      "palabra_despues": "that",
+      "delta_palabra_ms": 86
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 3,
+    "n_quietos": 0,
+    "n_cortes": 3,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 32.16,
+    "mediana_entre_eventos_s": 0.917,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

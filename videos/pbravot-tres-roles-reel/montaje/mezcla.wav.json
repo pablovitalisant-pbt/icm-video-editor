@@ -1,0 +1,64 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravot-tres-roles-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 58.593,
+    "integrado_lufs": -15.9,
+    "rango_lra": 2.4,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": -1.4
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 0.797,
+      "ganancia_db": -8.77,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 0.797
+    },
+    {
+      "tipo": "click",
+      "t": 8.996,
+      "ganancia_db": -19.16,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 8.996
+    },
+    {
+      "tipo": "click",
+      "t": 13.931,
+      "ganancia_db": -19.16,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 13.931
+    },
+    {
+      "tipo": "click",
+      "t": 25.281,
+      "ganancia_db": -19.16,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 25.281
+    },
+    {
+      "tipo": "pop",
+      "t": 56.609,
+      "ganancia_db": -5.1,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 56.609
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.9,
+    "rango_lra": 2.4,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": -3.5
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

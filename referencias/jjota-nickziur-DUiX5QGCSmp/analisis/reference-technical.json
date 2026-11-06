@@ -1,0 +1,64 @@
+{
+  "archivo": "reference.mp4",
+  "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\jjota-nickziur-DUiX5QGCSmp\\reference.mp4",
+  "tamano_bytes": 11391258,
+  "contenedor": {
+    "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duracion_s": 15.98,
+    "bitrate_bps": 5702757,
+    "n_pistas": 2
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "video",
+      "codec": "h264",
+      "duracion_s": 15.958333
+    },
+    {
+      "index": 1,
+      "tipo": "audio",
+      "codec": "aac",
+      "duracion_s": 15.98
+    }
+  ],
+  "video": {
+    "index": 0,
+    "codec": "h264",
+    "perfil": "High",
+    "pix_fmt": "yuv420p",
+    "ancho_guardado": 1080,
+    "alto_guardado": 1920,
+    "rotacion": 0,
+    "ancho": 1080,
+    "alto": 1920,
+    "relacion_aspecto": "9:16",
+    "fps_nominal": "24/1",
+    "fps_promedio": "24/1",
+    "fps": 24.0,
+    "cfr": true,
+    "n_frames": 383,
+    "duracion_s": 15.958333,
+    "bitrate_bps": 5509352
+  },
+  "audio": {
+    "index": 1,
+    "codec": "aac",
+    "sample_rate": 48000,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 194338,
+    "duracion_s": 15.98,
+    "loudness": {
+      "integrado_lufs": -14.1,
+      "rango_lra": 3.6,
+      "pico_verdadero_dbtp": -3.8
+    }
+  },
+  "tiempo": {
+    "base": "cfr",
+    "fps": 24.0,
+    "regla": "cuadro = floor(t * fps)",
+    "archivo_frames": null
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "fuente": "registro",
+  "ventana": {
+    "desde": "2026-10-28T10:49:36-03:00",
+    "hasta": "2026-10-28T14:43:31-03:00",
+    "aprobado": true
+  },
+  "sesiones": [
+    {
+      "ruta": "C:\\Users\\pablo\\.claude\\projects\\C--Users-pablo-Documents-icm-video-editor\\26fd08d9-43c7-42a4-a2aa-14a849488c9d.jsonl",
+      "formato": "claude-code",
+      "mensajes": 612,
+      "videos": [
+        "amalia-luna-barra-reel"
+      ],
+      "lineas_rotas": 0
+    },
+    {
+      "ruta": "C:\\Users\\pablo\\.claude\\projects\\C--Users-pablo-Documents-icm-video-editor\\26fd08d9-43c7-42a4-a2aa-14a849488c9d\\subagents\\agent-a73c3fd5eafd479d5.jsonl",
+      "formato": "claude-code",
+      "mensajes": 18,
+      "videos": [],
+      "lineas_rotas": 0
+    },
+    {
+      "ruta": "C:\\Users\\pablo\\.claude\\projects\\C--Users-pablo-Documents-icm-video-editor\\26fd08d9-43c7-42a4-a2aa-14a849488c9d\\subagents\\agent-ab6f9d08d481c72dd.jsonl",
+      "formato": "claude-code",
+      "mensajes": 16,
+      "videos": [],
+      "lineas_rotas": 0
+    }
+  ],
+  "por_modelo": {
+    "deepseek-flash": {
+      "mensajes": 646,
+      "entrada": 1011326,
+      "cache_escritura_5m": 0,
+      "cache_escritura_1h": 0,
+      "cache_lectura": 69572480,
+      "salida": 632064,
+      "en_punta": 0,
+      "pago": "api",
+      "usd_api": 0.7396547399999994
+    }
+  },
+  "usd_api": 0.7396547399999994,
+  "usd_plan_equivalente": 0,
+  "prorrateo": {},
+  "usd_pagado": 0.7396547399999994,
+  "por_etapa": [
+    {
+      "etapa": "inicio",
+      "vuelta": 1,
+      "mensajes": 2,
+      "usd_api": 0.0022500180000000003
+    },
+    {
+      "etapa": "B01",
+      "vuelta": 1,
+      "mensajes": 7,
+      "usd_api": 0.005165922
+    },
+    {
+      "etapa": "B03",
+      "vuelta": 1,
+      "mensajes": 6,
+      "usd_api": 0.010450787999999999
+    },
+    {
+      "etapa": "B04",
+      "vuelta": 1,
+      "mensajes": 0,
+      "usd_api": 0.0
+    },
+    {
+      "etapa": "B05",
+      "vuelta": 1,
+      "mensajes": 13,
+      "usd_api": 0.027906966
+    },
+    {
+      "etapa": "B06",
+      "vuelta": 1,
+      "mensajes": 7,
+      "usd_api": 0.010733784
+    },
+    {
+      "etapa": "B07",
+      "vuelta": 1,
+      "mensajes": 3,
+      "usd_api": 0.0019167719999999997
+    },
+    {
+      "etapa": "B08",
+      "vuelta": 1,
+      "mensajes": 5,
+      "usd_api": 0.0038633459999999997
+    },
+    {
+      "etapa": "B09",
+      "vuelta": 1,
+      "mensajes": 3,
+      "usd_api": 0.002321982
+    },
+    {
+      "etapa": "B10",
+      "vuelta": 1,
+      "mensajes": 6,
+      "usd_api": 0.004896228
+    },
+    {
+      "etapa": "B10b",
+      "vuelta": 1,
+      "mensajes": 199,
+      "usd_api": 0.2102971260000001
+    },
+    {
+      "etapa": "B10c",
+      "vuelta": 1,
+      "mensajes": 131,
+      "usd_api": 0.1348489080000001
+    },
+    {
+      "etapa": "B11",
+      "vuelta": 1,
+      "mensajes": 26,
+      "usd_api": 0.04058226000000001
+    },
+    {
+      "etapa": "U02",
+      "vuelta": 1,
+      "mensajes": 3,
+      "usd_api": 0.010045194
+    },
+    {
+      "etapa": "B05",
+      "vuelta": 2,
+      "mensajes": 18,
+      "usd_api": 0.020402885999999995
+    },
+    {
+      "etapa": "B06",
+      "vuelta": 2,
+      "mensajes": 5,
+      "usd_api": 0.006456228
+    },
+    {
+      "etapa": "B07",
+      "vuelta": 2,
+      "mensajes": 5,
+      "usd_api": 0.002473716
+    },
+    {
+      "etapa": "B10b",
+      "vuelta": 2,
+      "mensajes": 100,
+      "usd_api": 0.10889316599999994
+    },
+    {
+      "etapa": "B10c",
+      "vuelta": 2,
+      "mensajes": 90,
+      "usd_api": 0.11189985599999998
+    },
+    {
+      "etapa": "B11",
+      "vuelta": 2,
+      "mensajes": 12,
+      "usd_api": 0.020038361999999997
+    },
+    {
+      "etapa": "B12",
+      "vuelta": 1,
+      "mensajes": 0,
+      "usd_api": 0.0
+    },
+    {
+      "etapa": "sin etapa",
+      "vuelta": null,
+      "mensajes": 5,
+      "usd_api": 0.0042112320000000005
+    }
+  ],
+  "avisos": [],
+  "usd_por_min_trabajo": {
+    "deepseek-flash": 0.005936233868378808
+  }
+}

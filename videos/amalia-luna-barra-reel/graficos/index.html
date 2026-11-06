@@ -1,0 +1,464 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Playfair';src:url('../../../_sistema/fuentes/PlayfairDisplay-wght.ttf');font-weight:400 900;font-display:block}
+  @font-face{font-family:'PlayfairIt';src:url('../../../_sistema/fuentes/PlayfairDisplay-Italic-wght.ttf');font-weight:400 900;font-style:italic;font-display:block}
+  @font-face{font-family:'GreatVibes';src:url('../../../_sistema/fuentes/GreatVibes-Regular.ttf');font-weight:400;font-display:block}
+  @font-face{font-family:'Anton';src:url('../../../_sistema/fuentes/Anton-Regular.ttf');font-weight:400;font-display:block}
+  @font-face{font-family:'Inter';src:url('../../../_sistema/fuentes/Inter-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, clamp, rng } from '../../../_sistema/motor/anima.mjs';
+import { cargarPictogramas } from '../../../_sistema/motor/pictogramas.mjs';
+
+const g = document.getElementById('c').getContext('2d');
+const W = 1080, H = 1920;
+const C = { rosa: '#F8C4DC', magenta: '#C83070', neon: '#F870C0', medio: '#F888C0', blanco: '#FFFFFF', negro: '#141414' };
+const CIRUELA = 'rgba(70,20,45,0.62)';
+const HALO = 'rgba(248,112,192,0.85)';
+
+const letras = Promise.all([
+  '400 120px "Playfair"', '500 120px "Playfair"',
+  'italic 400 120px "PlayfairIt"', '400 120px "GreatVibes"',
+  '400 120px "Anton"', '800 120px "Inter"',
+].map((s) => document.fonts.load(s)));
+const pics = await cargarPictogramas('../../../_sistema/hyperframes/iconos/iconos-fill.svg');
+
+function vivo(t, t0, t1) {
+  const e = clamp(springDe(t - t0, 'ui'));
+  const s = t1 == null ? 0 : clamp(springDe(t - (t1 - 0.22), 'ui'));
+  return { a: clamp(e * 1.5) * (1 - s), dy: (1 - e) * 40 - s * 46 };
+}
+
+function ancho(texto, fuente, peso, tam) {
+  g.font = `${peso} ${tam}px "${fuente}"`;
+  return g.measureText(texto).width;
+}
+// reparte en renglones: el tamaño no se baja nunca (guia punto 3)
+function partir(texto, fuente, peso, tam, maxAncho) {
+  const out = [];
+  let act = '';
+  for (const w of texto.split(' ')) {
+    const p = act ? act + ' ' + w : w;
+    if (act && ancho(p, fuente, peso, tam) > maxAncho) { out.push(act); act = w; }
+    else act = p;
+  }
+  if (act) out.push(act);
+  return out;
+}
+
+function redondo(x, y, w, h, r) {
+  g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();
+}
+
+// serif palabra por palabra (96-130 px)
+function serif(texto, o, t, v) {
+  const tam = o.tam, fu = o.fuente || 'Playfair', pe = o.peso || 400, rot = ((o.rot || 0) * Math.PI) / 180;
+  const lineas = partir(texto, fu, pe, tam, o.maxAncho || 900);
+  let y = o.y;
+  for (let li = 0; li < lineas.length; li++) {
+    const ln = lineas[li];
+    g.save();
+    g.translate(o.x, y + v.dy);
+    g.rotate(rot);
+    const esp = ancho(' ', fu, pe, tam);
+    let x = 0;
+    ln.split(' ').forEach((w, i) => {
+      const e = clamp(springDe(t - (o.t0 + li * 0.22 + i * 0.08), 'ui'));
+      const anchoW = ancho(w, fu, pe, tam);
+      if (e > 0 && v.a > 0) {
+        g.save();
+        g.globalAlpha = v.a * e;
+        g.translate(x, (1 - e) * 36);
+        g.font = `${pe} ${tam}px "${fu}"`;
+        g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+        g.fillStyle = o.color || C.blanco;
+        g.shadowColor = CIRUELA; g.shadowBlur = 26; g.shadowOffsetY = 5;
+        g.fillText(w, 0, 0);
+        g.restore();
+      }
+      x += anchoW + esp;
+    });
+    g.restore();
+    y += tam * 1.18;
+  }
+}
+
+// caligráfica 170-240 px: se escribe con clip, núcleo magenta y halo del neón
+function escrita(texto, o, t, v) {
+  const p = clamp(springDe(t - o.t0, 'normal'));
+  if (p <= 0 || v.a <= 0) return;
+  const tam = o.tam, rot = ((o.rot || 0) * Math.PI) / 180;
+  const lineas = partir(texto, 'GreatVibes', 400, tam, o.maxAncho || 930);
+  let y = 0;
+  g.save();
+  g.globalAlpha = v.a;
+  g.translate(o.x, o.y + v.dy);
+  g.rotate(rot);
+  for (const ln of lineas) {
+    const w = ancho(ln, 'GreatVibes', 400, tam);
+    g.save();
+    g.beginPath(); g.rect(-24, -tam * 1.1, (w + 48) * p, tam * 1.6); g.clip();
+    g.font = `400 ${tam}px "GreatVibes"`;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = o.color || C.magenta;
+    g.shadowColor = HALO; g.shadowBlur = 46; g.shadowOffsetY = 0;
+    g.fillText(ln, 0, y);
+    g.shadowColor = CIRUELA; g.shadowBlur = 26; g.shadowOffsetY = 5;
+    g.fillText(ln, 0, y);
+    g.shadowBlur = 0; g.shadowOffsetY = 0;
+    g.fillText(ln, 0, y);
+    g.restore();
+    y += tam * 1.12;
+  }
+  g.restore();
+}
+
+// recortes de diario (280-340 px)
+function recorte(texto, o, t, v) {
+  const fuentes = [['Playfair', 900], ['Anton', 400], ['Inter', 900]];
+  const base = o.semilla || 1;
+  const glifos = [...texto].map((ch, i) => ({ ch, f: fuentes[Math.floor(rng(base + i * 17)() * 3)] }));
+  let tam = o.tam;
+  let total = 0;
+  for (const l of glifos) {
+    if (l.ch === ' ') { total += tam * 0.3; continue; }
+    g.font = `${l.f[1]} ${tam}px "${l.f[0]}"`;
+    total += g.measureText(l.ch).width + tam * 0.16;
+  }
+  if (total > o.ancho_max) tam *= o.ancho_max / total;
+  let cx = o.x, i = 0;
+  for (const l of glifos) {
+    if (l.ch === ' ') { cx += tam * 0.3; i++; continue; }
+    const e = clamp(springDe(t - (o.t0 + i * 0.03), 'jugueton'));
+    g.font = `${l.f[1]} ${tam}px "${l.f[0]}"`;
+    const cw = g.measureText(l.ch).width;
+    const w = cw + tam * 0.16, h = tam * 1.06;
+    if (e > 0 && v.a > 0) {
+      const paso = Math.floor(t * 8);
+      const giro = (rng(base * 97 + i * 13 + paso * 7)() - 0.5) * 6 + (rng(base + i * 3)() - 0.5) * 8;
+      g.save();
+      g.globalAlpha = clamp(e * 1.4) * v.a;
+      g.translate(cx + w / 2, o.y + h / 2 + v.dy + (1 - e) * -40 + Math.sin(t * 2 + i) * 2);
+      g.rotate((giro * Math.PI) / 180);
+      g.fillStyle = 'rgba(70,20,45,0.22)';
+      g.fillRect(-w / 2 + 5, -h / 2 + 7, w, h);
+      g.fillStyle = C.blanco;
+      g.fillRect(-w / 2, -h / 2, w, h);
+      g.fillStyle = C.negro;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(l.ch, 0, tam * 0.04);
+      g.restore();
+    }
+    cx += w;
+    i++;
+  }
+}
+
+// Inter 800 (76-96 px) sobre cajas blancas, una por renglón; la palabra fuerte en neón
+function cajas(texto, o, t, v) {
+  const tam = o.tam;
+  const lineas = o.filas || partir(texto, 'Inter', 800, tam, o.ancho_max || 860);
+  let y = o.y;
+  for (let k = 0; k < lineas.length; k++) {
+    const ln = lineas[k];
+    const e = clamp(springDe(t - (o.t0 + k * 0.14), 'ui'));
+    const w = ancho(ln, 'Inter', 800, tam) + 48;
+    const h = tam * 1.62;
+    if (e > 0 && v.a > 0) {
+      const x = (o.derecha ? o.derecha - w : o.x) + (1 - e) * 46, yy = y + v.dy + (1 - e) * 26;
+      g.save();
+      g.globalAlpha = v.a * clamp(e * 1.3);
+      g.fillStyle = 'rgba(70,20,45,0.18)';
+      redondo(x + 7, yy + 9, w, h, 20);
+      g.fillStyle = C.blanco;
+      redondo(x, yy, w, h, 20);
+      g.fillStyle = C.magenta;
+      g.fillRect(x + 18, yy + 12, 8, h - 24);
+      g.font = `800 ${tam}px "Inter"`;
+      g.textAlign = 'left'; g.textBaseline = 'middle';
+      let cx = x + 42;
+      const esp = ancho(' ', 'Inter', 800, tam);
+      ln.split(' ').forEach((pal) => {
+        const pw = ancho(pal, 'Inter', 800, tam);
+        g.fillStyle = o.fuerte && pal.replace(/[.,;:…]$/, '') === o.fuerte ? C.magenta : C.negro;
+        g.fillText(pal, cx, yy + h / 2 + 2);
+        cx += pw + esp;
+      });
+      g.restore();
+    }
+    y += h + 16;
+  }
+}
+
+// trazo de pincel: puntas redondas, se afina hacia la punta, arco leve, borde blanco
+function pincel(x1, y1, x2, y2, o, t, v) {
+  const p = clamp(springDe(t - o.t0, 'ui'));
+  if (p <= 0 || v.a <= 0) return;
+  const bow = o.bow == null ? 0.12 : o.bow;
+  const cx = (x1 + x2) / 2 - (y2 - y1) * bow, cy = (y1 + y2) / 2 + (x2 - x1) * bow;
+  const N = 64, pts = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N;
+    pts.push([(1 - u) ** 2 * x1 + 2 * (1 - u) * u * cx + u * u * x2,
+              (1 - u) ** 2 * y1 + 2 * (1 - u) * u * cy + u * u * y2]);
+  }
+  const n = Math.max(2, Math.round(N * p)), gs = o.grosor || 14, borde = o.borde == null ? 9 : o.borde;
+  g.save();
+  g.globalAlpha = v.a;
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.translate(0, v.dy);
+  g.shadowColor = 'rgba(70,20,45,0.30)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
+  for (const [col, w0] of [[C.blanco, gs + borde * 2], [o.color || C.magenta, gs]]) {
+    g.strokeStyle = col;
+    for (let i = 1; i <= n; i++) {
+      const u = i / N, af = 0.34 + 0.66 * (1 - u);
+      g.lineWidth = w0 * af;
+      g.beginPath();
+      g.moveTo(pts[i - 1][0], pts[i - 1][1]);
+      g.lineTo(pts[i][0], pts[i][1]);
+      g.stroke();
+    }
+  }
+  g.restore();
+}
+
+function flecha(x1, y1, x2, y2, o, t, v) {
+  const p = clamp(springDe(t - o.t0, 'ui'));
+  if (p <= 0 || v.a <= 0) return;
+  pincel(x1, y1, x1 + (x2 - x1) * p, y1 + (y2 - y1) * p, o, t, v);
+  if (p > 0.9) {
+    const ang = Math.atan2(y2 - y1, x2 - x1), L = o.punta || 56, a = 0.44;
+    g.save();
+    g.globalAlpha = v.a;
+    g.translate(0, v.dy);
+    g.beginPath();
+    g.moveTo(x2, y2);
+    g.lineTo(x2 - Math.cos(ang - a) * L, y2 - Math.sin(ang - a) * L);
+    g.lineTo(x2 - Math.cos(ang + a) * L, y2 - Math.sin(ang + a) * L);
+    g.closePath();
+    g.shadowColor = 'rgba(70,20,45,0.30)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
+    g.strokeStyle = C.blanco; g.lineWidth = 20; g.lineJoin = 'round'; g.stroke();
+    g.fillStyle = o.color || C.magenta;
+    g.fill();
+    g.restore();
+  }
+}
+
+function pelota(x, y, r, o, t, v) {
+  const e = clamp(springDe(t - o.t0, 'jugueton'));
+  if (e <= 0 || v.a <= 0) return;
+  g.save();
+  g.globalAlpha = clamp(e * 1.4) * v.a;
+  g.translate(x, y + v.dy);
+  const s = 0.55 + 0.45 * e;
+  g.scale(s, s);
+  g.shadowColor = 'rgba(70,20,45,0.30)'; g.shadowBlur = 20; g.shadowOffsetY = 9;
+  g.fillStyle = C.blanco;
+  g.beginPath(); g.arc(0, 0, r + 12, 0, 7); g.fill();
+  g.shadowBlur = 0; g.shadowOffsetY = 0;
+  const gr = g.createRadialGradient(-r * 0.35, -r * 0.42, r * 0.12, 0, 0, r);
+  gr.addColorStop(0, '#FFE3EE'); gr.addColorStop(0.55, C.rosa); gr.addColorStop(1, '#E874AC');
+  g.fillStyle = gr;
+  g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.8)';
+  g.beginPath(); g.ellipse(-r * 0.38, -r * 0.44, r * 0.3, r * 0.16, -0.6, 0, 7); g.fill();
+  g.restore();
+}
+
+function sticker(nombre, o, t, v) {
+  const e = clamp(springDe(t - o.t0, 'jugueton'));
+  if (e <= 0 || v.a <= 0) return;
+  const img = pics.imagen(nombre, {
+    px: o.px, silueta: o.color || C.neon,
+    recorte: { borde: 12, color: C.blanco, sombra: { x: 0, y: 5, blur: 10, color: 'rgba(70,20,45,0.26)' } },
+  });
+  const lat = 1 + Math.sin(t * 2.1 + (o.fase || 0)) * 0.035;
+  const giro = o.giro == null ? Math.sin(t * 1.5 + (o.fase || 0)) * 6 : o.giro;
+  g.save();
+  g.globalAlpha = clamp(e * 1.4) * v.a;
+  g.translate(o.x, o.y + v.dy);
+  g.rotate((giro * Math.PI) / 180);
+  const s = (0.6 + 0.4 * e) * lat * (o.px / img.width);
+  g.drawImage(img, (-img.width * s) / 2, (-img.height * s) / 2, img.width * s, img.height * s);
+  g.restore();
+}
+
+function puntos(x, y, r, o, t, v) {
+  const e = clamp(springDe(t - o.t0, 'ui'));
+  if (e <= 0 || v.a <= 0) return;
+  g.save();
+  g.globalAlpha = v.a * clamp(e * 1.3);
+  g.translate(0, v.dy);
+  g.fillStyle = C.blanco;
+  g.beginPath(); g.arc(x, y, r + 8, 0, 7); g.fill();
+  g.fillStyle = C.magenta;
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  g.restore();
+}
+
+// ---- pantalla rosa: el cuadro lleno de rosa bebé y una mancha líquida que abre la sala ----
+function rosa(t, tIni, tAbre, tFin, cx, cy, Rmax) {
+  if (t < tIni || t >= tFin) return;
+  const p = t < tAbre ? 0 : clamp(springDe(t - tAbre, 'pesado'));
+  g.save();
+  g.fillStyle = C.rosa;
+  if (p <= 0) { g.fillRect(0, 0, W, H); g.restore(); return; }
+  const R = p * Rmax;
+  g.beginPath();
+  g.rect(0, 0, W, H);
+  const n = 84;
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const rr = R * (1 + 0.05 * Math.sin(7 * a + 1.3) + 0.035 * Math.sin(11 * a - 0.7));
+    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * 1.18;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.closePath();
+  g.fill('evenodd');
+  g.restore();
+}
+function portada(t) { rosa(t, 0, 0.95, 1.95, 540, 1180, 1050); }
+function paso(t) { rosa(t, 25.4, 26.4, 27.8, 540, 900, 1150); }
+
+// ---- los gráficos de cada momento ----
+
+function b1(t) {
+  if (t >= 9.5) return;
+  let v = vivo(t, 0, 2.433);
+  serif('Cómo tener', { x: 96, y: 380, tam: 104, fuente: 'PlayfairIt', t0: 0.02, maxAncho: 800 }, t, v);
+  serif('piernas fuertes', { x: 88, y: 520, tam: 126, peso: 500, t0: 0.14, maxAncho: 900 }, t, v);
+  escrita('y mejor postura', { x: 84, y: 720, tam: 190, rot: -5, t0: 0.42 }, t, v);
+
+  v = vivo(t, 2.433, 3.933);
+  serif('Solo necesitas', { x: 96, y: 380, tam: 110, peso: 500, t0: 2.433 }, t, v);
+  cajas('una barra…', { x: 104, y: 530, tam: 92, fuerte: 'barra', t0: 2.6 }, t, v);
+  pincel(110, 780, 760, 764, { t0: 2.9, color: C.magenta, grosor: 16, bow: 0.06 }, t, v);
+  pincel(150, 900, 150, 772, { t0: 3.05, color: C.magenta, grosor: 14, bow: 0 }, t, v);
+  pincel(720, 900, 720, 772, { t0: 3.1, color: C.magenta, grosor: 14, bow: 0 }, t, v);
+
+  v = vivo(t, 3.933, 9.5);
+  escrita('o el respaldo', { x: 84, y: 540, tam: 180, rot: -5, t0: 3.933 }, t, v);
+  serif('de una silla.', { x: 120, y: 720, tam: 118, fuente: 'PlayfairIt', t0: 4.35 }, t, v);
+  sticker('chair', { x: 300, y: 1380, px: 380, t0: 4.7, color: C.neon, fase: 0.4 }, t, v);
+}
+
+function b2(t) {
+  if (t < 9.9 || t >= 19.5) return;
+  let v = vivo(t, 9.9, 11.4);
+  recorte('1', { x: 80, y: 330, tam: 300, ancho_max: 230, t0: 9.9, semilla: 3 }, t, v);
+  serif('equilibrio', { x: 600, y: 360, tam: 100, peso: 500, t0: 10.02, maxAncho: 470 }, t, v);
+  escrita('en passé', { x: 590, y: 545, tam: 180, rot: -5, t0: 10.35 }, t, v);
+
+  v = vivo(t, 11.4, 13.133);
+  cajas('La rodilla mira hacia afuera.', { filas: ['La rodilla', 'mira hacia afuera.'], derecha: 1040, y: 210, tam: 80, fuerte: 'afuera', t0: 11.4 }, t, v);
+  flecha(700, 470, 560, 690, { t0: 11.9, color: C.magenta, grosor: 16, bow: -0.18 }, t, v);
+
+  v = vivo(t, 13.133, 19.5);
+  escrita('El brazo sube', { x: 90, y: 460, tam: 175, rot: -4, t0: 13.133 }, t, v);
+  cajas('sin que suban los hombros.', { filas: ['sin que', 'suban', 'los', 'hombros.'], derecha: 1040, y: 560, tam: 92, fuerte: 'hombros', t0: 13.7 }, t, v);
+}
+
+function b3(t) {
+  if (t < 19.9 || t >= 25) return;
+  let v = vivo(t, 19.9, 21.4);
+  recorte('2', { x: 80, y: 330, tam: 300, ancho_max: 230, t0: 19.9, semilla: 5 }, t, v);
+  serif('arabesque', { x: 360, y: 430, tam: 112, peso: 500, t0: 20.02, maxAncho: 660 }, t, v);
+  escrita('inclinado', { x: 360, y: 640, tam: 190, rot: -5, t0: 20.4 }, t, v);
+
+  v = vivo(t, 21.4, 23.367);
+  cajas('Torso y pierna en una sola línea.', { x: 90, y: 340, tam: 84, fuerte: 'línea', ancho_max: 820, t0: 21.4 }, t, v);
+  pincel(110, 770, 960, 620, { t0: 21.85, color: C.magenta, grosor: 16, bow: 0.05 }, t, v);
+  puntos(110, 770, 16, { t0: 22.05 }, t, v);
+  puntos(960, 620, 16, { t0: 22.15 }, t, v);
+
+  v = vivo(t, 23.367, 25);
+  serif('Como un', { x: 471, y: 320, tam: 104, fuente: 'PlayfairIt', t0: 23.367 }, t, v);
+  escrita('balancín', { x: 471, y: 540, tam: 170, rot: -6, t0: 23.55 }, t, v);
+  pincel(110, 1720, 470, 1640, { t0: 23.9, color: C.magenta, grosor: 16, bow: -0.05 }, t, v);
+  g.save();
+  const e = clamp(springDe(t - 24.05, 'jugueton'));
+  if (e > 0 && v.a > 0) {
+    g.globalAlpha = v.a * e;
+    g.translate(290, 1700 + v.dy);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(50, 110); g.lineTo(-50, 110); g.closePath();
+    g.shadowColor = 'rgba(70,20,45,0.30)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
+    g.strokeStyle = C.blanco; g.lineWidth = 20; g.lineJoin = 'round'; g.stroke();
+    g.fillStyle = C.magenta; g.fill();
+  }
+  g.restore();
+}
+
+function b4(t) {
+  if (t < 25.4 || t >= 30) return;
+  let v = vivo(t, 25.4, 27.233);
+  serif('La pierna sube', { x: 96, y: 380, tam: 106, peso: 500, t0: 25.4, maxAncho: 900 }, t, v);
+  escrita('desde el glúteo', { x: 96, y: 560, tam: 172, rot: -4, t0: 25.8 }, t, v);
+  sticker('arrow-up', { x: 900, y: 760, px: 340, t0: 26.15, color: C.neon, fase: 1.2 }, t, v);
+
+  v = vivo(t, 27.233, 30);
+  recorte('no', { x: 80, y: 360, tam: 300, ancho_max: 340, t0: 27.233, semilla: 11 }, t, v);
+  serif('desde la espalda.', { x: 560, y: 440, tam: 98, peso: 500, t0: 27.4, maxAncho: 440 }, t, v);
+  pincel(550, 700, 1010, 680, { t0: 27.85, color: C.magenta, grosor: 18, bow: 0.1 }, t, v);
+}
+
+function b5(t) {
+  if (t < 30.4 || t >= 37) return;
+  let v = vivo(t, 30.4, 31.7);
+  recorte('3', { x: 80, y: 330, tam: 300, ancho_max: 230, t0: 30.4, semilla: 13 }, t, v);
+  serif('plié en', { x: 360, y: 430, tam: 112, peso: 500, t0: 30.5, maxAncho: 620 }, t, v);
+  escrita('segunda', { x: 360, y: 640, tam: 195, rot: -5, t0: 30.9 }, t, v);
+
+  v = vivo(t, 31.7, 34.3);
+  cajas('Rodillas en la misma dirección que los pies.', { x: 90, y: 340, tam: 82, fuerte: 'dirección', ancho_max: 700, t0: 31.7 }, t, v);
+  flecha(560, 1290, 690, 1470, { t0: 32.2, color: C.magenta, grosor: 14, bow: 0.14 }, t, v);
+  flecha(820, 1290, 930, 1480, { t0: 32.35, color: C.magenta, grosor: 14, bow: 0.14 }, t, v);
+
+  v = vivo(t, 34.3, 37);
+  serif('Y la espalda,', { x: 96, y: 390, tam: 102, fuente: 'PlayfairIt', t0: 34.3, maxAncho: 640 }, t, v);
+  escrita('larga', { x: 120, y: 600, tam: 230, rot: -6, t0: 34.6 }, t, v);
+  pincel(620, 560, 610, 940, { t0: 34.95, color: C.magenta, grosor: 16, bow: 0.06 }, t, v);
+  puntos(620, 560, 15, { t0: 35.1 }, t, v);
+  puntos(610, 940, 15, { t0: 35.2 }, t, v);
+}
+
+function b6(t) {
+  if (t < 37.4 || t >= 46) return;
+  let v = vivo(t, 37.4, 40.367);
+  recorte('4', { x: 80, y: 330, tam: 300, ancho_max: 230, t0: 37.4, semilla: 17 }, t, v);
+  serif('relevés', { x: 360, y: 430, tam: 120, peso: 500, t0: 37.5, maxAncho: 620 }, t, v);
+  cajas('con una pelota entre los tobillos.', { x: 90, y: 700, tam: 80, fuerte: 'pelota', ancho_max: 580, t0: 37.85 }, t, v);
+  pelota(300, 1600, 150, { t0: 38.6 }, t, v);
+
+  v = vivo(t, 40.367, 42.133);
+  escrita('Aquí trabajan', { x: 96, y: 500, tam: 172, rot: -4, t0: 40.367 }, t, v);
+  serif('las pantorrillas', { x: 110, y: 730, tam: 104, peso: 500, t0: 40.8, maxAncho: 880 }, t, v);
+
+  v = vivo(t, 42.133, 46);
+  cajas('y la parte interna del muslo.', { x: 90, y: 380, tam: 84, fuerte: 'interna', ancho_max: 800, t0: 42.133 }, t, v);
+}
+
+function b7(t) {
+  if (t < 46.05) return;
+  const v = vivo(t, 46.05, null);
+  serif('Sígueme', { x: 110, y: 440, tam: 120, fuente: 'PlayfairIt', t0: 46.05, maxAncho: 800 }, t, v);
+  escrita('para más', { x: 120, y: 660, tam: 220, rot: -6, t0: 46.75 }, t, v);
+  sticker('heart', { x: 900, y: 470, px: 260, t0: 47.0, color: C.rosa, fase: 2.6 }, t, v);
+  sticker('star', { x: 880, y: 780, px: 230, t0: 47.2, color: C.neon, fase: 0.2 }, t, v);
+  sticker('sparkle', { x: 760, y: 1060, px: 160, t0: 47.45, color: C.rosa, fase: 1.7 }, t, v);
+}
+
+window.seek = async (t) => {
+  await letras;
+  const base = await fondo(t);
+  const per = await persona(t);
+  g.clearRect(0, 0, W, H);
+  g.globalAlpha = 1;
+  g.drawImage(base, 0, 0, W, H);
+  portada(t); paso(t);
+  b1(t); b2(t); b3(t); b4(t); b5(t); b6(t); b7(t);
+  g.globalAlpha = 1;
+  g.drawImage(per, 0, 0, W, H);
+};
+</script>

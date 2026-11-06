@@ -1,0 +1,154 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\edgarblessyou-DdHgeueyOug\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 22.640998,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 678,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 1.233333,
+      "fin_s": 1.233333,
+      "pico_s": 1.233333,
+      "pico": 6.765,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "Yeah,",
+      "delta_palabra_ms": 7054
+    },
+    {
+      "n": 2,
+      "inicio_s": 3.2,
+      "fin_s": 3.2,
+      "pico_s": 3.2,
+      "pico": 15.551,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "Yeah,",
+      "delta_palabra_ms": 5087
+    },
+    {
+      "n": 3,
+      "inicio_s": 5.966667,
+      "fin_s": 5.966667,
+      "pico_s": 5.966667,
+      "pico": 14.069,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": "Yeah,",
+      "delta_palabra_ms": 2320
+    },
+    {
+      "n": 4,
+      "inicio_s": 8.633333,
+      "fin_s": 8.633333,
+      "pico_s": 8.633333,
+      "pico": 6.335,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Yeah,",
+      "palabra_despues": "so",
+      "delta_palabra_ms": 195
+    },
+    {
+      "n": 5,
+      "inicio_s": 10.833333,
+      "fin_s": 10.833333,
+      "pico_s": 10.833333,
+      "pico": 17.273,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "my",
+      "palabra_despues": "love",
+      "delta_palabra_ms": -44
+    },
+    {
+      "n": 6,
+      "inicio_s": 12.833333,
+      "fin_s": 12.833333,
+      "pico_s": 12.833333,
+      "pico": 16.261,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "away?",
+      "palabra_despues": "So",
+      "delta_palabra_ms": 897
+    },
+    {
+      "n": 7,
+      "inicio_s": 14.7,
+      "fin_s": 14.833333,
+      "pico_s": 14.833333,
+      "pico": 5.233,
+      "n_cuadros": 2,
+      "clase": "animacion",
+      "palabra_antes": "say",
+      "palabra_despues": "hey,",
+      "delta_palabra_ms": -190
+    },
+    {
+      "n": 8,
+      "inicio_s": 16.733333,
+      "fin_s": 16.733333,
+      "pico_s": 16.733333,
+      "pico": 12.943,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "hey,",
+      "palabra_despues": "yeah",
+      "delta_palabra_ms": 19
+    },
+    {
+      "n": 9,
+      "inicio_s": 18.0,
+      "fin_s": 18.0,
+      "pico_s": 18.0,
+      "pico": 16.515,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "yeah",
+      "palabra_despues": null,
+      "delta_palabra_ms": -1248
+    },
+    {
+      "n": 10,
+      "inicio_s": 19.866667,
+      "fin_s": 19.866667,
+      "pico_s": 19.866667,
+      "pico": 18.812,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "yeah",
+      "palabra_despues": null,
+      "delta_palabra_ms": -3115
+    },
+    {
+      "n": 11,
+      "inicio_s": 21.8,
+      "fin_s": 21.8,
+      "pico_s": 21.8,
+      "pico": 16.408,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "yeah",
+      "palabra_despues": null,
+      "delta_palabra_ms": -5048
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 11,
+    "n_quietos": 0,
+    "n_cortes": 10,
+    "n_animaciones": 1,
+    "eventos_por_minuto": 29.151,
+    "mediana_entre_eventos_s": 1.983,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

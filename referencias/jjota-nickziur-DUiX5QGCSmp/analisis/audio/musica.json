@@ -1,0 +1,27 @@
+{
+  "resto": "referencias\\jjota-nickziur-DUiX5QGCSmp\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "voz": "referencias\\jjota-nickziur-DUiX5QGCSmp\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "duracion_s": 16.0,
+  "voz_ref_dbfs": -16.1,
+  "tramos": [
+    {
+      "desde_s": 0.5,
+      "tonal": 0.49,
+      "hasta_s": 15.5,
+      "pulso": 0.63,
+      "nivel_dbfs": -28.5,
+      "bajo_la_voz_db": 12.5
+    }
+  ],
+  "tempo_bpm": 113.2,
+  "cobertura": 0.938,
+  "hay_musica": true,
+  "bajo_la_voz": null,
+  "constantes": {
+    "nivel_bajo_voz_ref_db": 26,
+    "nivel_bajo_voz_ventana_db": 22,
+    "tonal_min": 0.45,
+    "pulso_min": 0.5,
+    "cobertura_min": 0.25
+  }
+}

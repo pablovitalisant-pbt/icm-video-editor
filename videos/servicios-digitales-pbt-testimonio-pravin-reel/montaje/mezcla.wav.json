@@ -1,0 +1,288 @@
+{
+  "voz": {
+    "archivo": "videos\\servicios-digitales-pbt-testimonio-pravin-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 57.506,
+    "integrado_lufs": -15.7,
+    "rango_lra": 1.7,
+    "piso_lufs": -16.5,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 0.0,
+      "ganancia_db": -8.57,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 0.0
+    },
+    {
+      "tipo": "whoosh",
+      "t": 0.978,
+      "ganancia_db": -12.64,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 0.978
+    },
+    {
+      "tipo": "pop",
+      "t": 0.978,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 0.978
+    },
+    {
+      "tipo": "whoosh",
+      "t": 9.56,
+      "ganancia_db": -12.64,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 9.56
+    },
+    {
+      "tipo": "pop",
+      "t": 9.56,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 9.56
+    },
+    {
+      "tipo": "pop",
+      "t": 13.501,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 13.501
+    },
+    {
+      "tipo": "whoosh",
+      "t": 14.337,
+      "ganancia_db": -12.64,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 14.337
+    },
+    {
+      "tipo": "pop",
+      "t": 14.337,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 14.337
+    },
+    {
+      "tipo": "click",
+      "t": 17.592,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 17.592
+    },
+    {
+      "tipo": "click",
+      "t": 20.015,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 20.015
+    },
+    {
+      "tipo": "click",
+      "t": 21.416,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 21.416
+    },
+    {
+      "tipo": "click",
+      "t": 22.337,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 22.337
+    },
+    {
+      "tipo": "click",
+      "t": 23.478,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 23.478
+    },
+    {
+      "tipo": "pop",
+      "t": 25.43,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 25.43
+    },
+    {
+      "tipo": "whoosh",
+      "t": 27.179,
+      "ganancia_db": -12.64,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 27.179
+    },
+    {
+      "tipo": "pop",
+      "t": 28.32,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 28.32
+    },
+    {
+      "tipo": "ding",
+      "t": 31.301,
+      "ganancia_db": -14.79,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 31.301
+    },
+    {
+      "tipo": "whoosh",
+      "t": 32.678,
+      "ganancia_db": -12.64,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 32.678
+    },
+    {
+      "tipo": "pop",
+      "t": 32.678,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 32.678
+    },
+    {
+      "tipo": "ding",
+      "t": 34.059,
+      "ganancia_db": -14.79,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 34.059
+    },
+    {
+      "tipo": "whoosh",
+      "t": 36.306,
+      "ganancia_db": -12.64,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 36.306
+    },
+    {
+      "tipo": "pop",
+      "t": 37.032,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 37.032
+    },
+    {
+      "tipo": "click",
+      "t": 39.308,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 39.308
+    },
+    {
+      "tipo": "ding",
+      "t": 40.488,
+      "ganancia_db": -14.79,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 40.488
+    },
+    {
+      "tipo": "whoosh",
+      "t": 42.972,
+      "ganancia_db": -12.64,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 42.972
+    },
+    {
+      "tipo": "pop",
+      "t": 45.474,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 45.474
+    },
+    {
+      "tipo": "ding",
+      "t": 46.474,
+      "ganancia_db": -14.79,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 46.474
+    },
+    {
+      "tipo": "whoosh",
+      "t": 48.825,
+      "ganancia_db": -12.64,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 48.825
+    },
+    {
+      "tipo": "pop",
+      "t": 49.606,
+      "ganancia_db": -8.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 49.606
+    },
+    {
+      "tipo": "click",
+      "t": 51.628,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 51.628
+    },
+    {
+      "tipo": "click",
+      "t": 53.365,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 53.365
+    },
+    {
+      "tipo": "click",
+      "t": 55.046,
+      "ganancia_db": -18.96,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 55.046
+    },
+    {
+      "tipo": "ding",
+      "t": 56.587,
+      "ganancia_db": -14.79,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 56.587
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.7,
+    "rango_lra": 1.8,
+    "piso_lufs": -16.5,
+    "pico_verdadero_dbtp": -3.9
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

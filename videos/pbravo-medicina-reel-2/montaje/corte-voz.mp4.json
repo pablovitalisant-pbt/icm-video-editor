@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\pbravo-medicina-reel-2\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\pbravo-medicina-reel-2\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -15.7,
+    "lra": 3.3,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -11.8,
+    "rango_lra": 3.1,
+    "piso_lufs": -13.3,
+    "pico_verdadero_dbtp": 0.1
+  },
+  "salida": {
+    "integrado_lufs": -15.7,
+    "rango_lra": 3.1,
+    "piso_lufs": -17.2,
+    "pico_verdadero_dbtp": -3.9
+  },
+  "rama": "sin_compresor",
+  "margen_db": null,
+  "ganancia_db": -3.9,
+  "bajada_limitador_db": 0.8,
+  "aviso": null,
+  "cumple": true
+}

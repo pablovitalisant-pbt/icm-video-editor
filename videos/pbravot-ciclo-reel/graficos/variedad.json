@@ -1,0 +1,121 @@
+{
+  "momentos": [
+    {
+      "id": "g01",
+      "desde_s": 0.0,
+      "hasta_s": 2.558,
+      "caja": [
+        0.0,
+        0.45099999999999996,
+        1.0,
+        0.5489999999999999
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": null,
+      "dif_con_anterior": null,
+      "repite": null,
+      "espejo": null
+    },
+    {
+      "id": "g02",
+      "desde_s": 2.908,
+      "hasta_s": 10.036,
+      "caja": [
+        0.0,
+        0.469,
+        1.0,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.9672,
+      "dif_con_anterior": 23.6287,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g03",
+      "desde_s": 10.386,
+      "hasta_s": 31.276,
+      "caja": [
+        0.0,
+        0.469,
+        0.8795,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.8795,
+      "dif_con_anterior": 23.4326,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g04",
+      "desde_s": 31.626,
+      "hasta_s": 38.622,
+      "caja": [
+        0.0,
+        0.4755,
+        1.0,
+        0.5245
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.87,
+      "dif_con_anterior": 23.9651,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g05",
+      "desde_s": 38.972,
+      "hasta_s": 45.8,
+      "caja": [
+        0.0,
+        0.469,
+        1.0,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.9878,
+      "dif_con_anterior": 14.6901,
+      "repite": true,
+      "espejo": false
+    },
+    {
+      "id": "g06",
+      "desde_s": 46.15,
+      "hasta_s": 57.464,
+      "caja": [
+        0.0,
+        0.469,
+        0.922,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.922,
+      "dif_con_anterior": 19.0773,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g07",
+      "desde_s": 57.814,
+      "hasta_s": 66.591,
+      "caja": [
+        0.0,
+        0.47,
+        0.944,
+        0.53
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.9749,
+      "dif_con_anterior": 22.1777,
+      "repite": false,
+      "espejo": false
+    }
+  ],
+  "repetidos": 1,
+  "distintos": 5,
+  "tipos": {
+    "media-abajo": 7
+  }
+}

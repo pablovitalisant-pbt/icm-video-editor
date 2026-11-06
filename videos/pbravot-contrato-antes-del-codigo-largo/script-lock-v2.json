@@ -1,0 +1,803 @@
+{
+ "version": 2,
+ "aprobado": "2026-10-12 Pablo (opcion 1, con repaso)",
+ "tramos": [
+  {
+   "n": 1,
+   "funcion": "HOOK",
+   "desde": 7.074,
+   "hasta": 14.26,
+   "texto": "Cuando estás haciendo tu aplicación con Inteligencia Artificial, podrías pedirle algo como agrega un botón para exportar mis pedidos.",
+   "oracion": 1
+  },
+  {
+   "n": 2,
+   "funcion": "HOOK",
+   "desde": 14.28,
+   "hasta": 14.3,
+   "texto": "Y",
+   "oracion": 2
+  },
+  {
+   "n": 3,
+   "funcion": "HOOK",
+   "desde": 15.021,
+   "hasta": 24.468,
+   "texto": "la Inteligencia Artificial lo va a hacer, pero es muy probable que exporte todos los pedidos, aunque tú solo querías exportar los que aparecían en la pantalla.",
+   "oracion": 3
+  },
+  {
+   "n": 4,
+   "funcion": "HOOK",
+   "desde": 24.488,
+   "hasta": 26.57,
+   "texto": "¿Y entonces qué pasó en este caso?",
+   "oracion": 4
+  },
+  {
+   "n": 5,
+   "funcion": "HOOK",
+   "desde": 26.59,
+   "hasta": 28.812,
+   "texto": "¿Será que la Inteligencia Artificial falló?",
+   "oracion": 5
+  },
+  {
+   "n": 6,
+   "funcion": "HOOK",
+   "desde": 29.653,
+   "hasta": 35.738,
+   "texto": "Bueno, tal vez, pero lo más probable es que realmente nunca le dijiste con claridad qué cosa tenía que hacer.",
+   "oracion": 6
+  },
+  {
+   "n": 7,
+   "funcion": "PROMESA / loop abierto",
+   "desde": 37.006,
+   "hasta": 41.708,
+   "texto": "En el método pebrabot, antes del código hay una pausa obligatoria.",
+   "oracion": 7
+  },
+  {
+   "n": 8,
+   "funcion": "PROMESA / loop abierto",
+   "desde": 43.088,
+   "hasta": 49.231,
+   "texto": "Hoy te voy a mostrar qué cosas deben quedar claras antes de que la IA se ponga a programar.",
+   "oracion": 8
+  },
+  {
+   "n": 9,
+   "funcion": "PROMESA / loop abierto",
+   "desde": 50.271,
+   "hasta": 54.272,
+   "texto": "Así que vamos a usar el mismo ejemplo del principio, exportar pedidos.",
+   "oracion": 9
+  },
+  {
+   "n": 10,
+   "funcion": "PROMESA / loop abierto",
+   "desde": 55.313,
+   "hasta": 63.816,
+   "texto": "Al final vas a poder hacer tres preguntas para revisar si una tarea está lista para pasar a código o si todavía falta responder algunas dudas.",
+   "oracion": 10
+  },
+  {
+   "n": 11,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 65.822,
+   "hasta": 69.945,
+   "texto": "Si tú le dices a la IA, agrega un botón para exportar.",
+   "oracion": 11
+  },
+  {
+   "n": 12,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 70.766,
+   "hasta": 73.7,
+   "texto": "Parece que está muy clara la instrucción, pero no lo está.",
+   "oracion": 12
+  },
+  {
+   "n": 13,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 89.559,
+   "hasta": 96.584,
+   "texto": "Con una indicación así tan genérica, en realidad no sabes si va a exportar todos los pedidos o",
+   "oracion": 15
+  },
+  {
+   "n": 14,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 97.564,
+   "hasta": 100.406,
+   "texto": "si solo va a exportar los pedidos que filtraste",
+   "oracion": 16
+  },
+  {
+   "n": 15,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 101.107,
+   "hasta": 105.47,
+   "texto": "o si el archivo lo va a exportar en Excel o en CSV",
+   "oracion": 17
+  },
+  {
+   "n": 16,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 106.53,
+   "hasta": 113.135,
+   "texto": "o quién puede usar ese botón de exportar, puede usarlo todos los usuarios o solo alguna o usuarios de la aplicación.",
+   "oracion": 18
+  },
+  {
+   "n": 17,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 114.296,
+   "hasta": 118.979,
+   "texto": "Te das cuenta entonces si no respondes estas preguntas, alguien va a tener que adivinar.",
+   "oracion": 19
+  },
+  {
+   "n": 18,
+   "funcion": "CONTEXTO / CONTRASTE",
+   "desde": 120.109,
+   "hasta": 126.235,
+   "texto": "Y si nadie hace estas preguntas, la inteligencia artificial va a tomar esas decisiones por ti.",
+   "oracion": 20
+  },
+  {
+   "n": 19,
+   "funcion": "REVELACION / concepto con nombre",
+   "desde": 127.657,
+   "hasta": 132.962,
+   "texto": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato.",
+   "oracion": 21
+  },
+  {
+   "n": 20,
+   "funcion": "REVELACION / concepto con nombre",
+   "desde": 134.223,
+   "hasta": 141.809,
+   "texto": "Un contrato es un acuerdo claro sobre lo que se va a construir y cómo sabremos si es que quedó bien o no quedó bien.",
+   "oracion": 22
+  },
+  {
+   "n": 21,
+   "funcion": "REVELACION / concepto con nombre",
+   "desde": 142.53,
+   "hasta": 147.394,
+   "texto": "No es un documento para impresionar a nadie, es una forma de evitar los malentendidos.",
+   "oracion": 23
+  },
+  {
+   "n": 22,
+   "funcion": "REVELACION / concepto con nombre",
+   "desde": 147.414,
+   "hasta": 148.455,
+   "texto": "¿Te das cuenta?",
+   "oracion": 24
+  },
+  {
+   "n": 23,
+   "funcion": "REVELACION / concepto con nombre",
+   "desde": 148.475,
+   "hasta": 150.376,
+   "texto": "El típico, ah, es que yo pensé.",
+   "oracion": 25
+  },
+  {
+   "n": 24,
+   "funcion": "REVELACION / concepto con nombre",
+   "desde": 151.077,
+   "hasta": 152.318,
+   "texto": "Yo pensé que hacía otra cosa.",
+   "oracion": 26
+  },
+  {
+   "n": 25,
+   "funcion": "DEMOSTRACION",
+   "desde": 153.259,
+   "hasta": 156.541,
+   "texto": "Para nuestro ejemplo, el contrato podría decir algo así.",
+   "oracion": 27
+  },
+  {
+   "n": 26,
+   "funcion": "DEMOSTRACION",
+   "desde": 158.022,
+   "hasta": 163.367,
+   "texto": "El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros.",
+   "oracion": 28
+  },
+  {
+   "n": 27,
+   "funcion": "DEMOSTRACION",
+   "desde": 164.497,
+   "hasta": 166.118,
+   "texto": "El archivo va a descargar",
+   "oracion": 29
+  },
+  {
+   "n": 28,
+   "funcion": "DEMOSTRACION",
+   "desde": 166.919,
+   "hasta": 168.66,
+   "texto": "en formato CSV.",
+   "oracion": 30
+  },
+  {
+   "n": 29,
+   "funcion": "DEMOSTRACION",
+   "desde": 169.74,
+   "hasta": 176.364,
+   "texto": "Y si no hay pedidos en pantalla, la aplicación va a mostrar un mensaje y no va a descargar un archivo vacío.",
+   "oracion": 31
+  },
+  {
+   "n": 30,
+   "funcion": "DEMOSTRACION",
+   "desde": 180.487,
+   "hasta": 187.191,
+   "texto": "Ahora ya no le estamos diciendo a la inteligencia artificial solamente agrega la función de exportar.",
+   "oracion": 33
+  },
+  {
+   "n": 31,
+   "funcion": "DEMOSTRACION",
+   "desde": 187.691,
+   "hasta": 193.975,
+   "texto": "Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+   "oracion": 34
+  },
+  {
+   "n": 32,
+   "funcion": "PUNTO numerado",
+   "desde": 195.387,
+   "hasta": 201.911,
+   "texto": "Entonces, para saber si el contrato, o sea el acuerdo, está claro, puedes usar estas tres preguntas.",
+   "oracion": 35
+  },
+  {
+   "n": 33,
+   "funcion": "PUNTO numerado",
+   "desde": 202.872,
+   "hasta": 203.792,
+   "texto": "La primera pregunta.",
+   "oracion": 36
+  },
+  {
+   "n": 34,
+   "funcion": "PUNTO numerado",
+   "desde": 203.812,
+   "hasta": 206.474,
+   "texto": "¿Qué vamos a hacer exactamente?",
+   "oracion": 37
+  },
+  {
+   "n": 35,
+   "funcion": "PUNTO numerado",
+   "desde": 207.074,
+   "hasta": 207.835,
+   "texto": "En nuestro ejemplo,",
+   "oracion": 38
+  },
+  {
+   "n": 36,
+   "funcion": "PUNTO numerado",
+   "desde": 208.755,
+   "hasta": 211.737,
+   "texto": "vamos a exportar los pedidos que cumplen ciertos filtros.",
+   "oracion": 39
+  },
+  {
+   "n": 37,
+   "funcion": "PUNTO numerado",
+   "desde": 212.678,
+   "hasta": 213.618,
+   "texto": "La segunda pregunta.",
+   "oracion": 40
+  },
+  {
+   "n": 38,
+   "funcion": "PUNTO numerado",
+   "desde": 213.638,
+   "hasta": 218.281,
+   "texto": "¿Qué va a recibir la persona después de que ocurre la acción?",
+   "oracion": 41
+  },
+  {
+   "n": 39,
+   "funcion": "PUNTO numerado",
+   "desde": 218.741,
+   "hasta": 221.5,
+   "texto": "En nuestro ejemplo, la persona va a recibir un archivo",
+   "oracion": 42
+  },
+  {
+   "n": 40,
+   "funcion": "PUNTO numerado",
+   "desde": 222.07,
+   "hasta": 223.064,
+   "texto": "que puede descargar.",
+   "oracion": 42
+  },
+  {
+   "n": 41,
+   "funcion": "PUNTO numerado",
+   "desde": 224.093,
+   "hasta": 228.437,
+   "texto": "La tercera pregunta, ¿qué pasa cuando algo sale distinto a lo esperado?",
+   "oracion": 43
+  },
+  {
+   "n": 42,
+   "funcion": "PUNTO numerado",
+   "desde": 229.338,
+   "hasta": 232.2,
+   "texto": "Por ejemplo, si no hay pedidos, ¿qué pasaría en ese caso?",
+   "oracion": 44
+  },
+  {
+   "n": 43,
+   "funcion": "PUNTO numerado",
+   "desde": 232.921,
+   "hasta": 234.402,
+   "texto": "Pues va a aparecer un mensaje.",
+   "oracion": 45
+  },
+  {
+   "n": 44,
+   "funcion": "PUNTO numerado",
+   "desde": 235.663,
+   "hasta": 242.769,
+   "texto": "Y si no tienes la respuesta todavía a alguna de estas preguntas, significa que todavía quedan cosas por decidir.",
+   "oracion": 46
+  },
+  {
+   "n": 45,
+   "funcion": "PUNTO numerado",
+   "desde": 243.99,
+   "hasta": 251.097,
+   "texto": "No es necesario usar palabras complicadas, lo que sí es necesario es que dos personas puedan leer el contrato",
+   "oracion": 47
+  },
+  {
+   "n": 46,
+   "funcion": "PUNTO numerado",
+   "desde": 251.852,
+   "hasta": 255.133,
+   "texto": "o sea el acuerdo y entiendan exactamente lo mismo",
+   "oracion": 48
+  },
+  {
+   "n": 47,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 256.433,
+   "hasta": 256.953,
+   "texto": "pero ojo que",
+   "oracion": 49
+  },
+  {
+   "n": 48,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 257.853,
+   "hasta": 260.494,
+   "texto": "eso no es todo todavía falta una pregunta",
+   "oracion": 50
+  },
+  {
+   "n": 49,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 261.274,
+   "hasta": 264.034,
+   "texto": "muy muy muy importante y esa pregunta es",
+   "oracion": 51
+  },
+  {
+   "n": 50,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 265.114,
+   "hasta": 268.455,
+   "texto": "el botón nuevo afecta otras partes de la aplicación",
+   "oracion": 52
+  },
+  {
+   "n": 51,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 270.015,
+   "hasta": 279.417,
+   "texto": "tal vez haya que agregarlo al menú o tal vez tiene que respetar los permisos de cada usuario o tal vez la pantalla ya tiene filtros que el archivo tiene que usar",
+   "oracion": 53
+  },
+  {
+   "n": 52,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 280.317,
+   "hasta": 295.563,
+   "texto": "Por eso, en el método PEBRABOT, antes de cerrar el contrato, o sea el acuerdo, el director técnico, que es una inteligencia artificial, revisa el proyecto y busca qué partes existentes podrían necesitar cambios para que todo funcione bien en conjunto.",
+   "oracion": 54
+  },
+  {
+   "n": 53,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 296.463,
+   "hasta": 301.785,
+   "texto": "Entonces, si encuentran archivos o partes relacionadas, los incluyen el alcance de esa tarea.",
+   "oracion": 55
+  },
+  {
+   "n": 54,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 302.185,
+   "hasta": 305.847,
+   "texto": "Y si no encuentran ninguna, simplemente te lo dice y te explica por qué.",
+   "oracion": 56
+  },
+  {
+   "n": 55,
+   "funcion": "PUNTO numerado / REVELACION",
+   "desde": 306.925,
+   "hasta": 312.029,
+   "texto": "Así, no queda ninguna parte importante bajo un misterioso lo veremos después.",
+   "oracion": 57
+  },
+  {
+   "n": 56,
+   "funcion": "CONTRASTE",
+   "desde": 312.77,
+   "hasta": 313.29,
+   "texto": "Por ejemplo,",
+   "oracion": 58
+  },
+  {
+   "n": 57,
+   "funcion": "CONTRASTE",
+   "desde": 314.191,
+   "hasta": 315.091,
+   "texto": "mira este acuerdo.",
+   "oracion": 59
+  },
+  {
+   "n": 58,
+   "funcion": "CONTRASTE",
+   "desde": 317.093,
+   "hasta": 319.074,
+   "texto": "Agrega un botón para exportar pedidos.",
+   "oracion": 60
+  },
+  {
+   "n": 59,
+   "funcion": "CONTRASTE",
+   "desde": 319.094,
+   "hasta": 321.516,
+   "texto": "¿Sabes qué archivo crea?",
+   "oracion": 61
+  },
+  {
+   "n": 60,
+   "funcion": "CONTRASTE",
+   "desde": 322.257,
+   "hasta": 322.417,
+   "texto": "No.",
+   "oracion": 62
+  },
+  {
+   "n": 61,
+   "funcion": "CONTRASTE",
+   "desde": 323.598,
+   "hasta": 325.099,
+   "texto": "¿Sabes si exporta a todos",
+   "oracion": 63
+  },
+  {
+   "n": 62,
+   "funcion": "CONTRASTE",
+   "desde": 325.899,
+   "hasta": 326.92,
+   "texto": "o solo a los filtrados?",
+   "oracion": 64
+  },
+  {
+   "n": 63,
+   "funcion": "CONTRASTE",
+   "desde": 327.561,
+   "hasta": 327.941,
+   "texto": "Tampoco.",
+   "oracion": 65
+  },
+  {
+   "n": 64,
+   "funcion": "CONTRASTE",
+   "desde": 327.961,
+   "hasta": 330.443,
+   "texto": "¿Sabes qué pasa si no hay pedidos?",
+   "oracion": 66
+  },
+  {
+   "n": 65,
+   "funcion": "CONTRASTE",
+   "desde": 331.224,
+   "hasta": 331.464,
+   "texto": "No.",
+   "oracion": 67
+  },
+  {
+   "n": 66,
+   "funcion": "CONTRASTE",
+   "desde": 333.405,
+   "hasta": 335.687,
+   "texto": "Cacha y todavía hay demasiadas preguntas.",
+   "oracion": 68
+  },
+  {
+   "n": 67,
+   "funcion": "CONTRASTE",
+   "desde": 336.416,
+   "hasta": 339.54,
+   "texto": "Ahora mira esta otra versión de ese acuerdo.",
+   "oracion": [
+    69,
+    70
+   ]
+  },
+  {
+   "n": 68,
+   "funcion": "CONTRASTE",
+   "desde": 340.958,
+   "hasta": 346.399,
+   "texto": "Agrega un botón que descargue un Excel con los pedidos visibles después de aplicar los filtros.",
+   "oracion": 71
+  },
+  {
+   "n": 69,
+   "funcion": "CONTRASTE",
+   "desde": 346.919,
+   "hasta": 348.0,
+   "texto": "Si no hay resultados,",
+   "oracion": 72
+  },
+  {
+   "n": 70,
+   "funcion": "CONTRASTE",
+   "desde": 348.86,
+   "hasta": 351.901,
+   "texto": "muéstrame un mensaje y no descargues ningún archivo.",
+   "oracion": 73
+  },
+  {
+   "n": 71,
+   "funcion": "CONTRASTE",
+   "desde": 353.061,
+   "hasta": 356.042,
+   "texto": "Cachai, este segundo acuerdo es mucho más claro.",
+   "oracion": 74
+  },
+  {
+   "n": 72,
+   "funcion": "CONTRASTE",
+   "desde": 356.983,
+   "hasta": 360.764,
+   "texto": "Podemos revisarlo y decir si eso es exactamente lo que quiero.",
+   "oracion": 75
+  },
+  {
+   "n": 73,
+   "funcion": "CONTRASTE",
+   "desde": 361.982,
+   "hasta": 367.666,
+   "texto": "esto no significa que ya la función está construida sino que significa que ahora tienes una descripción",
+   "oracion": 76
+  },
+  {
+   "n": 74,
+   "funcion": "CONTRASTE",
+   "desde": 368.527,
+   "hasta": 370.568,
+   "texto": "muy detallada que puedes aprobar",
+   "oracion": 77
+  },
+  {
+   "n": 75,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 371.469,
+   "hasta": 389.341,
+   "texto": "y aquí viene una regla clave la fase A o sea la fase del contrato es bloqueante eso significa que el trabajo se detiene aquí hasta que el Product Owner o sea tú el dueño del producto apruebes el contrato que en realidad",
+   "oracion": 78
+  },
+  {
+   "n": 76,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 390.527,
+   "hasta": 391.268,
+   "texto": "es este acuerdo.",
+   "oracion": 79
+  },
+  {
+   "n": 77,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 392.008,
+   "hasta": 396.032,
+   "texto": "En el método Pebrabot, el ProductOwner, o sea, al dueño del producto que eres tú,",
+   "oracion": 80
+  },
+  {
+   "n": 78,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 396.913,
+   "hasta": 401.597,
+   "texto": "eres la persona que decide qué cosa, qué funciones necesita el producto.",
+   "oracion": 81
+  },
+  {
+   "n": 79,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 402.118,
+   "hasta": 406.141,
+   "texto": "Si el contrato dice todos los pedidos y tú querías solo los que están filtrados,",
+   "oracion": 82
+  },
+  {
+   "n": 80,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 406.862,
+   "hasta": 411.666,
+   "texto": "lo corriges antes de que la Inteligencia Artificial Programadora se ponga a escribir el código.",
+   "oracion": 83
+  },
+  {
+   "n": 81,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 419.556,
+   "hasta": 419.916,
+   "texto": "¿Por qué?",
+   "oracion": 86
+  },
+  {
+   "n": 82,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 420.276,
+   "hasta": 423.518,
+   "texto": "Porque cambiar una frase en este punto es muy sencillo,",
+   "oracion": 87
+  },
+  {
+   "n": 83,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 424.298,
+   "hasta": 434.183,
+   "texto": "pero descubrir más adelante que se construyó otra cosa distinta a lo que tú pretendías puede costar y normalmente cuesta mucho mucho trabajo.",
+   "oracion": 88
+  },
+  {
+   "n": 84,
+   "funcion": "REVELACION / MATIZ",
+   "desde": 435.063,
+   "hasta": 443.167,
+   "texto": "Por eso en el método PEBRABOT hacemos esta pausa de revisión del contrato antes de ponerse a escribir el código.",
+   "oracion": 89
+  },
+  {
+   "n": 85,
+   "funcion": "PAYOFF",
+   "desde": 446.067,
+   "hasta": 447.928,
+   "texto": "Ahora repasemos el ejemplo.",
+   "oracion": 90
+  },
+  {
+   "n": 86,
+   "funcion": "PAYOFF",
+   "desde": 448.528,
+   "hasta": 450.73,
+   "texto": "Queríamos un botón para exportar pedidos.",
+   "oracion": 91
+  },
+  {
+   "n": 87,
+   "funcion": "PAYOFF",
+   "desde": 452.811,
+   "hasta": 453.611,
+   "texto": "Antes del código,",
+   "oracion": 93
+  },
+  {
+   "n": 88,
+   "funcion": "PAYOFF",
+   "desde": 454.492,
+   "hasta": 460.455,
+   "texto": "aclaramos qué pedidos va a exportar, qué archivos va a entregar y qué pasa si no hay resultados.",
+   "oracion": 94
+  },
+  {
+   "n": 89,
+   "funcion": "PAYOFF",
+   "desde": 461.576,
+   "hasta": 466.239,
+   "texto": "Después revisamos qué otras partes de la aplicación podrían verse afectadas por este cambio.",
+   "oracion": 95
+  },
+  {
+   "n": 90,
+   "funcion": "PAYOFF",
+   "desde": 467.019,
+   "hasta": 473.183,
+   "texto": "Y recién cuando el product owner, o sea tú, aprueba ese contrato, el trabajo puede avanzar.",
+   "oracion": 96
+  },
+  {
+   "n": 91,
+   "funcion": "CTA + Cierre",
+   "desde": 476.067,
+   "hasta": 479.19,
+   "texto": "Ahora piensen una función que quieras agregar a tu aplicación",
+   "oracion": 97
+  },
+  {
+   "n": 92,
+   "funcion": "CTA + Cierre",
+   "desde": 482.893,
+   "hasta": 490.04,
+   "texto": "y preguntate ¿Puedo explicar en detalle qué debe hacer, qué resultado debe entregar y qué pasa si algo sale mal?",
+   "oracion": 98
+  },
+  {
+   "n": 93,
+   "funcion": "CTA + Cierre",
+   "desde": 491.201,
+   "hasta": 495.442,
+   "texto": "y si quieres practicar puedes escribir tu ejemplo acá en los comentarios y",
+   "oracion": 99
+  },
+  {
+   "n": 94,
+   "funcion": "CTA + Cierre",
+   "desde": 496.282,
+   "hasta": 501.463,
+   "texto": "puedes utilizar esta frase algo así como quiero que mi aplicación XXX haga",
+   "oracion": 100
+  },
+  {
+   "n": 95,
+   "funcion": "CTA + Cierre",
+   "desde": 502.423,
+   "hasta": 504.164,
+   "texto": "tal cosa y si ocurre",
+   "oracion": 101
+  },
+  {
+   "n": 96,
+   "funcion": "CTA + Cierre",
+   "desde": 505.024,
+   "hasta": 507.424,
+   "texto": "esto entonces debe hacer esto otro",
+   "oracion": 102
+  },
+  {
+   "n": 97,
+   "funcion": "CTA + Cierre",
+   "desde": 509.065,
+   "hasta": 512.786,
+   "texto": "en el próximo vídeo vamos a ver cómo pensar en los riesgos",
+   "oracion": 103
+  },
+  {
+   "n": 98,
+   "funcion": "CTA + Cierre",
+   "desde": 513.526,
+   "hasta": 519.487,
+   "texto": "para mitigarlos y cómo preparar pruebas para intentar encontrar fallas antes de construir nada",
+   "oracion": 104
+  },
+  {
+   "n": 99,
+   "funcion": "CTA + Cierre",
+   "desde": 520.731,
+   "hasta": 521.467,
+   "texto": "Sígueme para más.",
+   "oracion": 105
+  }
+ ],
+ "sin_voz": [],
+ "nota_v2": "B08: oraciones 69 y 70 en un solo tramo (el corte entre ellas se comia el \"de\" de \"version de ese acuerdo\"). Mismo texto."
+}

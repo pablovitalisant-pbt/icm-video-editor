@@ -1,0 +1,70 @@
+{
+ "textos": [
+  {
+   "desde_s": 1.057,
+   "hasta_s": 5.06,
+   "texto": "Alto",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 1.057,
+   "hasta_s": 5.06,
+   "texto": "etapa uno",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 5.06,
+   "hasta_s": 8.911,
+   "texto": "Bloquea",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 5.06,
+   "hasta_s": 8.911,
+   "texto": "etapa uno",
+   "grafico": "g01"
+  },
+  {
+   "desde_s": 9.959,
+   "hasta_s": 12.004,
+   "texto": "Tú",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 9.959,
+   "hasta_s": 12.004,
+   "texto": "quien manda",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 12.004,
+   "hasta_s": 15.296,
+   "texto": "Firmas",
+   "grafico": "g02"
+  },
+  {
+   "desde_s": 19.588,
+   "hasta_s": 22.817,
+   "texto": "Tu criterio",
+   "grafico": "g03"
+  },
+  {
+   "desde_s": 33.737,
+   "hasta_s": 43.017,
+   "texto": "Ahora = fácil",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 42.496,
+   "hasta_s": 43.017,
+   "texto": "Tarde = caro",
+   "grafico": "g04"
+  },
+  {
+   "desde_s": 45.371,
+   "hasta_s": 51.104,
+   "texto": "Primero revisar",
+   "grafico": "g05"
+  }
+ ]
+}

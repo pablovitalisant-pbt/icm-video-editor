@@ -1,0 +1,12 @@
+{
+ "quien": "mismo",
+ "veredicto": "Se puede mostrar cuando el nombre del metodo este bien escrito en los subtitulos",
+ "problemas": [
+  {
+   "t": 44.1,
+   "que": "el subtitulo dice PEBRABOT, el nombre del metodo es pBravoT",
+   "evidencia": "bordes/21.png",
+   "arreglo": "corregir el nombre en los subtitulos"
+  }
+ ]
+}

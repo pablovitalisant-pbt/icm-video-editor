@@ -1,0 +1,214 @@
+{
+ "video": "pbravo-medicina-reel-2",
+ "estilo": "reels-modernos-2026",
+ "formato": "reel",
+ "video_archivo": "corte-voz.mp4",
+ "audio_archivo": "mezcla.wav",
+ "adelanto": -0.1,
+ "solo_persona": true,
+ "encuadre": {
+  "origen_y": 1.0,
+  "cortes": [
+   { "en": 0, "escala": 1.0 },
+   { "en": { "palabra": "eso", "desde_s": 0.6 }, "escala": 1.25 },
+   { "en": { "palabra": "una", "desde_s": 4.4 }, "escala": 1.0 },
+   { "en": { "palabra": "muchas", "desde_s": 8.1 }, "escala": 1.25 },
+   { "en": { "palabra": "pues", "desde_s": 9.5 }, "escala": 1.0 },
+   { "en": { "palabra": "sino", "desde_s": 11.7 }, "escala": 1.25 },
+   { "en": { "palabra": "cuando", "desde_s": 18.9 }, "escala": 1.0 },
+   { "en": { "palabra": "este", "desde_s": 19.5 }, "escala": 1.25 },
+   { "en": { "palabra": "recuerdo", "desde_s": 20.4 }, "escala": 1.0 },
+   { "en": { "palabra": "especialidades", "desde_s": 24.2 }, "escala": 1.25 },
+   { "en": 31.7, "escala": 1.0 },
+   { "en": { "palabra": "uno", "desde_s": 35.8 }, "escala": 1.25 },
+   { "en": { "palabra": "la", "desde_s": 37.3 }, "escala": 1.0 },
+   { "en": { "palabra": "las", "desde_s": 40.2 }, "escala": 1.25 },
+   { "en": { "palabra": "yo", "desde_s": 45.0 }, "escala": 1.0 }
+  ]
+ },
+ "fundido": false,
+ "entrada_desenfoque": true,
+ "momentos": [
+  { "n": 1, "desde": 0.0, "hasta": 4.3,
+    "funcion": "HOOK",
+    "texto_hablado": "yo sentí que eso fue un parteaguas donde realmente te exiges mucho",
+    "motivo": "Es el gancho y va al frente: se entiende sin contexto. Densidad maxima desde el primer cuadro (un corte de encuadre en el primer segundo). El grafico vuelve concreto el parteaguas, que es abstracto.",
+    "capas": [],
+    "efectos": [ { "tipo": "golpe_grave", "en": { "palabra": "parte", "desde_s": 1.4 } } ],
+    "grafico": {
+     "idea": "lo que vivio fue un parteaguas: hay un antes y un despues",
+     "funcion_grafico": "sustitucion de lo invisible",
+     "golpes": [
+      { "en": { "palabra": "parte", "desde_s": 1.4 }, "que": "aparece el corte que parte el cuadro: a un lado lo de antes, al otro lo de despues" },
+      { "en": { "palabra": "aguas", "desde_s": 1.9 }, "que": "el corte queda cerrado: a un lado el antes, al otro el despues" },
+      { "en": { "palabra": "exiges", "desde_s": 3.5 }, "que": "el lado del despues se llena con lo que le exige" }
+     ]
+    }
+  },
+  { "n": 2, "desde": 4.62, "hasta": 8.03,
+    "funcion": "PROMESA",
+    "texto_hablado": "una anécdota que igual me gustaría compartirles",
+    "motivo": "Abre el bloque de la anecdota: es la cortinilla que separa el gancho de lo que viene. La persona sigue a camara debajo.",
+    "capas": [],
+    "efectos": [],
+    "grafico": {
+     "idea": "empieza la anecdota que le gustaria compartir",
+     "funcion_grafico": "segmentacion del contenido",
+     "golpes": [
+      { "en": { "palabra": "anécdota", "desde_s": 4.6 }, "que": "se abre el bloque de la anecdota y queda claro que lo que sigue es una historia" },
+      { "en": { "palabra": "compartirles", "desde_s": 7.1 }, "que": "queda dicho que la historia es para quien esta mirando: se la comparte" }
+     ]
+    }
+  },
+  { "n": 3, "desde": 10.81, "hasta": 15.95,
+    "funcion": "CONTEXTO",
+    "texto_hablado": "ya no se te hacen tan desconocidas sino que en alguna parte como estudiante de medicina ya lo viste",
+    "motivo": "Primera mitad del renglon mas largo: lo que deja de ser desconocido porque ya lo vio en la carrera. Los cortes internos de la persona (14,3-15,7) caen debajo de este grafico.",
+    "capas": [],
+    "efectos": [],
+    "grafico": {
+     "idea": "lo que ya viste deja de ser desconocido: ya lo conoces",
+     "funcion_grafico": "sustitucion de lo invisible",
+     "golpes": [
+      { "en": { "palabra": "desconocidas", "desde_s": 10.8 }, "que": "lo que antes era una incognita queda marcado como algo que ya no lo es" },
+      { "en": { "palabra": "sino", "desde_s": 11.8 }, "que": "entra NUEVO con el giro del sino: el par NADA-NUEVO queda cerrado y el cartel deja de contradecir a la voz" },
+      { "en": { "palabra": "medicina", "desde_s": 13.9 }, "que": "se abre el ojo del lado de la carrera: lo que ya estudio es lo que lo vuelve conocido" }
+     ]
+    }
+  },
+  { "n": 4, "desde": 16.3, "hasta": 18.86,
+    "funcion": "CONTEXTO",
+    "texto_hablado": "entonces eso te genera confianza y te desenvolves mucho mejor",
+    "motivo": "Segunda mitad del renglon 3: la consecuencia. Cierra con la palabra que despues retoma el cierre del reel.",
+    "capas": [],
+    "efectos": [],
+    "grafico": {
+     "idea": "practicar lo que ya viste te da confianza y te suelta mas",
+     "funcion_grafico": "sustitucion de lo invisible",
+     "golpes": [
+      { "en": { "palabra": "confianza", "desde_s": 16.4 }, "que": "aparece la confianza que le deja haberlo hecho antes" },
+      { "en": { "palabra": "desenvolves", "desde_s": 17.0 }, "que": "esa confianza se convierte en soltura: se mueve mejor" }
+     ]
+    }
+  },
+  { "n": 5, "desde": 21.08, "hasta": 22.3,
+    "funcion": "CONTEXTO",
+    "texto_hablado": "todo iba muy bien",
+    "motivo": "El estado de calma antes del giro. Es corto a proposito: dice como estaban las cosas y deja el cuadro limpio.",
+    "capas": [],
+    "efectos": [],
+    "grafico": {
+     "idea": "al principio de esa rotacion todo iba bien, sin sobresaltos",
+     "funcion_grafico": "sustitucion de lo invisible",
+     "golpes": [
+      { "en": { "palabra": "todo", "desde_s": 21.2 }, "que": "aparece el estado de la rotacion: normal, sin problemas" },
+      { "en": { "palabra": "bien", "desde_s": 21.9 }, "que": "el estado queda cerrado como bueno, justo antes del giro" }
+     ]
+    }
+  },
+  { "n": 6, "desde": 24.12, "hasta": 30.24,
+    "funcion": "CONTEXTO",
+    "texto_hablado": "había cruzado por las diferentes especialidades una de ellas pues cardiología, urgencias donde nos dejaban hacer varios procedimientos",
+    "motivo": "Es el unico pasaje con nombres concretos: la lista de especialidades por las que paso. Un click por cada especialidad que se enciende, como en una racha de items (estilo, seccion 9).",
+    "capas": [],
+    "efectos": [
+     { "tipo": "click", "en": { "palabra": "cardiología", "desde_s": 26.0 } },
+     { "tipo": "click", "en": { "palabra": "urgencias", "desde_s": 27.1 } }
+    ],
+    "grafico": {
+     "idea": "antes de esta rotacion ya habia pasado por varias especialidades",
+     "funcion_grafico": "contextualizacion rapida",
+     "golpes": [
+      { "en": { "palabra": "especialidades", "desde_s": 24.2 }, "que": "aparece la lista de especialidades que ya habia recorrido" },
+      { "en": { "palabra": "cardiología", "desde_s": 26.0 }, "que": "cardiologia se enciende como una de ellas" },
+      { "en": { "palabra": "urgencias", "desde_s": 27.1 }, "que": "urgencias se enciende como la siguiente" },
+      { "en": { "palabra": "procedimientos", "desde_s": 29.4 }, "que": "queda dicho que en esas especialidades la dejaban hacer procedimientos" }
+     ]
+    }
+  },
+  { "n": 7, "desde": 31.8, "hasta": 35.6,
+    "funcion": "REVELACION",
+    "texto_hablado": "mi última rotación fue urgencias pediatría",
+    "motivo": "Es el nombre que abre el bloque de la anecdota (de aqui en adelante todo pasa en urgencias pediatricas). La pieza entra con la palabra que la nombra y cierra con un ding.",
+    "capas": [],
+    "efectos": [ { "tipo": "ding", "en": { "palabra": "pediatría", "desde_s": 33.4 } } ],
+    "grafico": {
+     "idea": "el nombre de la ultima rotacion es urgencias pediatria",
+     "funcion_grafico": "segmentacion del contenido",
+     "golpes": [
+      { "en": { "palabra": "rotación", "desde_s": 31.9 }, "que": "se anuncia que va a nombrar su ultima rotacion" },
+      { "en": { "palabra": "pediatría", "desde_s": 33.4 }, "que": "el nombre queda completo: urgencias pediatria, el lugar donde pasa todo lo que sigue" }
+     ]
+    }
+  },
+  { "n": 8, "desde": 35.6, "hasta": 37.13,
+    "funcion": "CONTEXTO",
+    "texto_hablado": "llega a temprano y todo normal",
+    "motivo": "Es una transicion de 1,6 s hacia el dia que importa: la cara y el tono son el mensaje, no hay nada que dibujar. Sin grafico.",
+    "capas": [],
+    "efectos": []
+  },
+  { "n": 9, "desde": 37.43, "hasta": 39.9,
+    "funcion": "CONTEXTO",
+    "texto_hablado": "uno de los días nos dice la médico adscrito",
+    "motivo": "Entra un personaje nuevo: quien da la orden. Identificarlo al instante evita que el que mira se pierda con el pronombre.",
+    "capas": [],
+    "efectos": [],
+    "grafico": {
+     "idea": "quien da la orden es la medica adscrita, la que manda en esa rotacion",
+     "funcion_grafico": "contextualizacion rapida",
+     "golpes": [
+      { "en": { "palabra": "médico", "desde_s": 37.4 }, "que": "aparece identificada la persona que habla en la anecdota" },
+      { "en": { "palabra": "adscrito", "desde_s": 37.7 }, "que": "queda marcado su rol: es la medica a cargo de la rotacion" }
+     ]
+    }
+  },
+  { "n": 10, "desde": 40.28, "hasta": 46.08,
+    "funcion": "GIRO",
+    "texto_hablado": "que nosotros realizáramos las notas de evolución y que atendiéramos los pacientes siempre con supervisión",
+    "motivo": "Es el giro: lo que le dejaron hacer de verdad. El grafico se arma en el orden en que lo dice, notas y pacientes primero, y al final la condicion que lo acompaña todo (aguanta hasta el final del renglon).",
+    "capas": [],
+    "efectos": [],
+    "grafico": {
+     "idea": "le dejaron escribir las notas y atender pacientes por su cuenta, siempre bajo supervision",
+     "funcion_grafico": "sustitucion de lo invisible",
+     "golpes": [
+      { "en": { "palabra": "notas", "desde_s": 40.3 }, "que": "aparece el documento clinico que el tenia que escribir" },
+      { "en": { "palabra": "pacientes", "desde_s": 42.5 }, "que": "aparece la otra cosa que le dejaron hacer: atender al paciente" },
+      { "en": { "palabra": "supervisión", "desde_s": 44.2 }, "que": "entra la condicion que acompaña a las dos anteriores: siempre alguien encima" }
+     ]
+    }
+  },
+  { "n": 11, "desde": 46.43, "hasta": 50.79,
+    "funcion": "PAYOFF",
+    "texto_hablado": "yo recuerdo que durante esas dos semanas que estuve en urgencias pediatría llega mi casa y estudiaba",
+    "motivo": "Cuanto duro y a que costo: dos semanas de urgencias pediatricas y despues seguir estudiando en casa. El grafico marca la duracion y el lugar al que llegaba.",
+    "capas": [],
+    "efectos": [],
+    "grafico": {
+     "idea": "fueron dos semanas de urgencias pediatricas y despues llegaba a su casa a seguir estudiando",
+     "funcion_grafico": "sustitucion de lo invisible",
+     "golpes": [
+      { "en": { "palabra": "semanas", "desde_s": 46.4 }, "que": "aparece cuanto duro: dos semanas en urgencias pediatria" },
+      { "en": { "palabra": "pediatría", "desde_s": 48.0 }, "que": "vuelve el nombre del lugar donde paso todo: urgencias pediatria" },
+      { "en": { "palabra": "casa", "desde_s": 49.1 }, "que": "aparece el lugar al que llegaba cuando salia" }
+     ]
+    }
+  },
+  { "n": 12, "desde": 51.14, "hasta": 53.849,
+    "funcion": "CIERRE",
+    "texto_hablado": "te vas exigiendo día con día como para desenvolverte un poco mejor",
+    "motivo": "Remate: la repeticion de cada dia es lo que lo hizo crecer. El grafico se arma con los dos 'dia' seguidos y ahi se queda, sin tapar la cara. Cierra con un pop.",
+    "capas": [],
+    "efectos": [ { "tipo": "pop", "en": { "palabra": "día", "desde_s": 51.5 } } ],
+    "grafico": {
+     "idea": "es la repeticion de cada dia la que lo hizo desenvolverse mejor",
+     "funcion_grafico": "sustitucion de lo invisible",
+     "golpes": [
+      { "en": { "palabra": "día", "desde_s": 51.2 }, "que": "aparece la idea del dia a dia como lo que lo hizo crecer" },
+      { "en": { "palabra": "día", "desde_s": 51.5 }, "que": "el dia se repite: uno y otro, y eso es lo que lo cambio" }
+     ]
+    }
+  }
+ ]
+}

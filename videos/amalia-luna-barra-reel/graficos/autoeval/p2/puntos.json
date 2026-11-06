@@ -1,0 +1,219 @@
+{
+  "video": "amalia-luna-barra-reel",
+  "pasada": 2,
+  "candidato": "render/candidato.mp4",
+  "bordes": [
+    {
+      "id": "g01-entra",
+      "nn": "01",
+      "t": 0.0,
+      "desde": 0.0,
+      "hasta": 1.5,
+      "que": [
+        "grafico g01 entra"
+      ],
+      "marcas": [
+        0.0
+      ],
+      "imagen": "bordes/01.png"
+    },
+    {
+      "id": "g01-sale+g02-entra+corte-1",
+      "nn": "02",
+      "t": 9.5,
+      "desde": 8.0,
+      "hasta": 11.5,
+      "que": [
+        "grafico g01 sale",
+        "grafico g02 entra",
+        "corte entre_tramos, tramo 10 → 20"
+      ],
+      "marcas": [
+        9.5,
+        9.9,
+        10.0,
+        11.4
+      ],
+      "imagen": "bordes/02.png"
+    },
+    {
+      "id": "g02-sale+g03-entra+corte-2",
+      "nn": "03",
+      "t": 19.5,
+      "desde": 18.0,
+      "hasta": 21.5,
+      "que": [
+        "grafico g02 sale",
+        "grafico g03 entra",
+        "corte entre_tramos, tramo 20 → 25.5"
+      ],
+      "marcas": [
+        19.5,
+        19.9,
+        20.0,
+        21.4
+      ],
+      "imagen": "bordes/03.png"
+    },
+    {
+      "id": "g03-sale+g04-entra+corte-3",
+      "nn": "04",
+      "t": 25.0,
+      "desde": 23.5,
+      "hasta": 27.0,
+      "que": [
+        "grafico g03 sale",
+        "grafico g04 entra",
+        "corte entre_tramos, tramo 25.5 → 30.5"
+      ],
+      "marcas": [
+        25.0,
+        25.4,
+        25.5
+      ],
+      "imagen": "bordes/04.png"
+    },
+    {
+      "id": "g04-sale+g05-entra+corte-4",
+      "nn": "05",
+      "t": 30.0,
+      "desde": 28.5,
+      "hasta": 32.0,
+      "que": [
+        "grafico g04 sale",
+        "grafico g05 entra",
+        "corte entre_tramos, tramo 30.5 → 37.5"
+      ],
+      "marcas": [
+        30.0,
+        30.4,
+        30.5,
+        31.7
+      ],
+      "imagen": "bordes/05.png"
+    },
+    {
+      "id": "g05-sale+g06-entra+corte-5",
+      "nn": "06",
+      "t": 37.0,
+      "desde": 35.5,
+      "hasta": 39.0,
+      "que": [
+        "grafico g05 sale",
+        "grafico g06 entra",
+        "corte entre_tramos, tramo 37.5 → 46.5"
+      ],
+      "marcas": [
+        37.0,
+        37.4,
+        37.5
+      ],
+      "imagen": "bordes/06.png"
+    },
+    {
+      "id": "g06-sale+g07-entra+corte-6",
+      "nn": "07",
+      "t": 46.0,
+      "desde": 44.5,
+      "hasta": 48.0,
+      "que": [
+        "grafico g06 sale",
+        "grafico g07 entra",
+        "corte entre_tramos, tramo 46.5 → 54.5"
+      ],
+      "marcas": [
+        46.0,
+        46.4,
+        46.5
+      ],
+      "imagen": "bordes/07.png"
+    }
+  ],
+  "muestras": [
+    {
+      "id": "inicio",
+      "desde": 0.0,
+      "hasta": 2.0,
+      "imagen": "muestras/inicio.png"
+    },
+    {
+      "id": "fin",
+      "desde": 52.5,
+      "hasta": 54.5,
+      "imagen": "muestras/fin.png"
+    },
+    {
+      "id": "medio-1",
+      "desde": 12.625,
+      "hasta": 14.625,
+      "imagen": "muestras/medio-1.png"
+    },
+    {
+      "id": "medio-2",
+      "desde": 26.25,
+      "hasta": 28.25,
+      "imagen": "muestras/medio-2.png"
+    },
+    {
+      "id": "medio-3",
+      "desde": 39.875,
+      "hasta": 41.875,
+      "imagen": "muestras/medio-3.png"
+    }
+  ],
+  "medidas": {
+    "duracion_s": 54.5,
+    "duracion_esperada_s": 54.5,
+    "diferencia_s": 0.0,
+    "lufs": -14.5,
+    "pico_dbtp": -1.8,
+    "tramos": [
+      {
+        "desde": 0.0,
+        "hasta": 10.0,
+        "rms_db": -18.3
+      },
+      {
+        "desde": 10.0,
+        "hasta": 20.0,
+        "rms_db": -16.8
+      },
+      {
+        "desde": 20.0,
+        "hasta": 25.5,
+        "rms_db": -17.3
+      },
+      {
+        "desde": 25.5,
+        "hasta": 30.5,
+        "rms_db": -17.7
+      },
+      {
+        "desde": 30.5,
+        "hasta": 37.5,
+        "rms_db": -18.2
+      },
+      {
+        "desde": 37.5,
+        "hasta": 46.5,
+        "rms_db": -17.8
+      },
+      {
+        "desde": 46.5,
+        "hasta": 54.5,
+        "rms_db": -18.4
+      }
+    ],
+    "fallas": []
+  },
+  "heredados": [
+    "01",
+    "02",
+    "04",
+    "05",
+    "07",
+    "inicio",
+    "fin",
+    "medio-2"
+  ]
+}

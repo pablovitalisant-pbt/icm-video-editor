@@ -1,0 +1,532 @@
+{
+  "video": "pbravot-ciclo-reel",
+  "pasada": 1,
+  "candidato": "render/candidato.mp4",
+  "bordes": [
+    {
+      "id": "g01-entra",
+      "nn": "01",
+      "t": 0.0,
+      "desde": 0.0,
+      "hasta": 1.5,
+      "que": [
+        "grafico g01 entra"
+      ],
+      "marcas": [
+        0.0,
+        1.088
+      ],
+      "imagen": "bordes/01.png"
+    },
+    {
+      "id": "g01-sale+g02-entra+corte-1",
+      "nn": "02",
+      "t": 2.558,
+      "desde": 1.058,
+      "hasta": 4.457,
+      "que": [
+        "grafico g01 sale",
+        "grafico g02 entra",
+        "corte entre_tramos, tramo 2.957 → 8.322"
+      ],
+      "marcas": [
+        1.088,
+        2.558,
+        2.908,
+        2.957,
+        2.958
+      ],
+      "imagen": "bordes/02.png"
+    },
+    {
+      "id": "corte-2",
+      "nn": "03",
+      "t": 8.322,
+      "desde": 6.822,
+      "hasta": 9.822,
+      "que": [
+        "corte entre_tramos, tramo 8.322 → 10.435"
+      ],
+      "marcas": [
+        8.322,
+        9.478
+      ],
+      "imagen": "bordes/03.png"
+    },
+    {
+      "id": "g02-sale+g03-entra+corte-3",
+      "nn": "04",
+      "t": 10.036,
+      "desde": 8.536,
+      "hasta": 11.935,
+      "que": [
+        "grafico g02 sale",
+        "grafico g03 entra",
+        "corte entre_tramos, tramo 10.435 → 13.883"
+      ],
+      "marcas": [
+        9.478,
+        10.036,
+        10.386,
+        10.435
+      ],
+      "imagen": "bordes/04.png"
+    },
+    {
+      "id": "corte-4",
+      "nn": "05",
+      "t": 13.883,
+      "desde": 12.383,
+      "hasta": 15.383,
+      "que": [
+        "corte pausa_interna, tramo 13.883 → 15.461"
+      ],
+      "marcas": [
+        13.883,
+        15.005
+      ],
+      "imagen": "bordes/05.png"
+    },
+    {
+      "id": "corte-5",
+      "nn": "06",
+      "t": 15.461,
+      "desde": 13.961,
+      "hasta": 16.961,
+      "que": [
+        "corte entre_tramos, tramo 15.461 → 20.709"
+      ],
+      "marcas": [
+        15.005,
+        15.461,
+        16.93
+      ],
+      "imagen": "bordes/06.png"
+    },
+    {
+      "id": "corte-6",
+      "nn": "07",
+      "t": 20.709,
+      "desde": 19.209,
+      "hasta": 22.209,
+      "que": [
+        "corte pausa_interna, tramo 20.709 → 23.122"
+      ],
+      "marcas": [
+        20.132,
+        20.709
+      ],
+      "imagen": "bordes/07.png"
+    },
+    {
+      "id": "corte-7",
+      "nn": "08",
+      "t": 23.122,
+      "desde": 21.622,
+      "hasta": 24.622,
+      "que": [
+        "corte entre_tramos, tramo 23.122 → 28.165"
+      ],
+      "marcas": [
+        23.122
+      ],
+      "imagen": "bordes/08.png"
+    },
+    {
+      "id": "corte-8",
+      "nn": "09",
+      "t": 28.165,
+      "desde": 26.665,
+      "hasta": 29.665,
+      "que": [
+        "corte entre_tramos, tramo 28.165 → 30.891"
+      ],
+      "marcas": [
+        28.165,
+        29.646
+      ],
+      "imagen": "bordes/09.png"
+    },
+    {
+      "id": "corte-9+g03-sale+corte-10+g04-entra",
+      "nn": "10",
+      "t": 30.891,
+      "desde": 29.391,
+      "hasta": 33.126,
+      "que": [
+        "corte pausa_interna, tramo 30.891 → 31.565",
+        "grafico g03 sale",
+        "corte entre_tramos, tramo 31.565 → 34.648",
+        "grafico g04 entra"
+      ],
+      "marcas": [
+        29.646,
+        30.891,
+        31.276,
+        31.565,
+        31.626,
+        31.763
+      ],
+      "imagen": "bordes/10.png"
+    },
+    {
+      "id": "corte-11",
+      "nn": "11",
+      "t": 34.648,
+      "desde": 33.148,
+      "hasta": 36.148,
+      "que": [
+        "corte pausa_interna, tramo 34.648 → 36.426"
+      ],
+      "marcas": [
+        34.648
+      ],
+      "imagen": "bordes/11.png"
+    },
+    {
+      "id": "corte-12",
+      "nn": "12",
+      "t": 36.426,
+      "desde": 34.926,
+      "hasta": 37.926,
+      "que": [
+        "corte entre_tramos, tramo 36.426 → 37.97"
+      ],
+      "marcas": [
+        36.426,
+        36.878
+      ],
+      "imagen": "bordes/12.png"
+    },
+    {
+      "id": "corte-13",
+      "nn": "13",
+      "t": 37.97,
+      "desde": 36.47,
+      "hasta": 39.47,
+      "que": [
+        "corte pausa_interna, tramo 37.97 → 39.035"
+      ],
+      "marcas": [
+        36.878,
+        37.97
+      ],
+      "imagen": "bordes/13.png"
+    },
+    {
+      "id": "g04-sale+g05-entra+corte-14",
+      "nn": "14",
+      "t": 38.622,
+      "desde": 37.122,
+      "hasta": 40.535,
+      "que": [
+        "grafico g04 sale",
+        "grafico g05 entra",
+        "corte entre_tramos, tramo 39.035 → 42.135"
+      ],
+      "marcas": [
+        38.622,
+        38.972,
+        39.035,
+        40.067
+      ],
+      "imagen": "bordes/14.png"
+    },
+    {
+      "id": "corte-15",
+      "nn": "15",
+      "t": 42.135,
+      "desde": 40.635,
+      "hasta": 43.635,
+      "que": [
+        "corte pausa_interna, tramo 42.135 → 43.548"
+      ],
+      "marcas": [
+        42.135
+      ],
+      "imagen": "bordes/15.png"
+    },
+    {
+      "id": "corte-16",
+      "nn": "16",
+      "t": 43.548,
+      "desde": 42.048,
+      "hasta": 45.048,
+      "que": [
+        "corte entre_tramos, tramo 43.548 → 46.243"
+      ],
+      "marcas": [
+        43.548,
+        43.672
+      ],
+      "imagen": "bordes/16.png"
+    },
+    {
+      "id": "g05-sale+g06-entra+corte-17",
+      "nn": "17",
+      "t": 45.8,
+      "desde": 44.3,
+      "hasta": 47.743,
+      "que": [
+        "grafico g05 sale",
+        "grafico g06 entra",
+        "corte entre_tramos, tramo 46.243 → 51.548"
+      ],
+      "marcas": [
+        45.8,
+        46.15,
+        46.243
+      ],
+      "imagen": "bordes/17.png"
+    },
+    {
+      "id": "corte-18",
+      "nn": "18",
+      "t": 51.548,
+      "desde": 50.048,
+      "hasta": 53.048,
+      "que": [
+        "corte entre_tramos, tramo 51.548 → 52.657"
+      ],
+      "marcas": [
+        51.548
+      ],
+      "imagen": "bordes/18.png"
+    },
+    {
+      "id": "corte-19",
+      "nn": "19",
+      "t": 52.657,
+      "desde": 51.157,
+      "hasta": 54.157,
+      "que": [
+        "corte pausa_interna, tramo 52.657 → 55.457"
+      ],
+      "marcas": [
+        52.657
+      ],
+      "imagen": "bordes/19.png"
+    },
+    {
+      "id": "corte-20",
+      "nn": "20",
+      "t": 55.457,
+      "desde": 53.957,
+      "hasta": 56.957,
+      "que": [
+        "corte pausa_interna, tramo 55.457 → 57.896"
+      ],
+      "marcas": [
+        55.457
+      ],
+      "imagen": "bordes/20.png"
+    },
+    {
+      "id": "g06-sale+g07-entra+corte-21",
+      "nn": "21",
+      "t": 57.464,
+      "desde": 55.964,
+      "hasta": 59.396,
+      "que": [
+        "grafico g06 sale",
+        "grafico g07 entra",
+        "corte entre_tramos, tramo 57.896 → 59.917"
+      ],
+      "marcas": [
+        57.324,
+        57.464,
+        57.814,
+        57.896,
+        59.273
+      ],
+      "imagen": "bordes/21.png"
+    },
+    {
+      "id": "corte-22",
+      "nn": "22",
+      "t": 59.917,
+      "desde": 58.417,
+      "hasta": 61.417,
+      "que": [
+        "corte pausa_interna, tramo 59.917 → 63.278"
+      ],
+      "marcas": [
+        59.273,
+        59.917
+      ],
+      "imagen": "bordes/22.png"
+    },
+    {
+      "id": "corte-23",
+      "nn": "23",
+      "t": 63.278,
+      "desde": 61.778,
+      "hasta": 64.778,
+      "que": [
+        "corte entre_tramos, tramo 63.278 → 66.591"
+      ],
+      "marcas": [
+        62.37,
+        63.278
+      ],
+      "imagen": "bordes/23.png"
+    }
+  ],
+  "muestras": [
+    {
+      "id": "inicio",
+      "desde": 0.0,
+      "hasta": 2.0,
+      "imagen": "muestras/inicio.png"
+    },
+    {
+      "id": "fin",
+      "desde": 64.6,
+      "hasta": 66.6,
+      "imagen": "muestras/fin.png"
+    },
+    {
+      "id": "medio-1",
+      "desde": 15.65,
+      "hasta": 17.65,
+      "imagen": "muestras/medio-1.png"
+    },
+    {
+      "id": "medio-2",
+      "desde": 32.3,
+      "hasta": 34.3,
+      "imagen": "muestras/medio-2.png"
+    },
+    {
+      "id": "medio-3",
+      "desde": 48.95,
+      "hasta": 50.95,
+      "imagen": "muestras/medio-3.png"
+    }
+  ],
+  "medidas": {
+    "duracion_s": 66.6,
+    "duracion_esperada_s": 66.591,
+    "diferencia_s": 0.009,
+    "lufs": -15.8,
+    "pico_dbtp": -3.9,
+    "tramos": [
+      {
+        "desde": 0.0,
+        "hasta": 2.957,
+        "rms_db": -17.8
+      },
+      {
+        "desde": 2.957,
+        "hasta": 8.322,
+        "rms_db": -18.9
+      },
+      {
+        "desde": 8.322,
+        "hasta": 10.435,
+        "rms_db": -17.6
+      },
+      {
+        "desde": 10.435,
+        "hasta": 13.883,
+        "rms_db": -17.5
+      },
+      {
+        "desde": 13.883,
+        "hasta": 15.461,
+        "rms_db": -19.2
+      },
+      {
+        "desde": 15.461,
+        "hasta": 20.709,
+        "rms_db": -18.3
+      },
+      {
+        "desde": 20.709,
+        "hasta": 23.122,
+        "rms_db": -19.4
+      },
+      {
+        "desde": 23.122,
+        "hasta": 28.165,
+        "rms_db": -18.5
+      },
+      {
+        "desde": 28.165,
+        "hasta": 30.891,
+        "rms_db": -19.2
+      },
+      {
+        "desde": 31.565,
+        "hasta": 34.648,
+        "rms_db": -19.0
+      },
+      {
+        "desde": 34.648,
+        "hasta": 36.426,
+        "rms_db": -17.8
+      },
+      {
+        "desde": 36.426,
+        "hasta": 37.97,
+        "rms_db": -17.7
+      },
+      {
+        "desde": 37.97,
+        "hasta": 39.035,
+        "rms_db": -19.4
+      },
+      {
+        "desde": 39.035,
+        "hasta": 42.135,
+        "rms_db": -18.2
+      },
+      {
+        "desde": 42.135,
+        "hasta": 43.548,
+        "rms_db": -20.2
+      },
+      {
+        "desde": 43.548,
+        "hasta": 46.243,
+        "rms_db": -17.6
+      },
+      {
+        "desde": 46.243,
+        "hasta": 51.548,
+        "rms_db": -18.6
+      },
+      {
+        "desde": 51.548,
+        "hasta": 52.657,
+        "rms_db": -19.9
+      },
+      {
+        "desde": 52.657,
+        "hasta": 55.457,
+        "rms_db": -18.9
+      },
+      {
+        "desde": 55.457,
+        "hasta": 57.896,
+        "rms_db": -21.1
+      },
+      {
+        "desde": 57.896,
+        "hasta": 59.917,
+        "rms_db": -17.7
+      },
+      {
+        "desde": 59.917,
+        "hasta": 63.278,
+        "rms_db": -18.8
+      },
+      {
+        "desde": 63.278,
+        "hasta": 66.591,
+        "rms_db": -19.2
+      }
+    ],
+    "fallas": []
+  }
+}

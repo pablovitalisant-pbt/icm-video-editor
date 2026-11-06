@@ -1,0 +1,70 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\gsharp-DSl1BsRERyu\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 12.423991,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 372,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 1.733333,
+      "fin_s": 1.733333,
+      "pico_s": 1.733333,
+      "pico": 22.133,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 2,
+      "inicio_s": 3.7,
+      "fin_s": 3.7,
+      "pico_s": 3.7,
+      "pico": 24.442,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 3,
+      "inicio_s": 5.7,
+      "fin_s": 5.7,
+      "pico_s": 5.7,
+      "pico": 22.096,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    },
+    {
+      "n": 4,
+      "inicio_s": 8.666667,
+      "fin_s": 8.666667,
+      "pico_s": 8.666667,
+      "pico": 5.256,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": null,
+      "palabra_despues": null,
+      "delta_palabra_ms": null
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 4,
+    "n_quietos": 0,
+    "n_cortes": 4,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 19.317,
+    "mediana_entre_eventos_s": 2.0,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

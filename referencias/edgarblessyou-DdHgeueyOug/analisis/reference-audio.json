@@ -1,0 +1,53 @@
+{
+ "referencia": "edgarblessyou-DdHgeueyOug",
+ "fecha": "2026-10-31",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -19.3,
+   "rango_lra": 3.8,
+   "pico_verdadero_dbtp": -5.8
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": -15.4,
+   "resto_con_voz_dbfs": -15.4,
+   "voz_dbfs": -24.4,
+   "voz_sobre_fondo_db": -9.0
+  },
+  "lectura": "sin voz salvo en el-mary24 y jjota (diálogo / a cámara); en el resto, Demucs separa letras de la música"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [
+   {
+    "desde_s": 0.0,
+    "tonal": 0.44,
+    "hasta_s": 13.0,
+    "pulso": 0.56,
+    "nivel_dbfs": -14.7,
+    "bajo_la_voz_db": -7.9
+   }
+  ],
+  "bajo_la_voz_db": -7.9,
+  "ducking_db": null,
+  "tempo_bpm": 127.7,
+  "medida": {
+   "hay_musica_herramienta": true,
+   "cobertura": 0.574
+  },
+  "lectura": "Diálogo de la intro sin música y música (127,7 bpm) desde el antes en adelante (57 % del video); la revelación cae sobre la música."
+ },
+ "efectos": {
+  "candidatos": 0,
+  "clasificados": {},
+  "disenados": 0,
+  "lectura": "ningún efecto diseñado: los acentos son de la música; los cambios de imagen caen en el pulso"
+ },
+ "reglas_sincronia": [
+  "los cortes siguen el pulso de la música (no hay palabras que anclen)"
+ ],
+ "mezcla": {
+  "resto_lufs": -16.0,
+  "voz_lufs": -19.3
+ }
+}

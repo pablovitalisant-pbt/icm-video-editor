@@ -1,0 +1,36 @@
+{
+  "quien": "aparte",
+  "veredicto": "Todavía no: un sticker se posa una y otra vez sobre el ojo del hablante mientras habla (35,6 s, 44,3 s, 46,9 s), entre un gráfico y el siguiente quedan elementos sueltos sobre su cara y el cierre se apaga a negro antes de que se lea.",
+  "problemas": [
+    {
+      "t": 35.6,
+      "que": "a los 35,6 s un sticker rectangular rosado cae sobre el ojo derecho del hablante mientras dice «mucho entonces» y lo tapa; vuelve a taparlo a los 44,3 s («al menos yo sentí») y a los 46,9 s",
+      "evidencia": "bordes/19.png",
+      "arreglo": "sacar ese sticker de la cara en los tramos con zoom, o correrlo bien fuera del rostro"
+    },
+    {
+      "t": 22.1,
+      "que": "a los 22,1 s un sticker de sol queda pegado a la mejilla y al ojo del hablante mientras habla, y sigue ahí casi 5 s, hasta que entra g04 a los 27,2 s",
+      "evidencia": "bordes/14.png",
+      "arreglo": "revisar por qué el sticker queda sobre la cara entre la salida de g03 y la entrada de g04"
+    },
+    {
+      "t": 5.7,
+      "que": "a los 5,7 s, apenas sale g01, un rectángulo rosa y un punto azul quedan flotando solos sobre el hablante durante más de 1 s, sin ningún gráfico en pantalla, hasta que entra g02 a los 7,08 s",
+      "evidencia": "bordes/06.png",
+      "arreglo": "revisar la salida de g01: esos elementos no deberían quedar en pantalla sin su gráfico"
+    },
+    {
+      "t": 57.0,
+      "que": "a los 57,0 s el cierre muestra la tarjeta de marca sola casi 1 s; el título «SALIR CON LOS AMIGOS» entra recién a los 57,9 s, dura alrededor de 1 s y la imagen se apaga a negro a los 58,6 s",
+      "evidencia": "muestras/fin.png",
+      "arreglo": "adelantar el título del cierre para que entre con la tarjeta y darle más tiempo antes del fundido a negro"
+    },
+    {
+      "t": 58.2,
+      "que": "a los 58,2 s la dirección «SERVICIOSDIGITALESPBT.SITE» de la tarjeta de cierre es demasiado chica y no se alcanza a leer a tamaño de teléfono",
+      "evidencia": "muestras/fin.png",
+      "arreglo": "agrandar la dirección en la tarjeta de cierre"
+    }
+  ]
+}

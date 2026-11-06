@@ -1,0 +1,16 @@
+{
+  "video": {
+    "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravot-pregunta-olvidada-reel\\render\\persona.mp4",
+    "tamano": 72883443,
+    "fecha": 1791835232005.505
+  },
+  "fps": 30.0,
+  "cuadros": 1311,
+  "ancho": 1080,
+  "alto": 1920,
+  "borde": 12,
+  "ratio": 0.25,
+  "hasta": null,
+  "segundos": 43.7,
+  "ms_por_cuadro": 587.8
+}

@@ -1,0 +1,7 @@
+tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito
+pero cuando lo vayas a probar te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos
+sin decirle cuántas piezas necesitas y sin revisar su trabajo
+y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.
+Yo cuando construyo aplicaciones no lo hago así.
+Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.
+ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial

@@ -1,0 +1,19 @@
+{
+  "video": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+  "desde": 0.0,
+  "hasta": 17.497978,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 521,
+  "eventos": [],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 0,
+    "n_quietos": 0,
+    "n_cortes": 0,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 0.0,
+    "mediana_entre_eventos_s": null,
+    "s_quietos": 0
+  },
+  "hojas": []
+}

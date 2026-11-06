@@ -1,0 +1,110 @@
+{
+ "referencia": "jjota-nickziur-DUiX5QGCSmp",
+ "fecha": "2026-10-31",
+ "formato_origen": "9:16 vertical",
+ "fuentes": [
+  "eventos.json",
+  "suaves.json",
+  "hojas mirradas",
+  "secuencias/"
+ ],
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 3,
+   "cambios_de_imagen": 3,
+   "sin_edicion": 0,
+   "por_minuto": 11.26,
+   "mediana_entre_cambios_s": 3.85,
+   "duracion_s": 15.98
+  },
+  "transiciones": {
+   "CORTE_SECO": 3
+  },
+  "gancho": "video corto (reel): todo el video es gancho + pago; ver eventos",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py, todos mirados",
+   "conteo": {}
+  },
+  "sincronia_palabra": {
+   "mediana_ms": 63,
+   "n_con_palabra": 3,
+   "regla": "los cambios caen en la oración nueva"
+  }
+ },
+ "estados": [
+  "ESCENA_1",
+  "ESCENA_2",
+  "ESCENA_3",
+  "ESCENA_4"
+ ],
+ "camara": "Barbero a cámara, una escena por oración; lista de 3 casillas a la izquierda (RAPIDO/BUENO/BARATO) donde entran ✓ verde y ✗ roja en la palabra; subtítulos de 1-3 palabras blancos en el centro.",
+ "elementos": {
+  "lista_casillas": {
+   "donde": "izquierda, tercio superior a medio, 3 casillas con borde blanco y texto condensado en mayúsculas",
+   "cuando": "mientras se nombran las tres condiciones",
+   "ejemplo_s": 1.5
+  },
+  "marca_check_x": {
+   "donde": "dentro de cada casilla",
+   "cuando": "de golpe en la palabra que la nombra",
+   "ejemplo_s": 3.4
+  },
+  "subtitulo_corto": {
+   "donde": "centro, a la altura del pecho",
+   "cuando": "todo lo que se dice, 1-3 palabras, cambia de golpe",
+   "ejemplo_s": 4.0
+  }
+ },
+ "animaciones": {
+  "zoom": "no observado",
+  "entradas_texto": "de golpe, sin animación"
+ },
+ "colores_observados": {
+  "nota": "material de teléfono o cámara sin gráficos de marca; el color lo da la escena. Texto: blanco con sombra; marcas ✓ verde / ✗ roja solo en jjota"
+ },
+ "composicion_9_16": "persona centrada, cabeza en el tercio superior; el corte de pelo siempre visible",
+ "no_observado": [
+  "gráficos animados",
+  "paneles",
+  "b-roll ajeno",
+  "pantalla dividida",
+  "quitar el fondo"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 3.791667,
+   "de": "ESCENA_1",
+   "a": "ESCENA_2",
+   "que": "cambio de escena (otro local, otro cliente) en la oración nueva",
+   "transicion": "CORTE_SECO",
+   "palabra": "Si",
+   "delta_palabra_ms": 63
+  },
+  {
+   "n": 2,
+   "t": 7.708333,
+   "de": "ESCENA_2",
+   "a": "ESCENA_3",
+   "que": "cambio de escena en la oración nueva",
+   "transicion": "CORTE_SECO",
+   "palabra": "Si",
+   "delta_palabra_ms": 130
+  },
+  {
+   "n": 3,
+   "t": 11.208333,
+   "de": "ESCENA_3",
+   "a": "ESCENA_4",
+   "que": "cambio de escena, cámara cenital, sale la lista",
+   "transicion": "CORTE_SECO",
+   "palabra": "Así",
+   "delta_palabra_ms": 53
+  }
+ ],
+ "suaves": []
+}

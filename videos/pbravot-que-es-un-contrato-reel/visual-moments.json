@@ -1,0 +1,405 @@
+{
+ "video": "pbravot-que-es-un-contrato-reel",
+ "estilo": "reels-modernos-2026",
+ "formato": "reel",
+ "video_archivo": "corte-voz.mp4",
+ "audio_archivo": "mezcla.wav",
+ "adelanto": -0.1,
+ "solo_persona": true,
+ "encuadre": {
+  "origen_y": 0.55,
+  "cortes": [
+   {
+    "en": 0,
+    "escala": 1.0
+   },
+   {
+    "en": 1.3,
+    "escala": 1.25
+   },
+   {
+    "en": 2.813,
+    "escala": 1.0
+   },
+   {
+    "en": 4.583,
+    "escala": 1.25
+   },
+   {
+    "en": 6.269,
+    "escala": 1.0
+   },
+   {
+    "en": 11.387,
+    "escala": 1.25
+   },
+   {
+    "en": 13.492,
+    "escala": 1.0
+   },
+   {
+    "en": 15.909,
+    "escala": 1.25
+   },
+   {
+    "en": 18.274,
+    "escala": 1.0
+   },
+   {
+    "en": 19.474,
+    "escala": 1.25
+   },
+   {
+    "en": 21.134,
+    "escala": 1.0
+   },
+   {
+    "en": 22.548,
+    "escala": 1.25
+   },
+   {
+    "en": 25.183,
+    "escala": 1.0
+   },
+   {
+    "en": 27.357,
+    "escala": 1.25
+   },
+   {
+    "en": 29.109,
+    "escala": 1.0
+   },
+   {
+    "en": 31.026,
+    "escala": 1.25
+   },
+   {
+    "en": 32.772,
+    "escala": 1.0
+   },
+   {
+    "en": 35.731,
+    "escala": 1.25
+   },
+   {
+    "en": 37.017,
+    "escala": 1.0
+   },
+   {
+    "en": 38.694,
+    "escala": 1.25
+   },
+   {
+    "en": 40.608,
+    "escala": 1.0
+   },
+   {
+    "en": 42.052,
+    "escala": 1.25
+   },
+   {
+    "en": 43.048,
+    "escala": 1.0
+   },
+   {
+    "en": 46.377,
+    "escala": 1.25
+   },
+   {
+    "en": 48.583,
+    "escala": 1.0
+   }
+  ]
+ },
+ "fundido": false,
+ "entrada_desenfoque": false,
+ "momentos": [
+  {
+   "desde": 0.0,
+   "hasta": 3.571,
+   "n": 1,
+   "funcion": "HOOK",
+   "texto_hablado": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato.",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "golpe_grave",
+     "en": {
+      "palabra": "En",
+      "desde_s": 0.02
+     }
+    }
+   ]
+  },
+  {
+   "desde": 3.571,
+   "hasta": 11.806,
+   "grafico": {
+    "idea": "Antes de programar se define un contrato: qué se construye y cómo sabremos si quedó bien",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "contrato",
+       "desde_s": 3.771
+      },
+      "que": "el concepto: contrato"
+     },
+     {
+      "en": {
+       "palabra": "construir",
+       "desde_s": 7.631
+      },
+      "que": "qué se va a construir"
+     },
+     {
+      "en": {
+       "palabra": "quedó",
+       "desde_s": 9.859
+      },
+      "que": "cómo sabremos si quedó bien"
+     }
+    ]
+   },
+   "n": 2,
+   "funcion": "HOOK",
+   "texto_hablado": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato. Un contrato es un acuerdo claro sobre lo que se va a construir y cómo sabremos si es que quedó bien o no quedó bien. No es un documento para impresionar a nadie, es una forma de evitar los malentendidos.",
+   "motivo": "Antes de programar se define un contrato: qué se construye y cómo sabremos si quedó bien",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "contrato",
+      "desde_s": 3.771
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "construir",
+      "desde_s": 7.631
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "quedó",
+      "desde_s": 9.859
+     }
+    }
+   ]
+  },
+  {
+   "desde": 11.806,
+   "hasta": 14.724,
+   "n": 3,
+   "funcion": "REVELACION / concepto con nombre",
+   "texto_hablado": "No es un documento para impresionar a nadie, es una forma de evitar los malentendidos.",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": []
+  },
+  {
+   "desde": 14.724,
+   "hasta": 19.536,
+   "grafico": {
+    "idea": "El contrato evita el malentendido de 'yo pensé que hacía otra cosa'",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "malentendidos",
+       "desde_s": 14.924
+      },
+      "que": "sirve para evitar malentendidos"
+     },
+     {
+      "en": {
+       "palabra": "pensé",
+       "desde_s": 17.683
+      },
+      "que": "el típico: yo pensé que hacía otra cosa"
+     }
+    ]
+   },
+   "n": 4,
+   "funcion": "REVELACION / concepto con nombre",
+   "texto_hablado": "No es un documento para impresionar a nadie, es una forma de evitar los malentendidos. ¿Te das cuenta? El típico, ah, es que yo pensé. Yo pensé que hacía otra cosa.",
+   "motivo": "El contrato evita el malentendido de 'yo pensé que hacía otra cosa'",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "malentendidos",
+      "desde_s": 14.924
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "pensé",
+      "desde_s": 17.683
+     }
+    }
+   ]
+  },
+  {
+   "desde": 19.536,
+   "hasta": 23.333,
+   "n": 5,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "Para nuestro ejemplo, el contrato podría decir algo así. El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros.",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": []
+  },
+  {
+   "desde": 23.333,
+   "hasta": 37.113,
+   "grafico": {
+    "idea": "El contrato del ejemplo: qué exporta, en qué formato y qué pasa si no hay pedidos",
+    "funcion_grafico": "simplificación de datos",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "botón",
+       "desde_s": 23.533
+      },
+      "que": "un botón para exportar los pedidos"
+     },
+     {
+      "en": {
+       "palabra": "filtros",
+       "desde_s": 26.893
+      },
+      "que": "solo los que pasan los filtros"
+     },
+     {
+      "en": {
+       "palabra": "CSV",
+       "desde_s": 30.117
+      },
+      "que": "el archivo en CSV"
+     },
+     {
+      "en": {
+       "palabra": "mensaje",
+       "desde_s": 34.047
+      },
+      "que": "sin pedidos: un mensaje, sin archivo vacío"
+     }
+    ]
+   },
+   "n": 6,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros. El archivo va a descargar en formato CSV. Y si no hay pedidos en pantalla, la aplicación va a mostrar un mensaje y no va a descargar un archivo vacío.",
+   "motivo": "El contrato del ejemplo: qué exporta, en qué formato y qué pasa si no hay pedidos",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "botón",
+      "desde_s": 23.533
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "filtros",
+      "desde_s": 26.893
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "CSV",
+      "desde_s": 30.117
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "mensaje",
+      "desde_s": 34.047
+     }
+    }
+   ]
+  },
+  {
+   "desde": 37.113,
+   "hasta": 44.615,
+   "n": 7,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "Ahora ya no le estamos diciendo a la inteligencia artificial solamente agrega la función de exportar. Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": []
+  },
+  {
+   "desde": 44.615,
+   "hasta": 48.67,
+   "grafico": {
+    "idea": "Le dices qué debe hacer y qué debe pasar en cada situación",
+    "funcion_grafico": "refuerzo de guion",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "debe",
+       "desde_s": 44.815
+      },
+      "que": "qué debe hacer el botón"
+     },
+     {
+      "en": {
+       "palabra": "situación",
+       "desde_s": 47.443
+      },
+      "que": "y qué pasa en cada situación"
+     }
+    ]
+   },
+   "n": 8,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+   "motivo": "Le dices qué debe hacer y qué debe pasar en cada situación",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "ding",
+     "en": {
+      "palabra": "Sígueme",
+      "desde_s": 48.62
+     }
+    },
+    {
+     "tipo": "whoosh",
+     "en": {
+      "palabra": "debe",
+      "desde_s": 44.815
+     }
+    },
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "situación",
+      "desde_s": 47.443
+     }
+    }
+   ]
+  },
+  {
+   "desde": 48.67,
+   "hasta": 49.53,
+   "n": 9,
+   "funcion": "CTA",
+   "texto_hablado": "Sígueme para más.",
+   "motivo": "la persona sola: habla a camara",
+   "capas": [],
+   "efectos": []
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+n	t	de	a	que	transicion
+1	1.233333	ANTES_INTRO	ANTES_INTRO	gesto del cliente (sin edición)	
+2	3.2	ANTES_INTRO	ANTES_INTRO	gesto (sin edición)	
+3	5.966667	ANTES_INTRO	ANTES_INTRO	gesto del barbero (sin edición)	
+4	8.633333	ANTES_INTRO	ANTES_PERFIL	fundido a negro de ~0,25 s y abre el antes de perfil	TRANS_NEGRO
+5	10.833333	ANTES_PERFIL	ANTES_PERFIL_2	otro ángulo del antes	CORTE_SECO
+6	12.833333	ANTES_PERFIL_2	ANTES_CENITAL	antes visto desde arriba	CORTE_SECO
+7	14.833333	ANTES_FRENTE	DESPUES_PERFIL	revelación: desenfoque + destello de color al después	TRANS_DESENFOQUE
+8	16.733333	DESPUES	DESPUES_2	otro ángulo del resultado	CORTE_SECO
+9	18.0	DESPUES_2	DESPUES_3	otro ángulo del resultado	CORTE_SECO
+10	19.866667	DESPUES_3	DESPUES_4	otro ángulo del resultado	CORTE_SECO
+11	21.8	DESPUES_4	DESPUES_5	otro ángulo del resultado	CORTE_SECO

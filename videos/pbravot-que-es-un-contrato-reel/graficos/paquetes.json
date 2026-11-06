@@ -1,0 +1,672 @@
+{
+  "video": "pbravot-que-es-un-contrato-reel",
+  "duracion_s": 49.53,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 2,
+      "funcion": "HOOK",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Antes de programar se define un contrato: qué se construye y cómo sabremos si quedó bien",
+      "texto_hablado": "En el método PEBRABOT, antes de ponerse a programar, definimos un contrato. Un contrato es un acuerdo claro sobre lo que se va a construir y cómo sabremos si es que quedó bien o no quedó bien. No es un documento para impresionar a nadie, es una forma de evitar los malentendidos.",
+      "desde_s": 3.571,
+      "hasta_s": 11.806,
+      "duracion_s": 8.235,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 3.721,
+          "palabra": "contrato",
+          "que": "el concepto: contrato"
+        },
+        {
+          "n": 2,
+          "t": 7.581,
+          "palabra": "construir",
+          "que": "qué se va a construir"
+        },
+        {
+          "n": 3,
+          "t": 9.809,
+          "palabra": "quedó",
+          "que": "cómo sabremos si quedó bien"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "contrato.",
+          "inicio": 3.821,
+          "fin": 4.413
+        },
+        {
+          "texto": "Un",
+          "inicio": 4.687,
+          "fin": 4.757
+        },
+        {
+          "texto": "contrato",
+          "inicio": 4.809,
+          "fin": 5.21
+        },
+        {
+          "texto": "es",
+          "inicio": 5.314,
+          "fin": 5.418
+        },
+        {
+          "texto": "un",
+          "inicio": 5.662,
+          "fin": 5.749
+        },
+        {
+          "texto": "acuerdo",
+          "inicio": 5.783,
+          "fin": 6.131
+        },
+        {
+          "texto": "claro",
+          "inicio": 6.289,
+          "fin": 6.584
+        },
+        {
+          "texto": "sobre",
+          "inicio": 6.81,
+          "fin": 7.019
+        },
+        {
+          "texto": "lo",
+          "inicio": 7.089,
+          "fin": 7.141
+        },
+        {
+          "texto": "que",
+          "inicio": 7.193,
+          "fin": 7.281
+        },
+        {
+          "texto": "se",
+          "inicio": 7.333,
+          "fin": 7.542
+        },
+        {
+          "texto": "va",
+          "inicio": 7.559,
+          "fin": 7.594
+        },
+        {
+          "texto": "a",
+          "inicio": 7.611,
+          "fin": 7.629
+        },
+        {
+          "texto": "construir",
+          "inicio": 7.681,
+          "fin": 8.133
+        },
+        {
+          "texto": "y",
+          "inicio": 8.15,
+          "fin": 8.168
+        },
+        {
+          "texto": "cómo",
+          "inicio": 8.708,
+          "fin": 8.899
+        },
+        {
+          "texto": "sabremos",
+          "inicio": 8.986,
+          "fin": 9.369
+        },
+        {
+          "texto": "si",
+          "inicio": 9.474,
+          "fin": 9.561
+        },
+        {
+          "texto": "es",
+          "inicio": 9.596,
+          "fin": 9.7
+        },
+        {
+          "texto": "que",
+          "inicio": 9.752,
+          "fin": 9.857
+        },
+        {
+          "texto": "quedó",
+          "inicio": 9.909,
+          "fin": 10.152
+        },
+        {
+          "texto": "bien",
+          "inicio": 10.222,
+          "fin": 10.396
+        },
+        {
+          "texto": "o",
+          "inicio": 10.413,
+          "fin": 10.43
+        },
+        {
+          "texto": "no",
+          "inicio": 10.744,
+          "fin": 10.831
+        },
+        {
+          "texto": "quedó",
+          "inicio": 10.883,
+          "fin": 11.057
+        },
+        {
+          "texto": "bien.",
+          "inicio": 11.11,
+          "fin": 11.283
+        },
+        {
+          "texto": "No",
+          "inicio": 11.476,
+          "fin": 11.528
+        },
+        {
+          "texto": "es",
+          "inicio": 11.58,
+          "fin": 11.667
+        },
+        {
+          "texto": "un",
+          "inicio": 11.702,
+          "fin": 11.771
+        },
+        {
+          "texto": "documento",
+          "inicio": 11.806,
+          "fin": 12.19
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 4,
+      "funcion": "REVELACION / concepto con nombre",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "El contrato evita el malentendido de 'yo pensé que hacía otra cosa'",
+      "texto_hablado": "No es un documento para impresionar a nadie, es una forma de evitar los malentendidos. ¿Te das cuenta? El típico, ah, es que yo pensé. Yo pensé que hacía otra cosa.",
+      "desde_s": 14.724,
+      "hasta_s": 19.536,
+      "duracion_s": 4.812,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 14.874,
+          "palabra": "malentendidos",
+          "que": "sirve para evitar malentendidos"
+        },
+        {
+          "n": 2,
+          "t": 17.633,
+          "palabra": "pensé",
+          "que": "el típico: yo pensé que hacía otra cosa"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "los",
+          "inicio": 14.73,
+          "fin": 14.835
+        },
+        {
+          "texto": "malentendidos.",
+          "inicio": 14.974,
+          "fin": 15.705
+        },
+        {
+          "texto": "¿Te",
+          "inicio": 15.723,
+          "fin": 15.909
+        },
+        {
+          "texto": "das",
+          "inicio": 16.027,
+          "fin": 16.149
+        },
+        {
+          "texto": "cuenta?",
+          "inicio": 16.166,
+          "fin": 16.393
+        },
+        {
+          "texto": "El",
+          "inicio": 16.41,
+          "fin": 16.584
+        },
+        {
+          "texto": "típico,",
+          "inicio": 16.654,
+          "fin": 16.95
+        },
+        {
+          "texto": "ah,",
+          "inicio": 16.967,
+          "fin": 17.158
+        },
+        {
+          "texto": "es",
+          "inicio": 17.333,
+          "fin": 17.42
+        },
+        {
+          "texto": "que",
+          "inicio": 17.437,
+          "fin": 17.524
+        },
+        {
+          "texto": "yo",
+          "inicio": 17.559,
+          "fin": 17.663
+        },
+        {
+          "texto": "pensé.",
+          "inicio": 17.733,
+          "fin": 18.063
+        },
+        {
+          "texto": "Yo",
+          "inicio": 18.343,
+          "fin": 18.43
+        },
+        {
+          "texto": "pensé",
+          "inicio": 18.482,
+          "fin": 18.673
+        },
+        {
+          "texto": "que",
+          "inicio": 18.708,
+          "fin": 18.777
+        },
+        {
+          "texto": "hacía",
+          "inicio": 18.795,
+          "fin": 18.951
+        },
+        {
+          "texto": "otra",
+          "inicio": 19.003,
+          "fin": 19.143
+        },
+        {
+          "texto": "cosa.",
+          "inicio": 19.196,
+          "fin": 19.422
+        },
+        {
+          "texto": "Para",
+          "inicio": 19.536,
+          "fin": 19.657
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 6,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "El contrato del ejemplo: qué exporta, en qué formato y qué pasa si no hay pedidos",
+      "texto_hablado": "El usuario va a haber un botón para exportar los pedidos que aparecen después de aplicar sus filtros. El archivo va a descargar en formato CSV. Y si no hay pedidos en pantalla, la aplicación va a mostrar un mensaje y no va a descargar un archivo vacío.",
+      "desde_s": 23.333,
+      "hasta_s": 37.113,
+      "duracion_s": 13.78,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 23.483,
+          "palabra": "botón",
+          "que": "un botón para exportar los pedidos"
+        },
+        {
+          "n": 2,
+          "t": 26.843,
+          "palabra": "filtros",
+          "que": "solo los que pasan los filtros"
+        },
+        {
+          "n": 3,
+          "t": 30.067,
+          "palabra": "CSV",
+          "que": "el archivo en CSV"
+        },
+        {
+          "n": 4,
+          "t": 33.997,
+          "palabra": "mensaje",
+          "que": "sin pedidos: un mensaje, sin archivo vacío"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "un",
+          "inicio": 23.479,
+          "fin": 23.549
+        },
+        {
+          "texto": "botón",
+          "inicio": 23.583,
+          "fin": 23.897
+        },
+        {
+          "texto": "para",
+          "inicio": 23.967,
+          "fin": 24.123
+        },
+        {
+          "texto": "exportar",
+          "inicio": 24.158,
+          "fin": 24.576
+        },
+        {
+          "texto": "los",
+          "inicio": 24.645,
+          "fin": 24.732
+        },
+        {
+          "texto": "pedidos",
+          "inicio": 24.82,
+          "fin": 25.15
+        },
+        {
+          "texto": "que",
+          "inicio": 25.203,
+          "fin": 25.29
+        },
+        {
+          "texto": "aparecen",
+          "inicio": 25.324,
+          "fin": 25.724
+        },
+        {
+          "texto": "después",
+          "inicio": 25.811,
+          "fin": 26.16
+        },
+        {
+          "texto": "de",
+          "inicio": 26.195,
+          "fin": 26.264
+        },
+        {
+          "texto": "aplicar",
+          "inicio": 26.317,
+          "fin": 26.63
+        },
+        {
+          "texto": "sus",
+          "inicio": 26.734,
+          "fin": 26.856
+        },
+        {
+          "texto": "filtros.",
+          "inicio": 26.943,
+          "fin": 27.274
+        },
+        {
+          "texto": "El",
+          "inicio": 27.461,
+          "fin": 27.513
+        },
+        {
+          "texto": "archivo",
+          "inicio": 27.583,
+          "fin": 28.07
+        },
+        {
+          "texto": "va",
+          "inicio": 28.088,
+          "fin": 28.123
+        },
+        {
+          "texto": "a",
+          "inicio": 28.14,
+          "fin": 28.157
+        },
+        {
+          "texto": "descargar",
+          "inicio": 28.21,
+          "fin": 28.87
+        },
+        {
+          "texto": "en",
+          "inicio": 29.28,
+          "fin": 29.437
+        },
+        {
+          "texto": "formato",
+          "inicio": 29.541,
+          "fin": 30.045
+        },
+        {
+          "texto": "CSV.",
+          "inicio": 30.167,
+          "fin": 30.794
+        },
+        {
+          "texto": "Y",
+          "inicio": 31.104,
+          "fin": 31.243
+        },
+        {
+          "texto": "si",
+          "inicio": 31.348,
+          "fin": 31.417
+        },
+        {
+          "texto": "no",
+          "inicio": 31.453,
+          "fin": 31.523
+        },
+        {
+          "texto": "hay",
+          "inicio": 31.54,
+          "fin": 31.627
+        },
+        {
+          "texto": "pedidos",
+          "inicio": 31.679,
+          "fin": 31.975
+        },
+        {
+          "texto": "en",
+          "inicio": 32.044,
+          "fin": 32.114
+        },
+        {
+          "texto": "pantalla,",
+          "inicio": 32.149,
+          "fin": 32.601
+        },
+        {
+          "texto": "la",
+          "inicio": 32.792,
+          "fin": 32.862
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 32.897,
+          "fin": 33.402
+        },
+        {
+          "texto": "va",
+          "inicio": 33.454,
+          "fin": 33.541
+        },
+        {
+          "texto": "a",
+          "inicio": 33.558,
+          "fin": 33.576
+        },
+        {
+          "texto": "mostrar",
+          "inicio": 33.628,
+          "fin": 33.923
+        },
+        {
+          "texto": "un",
+          "inicio": 33.993,
+          "fin": 34.045
+        },
+        {
+          "texto": "mensaje",
+          "inicio": 34.097,
+          "fin": 34.516
+        },
+        {
+          "texto": "y",
+          "inicio": 34.533,
+          "fin": 34.55
+        },
+        {
+          "texto": "no",
+          "inicio": 34.568,
+          "fin": 34.603
+        },
+        {
+          "texto": "va",
+          "inicio": 35.003,
+          "fin": 35.177
+        },
+        {
+          "texto": "a",
+          "inicio": 35.194,
+          "fin": 35.211
+        },
+        {
+          "texto": "descargar",
+          "inicio": 35.281,
+          "fin": 35.733
+        },
+        {
+          "texto": "un",
+          "inicio": 35.751,
+          "fin": 35.786
+        },
+        {
+          "texto": "archivo",
+          "inicio": 35.925,
+          "fin": 36.464
+        },
+        {
+          "texto": "vacío.",
+          "inicio": 36.534,
+          "fin": 36.864
+        },
+        {
+          "texto": "Ahora",
+          "inicio": 37.113,
+          "fin": 37.357
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 8,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "refuerzo de guion",
+      "idea": "Le dices qué debe hacer y qué debe pasar en cada situación",
+      "texto_hablado": "Sino que le estamos diciendo qué debe hacer el botón y qué debe pasar en cada situación concreta.",
+      "desde_s": 44.615,
+      "hasta_s": 48.67,
+      "duracion_s": 4.055,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 44.765,
+          "palabra": "debe",
+          "que": "qué debe hacer el botón"
+        },
+        {
+          "n": 2,
+          "t": 47.393,
+          "palabra": "situación",
+          "que": "y qué pasa en cada situación"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "qué",
+          "inicio": 44.657,
+          "fin": 44.796
+        },
+        {
+          "texto": "debe",
+          "inicio": 44.865,
+          "fin": 45.04
+        },
+        {
+          "texto": "hacer",
+          "inicio": 45.092,
+          "fin": 45.301
+        },
+        {
+          "texto": "el",
+          "inicio": 45.336,
+          "fin": 45.405
+        },
+        {
+          "texto": "botón",
+          "inicio": 45.44,
+          "fin": 45.718
+        },
+        {
+          "texto": "y",
+          "inicio": 45.736,
+          "fin": 45.753
+        },
+        {
+          "texto": "qué",
+          "inicio": 45.997,
+          "fin": 46.083
+        },
+        {
+          "texto": "debe",
+          "inicio": 46.136,
+          "fin": 46.31
+        },
+        {
+          "texto": "pasar",
+          "inicio": 46.397,
+          "fin": 46.676
+        },
+        {
+          "texto": "en",
+          "inicio": 46.693,
+          "fin": 46.728
+        },
+        {
+          "texto": "cada",
+          "inicio": 47.197,
+          "fin": 47.406
+        },
+        {
+          "texto": "situación",
+          "inicio": 47.493,
+          "fin": 47.911
+        },
+        {
+          "texto": "concreta.",
+          "inicio": 48.016,
+          "fin": 48.583
+        },
+        {
+          "texto": "Sígueme",
+          "inicio": 48.67,
+          "fin": 48.954
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "duracion_video_s": 46.5333,
+  "duracion_audio_s": 46.553,
+  "cuadros": 1396,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 46.5474,
+  "diferencia_s": -0.0141,
+  "desvio_audio_s": -0.0197,
+  "velocidad": 1.062,
+  "archivo": "videos\\pBravoT-001\\VID_20261011_124845.mp4",
+  "cortes": "videos\\pbravot-app-sin-plano-reel\\montaje\\cortes.json",
+  "salida": "videos\\pbravot-app-sin-plano-reel\\montaje\\corte-apaisado.mp4",
+  "segmentos": 13
+}

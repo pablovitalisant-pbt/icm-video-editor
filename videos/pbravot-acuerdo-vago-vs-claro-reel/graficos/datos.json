@@ -1,0 +1,67 @@
+{
+ "g01": {
+  "modo": "pila",
+  "golpes": [
+   {
+    "txt": "Vago",
+    "eti": "acuerdo 1"
+   },
+   {
+    "txt": "¿Formato?",
+    "acento": 2
+   },
+   {
+    "txt": "¿Cuáles?",
+    "acento": 2
+   },
+   {
+    "txt": "¿Y vacío?",
+    "acento": 2
+   }
+  ]
+ },
+ "g02": {
+  "modo": "cambia",
+  "golpes": [
+   {
+    "txt": "Claro",
+    "eti": "acuerdo 2",
+    "acento": 1
+   },
+   {
+    "txt": "Lo visible",
+    "eti": "qué se exporta",
+    "acento": 1
+   },
+   {
+    "txt": "Aviso",
+    "eti": "sin nada que exportar",
+    "acento": 1,
+    "ic": "warning"
+   }
+  ]
+ },
+ "g03": {
+  "modo": "cambia",
+  "golpes": [
+   {
+    "txt": "Mucho mejor",
+    "acento": 1,
+    "estira": true
+   },
+   {
+    "txt": "¿Es eso?"
+   }
+  ]
+ },
+ "g04": {
+  "modo": "cambia",
+  "golpes": [
+   {
+    "txt": "Aprobable",
+    "acento": 1,
+    "ic": "check-circle"
+   }
+  ]
+ }
+}

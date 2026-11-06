@@ -1,0 +1,15 @@
+Ahora, recorramos el ciclo con nuestro pedido de ejemplo.
+Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad.
+Y antes de seguir, tú apruebas el plan.
+no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir mal
+qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido
+entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas
+siempre se incluye una prueba de flujo al final y ahora sí
+El programador escribe el código necesario para llevar a la realidad ese slice.
+No debería agregar funciones que no estaban en el plan.
+Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y
+no basta con que alguien diga ya listo funciona
+Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag.
+En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes.
+Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer.
+Y entonces decides si lo ajustas o si lo apruebas.

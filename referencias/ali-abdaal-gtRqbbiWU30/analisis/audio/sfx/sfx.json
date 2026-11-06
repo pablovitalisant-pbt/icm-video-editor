@@ -1,0 +1,147 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\ali-abdaal-gtRqbbiWU30\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 23.83,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 0.35,
+      "sobre_base_db": 24.493,
+      "banda": "medio",
+      "inicio_s": 0.35,
+      "dur_s": 3.0,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "this",
+      "palabra_despues": "video,",
+      "delta_palabra_ms": 21
+    },
+    {
+      "n": 2,
+      "pico_s": 2.25,
+      "sobre_base_db": 21.198,
+      "banda": "medio",
+      "inicio_s": 1.95,
+      "dur_s": 2.75,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "five",
+      "palabra_despues": "key",
+      "delta_palabra_ms": 143
+    },
+    {
+      "n": 3,
+      "pico_s": 2.6,
+      "sobre_base_db": 22.575,
+      "banda": "medio",
+      "inicio_s": 2.3,
+      "dur_s": 2.4,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "key",
+      "palabra_despues": "principles",
+      "delta_palabra_ms": 193
+    },
+    {
+      "n": 4,
+      "pico_s": 3.2,
+      "sobre_base_db": 23.492,
+      "banda": "medio",
+      "inicio_s": 2.9,
+      "dur_s": 1.8,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "principles",
+      "palabra_despues": "of",
+      "delta_palabra_ms": 214
+    },
+    {
+      "n": 5,
+      "pico_s": 3.55,
+      "sobre_base_db": 20.744,
+      "banda": "medio",
+      "inicio_s": 3.25,
+      "dur_s": 1.45,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "of",
+      "palabra_despues": "productivity,",
+      "delta_palabra_ms": 4
+    },
+    {
+      "n": 6,
+      "pico_s": 4.0,
+      "sobre_base_db": 20.602,
+      "banda": "medio",
+      "inicio_s": 3.7,
+      "dur_s": 1.0,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "productivity,",
+      "palabra_despues": "C,",
+      "delta_palabra_ms": 314
+    },
+    {
+      "n": 7,
+      "pico_s": 4.4,
+      "sobre_base_db": 20.944,
+      "banda": "medio",
+      "inicio_s": 4.1,
+      "dur_s": 0.6,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 1,
+        "t": 5.0
+      },
+      "delta_evento_ms": 900,
+      "palabra_antes": "C,",
+      "palabra_despues": "C,",
+      "delta_palabra_ms": -86
+    },
+    {
+      "n": 8,
+      "pico_s": 5.45,
+      "sobre_base_db": 24.536,
+      "banda": "medio",
+      "inicio_s": 5.45,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 1,
+        "t": 5.0
+      },
+      "delta_evento_ms": -450,
+      "palabra_antes": "and",
+      "palabra_despues": "E,",
+      "delta_palabra_ms": -95
+    }
+  ],
+  "resumen": {
+    "n": 8,
+    "por_banda": {
+      "sub": 0,
+      "medio": 8,
+      "agudo": 0
+    },
+    "con_evento_cercano": 2,
+    "en_primeros_35s": 8,
+    "mediana_delta_evento_ms": 225.0
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

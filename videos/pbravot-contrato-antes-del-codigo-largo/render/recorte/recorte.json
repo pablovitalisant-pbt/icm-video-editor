@@ -1,0 +1,16 @@
+{
+  "video": {
+    "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravot-contrato-antes-del-codigo-largo\\render\\persona.mp4",
+    "tamano": 885669086,
+    "fecha": 1791830705231.0469
+  },
+  "fps": 30.0,
+  "cuadros": 10682,
+  "ancho": 1920,
+  "alto": 1080,
+  "borde": 12,
+  "ratio": 0.25,
+  "hasta": null,
+  "segundos": 356.067,
+  "ms_por_cuadro": 653.6
+}

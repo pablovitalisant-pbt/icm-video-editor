@@ -1,0 +1,16 @@
+{
+  "video": {
+    "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\amalia-luna-barra-reel\\render\\persona.mp4",
+    "tamano": 31876639,
+    "fecha": 1793199729782.4128
+  },
+  "fps": 30.0,
+  "cuadros": 1635,
+  "ancho": 1080,
+  "alto": 1920,
+  "borde": 12,
+  "ratio": 0.25,
+  "hasta": null,
+  "segundos": 54.5,
+  "ms_por_cuadro": 250.8
+}

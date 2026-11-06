@@ -1,0 +1,17 @@
+[
+  {"nombre": "Gancho: las cinco palabras", "funcion": "HOOK", "inicio_s": 0.0, "fin_s": 12.8},
+  {"nombre": "Bienvenida al canal", "funcion": "EXTRA", "inicio_s": 12.8, "fin_s": 21.4},
+  {"nombre": "Patrocinio (Skillshare)", "funcion": "EXTRA", "inicio_s": 21.4, "fin_s": 90.1},
+  {"nombre": "Promesa del extracto", "funcion": "PROMESA", "inicio_s": 90.1, "fin_s": 98.5},
+  {"nombre": "Que es Getting Things Done", "funcion": "CONTEXTO", "inicio_s": 98.5, "fin_s": 139.5},
+  {"nombre": "El problema: todo esta en la cabeza", "funcion": "PROBLEMA", "inicio_s": 139.5, "fin_s": 181.0},
+  {"nombre": "Dos ejes y los cinco pasos", "funcion": "PROMESA", "inicio_s": 181.0, "fin_s": 238.1},
+  {"nombre": "Paso 1: Capture", "funcion": "PUNTO", "inicio_s": 238.1, "fin_s": 363.9},
+  {"nombre": "Paso 2: Clarify", "funcion": "PUNTO", "inicio_s": 363.9, "fin_s": 442.1},
+  {"nombre": "Paso 3: Organize", "funcion": "PUNTO", "inicio_s": 442.1, "fin_s": 474.0},
+  {"nombre": "Paso 4: Reflect", "funcion": "PUNTO", "inicio_s": 474.0, "fin_s": 484.3},
+  {"nombre": "Paso 5: Engage", "funcion": "PUNTO", "inicio_s": 484.3, "fin_s": 503.4},
+  {"nombre": "Recapitulacion de los cinco pasos", "funcion": "PAYOFF", "inicio_s": 503.4, "fin_s": 533.1},
+  {"nombre": "Tarea accionable", "funcion": "DESAFIO", "inicio_s": 533.1, "fin_s": 602.3},
+  {"nombre": "Cierre y tarjetas finales", "funcion": "EXTRA", "inicio_s": 602.3, "fin_s": 635.9}
+]

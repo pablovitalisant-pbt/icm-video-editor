@@ -1,0 +1,395 @@
+{
+  "narracion": "texto",
+  "segmentos": [
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "raw_desde": 2.0,
+      "raw_hasta": 5.0,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 3.0,
+      "tramo": 1,
+      "corte_antes": "inicio"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "raw_desde": 5.0,
+      "raw_hasta": 8.0,
+      "montaje_desde": 3.0,
+      "montaje_hasta": 6.0,
+      "tramo": 2,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "raw_desde": 8.0,
+      "raw_hasta": 12.0,
+      "montaje_desde": 6.0,
+      "montaje_hasta": 10.0,
+      "tramo": 3,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "raw_desde": 12.0,
+      "raw_hasta": 14.0,
+      "montaje_desde": 10.0,
+      "montaje_hasta": 12.0,
+      "tramo": 4,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "raw_desde": 14.0,
+      "raw_hasta": 16.4,
+      "montaje_desde": 12.0,
+      "montaje_hasta": 14.4,
+      "tramo": 5,
+      "corte_antes": "entre_tramos"
+    },
+    {
+      "archivo": "C:\\Users\\pablo\\Downloads\\Podologia clínica y depilaciones Angie\\WhatsApp Video 2026-11-04 at 1.19.34 PM.mp4",
+      "raw_desde": 16.4,
+      "raw_hasta": 17.5,
+      "montaje_desde": 14.4,
+      "montaje_hasta": 15.5,
+      "tramo": 6,
+      "corte_antes": "entre_tramos"
+    }
+  ],
+  "palabras": [
+    {
+      "texto": "Así",
+      "raw_inicio": 2.0,
+      "raw_fin": 2.833,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 0.833,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "se",
+      "raw_inicio": 2.0,
+      "raw_fin": 2.833,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 0.833,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "limpia",
+      "raw_inicio": 2.0,
+      "raw_fin": 2.833,
+      "montaje_inicio": 0.0,
+      "montaje_fin": 0.833,
+      "tramo": 1,
+      "golpe": 1
+    },
+    {
+      "texto": "una",
+      "raw_inicio": 2.833,
+      "raw_fin": 5.0,
+      "montaje_inicio": 0.833,
+      "montaje_fin": 3.0,
+      "tramo": 1,
+      "golpe": 2
+    },
+    {
+      "texto": "uña",
+      "raw_inicio": 2.833,
+      "raw_fin": 5.0,
+      "montaje_inicio": 0.833,
+      "montaje_fin": 3.0,
+      "tramo": 1,
+      "golpe": 2
+    },
+    {
+      "texto": "Fresa",
+      "raw_inicio": 5.0,
+      "raw_fin": 6.0,
+      "montaje_inicio": 3.0,
+      "montaje_fin": 4.0,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "en",
+      "raw_inicio": 5.0,
+      "raw_fin": 6.0,
+      "montaje_inicio": 3.0,
+      "montaje_fin": 4.0,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "el",
+      "raw_inicio": 5.0,
+      "raw_fin": 6.0,
+      "montaje_inicio": 3.0,
+      "montaje_fin": 4.0,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "talón",
+      "raw_inicio": 5.0,
+      "raw_fin": 6.0,
+      "montaje_inicio": 3.0,
+      "montaje_fin": 4.0,
+      "tramo": 2,
+      "golpe": 1
+    },
+    {
+      "texto": "durezas",
+      "raw_inicio": 6.0,
+      "raw_fin": 8.0,
+      "montaje_inicio": 4.0,
+      "montaje_fin": 6.0,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "fuera",
+      "raw_inicio": 6.0,
+      "raw_fin": 8.0,
+      "montaje_inicio": 4.0,
+      "montaje_fin": 6.0,
+      "tramo": 2,
+      "golpe": 2
+    },
+    {
+      "texto": "Borde",
+      "raw_inicio": 8.0,
+      "raw_fin": 8.9,
+      "montaje_inicio": 6.0,
+      "montaje_fin": 6.9,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "por",
+      "raw_inicio": 8.0,
+      "raw_fin": 8.9,
+      "montaje_inicio": 6.0,
+      "montaje_fin": 6.9,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "borde",
+      "raw_inicio": 8.0,
+      "raw_fin": 8.9,
+      "montaje_inicio": 6.0,
+      "montaje_fin": 6.9,
+      "tramo": 3,
+      "golpe": 1
+    },
+    {
+      "texto": "queda",
+      "raw_inicio": 8.9,
+      "raw_fin": 12.0,
+      "montaje_inicio": 6.9,
+      "montaje_fin": 10.0,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "limpio",
+      "raw_inicio": 8.9,
+      "raw_fin": 12.0,
+      "montaje_inicio": 6.9,
+      "montaje_fin": 10.0,
+      "tramo": 3,
+      "golpe": 2
+    },
+    {
+      "texto": "Se",
+      "raw_inicio": 12.0,
+      "raw_fin": 14.0,
+      "montaje_inicio": 10.0,
+      "montaje_fin": 12.0,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "apaga",
+      "raw_inicio": 12.0,
+      "raw_fin": 14.0,
+      "montaje_inicio": 10.0,
+      "montaje_fin": 12.0,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "la",
+      "raw_inicio": 12.0,
+      "raw_fin": 14.0,
+      "montaje_inicio": 10.0,
+      "montaje_fin": 12.0,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "fresa",
+      "raw_inicio": 12.0,
+      "raw_fin": 14.0,
+      "montaje_inicio": 10.0,
+      "montaje_fin": 12.0,
+      "tramo": 4,
+      "golpe": 1
+    },
+    {
+      "texto": "Pie",
+      "raw_inicio": 14.0,
+      "raw_fin": 14.833,
+      "montaje_inicio": 12.0,
+      "montaje_fin": 12.833,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "limpio",
+      "raw_inicio": 14.0,
+      "raw_fin": 14.833,
+      "montaje_inicio": 12.0,
+      "montaje_fin": 12.833,
+      "tramo": 5,
+      "golpe": 1
+    },
+    {
+      "texto": "y",
+      "raw_inicio": 14.833,
+      "raw_fin": 16.4,
+      "montaje_inicio": 12.833,
+      "montaje_fin": 14.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "suave",
+      "raw_inicio": 14.833,
+      "raw_fin": 16.4,
+      "montaje_inicio": 12.833,
+      "montaje_fin": 14.4,
+      "tramo": 5,
+      "golpe": 2
+    },
+    {
+      "texto": "Podología",
+      "raw_inicio": 16.4,
+      "raw_fin": 17.5,
+      "montaje_inicio": 14.4,
+      "montaje_fin": 15.5,
+      "tramo": 6,
+      "golpe": 1
+    },
+    {
+      "texto": "Angie",
+      "raw_inicio": 16.4,
+      "raw_fin": 17.5,
+      "montaje_inicio": 14.4,
+      "montaje_fin": 15.5,
+      "tramo": 6,
+      "golpe": 1
+    }
+  ],
+  "golpes": [
+    {
+      "tramo": 1,
+      "i": 1,
+      "texto": "Así se limpia",
+      "caracteres": 13,
+      "montaje_desde": 0.0,
+      "montaje_hasta": 0.833,
+      "cps": 15.6
+    },
+    {
+      "tramo": 1,
+      "i": 2,
+      "texto": "una uña",
+      "caracteres": 7,
+      "montaje_desde": 0.833,
+      "montaje_hasta": 3.0,
+      "cps": 3.231
+    },
+    {
+      "tramo": 2,
+      "i": 1,
+      "texto": "Fresa en el talón",
+      "caracteres": 17,
+      "montaje_desde": 3.0,
+      "montaje_hasta": 4.0,
+      "cps": 17.0
+    },
+    {
+      "tramo": 2,
+      "i": 2,
+      "texto": "durezas fuera",
+      "caracteres": 13,
+      "montaje_desde": 4.0,
+      "montaje_hasta": 6.0,
+      "cps": 6.5
+    },
+    {
+      "tramo": 3,
+      "i": 1,
+      "texto": "Borde por borde",
+      "caracteres": 15,
+      "montaje_desde": 6.0,
+      "montaje_hasta": 6.9,
+      "cps": 16.667
+    },
+    {
+      "tramo": 3,
+      "i": 2,
+      "texto": "queda limpio",
+      "caracteres": 12,
+      "montaje_desde": 6.9,
+      "montaje_hasta": 10.0,
+      "cps": 3.871
+    },
+    {
+      "tramo": 4,
+      "i": 1,
+      "texto": "Se apaga la fresa",
+      "caracteres": 17,
+      "montaje_desde": 10.0,
+      "montaje_hasta": 12.0,
+      "cps": 8.5
+    },
+    {
+      "tramo": 5,
+      "i": 1,
+      "texto": "Pie limpio",
+      "caracteres": 10,
+      "montaje_desde": 12.0,
+      "montaje_hasta": 12.833,
+      "cps": 12.0
+    },
+    {
+      "tramo": 5,
+      "i": 2,
+      "texto": "y suave",
+      "caracteres": 7,
+      "montaje_desde": 12.833,
+      "montaje_hasta": 14.4,
+      "cps": 4.468
+    },
+    {
+      "tramo": 6,
+      "i": 1,
+      "texto": "Podología Angie",
+      "caracteres": 15,
+      "montaje_desde": 14.4,
+      "montaje_hasta": 15.5,
+      "cps": 13.636
+    }
+  ],
+  "resumen": {
+    "bloques": 6,
+    "golpes": 10,
+    "palabras": 26,
+    "duracion_s": 15.5,
+    "cps_max": 17.0
+  },
+  "avisos": []
+}

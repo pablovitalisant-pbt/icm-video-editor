@@ -13,40 +13,94 @@ import { spring, springDe, track, rng, clamp } from '../../../../_sistema/motor/
 import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
 const g = document.getElementById('c').getContext('2d');
 const W = 1080, H = 1920;
-const C = { bebe: '#F8C4DC', magenta: '#C83070', neon: '#F870C0', medio: '#F888C0', blanco: '#FFFFFF', negro: '#141414', ciruela: 'rgba(70,20,45,0.45)' };
+const C = { bebe: '#F8C4DC', magenta: '#C83070', neon: '#F870C0', medio: '#F888C0', blanco: '#FFFFFF', negro: '#141414', ciruela: 'rgba(70,20,45,0.62)', halo: 'rgba(248,112,192,0.85)' };
 const letras = Promise.all([
   document.fonts.load('500 64px "Playfair"'), document.fonts.load('900 64px "Playfair"'),
   document.fonts.load('400 64px "GreatVibes"'), document.fonts.load('800 64px "Inter"'),
   document.fonts.load('700 64px "Inter"'), document.fonts.load('400 64px "Anton"'),
 ]);
 const pics = await cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-fill.svg');
-const sticker = (n, px, color) => pics.imagen(n, { px, silueta: color, recorte: { borde: 8, color: '#FFFFFF' } });
+const sticker = (n, px, color) => pics.imagen(n, { px, silueta: color, recorte: { borde: 12, color: '#FFFFFF' } });
 
-function sombra(on, color = C.ciruela, blur = 18) {
-  g.shadowColor = on ? color : 'transparent'; g.shadowBlur = on ? blur : 0; g.shadowOffsetY = on ? 3 : 0;
+function sombra(on, color = C.ciruela, blur = 26, dy = 5) {
+  g.shadowColor = on ? color : 'transparent'; g.shadowBlur = on ? blur : 0; g.shadowOffsetY = on ? dy : 0;
 }
-// la caligráfica se escribe: se descubre de izquierda a derecha
-function escrita(texto, x, y, px, color, giro, avance, glow) {
+// la caligráfica se escribe: se descubre de izquierda a derecha; sobre fondo claro, magenta con el resplandor del neón de halo
+function escrita(texto, x, y, px, color, giro, avance, halo) {
   g.save(); g.translate(x, y); g.rotate(giro * Math.PI / 180);
   g.font = `400 ${px}px "GreatVibes"`;
   const w = g.measureText(texto).width;
-  g.beginPath(); g.rect(-20, -px * 1.1, (w + 60) * clamp(avance), px * 1.6); g.clip();
-  sombra(true, glow || C.ciruela, glow ? 30 : 18);
+  g.beginPath(); g.rect(-30, -px * 1.2, (w + 70) * clamp(avance), px * 1.8); g.clip();
+  if (halo) {
+    sombra(true, halo, 46, 0);
+    g.fillStyle = C.neon; g.fillText(texto, 0, 0); g.fillText(texto, 0, 0);
+  }
+  sombra(true, C.ciruela, 26, 5);
   g.fillStyle = color; g.fillText(texto, 0, 0);
-  if (glow) g.fillText(texto, 0, 0);
   g.restore(); sombra(false);
   return w;
 }
 // caja blanca del largo del texto (se mide primero)
 function caja(texto, x, y, px, peso, color, barra, a) {
   g.font = `${peso} ${px}px "Inter"`;
-  const w = g.measureText(texto).width, rx = 14, ry = 10, h = px * 1.18 + ry * 2;
+  const w = g.measureText(texto).width, rx = 20, ry = 13, h = px * 1.16 + ry * 2;
   g.globalAlpha = a;
-  g.fillStyle = C.blanco; g.fillRect(x, y, w + rx * 2, h);
-  if (barra) { g.fillStyle = C.magenta; g.fillRect(x, y, 6, h); }
-  g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(texto, x + rx + (barra ? 6 : 0), y + h / 2 + 2);
+  sombra(true, 'rgba(70,20,45,0.28)', 18, 4);
+  g.fillStyle = C.blanco; g.fillRect(x, y, w + rx * 2, h); sombra(false);
+  if (barra) { g.fillStyle = C.magenta; g.fillRect(x, y, 8, h); }
+  g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(texto, x + rx + (barra ? 8 : 0), y + h / 2 + 2);
   g.textBaseline = 'alphabetic'; g.globalAlpha = 1;
   return { w: w + rx * 2, h };
+}
+// trazo de pincel: puntas redondas, se afina hacia la punta, arco leve, borde blanco y sombra
+function pincel(x0, y0, x1, y1, { e = 1, ancho = 16, color = C.magenta, arco = 16, blanco = 8 } = {}) {
+  if (e <= 0) return;
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, nx = -(y1 - y0), ny = x1 - x0, L = Math.hypot(nx, ny) || 1;
+  const cx = mx + nx / L * arco, cy = my + ny / L * arco;
+  const P = u => { const v = 1 - u; return [v * v * x0 + 2 * v * u * cx + u * u * x1, v * v * y0 + 2 * v * u * cy + u * u * y1]; };
+  const N = 48;
+  const seg = (col, extra) => {
+    g.strokeStyle = col; g.lineCap = 'round';
+    for (let i = 0; i < N * e; i++) {
+      const [ax, ay] = P(i / N), [bx, by] = P((i + 1) / N);
+      g.lineWidth = ancho * (1 - 0.55 * (i / N)) + extra;
+      g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+    }
+  };
+  g.save();
+  sombra(true, 'rgba(70,20,45,0.42)', 20, 4);
+  seg('#FFFFFF', blanco * 2);
+  sombra(false);
+  seg(color, 0);
+  g.restore();
+}
+// flecha de pincel con cabeza maciza
+function flecha(x0, y0, x1, y1, { e = 1, color = C.neon, ancho = 18 } = {}) {
+  if (e <= 0) return;
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+  pincel(x0, y0, x1 - dx / L * L * 0.18, y1 - dy / L * L * 0.18, { e, ancho, color, arco: 20 });
+  const a = Math.atan2(dy, dx), cab = 64 * e;
+  g.save(); g.translate(x1, y1); g.rotate(a);
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(-cab, -cab * 0.6); g.lineTo(-cab * 0.7, 0); g.lineTo(-cab, cab * 0.6); g.closePath();
+  sombra(true, 'rgba(70,20,45,0.42)', 20, 4);
+  g.strokeStyle = '#FFFFFF'; g.lineWidth = 12; g.lineJoin = 'round'; g.stroke();
+  sombra(false);
+  g.fillStyle = color; g.fill();
+  g.restore();
+}
+// pelota: dos rosas en degradé, borde de papel y luz
+function pelota(cx, cy, r, ent, t) {
+  if (ent <= 0) return;
+  const s = ent * (1 + 0.03 * Math.sin(t * 2.2));
+  g.save(); g.translate(cx, cy); g.scale(s, s);
+  sombra(true, 'rgba(70,20,45,0.38)', 28, 12);
+  g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = '#FFFFFF'; g.fill();
+  sombra(false);
+  const gr = g.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.08, 0, 0, r);
+  gr.addColorStop(0, '#FFE3EE'); gr.addColorStop(0.55, C.bebe); gr.addColorStop(1, C.medio);
+  g.beginPath(); g.arc(0, 0, r * 0.88, 0, 7); g.fillStyle = gr; g.fill();
+  g.beginPath(); g.ellipse(-r * 0.34, -r * 0.4, r * 0.26, r * 0.16, -0.5, 0, 7); g.fillStyle = 'rgba(255,255,255,0.92)'; g.fill();
+  g.restore();
 }
 // letra recortada de diario, temblando en stop motion
 function recorte(ch, fam, peso, px, cx, cy, ent, seed, t) {
@@ -56,7 +110,7 @@ function recorte(ch, fam, peso, px, cx, cy, ent, seed, t) {
   g.save(); g.translate(cx, cy - (1 - ent) * 90); g.rotate(giro * Math.PI / 180);
   const s = 1 + (1 - ent) * 0.6; g.scale(s, s);
   g.font = `${peso} ${px}px "${fam}"`;
-  const w = g.measureText(ch).width, pw = w + 40, ph = px * 1.05;
+  const w = g.measureText(ch).width, pw = w + 48, ph = px * 1.05;
   sombra(true, 'rgba(0,0,0,0.25)', 14);
   g.fillStyle = '#FBFAF6'; g.fillRect(-pw / 2, -ph / 2, pw, ph); sombra(false);
   g.fillStyle = C.negro; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -81,46 +135,49 @@ window.seek = async (t) => {
   g.drawImage(f, 0, 0, f.width, 8, 0, 0, W, bajada + 4);
   const resp = Math.sin(t * 1.6) * 5;
 
-  // pieza 1: palabra clave (serif + caligráfica)
+  // pieza 1: palabra clave (serif + caligráfica + trazo de pincel)
   if (t < 2.0) {
     const sal = spring(t - 1.78, 260, 26);
     g.save(); g.globalAlpha = 1 - sal; g.translate(0, -sal * 60 + resp);
     const e1 = springDe(t - 0.35, 'ui');
-    g.font = '500 150px "Playfair"'; sombra(true);
+    g.font = '500 160px "Playfair"'; sombra(true);
     g.globalAlpha = (1 - sal) * clamp(e1 * 1.4); g.fillStyle = C.blanco;
-    g.fillText('Postura', 90, 450 + (1 - e1) * 40); sombra(false);
+    g.fillText('Postura', 90, 460 + (1 - e1) * 44); sombra(false);
     g.globalAlpha = 1 - sal;
-    escrita('perfecta', 330, 625, 190, C.neon, -6, spring(t - 0.6, 55, 15), 'rgba(248,112,192,0.55)');
-    pegarSticker(sticker('sparkle', 120, C.neon), 900, 360, springDe(t - 0.9, 'jugueton'), t, 0);
-    pegarSticker(sticker('star', 80, C.bebe), 975, 450, springDe(t - 1.05, 'jugueton'), t, 2);
-    pegarSticker(sticker('star', 64, C.neon), 120, 330, springDe(t - 1.15, 'jugueton'), t, 4);
+    pincel(104, 500, 640, 493, { e: springDe(t - 0.95, 'ui') * (1 - sal), ancho: 15, color: C.magenta, arco: -20 });
+    escrita('perfecta', 230, 700, 210, C.magenta, -6, spring(t - 0.6, 55, 15), C.halo);
+    pegarSticker(sticker('sparkle', 150, C.neon), 900, 350, springDe(t - 0.9, 'jugueton'), t, 0);
+    pegarSticker(sticker('star', 96, C.bebe), 990, 460, springDe(t - 1.05, 'jugueton'), t, 2);
+    pegarSticker(sticker('star', 76, C.neon), 120, 320, springDe(t - 1.15, 'jugueton'), t, 4);
     g.restore();
   }
-  // pieza 2: un dato con su número (recortes + cajas + pictograma)
+  // pieza 2: un dato con su número (recortes + cajas + pictograma + flecha)
   if (t >= 2.0 && t < 4.0) {
     const sal = spring(t - 3.78, 260, 26);
     g.save(); g.translate(0, resp); g.globalAlpha = 1 - sal;
-    recorte('1', 'Playfair', 900, 250, 210, 470, springDe(t - 2.08, 'jugueton') * (1 - sal), 11, t);
-    recorte('5', 'Anton', 400, 250, 390, 485, springDe(t - 2.2, 'jugueton') * (1 - sal), 24, t);
+    recorte('1', 'Playfair', 900, 300, 210, 470, springDe(t - 2.08, 'jugueton') * (1 - sal), 11, t);
+    recorte('5', 'Anton', 400, 300, 400, 490, springDe(t - 2.2, 'jugueton') * (1 - sal), 24, t);
     const e1 = springDe(t - 2.45, 'ui'), e2 = springDe(t - 2.6, 'ui');
     g.globalAlpha = 1 - sal;
-    caja('minutos', 520 + (1 - e1) * 200, 380, 68, 800, C.negro, true, clamp(e1 * 1.5) * (1 - sal));
-    caja('al día', 520 + (1 - e2) * 200, 485, 68, 800, C.neon, false, clamp(e2 * 1.5) * (1 - sal));
-    pegarSticker(sticker('clock', 150, C.neon), 900, 660, springDe(t - 2.85, 'jugueton') * (1 - sal), t, 1);
+    caja('minutos', 540 + (1 - e1) * 200, 366, 84, 800, C.negro, true, clamp(e1 * 1.5) * (1 - sal));
+    caja('al día', 540 + (1 - e2) * 200, 486, 84, 800, C.magenta, false, clamp(e2 * 1.5) * (1 - sal));
+    flecha(160, 880, 470, 700, { e: springDe(t - 2.75, 'jugueton') * (1 - sal), color: C.neon });
+    pegarSticker(sticker('clock', 300, C.neon), 860, 720, springDe(t - 2.85, 'jugueton') * (1 - sal), t, 1);
     g.restore();
   }
-  // pieza 3: quién habla (caligráfica con resplandor + caja con barra)
+  // pieza 3: quién habla (caligráfica con resplandor + caja con barra + pelota)
   if (t >= 4.0) {
     g.save(); g.translate(0, resp);
-    g.font = '400 190px "GreatVibes"';
+    g.font = '400 210px "GreatVibes"';
     const w = g.measureText('Valentina').width;
-    escrita('Valentina', (W - w) / 2, 520, 190, C.neon, -4, spring(t - 4.15, 55, 15), 'rgba(248,112,192,0.6)');
+    escrita('Valentina', (W - w) / 2, 520, 210, C.magenta, -4, spring(t - 4.15, 55, 15), C.halo);
     const e = springDe(t - 4.7, 'ui');
-    g.font = '700 50px "Inter"';
-    const cw = g.measureText('PROFESORA DE DANZA').width + 34;
-    caja('PROFESORA DE DANZA', (W - cw) / 2, 600 + (1 - e) * 40, 50, 700, C.negro, true, clamp(e * 1.5));
-    pegarSticker(sticker('heart', 76, C.bebe), 130, 360, springDe(t - 5.0, 'jugueton'), t, 3);
-    pegarSticker(sticker('heart', 60, C.neon), 960, 420, springDe(t - 5.12, 'jugueton'), t, 5);
+    g.font = '700 64px "Inter"';
+    const cw = g.measureText('PROFESORA DE DANZA').width + 40;
+    caja('PROFESORA DE DANZA', (W - cw) / 2, 600 + (1 - e) * 40, 64, 700, C.negro, true, clamp(e * 1.5));
+    pelota(150, 900, 100, springDe(t - 4.9, 'jugueton'), t);
+    pegarSticker(sticker('heart', 90, C.bebe), 940, 340, springDe(t - 5.0, 'jugueton'), t, 3);
+    pegarSticker(sticker('heart', 72, C.neon), 990, 450, springDe(t - 5.12, 'jugueton'), t, 5);
     g.restore();
   }
   // la persona va adelante

@@ -1,0 +1,128 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravot-ia-no-fallo-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 59.988,
+    "integrado_lufs": -15.8,
+    "rango_lra": 1.9,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": -1.5
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 0.0,
+      "ganancia_db": -8.67,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 0.0
+    },
+    {
+      "tipo": "whoosh",
+      "t": 4.234,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 4.234
+    },
+    {
+      "tipo": "pop",
+      "t": 10.475,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 10.475
+    },
+    {
+      "tipo": "pop",
+      "t": 14.147,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 14.147
+    },
+    {
+      "tipo": "whoosh",
+      "t": 22.154,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 22.154
+    },
+    {
+      "tipo": "whoosh",
+      "t": 25.458,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 25.458
+    },
+    {
+      "tipo": "pop",
+      "t": 28.522,
+      "ganancia_db": -9.0,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 28.522
+    },
+    {
+      "tipo": "whoosh",
+      "t": 35.503,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 35.503
+    },
+    {
+      "tipo": "click",
+      "t": 38.602,
+      "ganancia_db": -19.06,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 38.602
+    },
+    {
+      "tipo": "click",
+      "t": 41.412,
+      "ganancia_db": -19.06,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 41.412
+    },
+    {
+      "tipo": "click",
+      "t": 43.797,
+      "ganancia_db": -19.06,
+      "sonoridad_lufs": -12.74,
+      "nivel_de": "estilo",
+      "inicio_s": 43.797
+    },
+    {
+      "tipo": "whoosh",
+      "t": 56.608,
+      "ganancia_db": -12.74,
+      "sonoridad_lufs": -19.06,
+      "nivel_de": "estilo",
+      "inicio_s": 56.608
+    },
+    {
+      "tipo": "ding",
+      "t": 59.013,
+      "ganancia_db": -14.89,
+      "sonoridad_lufs": -14.91,
+      "nivel_de": "estilo",
+      "inicio_s": 59.013
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.8,
+    "rango_lra": 2.0,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": -3.5
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

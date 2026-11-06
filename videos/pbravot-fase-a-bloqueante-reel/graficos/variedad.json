@@ -1,0 +1,129 @@
+{
+  "momentos": [
+    {
+      "id": "g01",
+      "desde_s": 0.907,
+      "hasta_s": 8.911,
+      "caja": [
+        0.0,
+        0.469,
+        0.89,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": null,
+      "dif_con_anterior": null,
+      "repite": null,
+      "espejo": null
+    },
+    {
+      "id": "g02",
+      "desde_s": 9.809,
+      "hasta_s": 15.296,
+      "caja": null,
+      "tipo": "sin-persona",
+      "iou_con_anterior": 0.0,
+      "dif_con_anterior": 55.6587,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "sin-grafico",
+      "desde_s": 15.296,
+      "hasta_s": 19.438,
+      "caja": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "tipo": "grande-centro",
+      "iou_con_anterior": 0.0,
+      "dif_con_anterior": 92.5302,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g03",
+      "desde_s": 19.438,
+      "hasta_s": 22.817,
+      "caja": [
+        0.0,
+        0.469,
+        1.0,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.531,
+      "dif_con_anterior": 67.2133,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "sin-grafico-2",
+      "desde_s": 22.817,
+      "hasta_s": 33.587,
+      "caja": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "tipo": "grande-centro",
+      "iou_con_anterior": 0.531,
+      "dif_con_anterior": 67.1711,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g04",
+      "desde_s": 33.587,
+      "hasta_s": 43.017,
+      "caja": [
+        0.0,
+        0.469,
+        0.9,
+        0.531
+      ],
+      "tipo": "media-abajo",
+      "iou_con_anterior": 0.4779,
+      "dif_con_anterior": 67.7232,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "sin-grafico-3",
+      "desde_s": 43.017,
+      "hasta_s": 45.221,
+      "caja": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "tipo": "grande-centro",
+      "iou_con_anterior": 0.4779,
+      "dif_con_anterior": 68.3567,
+      "repite": false,
+      "espejo": false
+    },
+    {
+      "id": "g05",
+      "desde_s": 45.221,
+      "hasta_s": 51.104,
+      "caja": null,
+      "tipo": "sin-persona",
+      "iou_con_anterior": 0.0,
+      "dif_con_anterior": 93.422,
+      "repite": false,
+      "espejo": false
+    }
+  ],
+  "repetidos": 0,
+  "distintos": 7,
+  "tipos": {
+    "media-abajo": 3,
+    "sin-persona": 2,
+    "grande-centro": 3
+  }
+}

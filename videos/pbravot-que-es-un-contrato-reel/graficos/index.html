@@ -1,0 +1,115 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Hanken';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'Hanken Grotesk';src:url('../../../_sistema/fuentes/HankenGrotesk-wght.ttf');font-weight:100 900;font-display:block}
+  @font-face{font-family:'Narrow';src:url('../../../_sistema/fuentes/ArchivoNarrow-wght.ttf');font-weight:100 900;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// Liquid Glass en reel, version clara (pedido de Pablo: fondos claros). Pantalla dividida: grafico arriba (y 0-900), persona abajo.
+import { springDe, track, clamp } from '../../../_sistema/motor/anima.mjs';
+import { medidor, ajustarTexto, cajaTexto, dibujarTexto } from '../../../_sistema/motor/texto.mjs';
+import { cargarPictogramas } from '../../../_sistema/motor/pictogramas.mjs';
+import { cargarSubtitulos, dibujarSubtitulo } from '../../../_sistema/motor/subtitulos.mjs';
+
+const leer = (r) => new Promise((ok, mal) => { const x = new XMLHttpRequest(); x.open('GET', r); x.onload = () => ok(JSON.parse(x.responseText)); x.onerror = () => mal(new Error('no se pudo leer ' + r)); x.send(); }); // fetch no lee file://
+const W = 1080, H = 1920, CORTE = 900, DY = 720;
+const g = document.getElementById('c').getContext('2d');
+const INK = '#2A0A5E', LAB = '#7A2BBF', MAG = '#FF2E9A', NAR = '#FFB21A', VIO = '#8E5CFF';
+const letras = Promise.all([document.fonts.load('700 64px "Hanken"'), document.fonts.load('800 64px "Hanken"'),
+  document.fonts.load('900 92px "Hanken Grotesk"'), document.fonts.load('600 40px "Narrow"')]);
+let pics, P, subs, DATA; const GOL = {}; let ENC = [];
+const escalaEn = (t) => { let e = 1; for (const c of ENC) { if (c.en <= t) e = c.escala; } return e; };
+const listo = (async () => {
+  pics = await cargarPictogramas('../../../_sistema/hyperframes/iconos/iconos-fill.svg');
+  P = await leer('paquetes.json'); ENC = (await leer('../visual-moments.json')).encuadre.cortes;
+  DATA = await leer('datos.json');
+  subs = await cargarSubtitulos('subtitulos.json');
+  for (const x of P.graficos) GOL[x.id] = x.golpes.map(k => k.t);
+})();
+const sm = document.createElement('canvas'); sm.width = 270; sm.height = 480; const smg = sm.getContext('2d');
+const sb = document.createElement('canvas'); sb.width = 270; sb.height = 480; const sbg = sb.getContext('2d');
+function pastel(c, t, k) {
+  const w = W * k, h = H * k;
+  const lg = c.createLinearGradient(0, 0, w, h); lg.addColorStop(0, '#FBF7FF'); lg.addColorStop(1, '#FFF0F6');
+  c.fillStyle = lg; c.fillRect(0, 0, w, h);
+  [[MAG, 0.22, 0.15, 0.10, 420], [NAR, 0.22, 0.90, 0.38, 460], [VIO, 0.18, 0.75, 0.05, 380]].forEach(([col, a, fx, fy, r], i) => {
+    const x = (fx + 0.05 * Math.sin(t * 0.13 + i * 1.7)) * w, y = (fy + 0.03 * Math.cos(t * 0.11 + i)) * h, rr = r * k;
+    const rg = c.createRadialGradient(x, y, 0, x, y, rr); const hx = Math.round(a * 255).toString(16).padStart(2, '0');
+    rg.addColorStop(0, col + hx); rg.addColorStop(1, col + '00'); c.fillStyle = rg; c.fillRect(0, 0, w, h);
+  });
+}
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function grad(x0, y0, x1, y1) { const lg = g.createLinearGradient(x0, y0, x1, y1); lg.addColorStop(0, NAR); lg.addColorStop(1, MAG); return lg; }
+function vidrio(x, y, w, h, tIn, t, r = 44) {
+  const e = springDe(t - tIn, 'ui'); if (e <= 0) return; const s = 0.94 + 0.06 * e;
+  g.save(); g.globalAlpha = clamp(e * 1.4);
+  g.translate(x + w / 2, y + h / 2); g.scale(s, s); g.translate(-(x + w / 2), -(y + h / 2));
+  g.shadowColor = 'rgba(90,30,160,0.20)'; g.shadowBlur = 36; g.shadowOffsetY = 12;
+  rr(x, y, w, h, r); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill(); g.shadowColor = 'transparent';
+  g.save(); rr(x, y, w, h, r); g.clip(); g.drawImage(sb, 0, 0, W, H); g.fillStyle = 'rgba(255,255,255,0.58)'; g.fillRect(x, y, w, h);
+  const b = clamp((t - tIn) / 0.7);
+  if (b > 0 && b < 1) { const bx = x - 300 + (w + 600) * b; const lg = g.createLinearGradient(bx - 140, y, bx + 140, y + h);
+    lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,0.55)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(x, y, w, h); }
+  g.restore();
+  rr(x + 1, y + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 2; g.stroke();
+  g.beginPath(); g.moveTo(x + r, y + 4); g.lineTo(x + w - r, y + 4); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
+  g.restore();
+}
+function icono(nombre, cx, cy, d, tIn, t) {
+  const e = springDe(t - tIn, 'pesado'); if (e <= 0) return;
+  g.save(); g.globalAlpha = clamp(e * 1.5); g.translate(cx, cy); g.scale(e, e);
+  g.beginPath(); g.arc(0, 0, d / 2, 0, Math.PI * 2); g.fillStyle = grad(-d / 2, -d / 2, d / 2, d / 2); g.fill();
+  const px = Math.round(d * 0.56); g.drawImage(pics.imagen(nombre, { px, linea: '#FFFFFF' }), -px / 2, -px / 2); g.restore();
+}
+function texto(s, x, y, ancho, { max = 56, min = 40, lineas = 2, peso = 800, color = INK, alinear = 'izq', a = 1 } = {}) {
+  const aj = ajustarTexto(medidor(g, 'Hanken', peso), s, { ancho_max: ancho, letra_max: max, letra_min: min, lineas_max: lineas });
+  const caja = cajaTexto(aj, x, y, { alinear });
+  if (a > 0) { g.save(); g.globalAlpha = a; dibujarTexto(g, aj, caja, { fuente: 'Hanken', peso, color, alinear }); g.restore(); }
+  return { caja, aj };
+}
+function etiqueta(s, x, y, a = 1) { if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = '600 38px "Narrow"'; g.letterSpacing = '5px'; g.fillStyle = LAB; g.textBaseline = 'top'; g.fillText(s.toUpperCase(), x, y); g.restore(); }
+const ap = (t, tIn) => clamp((t - tIn - 0.06) / 0.18);
+const ZONA = { y0: 280, y1: 840 };
+
+function dibLista(d, k, t, y1) {
+  const n = d.items.length, gap = 20, h = Math.min(190, (y1 - ZONA.y0 - gap * (n - 1)) / n);
+  const y00 = ZONA.y0 + ((y1 - ZONA.y0) - (n * h + (n - 1) * gap)) / 2;
+  d.items.forEach((it, i) => {
+    if (t < k[i]) return; const y = y00 + i * (h + gap); const d0 = Math.min(130, h * 0.7);
+    vidrio(65, y, 950, h, k[i], t, 44); icono(it.ic, 65 + 30 + d0 / 2, y + h / 2, d0, k[i], t);
+    const tx = 65 + 60 + d0, an = 950 - 90 - d0;
+    const aj = ajustarTexto(medidor(g, 'Hanken', 800), it.txt, { ancho_max: an, letra_max: 66, letra_min: 50, lineas_max: h > 160 ? 2 : 1 });
+    texto(it.txt, tx, y + (h - aj.alto) / 2, an, { max: 66, min: 50, lineas: h > 160 ? 2 : 1, a: ap(t, k[i]) });
+  });
+}
+function dibFrase(d, k, t, y1) {
+  const alto = Math.min(y1 - ZONA.y0, d.sub ? 480 : 380);
+  const cy = (ZONA.y0 + y1) / 2, h = track(t, [[k[0], d.sub ? alto - 150 : alto], [k[1] ?? 1e9, alto]], 320, 30);
+  const y = cy - h / 2; vidrio(65, y, 950, h, k[0], t, 56);
+  icono(d.ic, 65 + 130, y + 165, 190, k[0], t);
+  if (d.eti) etiqueta(d.eti, 330, y + 80, ap(t, k[0]));
+  texto(d.txt, 330, y + (d.eti ? 135 : 100), 650, { max: 92, min: 60, lineas: 2, a: ap(t, k[0]) });
+  if (d.sub && k[1] !== undefined && t >= k[1]) texto(d.sub, 110, y + h - 125, 860, { max: 58, min: 44, lineas: 1, color: LAB, a: ap(t, k[1]) });
+}
+window.seek = async (t) => {
+  await letras; await listo;
+  const fr = await fondo(t);
+  const gr = P.graficos.find(x => t >= x.desde_s && t < x.hasta_s);
+  g.clearRect(0, 0, W, H);
+  if (!gr) { g.drawImage(fr, 0, 0, W, H); dibujarSubtitulo(g, t, subs, { y: 1180 }); return; }
+  const d = DATA[gr.id], k = GOL[gr.id], cabG = !!d.cabeza, cab = cabG && escalaEn(t) < 1.01;
+  // persona abajo (con la cabeza saliendo de su mitad cuando el grafico lo pide)
+  const s = cabG ? 1.2 : 1, dx = (W - W * s) / 2, dy = cabG ? 545 : DY;
+  g.save(); g.beginPath(); g.rect(0, CORTE, W, H - CORTE); g.clip(); g.drawImage(fr, dx, dy, W * s, H * s); g.restore();
+  // grafico arriba
+  g.save(); g.beginPath(); g.rect(0, 0, W, CORTE); g.clip();
+  pastel(smg, t, 0.25); g.drawImage(sm, 0, 0, W, H); sbg.filter = 'blur(6px)'; sbg.clearRect(0, 0, 270, 480); sbg.drawImage(sm, 0, 0); sbg.filter = 'none';
+  const y1 = cabG ? 660 : ZONA.y1;
+  if (d.tipo === 'lista') dibLista(d, k, t, y1); else dibFrase(d, k, t, y1);
+  if (cab) { const per = await persona(t); g.drawImage(per, dx, dy, W * s, H * s); }
+  g.restore();
+  dibujarSubtitulo(g, t, subs, { y: CORTE });
+};
+</script>

@@ -1,0 +1,31 @@
+{
+  "cuadros": 1698,
+  "fps": 30.0,
+  "duracion_s": 56.6,
+  "segundos": {
+    "una": 56.6,
+    "habla": 0.0,
+    "apilado": 0.0,
+    "completo": 0.0
+  },
+  "tomas_usadas": [
+    4,
+    9,
+    10,
+    16,
+    17,
+    20,
+    21,
+    26,
+    27,
+    32,
+    34,
+    41,
+    42,
+    44,
+    45,
+    48
+  ],
+  "se_sale": [],
+  "segundos_render": 34.24
+}

@@ -1,0 +1,319 @@
+{
+  "referencias": [
+    "tayloredbeauty-il-C_jOqyIyEvs"
+  ],
+  "duracion_s": {
+    "tayloredbeauty-il-C_jOqyIyEvs": 22.9
+  },
+  "metricas": {
+    "ritmo.eventos_por_min": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 52.402
+      },
+      "n": 1,
+      "min": 52.402,
+      "max": 52.402,
+      "mediana": 52.402
+    },
+    "ritmo.mediana_entre_eventos_s": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 1.0
+      },
+      "n": 1,
+      "min": 1.0,
+      "max": 1.0,
+      "mediana": 1.0
+    },
+    "ritmo.quieto_pct": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "ritmo.cambios_por_min": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 52.4
+      },
+      "n": 1,
+      "min": 52.4,
+      "max": 52.4,
+      "mediana": 52.4
+    },
+    "ritmo.s_por_cambio": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 1.09
+      },
+      "n": 1,
+      "min": 1.09,
+      "max": 1.09,
+      "mediana": 1.09
+    },
+    "ritmo.palabras_por_plano": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.67
+      },
+      "n": 1,
+      "min": 0.67,
+      "max": 0.67,
+      "mediana": 0.67
+    },
+    "ritmo.cambios_entre_oraciones_pct": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 20.0
+      },
+      "n": 1,
+      "min": 20.0,
+      "max": 20.0,
+      "mediana": 20.0
+    },
+    "ritmo.cambios_en_enfasis_pct": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "habla.palabras_por_s": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 1.05
+      },
+      "n": 1,
+      "min": 1.05,
+      "max": 1.05,
+      "mediana": 1.05
+    },
+    "habla.tiempo_hablando_pct": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 77.5
+      },
+      "n": 1,
+      "min": 77.5,
+      "max": 77.5,
+      "mediana": 77.5
+    },
+    "habla.pausa_mediana_s": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "habla.pausa_p90_s": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.9
+      },
+      "n": 1,
+      "min": 0.9,
+      "max": 0.9,
+      "mediana": 0.9
+    },
+    "habla.pausas_mas_03_por_min": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 7.86
+      },
+      "n": 1,
+      "min": 7.86,
+      "max": 7.86,
+      "mediana": 7.86
+    },
+    "voz.lufs": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": -20.3
+      },
+      "n": 1,
+      "min": -20.3,
+      "max": -20.3,
+      "mediana": -20.3
+    },
+    "voz.lra": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 19.6
+      },
+      "n": 1,
+      "min": 19.6,
+      "max": 19.6,
+      "mediana": 19.6
+    },
+    "voz.sobre_fondo_db": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": -4.8
+      },
+      "n": 1,
+      "min": -4.8,
+      "max": -4.8,
+      "mediana": -4.8
+    },
+    "efectos.por_min": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "efectos.detectados_por_min": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 10.48
+      },
+      "n": 1,
+      "min": 10.48,
+      "max": 10.48,
+      "mediana": 10.48
+    },
+    "musica.cobertura": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.0
+      },
+      "n": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "mediana": 0.0
+    },
+    "musica.bajo_la_voz_db": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "musica.ducking_db": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "musica.tempo_bpm": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": null
+      },
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mediana": null
+    },
+    "final.lufs": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": -19.2
+      },
+      "n": 1,
+      "min": -19.2,
+      "max": -19.2,
+      "mediana": -19.2
+    },
+    "color.luma_media": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.483
+      },
+      "n": 1,
+      "min": 0.483,
+      "max": 0.483,
+      "mediana": 0.483
+    },
+    "color.contraste": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.837
+      },
+      "n": 1,
+      "min": 0.837,
+      "max": 0.837,
+      "mediana": 0.837
+    },
+    "color.saturacion": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.329
+      },
+      "n": 1,
+      "min": 0.329,
+      "max": 0.329,
+      "mediana": 0.329
+    },
+    "color.temperatura": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.159
+      },
+      "n": 1,
+      "min": 0.159,
+      "max": 0.159,
+      "mediana": 0.159
+    },
+    "color.tinte": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": -0.051
+      },
+      "n": 1,
+      "min": -0.051,
+      "max": -0.051,
+      "mediana": -0.051
+    },
+    "color.vineta": {
+      "valores": {
+        "tayloredbeauty-il-C_jOqyIyEvs": 0.7
+      },
+      "n": 1,
+      "min": 0.7,
+      "max": 0.7,
+      "mediana": 0.7
+    }
+  },
+  "clases": {
+    "sonido": {
+      "FOLEY": {
+        "por_min": {
+          "tayloredbeauty-il-C_jOqyIyEvs": 10.48
+        },
+        "presente_en": 1,
+        "min": 10.48,
+        "max": 10.48,
+        "mediana": 10.48
+      }
+    },
+    "visual": {
+      "SIN_EDICION": {
+        "por_min": {
+          "tayloredbeauty-il-C_jOqyIyEvs": 5.24
+        },
+        "presente_en": 1,
+        "min": 5.24,
+        "max": 5.24,
+        "mediana": 5.24
+      }
+    },
+    "transicion": {
+      "CORTE_SECO": {
+        "por_min": {
+          "tayloredbeauty-il-C_jOqyIyEvs": 49.782
+        },
+        "presente_en": 1,
+        "min": 49.782,
+        "max": 49.782,
+        "mediana": 49.782
+      }
+    }
+  },
+  "musica": {
+    "votos": {
+      "tayloredbeauty-il-C_jOqyIyEvs": true
+    },
+    "fuente": {
+      "tayloredbeauty-il-C_jOqyIyEvs": "declarada"
+    },
+    "hay": true
+  },
+  "contradicciones": [],
+  "avisos": [
+    "tayloredbeauty-il-C_jOqyIyEvs: transicion: 1 valores que no son código (ej.: (vacío))"
+  ]
+}

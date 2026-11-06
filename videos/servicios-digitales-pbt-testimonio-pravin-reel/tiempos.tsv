@@ -1,0 +1,111 @@
+instante	evento	etapa	nota
+2026-10-13T15:10:16-03:00	inicio	inicio	
+2026-10-13T15:15:02-03:00	fin	inicio	pedido
+2026-10-13T15:15:02-03:00	inicio	B01	
+2026-10-13T15:17:01-03:00	fin	B01	
+2026-10-13T15:17:11-03:00	inicio	B02	
+2026-10-13T15:25:40-03:00	fin	B02	
+2026-10-13T15:25:46-03:00	inicio	B03	
+2026-10-13T15:27:55-03:00	fin	B03	
+2026-10-13T15:28:00-03:00	inicio	B04	
+2026-10-13T15:29:41-03:00	fin	B04	
+2026-10-13T15:30:36-03:00	inicio	B04	
+2026-10-13T15:30:58-03:00	fin	B04	
+2026-10-13T15:31:06-03:00	inicio	B05	
+2026-10-13T15:40:55-03:00	espera	B05	
+2026-10-13T15:48:10-03:00	sigue	B05	reformulacion solicitada por Pablo
+2026-10-13T15:51:56-03:00	fin	B05	propuesta inicial descartada; Pablo fija nuevo hook y cierre, se rehacen los tramos
+2026-10-13T15:52:03-03:00	inicio	B02	ampliar seleccion del raw a los fragmentos de gancho, proceso y recomendacion solicitados por Pablo
+2026-10-13T15:56:23-03:00	fin	B02	seleccion discontinua localizada en la transcripcion completa
+2026-10-13T15:56:29-03:00	inicio	B03	analizar la ventana que contiene los nuevos fragmentos del montage
+2026-10-13T15:56:41-03:00	fin	B03	cara y continuidad revisadas en los nuevos fragmentos
+2026-10-13T15:56:46-03:00	inicio	B04	actualizar el mapa para las 17 unidades de los fragmentos elegidos por Pablo
+2026-10-13T15:58:33-03:00	fin	B04	mapa cubre las 17 unidades de los siete fragmentos nuevos; cobertura verificada
+2026-10-13T15:58:39-03:00	inicio	B05	estructura unica con el hook de casi tres cuartos y cierre por rubros pedidos por Pablo
+2026-10-13T16:02:45-03:00	espera	B05	estructura unica revisada; pendiente aprobacion de Pablo antes del script lock
+2026-10-13T16:03:00-03:00	sigue	B05	verificacion final de tiempos entre mapa, estructura y log
+2026-10-13T16:03:14-03:00	espera	B05	estructura y timestamps verificados; esperando revision de Pablo
+2026-10-13T16:06:40-03:00	sigue	B05	Pablo indica que el contexto tras el hook no explica el proyecto; pide identificar el desarrollo de software para la importadora y las soluciones entregadas
+2026-10-13T16:06:47-03:00	fin	B05	Propuesta anterior rechazada por falta de contexto comprensible
+2026-10-13T16:06:48-03:00	inicio	B02	Revisar nueva seleccion con presentacion de Pravin, importadora y desarrollo de la aplicacion; incluir evidencia de necesidades resueltas
+2026-10-13T16:09:47-03:00	fin	B02	seleccion ampliada con contexto, problemas concretos, implementacion de necesidades y prueba del catalogo
+2026-10-13T16:09:47-03:00	inicio	B03	analizar los nuevos fragmentos desde la identidad de Pravin hasta el cierre por rubros
+2026-10-13T16:12:24-03:00	fin	B03	analisis visual actualizado: 943/943 muestras con cara, misma toma y crop viable; se agrega una prueba de automatizacion del stock dentro del rango medido
+2026-10-13T16:12:24-03:00	inicio	B02	ajustar la seleccion para incluir una solucion concreta de inventario automatico y pedido pendiente a China
+2026-10-13T16:12:35-03:00	fin	B02	seleccion actualizada con ejemplo de stock automatico y lista de reposicion para China
+2026-10-13T16:12:36-03:00	inicio	B03	regenerar unidades para la seleccion final y consolidar las notas visuales de la nueva estructura
+2026-10-13T16:13:01-03:00	fin	B03	rostro, hoja visual y 15 unidades exactas regeneradas para la seleccion final
+2026-10-13T16:13:01-03:00	inicio	B04	mapear el proyecto de software, problemas del negocio, soluciones concretas y recomendacion
+2026-10-13T16:13:34-03:00	fin	B04	se detecta que el fragmento de contexto empezaba a mitad de la pregunta; se completa antes de cerrar el mapa
+2026-10-13T16:13:34-03:00	inicio	B02	completar la pregunta que identifica la aplicacion desarrollada para Vida Digital
+2026-10-13T16:13:44-03:00	fin	B02	seleccion final incluye completa la pregunta que identifica la aplicacion desarrollada para Vida Digital
+2026-10-13T16:13:44-03:00	inicio	B03	regenerar las unidades exactas para los fragmentos finales, manteniendo la misma ventana visual analizada
+2026-10-13T16:13:59-03:00	fin	B03	15 unidades filtradas a los fragmentos de edicion dentro de la ventana visual ya revisada
+2026-10-13T16:13:59-03:00	inicio	B04	mapear los 15 segmentos de contexto, problema, solucion, demostracion y cierre
+2026-10-13T16:16:29-03:00	fin	B04	mapa actualizado con contexto expreso, lista de necesidades, catalogo y automatizacion de stock
+2026-10-13T16:16:29-03:00	inicio	B05	nueva estructura: hook, contexto inmediato del proyecto, soluciones concretas y cierre multirrubro
+2026-10-13T16:17:52-03:00	espera	B05	estructura con contexto explicito de software para importadora, beneficios concretos y cierre por rubros
+2026-10-13T16:20:01-03:00	sigue	B05	Pablo aprobó la estructura; se bloquea el guion para continuar
+2026-10-13T16:22:15-03:00	fin	B05	guion v1 bloqueado tras aprobacion de Pablo
+2026-10-13T16:22:15-03:00	inicio	B06	
+2026-10-13T16:26:25-03:00	fin	B06	v1 dura 72.370 s; se retorna a B05 para ajustar a objetivo 60 s
+2026-10-13T16:26:25-03:00	inicio	B05	propuesta v2 medida con cortes.py; pendiente aprobacion
+2026-10-13T16:26:33-03:00	espera	B05	propuesta v2 de 60 s lista para revision
+2026-10-13T16:27:48-03:00	sigue	B05	Pablo aprobo estructura v2
+2026-10-13T16:27:48-03:00	fin	B05	script lock v2 bloqueado tras aprobacion
+2026-10-13T16:27:48-03:00	inicio	B06	
+2026-10-13T16:46:26-03:00	fin	B06	
+2026-10-13T16:46:29-03:00	inicio	B07	
+2026-10-13T16:54:53-03:00	fin	B07	
+2026-10-13T16:54:56-03:00	inicio	B08	
+2026-10-13T17:00:08-03:00	fin	B08	
+2026-10-13T17:00:13-03:00	inicio	B09	
+2026-10-13T17:01:23-03:00	fin	B09	
+2026-10-13T17:01:26-03:00	inicio	B10	
+2026-10-13T17:05:27-03:00	fin	B10	
+2026-10-13T17:05:29-03:00	inicio	B10b	
+2026-10-13T18:05:00-03:00	fin	B10b	
+2026-10-13T18:45:05-03:00	inicio	B10b	
+2026-10-13T19:04:01-03:00	fin	B10b	
+2026-10-13T19:04:01-03:00	inicio	B10c	
+2026-10-13T23:20:35-03:00	fin	B10c	
+2026-10-13T23:20:35-03:00	inicio	B11	
+2026-10-13T23:21:20-03:00	espera	B11	
+2026-10-13T23:30:04-03:00	sigue	B11	cambios: cortes de palabras, orden del guion, g03
+2026-10-13T23:30:04-03:00	fin	B11	cambios
+2026-10-13T23:33:22-03:00	inicio	B05	v3: reorden para que el software se lea como exito, cortes de palabra corregidos
+2026-10-13T23:33:53-03:00	espera	B05	
+2026-10-13T23:37:20-03:00	sigue	B05	aprobado sin decir opcion: se usa C
+2026-10-13T23:37:56-03:00	fin	B05	script lock v3 opcion C
+2026-10-13T23:37:56-03:00	inicio	B06	
+2026-10-13T23:40:23-03:00	fin	B06	
+2026-10-13T23:40:23-03:00	inicio	B07	
+2026-10-13T23:40:45-03:00	fin	B07	
+2026-10-13T23:40:45-03:00	inicio	B08	
+2026-10-13T23:54:20-03:00	fin	B08	
+2026-10-13T23:54:20-03:00	inicio	B09	
+2026-10-13T23:54:34-03:00	fin	B09	
+2026-10-13T23:54:34-03:00	inicio	B10	
+2026-10-13T23:56:29-03:00	fin	B10	
+2026-10-13T23:56:29-03:00	inicio	B10b	
+2026-10-14T00:16:09-03:00	fin	B10b	
+2026-10-14T00:16:09-03:00	inicio	B10c	v3
+2026-10-14T00:30:13-03:00	fin	B10c	
+2026-10-14T00:30:14-03:00	inicio	B11	v3
+2026-10-14T00:30:38-03:00	espera	B11	
+2026-10-14T01:34:00-03:00	sigue	B11	cambios: Digital y desorden cortados, colores de graficos
+2026-10-14T01:34:01-03:00	fin	B11	cambios
+2026-10-14T01:58:42-03:00	inicio	B11	v4
+2026-10-14T01:58:42-03:00	espera	B11	
+2026-10-14T04:47:15-03:00	sigue	B11	cambios v5: Digital y magica, b-roll app, subtitulos, fondo
+2026-10-14T04:47:15-03:00	fin	B11	cambios
+2026-10-14T09:24:23-03:00	inicio	B11	v5
+2026-10-14T09:24:23-03:00	espera	B11	
+2026-10-14T09:35:40-03:00	sigue	B11	cambios v6: CTA con voz clonada
+2026-10-14T09:35:40-03:00	fin	B11	cambios
+2026-10-14T09:50:52-03:00	inicio	B11	v6
+2026-10-14T09:50:52-03:00	espera	B11	
+2026-10-14T09:55:40-03:00	sigue	B11	
+2026-10-14T09:55:40-03:00	aprobado	B11	
+2026-10-14T09:55:40-03:00	inicio	B12	
+2026-10-14T09:56:19-03:00	fin	B12	

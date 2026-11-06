@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "aprobado": "Pablo 2026-11-04 (opción 1)",
+  "narracion": "texto",
+  "formato": "reel",
+  "bloques": [
+    {
+      "n": 1,
+      "funcion": "HOOK",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.20.51 PM.mp4",
+      "desde": 0.0,
+      "hasta": 6.0,
+      "golpes": [
+        {
+          "texto": "Tu mejor versión."
+        },
+        {
+          "texto": "Empieza aquí."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.20.51 PM.mp4",
+      "desde": 40.0,
+      "hasta": 46.0,
+      "golpes": [
+        {
+          "texto": "A medida."
+        },
+        {
+          "texto": "Cada línea, en su lugar."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.21.08 PM.mp4",
+      "desde": 28.0,
+      "hasta": 34.0,
+      "golpes": [
+        {
+          "texto": "El detalle se nota."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.20.51 PM.mp4",
+      "desde": 566.0,
+      "hasta": 573.0,
+      "golpes": [
+        {
+          "texto": "Calor que relaja."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.20.52 PM.mp4",
+      "desde": 0.0,
+      "hasta": 6.0,
+      "golpes": [
+        {
+          "texto": "Cinco minutos sin apuro."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.20.51 PM.mp4",
+      "desde": 470.0,
+      "hasta": 476.0,
+      "golpes": [
+        {
+          "texto": "Barba perfilada."
+        },
+        {
+          "texto": "Navaja, pulso y temple."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "funcion": "DEMOSTRACION",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.20.51 PM.mp4",
+      "desde": 936.0,
+      "hasta": 943.0,
+      "golpes": [
+        {
+          "texto": "Te asesoramos."
+        },
+        {
+          "texto": "Lo que te queda a ti."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "funcion": "PAYOFF",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.21.08 PM.mp4",
+      "desde": 644.0,
+      "hasta": 650.0,
+      "golpes": [
+        {
+          "texto": "El cambio."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "funcion": "PAYOFF",
+      "clip": "C:\\Users\\pablo\\Downloads\\Jeison Quintana\\WhatsApp Video 2026-11-04 at 1.21.08 PM.mp4",
+      "desde": 370.0,
+      "hasta": 376.0,
+      "golpes": [
+        {
+          "texto": "Ahora mírate."
+        }
+      ]
+    }
+  ]
+}

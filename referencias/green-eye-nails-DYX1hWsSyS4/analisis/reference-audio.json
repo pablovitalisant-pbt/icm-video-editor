@@ -1,0 +1,52 @@
+{
+ "referencia": "green-eye-nails-DYX1hWsSyS4",
+ "fecha": "2026-11-04",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -22.4,
+   "rango_lra": 4.5,
+   "pico_verdadero_dbtp": -7.1
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": null,
+   "resto_con_voz_dbfs": null,
+   "voz_dbfs": -26.6,
+   "voz_sobre_fondo_db": null
+  },
+  "habla": {
+   "palabras": 0,
+   "duracion_s": null,
+   "palabras_por_s": null,
+   "tiempo_hablando_pct": null
+  },
+  "lectura": "sin voz: lo que separa Demucs es fuga de la música"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [],
+  "bajo_la_voz_db": null,
+  "ducking_db": null,
+  "tempo_bpm": null,
+  "medida": {
+   "hay_musica_herramienta": false,
+   "cobertura": 0.0
+  },
+  "lectura": "Música sola (sin voz): bombo marcado cada ~0,6 s, quiebre sin bombo de 5,6 a 6,8 s y vuelta con un sintetizador. Los cortes caen en golpes del bombo.",
+  "nota": "musica.py no dio tramos (no hay voz de referencia para comparar); el resto -14,6 LUFS es la música entera. Manda lo declarado (A-030). Tempo no medido."
+ },
+ "efectos": {
+  "candidatos": 0,
+  "clasificados": {},
+  "disenados": 0,
+  "lectura": "ningún efecto diseñado; los acentos son de la música"
+ },
+ "reglas_sincronia": [
+  "los cambios de imagen caen en golpes del bombo",
+  "en el quiebre de la música el plano se oscurece y la imagen vuelve con la música"
+ ],
+ "mezcla": {
+  "resto_lufs": -14.6,
+  "voz_lufs": -22.4
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "voz": {
+    "archivo": "videos\\pbravot-app-sin-plano-reel\\montaje\\corte-voz.mp4",
+    "duracion_s": 46.553,
+    "integrado_lufs": -15.7,
+    "rango_lra": 2.0,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": 1.0
+  },
+  "efectos": [
+    {
+      "tipo": "golpe_grave",
+      "t": 2.907,
+      "ganancia_db": -8.57,
+      "sonoridad_lufs": -17.13,
+      "nivel_de": "estilo",
+      "inicio_s": 2.907
+    },
+    {
+      "tipo": "pop",
+      "t": 42.308,
+      "ganancia_db": -4.9,
+      "sonoridad_lufs": -24.8,
+      "nivel_de": "estilo",
+      "inicio_s": 42.308
+    }
+  ],
+  "mezcla": {
+    "integrado_lufs": -15.7,
+    "rango_lra": 1.9,
+    "piso_lufs": -16.8,
+    "pico_verdadero_dbtp": -2.1
+  },
+  "limitador": false,
+  "objetivo": {
+    "tp_max": -1.0
+  },
+  "musica": null,
+  "apilados": []
+}

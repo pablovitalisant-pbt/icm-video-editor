@@ -1,0 +1,34 @@
+{
+  "etapas": [
+    {
+      "etapa": "B10b",
+      "inicio": "2026-10-09T12:56:30",
+      "fin": "2026-10-09T13:17:49",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 1279.0,
+      "trabajo_s": 1279.0
+    },
+    {
+      "etapa": "B10c",
+      "inicio": "2026-10-09T13:17:49",
+      "fin": "2026-10-09T15:46:45",
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 8936.0,
+      "trabajo_s": 8936.0
+    },
+    {
+      "etapa": "B11",
+      "inicio": "2026-10-09T15:46:45",
+      "fin": null,
+      "espera_s": 0.0,
+      "vuelta": 1,
+      "total_s": 55.0,
+      "trabajo_s": 55.0
+    }
+  ],
+  "total_s": 10270.0,
+  "espera_s": 0.0,
+  "trabajo_s": 10270.0
+}

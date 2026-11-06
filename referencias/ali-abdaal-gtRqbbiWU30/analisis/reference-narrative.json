@@ -1,0 +1,73 @@
+{
+  "referencia": "ali-abdaal-gtRqbbiWU30",
+  "fecha": "2026-10-01",
+  "fuentes": {
+    "secciones": "narrativa/secciones.json",
+    "densidad": "narrativa/densidad.json",
+    "transcript": "reference-transcript.json"
+  },
+  "regla": "De la referencia se toma solo la gramatica: que funcion cumple cada tramo, como se edita cada funcion, con que ritmo. El orden y las proporciones NO se copian: la estructura de cada video la decide B05 con su raw (A-015).",
+  "estructura": [
+    {"seccion": "Gancho: las cinco palabras", "funcion": "HOOK", "que_hace": "una sola toma a camara que promete el resultado completo (mas productivo, menos estresado) y nombra las cinco palabras del acronimo mientras entran como pildoras de color", "inicio_s": 0.0, "fin_s": 12.8, "s_por_cambio": 3.2, "palabras_por_plano": 12.25, "efectos": 0},
+    {"seccion": "Bienvenida al canal", "funcion": "EXTRA", "que_hace": "se presenta y ubica al espectador; sin ningun cambio de imagen", "inicio_s": 12.8, "fin_s": 21.4, "s_por_cambio": 8.6, "palabras_por_plano": 40.0, "efectos": 0},
+    {"seccion": "Patrocinio (Skillshare)", "funcion": "EXTRA", "que_hace": "el bloque comercial, resuelto con capturas y tarjetas del patrocinador y la densidad de cambios mas alta de todo el video", "inicio_s": 21.4, "fin_s": 90.1, "s_por_cambio": 3.12, "palabras_por_plano": 13.18, "efectos": 0},
+    {"seccion": "Promesa del extracto", "funcion": "PROMESA", "que_hace": "anuncia que lo que sigue es un extracto de la clase y repite que son cinco principios", "inicio_s": 90.1, "fin_s": 98.5, "s_por_cambio": 4.2, "palabras_por_plano": 17.5, "efectos": 0},
+    {"seccion": "Que es Getting Things Done", "funcion": "CONTEXTO", "que_hace": "presenta el libro y su autor como autoridad y declara el cambio que produjo en el; ritmo ya calmado", "inicio_s": 98.5, "fin_s": 139.5, "s_por_cambio": 10.25, "palabras_por_plano": 41.75, "efectos": 0},
+    {"seccion": "El problema: todo esta en la cabeza", "funcion": "PROBLEMA", "que_hace": "enumera todo lo que hay que sostener (trabajo, casa, relaciones) y nombra el costo: guardarlo en la cabeza cansa; es el tramo mas quieto del video", "inicio_s": 139.5, "fin_s": 181.0, "s_por_cambio": 20.75, "palabras_por_plano": 85.0, "efectos": 0},
+    {"seccion": "Dos ejes y los cinco pasos", "funcion": "PROMESA", "que_hace": "explica los dos ejes (horizontal y vertical) y nombra el proceso completo -capture, clarify, organize, reflect, engage- antes de desarrollarlo: es el loop abierto que sostiene los 265 s siguientes", "inicio_s": 181.0, "fin_s": 238.1, "s_por_cambio": 19.03, "palabras_por_plano": 79.67, "efectos": 0},
+    {"seccion": "Paso 1: Capture", "funcion": "PUNTO", "que_hace": "el paso mas largo: la idea (la mente es para tener ideas, no para guardarlas), la prueba por autoridad, el ejemplo propio y el contraste con lo que hace la mayoria", "inicio_s": 238.1, "fin_s": 363.9, "s_por_cambio": 25.16, "palabras_por_plano": 100.4, "efectos": 0},
+    {"seccion": "Paso 2: Clarify", "funcion": "PUNTO", "que_hace": "convence con el error propio (listas mal escritas) y muestra la correccion en dos ejemplos concretos; es el paso con mas cambios de imagen (10)", "inicio_s": 363.9, "fin_s": 442.1, "s_por_cambio": 7.11, "palabras_por_plano": 25.36, "efectos": 0},
+    {"seccion": "Paso 3: Organize", "funcion": "PUNTO", "que_hace": "dice donde va cada cosa y con que metadatos, en veinte lineas", "inicio_s": 442.1, "fin_s": 474.0, "s_por_cambio": 10.63, "palabras_por_plano": 47.33, "efectos": 0},
+    {"seccion": "Paso 4: Reflect", "funcion": "PUNTO", "que_hace": "paso cortadisimo, una sola idea (las revisiones) y promete el detalle para otro video", "inicio_s": 474.0, "fin_s": 484.3, "s_por_cambio": 10.3, "palabras_por_plano": 37.0, "efectos": 0},
+    {"seccion": "Paso 5: Engage", "funcion": "PUNTO", "que_hace": "cierra el proceso: hacer, con la lista completa delante", "inicio_s": 484.3, "fin_s": 503.4, "s_por_cambio": 6.37, "palabras_por_plano": 26.33, "efectos": 0},
+    {"seccion": "Recapitulacion de los cinco pasos", "funcion": "PAYOFF", "que_hace": "repite las cinco palabras y recomienda el libro; treinta segundos sin un solo cambio de imagen", "inicio_s": 503.4, "fin_s": 533.1, "s_por_cambio": 29.7, "palabras_por_plano": 122.0, "efectos": 0},
+    {"seccion": "Tarea accionable", "funcion": "DESAFIO", "que_hace": "convierte todo lo anterior en una tarea que se hace ahora, con la tarjeta a pantalla completa dando la instruccion", "inicio_s": 533.1, "fin_s": 602.3, "s_por_cambio": 9.89, "palabras_por_plano": 44.14, "efectos": 0},
+    {"seccion": "Cierre y tarjetas finales", "funcion": "EXTRA", "que_hace": "cierra con la vista previa de lo que queda en la clase y las tarjetas del canal", "inicio_s": 602.3, "fin_s": 635.9, "s_por_cambio": 11.2, "palabras_por_plano": 51.67, "efectos": 0}
+  ],
+  "gramatica": {
+    "orden_de_funciones": "HOOK (12,8 s) -> EXTRA de canal -> EXTRA de patrocinio -> PROMESA del extracto -> CONTEXTO -> PROBLEMA -> PROMESA del proceso completo -> cinco PUNTO seguidos -> PAYOFF -> DESAFIO -> EXTRA de cierre",
+    "hitos": [
+      {"que": "arranca el video y ya nombra los cinco pasos", "s": 0.0, "pct": 0},
+      {"que": "nombra el proceso completo (loop abierto)", "s": 231.1, "pct": 36},
+      {"que": "arranca el paso 1", "s": 238.1, "pct": 37},
+      {"que": "arranca el paso 2", "s": 363.9, "pct": 57},
+      {"que": "arranca la recapitulacion", "s": 503.4, "pct": 79},
+      {"que": "arranca la tarea accionable", "s": 533.1, "pct": 84},
+      {"que": "arranca el cierre", "s": 602.3, "pct": 95}
+    ],
+    "peso": {
+      "arranque_hasta_el_proceso_completo": "0-238 s, 37 % del video",
+      "los_cinco_pasos": "238-503 s, 42 % del video",
+      "cierre": "503-636 s, 21 % del video",
+      "nota": "los cinco pasos no duran lo mismo: Capture se lleva 126 s (el 47 % de los cinco), Reflect solo 10 s. El reparto no pasa al estilo (A-015)."
+    },
+    "gancho": "12,8 s, una sola toma a camara, sin cortes, con una sola pieza grafica: las cinco pildoras del acronimo entran una por una mientras las nombra. Promete el resultado completo ('mas productivo, mucho menos estresado') y deja el detalle para despues."
+  },
+  "densidad": {
+    "global": {"cambios": 57, "cambios_por_min": 5.38, "s_por_cambio": 10.96, "palabras_por_s": 4.11, "palabras_por_plano": 45.09, "efectos": 0},
+    "cambios_entre_oraciones_pct": 24.56,
+    "cambios_en_enfasis_pct": 35.09,
+    "por_seccion_s_por_cambio": {"HOOK": 3.2, "EXTRA_canal": 8.6, "EXTRA_patrocinio": 3.12, "PROMESA": 4.2, "CONTEXTO": 10.25, "PROBLEMA": 20.75, "PROMESA_proceso": 19.03, "PUNTO_1": 25.16, "PUNTO_2": 7.11, "PUNTO_3": 10.63, "PUNTO_4": 10.3, "PUNTO_5": 6.37, "PAYOFF": 29.7, "DESAFIO": 9.89, "EXTRA_cierre": 11.2},
+    "lectura": "edicion muy calmada: un cambio cada 11 s de mediana, contra 5,7 s del referente Hormozi y 45 palabras por plano contra 20. La densidad no baja al final sino al reves: los tramos mas quietos son el PROBLEMA (20,8 s por cambio) y el PAYOFF (29,7 s). Lo unico denso es el bloque de patrocinio (3,1 s por cambio). Hay 225 palabras por cambio de imagen en promedio en el desarrollo; la atencion la sostiene la voz, no el corte."
+  },
+  "dispositivos_de_retencion": [
+    {"dispositivo": "promesa del resultado completo", "ejemplo": "'made me more productive and made my life a lot less stressful'", "s": 8.6},
+    {"dispositivo": "acronimo con nombre propio", "ejemplo": "C-C-O-R-E, capture, clarify, organize, reflect and engage", "s": 5.0},
+    {"dispositivo": "autoridad nombrada", "ejemplo": "David Allen, 'the Bible of productivity'", "s": 104.0},
+    {"dispositivo": "prueba personal", "ejemplo": "'the single book that has most transformed my own productivity'", "s": 119.4},
+    {"dispositivo": "loop abierto del proceso completo", "ejemplo": "nombra los cinco pasos antes de desarrollarlos", "s": 231.1},
+    {"dispositivo": "contradiccion / frase memorable", "ejemplo": "'our mind is for having ideas, not for storing them'", "s": 239.1},
+    {"dispositivo": "llamado directo al espectador", "ejemplo": "'Hey friends, welcome back to the channel'", "s": 12.8},
+    {"dispositivo": "historia corta propia", "ejemplo": "'I might have while doing the groceries'", "s": 294.7},
+    {"dispositivo": "autodesprecio (enfasis)", "ejemplo": "'I'm a total dumbass and I don't trust my brain'", "s": 304.6},
+    {"dispositivo": "contraste con la mayoria", "ejemplo": "'we would maybe use our to-do list for 70% of them'", "s": 335.6},
+    {"dispositivo": "error propio mostrado", "ejemplo": "'website redesign on my to-do list. Like what the hell does that mean?'", "s": 392.5},
+    {"dispositivo": "ejemplo concreto en pasos", "ejemplo": "'develop mood board on Pinterest' / 'create mockup in Sketch'", "s": 409.8},
+    {"dispositivo": "numeracion", "ejemplo": "1. CAPTURE, 2. CLARIFY, 3. ORGANIZE (grafico permanente)", "s": 265.0},
+    {"dispositivo": "recapitulacion", "ejemplo": "la lista de cinco pasos repetida al final", "s": 503.4},
+    {"dispositivo": "desafio / tarea para casa", "ejemplo": "'that is your homework from this video. Make a list.'", "s": 585.2},
+    {"dispositivo": "CTA", "ejemplo": "el enlace del patrocinador y la clase", "s": 40.6},
+    {"dispositivo": "vista previa de contenido", "ejemplo": "el bloque final anuncia videos y clases siguientes", "s": 602.3}
+  ],
+  "patron_de_retencion": "el video no retiene con edicion sino con estructura: un acronimo de cinco letras repetido al menos seis veces, un loop abierto en el gancho que se cierra al final, un concepto con nombre propio y una tarea que el espectador puede hacer al terminar. El gancho no usa cortes; usa una pieza grafica que se arma mientras habla. Lo unico que baja el ritmo perceptivo es la voz continua (4,1 palabras/s, 68 % del tiempo hablando)."
+}

@@ -1,0 +1,58 @@
+{
+  "g01": {
+    "tipo": "frase",
+    "ic": "warning",
+    "txt": "¡Ojo!",
+    "sub": "la que se olvida",
+    "rojo": true,
+    "pantalla": true
+  },
+  "g02": {
+    "tipo": "lista",
+    "marca": 0,
+    "items": [
+      {
+        "ic": "tree-structure",
+        "txt": "¿Impacto en el resto?"
+      },
+      {
+        "ic": "list",
+        "txt": "Navegación"
+      },
+      {
+        "ic": "lock",
+        "txt": "Accesos"
+      },
+      {
+        "ic": "funnel",
+        "txt": "Búsqueda"
+      }
+    ]
+  },
+  "g03": {
+    "tipo": "frase",
+    "ic": "robot",
+    "txt": "Revisión del DT",
+    "sub": "mapa de lo afectado"
+  },
+  "g04": {
+    "tipo": "lista",
+    "items": [
+      {
+        "ic": "check-circle",
+        "txt": "Lo hallado se suma"
+      },
+      {
+        "ic": "chat-text",
+        "txt": "Si no: lo justifica"
+      }
+    ]
+  },
+  "g05": {
+    "tipo": "frase",
+    "ic": "x-circle",
+    "txt": "Cero pendientes",
+    "rojo": true,
+    "pantalla": true
+  }
+}

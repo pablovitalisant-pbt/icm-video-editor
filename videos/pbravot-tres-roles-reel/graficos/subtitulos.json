@@ -1,0 +1,1933 @@
+{
+  "activo": true,
+  "formato": "reel",
+  "estilo": {
+    "activo": true,
+    "palabras_max": 3,
+    "caracteres_max": 18,
+    "pausa_corte_s": 0.2,
+    "mayusculas": false,
+    "quitar_puntuacion": false,
+    "sostener_s": 0.3,
+    "fuente": "Hanken Grotesk",
+    "peso": 900,
+    "letra_px": 92,
+    "color": "#FFE600",
+    "color_activa": null,
+    "caja": null,
+    "contorno": {
+      "color": "#000000",
+      "px": 10
+    },
+    "animacion": "corte",
+    "ancho_max": 980,
+    "centro_y_partida": 900,
+    "centro_y_completa": 1180,
+    "nota": "EDITING_STYLE §5: subtitulos continuos que crecen palabra por palabra al decirse (aparicion 'palabra') y la linea se reemplaza al cambiar la frase; blanco con sombra marcada, sin caja; la palabra fuerte en acento_principal (color_fuerte, marcada en B10b con --resaltar). caracteres_max, sostener_s y ancho_max no estan medidos: quedan como en el modelo. letra_px: ajustar en el primer render. Corregido 2026-10-08 (A-041): antes la fuerte estaba en color_activa, que colorea la palabra mientras se dice. Ajuste de Pablo 2026-10-12 (EDITING_STYLE §0): grandes y en negrita, amarillo con contorno negro, la fuerte en blanco, hasta 3 palabras; centro y 900 (línea de corte) con pantalla dividida y 1180 a pantalla completa.",
+    "aparicion": "palabra",
+    "color_fuerte": "#FFFFFF",
+    "peso_fuerte": 900,
+    "sombra": {
+      "color": "rgba(0,0,0,0.85)",
+      "blur": 6,
+      "dx": 0,
+      "dy": 4
+    }
+  },
+  "bloques": [
+    {
+      "n": 1,
+      "desde_s": 0.01,
+      "hasta_s": 0.775,
+      "texto": "En este método",
+      "palabras": [
+        {
+          "i": 0,
+          "texto": "En",
+          "desde_s": 0.01,
+          "hasta_s": 0.079
+        },
+        {
+          "i": 1,
+          "texto": "este",
+          "desde_s": 0.114,
+          "hasta_s": 0.27
+        },
+        {
+          "i": 2,
+          "texto": "método",
+          "desde_s": 0.305,
+          "hasta_s": 0.583
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "desde_s": 0.775,
+      "hasta_s": 1.645,
+      "texto": "no mezclamos todo",
+      "palabras": [
+        {
+          "i": 3,
+          "texto": "no",
+          "desde_s": 0.775,
+          "hasta_s": 0.844
+        },
+        {
+          "i": 4,
+          "texto": "mezclamos",
+          "desde_s": 0.897,
+          "hasta_s": 1.402,
+          "fuerte": true
+        },
+        {
+          "i": 5,
+          "texto": "todo",
+          "desde_s": 1.471,
+          "hasta_s": 1.61
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "desde_s": 1.645,
+      "hasta_s": 2.463,
+      "texto": "el trabajo en",
+      "palabras": [
+        {
+          "i": 6,
+          "texto": "el",
+          "desde_s": 1.645,
+          "hasta_s": 1.697
+        },
+        {
+          "i": 7,
+          "texto": "trabajo",
+          "desde_s": 1.75,
+          "hasta_s": 2.133
+        },
+        {
+          "i": 8,
+          "texto": "en",
+          "desde_s": 2.15,
+          "hasta_s": 2.185
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "desde_s": 2.463,
+      "hasta_s": 2.898,
+      "texto": "una sola",
+      "palabras": [
+        {
+          "i": 9,
+          "texto": "una",
+          "desde_s": 2.463,
+          "hasta_s": 2.568
+        },
+        {
+          "i": 10,
+          "texto": "sola",
+          "desde_s": 2.637,
+          "hasta_s": 2.846
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "desde_s": 2.898,
+      "hasta_s": 3.551,
+      "texto": "instrucción,",
+      "palabras": [
+        {
+          "i": 11,
+          "texto": "instrucción,",
+          "desde_s": 2.898,
+          "hasta_s": 3.351,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "desde_s": 3.551,
+      "hasta_s": 3.952,
+      "texto": "sino que",
+      "palabras": [
+        {
+          "i": 12,
+          "texto": "sino",
+          "desde_s": 3.551,
+          "hasta_s": 3.673
+        },
+        {
+          "i": 13,
+          "texto": "que",
+          "desde_s": 3.69,
+          "hasta_s": 3.743
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "desde_s": 3.952,
+      "hasta_s": 4.804,
+      "texto": "trabajamos en base",
+      "palabras": [
+        {
+          "i": 14,
+          "texto": "trabajamos",
+          "desde_s": 3.952,
+          "hasta_s": 4.37
+        },
+        {
+          "i": 15,
+          "texto": "en",
+          "desde_s": 4.387,
+          "hasta_s": 4.526
+        },
+        {
+          "i": 16,
+          "texto": "base",
+          "desde_s": 4.578,
+          "hasta_s": 4.787
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "desde_s": 4.804,
+      "hasta_s": 5.466,
+      "texto": "a roles.",
+      "palabras": [
+        {
+          "i": 17,
+          "texto": "a",
+          "desde_s": 4.804,
+          "hasta_s": 4.822
+        },
+        {
+          "i": 18,
+          "texto": "roles.",
+          "desde_s": 5.014,
+          "hasta_s": 5.257,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "desde_s": 5.466,
+      "hasta_s": 5.778,
+      "texto": "Entonces",
+      "palabras": [
+        {
+          "i": 19,
+          "texto": "Entonces",
+          "desde_s": 5.466,
+          "hasta_s": 5.478
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "desde_s": 5.91,
+      "hasta_s": 6.258,
+      "texto": "hay",
+      "palabras": [
+        {
+          "i": 20,
+          "texto": "hay",
+          "desde_s": 5.91,
+          "hasta_s": 6.032
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "desde_s": 6.258,
+      "hasta_s": 6.728,
+      "texto": "tres",
+      "palabras": [
+        {
+          "i": 21,
+          "texto": "tres",
+          "desde_s": 6.258,
+          "hasta_s": 6.467
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "desde_s": 6.728,
+      "hasta_s": 7.137,
+      "texto": "roles.",
+      "palabras": [
+        {
+          "i": 22,
+          "texto": "roles.",
+          "desde_s": 6.728,
+          "hasta_s": 6.954
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "desde_s": 7.137,
+      "hasta_s": 7.782,
+      "texto": "El primero",
+      "palabras": [
+        {
+          "i": 23,
+          "texto": "El",
+          "desde_s": 7.137,
+          "hasta_s": 7.207
+        },
+        {
+          "i": 24,
+          "texto": "primero",
+          "desde_s": 7.242,
+          "hasta_s": 7.556
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "desde_s": 7.782,
+      "hasta_s": 8.539,
+      "texto": "eres tú,",
+      "palabras": [
+        {
+          "i": 25,
+          "texto": "eres",
+          "desde_s": 7.782,
+          "hasta_s": 7.99
+        },
+        {
+          "i": 26,
+          "texto": "tú,",
+          "desde_s": 8.112,
+          "hasta_s": 8.251
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "desde_s": 8.539,
+      "hasta_s": 9.523,
+      "texto": "el Product Owner.",
+      "palabras": [
+        {
+          "i": 27,
+          "texto": "el",
+          "desde_s": 8.539,
+          "hasta_s": 8.609
+        },
+        {
+          "i": 28,
+          "texto": "Product",
+          "desde_s": 8.696,
+          "hasta_s": 8.991
+        },
+        {
+          "i": 29,
+          "texto": "Owner.",
+          "desde_s": 9.096,
+          "hasta_s": 9.375,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "desde_s": 9.523,
+      "hasta_s": 10.115,
+      "texto": "Es eres tú,",
+      "palabras": [
+        {
+          "i": 30,
+          "texto": "Es",
+          "desde_s": 9.523,
+          "hasta_s": 9.61
+        },
+        {
+          "i": 31,
+          "texto": "eres",
+          "desde_s": 9.644,
+          "hasta_s": 9.87
+        },
+        {
+          "i": 32,
+          "texto": "tú,",
+          "desde_s": 9.888,
+          "hasta_s": 10.044
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "desde_s": 10.115,
+      "hasta_s": 11.071,
+      "texto": "decides qué vas",
+      "palabras": [
+        {
+          "i": 33,
+          "texto": "decides",
+          "desde_s": 10.115,
+          "hasta_s": 10.515
+        },
+        {
+          "i": 34,
+          "texto": "qué",
+          "desde_s": 10.654,
+          "hasta_s": 10.793
+        },
+        {
+          "i": 35,
+          "texto": "vas",
+          "desde_s": 10.88,
+          "hasta_s": 11.054
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "desde_s": 11.071,
+      "hasta_s": 11.842,
+      "texto": "a construir y",
+      "palabras": [
+        {
+          "i": 36,
+          "texto": "a",
+          "desde_s": 11.071,
+          "hasta_s": 11.09
+        },
+        {
+          "i": 37,
+          "texto": "construir",
+          "desde_s": 11.142,
+          "hasta_s": 11.507
+        },
+        {
+          "i": 38,
+          "texto": "y",
+          "desde_s": 11.524,
+          "hasta_s": 11.542
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "desde_s": 11.907,
+      "hasta_s": 12.43,
+      "texto": "revisas el",
+      "palabras": [
+        {
+          "i": 39,
+          "texto": "revisas",
+          "desde_s": 11.907,
+          "hasta_s": 12.256,
+          "fuerte": true
+        },
+        {
+          "i": 40,
+          "texto": "el",
+          "desde_s": 12.308,
+          "hasta_s": 12.377
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "desde_s": 12.43,
+      "hasta_s": 12.987,
+      "texto": "resultado.",
+      "palabras": [
+        {
+          "i": 41,
+          "texto": "resultado.",
+          "desde_s": 12.43,
+          "hasta_s": 12.812
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "desde_s": 12.987,
+      "hasta_s": 13.77,
+      "texto": "El segundo rol",
+      "palabras": [
+        {
+          "i": 42,
+          "texto": "El",
+          "desde_s": 12.987,
+          "hasta_s": 13.057
+        },
+        {
+          "i": 43,
+          "texto": "segundo",
+          "desde_s": 13.126,
+          "hasta_s": 13.439
+        },
+        {
+          "i": 44,
+          "texto": "rol",
+          "desde_s": 13.526,
+          "hasta_s": 13.666
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "desde_s": 13.77,
+      "hasta_s": 14.466,
+      "texto": "es el director",
+      "palabras": [
+        {
+          "i": 45,
+          "texto": "es",
+          "desde_s": 13.77,
+          "hasta_s": 13.875
+        },
+        {
+          "i": 46,
+          "texto": "el",
+          "desde_s": 13.927,
+          "hasta_s": 13.997
+        },
+        {
+          "i": 47,
+          "texto": "director",
+          "desde_s": 14.031,
+          "hasta_s": 14.362,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "desde_s": 14.466,
+      "hasta_s": 14.989,
+      "texto": "técnico.",
+      "palabras": [
+        {
+          "i": 48,
+          "texto": "técnico.",
+          "desde_s": 14.466,
+          "hasta_s": 14.745
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "desde_s": 14.989,
+      "hasta_s": 15.65,
+      "texto": "su trabajo es",
+      "palabras": [
+        {
+          "i": 49,
+          "texto": "su",
+          "desde_s": 14.989,
+          "hasta_s": 15.076
+        },
+        {
+          "i": 50,
+          "texto": "trabajo",
+          "desde_s": 15.11,
+          "hasta_s": 15.407
+        },
+        {
+          "i": 51,
+          "texto": "es",
+          "desde_s": 15.424,
+          "hasta_s": 15.459
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "desde_s": 15.65,
+      "hasta_s": 16.573,
+      "texto": "tomar tu decisión",
+      "palabras": [
+        {
+          "i": 52,
+          "texto": "tomar",
+          "desde_s": 15.65,
+          "hasta_s": 15.877
+        },
+        {
+          "i": 53,
+          "texto": "tu",
+          "desde_s": 16.05,
+          "hasta_s": 16.12
+        },
+        {
+          "i": 54,
+          "texto": "decisión",
+          "desde_s": 16.172,
+          "hasta_s": 16.556
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "desde_s": 16.573,
+      "hasta_s": 16.89,
+      "texto": "y",
+      "palabras": [
+        {
+          "i": 55,
+          "texto": "y",
+          "desde_s": 16.573,
+          "hasta_s": 16.59
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "desde_s": 16.903,
+      "hasta_s": 17.635,
+      "texto": "convertirla en un",
+      "palabras": [
+        {
+          "i": 56,
+          "texto": "convertirla",
+          "desde_s": 16.903,
+          "hasta_s": 17.357
+        },
+        {
+          "i": 57,
+          "texto": "en",
+          "desde_s": 17.391,
+          "hasta_s": 17.443
+        },
+        {
+          "i": 58,
+          "texto": "un",
+          "desde_s": 17.496,
+          "hasta_s": 17.565
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "desde_s": 17.635,
+      "hasta_s": 18.575,
+      "texto": "plan claro, por",
+      "palabras": [
+        {
+          "i": 59,
+          "texto": "plan",
+          "desde_s": 17.635,
+          "hasta_s": 17.791,
+          "fuerte": true
+        },
+        {
+          "i": 60,
+          "texto": "claro,",
+          "desde_s": 17.965,
+          "hasta_s": 18.244
+        },
+        {
+          "i": 61,
+          "texto": "por",
+          "desde_s": 18.436,
+          "hasta_s": 18.54
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "desde_s": 18.575,
+      "hasta_s": 19.297,
+      "texto": "ejemplo, qué debe",
+      "palabras": [
+        {
+          "i": 62,
+          "texto": "ejemplo,",
+          "desde_s": 18.575,
+          "hasta_s": 18.87
+        },
+        {
+          "i": 63,
+          "texto": "qué",
+          "desde_s": 19.022,
+          "hasta_s": 19.106
+        },
+        {
+          "i": 64,
+          "texto": "debe",
+          "desde_s": 19.141,
+          "hasta_s": 19.28
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "desde_s": 19.297,
+      "hasta_s": 19.558,
+      "texto": "hacer la",
+      "palabras": [
+        {
+          "i": 65,
+          "texto": "hacer",
+          "desde_s": 19.297,
+          "hasta_s": 19.437
+        },
+        {
+          "i": 66,
+          "texto": "la",
+          "desde_s": 19.471,
+          "hasta_s": 19.523
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "desde_s": 19.558,
+      "hasta_s": 20.463,
+      "texto": "aplicación, qué",
+      "palabras": [
+        {
+          "i": 67,
+          "texto": "aplicación,",
+          "desde_s": 19.558,
+          "hasta_s": 20.133
+        },
+        {
+          "i": 68,
+          "texto": "qué",
+          "desde_s": 20.307,
+          "hasta_s": 20.394
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "desde_s": 20.463,
+      "hasta_s": 21.02,
+      "texto": "parte vamos a",
+      "palabras": [
+        {
+          "i": 69,
+          "texto": "parte",
+          "desde_s": 20.463,
+          "hasta_s": 20.672
+        },
+        {
+          "i": 70,
+          "texto": "vamos",
+          "desde_s": 20.724,
+          "hasta_s": 20.898
+        },
+        {
+          "i": 71,
+          "texto": "a",
+          "desde_s": 20.933,
+          "hasta_s": 20.968
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "desde_s": 21.02,
+      "hasta_s": 21.734,
+      "texto": "construir primero",
+      "palabras": [
+        {
+          "i": 72,
+          "texto": "construir",
+          "desde_s": 21.02,
+          "hasta_s": 21.317
+        },
+        {
+          "i": 73,
+          "texto": "primero",
+          "desde_s": 21.386,
+          "hasta_s": 21.717
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "desde_s": 21.734,
+      "hasta_s": 22.047,
+      "texto": "y",
+      "palabras": [
+        {
+          "i": 74,
+          "texto": "y",
+          "desde_s": 21.734,
+          "hasta_s": 21.751
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "desde_s": 22.047,
+      "hasta_s": 22.726,
+      "texto": "qué otras partes",
+      "palabras": [
+        {
+          "i": 75,
+          "texto": "qué",
+          "desde_s": 22.047,
+          "hasta_s": 22.134
+        },
+        {
+          "i": 76,
+          "texto": "otras",
+          "desde_s": 22.169,
+          "hasta_s": 22.343
+        },
+        {
+          "i": 77,
+          "texto": "partes",
+          "desde_s": 22.413,
+          "hasta_s": 22.657
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "desde_s": 22.726,
+      "hasta_s": 23.266,
+      "texto": "podrían verse",
+      "palabras": [
+        {
+          "i": 78,
+          "texto": "podrían",
+          "desde_s": 22.726,
+          "hasta_s": 22.97
+        },
+        {
+          "i": 79,
+          "texto": "verse",
+          "desde_s": 23.022,
+          "hasta_s": 23.231
+        }
+      ]
+    },
+    {
+      "n": 37,
+      "desde_s": 23.266,
+      "hasta_s": 23.986,
+      "texto": "afectadas.",
+      "palabras": [
+        {
+          "i": 80,
+          "texto": "afectadas.",
+          "desde_s": 23.266,
+          "hasta_s": 23.753
+        }
+      ]
+    },
+    {
+      "n": 38,
+      "desde_s": 23.986,
+      "hasta_s": 24.683,
+      "texto": "El tercer rol",
+      "palabras": [
+        {
+          "i": 81,
+          "texto": "El",
+          "desde_s": 23.986,
+          "hasta_s": 24.057
+        },
+        {
+          "i": 82,
+          "texto": "tercer",
+          "desde_s": 24.109,
+          "hasta_s": 24.352
+        },
+        {
+          "i": 83,
+          "texto": "rol",
+          "desde_s": 24.404,
+          "hasta_s": 24.544
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "desde_s": 24.683,
+      "hasta_s": 25.015,
+      "texto": "es",
+      "palabras": [
+        {
+          "i": 84,
+          "texto": "es",
+          "desde_s": 24.683,
+          "hasta_s": 24.77
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "desde_s": 25.015,
+      "hasta_s": 25.381,
+      "texto": "el del",
+      "palabras": [
+        {
+          "i": 85,
+          "texto": "el",
+          "desde_s": 25.015,
+          "hasta_s": 25.084
+        },
+        {
+          "i": 86,
+          "texto": "del",
+          "desde_s": 25.137,
+          "hasta_s": 25.277
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "desde_s": 25.381,
+      "hasta_s": 26.29,
+      "texto": "programador.",
+      "palabras": [
+        {
+          "i": 87,
+          "texto": "programador.",
+          "desde_s": 25.381,
+          "hasta_s": 25.99,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "desde_s": 26.384,
+      "hasta_s": 27.046,
+      "texto": "En el flujo",
+      "palabras": [
+        {
+          "i": 88,
+          "texto": "En",
+          "desde_s": 26.384,
+          "hasta_s": 26.576
+        },
+        {
+          "i": 89,
+          "texto": "el",
+          "desde_s": 26.645,
+          "hasta_s": 26.715
+        },
+        {
+          "i": 90,
+          "texto": "flujo",
+          "desde_s": 26.768,
+          "hasta_s": 27.011
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "desde_s": 27.046,
+      "hasta_s": 27.988,
+      "texto": "de PBRAVOT,",
+      "palabras": [
+        {
+          "i": 91,
+          "texto": "de",
+          "desde_s": 27.046,
+          "hasta_s": 27.203
+        },
+        {
+          "i": 92,
+          "texto": "PBRAVOT,",
+          "desde_s": 27.308,
+          "hasta_s": 27.761
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "desde_s": 27.988,
+      "hasta_s": 28.684,
+      "texto": "ese trabajo lo",
+      "palabras": [
+        {
+          "i": 93,
+          "texto": "ese",
+          "desde_s": 27.988,
+          "hasta_s": 28.127
+        },
+        {
+          "i": 94,
+          "texto": "trabajo",
+          "desde_s": 28.179,
+          "hasta_s": 28.51
+        },
+        {
+          "i": 95,
+          "texto": "lo",
+          "desde_s": 28.58,
+          "hasta_s": 28.632
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "desde_s": 28.684,
+      "hasta_s": 29.626,
+      "texto": "hace Claude Code.",
+      "palabras": [
+        {
+          "i": 96,
+          "texto": "hace",
+          "desde_s": 28.684,
+          "hasta_s": 28.911
+        },
+        {
+          "i": 97,
+          "texto": "Claude",
+          "desde_s": 29.085,
+          "hasta_s": 29.295
+        },
+        {
+          "i": 98,
+          "texto": "Code.",
+          "desde_s": 29.347,
+          "hasta_s": 29.613,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "desde_s": 29.626,
+      "hasta_s": 30.289,
+      "texto": "Claude Code",
+      "palabras": [
+        {
+          "i": 99,
+          "texto": "Claude",
+          "desde_s": 29.626,
+          "hasta_s": 29.888
+        },
+        {
+          "i": 100,
+          "texto": "Code",
+          "desde_s": 29.905,
+          "hasta_s": 30.079
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "desde_s": 30.289,
+      "hasta_s": 31.073,
+      "texto": "escribe el código",
+      "palabras": [
+        {
+          "i": 101,
+          "texto": "escribe",
+          "desde_s": 30.289,
+          "hasta_s": 30.568
+        },
+        {
+          "i": 102,
+          "texto": "el",
+          "desde_s": 30.585,
+          "hasta_s": 30.637
+        },
+        {
+          "i": 103,
+          "texto": "código",
+          "desde_s": 30.707,
+          "hasta_s": 31.003
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "desde_s": 31.073,
+      "hasta_s": 32.075,
+      "texto": "siguiendo el plan.",
+      "palabras": [
+        {
+          "i": 104,
+          "texto": "siguiendo",
+          "desde_s": 31.073,
+          "hasta_s": 31.404
+        },
+        {
+          "i": 105,
+          "texto": "el",
+          "desde_s": 31.457,
+          "hasta_s": 31.526
+        },
+        {
+          "i": 106,
+          "texto": "plan.",
+          "desde_s": 31.613,
+          "hasta_s": 31.823,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "desde_s": 32.075,
+      "hasta_s": 33.171,
+      "texto": "Piensa o imagínate",
+      "palabras": [
+        {
+          "i": 107,
+          "texto": "Piensa",
+          "desde_s": 32.075,
+          "hasta_s": 32.58
+        },
+        {
+          "i": 108,
+          "texto": "o",
+          "desde_s": 32.615,
+          "hasta_s": 32.667
+        },
+        {
+          "i": 109,
+          "texto": "imagínate",
+          "desde_s": 32.719,
+          "hasta_s": 33.137
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "desde_s": 33.171,
+      "hasta_s": 33.59,
+      "texto": "que estás",
+      "palabras": [
+        {
+          "i": 110,
+          "texto": "que",
+          "desde_s": 33.171,
+          "hasta_s": 33.258
+        },
+        {
+          "i": 111,
+          "texto": "estás",
+          "desde_s": 33.276,
+          "hasta_s": 33.52
+        }
+      ]
+    },
+    {
+      "n": 51,
+      "desde_s": 33.59,
+      "hasta_s": 34.216,
+      "texto": "construyendo una",
+      "palabras": [
+        {
+          "i": 112,
+          "texto": "construyendo",
+          "desde_s": 33.59,
+          "hasta_s": 34.007,
+          "fuerte": true
+        },
+        {
+          "i": 113,
+          "texto": "una",
+          "desde_s": 34.059,
+          "hasta_s": 34.163
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "desde_s": 34.216,
+      "hasta_s": 34.721,
+      "texto": "casa.",
+      "palabras": [
+        {
+          "i": 114,
+          "texto": "casa.",
+          "desde_s": 34.216,
+          "hasta_s": 34.443,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "desde_s": 34.721,
+      "hasta_s": 35.417,
+      "texto": "Tú dices qué",
+      "palabras": [
+        {
+          "i": 115,
+          "texto": "Tú",
+          "desde_s": 34.721,
+          "hasta_s": 34.79
+        },
+        {
+          "i": 116,
+          "texto": "dices",
+          "desde_s": 34.825,
+          "hasta_s": 35.104
+        },
+        {
+          "i": 117,
+          "texto": "qué",
+          "desde_s": 35.261,
+          "hasta_s": 35.365
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "desde_s": 35.417,
+      "hasta_s": 36.375,
+      "texto": "casa necesitas.",
+      "palabras": [
+        {
+          "i": 118,
+          "texto": "casa",
+          "desde_s": 35.417,
+          "hasta_s": 35.626
+        },
+        {
+          "i": 119,
+          "texto": "necesitas.",
+          "desde_s": 35.678,
+          "hasta_s": 36.131
+        }
+      ]
+    },
+    {
+      "n": 55,
+      "desde_s": 36.375,
+      "hasta_s": 37.054,
+      "texto": "El arquitecto",
+      "palabras": [
+        {
+          "i": 120,
+          "texto": "El",
+          "desde_s": 36.375,
+          "hasta_s": 36.444
+        },
+        {
+          "i": 121,
+          "texto": "arquitecto",
+          "desde_s": 36.479,
+          "hasta_s": 37.002,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 56,
+      "desde_s": 37.054,
+      "hasta_s": 37.855,
+      "texto": "prepara los planos",
+      "palabras": [
+        {
+          "i": 122,
+          "texto": "prepara",
+          "desde_s": 37.054,
+          "hasta_s": 37.384
+        },
+        {
+          "i": 123,
+          "texto": "los",
+          "desde_s": 37.419,
+          "hasta_s": 37.506
+        },
+        {
+          "i": 124,
+          "texto": "planos",
+          "desde_s": 37.577,
+          "hasta_s": 37.837
+        }
+      ]
+    },
+    {
+      "n": 57,
+      "desde_s": 37.855,
+      "hasta_s": 38.168,
+      "texto": "y",
+      "palabras": [
+        {
+          "i": 125,
+          "texto": "y",
+          "desde_s": 37.855,
+          "hasta_s": 37.872
+        }
+      ]
+    },
+    {
+      "n": 58,
+      "desde_s": 38.168,
+      "hasta_s": 38.69,
+      "texto": "el equipo de",
+      "palabras": [
+        {
+          "i": 126,
+          "texto": "el",
+          "desde_s": 38.168,
+          "hasta_s": 38.255
+        },
+        {
+          "i": 127,
+          "texto": "equipo",
+          "desde_s": 38.272,
+          "hasta_s": 38.517
+        },
+        {
+          "i": 128,
+          "texto": "de",
+          "desde_s": 38.551,
+          "hasta_s": 38.621
+        }
+      ]
+    },
+    {
+      "n": 59,
+      "desde_s": 38.69,
+      "hasta_s": 39.512,
+      "texto": "construcción la",
+      "palabras": [
+        {
+          "i": 129,
+          "texto": "construcción",
+          "desde_s": 38.69,
+          "hasta_s": 39.16
+        },
+        {
+          "i": 130,
+          "texto": "la",
+          "desde_s": 39.177,
+          "hasta_s": 39.212
+        }
+      ]
+    },
+    {
+      "n": 60,
+      "desde_s": 39.822,
+      "hasta_s": 40.292,
+      "texto": "construye",
+      "palabras": [
+        {
+          "i": 131,
+          "texto": "construye",
+          "desde_s": 39.822,
+          "hasta_s": 40.222
+        }
+      ]
+    },
+    {
+      "n": 61,
+      "desde_s": 40.292,
+      "hasta_s": 41.144,
+      "texto": "siguiendo esos",
+      "palabras": [
+        {
+          "i": 132,
+          "texto": "siguiendo",
+          "desde_s": 40.292,
+          "hasta_s": 40.71
+        },
+        {
+          "i": 133,
+          "texto": "esos",
+          "desde_s": 40.727,
+          "hasta_s": 41.075
+        }
+      ]
+    },
+    {
+      "n": 62,
+      "desde_s": 41.144,
+      "hasta_s": 41.563,
+      "texto": "planos.",
+      "palabras": [
+        {
+          "i": 134,
+          "texto": "planos.",
+          "desde_s": 41.144,
+          "hasta_s": 41.423
+        }
+      ]
+    },
+    {
+      "n": 63,
+      "desde_s": 41.563,
+      "hasta_s": 42.19,
+      "texto": "Si el equipo",
+      "palabras": [
+        {
+          "i": 135,
+          "texto": "Si",
+          "desde_s": 41.563,
+          "hasta_s": 41.615
+        },
+        {
+          "i": 136,
+          "texto": "el",
+          "desde_s": 41.65,
+          "hasta_s": 41.72
+        },
+        {
+          "i": 137,
+          "texto": "equipo",
+          "desde_s": 41.755,
+          "hasta_s": 42.068
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "desde_s": 42.19,
+      "hasta_s": 42.607,
+      "texto": "cambia la",
+      "palabras": [
+        {
+          "i": 138,
+          "texto": "cambia",
+          "desde_s": 42.19,
+          "hasta_s": 42.468
+        },
+        {
+          "i": 139,
+          "texto": "la",
+          "desde_s": 42.503,
+          "hasta_s": 42.555
+        }
+      ]
+    },
+    {
+      "n": 65,
+      "desde_s": 42.607,
+      "hasta_s": 43.39,
+      "texto": "distribución sin",
+      "palabras": [
+        {
+          "i": 140,
+          "texto": "distribución",
+          "desde_s": 42.607,
+          "hasta_s": 43.112,
+          "fuerte": true
+        },
+        {
+          "i": 141,
+          "texto": "sin",
+          "desde_s": 43.182,
+          "hasta_s": 43.321
+        }
+      ]
+    },
+    {
+      "n": 66,
+      "desde_s": 43.39,
+      "hasta_s": 44.122,
+      "texto": "preguntarte,",
+      "palabras": [
+        {
+          "i": 142,
+          "texto": "preguntarte,",
+          "desde_s": 43.39,
+          "hasta_s": 43.983
+        }
+      ]
+    },
+    {
+      "n": 67,
+      "desde_s": 44.122,
+      "hasta_s": 45.105,
+      "texto": "entonces tenemos",
+      "palabras": [
+        {
+          "i": 143,
+          "texto": "entonces",
+          "desde_s": 44.122,
+          "hasta_s": 44.54
+        },
+        {
+          "i": 144,
+          "texto": "tenemos",
+          "desde_s": 44.723,
+          "hasta_s": 45.001
+        }
+      ]
+    },
+    {
+      "n": 68,
+      "desde_s": 45.105,
+      "hasta_s": 45.732,
+      "texto": "un gran problema.",
+      "palabras": [
+        {
+          "i": 145,
+          "texto": "un",
+          "desde_s": 45.105,
+          "hasta_s": 45.157
+        },
+        {
+          "i": 146,
+          "texto": "gran",
+          "desde_s": 45.21,
+          "hasta_s": 45.366
+        },
+        {
+          "i": 147,
+          "texto": "problema.",
+          "desde_s": 45.418,
+          "hasta_s": 45.715
+        }
+      ]
+    },
+    {
+      "n": 69,
+      "desde_s": 45.732,
+      "hasta_s": 45.968,
+      "texto": "Y",
+      "palabras": [
+        {
+          "i": 148,
+          "texto": "Y",
+          "desde_s": 45.732,
+          "hasta_s": 45.75
+        }
+      ]
+    },
+    {
+      "n": 70,
+      "desde_s": 45.968,
+      "hasta_s": 46.559,
+      "texto": "si los planos",
+      "palabras": [
+        {
+          "i": 149,
+          "texto": "si",
+          "desde_s": 45.968,
+          "hasta_s": 46.055
+        },
+        {
+          "i": 150,
+          "texto": "los",
+          "desde_s": 46.107,
+          "hasta_s": 46.211
+        },
+        {
+          "i": 151,
+          "texto": "planos",
+          "desde_s": 46.263,
+          "hasta_s": 46.507
+        }
+      ]
+    },
+    {
+      "n": 71,
+      "desde_s": 46.559,
+      "hasta_s": 47.256,
+      "texto": "no dicen dónde",
+      "palabras": [
+        {
+          "i": 152,
+          "texto": "no",
+          "desde_s": 46.559,
+          "hasta_s": 46.646
+        },
+        {
+          "i": 153,
+          "texto": "dicen",
+          "desde_s": 46.698,
+          "hasta_s": 46.977
+        },
+        {
+          "i": 154,
+          "texto": "dónde",
+          "desde_s": 47.03,
+          "hasta_s": 47.221
+        }
+      ]
+    },
+    {
+      "n": 72,
+      "desde_s": 47.256,
+      "hasta_s": 48.126,
+      "texto": "va la puerta,",
+      "palabras": [
+        {
+          "i": 155,
+          "texto": "va",
+          "desde_s": 47.256,
+          "hasta_s": 47.343
+        },
+        {
+          "i": 156,
+          "texto": "la",
+          "desde_s": 47.377,
+          "hasta_s": 47.447
+        },
+        {
+          "i": 157,
+          "texto": "puerta,",
+          "desde_s": 47.517,
+          "hasta_s": 47.848,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 73,
+      "desde_s": 48.126,
+      "hasta_s": 48.718,
+      "texto": "el equipo va",
+      "palabras": [
+        {
+          "i": 158,
+          "texto": "el",
+          "desde_s": 48.126,
+          "hasta_s": 48.213
+        },
+        {
+          "i": 159,
+          "texto": "equipo",
+          "desde_s": 48.265,
+          "hasta_s": 48.578
+        },
+        {
+          "i": 160,
+          "texto": "va",
+          "desde_s": 48.63,
+          "hasta_s": 48.701
+        }
+      ]
+    },
+    {
+      "n": 74,
+      "desde_s": 48.718,
+      "hasta_s": 49.153,
+      "texto": "a tener que",
+      "palabras": [
+        {
+          "i": 161,
+          "texto": "a",
+          "desde_s": 48.718,
+          "hasta_s": 48.736
+        },
+        {
+          "i": 162,
+          "texto": "tener",
+          "desde_s": 48.788,
+          "hasta_s": 48.962
+        },
+        {
+          "i": 163,
+          "texto": "que",
+          "desde_s": 49.014,
+          "hasta_s": 49.083
+        }
+      ]
+    },
+    {
+      "n": 75,
+      "desde_s": 49.153,
+      "hasta_s": 50.11,
+      "texto": "andar adivinando",
+      "palabras": [
+        {
+          "i": 164,
+          "texto": "andar",
+          "desde_s": 49.153,
+          "hasta_s": 49.362
+        },
+        {
+          "i": 165,
+          "texto": "adivinando",
+          "desde_s": 49.518,
+          "hasta_s": 50.076
+        }
+      ]
+    },
+    {
+      "n": 76,
+      "desde_s": 50.11,
+      "hasta_s": 50.668,
+      "texto": "dónde poner las",
+      "palabras": [
+        {
+          "i": 166,
+          "texto": "dónde",
+          "desde_s": 50.11,
+          "hasta_s": 50.25
+        },
+        {
+          "i": 167,
+          "texto": "poner",
+          "desde_s": 50.302,
+          "hasta_s": 50.493
+        },
+        {
+          "i": 168,
+          "texto": "las",
+          "desde_s": 50.545,
+          "hasta_s": 50.633
+        }
+      ]
+    },
+    {
+      "n": 77,
+      "desde_s": 50.668,
+      "hasta_s": 51.026,
+      "texto": "puertas.",
+      "palabras": [
+        {
+          "i": 169,
+          "texto": "puertas.",
+          "desde_s": 50.668,
+          "hasta_s": 50.911
+        }
+      ]
+    },
+    {
+      "n": 78,
+      "desde_s": 51.026,
+      "hasta_s": 51.625,
+      "texto": "con el software",
+      "palabras": [
+        {
+          "i": 170,
+          "texto": "con",
+          "desde_s": 51.026,
+          "hasta_s": 51.12
+        },
+        {
+          "i": 171,
+          "texto": "el",
+          "desde_s": 51.137,
+          "hasta_s": 51.207
+        },
+        {
+          "i": 172,
+          "texto": "software",
+          "desde_s": 51.277,
+          "hasta_s": 51.59
+        }
+      ]
+    },
+    {
+      "n": 79,
+      "desde_s": 51.625,
+      "hasta_s": 52.435,
+      "texto": "ocurre algo",
+      "palabras": [
+        {
+          "i": 173,
+          "texto": "ocurre",
+          "desde_s": 51.625,
+          "hasta_s": 51.938
+        },
+        {
+          "i": 174,
+          "texto": "algo",
+          "desde_s": 51.956,
+          "hasta_s": 52.143
+        }
+      ]
+    },
+    {
+      "n": 80,
+      "desde_s": 52.435,
+      "hasta_s": 53.088,
+      "texto": "parecido tu",
+      "palabras": [
+        {
+          "i": 175,
+          "texto": "parecido",
+          "desde_s": 52.435,
+          "hasta_s": 52.8
+        },
+        {
+          "i": 176,
+          "texto": "tu",
+          "desde_s": 52.97,
+          "hasta_s": 53.052
+        }
+      ]
+    },
+    {
+      "n": 81,
+      "desde_s": 53.088,
+      "hasta_s": 53.74,
+      "texto": "decides el",
+      "palabras": [
+        {
+          "i": 177,
+          "texto": "decides",
+          "desde_s": 53.088,
+          "hasta_s": 53.453,
+          "fuerte": true
+        },
+        {
+          "i": 178,
+          "texto": "el",
+          "desde_s": 53.653,
+          "hasta_s": 53.705
+        }
+      ]
+    },
+    {
+      "n": 82,
+      "desde_s": 53.74,
+      "hasta_s": 54.471,
+      "texto": "director técnico",
+      "palabras": [
+        {
+          "i": 179,
+          "texto": "director",
+          "desde_s": 53.74,
+          "hasta_s": 54.054,
+          "fuerte": true
+        },
+        {
+          "i": 180,
+          "texto": "técnico",
+          "desde_s": 54.123,
+          "hasta_s": 54.454
+        }
+      ]
+    },
+    {
+      "n": 83,
+      "desde_s": 54.471,
+      "hasta_s": 55.255,
+      "texto": "ordena el plano",
+      "palabras": [
+        {
+          "i": 181,
+          "texto": "ordena",
+          "desde_s": 54.471,
+          "hasta_s": 54.854
+        },
+        {
+          "i": 182,
+          "texto": "el",
+          "desde_s": 54.889,
+          "hasta_s": 54.959
+        },
+        {
+          "i": 183,
+          "texto": "plano",
+          "desde_s": 54.994,
+          "hasta_s": 55.237
+        }
+      ]
+    },
+    {
+      "n": 84,
+      "desde_s": 55.255,
+      "hasta_s": 55.572,
+      "texto": "y",
+      "palabras": [
+        {
+          "i": 184,
+          "texto": "y",
+          "desde_s": 55.255,
+          "hasta_s": 55.272
+        }
+      ]
+    },
+    {
+      "n": 85,
+      "desde_s": 55.595,
+      "hasta_s": 55.93,
+      "texto": "el",
+      "palabras": [
+        {
+          "i": 185,
+          "texto": "el",
+          "desde_s": 55.595,
+          "hasta_s": 55.63
+        }
+      ]
+    },
+    {
+      "n": 86,
+      "desde_s": 56.03,
+      "hasta_s": 56.709,
+      "texto": "programador",
+      "palabras": [
+        {
+          "i": 186,
+          "texto": "programador",
+          "desde_s": 56.03,
+          "hasta_s": 56.482
+        }
+      ]
+    },
+    {
+      "n": 87,
+      "desde_s": 56.709,
+      "hasta_s": 57.362,
+      "texto": "ejecuta",
+      "palabras": [
+        {
+          "i": 187,
+          "texto": "ejecuta",
+          "desde_s": 56.709,
+          "hasta_s": 57.161,
+          "fuerte": true
+        }
+      ]
+    },
+    {
+      "n": 88,
+      "desde_s": 57.362,
+      "hasta_s": 57.988,
+      "texto": "lo que está",
+      "palabras": [
+        {
+          "i": 188,
+          "texto": "lo",
+          "desde_s": 57.362,
+          "hasta_s": 57.431
+        },
+        {
+          "i": 189,
+          "texto": "que",
+          "desde_s": 57.466,
+          "hasta_s": 57.553
+        },
+        {
+          "i": 190,
+          "texto": "está",
+          "desde_s": 57.588,
+          "hasta_s": 57.814
+        }
+      ]
+    },
+    {
+      "n": 89,
+      "desde_s": 57.988,
+      "hasta_s": 58.513,
+      "texto": "en el plano",
+      "palabras": [
+        {
+          "i": 191,
+          "texto": "en",
+          "desde_s": 57.988,
+          "hasta_s": 58.057
+        },
+        {
+          "i": 192,
+          "texto": "el",
+          "desde_s": 58.075,
+          "hasta_s": 58.144
+        },
+        {
+          "i": 193,
+          "texto": "plano",
+          "desde_s": 58.179,
+          "hasta_s": 58.389
+        }
+      ]
+    }
+  ]
+}

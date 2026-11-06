@@ -1,0 +1,201 @@
+{
+ "referencia": "green-eye-nails-DYX1hWsSyS4",
+ "fecha": "2026-11-04",
+ "formato_origen": "9:16 vertical",
+ "fuentes": [
+  "eventos.json",
+  "suaves.json",
+  "hojas mirradas"
+ ],
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 11,
+   "cambios_de_imagen": 10,
+   "sin_edicion": 0,
+   "por_minuto": 42.99,
+   "mediana_entre_cambios_s": 1.13,
+   "duracion_s": 13.96
+  },
+  "transiciones": {
+   "CORTE_SECO": 10
+  },
+  "gancho": "video corto (reel): el ritmo es parejo de principio a fin; ver eventos",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py, todos mirados",
+   "conteo": {
+    "SIN_EDICION": 2
+   }
+  },
+  "sincronia_palabra": {
+   "mediana_ms": null,
+   "n_con_palabra": 0,
+   "regla": "los cambios siguen el pulso de la música, no la palabra"
+  }
+ },
+ "estados": [
+  "PIE_PROCESO",
+  "PIE_OSCURO",
+  "PIE_RESULTADO",
+  "FIN"
+ ],
+ "camara": "Primeros planos de la planta del pie desde abajo, cámara en mano casi fija; fondo negro de estudio con un tubo de luz blanca; guantes negros. Un paso por plano. Sin texto ni gráficos.",
+ "elementos": {
+  "corte_al_pulso": {
+   "donde": "pantalla completa",
+   "cuando": "cada 1-2 pulsos del bombo (~0,6-1,8 s)",
+   "ejemplo_s": 2.63
+  },
+  "quiebre": {
+   "donde": "pantalla completa",
+   "cuando": "en el quiebre de la música el plano se oscurece (la mano tapa la luz) y vuelve con la música",
+   "ejemplo_s": 6.23
+  }
+ },
+ "animaciones": {
+  "zoom": "no observado",
+  "entradas_texto": "no hay texto"
+ },
+ "colores_observados": {
+  "nota": "material sin gráficos: estética oscura (fondo casi negro, guantes negros), piel cálida y brillante por el aceite, tubo de luz blanca. Sin texto en pantalla."
+ },
+ "composicion_9_16": "planta del pie llenando el cuadro en vertical, dedos arriba; la herramienta entra desde abajo",
+ "no_observado": [
+  "voz",
+  "texto en pantalla",
+  "subtítulos",
+  "gráficos",
+  "zoom animado",
+  "pantalla dividida",
+  "b-roll ajeno"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 0.866667,
+   "de": "PIE_PROCESO",
+   "a": "PIE_PROCESO",
+   "que": "fresa en el talón: mismo paso, otro encuadre",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 2,
+   "t": 2.633333,
+   "de": "PIE_PROCESO",
+   "a": "PIE_PROCESO",
+   "que": "talón -> aceite cayendo sobre la planta",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 3,
+   "t": 4.0,
+   "de": "PIE_PROCESO",
+   "a": "PIE_PROCESO",
+   "que": "aceite -> plano más cerrado de la planta brillante",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 4,
+   "t": 5.433333,
+   "de": "PIE_PROCESO",
+   "a": "PIE_OSCURO",
+   "que": "planta -> mano con guante negro tomando el pie, plano más oscuro",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 5,
+   "t": 6.233333,
+   "de": "PIE_OSCURO",
+   "a": "PIE_PROCESO",
+   "que": "plano oscuro (la mano tapa la luz, quiebre de la música 5,6-6,8 s) -> masaje con guante",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 6,
+   "t": 7.3,
+   "de": "PIE_PROCESO",
+   "a": "PIE_PROCESO",
+   "que": "masaje -> fresa en el talón",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 7,
+   "t": 8.433333,
+   "de": "PIE_PROCESO",
+   "a": "PIE_PROCESO",
+   "que": "fresa: otro ángulo del mismo paso",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 8,
+   "t": 9.4,
+   "de": "PIE_PROCESO",
+   "a": "PIE_RESULTADO",
+   "que": "fresa de costado -> planta completa de frente, bien iluminada",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 9,
+   "t": 9.966667,
+   "de": "PIE_RESULTADO",
+   "a": "PIE_RESULTADO",
+   "que": "planta de frente: fresa en otro punto (corte con movimiento)",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 10,
+   "t": 11.266667,
+   "de": "PIE_RESULTADO",
+   "a": "PIE_RESULTADO",
+   "que": "fresa -> aceite cayendo sobre la planta lisa (remate)",
+   "transicion": "CORTE_SECO",
+   "palabra": null,
+   "delta_palabra_ms": null
+  },
+  {
+   "n": 11,
+   "t": 13.833333,
+   "de": "PIE_RESULTADO",
+   "a": "FIN",
+   "que": "último cuadro del video",
+   "transicion": null,
+   "palabra": null,
+   "delta_palabra_ms": null
+  }
+ ],
+ "suaves": [
+  {
+   "n": 1,
+   "t": 0.0,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  },
+  {
+   "n": 2,
+   "t": 10.566667,
+   "tipo": "gradual",
+   "clase": "SIN_EDICION"
+  }
+ ]
+}

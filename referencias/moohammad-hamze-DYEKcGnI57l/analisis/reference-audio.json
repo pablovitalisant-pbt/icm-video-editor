@@ -1,0 +1,57 @@
+{
+ "referencia": "moohammad-hamze-DYEKcGnI57l",
+ "fecha": "2026-10-31",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -19.8,
+   "rango_lra": 5.4,
+   "pico_verdadero_dbtp": -4.7
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": -14.9,
+   "resto_con_voz_dbfs": -13.6,
+   "voz_dbfs": -24.4,
+   "voz_sobre_fondo_db": -9.5
+  },
+  "lectura": "sin voz salvo en el-mary24 y jjota (diálogo / a cámara); en el resto, Demucs separa letras de la música"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [
+   {
+    "desde_s": 0.0,
+    "tonal": 0.69,
+    "hasta_s": 14.0,
+    "pulso": 0.3,
+    "nivel_dbfs": -15.5,
+    "bajo_la_voz_db": -7.1
+   }
+  ],
+  "bajo_la_voz_db": -7.1,
+  "ducking_db": -14.1,
+  "tempo_bpm": 122.4,
+  "medida": {
+   "hay_musica_herramienta": true,
+   "cobertura": 0.995
+  },
+  "lectura": "Música con voz cantada/hablada (letras) continua, 122 bpm; los jump cuts caen en el pulso y los acentos del tema (ev 3, 5, 8). Sin efectos diseñados."
+ },
+ "efectos": {
+  "candidatos": 3,
+  "clasificados": {
+   "1": "MUSICA",
+   "2": "MUSICA",
+   "3": "MUSICA"
+  },
+  "disenados": 0,
+  "lectura": "ningún efecto diseñado: los acentos son de la música; los cambios de imagen caen en el pulso"
+ },
+ "reglas_sincronia": [
+  "los cortes siguen el pulso de la música (no hay palabras que anclen)"
+ ],
+ "mezcla": {
+  "resto_lufs": -15.2,
+  "voz_lufs": -19.8
+ }
+}

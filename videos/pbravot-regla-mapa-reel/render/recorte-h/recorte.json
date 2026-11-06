@@ -1,0 +1,16 @@
+{
+  "video": {
+    "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravot-regla-mapa-reel\\render\\persona-h.mp4",
+    "tamano": 148295232,
+    "fecha": 1791807235441.4863
+  },
+  "fps": 30.0,
+  "cuadros": 1418,
+  "ancho": 1920,
+  "alto": 1080,
+  "borde": 12,
+  "ratio": 0.25,
+  "hasta": null,
+  "segundos": 47.267,
+  "ms_por_cuadro": 285.9
+}

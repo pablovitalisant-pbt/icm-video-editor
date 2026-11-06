@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\pbravot-pregunta-olvidada-reel\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\pbravot-pregunta-olvidada-reel\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -15.7,
+    "lra": 3.3,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -30.6,
+    "rango_lra": 2.8,
+    "piso_lufs": -32.1,
+    "pico_verdadero_dbtp": -10.8
+  },
+  "salida": {
+    "integrado_lufs": -15.9,
+    "rango_lra": 2.0,
+    "piso_lufs": -16.9,
+    "pico_verdadero_dbtp": -1.4
+  },
+  "rama": "sin_compresor",
+  "margen_db": null,
+  "ganancia_db": 15.6,
+  "bajada_limitador_db": 6.7,
+  "aviso": null,
+  "cumple": true
+}

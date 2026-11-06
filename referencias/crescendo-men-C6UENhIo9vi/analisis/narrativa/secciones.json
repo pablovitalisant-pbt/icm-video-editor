@@ -1,0 +1,14 @@
+[
+ {
+  "nombre": "Antes",
+  "funcion": "HOOK",
+  "inicio_s": 0,
+  "fin_s": 2.67
+ },
+ {
+  "nombre": "Resultado",
+  "funcion": "PAYOFF",
+  "inicio_s": 2.67,
+  "fin_s": 5.597
+ }
+]

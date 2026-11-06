@@ -1,0 +1,16 @@
+{
+  "duracion_video_s": 49.5667,
+  "duracion_audio_s": 49.571,
+  "cuadros": 1487,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 49.5652,
+  "diferencia_s": 0.0014,
+  "desvio_audio_s": -0.0043,
+  "velocidad": 1.15,
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pBravoT - 002\\VID_20261012_124041.mp4",
+  "cortes": "videos\\pbravot-que-es-un-contrato-reel\\montaje\\cortes.json",
+  "salida": "videos\\pbravot-que-es-un-contrato-reel\\montaje\\corte-apaisado.mp4",
+  "segmentos": 15
+}

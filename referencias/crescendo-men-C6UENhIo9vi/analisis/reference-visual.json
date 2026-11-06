@@ -1,0 +1,101 @@
+{
+ "referencia": "crescendo-men-C6UENhIo9vi",
+ "fecha": "2026-10-31",
+ "formato_origen": "9:16 vertical",
+ "fuentes": [
+  "eventos.json",
+  "suaves.json",
+  "hojas mirradas",
+  "secuencias/"
+ ],
+ "metricas": {
+  "eventos_umbral_4": {
+   "total": 3,
+   "cambios_de_imagen": 3,
+   "sin_edicion": 0,
+   "por_minuto": 32.16,
+   "mediana_entre_cambios_s": 1.03,
+   "duracion_s": 5.6
+  },
+  "transiciones": {
+   "CORTE_SECO": 3
+  },
+  "gancho": "video corto (reel): todo el video es gancho + pago; ver eventos",
+  "tramos_quietos": {
+   "n": 0,
+   "s": 0
+  },
+  "cambios_bajo_umbral": {
+   "fuente": "suaves.py, todos mirados",
+   "conteo": {}
+  },
+  "sincronia_palabra": {
+   "mediana_ms": 86,
+   "n_con_palabra": 3,
+   "regla": "los cambios caen en la oración nueva"
+  }
+ },
+ "estados": [
+  "CAM_ANTES",
+  "CAM_DESPUES",
+  "PLANO_GENERAL",
+  "PRIMER_PLANO",
+  "PRIMER_PLANO_ANGULO"
+ ],
+ "camara": "Reel de 5,6 s: antes con cámara fija, jump cut al después y dos planos cerrados del resultado. Sin texto.",
+ "elementos": {
+  "jump_cut_antes_despues": {
+   "donde": "pantalla completa",
+   "cuando": "a los ~2,7 s",
+   "ejemplo_s": 2.67
+  }
+ },
+ "animaciones": {
+  "zoom": "no observado",
+  "entradas_texto": "no hay texto"
+ },
+ "colores_observados": {
+  "nota": "material de teléfono o cámara sin gráficos de marca; el color lo da la escena. Texto: blanco con sombra; marcas ✓ verde / ✗ roja solo en jjota"
+ },
+ "composicion_9_16": "persona centrada, cabeza en el tercio superior; el corte de pelo siempre visible",
+ "no_observado": [
+  "gráficos animados",
+  "paneles",
+  "b-roll ajeno",
+  "pantalla dividida",
+  "quitar el fondo"
+ ],
+ "eventos": [
+  {
+   "n": 1,
+   "t": 2.666667,
+   "de": "CAM_ANTES",
+   "a": "CAM_DESPUES",
+   "que": "jump cut del antes al después, misma cámara",
+   "transicion": "CORTE_SECO",
+   "palabra": "I",
+   "delta_palabra_ms": -7
+  },
+  {
+   "n": 2,
+   "t": 3.533333,
+   "de": "PLANO_GENERAL",
+   "a": "PRIMER_PLANO",
+   "que": "corte a plano cerrado del resultado",
+   "transicion": "CORTE_SECO",
+   "palabra": "I",
+   "delta_palabra_ms": 311
+  },
+  {
+   "n": 3,
+   "t": 4.5,
+   "de": "PRIMER_PLANO",
+   "a": "PRIMER_PLANO_ANGULO",
+   "que": "otro ángulo del resultado",
+   "transicion": "CORTE_SECO",
+   "palabra": "that",
+   "delta_palabra_ms": 86
+  }
+ ],
+ "suaves": []
+}

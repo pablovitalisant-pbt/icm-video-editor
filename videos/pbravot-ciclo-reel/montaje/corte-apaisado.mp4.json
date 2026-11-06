@@ -1,0 +1,16 @@
+{
+  "duracion_video_s": 66.6,
+  "duracion_audio_s": 66.624,
+  "cuadros": 1998,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 66.5797,
+  "diferencia_s": 0.0203,
+  "desvio_audio_s": -0.024,
+  "velocidad": 1.15,
+  "archivo": "videos\\pBravoT-001\\VID_20261011_124845.mp4",
+  "cortes": "videos\\pbravot-ciclo-reel\\montaje\\cortes.json",
+  "salida": "videos\\pbravot-ciclo-reel\\montaje\\corte-apaisado.mp4",
+  "segmentos": 24
+}

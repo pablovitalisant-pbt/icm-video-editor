@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "aprobado": "2026-10-28",
+  "narracion": "texto",
+  "formato": "reel",
+  "bloques": [
+    {
+      "n": 1,
+      "funcion": "gancho",
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0000.mp4",
+      "desde": 43.0,
+      "hasta": 53.0,
+      "golpes": [
+        {"texto": "Cómo tener piernas fuertes y mejor postura."},
+        {"texto": "Solo necesitas una barra…"},
+        {"texto": "…o el respaldo de una silla."}
+      ]
+    },
+    {
+      "n": 2,
+      "funcion": "definicion",
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "desde": 28.0,
+      "hasta": 38.0,
+      "golpes": [
+        {"texto": "Uno: equilibrio en passé."},
+        {"texto": "La rodilla mira hacia afuera."},
+        {"texto": "El brazo sube sin que suban los hombros."}
+      ]
+    },
+    {
+      "n": 3,
+      "funcion": "definicion",
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "desde": 72.0,
+      "hasta": 77.5,
+      "golpes": [
+        {"texto": "Dos: arabesque inclinado."},
+        {"texto": "Torso y pierna en una sola línea."},
+        {"texto": "Como un balancín."}
+      ]
+    },
+    {
+      "n": 4,
+      "funcion": "definicion",
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0001.mp4",
+      "desde": 144.0,
+      "hasta": 149.0,
+      "golpes": [
+        {"texto": "La pierna sube desde el glúteo,"},
+        {"texto": "no desde la espalda."}
+      ]
+    },
+    {
+      "n": 5,
+      "funcion": "definicion",
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0002.mp4",
+      "desde": 88.0,
+      "hasta": 95.0,
+      "golpes": [
+        {"texto": "Tres: plié en segunda."},
+        {"texto": "Rodillas en la misma dirección que los pies."},
+        {"texto": "Y la espalda, larga."}
+      ]
+    },
+    {
+      "n": 6,
+      "funcion": "definicion",
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0002.mp4",
+      "desde": 164.0,
+      "hasta": 173.0,
+      "golpes": [
+        {"texto": "Cuatro: relevés con una pelota entre los tobillos."},
+        {"texto": "Aquí trabajan las pantorrillas"},
+        {"texto": "y la parte interna del muslo."}
+      ]
+    },
+    {
+      "n": 7,
+      "funcion": "cierre",
+      "clip": "C:\\Users\\pablo\\Downloads\\raw footage ballet Amalia Luna\\VID-20261027-WA0004.mp4",
+      "desde": 199.0,
+      "hasta": 207.0,
+      "golpes": [
+        {"texto": "Sígueme para más."}
+      ]
+    }
+  ]
+}

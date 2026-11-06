@@ -1,0 +1,45 @@
+{
+ "referencia": "el-mary24-DTPH5qrked4",
+ "fecha": "2026-10-31",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -14.2,
+   "rango_lra": 13.7,
+   "pico_verdadero_dbtp": -0.6
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": -74.4,
+   "resto_con_voz_dbfs": -62.7,
+   "voz_dbfs": -19.3,
+   "voz_sobre_fondo_db": 55.2
+  },
+  "lectura": "sin voz salvo en el-mary24 y jjota (diálogo / a cámara); en el resto, Demucs separa letras de la música"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [],
+  "bajo_la_voz_db": null,
+  "ducking_db": null,
+  "tempo_bpm": null,
+  "medida": {
+   "hay_musica_herramienta": false,
+   "cobertura": 0.0
+  },
+  "lectura": "Diálogo en vivo, sin música medible (resto -60,7 LUFS, 55 dB bajo la voz). Pablo la declaró con música: se respeta lo declarado y la diferencia queda anotada.",
+  "nota": "declarada si, medida no (resto -60,7 LUFS): no medido; se anota."
+ },
+ "efectos": {
+  "candidatos": 0,
+  "clasificados": {},
+  "disenados": 0,
+  "lectura": "ningún efecto diseñado: los acentos son de la música; los cambios de imagen caen en el pulso"
+ },
+ "reglas_sincronia": [
+  "los cortes siguen el pulso de la música (no hay palabras que anclen)"
+ ],
+ "mezcla": {
+  "resto_lufs": -60.7,
+  "voz_lufs": -14.2
+ }
+}

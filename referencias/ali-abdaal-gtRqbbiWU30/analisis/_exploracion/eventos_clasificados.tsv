@@ -1,0 +1,39 @@
+n	t	de	a	qué
+1	12.60	PERSONA_A	PERSONA_A	corte al saludo del canal (mismo encuadre, salto de tiempo)
+2	23.76	PERSONA_A	TARJETA_AD	corte a la tarjeta del patrocinador (Skillshare, fondo claro, texto)
+3	25.04	TARJETA_AD	PANTALLA	corte a captura de pantalla (laptop)
+4	26.84	PANTALLA	PERSONA_A	vuelta a la persona
+5	31.24	PERSONA_A	PERSONA_A	jump cut (mismo encuadre, salto de tiempo)
+6	36.28	PERSONA_A	PANTALLA	corte a captura de pantalla
+7	38.32	PANTALLA	PERSONA_A	vuelta a la persona
+8	51.00	PERSONA_A	PERSONA_A	jump cut
+9	51.68	PERSONA_A	GRAFICO_LISTA	entra el gráfico de la lista de clases (crece)
+10	52.60	GRAFICO_LISTA	GRAFICO_LISTA	el gráfico cambia mientras se habla
+11	53.04	GRAFICO_LISTA	GRAFICO_LISTA	el gráfico cambia
+12	53.52	GRAFICO_LISTA	GRAFICO_LISTA	el gráfico cambia
+13	56.08	GRAFICO_LISTA	GRAFICO_LISTA	el gráfico cambia
+14	56.68	GRAFICO_LISTA	PANTALLA	corte a captura de pantalla
+15	58.60	PANTALLA	PANTALLA	otra captura
+16	59.36	PANTALLA	PANTALLA	otra captura
+17	62.68	PANTALLA	PANTALLA	otra captura
+18	65.28	PANTALLA	PANTALLA	otra captura
+19	66.24	PANTALLA	PANTALLA	otra captura
+20	67.04	PANTALLA	PERSONA_A	vuelta a la persona (el gráfico sale)
+21	71.64	PERSONA_A	PERSONA_A	jump cut
+22	73.04	PERSONA_A	PANTALLA	corte a captura de pantalla
+23	98.24	PERSONA_A	PERSONA_B	cambio a la escena del tramo de la clase (otra habitación, otra ropa)
+24	112.96	PERSONA_B	PERSONA_B	jump cut
+25	180.92	PERSONA_B	PERSONA_B	jump cut
+26	237.96	PERSONA_B	PERSONA_B	jump cut (arranque del paso 1)
+27	409.56	PERSONA_B	PERSONA_B	jump cut (arranque del paso 3)
+28	441.96	PERSONA_B	PERSONA_B	jump cut
+29	453.28	PERSONA_B	PERSONA_B	jump cut (arranque del paso 4)
+30	473.88	PERSONA_B	PERSONA_B	jump cut
+31	491.08	PERSONA_B	PERSONA_B	jump cut (arranque del paso 5)
+32	495.40	PERSONA_B	PERSONA_B	jump cut
+33	533.84	PERSONA_B	GRAFICO_TARJETA	corte a la tarjeta a pantalla completa (fondo oscuro, texto)
+34	534.60	GRAFICO_TARJETA	GRAFICO_TARJETA	la tarjeta cambia
+35	536.20	GRAFICO_TARJETA	GRAFICO_TARJETA	la tarjeta cambia
+36	536.52	GRAFICO_TARJETA	PERSONA_B	vuelta a la persona
+37	604.28	PERSONA_B	PANTALLA	corte a las tarjetas finales del canal
+38	633.88	PANTALLA	NEGRO	corte a negro al cerrar

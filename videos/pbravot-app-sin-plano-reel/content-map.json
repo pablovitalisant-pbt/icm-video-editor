@@ -1,0 +1,199 @@
+{
+ "video": "pbravot-app-sin-plano-reel",
+ "fecha": "2026-10-12",
+ "etapa": "B04",
+ "fuentes": [
+  "transcripcion/unidades-tramo.json",
+  "EDITING_STYLE.md §3"
+ ],
+ "tramo": [
+  5.0,
+  54.5
+ ],
+ "funciones": "estilos/edicion/reels-modernos-2026/EDITING_STYLE.md §3",
+ "ideas": [
+  {
+   "id": "I1",
+   "idea": "HOOK: tú sabes que si le pides una inteligencia artificial que te haga una aplicación ",
+   "unidades": "u1",
+   "desde": 5.75,
+   "hasta": 14.34
+  },
+  {
+   "id": "I2",
+   "idea": "PROBLEMA: pero cuando lo vayas a probar te vas a dar cuenta que en realidad nunca le dijis",
+   "unidades": "u2,u3",
+   "desde": 15.1,
+   "hasta": 28.88
+  },
+  {
+   "id": "I3",
+   "idea": "PROBLEMA: sin decirle cuántas piezas necesitas y sin revisar su trabajo",
+   "unidades": "u4",
+   "desde": 29.59,
+   "hasta": 32.93
+  },
+  {
+   "id": "I4",
+   "idea": "PROBLEMA: y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista ",
+   "unidades": "u5",
+   "desde": 33.95,
+   "hasta": 38.79
+  },
+  {
+   "id": "I5",
+   "idea": "CONTRASTE: Yo cuando construyo aplicaciones no lo hago así.",
+   "unidades": "u6",
+   "desde": 39.73,
+   "hasta": 42.25
+  },
+  {
+   "id": "I6",
+   "idea": "PRUEBA: Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado ",
+   "unidades": "u7",
+   "desde": 42.43,
+   "hasta": 53.4
+  },
+  {
+   "id": "I7",
+   "idea": "CTA: ahora cuéntame en los comentarios qué software te gustaría construir con una int",
+   "unidades": "raw 612,82-618,08",
+   "desde": 612.82,
+   "hasta": 618.08
+  }
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "texto": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito",
+   "desde": 5.751,
+   "hasta": 14.336,
+   "duracion_s": 8.585,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I1",
+   "funciones_posibles": [
+    "HOOK"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 2,
+   "texto": "pero cuando lo vayas a probar",
+   "desde": 15.097,
+   "hasta": 16.657,
+   "duracion_s": 1.56,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I2",
+   "funciones_posibles": [
+    "PROBLEMA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 3,
+   "texto": "te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos",
+   "desde": 17.358,
+   "hasta": 28.884,
+   "duracion_s": 11.526,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I2",
+   "funciones_posibles": [
+    "PROBLEMA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 4,
+   "texto": "sin decirle cuántas piezas necesitas y sin revisar su trabajo",
+   "desde": 29.585,
+   "hasta": 32.927,
+   "duracion_s": 3.342,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I3",
+   "funciones_posibles": [
+    "PROBLEMA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 5,
+   "texto": "y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.",
+   "desde": 33.945,
+   "hasta": 38.789,
+   "duracion_s": 4.844,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I4",
+   "funciones_posibles": [
+    "PROBLEMA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 6,
+   "texto": "Yo cuando construyo aplicaciones no lo hago así.",
+   "desde": 39.73,
+   "hasta": 42.252,
+   "duracion_s": 2.522,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I5",
+   "funciones_posibles": [
+    "CONTRASTE"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 7,
+   "texto": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.",
+   "desde": 42.432,
+   "hasta": 53.401,
+   "duracion_s": 10.969,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": "I6",
+   "funciones_posibles": [
+    "PRUEBA"
+   ],
+   "notas": "",
+   "material_apoyo": null
+  },
+  {
+   "n": 8,
+   "texto": "así que",
+   "desde": 54.337,
+   "hasta": 54.697,
+   "duracion_s": 0.36,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  },
+  {
+   "n": 9,
+   "texto": "en",
+   "desde": 55.417,
+   "hasta": 55.497,
+   "duracion_s": 0.08,
+   "clip": "raw",
+   "visual": "Pablo a cámara, plano medio, biblioteca",
+   "idea": null,
+   "funciones_posibles": [],
+   "notas": "fuera de la recomendada",
+   "material_apoyo": null
+  }
+ ],
+ "faltan": []
+}

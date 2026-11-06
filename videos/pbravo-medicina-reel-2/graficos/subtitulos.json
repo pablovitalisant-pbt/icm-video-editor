@@ -1,0 +1,1480 @@
+{
+ "activo": true,
+ "formato": "reel",
+ "estilo": {
+  "activo": true,
+  "palabras_max": 5,
+  "caracteres_max": 22,
+  "pausa_corte_s": 0.2,
+  "mayusculas": false,
+  "quitar_puntuacion": false,
+  "sostener_s": 0.3,
+  "fuente": "Hanken Grotesk",
+  "peso": 700,
+  "letra_px": 64,
+  "color": "#FFFFFF",
+  "color_activa": null,
+  "caja": null,
+  "contorno": null,
+  "animacion": "corte",
+  "ancho_max": 900,
+  "centro_y_partida": 1060,
+  "centro_y_completa": 1190,
+  "nota": "EDITING_STYLE §5: subtitulos continuos que crecen palabra por palabra al decirse (aparicion 'palabra') y la linea se reemplaza al cambiar la frase; blanco con sombra marcada, sin caja; la palabra fuerte en acento_principal (color_fuerte, marcada en B10b con --resaltar). caracteres_max, sostener_s y ancho_max no estan medidos: quedan como en el modelo. letra_px: ajustar en el primer render. Corregido 2026-10-08 (A-041): antes la fuerte estaba en color_activa, que colorea la palabra mientras se dice.",
+  "aparicion": "palabra",
+  "color_fuerte": "#F26522",
+  "peso_fuerte": 800,
+  "sombra": {
+   "color": "rgba(0,0,0,0.85)",
+   "blur": 6,
+   "dx": 0,
+   "dy": 4
+  }
+ },
+ "bloques": [
+  {
+   "n": 1,
+   "desde_s": 0.028,
+   "hasta_s": 1.054,
+   "texto": "yo sentí que eso fue",
+   "palabras": [
+    {
+     "i": 112,
+     "texto": "yo",
+     "desde_s": 0.028,
+     "hasta_s": 0.14
+    },
+    {
+     "i": 113,
+     "texto": "sentí",
+     "desde_s": 0.308,
+     "hasta_s": 0.55
+    },
+    {
+     "i": 114,
+     "texto": "que",
+     "desde_s": 0.569,
+     "hasta_s": 0.663
+    },
+    {
+     "i": 115,
+     "texto": "eso",
+     "desde_s": 0.7,
+     "hasta_s": 0.83
+    },
+    {
+     "i": 116,
+     "texto": "fue",
+     "desde_s": 0.886,
+     "hasta_s": 1.054
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "desde_s": 1.11,
+   "hasta_s": 1.725,
+   "texto": "un parteaguas",
+   "palabras": [
+    {
+     "i": 117,
+     "texto": "un",
+     "desde_s": 1.11,
+     "hasta_s": 1.334
+    },
+    {
+     "i": 118,
+     "texto": "parteaguas",
+     "desde_s": 1.464,
+     "hasta_s": 1.725,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "desde_s": 2.155,
+   "hasta_s": 2.381,
+   "texto": "donde",
+   "palabras": [
+    {
+     "i": 121,
+     "texto": "donde",
+     "desde_s": 2.155,
+     "hasta_s": 2.381
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "desde_s": 2.855,
+   "hasta_s": 3.861,
+   "texto": "realmente te exiges",
+   "palabras": [
+    {
+     "i": 122,
+     "texto": "realmente",
+     "desde_s": 2.855,
+     "hasta_s": 3.246
+    },
+    {
+     "i": 123,
+     "texto": "te",
+     "desde_s": 3.377,
+     "hasta_s": 3.451
+    },
+    {
+     "i": 124,
+     "texto": "exiges",
+     "desde_s": 3.488,
+     "hasta_s": 3.861,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "desde_s": 3.974,
+   "hasta_s": 4.216,
+   "texto": "mucho",
+   "palabras": [
+    {
+     "i": 125,
+     "texto": "mucho",
+     "desde_s": 3.974,
+     "hasta_s": 4.216,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "desde_s": 4.445,
+   "hasta_s": 5.582,
+   "texto": "una anécdota que",
+   "palabras": [
+    {
+     "i": 34,
+     "texto": "una",
+     "desde_s": 4.445,
+     "hasta_s": 4.651
+    },
+    {
+     "i": 35,
+     "texto": "anécdota",
+     "desde_s": 4.725,
+     "hasta_s": 5.284,
+     "fuerte": true
+    },
+    {
+     "i": 36,
+     "texto": "que",
+     "desde_s": 5.433,
+     "hasta_s": 5.582
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "desde_s": 5.899,
+   "hasta_s": 6.104,
+   "texto": "igual",
+   "palabras": [
+    {
+     "i": 37,
+     "texto": "igual",
+     "desde_s": 5.899,
+     "hasta_s": 6.104
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "desde_s": 6.365,
+   "hasta_s": 6.944,
+   "texto": "me gustaría",
+   "palabras": [
+    {
+     "i": 38,
+     "texto": "me",
+     "desde_s": 6.365,
+     "hasta_s": 6.44
+    },
+    {
+     "i": 39,
+     "texto": "gustaría",
+     "desde_s": 6.496,
+     "hasta_s": 6.944,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "desde_s": 7.13,
+   "hasta_s": 7.82,
+   "texto": "compartirles",
+   "palabras": [
+    {
+     "i": 40,
+     "texto": "compartirles",
+     "desde_s": 7.13,
+     "hasta_s": 7.82,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "desde_s": 8.155,
+   "hasta_s": 8.678,
+   "texto": "muchas de esas",
+   "palabras": [
+    {
+     "i": 0,
+     "texto": "muchas",
+     "desde_s": 8.155,
+     "hasta_s": 8.378
+    },
+    {
+     "i": 1,
+     "texto": "de",
+     "desde_s": 8.416,
+     "hasta_s": 8.472
+    },
+    {
+     "i": 2,
+     "texto": "esas",
+     "desde_s": 8.509,
+     "hasta_s": 8.678
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "desde_s": 8.771,
+   "hasta_s": 9.255,
+   "texto": "cuestiones",
+   "palabras": [
+    {
+     "i": 3,
+     "texto": "cuestiones",
+     "desde_s": 8.771,
+     "hasta_s": 9.255,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "desde_s": 9.515,
+   "hasta_s": 10.298,
+   "texto": "pues ya no se te",
+   "palabras": [
+    {
+     "i": 4,
+     "texto": "pues",
+     "desde_s": 9.515,
+     "hasta_s": 9.795
+    },
+    {
+     "i": 5,
+     "texto": "ya",
+     "desde_s": 9.832,
+     "hasta_s": 9.907
+    },
+    {
+     "i": 6,
+     "texto": "no",
+     "desde_s": 9.944,
+     "hasta_s": 10.056
+    },
+    {
+     "i": 7,
+     "texto": "se",
+     "desde_s": 10.112,
+     "hasta_s": 10.186
+    },
+    {
+     "i": 8,
+     "texto": "te",
+     "desde_s": 10.242,
+     "hasta_s": 10.298
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "desde_s": 10.317,
+   "hasta_s": 11.548,
+   "texto": "hacen tan desconocidas",
+   "palabras": [
+    {
+     "i": 9,
+     "texto": "hacen",
+     "desde_s": 10.317,
+     "hasta_s": 10.559
+    },
+    {
+     "i": 10,
+     "texto": "tan",
+     "desde_s": 10.671,
+     "hasta_s": 10.876
+    },
+    {
+     "i": 11,
+     "texto": "desconocidas",
+     "desde_s": 10.913,
+     "hasta_s": 11.548,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "desde_s": 11.809,
+   "hasta_s": 12.815,
+   "texto": "sino que en alguna",
+   "palabras": [
+    {
+     "i": 12,
+     "texto": "sino",
+     "desde_s": 11.809,
+     "hasta_s": 11.958
+    },
+    {
+     "i": 13,
+     "texto": "que",
+     "desde_s": 12.051,
+     "hasta_s": 12.256
+    },
+    {
+     "i": 14,
+     "texto": "en",
+     "desde_s": 12.443,
+     "hasta_s": 12.517
+    },
+    {
+     "i": 15,
+     "texto": "alguna",
+     "desde_s": 12.573,
+     "hasta_s": 12.815
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "desde_s": 12.946,
+   "hasta_s": 13.841,
+   "texto": "parte como estudiante",
+   "palabras": [
+    {
+     "i": 16,
+     "texto": "parte",
+     "desde_s": 12.946,
+     "hasta_s": 13.244
+    },
+    {
+     "i": 17,
+     "texto": "como",
+     "desde_s": 13.319,
+     "hasta_s": 13.468
+    },
+    {
+     "i": 18,
+     "texto": "estudiante",
+     "desde_s": 13.524,
+     "hasta_s": 13.841,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "desde_s": 13.86,
+   "hasta_s": 14.492,
+   "texto": "de medicina ya lo",
+   "palabras": [
+    {
+     "i": 19,
+     "texto": "de",
+     "desde_s": 13.86,
+     "hasta_s": 13.897
+    },
+    {
+     "i": 20,
+     "texto": "medicina",
+     "desde_s": 13.916,
+     "hasta_s": 14.308,
+     "fuerte": true
+    },
+    {
+     "i": 21,
+     "texto": "ya",
+     "desde_s": 14.343,
+     "hasta_s": 14.399
+    },
+    {
+     "i": 22,
+     "texto": "lo",
+     "desde_s": 14.436,
+     "hasta_s": 14.492
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "desde_s": 14.548,
+   "hasta_s": 15.471,
+   "texto": "viste entonces",
+   "palabras": [
+    {
+     "i": 23,
+     "texto": "viste",
+     "desde_s": 14.548,
+     "hasta_s": 14.828,
+     "fuerte": true
+    },
+    {
+     "i": 24,
+     "texto": "entonces",
+     "desde_s": 15.023,
+     "hasta_s": 15.471
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "desde_s": 15.797,
+   "hasta_s": 16.394,
+   "texto": "eso te genera",
+   "palabras": [
+    {
+     "i": 25,
+     "texto": "eso",
+     "desde_s": 15.797,
+     "hasta_s": 15.927
+    },
+    {
+     "i": 26,
+     "texto": "te",
+     "desde_s": 15.983,
+     "hasta_s": 16.058
+    },
+    {
+     "i": 27,
+     "texto": "genera",
+     "desde_s": 16.095,
+     "hasta_s": 16.394
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "desde_s": 16.469,
+   "hasta_s": 17.047,
+   "texto": "confianza y te",
+   "palabras": [
+    {
+     "i": 28,
+     "texto": "confianza",
+     "desde_s": 16.469,
+     "hasta_s": 16.953,
+     "fuerte": true
+    },
+    {
+     "i": 29,
+     "texto": "y",
+     "desde_s": 16.972,
+     "hasta_s": 16.991
+    },
+    {
+     "i": 30,
+     "texto": "te",
+     "desde_s": 17.009,
+     "hasta_s": 17.047
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "desde_s": 17.065,
+   "hasta_s": 17.96,
+   "texto": "desenvolves",
+   "palabras": [
+    {
+     "i": 31,
+     "texto": "desenvolves",
+     "desde_s": 17.065,
+     "hasta_s": 17.96,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "desde_s": 18.24,
+   "hasta_s": 19.096,
+   "texto": "mucho mejor cuando",
+   "palabras": [
+    {
+     "i": 32,
+     "texto": "mucho",
+     "desde_s": 18.24,
+     "hasta_s": 18.445
+    },
+    {
+     "i": 33,
+     "texto": "mejor",
+     "desde_s": 18.5,
+     "hasta_s": 18.78,
+     "fuerte": true
+    },
+    {
+     "i": 41,
+     "texto": "cuando",
+     "desde_s": 18.928,
+     "hasta_s": 19.096
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "desde_s": 19.152,
+   "hasta_s": 19.748,
+   "texto": "estuve en en este",
+   "palabras": [
+    {
+     "i": 42,
+     "texto": "estuve",
+     "desde_s": 19.152,
+     "hasta_s": 19.321
+    },
+    {
+     "i": 43,
+     "texto": "en",
+     "desde_s": 19.358,
+     "hasta_s": 19.395
+    },
+    {
+     "i": 44,
+     "texto": "en",
+     "desde_s": 19.469,
+     "hasta_s": 19.543
+    },
+    {
+     "i": 45,
+     "texto": "este",
+     "desde_s": 19.581,
+     "hasta_s": 19.748
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "desde_s": 19.823,
+   "hasta_s": 20.121,
+   "texto": "ciclo",
+   "palabras": [
+    {
+     "i": 46,
+     "texto": "ciclo",
+     "desde_s": 19.823,
+     "hasta_s": 20.121,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "desde_s": 20.475,
+   "hasta_s": 21.64,
+   "texto": "recuerdo que todo iba",
+   "palabras": [
+    {
+     "i": 47,
+     "texto": "recuerdo",
+     "desde_s": 20.475,
+     "hasta_s": 20.885
+    },
+    {
+     "i": 48,
+     "texto": "que",
+     "desde_s": 20.979,
+     "hasta_s": 21.24
+    },
+    {
+     "i": 49,
+     "texto": "todo",
+     "desde_s": 21.277,
+     "hasta_s": 21.361,
+     "fuerte": true
+    },
+    {
+     "i": 50,
+     "texto": "iba",
+     "desde_s": 21.417,
+     "hasta_s": 21.64
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "desde_s": 21.808,
+   "hasta_s": 22.088,
+   "texto": "muy bien",
+   "palabras": [
+    {
+     "i": 51,
+     "texto": "muy",
+     "desde_s": 21.808,
+     "hasta_s": 21.92
+    },
+    {
+     "i": 52,
+     "texto": "bien",
+     "desde_s": 21.957,
+     "hasta_s": 22.088,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "desde_s": 22.339,
+   "hasta_s": 23.253,
+   "texto": "había cruzado por las",
+   "palabras": [
+    {
+     "i": 53,
+     "texto": "había",
+     "desde_s": 22.339,
+     "hasta_s": 22.526
+    },
+    {
+     "i": 54,
+     "texto": "cruzado",
+     "desde_s": 22.6,
+     "hasta_s": 22.881,
+     "fuerte": true
+    },
+    {
+     "i": 55,
+     "texto": "por",
+     "desde_s": 22.955,
+     "hasta_s": 23.067
+    },
+    {
+     "i": 56,
+     "texto": "las",
+     "desde_s": 23.16,
+     "hasta_s": 23.253
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "desde_s": 23.272,
+   "hasta_s": 23.794,
+   "texto": "diferentes",
+   "palabras": [
+    {
+     "i": 57,
+     "texto": "diferentes",
+     "desde_s": 23.272,
+     "hasta_s": 23.794,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "desde_s": 24.317,
+   "hasta_s": 25.007,
+   "texto": "especialidades",
+   "palabras": [
+    {
+     "i": 58,
+     "texto": "especialidades",
+     "desde_s": 24.317,
+     "hasta_s": 25.007,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "desde_s": 25.38,
+   "hasta_s": 26.145,
+   "texto": "una de ellas pues",
+   "palabras": [
+    {
+     "i": 59,
+     "texto": "una",
+     "desde_s": 25.38,
+     "hasta_s": 25.455
+    },
+    {
+     "i": 60,
+     "texto": "de",
+     "desde_s": 25.473,
+     "hasta_s": 25.511
+    },
+    {
+     "i": 61,
+     "texto": "ellas",
+     "desde_s": 25.567,
+     "hasta_s": 25.734
+    },
+    {
+     "i": 62,
+     "texto": "pues",
+     "desde_s": 25.79,
+     "hasta_s": 26.145
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "desde_s": 26.164,
+   "hasta_s": 27.842,
+   "texto": "cardiología, urgencias",
+   "palabras": [
+    {
+     "i": 63,
+     "texto": "cardiología,",
+     "desde_s": 26.164,
+     "hasta_s": 27.171,
+     "fuerte": true
+    },
+    {
+     "i": 64,
+     "texto": "urgencias",
+     "desde_s": 27.227,
+     "hasta_s": 27.842
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "desde_s": 27.861,
+   "hasta_s": 28.085,
+   "texto": "donde",
+   "palabras": [
+    {
+     "i": 65,
+     "texto": "donde",
+     "desde_s": 27.861,
+     "hasta_s": 28.085
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "desde_s": 28.468,
+   "hasta_s": 29.12,
+   "texto": "nos dejaban hacer",
+   "palabras": [
+    {
+     "i": 66,
+     "texto": "nos",
+     "desde_s": 28.468,
+     "hasta_s": 28.58
+    },
+    {
+     "i": 67,
+     "texto": "dejaban",
+     "desde_s": 28.636,
+     "hasta_s": 28.897,
+     "fuerte": true
+    },
+    {
+     "i": 68,
+     "texto": "hacer",
+     "desde_s": 28.915,
+     "hasta_s": 29.12
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "desde_s": 29.158,
+   "hasta_s": 30.034,
+   "texto": "varios procedimientos",
+   "palabras": [
+    {
+     "i": 69,
+     "texto": "varios",
+     "desde_s": 29.158,
+     "hasta_s": 29.325
+    },
+    {
+     "i": 70,
+     "texto": "procedimientos",
+     "desde_s": 29.381,
+     "hasta_s": 30.034,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "desde_s": 30.053,
+   "hasta_s": 30.072,
+   "texto": "y",
+   "palabras": [
+    {
+     "i": 71,
+     "texto": "y",
+     "desde_s": 30.053,
+     "hasta_s": 30.072
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "desde_s": 30.345,
+   "hasta_s": 31.39,
+   "texto": "mi última",
+   "palabras": [
+    {
+     "i": 72,
+     "texto": "mi",
+     "desde_s": 30.345,
+     "hasta_s": 30.475
+    },
+    {
+     "i": 73,
+     "texto": "última",
+     "desde_s": 30.568,
+     "hasta_s": 31.39,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "desde_s": 31.996,
+   "hasta_s": 32.488,
+   "texto": "rotación en",
+   "palabras": [
+    {
+     "i": 74,
+     "texto": "rotación",
+     "desde_s": 31.996,
+     "hasta_s": 32.444,
+     "fuerte": true
+    },
+    {
+     "i": 75,
+     "texto": "en",
+     "desde_s": 32.462,
+     "hasta_s": 32.488
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "desde_s": 32.796,
+   "hasta_s": 33.467,
+   "texto": "fue urgencias",
+   "palabras": [
+    {
+     "i": 76,
+     "texto": "fue",
+     "desde_s": 32.796,
+     "hasta_s": 32.945
+    },
+    {
+     "i": 77,
+     "texto": "urgencias",
+     "desde_s": 33.038,
+     "hasta_s": 33.467,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "desde_s": 33.541,
+   "hasta_s": 34.083,
+   "texto": "pediatría",
+   "palabras": [
+    {
+     "i": 78,
+     "texto": "pediatría",
+     "desde_s": 33.541,
+     "hasta_s": 34.083,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "desde_s": 34.324,
+   "hasta_s": 35.164,
+   "texto": "llegaba temprano y",
+   "palabras": [
+    {
+     "i": 79,
+     "texto": "llegaba",
+     "desde_s": 34.324,
+     "hasta_s": 34.511
+    },
+    {
+     "i": 81,
+     "texto": "temprano",
+     "desde_s": 34.604,
+     "hasta_s": 35.071
+    },
+    {
+     "i": 82,
+     "texto": "y",
+     "desde_s": 35.145,
+     "hasta_s": 35.164
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "desde_s": 35.201,
+   "hasta_s": 35.965,
+   "texto": "todo normal y ya uno",
+   "palabras": [
+    {
+     "i": 83,
+     "texto": "todo",
+     "desde_s": 35.201,
+     "hasta_s": 35.369
+    },
+    {
+     "i": 84,
+     "texto": "normal",
+     "desde_s": 35.406,
+     "hasta_s": 35.686,
+     "fuerte": true
+    },
+    {
+     "i": 85,
+     "texto": "y",
+     "desde_s": 35.705,
+     "hasta_s": 35.723
+    },
+    {
+     "i": 86,
+     "texto": "ya",
+     "desde_s": 35.742,
+     "hasta_s": 35.779
+    },
+    {
+     "i": 87,
+     "texto": "uno",
+     "desde_s": 35.853,
+     "hasta_s": 35.965
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "desde_s": 36.002,
+   "hasta_s": 36.469,
+   "texto": "de los días nos",
+   "palabras": [
+    {
+     "i": 88,
+     "texto": "de",
+     "desde_s": 36.002,
+     "hasta_s": 36.058
+    },
+    {
+     "i": 89,
+     "texto": "los",
+     "desde_s": 36.095,
+     "hasta_s": 36.17
+    },
+    {
+     "i": 90,
+     "texto": "días",
+     "desde_s": 36.226,
+     "hasta_s": 36.393,
+     "fuerte": true
+    },
+    {
+     "i": 91,
+     "texto": "nos",
+     "desde_s": 36.412,
+     "hasta_s": 36.469
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "desde_s": 36.804,
+   "hasta_s": 37.084,
+   "texto": "dice",
+   "palabras": [
+    {
+     "i": 92,
+     "texto": "dice",
+     "desde_s": 36.804,
+     "hasta_s": 37.084
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "desde_s": 37.363,
+   "hasta_s": 38.24,
+   "texto": "la médico adscrito",
+   "palabras": [
+    {
+     "i": 93,
+     "texto": "la",
+     "desde_s": 37.363,
+     "hasta_s": 37.437
+    },
+    {
+     "i": 94,
+     "texto": "médico",
+     "desde_s": 37.53,
+     "hasta_s": 37.791
+    },
+    {
+     "i": 95,
+     "texto": "adscrito",
+     "desde_s": 37.81,
+     "hasta_s": 38.24,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "desde_s": 38.49,
+   "hasta_s": 38.677,
+   "texto": "que",
+   "palabras": [
+    {
+     "i": 96,
+     "texto": "que",
+     "desde_s": 38.49,
+     "hasta_s": 38.677
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "desde_s": 39.18,
+   "hasta_s": 40.056,
+   "texto": "nosotros realizáramos",
+   "palabras": [
+    {
+     "i": 97,
+     "texto": "nosotros",
+     "desde_s": 39.18,
+     "hasta_s": 39.442
+    },
+    {
+     "i": 98,
+     "texto": "realizáramos",
+     "desde_s": 39.46,
+     "hasta_s": 40.056,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "desde_s": 40.252,
+   "hasta_s": 41.203,
+   "texto": "las notas de evolución",
+   "palabras": [
+    {
+     "i": 99,
+     "texto": "las",
+     "desde_s": 40.252,
+     "hasta_s": 40.363
+    },
+    {
+     "i": 100,
+     "texto": "notas",
+     "desde_s": 40.382,
+     "hasta_s": 40.587,
+     "fuerte": true
+    },
+    {
+     "i": 101,
+     "texto": "de",
+     "desde_s": 40.624,
+     "hasta_s": 40.663
+    },
+    {
+     "i": 102,
+     "texto": "evolución",
+     "desde_s": 40.7,
+     "hasta_s": 41.203
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "desde_s": 41.259,
+   "hasta_s": 41.547,
+   "texto": "y que pues",
+   "palabras": [
+    {
+     "i": 103,
+     "texto": "y",
+     "desde_s": 41.259,
+     "hasta_s": 41.315
+    },
+    {
+     "i": 104,
+     "texto": "que",
+     "desde_s": 41.371,
+     "hasta_s": 41.407
+    },
+    {
+     "i": 105,
+     "texto": "pues",
+     "desde_s": 41.407,
+     "hasta_s": 41.547
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "desde_s": 41.584,
+   "hasta_s": 42.144,
+   "texto": "atendiéramos",
+   "palabras": [
+    {
+     "i": 106,
+     "texto": "atendiéramos",
+     "desde_s": 41.584,
+     "hasta_s": 42.144,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "desde_s": 42.424,
+   "hasta_s": 43.021,
+   "texto": "los pacientes",
+   "palabras": [
+    {
+     "i": 107,
+     "texto": "los",
+     "desde_s": 42.424,
+     "hasta_s": 42.536
+    },
+    {
+     "i": 108,
+     "texto": "pacientes",
+     "desde_s": 42.592,
+     "hasta_s": 43.021,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "desde_s": 43.346,
+   "hasta_s": 44.158,
+   "texto": "siempre con",
+   "palabras": [
+    {
+     "i": 109,
+     "texto": "siempre",
+     "desde_s": 43.346,
+     "hasta_s": 43.579,
+     "fuerte": true
+    },
+    {
+     "i": 110,
+     "texto": "con",
+     "desde_s": 43.691,
+     "hasta_s": 44.158
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "desde_s": 44.269,
+   "hasta_s": 44.791,
+   "texto": "supervisión",
+   "palabras": [
+    {
+     "i": 111,
+     "texto": "supervisión",
+     "desde_s": 44.269,
+     "hasta_s": 44.791,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "desde_s": 45.116,
+   "hasta_s": 45.714,
+   "texto": "yo recuerdo que",
+   "palabras": [
+    {
+     "i": 126,
+     "texto": "yo",
+     "desde_s": 45.116,
+     "hasta_s": 45.191
+    },
+    {
+     "i": 127,
+     "texto": "recuerdo",
+     "desde_s": 45.228,
+     "hasta_s": 45.564
+    },
+    {
+     "i": 128,
+     "texto": "que",
+     "desde_s": 45.62,
+     "hasta_s": 45.714
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "desde_s": 45.77,
+   "hasta_s": 46.459,
+   "texto": "durante esas dos",
+   "palabras": [
+    {
+     "i": 129,
+     "texto": "durante",
+     "desde_s": 45.77,
+     "hasta_s": 46.049
+    },
+    {
+     "i": 130,
+     "texto": "esas",
+     "desde_s": 46.105,
+     "hasta_s": 46.31
+    },
+    {
+     "i": 131,
+     "texto": "dos",
+     "desde_s": 46.366,
+     "hasta_s": 46.459,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "desde_s": 46.534,
+   "hasta_s": 47.523,
+   "texto": "semanas que estuve en",
+   "palabras": [
+    {
+     "i": 132,
+     "texto": "semanas",
+     "desde_s": 46.534,
+     "hasta_s": 46.87,
+     "fuerte": true
+    },
+    {
+     "i": 133,
+     "texto": "que",
+     "desde_s": 46.889,
+     "hasta_s": 46.945
+    },
+    {
+     "i": 134,
+     "texto": "estuve",
+     "desde_s": 46.964,
+     "hasta_s": 47.411
+    },
+    {
+     "i": 135,
+     "texto": "en",
+     "desde_s": 47.467,
+     "hasta_s": 47.523
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "desde_s": 47.579,
+   "hasta_s": 48.493,
+   "texto": "urgencias pediatría",
+   "palabras": [
+    {
+     "i": 136,
+     "texto": "urgencias",
+     "desde_s": 47.579,
+     "hasta_s": 47.84
+    },
+    {
+     "i": 137,
+     "texto": "pediatría",
+     "desde_s": 47.97,
+     "hasta_s": 48.493,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "desde_s": 48.723,
+   "hasta_s": 49.675,
+   "texto": "llegaba mi casa y",
+   "palabras": [
+    {
+     "i": 138,
+     "texto": "llegaba",
+     "desde_s": 48.723,
+     "hasta_s": 48.984
+    },
+    {
+     "i": 139,
+     "texto": "mi",
+     "desde_s": 49.04,
+     "hasta_s": 49.115
+    },
+    {
+     "i": 140,
+     "texto": "casa",
+     "desde_s": 49.226,
+     "hasta_s": 49.525,
+     "fuerte": true
+    },
+    {
+     "i": 141,
+     "texto": "y",
+     "desde_s": 49.6,
+     "hasta_s": 49.675
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "desde_s": 49.731,
+   "hasta_s": 50.494,
+   "texto": "estudiaba te vas",
+   "palabras": [
+    {
+     "i": 142,
+     "texto": "estudiaba",
+     "desde_s": 49.731,
+     "hasta_s": 50.178,
+     "fuerte": true
+    },
+    {
+     "i": 143,
+     "texto": "te",
+     "desde_s": 50.214,
+     "hasta_s": 50.27
+    },
+    {
+     "i": 144,
+     "texto": "vas",
+     "desde_s": 50.326,
+     "hasta_s": 50.494
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "desde_s": 50.662,
+   "hasta_s": 51.8,
+   "texto": "exigiendo día con día",
+   "palabras": [
+    {
+     "i": 145,
+     "texto": "exigiendo",
+     "desde_s": 50.662,
+     "hasta_s": 51.185,
+     "fuerte": true
+    },
+    {
+     "i": 146,
+     "texto": "día",
+     "desde_s": 51.24,
+     "hasta_s": 51.39
+    },
+    {
+     "i": 147,
+     "texto": "con",
+     "desde_s": 51.464,
+     "hasta_s": 51.595
+    },
+    {
+     "i": 148,
+     "texto": "día",
+     "desde_s": 51.651,
+     "hasta_s": 51.8
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "desde_s": 51.818,
+   "hasta_s": 52.008,
+   "texto": "como",
+   "palabras": [
+    {
+     "i": 149,
+     "texto": "como",
+     "desde_s": 51.818,
+     "hasta_s": 52.008
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "desde_s": 52.267,
+   "hasta_s": 53.199,
+   "texto": "para desenvolverte un",
+   "palabras": [
+    {
+     "i": 150,
+     "texto": "para",
+     "desde_s": 52.267,
+     "hasta_s": 52.434
+    },
+    {
+     "i": 151,
+     "texto": "desenvolverte",
+     "desde_s": 52.472,
+     "hasta_s": 53.087,
+     "fuerte": true
+    },
+    {
+     "i": 152,
+     "texto": "un",
+     "desde_s": 53.143,
+     "hasta_s": 53.199
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "desde_s": 53.254,
+   "hasta_s": 53.74,
+   "texto": "poco mejor",
+   "palabras": [
+    {
+     "i": 153,
+     "texto": "poco",
+     "desde_s": 53.254,
+     "hasta_s": 53.441
+    },
+    {
+     "i": 154,
+     "texto": "mejor",
+     "desde_s": 53.515,
+     "hasta_s": 53.74,
+     "fuerte": true
+    }
+   ]
+  }
+ ]
+}

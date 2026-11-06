@@ -1,0 +1,45 @@
+{
+ "referencia": "maccim-pr-DW0Ik7LCYxa",
+ "fecha": "2026-10-31",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -19.9,
+   "rango_lra": 2.5,
+   "pico_verdadero_dbtp": -5.1
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": null,
+   "resto_con_voz_dbfs": null,
+   "voz_dbfs": -24.4,
+   "voz_sobre_fondo_db": null
+  },
+  "lectura": "sin voz salvo en el-mary24 y jjota (diálogo / a cámara); en el resto, Demucs separa letras de la música"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [],
+  "bajo_la_voz_db": null,
+  "ducking_db": null,
+  "tempo_bpm": null,
+  "medida": {
+   "hay_musica_herramienta": false,
+   "cobertura": 0.0
+  },
+  "lectura": "Intro de ~4 s con la música filtrada/suave (sin graves) y el DROP del beat justo en el jump cut antes->después (4,0 s): el golpe de la música es el que marca la revelación; después beat con bombo marcado. Sin voz real (lo que separa Demucs es fuga de la música).",
+  "nota": "musica.py no dio tramos (la pista entera queda en el resto con poca 'voz' de referencia); el espectrograma muestra música todo el video con drop a 4,0 s; nivel: el resto -14,0 LUFS es la música entera. Diferencia anotada."
+ },
+ "efectos": {
+  "candidatos": 0,
+  "clasificados": {},
+  "disenados": 0,
+  "lectura": "ningún efecto diseñado: los acentos son de la música; los cambios de imagen caen en el pulso"
+ },
+ "reglas_sincronia": [
+  "el cambio de imagen grande (antes->después) cae en el golpe/drop de la música"
+ ],
+ "mezcla": {
+  "resto_lufs": -14.0,
+  "voz_lufs": -19.9
+ }
+}

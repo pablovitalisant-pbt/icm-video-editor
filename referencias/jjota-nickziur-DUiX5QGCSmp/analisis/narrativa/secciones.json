@@ -1,0 +1,20 @@
+[
+ {
+  "nombre": "Regla 1",
+  "funcion": "HOOK",
+  "inicio_s": 0,
+  "fin_s": 3.9
+ },
+ {
+  "nombre": "Reglas 2 y 3",
+  "funcion": "CONTRASTE",
+  "inicio_s": 3.9,
+  "fin_s": 11.3
+ },
+ {
+  "nombre": "Llamado",
+  "funcion": "CTA",
+  "inicio_s": 11.3,
+  "fin_s": 15.98
+ }
+]

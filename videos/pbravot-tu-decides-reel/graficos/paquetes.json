@@ -1,0 +1,1163 @@
+{
+  "video": "pbravot-tu-decides-reel",
+  "duracion_s": 68.403,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 1,
+      "funcion": "HOOK",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "La IA programa, pero qué negocio se construye no lo decide ella",
+      "texto_hablado": "Usar la inteligencia artificial para programar no significa dejar que la inteligencia artificial decida qué negocio vas a construir.",
+      "desde_s": 0.0,
+      "hasta_s": 6.623,
+      "duracion_s": 6.623,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.262,
+          "palabra": "inteligencia",
+          "que": "la IA programa"
+        },
+        {
+          "n": 2,
+          "t": 5.669,
+          "palabra": "negocio",
+          "que": "el negocio no lo decide la IA"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Usar",
+          "inicio": 0.031,
+          "fin": 0.245
+        },
+        {
+          "texto": "la",
+          "inicio": 0.284,
+          "fin": 0.323
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 0.362,
+          "fin": 0.791
+        },
+        {
+          "texto": "artificial",
+          "inicio": 0.83,
+          "fin": 1.355
+        },
+        {
+          "texto": "para",
+          "inicio": 1.473,
+          "fin": 1.61
+        },
+        {
+          "texto": "programar",
+          "inicio": 1.707,
+          "fin": 2.174
+        },
+        {
+          "texto": "no",
+          "inicio": 2.496,
+          "fin": 2.593
+        },
+        {
+          "texto": "significa",
+          "inicio": 2.651,
+          "fin": 3.178
+        },
+        {
+          "texto": "dejar",
+          "inicio": 3.256,
+          "fin": 3.548
+        },
+        {
+          "texto": "que",
+          "inicio": 3.607,
+          "fin": 3.704
+        },
+        {
+          "texto": "la",
+          "inicio": 3.762,
+          "fin": 3.821
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 3.86,
+          "fin": 4.367
+        },
+        {
+          "texto": "artificial",
+          "inicio": 4.406,
+          "fin": 4.932
+        },
+        {
+          "texto": "decida",
+          "inicio": 4.99,
+          "fin": 5.399
+        },
+        {
+          "texto": "qué",
+          "inicio": 5.536,
+          "fin": 5.691
+        },
+        {
+          "texto": "negocio",
+          "inicio": 5.769,
+          "fin": 6.121
+        },
+        {
+          "texto": "vas",
+          "inicio": 6.179,
+          "fin": 6.354
+        },
+        {
+          "texto": "a",
+          "inicio": 6.374,
+          "fin": 6.393
+        },
+        {
+          "texto": "construir.",
+          "inicio": 6.471,
+          "fin": 6.9
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 2,
+      "funcion": "CONTEXTO",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "Ejemplo inventado: una app para registrar pedidos con cliente, producto y cantidad",
+      "texto_hablado": "Imagina que queremos crear una aplicación sencilla para registrar pedidos. Este es un ejemplo inventado, no es un sistema de una empresa ni nada. La aplicación tiene que guardar el nombre del cliente, el producto y la cantidad.",
+      "desde_s": 6.973,
+      "hasta_s": 18.407,
+      "duracion_s": 11.434,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 10.549,
+          "palabra": "pedidos.",
+          "que": "una app para registrar pedidos"
+        },
+        {
+          "n": 2,
+          "t": 11.904,
+          "palabra": "inventado,",
+          "que": "es un ejemplo inventado"
+        },
+        {
+          "n": 3,
+          "t": 16.309,
+          "palabra": "cliente,",
+          "que": "cliente"
+        },
+        {
+          "n": 4,
+          "t": 17.206,
+          "palabra": "producto",
+          "que": "producto"
+        },
+        {
+          "n": 5,
+          "t": 18.296,
+          "palabra": "cantidad.",
+          "que": "cantidad"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Imagina",
+          "inicio": 7.123,
+          "fin": 7.493
+        },
+        {
+          "texto": "que",
+          "inicio": 7.532,
+          "fin": 7.648
+        },
+        {
+          "texto": "queremos",
+          "inicio": 7.687,
+          "fin": 7.98
+        },
+        {
+          "texto": "crear",
+          "inicio": 8.057,
+          "fin": 8.291
+        },
+        {
+          "texto": "una",
+          "inicio": 8.311,
+          "fin": 8.466
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 8.506,
+          "fin": 8.954
+        },
+        {
+          "texto": "sencilla",
+          "inicio": 9.032,
+          "fin": 9.5
+        },
+        {
+          "texto": "para",
+          "inicio": 9.616,
+          "fin": 9.831
+        },
+        {
+          "texto": "registrar",
+          "inicio": 10.163,
+          "fin": 10.572
+        },
+        {
+          "texto": "pedidos.",
+          "inicio": 10.649,
+          "fin": 11.0
+        },
+        {
+          "texto": "Este",
+          "inicio": 11.303,
+          "fin": 11.439
+        },
+        {
+          "texto": "es",
+          "inicio": 11.478,
+          "fin": 11.556
+        },
+        {
+          "texto": "un",
+          "inicio": 11.595,
+          "fin": 11.653
+        },
+        {
+          "texto": "ejemplo",
+          "inicio": 11.692,
+          "fin": 11.945
+        },
+        {
+          "texto": "inventado,",
+          "inicio": 12.004,
+          "fin": 12.393
+        },
+        {
+          "texto": "no",
+          "inicio": 12.53,
+          "fin": 12.588
+        },
+        {
+          "texto": "es",
+          "inicio": 12.648,
+          "fin": 12.725
+        },
+        {
+          "texto": "un",
+          "inicio": 12.784,
+          "fin": 12.862
+        },
+        {
+          "texto": "sistema",
+          "inicio": 12.901,
+          "fin": 13.212
+        },
+        {
+          "texto": "de",
+          "inicio": 13.251,
+          "fin": 13.31
+        },
+        {
+          "texto": "una",
+          "inicio": 13.349,
+          "fin": 13.426
+        },
+        {
+          "texto": "empresa",
+          "inicio": 13.465,
+          "fin": 13.855
+        },
+        {
+          "texto": "ni",
+          "inicio": 13.894,
+          "fin": 13.972
+        },
+        {
+          "texto": "nada.",
+          "inicio": 14.011,
+          "fin": 14.187
+        },
+        {
+          "texto": "La",
+          "inicio": 14.343,
+          "fin": 14.401
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 14.441,
+          "fin": 14.908
+        },
+        {
+          "texto": "tiene",
+          "inicio": 14.928,
+          "fin": 15.025
+        },
+        {
+          "texto": "que",
+          "inicio": 15.337,
+          "fin": 15.434
+        },
+        {
+          "texto": "guardar",
+          "inicio": 15.493,
+          "fin": 15.785
+        },
+        {
+          "texto": "el",
+          "inicio": 15.844,
+          "fin": 15.903
+        },
+        {
+          "texto": "nombre",
+          "inicio": 15.961,
+          "fin": 16.156
+        },
+        {
+          "texto": "del",
+          "inicio": 16.214,
+          "fin": 16.331
+        },
+        {
+          "texto": "cliente,",
+          "inicio": 16.409,
+          "fin": 16.915
+        },
+        {
+          "texto": "el",
+          "inicio": 16.935,
+          "fin": 16.974
+        },
+        {
+          "texto": "producto",
+          "inicio": 17.306,
+          "fin": 17.754
+        },
+        {
+          "texto": "y",
+          "inicio": 17.773,
+          "fin": 17.793
+        },
+        {
+          "texto": "la",
+          "inicio": 17.812,
+          "fin": 18.143
+        },
+        {
+          "texto": "cantidad.",
+          "inicio": 18.396,
+          "fin": 18.806
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 3,
+      "funcion": "PROBLEMA",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Si se puede editar un pedido no es una pregunta técnica: es una decisión del negocio",
+      "texto_hablado": "En el ejemplo que estamos siguiendo, la inteligencia artificial podría preguntarse, ¿se podría editar un pedido después de guardarlo? Pero esa no es solo una pregunta técnica, es una decisión sobre cómo funciona el negocio. ¿Y",
+      "desde_s": 18.757,
+      "hasta_s": 29.71,
+      "duracion_s": 10.953,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 21.77,
+          "palabra": "preguntarse,",
+          "que": "no es solo una pregunta técnica"
+        },
+        {
+          "n": 2,
+          "t": 23.192,
+          "palabra": "editar",
+          "que": "¿se puede editar un pedido?"
+        },
+        {
+          "n": 3,
+          "t": 28.201,
+          "palabra": "decisión",
+          "que": "es una decisión del negocio"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "En",
+          "inicio": 18.907,
+          "fin": 18.966
+        },
+        {
+          "texto": "el",
+          "inicio": 19.005,
+          "fin": 19.083
+        },
+        {
+          "texto": "ejemplo",
+          "inicio": 19.122,
+          "fin": 19.414
+        },
+        {
+          "texto": "que",
+          "inicio": 19.433,
+          "fin": 19.492
+        },
+        {
+          "texto": "estamos",
+          "inicio": 19.629,
+          "fin": 19.882
+        },
+        {
+          "texto": "siguiendo,",
+          "inicio": 19.921,
+          "fin": 20.291
+        },
+        {
+          "texto": "la",
+          "inicio": 20.311,
+          "fin": 20.35
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 20.486,
+          "fin": 20.973
+        },
+        {
+          "texto": "artificial",
+          "inicio": 21.052,
+          "fin": 21.538
+        },
+        {
+          "texto": "podría",
+          "inicio": 21.597,
+          "fin": 21.811
+        },
+        {
+          "texto": "preguntarse,",
+          "inicio": 21.87,
+          "fin": 22.415
+        },
+        {
+          "texto": "¿se",
+          "inicio": 22.434,
+          "fin": 22.961
+        },
+        {
+          "texto": "podría",
+          "inicio": 23.019,
+          "fin": 23.253
+        },
+        {
+          "texto": "editar",
+          "inicio": 23.292,
+          "fin": 23.584
+        },
+        {
+          "texto": "un",
+          "inicio": 23.623,
+          "fin": 23.701
+        },
+        {
+          "texto": "pedido",
+          "inicio": 23.759,
+          "fin": 24.053
+        },
+        {
+          "texto": "después",
+          "inicio": 24.13,
+          "fin": 24.384
+        },
+        {
+          "texto": "de",
+          "inicio": 24.423,
+          "fin": 24.481
+        },
+        {
+          "texto": "guardarlo?",
+          "inicio": 24.539,
+          "fin": 24.948
+        },
+        {
+          "texto": "Pero",
+          "inicio": 25.203,
+          "fin": 25.67
+        },
+        {
+          "texto": "esa",
+          "inicio": 25.923,
+          "fin": 26.118
+        },
+        {
+          "texto": "no",
+          "inicio": 26.196,
+          "fin": 26.274
+        },
+        {
+          "texto": "es",
+          "inicio": 26.332,
+          "fin": 26.41
+        },
+        {
+          "texto": "solo",
+          "inicio": 26.468,
+          "fin": 26.684
+        },
+        {
+          "texto": "una",
+          "inicio": 26.742,
+          "fin": 26.859
+        },
+        {
+          "texto": "pregunta",
+          "inicio": 26.898,
+          "fin": 27.19
+        },
+        {
+          "texto": "técnica,",
+          "inicio": 27.268,
+          "fin": 27.579
+        },
+        {
+          "texto": "es",
+          "inicio": 27.774,
+          "fin": 27.891
+        },
+        {
+          "texto": "una",
+          "inicio": 28.105,
+          "fin": 28.223
+        },
+        {
+          "texto": "decisión",
+          "inicio": 28.301,
+          "fin": 28.69
+        },
+        {
+          "texto": "sobre",
+          "inicio": 28.768,
+          "fin": 28.982
+        },
+        {
+          "texto": "cómo",
+          "inicio": 29.119,
+          "fin": 29.294
+        },
+        {
+          "texto": "funciona",
+          "inicio": 29.391,
+          "fin": 29.723
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 4,
+      "funcion": "REVELACION",
+      "funcion_grafico": "contextualización rápida",
+      "idea": "Tú eres el Product Owner: decides qué necesita el producto",
+      "texto_hablado": "¿Y quién decide ese tipo de cosas? Tú. En el método Pebrabot, tú eres el Product Owner. En palabras simples, eres la persona que decide qué necesita el producto.",
+      "desde_s": 30.06,
+      "hasta_s": 40.006,
+      "duracion_s": 9.946,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 35.354,
+          "palabra": "Owner.",
+          "que": "tú eres el Product Owner"
+        },
+        {
+          "n": 2,
+          "t": 39.897,
+          "palabra": "producto.",
+          "que": "decides qué necesita el producto"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "¿Y",
+          "inicio": 30.21,
+          "fin": 30.341
+        },
+        {
+          "texto": "quién",
+          "inicio": 30.61,
+          "fin": 30.786
+        },
+        {
+          "texto": "decide",
+          "inicio": 30.844,
+          "fin": 31.253
+        },
+        {
+          "texto": "ese",
+          "inicio": 31.428,
+          "fin": 31.565
+        },
+        {
+          "texto": "tipo",
+          "inicio": 31.604,
+          "fin": 31.74
+        },
+        {
+          "texto": "de",
+          "inicio": 31.779,
+          "fin": 31.837
+        },
+        {
+          "texto": "cosas?",
+          "inicio": 31.896,
+          "fin": 32.13
+        },
+        {
+          "texto": "Tú.",
+          "inicio": 32.296,
+          "fin": 32.432
+        },
+        {
+          "texto": "En",
+          "inicio": 32.637,
+          "fin": 32.715
+        },
+        {
+          "texto": "el",
+          "inicio": 32.754,
+          "fin": 32.812
+        },
+        {
+          "texto": "método",
+          "inicio": 32.851,
+          "fin": 33.105
+        },
+        {
+          "texto": "Pebrabot,",
+          "inicio": 33.164,
+          "fin": 33.631
+        },
+        {
+          "texto": "tú",
+          "inicio": 33.777,
+          "fin": 33.953
+        },
+        {
+          "texto": "eres",
+          "inicio": 34.07,
+          "fin": 34.284
+        },
+        {
+          "texto": "el",
+          "inicio": 34.46,
+          "fin": 34.557
+        },
+        {
+          "texto": "Product",
+          "inicio": 34.772,
+          "fin": 35.181
+        },
+        {
+          "texto": "Owner.",
+          "inicio": 35.454,
+          "fin": 35.805
+        },
+        {
+          "texto": "En",
+          "inicio": 35.961,
+          "fin": 36.039
+        },
+        {
+          "texto": "palabras",
+          "inicio": 36.097,
+          "fin": 36.39
+        },
+        {
+          "texto": "simples,",
+          "inicio": 36.449,
+          "fin": 36.838
+        },
+        {
+          "texto": "eres",
+          "inicio": 37.111,
+          "fin": 37.365
+        },
+        {
+          "texto": "la",
+          "inicio": 37.424,
+          "fin": 37.482
+        },
+        {
+          "texto": "persona",
+          "inicio": 37.54,
+          "fin": 37.852
+        },
+        {
+          "texto": "que",
+          "inicio": 37.891,
+          "fin": 37.988
+        },
+        {
+          "texto": "decide",
+          "inicio": 38.047,
+          "fin": 38.379
+        },
+        {
+          "texto": "qué",
+          "inicio": 38.651,
+          "fin": 38.827
+        },
+        {
+          "texto": "necesita",
+          "inicio": 39.12,
+          "fin": 39.646
+        },
+        {
+          "texto": "el",
+          "inicio": 39.861,
+          "fin": 39.939
+        },
+        {
+          "texto": "producto.",
+          "inicio": 39.997,
+          "fin": 40.348
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "momento": 5,
+      "funcion": "DEMOSTRACION",
+      "funcion_grafico": "simplificación de datos",
+      "idea": "El Product Owner elige qué va primero, qué queda fuera y revisa si sirve",
+      "texto_hablado": "Tú eliges qué se construye primero. Tú decides qué cosas quedan afuera y después revisas el resultado para ver si es que realmente te sirve.",
+      "desde_s": 40.356,
+      "hasta_s": 47.961,
+      "duracion_s": 7.605,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 41.671,
+          "palabra": "primero.",
+          "que": "qué va primero"
+        },
+        {
+          "n": 2,
+          "t": 43.698,
+          "palabra": "afuera",
+          "que": "qué queda fuera"
+        },
+        {
+          "n": 3,
+          "t": 45.112,
+          "palabra": "revisas",
+          "que": "revisas si sirve"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Tú",
+          "inicio": 40.506,
+          "fin": 40.641
+        },
+        {
+          "texto": "eliges",
+          "inicio": 40.66,
+          "fin": 41.011
+        },
+        {
+          "texto": "qué",
+          "inicio": 41.05,
+          "fin": 41.147
+        },
+        {
+          "texto": "se",
+          "inicio": 41.186,
+          "fin": 41.264
+        },
+        {
+          "texto": "construye",
+          "inicio": 41.342,
+          "fin": 41.713
+        },
+        {
+          "texto": "primero.",
+          "inicio": 41.771,
+          "fin": 42.063
+        },
+        {
+          "texto": "Tú",
+          "inicio": 42.278,
+          "fin": 42.395
+        },
+        {
+          "texto": "decides",
+          "inicio": 42.434,
+          "fin": 42.921
+        },
+        {
+          "texto": "qué",
+          "inicio": 43.019,
+          "fin": 43.135
+        },
+        {
+          "texto": "cosas",
+          "inicio": 43.213,
+          "fin": 43.448
+        },
+        {
+          "texto": "quedan",
+          "inicio": 43.526,
+          "fin": 43.759
+        },
+        {
+          "texto": "afuera",
+          "inicio": 43.798,
+          "fin": 44.13
+        },
+        {
+          "texto": "y",
+          "inicio": 44.149,
+          "fin": 44.168
+        },
+        {
+          "texto": "después",
+          "inicio": 44.51,
+          "fin": 44.9
+        },
+        {
+          "texto": "revisas",
+          "inicio": 45.212,
+          "fin": 45.621
+        },
+        {
+          "texto": "el",
+          "inicio": 45.66,
+          "fin": 45.738
+        },
+        {
+          "texto": "resultado",
+          "inicio": 45.796,
+          "fin": 46.265
+        },
+        {
+          "texto": "para",
+          "inicio": 46.5,
+          "fin": 46.635
+        },
+        {
+          "texto": "ver",
+          "inicio": 46.693,
+          "fin": 46.792
+        },
+        {
+          "texto": "si",
+          "inicio": 46.831,
+          "fin": 46.889
+        },
+        {
+          "texto": "es",
+          "inicio": 46.928,
+          "fin": 46.986
+        },
+        {
+          "texto": "que",
+          "inicio": 47.006,
+          "fin": 47.084
+        },
+        {
+          "texto": "realmente",
+          "inicio": 47.142,
+          "fin": 47.493
+        },
+        {
+          "texto": "te",
+          "inicio": 47.571,
+          "fin": 47.648
+        },
+        {
+          "texto": "sirve.",
+          "inicio": 47.707,
+          "fin": 47.961
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "momento": 7,
+      "funcion": "PAYOFF",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Lo que no sabes queda como pregunta pendiente: la IA no inventa reglas del negocio",
+      "texto_hablado": "y si todavía no sabes la respuesta tranquilo que no pasa nada se deja marcada como pregunta pendiente y lo importante aquí es no pretender que ya hay algo decidido de esta manera vamos a evitar que la inteligencia artificial inventa una regla del negocio por su cuenta",
+      "desde_s": 53.317,
+      "hasta_s": 68.403,
+      "duracion_s": 15.086,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 57.951,
+          "palabra": "pendiente",
+          "que": "pregunta pendiente"
+        },
+        {
+          "n": 2,
+          "t": 65.577,
+          "palabra": "inventa",
+          "que": "la IA no inventa la regla"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "y",
+          "inicio": 53.467,
+          "fin": 53.545
+        },
+        {
+          "texto": "si",
+          "inicio": 53.722,
+          "fin": 53.799
+        },
+        {
+          "texto": "todavía",
+          "inicio": 53.858,
+          "fin": 54.111
+        },
+        {
+          "texto": "no",
+          "inicio": 54.15,
+          "fin": 54.228
+        },
+        {
+          "texto": "sabes",
+          "inicio": 54.267,
+          "fin": 54.56
+        },
+        {
+          "texto": "la",
+          "inicio": 54.579,
+          "fin": 54.618
+        },
+        {
+          "texto": "respuesta",
+          "inicio": 54.657,
+          "fin": 55.047
+        },
+        {
+          "texto": "tranquilo",
+          "inicio": 55.301,
+          "fin": 55.69
+        },
+        {
+          "texto": "que",
+          "inicio": 55.729,
+          "fin": 55.808
+        },
+        {
+          "texto": "no",
+          "inicio": 55.847,
+          "fin": 55.925
+        },
+        {
+          "texto": "pasa",
+          "inicio": 55.983,
+          "fin": 56.178
+        },
+        {
+          "texto": "nada",
+          "inicio": 56.237,
+          "fin": 56.431
+        },
+        {
+          "texto": "se",
+          "inicio": 56.647,
+          "fin": 56.744
+        },
+        {
+          "texto": "deja",
+          "inicio": 56.802,
+          "fin": 56.959
+        },
+        {
+          "texto": "marcada",
+          "inicio": 57.037,
+          "fin": 57.349
+        },
+        {
+          "texto": "como",
+          "inicio": 57.407,
+          "fin": 57.564
+        },
+        {
+          "texto": "pregunta",
+          "inicio": 57.622,
+          "fin": 57.953
+        },
+        {
+          "texto": "pendiente",
+          "inicio": 58.051,
+          "fin": 58.5
+        },
+        {
+          "texto": "y",
+          "inicio": 58.519,
+          "fin": 58.538
+        },
+        {
+          "texto": "lo",
+          "inicio": 58.978,
+          "fin": 59.056
+        },
+        {
+          "texto": "importante",
+          "inicio": 59.114,
+          "fin": 59.504
+        },
+        {
+          "texto": "aquí",
+          "inicio": 59.563,
+          "fin": 59.758
+        },
+        {
+          "texto": "es",
+          "inicio": 59.991,
+          "fin": 60.09
+        },
+        {
+          "texto": "no",
+          "inicio": 60.206,
+          "fin": 60.304
+        },
+        {
+          "texto": "pretender",
+          "inicio": 60.382,
+          "fin": 60.831
+        },
+        {
+          "texto": "que",
+          "inicio": 60.85,
+          "fin": 60.908
+        },
+        {
+          "texto": "ya",
+          "inicio": 61.103,
+          "fin": 61.317
+        },
+        {
+          "texto": "hay",
+          "inicio": 61.533,
+          "fin": 61.688
+        },
+        {
+          "texto": "algo",
+          "inicio": 61.844,
+          "fin": 62.019
+        },
+        {
+          "texto": "decidido",
+          "inicio": 62.098,
+          "fin": 62.546
+        },
+        {
+          "texto": "de",
+          "inicio": 62.713,
+          "fin": 62.791
+        },
+        {
+          "texto": "esta",
+          "inicio": 62.81,
+          "fin": 63.006
+        },
+        {
+          "texto": "manera",
+          "inicio": 63.064,
+          "fin": 63.415
+        },
+        {
+          "texto": "vamos",
+          "inicio": 63.61,
+          "fin": 63.786
+        },
+        {
+          "texto": "a",
+          "inicio": 63.825,
+          "fin": 63.844
+        },
+        {
+          "texto": "evitar",
+          "inicio": 63.883,
+          "fin": 64.175
+        },
+        {
+          "texto": "que",
+          "inicio": 64.253,
+          "fin": 64.351
+        },
+        {
+          "texto": "la",
+          "inicio": 64.39,
+          "fin": 64.429
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 64.468,
+          "fin": 64.955
+        },
+        {
+          "texto": "artificial",
+          "inicio": 64.994,
+          "fin": 65.501
+        },
+        {
+          "texto": "inventa",
+          "inicio": 65.677,
+          "fin": 66.106
+        },
+        {
+          "texto": "una",
+          "inicio": 66.145,
+          "fin": 66.262
+        },
+        {
+          "texto": "regla",
+          "inicio": 66.379,
+          "fin": 66.613
+        },
+        {
+          "texto": "del",
+          "inicio": 66.672,
+          "fin": 66.789
+        },
+        {
+          "texto": "negocio",
+          "inicio": 66.867,
+          "fin": 67.315
+        },
+        {
+          "texto": "por",
+          "inicio": 67.569,
+          "fin": 67.745
+        },
+        {
+          "texto": "su",
+          "inicio": 67.842,
+          "fin": 67.94
+        },
+        {
+          "texto": "cuenta",
+          "inicio": 68.018,
+          "fin": 68.232
+        }
+      ]
+    }
+  ]
+}

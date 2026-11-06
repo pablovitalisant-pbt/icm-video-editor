@@ -1,0 +1,40 @@
+{
+  "archivo": "Barbershop_Swagger.m4a",
+  "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\jeison-quintana-barberia-reel\\ingesta\\Barbershop_Swagger.m4a",
+  "tamano_bytes": 2797195,
+  "contenedor": {
+    "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duracion_s": 151.56,
+    "bitrate_bps": 147648,
+    "n_pistas": 1
+  },
+  "pistas": [
+    {
+      "index": 0,
+      "tipo": "audio",
+      "codec": "opus",
+      "duracion_s": 151.56
+    }
+  ],
+  "video": null,
+  "audio": {
+    "index": 0,
+    "codec": "opus",
+    "sample_rate": 48000,
+    "canales": 2,
+    "layout": "stereo",
+    "bitrate_bps": 145253,
+    "duracion_s": 151.56,
+    "loudness": {
+      "integrado_lufs": -14.4,
+      "rango_lra": 5.5,
+      "pico_verdadero_dbtp": 0.0
+    }
+  },
+  "tiempo": {
+    "base": "vfr",
+    "fps": null,
+    "regla": "cuadro = floor(t * fps)",
+    "archivo_frames": null
+  }
+}

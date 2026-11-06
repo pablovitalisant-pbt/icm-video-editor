@@ -1,0 +1,88 @@
+{
+  "carpeta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravo-medicina-reel-2",
+  "archivos": [
+    {
+      "ruta": "MI VIDA COMO ESTUDIANTE DE MEDICINA - Dr. Andrés te explica medicina (1080p, h264).mp4",
+      "tipo": "video",
+      "tamano_bytes": 122209492,
+      "ficha": {
+        "archivo": "MI VIDA COMO ESTUDIANTE DE MEDICINA - Dr. Andrés te explica medicina (1080p, h264).mp4",
+        "ruta": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravo-medicina-reel-2\\MI VIDA COMO ESTUDIANTE DE MEDICINA - Dr. Andrés te explica medicina (1080p, h264).mp4",
+        "tamano_bytes": 122209492,
+        "contenedor": {
+          "formato": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duracion_s": 574.053878,
+          "bitrate_bps": 1703108,
+          "n_pistas": 2
+        },
+        "pistas": [
+          {
+            "index": 0,
+            "tipo": "video",
+            "codec": "h264",
+            "duracion_s": 573.9734
+          },
+          {
+            "index": 1,
+            "tipo": "audio",
+            "codec": "aac",
+            "duracion_s": 574.053878
+          }
+        ],
+        "video": {
+          "index": 0,
+          "codec": "h264",
+          "perfil": "High",
+          "pix_fmt": "yuv420p",
+          "ancho_guardado": 1920,
+          "alto_guardado": 1080,
+          "rotacion": 0,
+          "ancho": 1920,
+          "alto": 1080,
+          "relacion_aspecto": "16:9",
+          "fps_nominal": "30000/1001",
+          "fps_promedio": "30000/1001",
+          "fps": 29.97003,
+          "cfr": true,
+          "n_frames": 17202,
+          "duracion_s": 573.9734,
+          "bitrate_bps": 1571671
+        },
+        "audio": {
+          "index": 1,
+          "codec": "aac",
+          "sample_rate": 44100,
+          "canales": 2,
+          "layout": "stereo",
+          "bitrate_bps": 127993,
+          "duracion_s": 574.053878,
+          "loudness": {
+            "integrado_lufs": -11.7,
+            "rango_lra": 4.8,
+            "pico_verdadero_dbtp": 0.4
+          }
+        },
+        "tiempo": {
+          "base": "cfr",
+          "fps": 29.97003,
+          "regla": "cuadro = floor(t * fps)",
+          "archivo_frames": null
+        }
+      }
+    },
+    {
+      "ruta": "tiempos.tsv",
+      "tipo": "otro",
+      "tamano_bytes": 60
+    }
+  ],
+  "resumen": {
+    "video": 1,
+    "audio": 0,
+    "imagen": 0,
+    "documento": 0,
+    "otro": 1,
+    "duracion_video_s": 573.973
+  },
+  "avisos": []
+}

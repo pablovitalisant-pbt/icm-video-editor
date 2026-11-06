@@ -1,0 +1,69 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\jjota-nickziur-DUiX5QGCSmp\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 36.31,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 7.1,
+      "sobre_base_db": 18.008,
+      "banda": "medio",
+      "inicio_s": 7.1,
+      "dur_s": 0.2,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 2,
+        "t": 7.708333
+      },
+      "delta_evento_ms": 608,
+      "palabra_antes": "ser",
+      "palabra_despues": "barato.",
+      "delta_palabra_ms": -43
+    },
+    {
+      "n": 2,
+      "pico_s": 7.65,
+      "sobre_base_db": 18.11,
+      "banda": "agudo",
+      "inicio_s": 7.65,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 2,
+        "t": 7.708333
+      },
+      "delta_evento_ms": 58,
+      "palabra_antes": "barato.",
+      "palabra_despues": "Si",
+      "delta_palabra_ms": 188
+    }
+  ],
+  "resumen": {
+    "n": 2,
+    "por_banda": {
+      "sub": 0,
+      "medio": 1,
+      "agudo": 1
+    },
+    "con_evento_cercano": 2,
+    "en_primeros_35s": 2,
+    "mediana_delta_evento_ms": 333.0
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

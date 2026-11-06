@@ -1,0 +1,67 @@
+{
+ "regla": "A-015: se toma la gramática (cómo se edita cada función), no el orden ni las proporciones",
+ "estructura": [
+  {
+   "funcion": "HOOK",
+   "que_hace": "plantea el antes o la premisa en pantalla, sin explicar",
+   "inicio_s": 0,
+   "fin_s": 3.9
+  },
+  {
+   "funcion": "CONTRASTE",
+   "que_hace": "repite la fórmula con la variante que la contradice",
+   "inicio_s": 3.9,
+   "fin_s": 11.3
+  },
+  {
+   "funcion": "CTA",
+   "que_hace": "llama a seguir la cuenta",
+   "inicio_s": 11.3,
+   "fin_s": 15.98
+  }
+ ],
+ "gramatica": {
+  "orden": [
+   "HOOK",
+   "CONTRASTE",
+   "CTA"
+  ],
+  "hitos_pct": [
+   0,
+   24,
+   71
+  ],
+  "gancho": "sin voz o con texto fijo: el gancho es visual (el antes, la premisa escrita); el pago llega a los 11.3 s"
+ },
+ "densidad": {
+  "global": {
+   "duracion_s": 15.98,
+   "palabras": 60,
+   "palabras_por_s": 3.75,
+   "oraciones": 4,
+   "cambios": 3,
+   "cambios_por_min": 11.26,
+   "s_por_cambio": 4.0,
+   "palabras_por_plano": 15.0,
+   "cambios_por_oracion": 0.75,
+   "efectos": 0,
+   "efectos_por_min": 0.0,
+   "cambios_entre_oraciones_pct": 66.67,
+   "cambios_en_enfasis_pct": 0.0
+  },
+  "lectura": "reel corto: un cambio cada ~1-4 s; la revelación concentra el golpe"
+ },
+ "dispositivos_de_retencion": [
+  {
+   "t": 0.1,
+   "dispositivo": "remate en tres golpes / numeración con casillas",
+   "frase": "Si quieres un corte de pelo que sea rápido y barato, no va a ser bueno."
+  },
+  {
+   "t": 11.3,
+   "dispositivo": "CTA",
+   "frase": "esta cuenta es para ti"
+  }
+ ],
+ "patron_de_retencion": "antes -> (proceso) -> revelación; todo en menos de 25 s"
+}

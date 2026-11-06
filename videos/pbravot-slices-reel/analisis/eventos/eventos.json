@@ -1,0 +1,19 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pBravoT-001\\VID_20261011_124845.mp4",
+  "desde": 320.5,
+  "hasta": 413.0,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 2776,
+  "eventos": [],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 0,
+    "n_quietos": 0,
+    "n_cortes": 0,
+    "n_animaciones": 0,
+    "eventos_por_minuto": 0.0,
+    "mediana_entre_eventos_s": null,
+    "s_quietos": 0
+  },
+  "hojas": []
+}

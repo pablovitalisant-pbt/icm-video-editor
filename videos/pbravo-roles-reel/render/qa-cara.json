@@ -1,0 +1,2225 @@
+{
+  "candidato": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravo-roles-reel\\render\\candidato.mp4",
+  "plan": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pbravo-roles-reel\\plan\\plan.json",
+  "cada_s": 0.5,
+  "umbral": 0.03,
+  "escala": 0.25,
+  "ok": true,
+  "muestras": [
+    {
+      "t": 0.0,
+      "cara": [
+        230,
+        392,
+        533,
+        798
+      ],
+      "rasgos": [
+        310,
+        580,
+        434,
+        437
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 0.5,
+      "cara": [
+        200,
+        410,
+        501,
+        728
+      ],
+      "rasgos": [
+        235,
+        582,
+        404,
+        404
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 1.0,
+      "cara": [
+        144,
+        433,
+        490,
+        634
+      ],
+      "rasgos": [
+        178,
+        599,
+        396,
+        355
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 1.5,
+      "cara": [
+        159,
+        395,
+        518,
+        806
+      ],
+      "rasgos": [
+        179,
+        593,
+        417,
+        434
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 2.0,
+      "cara": [
+        229,
+        385,
+        509,
+        717
+      ],
+      "rasgos": [
+        297,
+        557,
+        402,
+        390
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 2.5,
+      "cara": [
+        251,
+        396,
+        528,
+        712
+      ],
+      "rasgos": [
+        323,
+        558,
+        421,
+        408
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 3.0,
+      "cara": [
+        238,
+        914,
+        420,
+        613
+      ],
+      "rasgos": [
+        278,
+        1043,
+        343,
+        345
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 3.5,
+      "cara": [
+        275,
+        906,
+        408,
+        607
+      ],
+      "rasgos": [
+        324,
+        1047,
+        330,
+        330
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 4.0,
+      "cara": [
+        306,
+        908,
+        399,
+        612
+      ],
+      "rasgos": [
+        358,
+        1051,
+        324,
+        340
+      ],
+      "tapado": 0.0003,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 4.5,
+      "cara": [
+        325,
+        906,
+        400,
+        603
+      ],
+      "rasgos": [
+        369,
+        1047,
+        321,
+        331
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 5.0,
+      "cara": [
+        275,
+        893,
+        456,
+        682
+      ],
+      "rasgos": [
+        329,
+        1051,
+        365,
+        384
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 5.5,
+      "cara": [
+        274,
+        884,
+        450,
+        686
+      ],
+      "rasgos": [
+        323,
+        1038,
+        362,
+        382
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 6.0,
+      "cara": [
+        225,
+        904,
+        431,
+        633
+      ],
+      "rasgos": [
+        253,
+        1029,
+        354,
+        361
+      ],
+      "tapado": 0.0001,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 6.5,
+      "cara": [
+        201,
+        911,
+        415,
+        639
+      ],
+      "rasgos": [
+        219,
+        1041,
+        346,
+        359
+      ],
+      "tapado": 0.0001,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 7.0,
+      "cara": [
+        230,
+        894,
+        442,
+        678
+      ],
+      "rasgos": [
+        264,
+        1027,
+        358,
+        385
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 7.5,
+      "cara": [
+        273,
+        905,
+        434,
+        634
+      ],
+      "rasgos": [
+        328,
+        1048,
+        344,
+        353
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 8.0,
+      "cara": [
+        316,
+        541,
+        442,
+        646
+      ],
+      "rasgos": [
+        351,
+        686,
+        364,
+        360
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 8.5,
+      "cara": [
+        316,
+        537,
+        450,
+        667
+      ],
+      "rasgos": [
+        361,
+        696,
+        361,
+        369
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 9.0,
+      "cara": [
+        323,
+        554,
+        404,
+        589
+      ],
+      "rasgos": [
+        353,
+        709,
+        330,
+        313
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 9.5,
+      "cara": [
+        303,
+        559,
+        409,
+        603
+      ],
+      "rasgos": [
+        346,
+        695,
+        336,
+        335
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 10.0,
+      "cara": [
+        327,
+        567,
+        414,
+        627
+      ],
+      "rasgos": [
+        352,
+        722,
+        335,
+        353
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 10.5,
+      "cara": [
+        300,
+        539,
+        469,
+        719
+      ],
+      "rasgos": [
+        345,
+        728,
+        360,
+        396
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 11.0,
+      "cara": [
+        260,
+        545,
+        435,
+        630
+      ],
+      "rasgos": [
+        329,
+        704,
+        339,
+        349
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 11.5,
+      "cara": [
+        234,
+        529,
+        459,
+        660
+      ],
+      "rasgos": [
+        286,
+        699,
+        363,
+        355
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 12.0,
+      "cara": [
+        180,
+        823,
+        457,
+        709
+      ],
+      "rasgos": [
+        214,
+        1016,
+        354,
+        368
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 12.5,
+      "cara": [
+        264,
+        841,
+        452,
+        678
+      ],
+      "rasgos": [
+        332,
+        978,
+        365,
+        388
+      ],
+      "tapado": 0.0002,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 13.0,
+      "cara": [
+        288,
+        839,
+        431,
+        604
+      ],
+      "rasgos": [
+        303,
+        972,
+        373,
+        363
+      ],
+      "tapado": 0.0092,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 13.5,
+      "cara": [
+        238,
+        865,
+        457,
+        676
+      ],
+      "rasgos": [
+        285,
+        1049,
+        357,
+        375
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 14.0,
+      "cara": [
+        227,
+        893,
+        454,
+        676
+      ],
+      "rasgos": [
+        275,
+        1054,
+        356,
+        383
+      ],
+      "tapado": 0.0001,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 14.5,
+      "cara": [
+        222,
+        841,
+        472,
+        715
+      ],
+      "rasgos": [
+        275,
+        1035,
+        370,
+        379
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 15.0,
+      "cara": [
+        233,
+        872,
+        467,
+        691
+      ],
+      "rasgos": [
+        291,
+        1038,
+        375,
+        364
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 15.5,
+      "cara": [
+        158,
+        897,
+        443,
+        655
+      ],
+      "rasgos": [
+        193,
+        1049,
+        353,
+        369
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 16.0,
+      "cara": [
+        228,
+        907,
+        438,
+        691
+      ],
+      "rasgos": [
+        263,
+        1059,
+        351,
+        386
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 16.5,
+      "cara": [
+        321,
+        913,
+        396,
+        596
+      ],
+      "rasgos": [
+        356,
+        1055,
+        325,
+        331
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 17.0,
+      "cara": [
+        253,
+        884,
+        450,
+        654
+      ],
+      "rasgos": [
+        296,
+        1029,
+        364,
+        356
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 17.5,
+      "cara": [
+        235,
+        481,
+        484,
+        692
+      ],
+      "rasgos": [
+        300,
+        652,
+        381,
+        375
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 18.0,
+      "cara": [
+        230,
+        482,
+        517,
+        779
+      ],
+      "rasgos": [
+        287,
+        672,
+        402,
+        424
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 18.5,
+      "cara": [
+        118,
+        493,
+        496,
+        673
+      ],
+      "rasgos": [
+        168,
+        669,
+        398,
+        378
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 19.0,
+      "cara": [
+        179,
+        515,
+        435,
+        641
+      ],
+      "rasgos": [
+        214,
+        664,
+        360,
+        359
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 19.5,
+      "cara": [
+        188,
+        870,
+        467,
+        723
+      ],
+      "rasgos": [
+        226,
+        1032,
+        376,
+        400
+      ],
+      "tapado": 0.0003,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 20.0,
+      "cara": [
+        250,
+        905,
+        443,
+        658
+      ],
+      "rasgos": [
+        311,
+        1048,
+        349,
+        366
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 20.5,
+      "cara": [
+        328,
+        896,
+        453,
+        664
+      ],
+      "rasgos": [
+        384,
+        1070,
+        357,
+        378
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 21.0,
+      "cara": [
+        313,
+        895,
+        448,
+        715
+      ],
+      "rasgos": [
+        362,
+        1068,
+        360,
+        393
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 21.5,
+      "cara": [
+        259,
+        878,
+        515,
+        766
+      ],
+      "rasgos": [
+        326,
+        1076,
+        395,
+        428
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 22.0,
+      "cara": [
+        264,
+        861,
+        436,
+        633
+      ],
+      "rasgos": [
+        299,
+        1023,
+        345,
+        340
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 22.5,
+      "cara": [
+        232,
+        891,
+        423,
+        603
+      ],
+      "rasgos": [
+        275,
+        1025,
+        349,
+        334
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 23.0,
+      "cara": [
+        214,
+        891,
+        432,
+        611
+      ],
+      "rasgos": [
+        252,
+        1015,
+        354,
+        342
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 23.5,
+      "cara": [
+        175,
+        872,
+        459,
+        698
+      ],
+      "rasgos": [
+        210,
+        1032,
+        370,
+        386
+      ],
+      "tapado": 0.0004,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 24.0,
+      "cara": [
+        194,
+        872,
+        449,
+        677
+      ],
+      "rasgos": [
+        235,
+        1028,
+        361,
+        374
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 24.5,
+      "cara": [
+        204,
+        882,
+        447,
+        674
+      ],
+      "rasgos": [
+        235,
+        1024,
+        360,
+        375
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 25.0,
+      "cara": [
+        183,
+        900,
+        513,
+        749
+      ],
+      "rasgos": [
+        217,
+        1064,
+        405,
+        439
+      ],
+      "tapado": 0.0001,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 25.5,
+      "cara": [
+        320,
+        995,
+        379,
+        568
+      ],
+      "rasgos": [
+        394,
+        1116,
+        302,
+        331
+      ],
+      "tapado": 0.0006,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 26.0,
+      "cara": [
+        315,
+        949,
+        434,
+        626
+      ],
+      "rasgos": [
+        369,
+        1089,
+        368,
+        375
+      ],
+      "tapado": 0.0008,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 26.5,
+      "cara": [
+        290,
+        570,
+        425,
+        617
+      ],
+      "rasgos": [
+        341,
+        703,
+        349,
+        360
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 27.0,
+      "cara": [
+        258,
+        542,
+        416,
+        604
+      ],
+      "rasgos": [
+        298,
+        682,
+        339,
+        319
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 27.5,
+      "cara": [
+        241,
+        524,
+        406,
+        557
+      ],
+      "rasgos": [
+        274,
+        643,
+        349,
+        308
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 28.0,
+      "cara": [
+        241,
+        543,
+        423,
+        601
+      ],
+      "rasgos": [
+        281,
+        684,
+        347,
+        331
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 28.5,
+      "cara": [
+        272,
+        560,
+        427,
+        619
+      ],
+      "rasgos": [
+        332,
+        702,
+        346,
+        334
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 29.0,
+      "cara": [
+        268,
+        551,
+        404,
+        577
+      ],
+      "rasgos": [
+        292,
+        670,
+        349,
+        319
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 29.5,
+      "cara": [
+        280,
+        934,
+        420,
+        625
+      ],
+      "rasgos": [
+        308,
+        1065,
+        338,
+        354
+      ],
+      "tapado": 0.0005,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 30.0,
+      "cara": [
+        298,
+        924,
+        411,
+        601
+      ],
+      "rasgos": [
+        300,
+        1079,
+        336,
+        324
+      ],
+      "tapado": 0.001,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 30.5,
+      "cara": [
+        281,
+        911,
+        432,
+        654
+      ],
+      "rasgos": [
+        310,
+        1072,
+        346,
+        355
+      ],
+      "tapado": 0.0004,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 31.0,
+      "cara": [
+        315,
+        912,
+        414,
+        649
+      ],
+      "rasgos": [
+        354,
+        1074,
+        337,
+        362
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 31.5,
+      "cara": [
+        285,
+        908,
+        425,
+        657
+      ],
+      "rasgos": [
+        349,
+        1067,
+        333,
+        363
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 32.0,
+      "cara": [
+        255,
+        914,
+        409,
+        597
+      ],
+      "rasgos": [
+        296,
+        1048,
+        332,
+        338
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 32.5,
+      "cara": [
+        300,
+        905,
+        421,
+        632
+      ],
+      "rasgos": [
+        360,
+        1051,
+        336,
+        354
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 33.0,
+      "cara": [
+        249,
+        924,
+        392,
+        543
+      ],
+      "rasgos": [
+        259,
+        1056,
+        315,
+        305
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 33.5,
+      "cara": [
+        263,
+        922,
+        435,
+        627
+      ],
+      "rasgos": [
+        311,
+        1069,
+        343,
+        342
+      ],
+      "tapado": 0.0008,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 34.0,
+      "cara": [
+        263,
+        914,
+        422,
+        617
+      ],
+      "rasgos": [
+        297,
+        1058,
+        339,
+        335
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 34.5,
+      "cara": [
+        281,
+        915,
+        407,
+        591
+      ],
+      "rasgos": [
+        327,
+        1053,
+        326,
+        325
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 35.0,
+      "cara": [
+        226,
+        908,
+        455,
+        682
+      ],
+      "rasgos": [
+        274,
+        1069,
+        357,
+        378
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 35.5,
+      "cara": [
+        246,
+        898,
+        437,
+        649
+      ],
+      "rasgos": [
+        298,
+        1050,
+        346,
+        362
+      ],
+      "tapado": 0.0003,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 36.0,
+      "cara": [
+        250,
+        899,
+        449,
+        647
+      ],
+      "rasgos": [
+        311,
+        1054,
+        357,
+        353
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 36.5,
+      "cara": [
+        269,
+        906,
+        428,
+        627
+      ],
+      "rasgos": [
+        329,
+        1056,
+        344,
+        343
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 37.0,
+      "cara": [
+        255,
+        926,
+        423,
+        633
+      ],
+      "rasgos": [
+        301,
+        1071,
+        341,
+        344
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 37.5,
+      "cara": [
+        272,
+        912,
+        429,
+        643
+      ],
+      "rasgos": [
+        312,
+        1054,
+        349,
+        358
+      ],
+      "tapado": 0.0003,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 38.0,
+      "cara": [
+        241,
+        543,
+        479,
+        687
+      ],
+      "rasgos": [
+        310,
+        698,
+        391,
+        372
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 38.5,
+      "cara": [
+        234,
+        553,
+        411,
+        574
+      ],
+      "rasgos": [
+        264,
+        688,
+        334,
+        319
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 39.0,
+      "cara": [
+        183,
+        586,
+        395,
+        559
+      ],
+      "rasgos": [
+        186,
+        713,
+        331,
+        333
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 39.5,
+      "cara": [
+        158,
+        561,
+        449,
+        641
+      ],
+      "rasgos": [
+        188,
+        724,
+        378,
+        362
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 40.0,
+      "cara": [
+        205,
+        571,
+        444,
+        654
+      ],
+      "rasgos": [
+        228,
+        731,
+        361,
+        365
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 40.5,
+      "cara": [
+        354,
+        581,
+        444,
+        659
+      ],
+      "rasgos": [
+        385,
+        737,
+        365,
+        401
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 41.0,
+      "cara": [
+        216,
+        958,
+        373,
+        540
+      ],
+      "rasgos": [
+        242,
+        1091,
+        319,
+        305
+      ],
+      "tapado": 0.0007,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 41.5,
+      "cara": [
+        201,
+        932,
+        406,
+        610
+      ],
+      "rasgos": [
+        228,
+        1085,
+        333,
+        337
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 42.0,
+      "cara": [
+        246,
+        940,
+        426,
+        645
+      ],
+      "rasgos": [
+        287,
+        1078,
+        341,
+        357
+      ],
+      "tapado": 0.0001,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 42.5,
+      "cara": [
+        271,
+        938,
+        416,
+        612
+      ],
+      "rasgos": [
+        307,
+        1058,
+        339,
+        342
+      ],
+      "tapado": 0.0004,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 43.0,
+      "cara": [
+        241,
+        907,
+        460,
+        653
+      ],
+      "rasgos": [
+        286,
+        1069,
+        358,
+        361
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 43.5,
+      "cara": [
+        190,
+        865,
+        563,
+        887
+      ],
+      "rasgos": [
+        246,
+        1091,
+        457,
+        504
+      ],
+      "tapado": 0.0002,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 44.0,
+      "cara": [
+        224,
+        903,
+        429,
+        657
+      ],
+      "rasgos": [
+        269,
+        1061,
+        339,
+        370
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 44.5,
+      "cara": [
+        233,
+        535,
+        420,
+        598
+      ],
+      "rasgos": [
+        263,
+        678,
+        342,
+        327
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 45.0,
+      "cara": [
+        230,
+        545,
+        424,
+        628
+      ],
+      "rasgos": [
+        253,
+        697,
+        337,
+        338
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 45.5,
+      "cara": [
+        217,
+        502,
+        495,
+        686
+      ],
+      "rasgos": [
+        267,
+        669,
+        377,
+        385
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 46.0,
+      "cara": [
+        301,
+        518,
+        472,
+        695
+      ],
+      "rasgos": [
+        347,
+        679,
+        371,
+        397
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 46.5,
+      "cara": [
+        263,
+        520,
+        428,
+        640
+      ],
+      "rasgos": [
+        297,
+        654,
+        355,
+        358
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 47.0,
+      "cara": [
+        255,
+        529,
+        434,
+        628
+      ],
+      "rasgos": [
+        332,
+        674,
+        340,
+        356
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 47.5,
+      "cara": [
+        247,
+        525,
+        426,
+        628
+      ],
+      "rasgos": [
+        295,
+        670,
+        340,
+        347
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 48.0,
+      "cara": [
+        206,
+        545,
+        438,
+        642
+      ],
+      "rasgos": [
+        235,
+        697,
+        378,
+        360
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 48.5,
+      "cara": [
+        230,
+        540,
+        443,
+        649
+      ],
+      "rasgos": [
+        278,
+        691,
+        350,
+        366
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 49.0,
+      "cara": [
+        205,
+        552,
+        459,
+        691
+      ],
+      "rasgos": [
+        237,
+        719,
+        354,
+        384
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 49.5,
+      "cara": [
+        212,
+        543,
+        438,
+        653
+      ],
+      "rasgos": [
+        237,
+        695,
+        349,
+        354
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 50.0,
+      "cara": [
+        226,
+        900,
+        407,
+        589
+      ],
+      "rasgos": [
+        266,
+        1032,
+        326,
+        323
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 50.5,
+      "cara": [
+        244,
+        902,
+        419,
+        618
+      ],
+      "rasgos": [
+        298,
+        1041,
+        338,
+        336
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 51.0,
+      "cara": [
+        253,
+        891,
+        447,
+        686
+      ],
+      "rasgos": [
+        335,
+        1039,
+        359,
+        388
+      ],
+      "tapado": 0.0002,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 51.5,
+      "cara": [
+        288,
+        888,
+        438,
+        669
+      ],
+      "rasgos": [
+        373,
+        1028,
+        344,
+        381
+      ],
+      "tapado": 0.0002,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 52.0,
+      "cara": [
+        238,
+        910,
+        452,
+        681
+      ],
+      "rasgos": [
+        293,
+        1040,
+        364,
+        385
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 52.5,
+      "cara": [
+        293,
+        910,
+        437,
+        679
+      ],
+      "rasgos": [
+        354,
+        1076,
+        346,
+        375
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 53.0,
+      "cara": [
+        277,
+        447,
+        518,
+        765
+      ],
+      "rasgos": [
+        315,
+        630,
+        420,
+        428
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 53.5,
+      "cara": [
+        381,
+        452,
+        505,
+        729
+      ],
+      "rasgos": [
+        457,
+        622,
+        416,
+        418
+      ],
+      "tapado": 0.0001,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 54.0,
+      "cara": [
+        291,
+        422,
+        517,
+        737
+      ],
+      "rasgos": [
+        335,
+        597,
+        411,
+        431
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 54.5,
+      "cara": [
+        301,
+        899,
+        420,
+        627
+      ],
+      "rasgos": [
+        337,
+        1055,
+        337,
+        341
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 55.0,
+      "cara": [
+        258,
+        873,
+        469,
+        716
+      ],
+      "rasgos": [
+        302,
+        1037,
+        372,
+        399
+      ],
+      "tapado": 0.0002,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 55.5,
+      "cara": [
+        304,
+        876,
+        450,
+        691
+      ],
+      "rasgos": [
+        353,
+        1042,
+        354,
+        378
+      ],
+      "tapado": 0.0,
+      "ok": true,
+      "pantalla_completa": false
+    },
+    {
+      "t": 56.0,
+      "cara": [
+        99,
+        530,
+        488,
+        687
+      ],
+      "rasgos": [
+        145,
+        680,
+        414,
+        409
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 56.5,
+      "cara": [
+        211,
+        555,
+        418,
+        621
+      ],
+      "rasgos": [
+        252,
+        699,
+        347,
+        349
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 57.0,
+      "cara": [
+        243,
+        555,
+        421,
+        642
+      ],
+      "rasgos": [
+        280,
+        686,
+        343,
+        355
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 57.5,
+      "cara": [
+        219,
+        542,
+        426,
+        591
+      ],
+      "rasgos": [
+        235,
+        689,
+        333,
+        316
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 58.0,
+      "cara": [
+        226,
+        539,
+        446,
+        645
+      ],
+      "rasgos": [
+        233,
+        686,
+        365,
+        372
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 58.5,
+      "cara": [
+        247,
+        551,
+        454,
+        639
+      ],
+      "rasgos": [
+        275,
+        701,
+        354,
+        365
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 59.0,
+      "cara": [
+        229,
+        534,
+        446,
+        646
+      ],
+      "rasgos": [
+        259,
+        681,
+        354,
+        353
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 59.5,
+      "cara": [
+        208,
+        537,
+        443,
+        619
+      ],
+      "rasgos": [
+        238,
+        681,
+        381,
+        353
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 60.0,
+      "cara": [
+        255,
+        524,
+        412,
+        594
+      ],
+      "rasgos": [
+        298,
+        668,
+        333,
+        315
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 60.5,
+      "cara": [
+        321,
+        546,
+        423,
+        636
+      ],
+      "rasgos": [
+        369,
+        697,
+        341,
+        361
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    },
+    {
+      "t": 61.0,
+      "cara": [
+        320,
+        543,
+        428,
+        645
+      ],
+      "rasgos": [
+        362,
+        699,
+        346,
+        360
+      ],
+      "tapado": null,
+      "ok": null,
+      "pantalla_completa": true
+    }
+  ],
+  "tramos": []
+}

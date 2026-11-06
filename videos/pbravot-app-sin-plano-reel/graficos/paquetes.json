@@ -1,0 +1,898 @@
+{
+  "video": "pbravot-app-sin-plano-reel",
+  "duracion_s": 46.535,
+  "lienzo": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30
+  },
+  "graficos": [
+    {
+      "id": "g01",
+      "momento": 1,
+      "funcion": "HOOK",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Le pides a la IA una app para tu negocio y te muestra algo que solo se ve bonito",
+      "texto_hablado": "tú sabes que si le pides una inteligencia artificial que te haga una aplicación para tu negocio la inteligencia artificial va a trabajar te va a mostrar algo bonito",
+      "desde_s": 0.086,
+      "hasta_s": 7.654,
+      "duracion_s": 7.568,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 0.136,
+          "palabra": "tú",
+          "que": "el pedido a la IA"
+        },
+        {
+          "n": 2,
+          "t": 2.907,
+          "palabra": "aplicación",
+          "que": "el pedido: una app para tu negocio"
+        },
+        {
+          "n": 3,
+          "t": 7.552,
+          "palabra": "bonito",
+          "que": "lo que recibes solo se ve bien"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "tú",
+          "inicio": 0.236,
+          "fin": 0.274
+        },
+        {
+          "texto": "sabes",
+          "inicio": 0.293,
+          "fin": 0.425
+        },
+        {
+          "texto": "que",
+          "inicio": 0.462,
+          "fin": 0.575
+        },
+        {
+          "texto": "si",
+          "inicio": 0.707,
+          "fin": 0.783
+        },
+        {
+          "texto": "le",
+          "inicio": 0.821,
+          "fin": 0.878
+        },
+        {
+          "texto": "pides",
+          "inicio": 0.934,
+          "fin": 1.198
+        },
+        {
+          "texto": "una",
+          "inicio": 1.217,
+          "fin": 1.311
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 1.348,
+          "fin": 1.763
+        },
+        {
+          "texto": "artificial",
+          "inicio": 1.819,
+          "fin": 2.347
+        },
+        {
+          "texto": "que",
+          "inicio": 2.365,
+          "fin": 2.423
+        },
+        {
+          "texto": "te",
+          "inicio": 2.442,
+          "fin": 2.517
+        },
+        {
+          "texto": "haga",
+          "inicio": 2.611,
+          "fin": 2.837
+        },
+        {
+          "texto": "una",
+          "inicio": 2.875,
+          "fin": 2.969
+        },
+        {
+          "texto": "aplicación",
+          "inicio": 3.007,
+          "fin": 3.402
+        },
+        {
+          "texto": "para",
+          "inicio": 3.421,
+          "fin": 3.647
+        },
+        {
+          "texto": "tu",
+          "inicio": 3.703,
+          "fin": 3.798
+        },
+        {
+          "texto": "negocio",
+          "inicio": 3.854,
+          "fin": 4.194
+        },
+        {
+          "texto": "la",
+          "inicio": 4.486,
+          "fin": 4.58
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 4.637,
+          "fin": 5.089
+        },
+        {
+          "texto": "artificial",
+          "inicio": 5.145,
+          "fin": 5.824
+        },
+        {
+          "texto": "va",
+          "inicio": 6.125,
+          "fin": 6.276
+        },
+        {
+          "texto": "a",
+          "inicio": 6.295,
+          "fin": 6.314
+        },
+        {
+          "texto": "trabajar",
+          "inicio": 6.37,
+          "fin": 6.709
+        },
+        {
+          "texto": "te",
+          "inicio": 6.86,
+          "fin": 6.935
+        },
+        {
+          "texto": "va",
+          "inicio": 6.973,
+          "fin": 7.03
+        },
+        {
+          "texto": "a",
+          "inicio": 7.049,
+          "fin": 7.068
+        },
+        {
+          "texto": "mostrar",
+          "inicio": 7.124,
+          "fin": 7.426
+        },
+        {
+          "texto": "algo",
+          "inicio": 7.482,
+          "fin": 7.614
+        },
+        {
+          "texto": "bonito",
+          "inicio": 7.652,
+          "fin": 7.972
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "momento": 2,
+      "funcion": "PROBLEMA",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Nunca dijiste qué necesitabas: es como pedir una casa sin planos",
+      "texto_hablado": "pero cuando lo vayas a probar te vas a dar cuenta que en realidad nunca le dijiste exactamente qué cosa necesitabas entonces hacerlo de esa manera es igual que pedirle a un maestro que te construya una casa pero sin planos",
+      "desde_s": 8.004,
+      "hasta_s": 20.154,
+      "duracion_s": 12.15,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 11.255,
+          "palabra": "nunca",
+          "que": "no dijiste qué necesitabas"
+        },
+        {
+          "n": 2,
+          "t": 17.568,
+          "palabra": "maestro",
+          "que": "es como pedirle a un maestro una casa sin planos"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "pero",
+          "inicio": 8.154,
+          "fin": 8.34
+        },
+        {
+          "texto": "cuando",
+          "inicio": 8.472,
+          "fin": 8.698
+        },
+        {
+          "texto": "lo",
+          "inicio": 8.773,
+          "fin": 8.905
+        },
+        {
+          "texto": "vayas",
+          "inicio": 8.961,
+          "fin": 9.225
+        },
+        {
+          "texto": "a",
+          "inicio": 9.244,
+          "fin": 9.263
+        },
+        {
+          "texto": "probar",
+          "inicio": 9.357,
+          "fin": 9.621
+        },
+        {
+          "texto": "te",
+          "inicio": 10.092,
+          "fin": 10.149
+        },
+        {
+          "texto": "vas",
+          "inicio": 10.186,
+          "fin": 10.299
+        },
+        {
+          "texto": "a",
+          "inicio": 10.318,
+          "fin": 10.337
+        },
+        {
+          "texto": "dar",
+          "inicio": 10.394,
+          "fin": 10.488
+        },
+        {
+          "texto": "cuenta",
+          "inicio": 10.544,
+          "fin": 10.695
+        },
+        {
+          "texto": "que",
+          "inicio": 10.714,
+          "fin": 10.77
+        },
+        {
+          "texto": "en",
+          "inicio": 10.846,
+          "fin": 10.959
+        },
+        {
+          "texto": "realidad",
+          "inicio": 10.996,
+          "fin": 11.298
+        },
+        {
+          "texto": "nunca",
+          "inicio": 11.355,
+          "fin": 11.543
+        },
+        {
+          "texto": "le",
+          "inicio": 11.6,
+          "fin": 11.675
+        },
+        {
+          "texto": "dijiste",
+          "inicio": 11.732,
+          "fin": 12.127
+        },
+        {
+          "texto": "exactamente",
+          "inicio": 12.334,
+          "fin": 13.126
+        },
+        {
+          "texto": "qué",
+          "inicio": 13.183,
+          "fin": 13.277
+        },
+        {
+          "texto": "cosa",
+          "inicio": 13.352,
+          "fin": 13.578
+        },
+        {
+          "texto": "necesitabas",
+          "inicio": 13.653,
+          "fin": 14.237
+        },
+        {
+          "texto": "entonces",
+          "inicio": 14.445,
+          "fin": 14.954
+        },
+        {
+          "texto": "hacerlo",
+          "inicio": 15.331,
+          "fin": 15.575
+        },
+        {
+          "texto": "de",
+          "inicio": 15.594,
+          "fin": 15.632
+        },
+        {
+          "texto": "esa",
+          "inicio": 15.651,
+          "fin": 15.802
+        },
+        {
+          "texto": "manera",
+          "inicio": 15.991,
+          "fin": 16.311
+        },
+        {
+          "texto": "es",
+          "inicio": 16.537,
+          "fin": 16.725
+        },
+        {
+          "texto": "igual",
+          "inicio": 16.8,
+          "fin": 16.951
+        },
+        {
+          "texto": "que",
+          "inicio": 16.989,
+          "fin": 17.121
+        },
+        {
+          "texto": "pedirle",
+          "inicio": 17.158,
+          "fin": 17.46
+        },
+        {
+          "texto": "a",
+          "inicio": 17.479,
+          "fin": 17.498
+        },
+        {
+          "texto": "un",
+          "inicio": 17.555,
+          "fin": 17.611
+        },
+        {
+          "texto": "maestro",
+          "inicio": 17.668,
+          "fin": 18.007
+        },
+        {
+          "texto": "que",
+          "inicio": 18.025,
+          "fin": 18.082
+        },
+        {
+          "texto": "te",
+          "inicio": 18.101,
+          "fin": 18.308
+        },
+        {
+          "texto": "construya",
+          "inicio": 18.477,
+          "fin": 19.1
+        },
+        {
+          "texto": "una",
+          "inicio": 19.288,
+          "fin": 19.401
+        },
+        {
+          "texto": "casa",
+          "inicio": 19.476,
+          "fin": 19.684
+        },
+        {
+          "texto": "pero",
+          "inicio": 19.778,
+          "fin": 19.928
+        },
+        {
+          "texto": "sin",
+          "inicio": 20.041,
+          "fin": 20.192
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "momento": 3,
+      "funcion": "PROBLEMA",
+      "funcion_grafico": "sustitución de lo invisible",
+      "idea": "Sin decir las piezas ni revisar el trabajo, y esperar las llaves",
+      "texto_hablado": "sin decirle cuántas piezas necesitas y sin revisar su trabajo y luego esperar a llegar y que te entreguen las llaves y que tu casa esté lista para habitarla.",
+      "desde_s": 20.504,
+      "hasta_s": 28.549,
+      "duracion_s": 8.045,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 21.477,
+          "palabra": "piezas",
+          "que": "sin decir cuántas piezas"
+        },
+        {
+          "n": 2,
+          "t": 22.891,
+          "palabra": "revisar",
+          "que": "sin revisar el trabajo"
+        },
+        {
+          "n": 3,
+          "t": 26.131,
+          "palabra": "llaves",
+          "que": "y esperar que te entreguen las llaves"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "sin",
+          "inicio": 20.654,
+          "fin": 20.786
+        },
+        {
+          "texto": "decirle",
+          "inicio": 20.843,
+          "fin": 21.125
+        },
+        {
+          "texto": "cuántas",
+          "inicio": 21.163,
+          "fin": 21.445
+        },
+        {
+          "texto": "piezas",
+          "inicio": 21.577,
+          "fin": 21.842
+        },
+        {
+          "texto": "necesitas",
+          "inicio": 21.917,
+          "fin": 22.652
+        },
+        {
+          "texto": "y",
+          "inicio": 22.727,
+          "fin": 22.765
+        },
+        {
+          "texto": "sin",
+          "inicio": 22.84,
+          "fin": 22.953
+        },
+        {
+          "texto": "revisar",
+          "inicio": 22.991,
+          "fin": 23.33
+        },
+        {
+          "texto": "su",
+          "inicio": 23.386,
+          "fin": 23.481
+        },
+        {
+          "texto": "trabajo",
+          "inicio": 23.519,
+          "fin": 23.801
+        },
+        {
+          "texto": "y",
+          "inicio": 23.988,
+          "fin": 24.044
+        },
+        {
+          "texto": "luego",
+          "inicio": 24.101,
+          "fin": 24.364
+        },
+        {
+          "texto": "esperar",
+          "inicio": 24.402,
+          "fin": 24.798
+        },
+        {
+          "texto": "a",
+          "inicio": 25.119,
+          "fin": 25.156
+        },
+        {
+          "texto": "llegar",
+          "inicio": 25.194,
+          "fin": 25.458
+        },
+        {
+          "texto": "y",
+          "inicio": 25.476,
+          "fin": 25.495
+        },
+        {
+          "texto": "que",
+          "inicio": 25.589,
+          "fin": 25.685
+        },
+        {
+          "texto": "te",
+          "inicio": 25.703,
+          "fin": 25.779
+        },
+        {
+          "texto": "entreguen",
+          "inicio": 25.798,
+          "fin": 26.08
+        },
+        {
+          "texto": "las",
+          "inicio": 26.118,
+          "fin": 26.212
+        },
+        {
+          "texto": "llaves",
+          "inicio": 26.231,
+          "fin": 26.551
+        },
+        {
+          "texto": "y",
+          "inicio": 26.607,
+          "fin": 26.645
+        },
+        {
+          "texto": "que",
+          "inicio": 26.683,
+          "fin": 26.739
+        },
+        {
+          "texto": "tu",
+          "inicio": 26.815,
+          "fin": 26.891
+        },
+        {
+          "texto": "casa",
+          "inicio": 26.91,
+          "fin": 27.079
+        },
+        {
+          "texto": "esté",
+          "inicio": 27.117,
+          "fin": 27.362
+        },
+        {
+          "texto": "lista",
+          "inicio": 27.418,
+          "fin": 27.663
+        },
+        {
+          "texto": "para",
+          "inicio": 27.719,
+          "fin": 27.889
+        },
+        {
+          "texto": "habitarla.",
+          "inicio": 28.097,
+          "fin": 28.549
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "momento": 5,
+      "funcion": "PRUEBA",
+      "funcion_grafico": "contextualización rápida",
+      "idea": "El método se llama PBRAVOT y hay software hecho con él en producción",
+      "texto_hablado": "Yo lo que hago es que utilizo un método que le llamo Pebrabot y lo he utilizado para desarrollar software que hoy está en producción en empresas, empresas reales que mueven un alto volumen de mercadería.",
+      "desde_s": 30.982,
+      "hasta_s": 40.908,
+      "duracion_s": 9.926,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 32.276,
+          "palabra": "método",
+          "que": "tiene nombre: PBRAVOT"
+        },
+        {
+          "n": 2,
+          "t": 36.912,
+          "palabra": "producción",
+          "que": "software real en producción"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "Yo",
+          "inicio": 31.132,
+          "fin": 31.226
+        },
+        {
+          "texto": "lo",
+          "inicio": 31.282,
+          "fin": 31.339
+        },
+        {
+          "texto": "que",
+          "inicio": 31.377,
+          "fin": 31.433
+        },
+        {
+          "texto": "hago",
+          "inicio": 31.471,
+          "fin": 31.603
+        },
+        {
+          "texto": "es",
+          "inicio": 31.64,
+          "fin": 31.697
+        },
+        {
+          "texto": "que",
+          "inicio": 31.734,
+          "fin": 31.829
+        },
+        {
+          "texto": "utilizo",
+          "inicio": 31.886,
+          "fin": 32.206
+        },
+        {
+          "texto": "un",
+          "inicio": 32.244,
+          "fin": 32.319
+        },
+        {
+          "texto": "método",
+          "inicio": 32.376,
+          "fin": 32.583
+        },
+        {
+          "texto": "que",
+          "inicio": 32.602,
+          "fin": 32.658
+        },
+        {
+          "texto": "le",
+          "inicio": 32.677,
+          "fin": 32.847
+        },
+        {
+          "texto": "llamo",
+          "inicio": 33.111,
+          "fin": 33.469
+        },
+        {
+          "texto": "Pebrabot",
+          "inicio": 33.582,
+          "fin": 34.034
+        },
+        {
+          "texto": "y",
+          "inicio": 34.204,
+          "fin": 34.242
+        },
+        {
+          "texto": "lo",
+          "inicio": 34.28,
+          "fin": 34.355
+        },
+        {
+          "texto": "he",
+          "inicio": 34.411,
+          "fin": 34.524
+        },
+        {
+          "texto": "utilizado",
+          "inicio": 34.581,
+          "fin": 34.976
+        },
+        {
+          "texto": "para",
+          "inicio": 35.072,
+          "fin": 35.241
+        },
+        {
+          "texto": "desarrollar",
+          "inicio": 35.316,
+          "fin": 35.75
+        },
+        {
+          "texto": "software",
+          "inicio": 35.768,
+          "fin": 36.334
+        },
+        {
+          "texto": "que",
+          "inicio": 36.41,
+          "fin": 36.504
+        },
+        {
+          "texto": "hoy",
+          "inicio": 36.541,
+          "fin": 36.673
+        },
+        {
+          "texto": "está",
+          "inicio": 36.73,
+          "fin": 36.862
+        },
+        {
+          "texto": "en",
+          "inicio": 36.88,
+          "fin": 36.956
+        },
+        {
+          "texto": "producción",
+          "inicio": 37.012,
+          "fin": 37.559
+        },
+        {
+          "texto": "en",
+          "inicio": 37.578,
+          "fin": 37.616
+        },
+        {
+          "texto": "empresas,",
+          "inicio": 37.653,
+          "fin": 38.068
+        },
+        {
+          "texto": "empresas",
+          "inicio": 38.35,
+          "fin": 38.615
+        },
+        {
+          "texto": "reales",
+          "inicio": 38.671,
+          "fin": 38.916
+        },
+        {
+          "texto": "que",
+          "inicio": 38.992,
+          "fin": 39.067
+        },
+        {
+          "texto": "mueven",
+          "inicio": 39.123,
+          "fin": 39.368
+        },
+        {
+          "texto": "un",
+          "inicio": 39.519,
+          "fin": 39.613
+        },
+        {
+          "texto": "alto",
+          "inicio": 39.84,
+          "fin": 40.104
+        },
+        {
+          "texto": "volumen",
+          "inicio": 40.198,
+          "fin": 40.518
+        },
+        {
+          "texto": "de",
+          "inicio": 40.556,
+          "fin": 40.631
+        },
+        {
+          "texto": "mercadería.",
+          "inicio": 40.687,
+          "fin": 41.159
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "momento": 6,
+      "funcion": "CTA",
+      "funcion_grafico": "segmentación del contenido",
+      "idea": "Comenta qué software te gustaría construir con IA",
+      "texto_hablado": "ahora cuéntame en los comentarios qué software te gustaría construir con una inteligencia artificial",
+      "desde_s": 41.258,
+      "hasta_s": 46.535,
+      "duracion_s": 5.277,
+      "golpes": [
+        {
+          "n": 1,
+          "t": 42.308,
+          "palabra": "comentarios",
+          "que": "pide un comentario"
+        },
+        {
+          "n": 2,
+          "t": 43.25,
+          "palabra": "software",
+          "que": "qué software te gustaría construir"
+        }
+      ],
+      "palabras": [
+        {
+          "texto": "ahora",
+          "inicio": 41.408,
+          "fin": 41.615
+        },
+        {
+          "texto": "cuéntame",
+          "inicio": 41.691,
+          "fin": 42.105
+        },
+        {
+          "texto": "en",
+          "inicio": 42.124,
+          "fin": 42.162
+        },
+        {
+          "texto": "los",
+          "inicio": 42.218,
+          "fin": 42.331
+        },
+        {
+          "texto": "comentarios",
+          "inicio": 42.408,
+          "fin": 42.973
+        },
+        {
+          "texto": "qué",
+          "inicio": 43.086,
+          "fin": 43.218
+        },
+        {
+          "texto": "software",
+          "inicio": 43.35,
+          "fin": 43.879
+        },
+        {
+          "texto": "te",
+          "inicio": 43.897,
+          "fin": 43.935
+        },
+        {
+          "texto": "gustaría",
+          "inicio": 43.954,
+          "fin": 44.331
+        },
+        {
+          "texto": "construir",
+          "inicio": 44.349,
+          "fin": 44.802
+        },
+        {
+          "texto": "con",
+          "inicio": 44.915,
+          "fin": 45.066
+        },
+        {
+          "texto": "una",
+          "inicio": 45.273,
+          "fin": 45.368
+        },
+        {
+          "texto": "inteligencia",
+          "inicio": 45.425,
+          "fin": 45.858
+        },
+        {
+          "texto": "artificial",
+          "inicio": 45.895,
+          "fin": 46.367
+        }
+      ]
+    }
+  ]
+}

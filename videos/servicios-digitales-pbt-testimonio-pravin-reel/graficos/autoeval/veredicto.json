@@ -1,0 +1,13 @@
+{
+  "pasada": 2,
+  "veredicto": "ARREGLAR",
+  "fallas": [
+    {
+      "origen": "medida",
+      "id": "duracion",
+      "tipo": "duracion",
+      "que": "dura 59.900 s y se esperaban 56.870 s (diferencia +3.030 s)"
+    }
+  ],
+  "critico": null
+}

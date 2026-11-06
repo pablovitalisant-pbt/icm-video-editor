@@ -1,0 +1,304 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\ali-abdaal-gtRqbbiWU30\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 13
+  },
+  "suaves": [
+    {
+      "tipo": "gradual",
+      "t": 5.0,
+      "t_fin": 5.48,
+      "suma": 6.348,
+      "n": 1,
+      "palabra_antes": "O,",
+      "palabra_despues": "R",
+      "delta_palabra_ms": -185
+    },
+    {
+      "tipo": "pico",
+      "t": 7.16,
+      "puntaje": 3.79,
+      "n": 2,
+      "palabra_antes": "discovered",
+      "palabra_despues": "them",
+      "delta_palabra_ms": 17
+    },
+    {
+      "tipo": "gradual",
+      "t": 28.08,
+      "t_fin": 28.56,
+      "suma": 6.356,
+      "n": 3,
+      "palabra_antes": "amazing",
+      "palabra_despues": "book",
+      "delta_palabra_ms": -85
+    },
+    {
+      "tipo": "gradual",
+      "t": 82.0,
+      "t_fin": 82.48,
+      "suma": 6.073,
+      "n": 4,
+      "palabra_antes": "learn",
+      "palabra_despues": "anything.",
+      "delta_palabra_ms": 101
+    },
+    {
+      "tipo": "pico",
+      "t": 103.84,
+      "puntaje": 2.059,
+      "n": 5,
+      "palabra_antes": "organization.",
+      "palabra_despues": "The",
+      "delta_palabra_ms": 172
+    },
+    {
+      "tipo": "gradual",
+      "t": 109.8,
+      "t_fin": 110.28,
+      "suma": 6.64,
+      "n": 6,
+      "palabra_antes": "after",
+      "palabra_despues": "a",
+      "delta_palabra_ms": 54
+    },
+    {
+      "tipo": "pico",
+      "t": 134.76,
+      "puntaje": 3.02,
+      "n": 7,
+      "palabra_antes": "interesting.",
+      "palabra_despues": "But",
+      "delta_palabra_ms": 181
+    },
+    {
+      "tipo": "pico",
+      "t": 139.32,
+      "puntaje": 3.478,
+      "n": 8,
+      "palabra_antes": "now.",
+      "palabra_despues": "Firstly,",
+      "delta_palabra_ms": 162
+    },
+    {
+      "tipo": "pico",
+      "t": 173.64,
+      "puntaje": 3.284,
+      "n": 9,
+      "palabra_antes": "do.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 132
+    },
+    {
+      "tipo": "pico",
+      "t": 187.16,
+      "puntaje": 3.098,
+      "n": 10,
+      "palabra_antes": "vertically.",
+      "palabra_despues": "Horizontally",
+      "delta_palabra_ms": 177
+    },
+    {
+      "tipo": "pico",
+      "t": 212.68,
+      "puntaje": 3.949,
+      "n": 11,
+      "palabra_antes": "board.",
+      "palabra_despues": "But",
+      "delta_palabra_ms": 91
+    },
+    {
+      "tipo": "gradual",
+      "t": 262.8,
+      "t_fin": 263.28,
+      "suma": 6.026,
+      "n": 12,
+      "palabra_antes": "that's",
+      "palabra_despues": "on",
+      "delta_palabra_ms": 22
+    },
+    {
+      "tipo": "pico",
+      "t": 264.96,
+      "puntaje": 3.706,
+      "n": 13,
+      "palabra_antes": "somewhere.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 163
+    },
+    {
+      "tipo": "pico",
+      "t": 267.48,
+      "puntaje": 2.827,
+      "n": 14,
+      "palabra_antes": "Capture.",
+      "palabra_despues": "I",
+      "delta_palabra_ms": 164
+    },
+    {
+      "tipo": "pico",
+      "t": 281.24,
+      "puntaje": 1.931,
+      "n": 15,
+      "palabra_antes": "app",
+      "palabra_despues": "Things",
+      "delta_palabra_ms": 112
+    },
+    {
+      "tipo": "pico",
+      "t": 284.24,
+      "puntaje": 3.885,
+      "n": 16,
+      "palabra_antes": "you",
+      "palabra_despues": "use,",
+      "delta_palabra_ms": -86
+    },
+    {
+      "tipo": "gradual",
+      "t": 287.0,
+      "t_fin": 287.48,
+      "suma": 7.156,
+      "n": 17,
+      "palabra_antes": "put",
+      "palabra_despues": "it",
+      "delta_palabra_ms": 56
+    },
+    {
+      "tipo": "pico",
+      "t": 291.84,
+      "puntaje": 3.078,
+      "n": 18,
+      "palabra_antes": "more",
+      "palabra_despues": "about",
+      "delta_palabra_ms": 159
+    },
+    {
+      "tipo": "pico",
+      "t": 304.36,
+      "puntaje": 2.473,
+      "n": 19,
+      "palabra_antes": "groceries.",
+      "palabra_despues": "I",
+      "delta_palabra_ms": 227
+    },
+    {
+      "tipo": "pico",
+      "t": 380.92,
+      "puntaje": 3.551,
+      "n": 20,
+      "palabra_antes": "step.",
+      "palabra_despues": "And",
+      "delta_palabra_ms": 149
+    },
+    {
+      "tipo": "pico",
+      "t": 392.4,
+      "puntaje": 2.64,
+      "n": 21,
+      "palabra_antes": "have,",
+      "palabra_despues": "website",
+      "delta_palabra_ms": 136
+    },
+    {
+      "tipo": "pico",
+      "t": 395.6,
+      "puntaje": 1.959,
+      "n": 22,
+      "palabra_antes": "Or",
+      "palabra_despues": "for",
+      "delta_palabra_ms": -57
+    },
+    {
+      "tipo": "pico",
+      "t": 400.24,
+      "puntaje": 1.809,
+      "n": 23,
+      "palabra_antes": "that",
+      "palabra_despues": "project",
+      "delta_palabra_ms": -167
+    },
+    {
+      "tipo": "pico",
+      "t": 414.84,
+      "puntaje": 2.038,
+      "n": 24,
+      "palabra_antes": "probably",
+      "palabra_despues": "develop",
+      "delta_palabra_ms": 175
+    },
+    {
+      "tipo": "pico",
+      "t": 415.16,
+      "puntaje": 2.187,
+      "n": 25,
+      "palabra_antes": "develop",
+      "palabra_despues": "mood",
+      "delta_palabra_ms": -145
+    },
+    {
+      "tipo": "pico",
+      "t": 427.24,
+      "puntaje": 2.685,
+      "n": 26,
+      "palabra_antes": "app",
+      "palabra_despues": "showing",
+      "delta_palabra_ms": -117
+    },
+    {
+      "tipo": "pico",
+      "t": 429.08,
+      "puntaje": 2.908,
+      "n": 27,
+      "palabra_antes": "are",
+      "palabra_despues": "very,",
+      "delta_palabra_ms": 44
+    },
+    {
+      "tipo": "gradual",
+      "t": 466.08,
+      "t_fin": 466.56,
+      "suma": 6.08,
+      "n": 28,
+      "palabra_antes": "deadline",
+      "palabra_despues": "is,",
+      "delta_palabra_ms": 9
+    },
+    {
+      "tipo": "gradual",
+      "t": 535.2,
+      "t_fin": 535.68,
+      "suma": 7.464,
+      "n": 29,
+      "palabra_antes": "an",
+      "palabra_despues": "actionable",
+      "delta_palabra_ms": 62
+    },
+    {
+      "tipo": "pico",
+      "t": 563.52,
+      "puntaje": 3.018,
+      "n": 30,
+      "palabra_antes": "list",
+      "palabra_despues": "like",
+      "delta_palabra_ms": -177
+    }
+  ],
+  "resumen": {
+    "n": 30,
+    "n_picos": 22,
+    "n_graduales": 8
+  },
+  "hojas": [
+    "hojas/suaves_01.png",
+    "hojas/suaves_02.png"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "duracion_video_s": 359.1,
+  "duracion_audio_s": 359.124,
+  "cuadros": 10773,
+  "fps": 30.0,
+  "ancho": 1920,
+  "alto": 1080,
+  "duracion_esperada_s": 359.0435,
+  "diferencia_s": 0.0565,
+  "desvio_audio_s": -0.024,
+  "velocidad": 1.15,
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\videos\\pBravoT - 002\\VID_20261012_124041.mp4",
+  "cortes": "videos\\pbravot-contrato-antes-del-codigo-largo\\montaje\\cortes.json",
+  "salida": "videos\\pbravot-contrato-antes-del-codigo-largo\\montaje\\corte-sin-color.mp4",
+  "segmentos": 127
+}

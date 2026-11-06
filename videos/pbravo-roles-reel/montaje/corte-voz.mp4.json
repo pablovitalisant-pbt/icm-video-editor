@@ -1,0 +1,27 @@
+{
+  "archivo_entrada": "videos\\pbravo-roles-reel\\montaje\\corte.mp4",
+  "archivo_salida": "videos\\pbravo-roles-reel\\montaje\\corte-voz.mp4",
+  "objetivo": {
+    "lufs": -13.5,
+    "lra": 4.1,
+    "tp": -1.0
+  },
+  "entrada": {
+    "integrado_lufs": -29.4,
+    "rango_lra": 4.0,
+    "piso_lufs": -31.5,
+    "pico_verdadero_dbtp": -8.2
+  },
+  "salida": {
+    "integrado_lufs": -14.2,
+    "rango_lra": 1.9,
+    "piso_lufs": -15.3,
+    "pico_verdadero_dbtp": -1.4
+  },
+  "rama": "sin_compresor",
+  "margen_db": null,
+  "ganancia_db": 17.5,
+  "bajada_limitador_db": 11.1,
+  "aviso": null,
+  "cumple": false
+}

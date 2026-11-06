@@ -1,0 +1,401 @@
+{
+  "archivo": "videos\\pbravot-ciclo-reel\\transcripcion\\raw-transcript.json",
+  "unidades": [
+    {
+      "n": 1,
+      "texto": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo.",
+      "desde": 413.635,
+      "hasta": 416.777,
+      "duracion_s": 3.142,
+      "palabras": 9,
+      "desde_i": 0,
+      "hasta_i": 8,
+      "pausa_antes_s": null,
+      "pausa_despues_s": 3.5,
+      "palabras_por_s": 2.864,
+      "pausas_internas": []
+    },
+    {
+      "n": 2,
+      "texto": "Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad.",
+      "desde": 420.277,
+      "hasta": 426.22,
+      "duracion_s": 5.943,
+      "palabras": 17,
+      "desde_i": 9,
+      "hasta_i": 25,
+      "pausa_antes_s": 3.5,
+      "pausa_despues_s": 1.281,
+      "palabras_por_s": 2.861,
+      "pausas_internas": [
+        {
+          "desde": 425.3,
+          "hasta": 425.7,
+          "duracion_s": 0.4
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "texto": "También revisamos qué partes existentes podrían necesitar cambios para que esto funcione bien.",
+      "desde": 427.501,
+      "hasta": 433.323,
+      "duracion_s": 5.822,
+      "palabras": 13,
+      "desde_i": 26,
+      "hasta_i": 38,
+      "pausa_antes_s": 1.281,
+      "pausa_despues_s": 0.841,
+      "palabras_por_s": 2.233,
+      "pausas_internas": []
+    },
+    {
+      "n": 4,
+      "texto": "Y antes de seguir, tú apruebas el plan.",
+      "desde": 434.164,
+      "hasta": 436.405,
+      "duracion_s": 2.241,
+      "palabras": 8,
+      "desde_i": 39,
+      "hasta_i": 46,
+      "pausa_antes_s": 0.841,
+      "pausa_despues_s": 0.64,
+      "palabras_por_s": 3.57,
+      "pausas_internas": [
+        {
+          "desde": 434.964,
+          "hasta": 435.404,
+          "duracion_s": 0.44
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "texto": "Si algo está mal, se corrige ahí mismo, entonces el programador todavía no empieza a programar.",
+      "desde": 437.045,
+      "hasta": 442.428,
+      "duracion_s": 5.383,
+      "palabras": 16,
+      "desde_i": 47,
+      "hasta_i": 62,
+      "pausa_antes_s": 0.64,
+      "pausa_despues_s": 4.998,
+      "palabras_por_s": 2.972,
+      "pausas_internas": [
+        {
+          "desde": 440.787,
+          "hasta": 441.107,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "texto": "no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir mal además ¿no?",
+      "desde": 447.426,
+      "hasta": 454.312,
+      "duracion_s": 6.886,
+      "palabras": 16,
+      "desde_i": 63,
+      "hasta_i": 78,
+      "pausa_antes_s": 4.998,
+      "pausa_despues_s": 0.681,
+      "palabras_por_s": 2.324,
+      "pausas_internas": [
+        {
+          "desde": 451.049,
+          "hasta": 451.369,
+          "duracion_s": 0.32
+        },
+        {
+          "desde": 452.951,
+          "hasta": 453.531,
+          "duracion_s": 0.58
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "texto": "qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido",
+      "desde": 454.993,
+      "hasta": 463.8,
+      "duracion_s": 8.807,
+      "palabras": 29,
+      "desde_i": 79,
+      "hasta_i": 107,
+      "pausa_antes_s": 0.681,
+      "pausa_despues_s": 1.201,
+      "palabras_por_s": 3.293,
+      "pausas_internas": [
+        {
+          "desde": 458.095,
+          "hasta": 458.455,
+          "duracion_s": 0.36
+        },
+        {
+          "desde": 460.857,
+          "hasta": 461.338,
+          "duracion_s": 0.481
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "texto": "entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas",
+      "desde": 465.001,
+      "hasta": 470.606,
+      "duracion_s": 5.605,
+      "palabras": 16,
+      "desde_i": 108,
+      "hasta_i": 123,
+      "pausa_antes_s": 1.201,
+      "pausa_despues_s": 0.8,
+      "palabras_por_s": 2.855,
+      "pausas_internas": [
+        {
+          "desde": 467.003,
+          "hasta": 467.323,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "texto": "siempre se incluye una prueba de flujo al final y ahora sí",
+      "desde": 471.406,
+      "hasta": 475.35,
+      "duracion_s": 3.944,
+      "palabras": 12,
+      "desde_i": 124,
+      "hasta_i": 135,
+      "pausa_antes_s": 0.8,
+      "pausa_despues_s": 1.162,
+      "palabras_por_s": 3.043,
+      "pausas_internas": [
+        {
+          "desde": 474.349,
+          "hasta": 474.909,
+          "duracion_s": 0.56
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "texto": "El programador escribe el código necesario para",
+      "desde": 476.512,
+      "hasta": 479.237,
+      "duracion_s": 2.725,
+      "palabras": 7,
+      "desde_i": 136,
+      "hasta_i": 142,
+      "pausa_antes_s": 1.162,
+      "pausa_despues_s": 0.902,
+      "palabras_por_s": 2.569,
+      "pausas_internas": []
+    },
+    {
+      "n": 11,
+      "texto": "llevar a la realidad ese slice.",
+      "desde": 480.139,
+      "hasta": 481.842,
+      "duracion_s": 1.703,
+      "palabras": 6,
+      "desde_i": 143,
+      "hasta_i": 148,
+      "pausa_antes_s": 0.902,
+      "pausa_despues_s": 1.022,
+      "palabras_por_s": 3.523,
+      "pausas_internas": []
+    },
+    {
+      "n": 12,
+      "texto": "No debería agregar funciones que no estaban en el plan.",
+      "desde": 482.864,
+      "hasta": 485.77,
+      "duracion_s": 2.906,
+      "palabras": 10,
+      "desde_i": 149,
+      "hasta_i": 158,
+      "pausa_antes_s": 1.022,
+      "pausa_despues_s": 9.73,
+      "palabras_por_s": 3.441,
+      "pausas_internas": [
+        {
+          "desde": 484.287,
+          "hasta": 484.848,
+          "duracion_s": 0.561
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "texto": "Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y",
+      "desde": 495.5,
+      "hasta": 500.527,
+      "duracion_s": 5.027,
+      "palabras": 14,
+      "desde_i": 159,
+      "hasta_i": 172,
+      "pausa_antes_s": 9.73,
+      "pausa_despues_s": 0.981,
+      "palabras_por_s": 2.785,
+      "pausas_internas": [
+        {
+          "desde": 498.804,
+          "hasta": 499.185,
+          "duracion_s": 0.381
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "texto": "no basta con que alguien diga ya listo funciona, sino que además una función nueva puede quedar apagada mientras un interruptor llamado feature flag",
+      "desde": 501.508,
+      "hasta": 511.481,
+      "duracion_s": 9.973,
+      "palabras": 24,
+      "desde_i": 173,
+      "hasta_i": 196,
+      "pausa_antes_s": 0.981,
+      "pausa_despues_s": 7.334,
+      "palabras_por_s": 2.406,
+      "pausas_internas": [
+        {
+          "desde": 504.392,
+          "hasta": 505.032,
+          "duracion_s": 0.64
+        },
+        {
+          "desde": 505.253,
+          "hasta": 505.633,
+          "duracion_s": 0.38
+        },
+        {
+          "desde": 505.994,
+          "hasta": 506.334,
+          "duracion_s": 0.34
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "texto": "Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag.",
+      "desde": 518.815,
+      "hasta": 524.776,
+      "duracion_s": 5.961,
+      "palabras": 14,
+      "desde_i": 197,
+      "hasta_i": 210,
+      "pausa_antes_s": 7.334,
+      "pausa_despues_s": 0.741,
+      "palabras_por_s": 2.349,
+      "pausas_internas": [
+        {
+          "desde": 523.676,
+          "hasta": 523.996,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "texto": "En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes.",
+      "desde": 525.517,
+      "hasta": 533.038,
+      "duracion_s": 7.521,
+      "palabras": 21,
+      "desde_i": 211,
+      "hasta_i": 231,
+      "pausa_antes_s": 0.741,
+      "pausa_despues_s": 1.301,
+      "palabras_por_s": 2.792,
+      "pausas_internas": [
+        {
+          "desde": 526.457,
+          "hasta": 527.137,
+          "duracion_s": 0.68
+        },
+        {
+          "desde": 529.958,
+          "hasta": 530.418,
+          "duracion_s": 0.46
+        },
+        {
+          "desde": 531.018,
+          "hasta": 531.378,
+          "duracion_s": 0.36
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "texto": "Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer.",
+      "desde": 534.339,
+      "hasta": 540.52,
+      "duracion_s": 6.181,
+      "palabras": 18,
+      "desde_i": 232,
+      "hasta_i": 249,
+      "pausa_antes_s": 1.301,
+      "pausa_despues_s": 0.78,
+      "palabras_por_s": 2.912,
+      "pausas_internas": [
+        {
+          "desde": 536.399,
+          "hasta": 536.779,
+          "duracion_s": 0.38
+        },
+        {
+          "desde": 537.659,
+          "hasta": 538.059,
+          "duracion_s": 0.4
+        },
+        {
+          "desde": 538.86,
+          "hasta": 539.18,
+          "duracion_s": 0.32
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "texto": "Y entonces decides si lo ajustas o si lo apruebas.",
+      "desde": 541.3,
+      "hasta": 544.861,
+      "duracion_s": 3.561,
+      "palabras": 10,
+      "desde_i": 250,
+      "hasta_i": 259,
+      "pausa_antes_s": 0.78,
+      "pausa_despues_s": 2.078,
+      "palabras_por_s": 2.808,
+      "pausas_internas": [
+        {
+          "desde": 543.321,
+          "hasta": 543.721,
+          "duracion_s": 0.4
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "texto": "¿Te",
+      "desde": 546.939,
+      "hasta": 546.999,
+      "duracion_s": 0.06,
+      "palabras": 1,
+      "desde_i": 260,
+      "hasta_i": 260,
+      "pausa_antes_s": 2.078,
+      "pausa_despues_s": null,
+      "palabras_por_s": 16.667,
+      "pausas_internas": []
+    }
+  ],
+  "resumen": {
+    "unidades": 19,
+    "duracion_tramo_s": 133.364,
+    "duracion_hablada_s": 93.391,
+    "pausas_entre_s": 39.973
+  }
+}

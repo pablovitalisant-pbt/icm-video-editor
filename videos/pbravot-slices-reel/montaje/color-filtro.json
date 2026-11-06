@@ -1,0 +1,39 @@
+{
+  "video": "videos\\pbravot-slices-reel\\montaje\\corte.mp4",
+  "objetivo": {
+    "luma_media": 0.461,
+    "contraste": 0.782,
+    "saturacion": 0.258,
+    "temperatura": 0.049,
+    "tinte": 0.001,
+    "vineta": null
+  },
+  "antes": {
+    "luma_media": 0.4318,
+    "contraste": 0.7928,
+    "saturacion": 0.3631,
+    "temperatura": 0.0289,
+    "tinte": -0.0355,
+    "vineta": 0.9886
+  },
+  "despues": {
+    "luma_media": 0.4566,
+    "contraste": 0.7815,
+    "saturacion": 0.2797,
+    "temperatura": 0.0437,
+    "tinte": -0.0073,
+    "vineta": 0.9835
+  },
+  "parametros": {
+    "B": 0.013,
+    "C": 0.9673,
+    "S": 0.7251,
+    "T": 0.0229,
+    "G": 0.0252,
+    "V": 0.0
+  },
+  "filtro": "eq=brightness=0.0130:contrast=0.9673:saturation=0.7251,colorchannelmixer=rr=1.0229:gg=1.0252:bb=0.9771",
+  "vueltas": 3,
+  "en_limite": [],
+  "fuerza": 0.8
+}

@@ -1,0 +1,400 @@
+{
+ "video": "pbravot-ciclo-reel",
+ "estilo": "reels-modernos-2026",
+ "formato": "reel",
+ "video_archivo": "corte-voz.mp4",
+ "audio_archivo": "mezcla.wav",
+ "adelanto": -0.1,
+ "solo_persona": true,
+ "encuadre": {
+  "origen_y": 0.35,
+  "cortes": [
+   {
+    "en": 0,
+    "escala": 1.0
+   },
+   {
+    "en": 2.957,
+    "escala": 1.25
+   },
+   {
+    "en": 8.322,
+    "escala": 1.0
+   },
+   {
+    "en": 10.435,
+    "escala": 1.25
+   },
+   {
+    "en": 13.883,
+    "escala": 1.0
+   },
+   {
+    "en": 15.461,
+    "escala": 1.25
+   },
+   {
+    "en": 20.709,
+    "escala": 1.0
+   },
+   {
+    "en": 23.122,
+    "escala": 1.25
+   },
+   {
+    "en": 28.165,
+    "escala": 1.0
+   },
+   {
+    "en": 30.891,
+    "escala": 1.25
+   },
+   {
+    "en": 31.565,
+    "escala": 1.0
+   },
+   {
+    "en": 34.648,
+    "escala": 1.25
+   },
+   {
+    "en": 36.426,
+    "escala": 1.0
+   },
+   {
+    "en": 37.97,
+    "escala": 1.25
+   },
+   {
+    "en": 39.035,
+    "escala": 1.0
+   },
+   {
+    "en": 42.135,
+    "escala": 1.25
+   },
+   {
+    "en": 43.548,
+    "escala": 1.0
+   },
+   {
+    "en": 46.243,
+    "escala": 1.25
+   },
+   {
+    "en": 51.548,
+    "escala": 1.0
+   },
+   {
+    "en": 52.657,
+    "escala": 1.25
+   },
+   {
+    "en": 55.457,
+    "escala": 1.0
+   },
+   {
+    "en": 57.896,
+    "escala": 1.25
+   },
+   {
+    "en": 59.917,
+    "escala": 1.0
+   },
+   {
+    "en": 63.278,
+    "escala": 1.25
+   }
+  ]
+ },
+ "fundido": false,
+ "entrada_desenfoque": true,
+ "momentos": [
+  {
+   "n": 1,
+   "desde": 0,
+   "hasta": 2.558,
+   "funcion": "HOOK",
+   "texto_hablado": "Ahora, recorramos el ciclo con nuestro pedido de ejemplo.",
+   "motivo": "El ciclo de PBRAVOT con el pedido de ejemplo, en cuatro pasos",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "golpe_grave",
+     "en": {
+      "palabra": "recorramos",
+      "desde_s": 0.48
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "El ciclo de PBRAVOT con el pedido de ejemplo, en cuatro pasos",
+    "funcion_grafico": "segmentación del contenido",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "ciclo",
+       "desde_s": 1.14
+      },
+      "que": "un ciclo de cuatro pasos"
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "desde": 2.908,
+   "hasta": 10.036,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "Escribimos que debe hacer un slice, por ejemplo, guardar un pedido con cliente y producto y cantidad. Y antes de seguir, tú apruebas el plan.",
+   "motivo": "Paso A: se escribe qué hace el slice y tú apruebas el plan",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "click",
+     "en": {
+      "palabra": "Escribimos",
+      "desde_s": 3.01
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "Paso A: se escribe qué hace el slice y tú apruebas el plan",
+    "funcion_grafico": "segmentación del contenido",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "Escribimos",
+       "desde_s": 3.01
+      },
+      "que": "paso A: acordar"
+     },
+     {
+      "en": {
+       "palabra": "guardar",
+       "desde_s": 5.37
+      },
+      "que": "guardar un pedido"
+     },
+     {
+      "en": {
+       "palabra": "apruebas",
+       "desde_s": 9.53
+      },
+      "que": "tú apruebas el plan"
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "desde": 10.386,
+   "hasta": 31.276,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "no preguntamos solamente qué debería hacer sino que preguntamos qué cosa podría salir mal qué pasa si dejamos una cantidad vacía por ejemplo o qué pasa si alguien intenta guardar dos veces o qué pasaría si el sistema no puede guardar el pedido entonces según los registros de ese cambio se preparan pruebas para intentar encontrar todos esos problemas siempre se incluye una prueba de flujo al final y ahora sí",
+   "motivo": "Paso B: se piensa qué podría salir mal y cada riesgo lleva su prueba",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "click",
+     "en": {
+      "palabra": "mal",
+      "desde_s": 15.05
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "Paso B: se piensa qué podría salir mal y cada riesgo lleva su prueba",
+    "funcion_grafico": "sustitución de lo invisible",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "mal",
+       "desde_s": 15.05
+      },
+      "que": "paso B: ¿qué podría salir mal?"
+     },
+     {
+      "en": {
+       "palabra": "vacía",
+       "desde_s": 16.98
+      },
+      "que": "cantidad vacía"
+     },
+     {
+      "en": {
+       "palabra": "veces",
+       "desde_s": 20.18
+      },
+      "que": "guardar dos veces"
+     },
+     {
+      "en": {
+       "palabra": "pruebas",
+       "desde_s": 25.66
+      },
+      "que": "una prueba por riesgo"
+     },
+     {
+      "en": {
+       "palabra": "flujo",
+       "desde_s": 29.7
+      },
+      "que": "y la del flujo principal"
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "desde": 31.626,
+   "hasta": 38.622,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "El programador escribe el código necesario para llevar a la realidad ese slice. No debería agregar funciones que no estaban en el plan.",
+   "motivo": "Paso C: el programador escribe solo lo que está en el plan",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "click",
+     "en": {
+      "palabra": "programador",
+      "desde_s": 31.81
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "Paso C: el programador escribe solo lo que está en el plan",
+    "funcion_grafico": "segmentación del contenido",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "programador",
+       "desde_s": 31.81
+      },
+      "que": "paso C: construir"
+     },
+     {
+      "en": {
+       "palabra": "agregar",
+       "desde_s": 36.93
+      },
+      "que": "nada fuera del plan"
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "desde": 38.972,
+   "hasta": 45.8,
+   "funcion": "DEMOSTRACION",
+   "texto_hablado": "Después se ejecutan los comandos apropiados para ese proyecto, se revisan los resultados y no basta con que alguien diga ya listo funciona,",
+   "motivo": "Paso D: se ejecutan los comandos y se revisan los resultados; decir que funciona no basta",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "click",
+     "en": {
+      "palabra": "comandos",
+      "desde_s": 40.12
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "Paso D: se ejecutan los comandos y se revisan los resultados; decir que funciona no basta",
+    "funcion_grafico": "segmentación del contenido",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "comandos",
+       "desde_s": 40.12
+      },
+      "que": "paso D: comprobar"
+     },
+     {
+      "en": {
+       "palabra": "basta",
+       "desde_s": 43.72
+      },
+      "que": "“listo, funciona” no basta"
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "desde": 46.15,
+   "hasta": 57.464,
+   "funcion": "REVELACION",
+   "texto_hablado": "Y además, una función nueva puede quedar apagada mediante un interruptor llamado feature flag. En palabra simple, el código está preparado, pero la función no se activa hasta que tú la revises y la apruebes.",
+   "motivo": "Feature flag: la función queda apagada hasta que tú la apruebes",
+   "capas": [],
+   "efectos": [],
+   "grafico": {
+    "idea": "Feature flag: la función queda apagada hasta que tú la apruebes",
+    "funcion_grafico": "sustitución de lo invisible",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "interruptor",
+       "desde_s": 49.52
+      },
+      "que": "un interruptor apagado"
+     },
+     {
+      "en": {
+       "palabra": "apruebes.",
+       "desde_s": 57.37
+      },
+      "que": "se enciende cuando lo apruebas"
+     }
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "desde": 57.814,
+   "hasta": 66.591,
+   "funcion": "PAYOFF",
+   "texto_hablado": "Entonces, al final, recibes un resumen, qué cosa cambió, qué pruebas hicieron y qué cosa falta por hacer. Y entonces decides si lo ajustas o si lo apruebas.",
+   "motivo": "Al final, un resumen: qué cambió, qué pruebas y qué falta; tú ajustas o apruebas",
+   "capas": [],
+   "efectos": [
+    {
+     "tipo": "pop",
+     "en": {
+      "palabra": "resumen,",
+      "desde_s": 59.32
+     }
+    }
+   ],
+   "grafico": {
+    "idea": "Al final, un resumen: qué cambió, qué pruebas y qué falta; tú ajustas o apruebas",
+    "funcion_grafico": "simplificación de datos",
+    "golpes": [
+     {
+      "en": {
+       "palabra": "resumen,",
+       "desde_s": 59.32
+      },
+      "que": "el resumen"
+     },
+     {
+      "en": {
+       "palabra": "falta",
+       "desde_s": 62.42
+      },
+      "que": "qué cambió, pruebas y qué falta"
+     },
+     {
+      "en": {
+       "palabra": "apruebas.",
+       "desde_s": 66.0
+      },
+      "que": "ajustas o apruebas"
+     }
+    ]
+   }
+  }
+ ]
+}

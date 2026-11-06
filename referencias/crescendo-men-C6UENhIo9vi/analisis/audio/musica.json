@@ -1,0 +1,27 @@
+{
+  "resto": "referencias\\crescendo-men-C6UENhIo9vi\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "voz": "referencias\\crescendo-men-C6UENhIo9vi\\analisis\\audio\\demucs\\htdemucs\\reference\\vocals.wav",
+  "duracion_s": 5.619,
+  "voz_ref_dbfs": -16.1,
+  "tramos": [
+    {
+      "desde_s": 0.5,
+      "tonal": 0.64,
+      "hasta_s": 5.5,
+      "pulso": 0.24,
+      "nivel_dbfs": -16.7,
+      "bajo_la_voz_db": 0.7
+    }
+  ],
+  "tempo_bpm": 107.1,
+  "cobertura": 0.89,
+  "hay_musica": true,
+  "bajo_la_voz": null,
+  "constantes": {
+    "nivel_bajo_voz_ref_db": 26,
+    "nivel_bajo_voz_ventana_db": 22,
+    "tonal_min": 0.45,
+    "pulso_min": 0.5,
+    "cobertura_min": 0.25
+  }
+}
