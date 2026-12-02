@@ -375,7 +375,9 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
   - Una herramienta del kit de pago (créditos o planes Pro) solo con el OK de Pablo, como el b-roll IA (A-050); siempre hay un camino local.
   - Un instalador de doble clic: revisa el PC, instala lo que falta, arma los entornos con versiones fijas, baja los modelos, instala el kit en su versión fija con su propio instalador, pide las claves del `.env` y la sesión de Flow, y termina con una prueba de humo. Correrlo dos veces no duplica nada. No instala: el agente de IA, la música con licencia de `sonidos/musica`.
   - Antes de cambiar la ruta de B10b, una prueba de capacidad sobre los mismos momentos de un video real, con el motor actual y con el kit: tiempo, gasto y cómo se ve. La prueba decide qué herramientas del kit entran.
-- Estado: en diseño. Sin probar: qué herramientas del kit corren bien en este PC sin GPU y en cuánto tiempo; cuánto pesan los modelos de ACE-Step.
+- Prueba de capacidad hecha el 2026-12-02 (mismos 38 s de un video real, mismo agente y encargo): A, el motor actual, 18 min 40 s y 1,43 USD, paneles de vidrio con mucho vacío; B, el kit elegido libremente, 7 min 30 s y 1,11 USD, tarjetas sobre el video (no usó las herramientas del kit: escribió su propia capa); C, motion-broll del kit, unos 10 min y 1,58 USD, cutaways a pantalla completa con una forma que se transforma, letra grande y cursor. Pablo eligió C ("Sí, C").
+- Se adopta, por la prueba: los gráficos del video son cutaways de motion-broll a pantalla completa (de 1,5 a 5 s, en los momentos con gráfico que decide B06); entre ellos se ve la persona. Los subtítulos y el fundido final los sigue poniendo el motor del ICM sobre el video con los cutaways. Ya no se recorta a la persona para los gráficos. Lo que la prueba dejó por arreglar se vuelve regla del encargo: márgenes seguros, ningún cuadro con una sola pieza chica en medio del vacío, entrada y salida de cada cutaway con transición, y cada momento con gráfico cubierto.
+- Estado: en construcción. Sin probar: un video entero de punta a punta con esta ruta; cuánto pesan los modelos de ACE-Step.
 
 ## Historial de cambios
 
