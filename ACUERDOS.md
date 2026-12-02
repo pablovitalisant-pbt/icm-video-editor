@@ -366,6 +366,17 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
   - Por defecto, un pedido va sin marca, sin logo, con 0 b-roll IA y todo el b-roll propio; los estilos los dice Pablo.
 - Comprobado el 2026-11-05 en la PC con archivos de prueba: la lista de pedidos, la lectura de los videos del pedido, el cambio de estado y el enlace (mismo hash, el original sigue). Sin probar: un pedido real de punta a punta.
 
+**A-056** (2026-12-02, Pablo) — Los gráficos animados se hacen con el kit de motion graphics de Pablo (`motion-graphics-pbt`), instalado aparte del ICM y usado por su ruta en una versión fija; el ICM y el kit se instalan juntos en cualquier PC con Windows con un solo instalador. Cambia A-039 en quién dibuja los gráficos, A-009 (el kit es la única dependencia fuera de esta carpeta) y, para los gráficos, A-025 y A-028.
+- (Pablo) "El ICM así como está hace unos gráficos horribles de muy pésima calidad. En cambio la skill ha hecho videos muy bonitos. Pero el ICM sí edita bien. Hay que mejorar sus gráficos animados." "Quiero que el ICM anime con la skill." "Si es necesario que solo funcione con Claude, pues que así sea." Dos cosas aparte, un solo instalador, el ICM usa el kit por su ruta y en una versión fija: "sí". Entran también la música generada (ACE-Step), la escucha del audio (earshot) y el criterio de movimiento (motion-design).
+- Se adopta:
+  - El ICM sigue editando como hoy (B01 a B10: cortes, ritmo, encuadre, color, voz, b-roll). Lo que cambia son los gráficos: B10b los hace con las herramientas del kit, elegidas con su guía de elección, sobre el video ya editado.
+  - El kit vive en su carpeta (variable `MG_ROOT`), no se copia al ICM. El ICM usa una versión fija del kit (un commit de su repositorio), la probada con el ICM; pasar a otra versión es un cambio que se prueba antes.
+  - Los gráficos pueden pedir un agente que lea las instrucciones del kit como skills (hoy, Claude): Pablo lo acepta. El resto del ICM sigue sin nombrar un programa.
+  - Una herramienta del kit de pago (créditos o planes Pro) solo con el OK de Pablo, como el b-roll IA (A-050); siempre hay un camino local.
+  - Un instalador de doble clic: revisa el PC, instala lo que falta, arma los entornos con versiones fijas, baja los modelos, instala el kit en su versión fija con su propio instalador, pide las claves del `.env` y la sesión de Flow, y termina con una prueba de humo. Correrlo dos veces no duplica nada. No instala: el agente de IA, la música con licencia de `sonidos/musica`.
+  - Antes de cambiar la ruta de B10b, una prueba de capacidad sobre los mismos momentos de un video real, con el motor actual y con el kit: tiempo, gasto y cómo se ve. La prueba decide qué herramientas del kit entran.
+- Estado: en diseño. Sin probar: qué herramientas del kit corren bien en este PC sin GPU y en cuánto tiempo; cuánto pesan los modelos de ACE-Step.
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -413,3 +424,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-28 — A-053 correcciones del cliente sobre un video entregado: vueltas de B11 anotadas en `correcciones/cliente-<N>.md`, nueva entrega sin perder `FINAL-v<N>.mp4`.
 - 2026-11-05 — A-054 el video final de un cliente del agente de ventas se copia en B12 a su carpeta de entrega (`entrega_andres` de `video.md`, que B01 saca por el hash del material).
 - 2026-11-05 — A-055 el agente de ventas y este ICM se coordinan por el pedido (`brief.md` y `cambios.md` del cliente): "edita / corrige el pedido de <negocio>", estado del pedido y entrega en su carpeta.
+- 2026-12-02 — A-056 los gráficos animados los hace el kit de motion graphics, instalado aparte y usado por su ruta en una versión fija; instalador de doble clic para el ICM y el kit.
