@@ -1,0 +1,22 @@
+{
+  "id": "dra-ariherrera-DVBxPUPjdyX",
+  "origen": {
+    "tipo": "url",
+    "url": "https://www.instagram.com/reel/DVBxPUPjdyX/",
+    "titulo": "Video by dra.ariherrera",
+    "canal": "dra.ariherrera",
+    "fecha_publicacion": "2026-02-21",
+    "vistas_al_ingresar": null,
+    "duracion_informada_s": null
+  },
+  "fecha_ingesta": "2026-11-06",
+  "archivo": "reference.mp4",
+  "formato_descargado": "dash-1243316903875858v+dash-1923933494890750a",
+  "tamano_bytes": 7125504,
+  "sha256": "322ADE2CCC64527651A3459F58E8D106C9E1E0FC73D3A0A688A1DCCD59E885A3",
+  "duracion_medida_s": 60.566667,
+  "video": {"codec": "h264", "ancho": 720, "alto": 1280, "fps": "30/1"},
+  "audio": {"codec": "aac", "sample_rate": 44100, "canales": 2},
+  "validacion": "ok: H.264 + AAC; Instagram no informa duracion (NA), no hay contra que comparar",
+  "musica_declarada": "si"
+}

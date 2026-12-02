@@ -1,0 +1,106 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\dra-ariherrera-DVBxPUPjdyX\\reference.mp4",
+  "desde": 0.0,
+  "hasta": 60.566667,
+  "umbral": 4.0,
+  "n_cuadros_medidos": 1817,
+  "eventos": [
+    {
+      "n": 1,
+      "inicio_s": 5.066667,
+      "fin_s": 5.133333,
+      "pico_s": 5.1,
+      "pico": 15.989,
+      "n_cuadros": 3,
+      "clase": "animacion",
+      "palabra_antes": "Ari.",
+      "palabra_despues": "Rachel,",
+      "delta_palabra_ms": -214
+    },
+    {
+      "n": 2,
+      "inicio_s": 5.866667,
+      "fin_s": 5.933333,
+      "pico_s": 5.9,
+      "pico": 13.412,
+      "n_cuadros": 3,
+      "clase": "animacion",
+      "palabra_antes": "Ari.",
+      "palabra_despues": "Rachel,",
+      "delta_palabra_ms": 147
+    },
+    {
+      "n": 3,
+      "inicio_s": 8.733333,
+      "fin_s": 8.733333,
+      "pico_s": 8.733333,
+      "pico": 4.804,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "Ortoncia?",
+      "palabra_despues": "No,",
+      "delta_palabra_ms": 122
+    },
+    {
+      "n": 4,
+      "inicio_s": 10.233333,
+      "fin_s": 10.233333,
+      "pico_s": 10.233333,
+      "pico": 4.808,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "paniquié",
+      "palabra_despues": "porque",
+      "delta_palabra_ms": 243
+    },
+    {
+      "n": 5,
+      "inicio_s": 20.766667,
+      "fin_s": 20.766667,
+      "pico_s": 20.766667,
+      "pico": 53.15,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "aceptar.",
+      "palabra_despues": "¿Cómo",
+      "delta_palabra_ms": 13
+    },
+    {
+      "n": 6,
+      "inicio_s": 21.9,
+      "fin_s": 21.9,
+      "pico_s": 21.9,
+      "pico": 28.545,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "proceso?",
+      "palabra_despues": "Ya",
+      "delta_palabra_ms": 1
+    },
+    {
+      "n": 7,
+      "inicio_s": 42.466667,
+      "fin_s": 42.466667,
+      "pico_s": 42.466667,
+      "pico": 5.047,
+      "n_cuadros": 1,
+      "clase": "corte",
+      "palabra_antes": "¿Y",
+      "palabra_despues": "cómo",
+      "delta_palabra_ms": -35
+    }
+  ],
+  "quietos": [],
+  "resumen": {
+    "n_eventos": 7,
+    "n_quietos": 0,
+    "n_cortes": 5,
+    "n_animaciones": 2,
+    "eventos_por_minuto": 6.935,
+    "mediana_entre_eventos_s": 2.183,
+    "s_quietos": 0
+  },
+  "hojas": [
+    "hojas/eventos_01.png"
+  ]
+}

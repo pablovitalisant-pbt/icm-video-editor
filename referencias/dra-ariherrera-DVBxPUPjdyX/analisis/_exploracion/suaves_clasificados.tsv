@@ -1,0 +1,10 @@
+n	t	tipo	clase	que
+1	11.5	pico	JUMP_CUT	salto de toma en el mismo encuadre (cabeza cambia de posicion)
+2	32.8	pico	JUMP_CUT	salto de toma en el mismo encuadre
+3	37.0	pico	FRASE_SALE	sale de golpe la frase clave 'termine muy rapido' y vuelve la palabra suelta
+4	39.07	pico	FRASE_SALE	sale la frase clave 'no tuve mucho dolor'
+5	44.07	pico	FRASE_SALE	sale la pregunta 'Y como se siente ahora con el resultado?' (signo ? grande rosa)
+6	44.73	pico	JUMP_CUT	salto de toma entre 'Feliz.' y 'O sea'
+7	49.13	pico	JUMP_CUT	salto de toma en el mismo encuadre
+8	52.83	pico	FRASE_SALE	sale la frase clave 'No me puedo dejar de ver en el espejo'
+9	60.23	pico	FUNDIDO_NEGRO	la imagen se oscurece al final (fundido de salida)

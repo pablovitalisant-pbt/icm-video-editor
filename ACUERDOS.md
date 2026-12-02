@@ -356,7 +356,15 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
   - B01 identifica al cliente por el material, no por nombres: busca los videos del material, por tamaño y hash, en `prospectos/*/material/` del agente de ventas (lo que Pablo baja de WhatsApp es el mismo archivo que guardó el agente). Un solo id: `entrega_andres` es su carpeta `prospectos/<id>/entregas`; ninguno o más de uno: `ninguna`. El negocio y el número van en el "Decidí yo" de B05, donde Pablo lo corrige.
   - (Pablo, 2026-11-05) Que nunca se le envíe el video al cliente equivocado. Por eso no se usa el nombre: medido ese día, el nombre de la carpeta de Amalia Luna no coincidía con ningún negocio y el hash la encontró como "Pilates + Ballet + Barré".
   - B12, con el QA en `ok`, copia `FINAL.mp4` a esa carpeta con un nombre que no se repite (`<id>-<AAAAMMDD-HHMM>.mp4`), así una corrección del cliente (A-053) nunca pisa una entrega anterior. El agente de ventas lo detecta y lo envía.
-- Sin probar: la copia de B12 con un video real.
+- Comprobado el 2026-11-05 con un video real: B12 dejó `podologia-angie-reel-20261105-2325.mp4` en la carpeta de entrega del cliente y el agente de ventas se lo envió a las 23:27.
+
+**A-055** (2026-11-05, Pablo) — El agente de ventas y este ICM se coordinan por un pedido escrito, no por Pablo de mensajero.
+- (Pablo) Quiere que los dos agentes trabajen coordinados con menos fricción. Eligió que el editor lo siga iniciando él, con solo "edita el pedido de <negocio>" (opción A), y dejó para después que arranque solo (opción B), cuando los estilos se puedan elegir sin su intervención.
+- Se adopta:
+  - El pedido es `material/brief.md` de la carpeta del cliente en el agente de ventas (lo escribe ese agente al recibir el material): `estado_edicion` (`pendiente`, `en_edicion`, `entregado`, `correccion_pendiente`), `video_editor`, los videos del pedido, lo que pidió el cliente y su referencia. Las correcciones son las rondas de `cambios.md` de esa carpeta.
+  - Este ICM toma el material de ahí con enlaces (sin copiar ni tocar los originales), lleva lo pedido a `video.md` (`pedido_cliente`, que B05 respeta) y entrega en la carpeta `entregas` de ese cliente (A-054, sin buscar por hash). Solo cambia `estado_edicion` y `video_editor` del pedido.
+  - Por defecto, un pedido va sin marca, sin logo, con 0 b-roll IA y todo el b-roll propio; los estilos los dice Pablo.
+- Comprobado el 2026-11-05 en la PC con archivos de prueba: la lista de pedidos, la lectura de los videos del pedido, el cambio de estado y el enlace (mismo hash, el original sigue). Sin probar: un pedido real de punta a punta.
 
 ## Historial de cambios
 
@@ -404,3 +412,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-10-28 — A-052 un video sin voz se edita por la misma ruta: el texto en pantalla narra (sus palabras toman el lugar de las dichas en `cortes.json`) y la música es el audio.
 - 2026-10-28 — A-053 correcciones del cliente sobre un video entregado: vueltas de B11 anotadas en `correcciones/cliente-<N>.md`, nueva entrega sin perder `FINAL-v<N>.mp4`.
 - 2026-11-05 — A-054 el video final de un cliente del agente de ventas se copia en B12 a su carpeta de entrega (`entrega_andres` de `video.md`, que B01 saca por el hash del material).
+- 2026-11-05 — A-055 el agente de ventas y este ICM se coordinan por el pedido (`brief.md` y `cambios.md` del cliente): "edita / corrige el pedido de <negocio>", estado del pedido y entrega en su carpeta.

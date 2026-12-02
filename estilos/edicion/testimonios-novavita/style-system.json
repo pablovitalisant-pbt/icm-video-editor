@@ -1,0 +1,299 @@
+{
+ "estilo": "testimonios-novavita",
+ "fuente": "EDITING_STYLE.md de este estilo (A07), medidas.json, referencias/dra-ariherrera-DVBxPUPjdyX y _sistema/formatos/reel.md. Colores por rol de la identidad de clinicanovavita.com (pedido de Pablo, 2026-11-06) en vez del rosa del referente; la marca de cada video los reemplaza en B07. Las claves que el referente no tiene se copian del modelo (servicios-digitales-pbt-jack-roberts).",
+ "tratamiento_graficos": "tarjetas",
+ "colores": {
+  "acento_principal": "#00B3AF",
+  "fondo_oscuro": "#0C1F24",
+  "fondo_claro": "#F6FAFA",
+  "texto_sobre_oscuro": "#FFFFFF",
+  "texto_sobre_claro": "#31576A",
+  "texto_secundario": "#5B6E78",
+  "acento_secundario": "#7FD9D4",
+  "linea": "#8FA3AC",
+  "positivo": "#14C3BC",
+  "negativo": "#D7263D",
+  "texto_sobre_acento": "#FFFFFF",
+  "apagado_fondo": "#EAF2F4",
+  "apagado_borde": "#D8F0EE",
+  "apagado_texto": "#5B6E78"
+ },
+ "tipografias": {
+  "titulos": {
+   "familia": "DM Sans",
+   "peso": 800,
+   "mayusculas": false,
+   "archivo": "fuentes/DMSans-wght.ttf",
+   "rango_peso": "100 1000"
+  },
+  "texto": {
+   "familia": "DM Sans",
+   "pesos": [
+    300,
+    700
+   ],
+   "archivo": "fuentes/DMSans-wght.ttf",
+   "rango_peso": "100 1000"
+  },
+  "manuscrita": {
+   "familia": "Great Vibes",
+   "peso": 400,
+   "mayusculas": false,
+   "archivo": "fuentes/GreatVibes-Regular.ttf",
+   "rango_peso": "400 400"
+  },
+  "nota": "EDITING_STYLE §5: sans geometrica en tres pesos (negrita, extra negrita, fina) + manuscrita para la palabra de la emocion. DM Sans es la letra de clinicanovavita.com (agregada a _sistema/fuentes el 2026-11-06); la manuscrita del referente no esta en _sistema/fuentes: Great Vibes es la mas cercana (ajustar al ver el primer render)."
+ },
+ "formatos": {
+  "reel": {
+   "ancho": 1080,
+   "alto": 1920,
+   "fps": 30,
+   "zona_segura": {
+    "x0": 65,
+    "x1": 1015,
+    "y0": 270,
+    "y1": 1250
+   },
+   "frase_clave": {
+    "banda_y": [
+     1000,
+     1240
+    ],
+    "ancho_max": 950,
+    "linea_fuerte_px": 124,
+    "linea_chica_px": 60,
+    "max_palabras_por_linea": 3,
+    "max_lineas_fuertes": 2,
+    "sombra": {
+     "color": "rgba(0,0,0,0.45)",
+     "desenfoque_px": 14
+    }
+   },
+   "contador": {
+    "cifra_px": 200,
+    "etiqueta_px": 64,
+    "centro_y": 820
+   },
+   "panel": {
+    "y": [
+     270,
+     960
+    ],
+    "margen_x": 65,
+    "cara_y": [
+     1050,
+     1200
+    ],
+    "nota": "EDITING_STYLE §12: pantalla partida; el fondo del grafico cubre y 0-960, el contenido va en y 270-960; la persona debajo con la cara hacia y 1050-1200",
+    "fondo": "fondo_claro"
+   },
+   "grafico": {
+    "centro_y": [
+     500,
+     1100
+    ]
+   },
+   "rotulo_enlace": {
+    "texto_px": 56,
+    "relleno_px": [
+     22,
+     36
+    ],
+    "radio_px": 4,
+    "espaciado_em": 0.02,
+    "centro_y": 1150,
+    "logo_ancho_px": 360,
+    "logo_separacion_px": 24
+   },
+   "persona": {
+    "ojos_y": [
+     560,
+     760
+    ],
+    "nota": "perfil reel: ojos de la persona a pantalla completa"
+   },
+   "subtitulos": {
+    "activo": true,
+    "palabras_max": 3,
+    "caracteres_max": 18,
+    "pausa_corte_s": 0.3,
+    "mayusculas": false,
+    "quitar_puntuacion": false,
+    "sostener_s": 0.2,
+    "fuente": "DM Sans",
+    "peso": 700,
+    "letra_px": 75,
+    "color": "#FFFFFF",
+    "color_activa": null,
+    "caja": null,
+    "contorno": null,
+    "sombra": {
+     "color": "rgba(0,0,0,0.45)",
+     "blur": 14,
+     "dx": 0,
+     "dy": 2
+    },
+    "aparicion": "palabra",
+    "color_fuerte": "#00B3AF",
+    "peso_fuerte": 900,
+    "animacion": "corte",
+    "ancho_max": 900,
+    "centro_y_partida": 1100,
+    "centro_y_completa": 1100,
+    "nota": "EDITING_STYLE §5: 1-3 palabras, tipo oracion, blanca negrita con sombra, sin caja; la palabra fuerte de la frase clave en acento_principal y mas gruesa. letra_px ~4 % del alto y centro_y ~ y 715/1280 del referente llevado a 1920 (ajustar en el primer render). caracteres_max, pausa_corte_s y sostener_s no medidos: valores iniciales."
+   },
+   "tarjeta": {
+    "centro_y": 380,
+    "foto_px": 160,
+    "borde_px": 6,
+    "titulo_px": 80,
+    "subtitulo_px": 40,
+    "separacion_px": 24,
+    "nota": "copiado del modelo"
+   },
+   "tarjetas": {
+    "radio_px": 16,
+    "borde_px": 4,
+    "sombra_px": 10,
+    "relleno_titulos_px": [
+     18,
+     32,
+     6,
+     32
+    ],
+    "relleno_texto_px": [
+     12,
+     28,
+     12,
+     12
+    ],
+    "giros_deg": [
+     1.5,
+     -1,
+     2,
+     -1.5
+    ],
+    "pildora": {
+     "radio_px": 999,
+     "relleno_px": [
+      12,
+      32
+     ],
+     "giro_deg": -2
+    },
+    "circulo_px": 92,
+    "icono_px": 64,
+    "separacion_px": 16,
+    "escalon_px": 60,
+    "nota": "copiado del modelo (lo leen componentes de Remotion que el editor ya no usa)"
+   }
+  }
+ },
+ "animacion": {
+  "entrada_video": {
+   "desenfoque_s": 0.1
+  },
+  "palabra": {
+   "entrada_cuadros": 3,
+   "desenfoque_px": 8,
+   "recentrado_s": 0.15
+  },
+  "salida_frase": {
+   "cuadros": 1,
+   "desenfoque_px": 0
+  },
+  "pop": {
+   "s": 0.13,
+   "escala_max": 1.0
+  },
+  "escalonado": {
+   "entre_items_s": 0.25,
+   "item_s": 0.2
+  },
+  "maquina_de_escribir": {
+   "caracteres_por_s": 30
+  },
+  "asentamiento": {
+   "escala_inicial": 1.05,
+   "s": 0.4,
+   "curva": "freno"
+  },
+  "contador": {
+   "entrada_desenfoque_s": 0.1,
+   "conteo_s": 1.0,
+   "curva": "freno"
+  },
+  "brillo": {
+   "s": 0.6
+  },
+  "jump_cut": {
+   "escala_min": 1.0,
+   "escala_max": 1.7,
+   "escala_cerrada": 1.7,
+   "nota": "EDITING_STYLE §4 y §17: jump cuts en el mismo encuadre (escala 1); el primer plano cerrado de la reaccion emotiva ~170 % (9,4-10,2 s del referente), una vez por reel (ajustar en el primer render)"
+  },
+  "zoom_enfasis": {
+   "escala_final": 1.0,
+   "s": 0.0,
+   "curva": "freno",
+   "nota": "EDITING_STYLE §17: sin zoom animado"
+  },
+  "transicion_luz": {
+   "s": 0.5,
+   "nota": "EDITING_STYLE §8: destello claro de entrada a la tarjeta de pregunta, ~0,5 s"
+  },
+  "fundido_final": {
+   "s": 0.3
+  }
+ },
+ "numeros": {
+  "separador_miles": ".",
+  "separador_decimal": ",",
+  "nota": "formato chileno (A-008: publico hispanohablante de Pablo)"
+ },
+ "audio": {
+  "voz": {
+   "lufs": -14.2,
+   "lra_max": 2.6,
+   "lra_min": 1.6,
+   "tp_max": -1.0,
+   "nota": "EDITING_STYLE §11; medidas.json voz.lufs -14,2, voz.lra 2,1"
+  },
+  "musica": {
+   "nivel_db": -13.9,
+   "ducking_db": 0,
+   "entra_s": 0.0,
+   "fundido_entrada_s": 0.5,
+   "fundido_salida_s": 1.5,
+   "nota": "EDITING_STYLE §10: musica todo el video, 13,9 dB bajo la voz (medidas.json musica.bajo_la_voz_db), ducking no medido; caracter pop suave, calido y optimista, ~120 bpm"
+  },
+  "sfx": {
+   "niveles_db": {
+    "whoosh": -18,
+    "magia": -20
+   },
+   "nota": "EDITING_STYLE §9: casi sin efectos (1/min); whoosh suave en la entrada del nombre; magia opcional y muy bajo en la tarjeta de pregunta. Valores iniciales: ajustar al oir el primer render.",
+   "sincronia_s": -0.17
+  }
+ },
+ "montaje": {
+  "pausa_max_s": 0.2,
+  "pausa_deja_s": 0.15,
+  "pps_objetivo": 3.21,
+  "velocidad_max": 1.15,
+  "nota": "A-041: de medidas.json (mediana de habla.pausa_p90_s 0,2 y habla.palabras_por_s 3,21)"
+ },
+ "color": {
+  "objetivo": {
+   "luma_media": 0.253,
+   "contraste": 0.531,
+   "saturacion": 0.273,
+   "temperatura": 0.054,
+   "tinte": -0.03,
+   "vineta": 0.695
+  },
+  "fuerza": 0.8,
+  "nota": "A-041: mediana de color.* de medidas.json"
+ }
+}

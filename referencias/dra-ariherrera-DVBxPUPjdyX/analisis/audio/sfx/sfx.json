@@ -1,0 +1,82 @@
+{
+  "archivo": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\dra-ariherrera-DVBxPUPjdyX\\analisis\\audio\\demucs\\htdemucs\\reference\\no_vocals.wav",
+  "umbral": 18.0,
+  "base_db": 38.864,
+  "bandas": {
+    "sub": [
+      20,
+      150
+    ],
+    "medio": [
+      150,
+      3000
+    ],
+    "agudo": [
+      3000,
+      16000
+    ]
+  },
+  "sonidos": [
+    {
+      "n": 1,
+      "pico_s": 5.1,
+      "sobre_base_db": 26.251,
+      "banda": "agudo",
+      "inicio_s": 4.9,
+      "dur_s": 0.35,
+      "evento_cercano": {
+        "origen": "evento",
+        "n": 1,
+        "t": 5.066667
+      },
+      "delta_evento_ms": 167,
+      "palabra_antes": "Ari.",
+      "palabra_despues": "Rachel,",
+      "delta_palabra_ms": -47
+    },
+    {
+      "n": 2,
+      "pico_s": 35.0,
+      "sobre_base_db": 18.545,
+      "banda": "agudo",
+      "inicio_s": 34.95,
+      "dur_s": 0.1,
+      "evento_cercano": null,
+      "delta_evento_ms": null,
+      "palabra_antes": "me",
+      "palabra_despues": "fue",
+      "delta_palabra_ms": -2
+    },
+    {
+      "n": 3,
+      "pico_s": 38.35,
+      "sobre_base_db": 22.364,
+      "banda": "agudo",
+      "inicio_s": 38.35,
+      "dur_s": 0.05,
+      "evento_cercano": {
+        "origen": "suave",
+        "n": 4,
+        "t": 39.066667
+      },
+      "delta_evento_ms": 717,
+      "palabra_antes": "mucho",
+      "palabra_despues": "dolor,",
+      "delta_palabra_ms": 40
+    }
+  ],
+  "resumen": {
+    "n": 3,
+    "por_banda": {
+      "sub": 0,
+      "medio": 0,
+      "agudo": 3
+    },
+    "con_evento_cercano": 2,
+    "en_primeros_35s": 2,
+    "mediana_delta_evento_ms": 442.0
+  },
+  "hojas": [
+    "hojas/sfx_01.png"
+  ]
+}

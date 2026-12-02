@@ -1,8 +1,0 @@
-La inteligencia artificial no elimina la necesidad de dirección, sino que la cambia.
-el cambio de paradigma
-hasta hace muy poco si tenías una idea para un software tenías básicamente dos alternativas O aprendías a programar o buscabas a alguien que supiera programar.
-Y ese segundo camino normalmente significaba explicarle tu idea a un programador,
-esperar a que tuviera tiempo, pagarle y después empezar a corregir cosas.
-Hoy tienes una posibilidad completamente diferente. La inteligencia artificial puede asumir buena parte del trabajo técnico necesario para construir software.
-Yo no pretendo que seas ni que te conviertas en programador. Yo no lo soy.
-pero te voy a enseñar a dirigir un equipo de inteligencias artificiales que van a construir tu producto de manera profesional, tal como lo haría un equipo de desarrolladores senior.

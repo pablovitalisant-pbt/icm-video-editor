@@ -1,0 +1,106 @@
+{
+  "video": "C:\\Users\\pablo\\Documents\\icm-video-editor\\referencias\\dra-ariherrera-DVBxPUPjdyX\\reference.mp4",
+  "umbral": 4.0,
+  "criterios": {
+    "pico_min_puntaje": 1.5,
+    "pico_vecino_factor": 0.35,
+    "pico_lejos_evento_s": 0.5,
+    "gradual_ventana_s": 0.5,
+    "gradual_suma_min": 6.0,
+    "gradual_lejos_s": 0.6,
+    "pico_pausa_s": 0.12,
+    "gradual_pausa_s": 0.1,
+    "gradual_ventana_cuadros": 15
+  },
+  "suaves": [
+    {
+      "tipo": "pico",
+      "t": 11.5,
+      "puntaje": 1.68,
+      "n": 1,
+      "palabra_antes": "yo",
+      "palabra_despues": "no",
+      "delta_palabra_ms": 56
+    },
+    {
+      "tipo": "pico",
+      "t": 32.8,
+      "puntaje": 2.325,
+      "n": 2,
+      "palabra_antes": "y",
+      "palabra_despues": "pues",
+      "delta_palabra_ms": -254
+    },
+    {
+      "tipo": "pico",
+      "t": 37.0,
+      "puntaje": 2.05,
+      "n": 3,
+      "palabra_antes": "rápido,",
+      "palabra_despues": "no",
+      "delta_palabra_ms": -752
+    },
+    {
+      "tipo": "pico",
+      "t": 39.066667,
+      "puntaje": 2.277,
+      "n": 4,
+      "palabra_antes": "solo",
+      "palabra_despues": "cuando",
+      "delta_palabra_ms": -17
+    },
+    {
+      "tipo": "pico",
+      "t": 44.066667,
+      "puntaje": 2.193,
+      "n": 5,
+      "palabra_antes": "resultado?",
+      "palabra_despues": "Feliz.",
+      "delta_palabra_ms": 286
+    },
+    {
+      "tipo": "pico",
+      "t": 44.733333,
+      "puntaje": 2.801,
+      "n": 6,
+      "palabra_antes": "Feliz.",
+      "palabra_despues": "O",
+      "delta_palabra_ms": 20
+    },
+    {
+      "tipo": "pico",
+      "t": 49.133333,
+      "puntaje": 1.642,
+      "n": 7,
+      "palabra_antes": "raro,",
+      "palabra_despues": "pero",
+      "delta_palabra_ms": 194
+    },
+    {
+      "tipo": "pico",
+      "t": 52.833333,
+      "puntaje": 1.698,
+      "n": 8,
+      "palabra_antes": "despejo,",
+      "palabra_despues": "me",
+      "delta_palabra_ms": 5
+    },
+    {
+      "tipo": "pico",
+      "t": 60.233333,
+      "puntaje": 1.948,
+      "n": 9,
+      "palabra_antes": "veo",
+      "palabra_despues": "mejor.",
+      "delta_palabra_ms": 88
+    }
+  ],
+  "resumen": {
+    "n": 9,
+    "n_picos": 9,
+    "n_graduales": 0
+  },
+  "hojas": [
+    "hojas/suaves_01.png"
+  ]
+}

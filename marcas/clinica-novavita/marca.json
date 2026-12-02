@@ -1,0 +1,28 @@
+{
+ "dueño": "Clínica Nova Vita",
+ "fuente": "https://www.clinicanovavita.com/ (captura 1280x2400 y CSS del sitio, 2026-11-06) y la copia local del sitio en C:\\Users\\pablo\\Documents\\Clinica Nova Vita\\sitio-web\\index.html",
+ "colores": {
+  "acento_principal": {"hex": "#00B3AF", "en_la_web": "teal de marca: fondo de los botones solidos y de la banda del wordmark; enfasis de textos (medido 32.933 px en la captura)"},
+  "fondo_oscuro": {"hex": "#24485A", "en_la_web": "secciones oscuras (--teal-mid); el panel oscuro es un degradado #3E6B7E -> #31576A"},
+  "fondo_claro": {"hex": "#F6FAFA", "en_la_web": "fondo de la pagina (color mas usado de la captura)"},
+  "texto_sobre_oscuro": {"hex": "#FFFFFF", "en_la_web": "texto sobre teal y sobre las secciones oscuras"},
+  "texto_sobre_claro": {"hex": "#31576A", "en_la_web": "titulares (azul pizarra Nova Vita, --ink)"},
+  "texto_secundario": {"hex": "#5B6E78", "en_la_web": "parrafos y textos de apoyo (--ink-soft)"},
+  "acento_secundario": {"hex": "#029A94", "en_la_web": "teal oscuro del boton al pasar el mouse (--accent-dark)"},
+  "linea": {"hex": "#D8F0EE", "en_la_web": "bordes y separadores suaves cool (--card-blue); la web usa ademas rgba(49,87,106,.05)"},
+  "positivo": {"hex": "#1FA855", "en_la_web": "no existe en la web: verde elegido para que combine con el teal (marca de una mejora o un resultado)"},
+  "negativo": {"hex": "#D64545", "en_la_web": "no existe en la web: rojo elegido para la X y la flecha abajo, templado para el teal"}
+ },
+ "tipografias": {
+  "titulos": {"familia": "DM Sans", "archivo": "fuentes/DMSans-wght.ttf", "rango_peso": "100 1000", "pesos": [500, 600, 700], "origen": "Google Fonts (el sitio carga DM Sans 300-700; el archivo tiene el eje optico 9-40 y el eje de peso 100-1000)", "uso_en_video": "titulos y frases clave: 600-700, tracking -0,02 em"},
+  "texto": {"familia": "DM Sans", "archivo": "fuentes/DMSans-wght.ttf", "rango_peso": "100 1000", "pesos": [300, 400, 500], "origen": "Google Fonts (misma familia del sitio)", "uso_en_video": "cuerpo, rotulos y textos de graficos: 400; el wordmark va en 300 con tracking +0,045 em"}
+ },
+ "boton_web": {"fondo": "#00B3AF", "texto": "#FFFFFF, DM Sans 600, 16 px, tipo oracion (no mayusculas)", "radio": "999 px (pill)", "uso_en_video": "modelo del rotulo de enlace (CTA)"},
+ "logos": {
+  "sobre_claro": "logo-novavita-icono.png (180x180: cuadrado teal con la marca en blanco; es el apple-touch-icon de la web)",
+  "sobre_oscuro": "logo-novavita-blanco.png (180x180: la marca sola en blanco con fondo transparente, sacada del cuadrado teal)",
+  "wordmark": "\"nova vita\" en DM Sans 300, tracking +0,045 em, color #575756, con una banda teal #00B3AF debajo con \"MEDICINA REGENERATIVA\" en blanco 600, tracking +0,22 em (es texto, no imagen: se rearma en el video)",
+  "foto_dueño": "foto-dra-katerina-mera.jpg (475x547, la Dra. Katerina Mera) y logo-novavita-celda.png (120x120, la misma marca del encabezado del sitio)"
+ },
+ "tono_visual_web": "claro y clinico: fondo casi blanco con tinte teal, titulares en azul pizarra, un solo teal vivo en botones y detalles, tarjetas blancas suaves con sombra baja, formas redondeadas (pill y radios de 20-28 px)"
+}

@@ -1,0 +1,151 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face{font-family:'DMSans';src:url('../../../../_sistema/fuentes/DMSans-wght.ttf');font-weight:100 1000;font-display:block}
+  @font-face{font-family:'GreatVibes';src:url('../../../../_sistema/fuentes/GreatVibes-Regular.ttf');font-weight:400;font-display:block}
+  html,body{margin:0;background:transparent}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { springDe, clamp } from '../../../../_sistema/motor/anima.mjs';
+import { cargarPictogramas } from '../../../../_sistema/motor/pictogramas.mjs';
+
+const g = document.getElementById('c').getContext('2d');
+// pictogramas (guia 9): peso regular, linea teal sobre circulo menta
+const pics = cargarPictogramas('../../../../_sistema/hyperframes/iconos/iconos-regular.svg');
+let PIC = null;
+const AN = 1080, AL = 1920, MX = 65;
+const letras = Promise.all([
+  ...[300, 600, 800].map((w) => document.fonts.load(`${w} 64px "DMSans"`)),
+  document.fonts.load('400 64px "GreatVibes"'),
+]);
+// colores (guia 4)
+const TEAL = '#00B3AF', TEAL_OSC = '#029A94', PIZARRA = '#31576A', GRIS = '#5B6E78';
+const MENTA = '#DFF5F3', MENTA_LUZ = '#7FD9D4', FONDO = '#F6FAFA', BLANCO = '#FFFFFF';
+
+let cuadro = null;
+let BAJA = 500;
+const e = (t, d, tipo) => clamp(springDe(t - d, tipo === undefined ? 'ui' : tipo));
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
+
+function redondo(x, y, w, h, r) {
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function texto(s, x, y, peso, tam, color, o = {}) {
+  g.font = `${peso} ${tam}px "${o.fuente || 'DMSans'}"`;
+  g.fillStyle = color; g.textAlign = o.alineado || 'left'; g.textBaseline = 'alphabetic';
+  g.letterSpacing = `${o.track || 0}px`; g.fillText(s, x, y); g.letterSpacing = '0px';
+  const w = g.measureText(s).width; return w;
+}
+function mancha(cx, cy, r, color, a) {
+  const gl = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+  gl.addColorStop(0, rgba(color, a)); gl.addColorStop(1, rgba(color, 0));
+  g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+}
+// aire (guia 7): fondo claro con luz menta que deriva lento
+function fondoClaro(t, fase) {
+  g.fillStyle = FONDO; g.fillRect(0, 0, AN, AL);
+  mancha(220 + 90 * Math.sin(t * 0.45 + fase), 520, 560, MENTA_LUZ, 0.30);
+  mancha(900 + 80 * Math.sin(t * 0.33 + 2 + fase), 1150, 620, TEAL, 0.14);
+  mancha(540, 1750, 700, MENTA, 0.9);
+}
+// material (guia 1): tarjeta blanca o menta, radio 48, sombra pizarra suave
+function tarjeta(x, y, w, h, a, color) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = clamp(a);
+  g.shadowColor = 'rgba(49,87,106,0.20)'; g.shadowBlur = 60; g.shadowOffsetY = 24;
+  g.beginPath(); redondo(x, y, w, h, 48); g.fillStyle = color || BLANCO; g.fill();
+  g.restore();
+}
+// ceja (guia 5): raya corta + etiqueta teal en mayusculas
+function ceja(s, x, y, a) {
+  g.save(); g.globalAlpha = clamp(a);
+  g.fillStyle = TEAL; g.fillRect(x, y - 13, 44, 4);
+  texto(s, x + 62, y, 600, 36, TEAL, { track: 6 });
+  g.restore();
+}
+// pictograma en circulo menta (guia 9)
+function icono(nombre, cx, cy, r, a, oscuro) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = clamp(a);
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = oscuro ? 'rgba(255,255,255,0.18)' : MENTA; g.fill();
+  const px = Math.round(r * 1.25);
+  g.drawImage(PIC.imagen(nombre, { px, linea: oscuro ? BLANCO : TEAL }), cx - px / 2, cy - px / 2);
+  g.restore();
+}
+// palabras que entran de a una (guia 8): fundido + subida corta, escalon de 0,045 s
+function palabras(lista, x, y, t, d0) {
+  let cx = x;
+  lista.forEach((p, i) => {
+    const a = e(t, d0 + i * 0.045);
+    g.font = `${p.peso} ${p.tam}px "${p.fuente || 'DMSans'}"`;
+    g.letterSpacing = p.fuente ? '0px' : `${-0.03 * p.tam}px`;
+    const w = g.measureText(p.s).width;
+    g.save(); g.globalAlpha = a;
+    g.fillStyle = p.color; g.textAlign = 'left'; g.fillText(p.s, cx, y + 12 * (1 - a));
+    g.restore(); g.letterSpacing = '0px';
+    cx += w + (p.esp === undefined ? 22 : p.esp);
+  });
+}
+
+// Pieza 1 (0-2 s): una palabra clave. Tarjeta blanca arriba con la mezcla tipografica (guia 2 y 5);
+// la persona debajo, sobre el fondo claro.
+function pieza1(t) {
+  BAJA = 340;
+  fondoClaro(t, 0);
+  const dy = 40 * (1 - e(t, 0));
+  const x = MX, y = 290 + dy, w = AN - 2 * MX, h = 470;
+  tarjeta(x, y, w, h, e(t, 0));
+  ceja('LO QUE SINTIÓ', x + 60, y + 96, e(t, 0.10));
+  palabras([{ s: 'Me', peso: 300, tam: 72, color: GRIS }, { s: 'siento', peso: 800, tam: 124, color: PIZARRA }], x + 60, y + 240, t, 0.18);
+  palabras([{ s: 'distinta', peso: 400, tam: 200, color: TEAL, fuente: 'GreatVibes' }], x + 60, y + 410, t, 0.30);
+  icono('smiley', x + w - 140, y + 300, 90, e(t, 0.35));
+}
+
+// Pieza 2 (2-4 s): un dato con su numero. Dos tarjetas en columna a la izquierda (como las de la web),
+// la persona corrida a la derecha y mas abajo.
+function pieza2(t) {
+  BAJA = 360;
+  fondoClaro(t, 1.2);
+  const datos = [['3', 'meses', 'DE TRATAMIENTO', 'calendar-check'], ['1', 'consulta', 'DE EVALUACIÓN', 'first-aid']];
+  datos.forEach((d, i) => {
+    const a = e(t, i * 0.12);
+    const x = MX, y = 300 + i * 250 + 40 * (1 - a), w = AN - 2 * MX, h = 210;
+    tarjeta(x, y, w, h, a);
+    g.save(); g.globalAlpha = a;
+    icono(d[3], x + 105, y + h / 2, 62, 1);
+    const wn = texto(d[0], x + 205, y + 132, 800, 120, PIZARRA);
+    texto(d[1], x + 205 + wn + 18, y + 128, 600, 60, PIZARRA);
+    texto(d[2], x + 205, y + 180, 600, 36, TEAL_OSC, { track: 5 });
+    g.restore();
+  });
+}
+
+// Pieza 3 (4-6 s): quien habla. Pildora blanca con la identificacion abajo de la cabeza,
+// en el costado libre; la persona mas arriba.
+function pieza3(t) {
+  BAJA = 120;
+  fondoClaro(t, 2.4);
+  const a = e(t, 0);
+  const x = MX, y = 290 + 40 * (1 - a), w = AN - 2 * MX, h = 230;
+  tarjeta(x, y, w, h, a);
+  g.save(); g.globalAlpha = a;
+  icono('user', x + 115, y + h / 2, 72, 1);
+  texto('Paciente', x + 225, y + 100, 400, 96, TEAL, { fuente: 'GreatVibes' });
+  texto('María González', x + 225, y + 182, 800, 72, PIZARRA);
+  g.beginPath(); g.arc(x + w - 46, y + h / 2, 7, 0, 7); g.fillStyle = TEAL; g.fill();
+  g.restore();
+}
+
+window.seek = async (t) => {
+  await letras;
+  PIC = PIC || (await pics);
+  cuadro = await persona(t);
+  g.clearRect(0, 0, AN, AL);
+  let dx = 0;
+  if (t < 2) pieza1(t);
+  else if (t < 4) { pieza2(t - 2); dx = 0; }
+  else { pieza3(t - 4); dx = 0; }
+  g.drawImage(cuadro, dx, BAJA, AN, AL);  // A-045: la persona, adelante de todo
+};
+</script>

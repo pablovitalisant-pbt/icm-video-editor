@@ -25,7 +25,7 @@ Un solo trabajo: comprobar que el candidato cumple los dos estilos, el formato y
 
 ### Correcciones del cliente (A-053)
 
-Para un video ya entregado (`videos/<id>/final/FINAL.mp4` existe) que Pablo reabre con lo que pidió el cliente.
+Para un video ya entregado (`videos/<id>/final/FINAL.mp4` existe) que Pablo reabre con lo que pidió el cliente. Con "corrige el pedido de <negocio>" (A-055), lo que pidió el cliente es la última ronda de `cambios.md` del pedido: `etapas/B01_ingesta-video/CONTEXT.md`, "Pedido del agente de ventas", paso 6.
 
 1. Antes de tocar nada, escribir las correcciones tal como las trajo Pablo en `videos\<id>\correcciones\cliente-<N>.md` (`<N>` = 1 la primera tanda; si ya existe, el siguiente número; crear la carpeta con `New-Item -ItemType Directory -Force`). Si Pablo adjuntó algo (captura, audio), se guarda en esa carpeta y se nombra en el archivo.
 2. Si `video.md` tiene `correcciones_cliente` y esta tanda pasa de ese número, se dice en el "Decidí yo" de la parada (se hace igual: lo pidió Pablo).

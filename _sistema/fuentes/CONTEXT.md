@@ -13,6 +13,7 @@ Las letras que usan los estilos del ICM, de cualquier dueño (A-043). Un estilo 
 | Playfair Display Italic | `PlayfairDisplay-Italic-wght.ttf` | 400-900 | `OFL-PlayfairDisplay.txt` |
 | Great Vibes | `GreatVibes-Regular.ttf` | fija (400) | `OFL-GreatVibes.txt` |
 | Inter | `Inter-wght.ttf` | 100-900 (y opsz 14-32) | `OFL-Inter.txt` |
+| DM Sans | `DMSans-wght.ttf` | 100-1000 (y opsz 9-40) | `OFL-DMSans.txt` |
 | Pinyon Script | `PinyonScript-Regular.ttf` | fija (400); bajada para comparar, no la usa ningun estilo | `OFL-PinyonScript.txt` |
 
 ## Agregar una letra

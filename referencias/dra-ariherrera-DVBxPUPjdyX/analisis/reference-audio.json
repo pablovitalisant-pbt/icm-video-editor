@@ -1,0 +1,88 @@
+{
+ "referencia": "dra-ariherrera-DVBxPUPjdyX",
+ "fecha": "2026-11-06",
+ "voz": {
+  "voz": {
+   "integrado_lufs": -14.2,
+   "rango_lra": 2.1,
+   "pico_verdadero_dbtp": -0.8
+  },
+  "resto": {
+   "integrado_lufs": -29.3,
+   "rango_lra": 6.3,
+   "pico_verdadero_dbtp": -3.8
+  },
+  "fondo": {
+   "resto_en_pausas_dbfs": -29.3,
+   "resto_con_voz_dbfs": -30.2,
+   "voz_dbfs": -16.9,
+   "voz_sobre_fondo_db": 12.4
+  },
+  "habla": {
+   "palabras": 194,
+   "duracion_s": 60.4,
+   "palabras_por_s": 3.21,
+   "tiempo_hablando_pct": 67.9
+  },
+  "pausas": {
+   "n_mas_03": 14,
+   "n_mas_06": 6,
+   "mediana_entre_palabras_s": 0.0,
+   "p90_entre_palabras_s": 0.2,
+   "max_s": 1.2
+  },
+  "tono": {
+   "mediana_hz": 224.2,
+   "rango_p10_p90_st": 7.7,
+   "movimiento_st_por_s": 15.3
+  },
+  "lectura": "voz femenina joven, testimonio conversado; -14,2 LUFS y rango 2,1 LU (muy comprimida y alta); 3,2 palabras/s; habla el 68 % del tiempo; pausas cortas (max 1,2 s); los huecos y las preguntas del entrevistador se recortaron"
+ },
+ "musica": {
+  "hay": true,
+  "declarada": "si",
+  "tramos": [
+   {
+    "desde_s": 0.0,
+    "tonal": 0.64,
+    "hasta_s": 60.5,
+    "pulso": 0.56,
+    "nivel_dbfs": -30.2,
+    "bajo_la_voz_db": 13.9
+   }
+  ],
+  "bajo_la_voz_db": 13.9,
+  "ducking_db": null,
+  "tempo_bpm": 120.0,
+  "medida": "musica.py: un tramo 0-60,5 s, cobertura 100 %, tonal 0,64, pulso 0,56, 13,9 dB bajo la voz; ducking no medido (bajo_la_voz null)",
+  "lectura": "pista de musica de fondo todo el video, en dos partes: 0-~9,4 s colchon tonal suave (pads con notas, sin ritmo) durante la presentacion y la primera pregunta; desde ~9,4 s (corte al primer plano en 'me paniquee') entra un ritmo pop/urbano con bombo regular a ~120 bpm que sigue hasta el final. Termina con el video."
+ },
+ "efectos": {
+  "candidatos": 3,
+  "clasificados": {
+   "WHOOSH": 1,
+   "MUSICA": 2
+  },
+  "disenados": 1,
+  "en_gancho": 1,
+  "despues": 0,
+  "sincronia": "el unico efecto (whoosh/brillo agudo, 4,9-5,25 s) acompana la salida de la frase y la entrada del nombre 'Rachel' en manuscrita (evento 1-2): empieza ~170 ms antes del cambio",
+  "bajo_el_umbral": "en el espectrograma no se ven otros efectos sueltos; la entrada de la tarjeta rosa (20,77 s) no tiene sonido propio visible",
+  "tipos": {
+   "WHOOSH": [
+    "4,9 s (entrada del nombre de la persona)"
+   ]
+  }
+ },
+ "reglas_sincronia": [
+  "la musica cambia de colchon a ritmo en el primer momento emotivo (9,4 s), sobre el corte al primer plano",
+  "efectos casi ausentes: solo un whoosh al presentar el nombre (+170 ms antes del cambio)",
+  "la musica no se corta en los jump cuts: corre continua debajo"
+ ],
+ "mezcla": {
+  "voz_lufs": -14.2,
+  "musica_bajo_voz_db": 13.9,
+  "voz_sobre_fondo_db": 12.4,
+  "lectura": "voz adelante y comprimida; musica presente pero ~14 dB abajo, sin ducking medible (la voz casi no para)"
+ }
+}

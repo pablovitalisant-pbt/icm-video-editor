@@ -1,0 +1,8 @@
+n	t	de	a	que	transicion
+1	5.07	P_ANCHO+FRASE	P_ANCHO	la frase 'con la Dra. Ari' sale de golpe al terminar; queda la persona sola ~0,8 s	
+2	5.87	P_ANCHO	P_ANCHO+NOMBRE	entra el nombre 'Rachel' en letra manuscrita rosa claro (titulo de la pregunta)	
+3	8.73	P_ANCHO+FRASE	P_BN	corte a otra toma en blanco y negro (ella se rie, mira de lado) sobre la respuesta 'No, me paniquee'; dura ~0,7 s y pasa a P_CERRADO a 9,4 s con corte seco	CORTE_SECO
+4	10.23	P_CERRADO	P_ANCHO	vuelve del primer plano cerrado (otra toma, ~9,4-10,2 s) al plano ancho de siempre	CORTE_SECO
+5	20.77	P_ANCHO	TARJETA	entra la tarjeta de pregunta a pantalla completa: arranca casi blanca y se tiñe a rosa-magenta en ~0,5 s (destello claro de entrada); la pregunta se escribe palabra por palabra con desenfoque	TRANS_DESTELLO
+6	21.9	TARJETA	P_ANCHO	sale la tarjeta (con una onda de rosa mas claro que entro deslizandose a 21,5 s) y vuelve la persona	CORTE_SECO
+7	42.47	P_ANCHO	P_ANCHO	jump cut en el mismo encuadre antes de la pregunta 'Y como se siente ahora con el resultado?'	CORTE_SECO
