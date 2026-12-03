@@ -72,3 +72,5 @@ _sistema/flow/out/
 
 # Renders de Remotion a medio escribir
 *.remotion-in-progress
+# Clips armados de la muestra de un estilo de graficos (G02 los rehace)
+estilos/graficos/*/muestra/dist/

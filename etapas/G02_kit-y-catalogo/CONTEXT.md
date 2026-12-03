@@ -1,29 +1,34 @@
 # G02_kit-y-catalogo — la muestra del estilo de gráficos
 
-Un solo trabajo: comprobar que la guía de un estilo de gráficos se puede dibujar con el motor y se parece a su referencia: una muestra de tres piezas renderizada en cuadros sueltos. Cuando pasa, el estilo queda aprobado (A-027).
+Un solo trabajo: comprobar que un estilo de gráficos se ve bien en la forma en que el ICM hace los gráficos desde A-056, cutaways de motion-broll a pantalla completa: una muestra de un clip de 6 s con los colores, las letras y el tono del estilo, mirada en cuadros sueltos. Cuando pasa, el estilo queda aprobado (A-027).
 
 ## Entradas
 
-- `estilos/graficos/<slug>/guia.md`, `estilo.md` y las imágenes de `referencia/` (G01).
-- `_sistema/motor/CONTEXT.md`, `_sistema/graficos/DIRIGIR.md` ("Lo único fijo") y `_sistema/muestras/CONTEXT.md` (la persona de muestra).
+- `estilos/graficos/<slug>/guia.md`, `estilo.md` y las imágenes de `referencia/` (G01). Del estilo se usan los colores, las letras y el tono; la gramática de movimiento es la de motion-broll.
+- La herramienta: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\kit.py --ruta motion-broll` da su carpeta (`<MB>`): su `SKILL.md` ("Style defaults", "Gotchas"), `reference/engine-api.md` y `examples/opus-aoe2/` (la vara de calidad).
+- `etapas/B10b_graficos/CONTEXT.md`, paso 5 (las reglas del ICM para los clips).
 
 ## Proceso
 
-1. La persona de muestra recortada (una vez para todos los estilos; si ya está, la herramienta dice `OK ya estaba`): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\recorte.py _sistema\muestras\persona.mp4 _sistema\muestras\recorte`.
-2. `estilos/graficos/<slug>/muestra/index.html` (motor de `_sistema/motor/CONTEXT.md`): la persona de muestra (`_sistema/muestras/CONTEXT.md`) como en un video, con `persona(t)` y `contorno(t)` o `fondo(t)`, y encima tres piezas del estilo en 6 s (al menos una con un pictograma tratado como dice el punto "Pictogramas" de la guía, A-047), una cada 2 s, cada una con lo que haría en un video: una palabra clave, un dato con su número y la identificación de quien habla. Textos de ejemplo neutros. Las piezas se componen como en un video de verdad (`_sistema/graficos/DIRIGIR.md`): no tapan ojos ni boca, respetan la zona segura, el texto principal de 56 px o más y ninguno de menos de 36 px, y no dejan media pantalla vacía. Si la guía dice que el estilo cubre la pantalla (un fondo propio), la persona igual se ve: recortada, en una ventana o en una parte del cuadro.
-3. Cuadros sueltos sobre la persona: `node _sistema\motor\render.mjs estilos\graficos\<slug>\muestra --fondo _sistema\muestras\persona.mp4 --recorte _sistema\muestras\recorte --cuadros 1,3,5 --hoja estilos\graficos\<slug>\muestra\hoja.png`. Y el control de la persona (A-045): el mismo comando con `--control estilos\graficos\<slug>\muestra\control-persona.json --dur 6` en vez de `--cuadros` y `--hoja`, en código 0 (mide a la persona dibujada con `persona(t)` o con `fondo(t)`).
-4. Mirar la hoja junto a las fuentes de `referencia/`: ¿es el mismo look?, ¿cada texto se lee sobre la persona y el librero de fondo, desde un teléfono?, ¿cumple "Lo único fijo" de `DIRIGIR.md`?, ¿la persona se ve? Lo que no, se arregla en `guia.md` (si la regla está mal: por ejemplo, texto oscuro sin una base que lo separe del fondo) o en la muestra, y se vuelve al paso 3. Si el control marca `TAPADA` o `CORTE` porque la guía pide algo que tapa o corta a la persona (por ejemplo, tiras encima del cuerpo), se arregla la regla de `guia.md`, no solo la muestra. La guía dice cómo se ve el estilo, no cómo se compone cada momento: no se le agregan composiciones fijas. Tres vueltas como máximo.
-5. Con la hoja y el control bien: `aprobado: <fecha> (muestra de G02, sin parada: A-027)` en `estilo.md` (si ya tenía una fecha, se reemplaza).
+1. `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\kit.py --verificar`. Si no da `OK`: BLOQUEO G02 con lo que dice.
+2. Las letras del estilo (las de `estilo.md`, en `_sistema/fuentes/`) en `estilos/graficos/<slug>/muestra/marca.css` (`@font-face` y las clases), como en el paso 4 de B10b.
+3. `estilos/graficos/<slug>/muestra/clips/01-muestra.html`: un clip vertical de 1080 × 1920 y 6 s según `reference/engine-api.md`, con tres estados, uno cada 2 s, que son lo que el estilo haría en un video: una palabra clave, un dato con su número y un paso de un proceso. Textos de ejemplo neutros (sin marcas ni personas reales). Los colores y las letras del estilo; el resto, las reglas del paso 5 de B10b (márgenes, ninguna pieza chica sola en el vacío, texto principal de 90 px o más y ninguno de menos de 40).
+4. Armar y mirar: `python <MB>\engine\build.py estilos\graficos\<slug>\muestra\dist estilos\graficos\<slug>\muestra\clips\01-muestra.html --css estilos\graficos\<slug>\muestra\marca.css` (con el Python del entorno del ICM) y `node <MB>\engine\beats.js estilos\graficos\<slug>\muestra\dist\01-muestra.html estilos\graficos\<slug>\muestra\hoja.png 1 3 5` (con `NODE_PATH=<MB>\node_modules`).
+5. Mirar la hoja junto a las fuentes de `referencia/`: ¿son los colores y las letras del estilo?, ¿se lee desde un teléfono?, ¿cumple las reglas del paso 5 de B10b? Lo que no, se arregla en `guia.md` (si la regla de color o de letra está mal) o en el clip, y se vuelve al paso 4. Tres vueltas como máximo.
+6. Con la hoja bien: `aprobado: <fecha> (muestra de G02, sin parada: A-027)` en `estilo.md` (si ya tenía una fecha, se reemplaza).
+
 ## Salidas
 
-- `estilos/graficos/<slug>/muestra/index.html` y `muestra/hoja.png`; `estilo.md` con `aprobado`.
+- `estilos/graficos/<slug>/muestra/`: `marca.css`, `clips/01-muestra.html`, `hoja.png` (`dist/` no va a git); `estilo.md` con `aprobado`.
 - Si el pedido era solo crear el estilo: mensaje `FIN` con las rutas de `guia.md` y `muestra/hoja.png`.
 
 ## Revisión
 
-Sin parada (A-027). Chequeo propio: la hoja existe, está dibujada sobre la persona de muestra, cada texto se lee sobre ella, se parece a la referencia y no tiene nada de lo prohibido en `_sistema/graficos/DIRIGIR.md`.
+Sin parada (A-027). Chequeo propio: la hoja existe, tiene los colores y las letras del estilo, se lee y cumple las reglas del paso 5 de B10b.
 
 ## Medido
+
+- Hasta el 2026-12-03 (A-039) la muestra se dibujaba con el motor del ICM sobre una persona de muestra (`_sistema/muestras/persona.mp4`) con su recorte y el control de la persona; el texto está en la historia de git. Desde A-056/A-057 los gráficos son cutaways de motion-broll y la muestra no necesita una persona.
 
 - Hasta el 2026-10-08 esta etapa trabajaba con el motor HyperFrames (kit, ejemplos, catálogo); el texto está en la historia de git. Desde A-039 los estilos se escriben para `_sistema/motor/`.
 
