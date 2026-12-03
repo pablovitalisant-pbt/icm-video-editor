@@ -85,7 +85,9 @@ La respuesta se guarda en A01 (`musica_declarada` de cada referencia) y la usa A
 | Letras de los estilos | `_sistema/fuentes/CONTEXT.md` |
 | Análisis de cada video de referencia | `referencias/<id>/` |
 | Videos editados | `videos/<id>/` |
-| Para qué está un gráfico, cómo se decide y se revisa el tratamiento gráfico y cómo se revisa el candidato antes de mostrarlo | `_sistema/graficos/FUNCIONES.md`, `_sistema/graficos/DIRIGIR.md`, `_sistema/graficos/CRITICA.md` |
+| Para qué está un gráfico y cómo se revisa el candidato antes de mostrarlo | `_sistema/graficos/FUNCIONES.md`, `_sistema/graficos/CRITICA.md` |
+| Los gráficos: cutaways de motion-broll del kit de motion graphics, que vive fuera del ICM en una versión fija (A-056) | `etapas/B10b_graficos/CONTEXT.md`; la versión, `_sistema/kit/kit.json`; si está bien instalado, `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\kit.py --verificar` |
+| Instalar el ICM (y el kit) en este PC o en otro | `INSTALAR.cmd` (doble clic); revisar sin instalar: `pwsh -NoProfile -ExecutionPolicy Bypass -File _sistema\instalar\instalar.ps1 -Verificar` |
 | Motor de los gráficos (cómo se escribe el programa, resortes, comandos de render) | `_sistema/motor/CONTEXT.md` |
 | Herramientas | `_sistema/herramientas/CONTEXT.md` |
 | Perfiles de formato (reel, largo) | `_sistema/formatos/<formato>.md` |

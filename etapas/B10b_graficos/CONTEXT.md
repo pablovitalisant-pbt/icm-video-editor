@@ -1,46 +1,56 @@
-# B10b_graficos — el tratamiento gráfico del video, como un programa que dibuja cada cuadro
+# B10b_graficos — los gráficos del video: cutaways de motion-broll (A-056)
 
-Un solo trabajo: con las ideas, funciones y golpes que planificó B06, decidir y escribir los gráficos del video entero como un solo programa (`videos/<id>/graficos/index.html` con `window.seek(t)`), que dibuja cada cuadro final, persona incluida; revisarlo en cuadros sueltos y renderizar el candidato (A-039). Sale `videos/<id>/render/candidato.mp4`.
+Un solo trabajo: con las ideas, funciones y golpes que planificó B06, hacer los gráficos del video como clips de motion-broll a pantalla completa (cutaways) que reemplazan a la persona en los momentos con gráfico, ponerlos en el video con su entrada y su salida, y sobre eso los subtítulos y el fundido final. Sale `videos/<id>/render/candidato.mp4`.
 
 ## Entradas
 
-- `videos/<id>/visual-moments.json` (B06: la clave `grafico` de cada momento) y `videos/<id>/montaje/cortes.json`.
-- `videos/<id>/render/persona.mp4` (B10: el video de la persona, sin gráficos ni fundido final; en las ventanas de b-roll trae el b-roll a pantalla completa, A-050).
-- `videos/<id>/video.md`: `estilo_graficos` y `marca` (A-043: la marca del video, no la del estilo). Con marca: `marcas/<dueño>/marca.json`; su acento y sus letras reemplazan los de la guía en todas las piezas (también en los subtítulos: la familia de `tipografias.texto`). El logo, solo si `video.md` dice `logo: si` (A-044). Sin marca (`ninguna`), ninguna pieza nombra un dueño, una marca, un sitio ni un logo. La gramática (material, formas, movimiento) sigue siendo la de la guía.
-- Del estilo de gráficos, `estilos/graficos/<graficos>/`: `guia.md` entera y las imágenes de `referencia/` (se miran antes de escribir nada). Las letras: las que nombra su `estilo.md` (`letras`), en `_sistema/fuentes/`.
-- `_sistema/graficos/FUNCIONES.md`, `_sistema/graficos/DIRIGIR.md` y `_sistema/motor/CONTEXT.md`, enteros.
-- NO cargar: `EDITING_STYLE.md` (el plan de B06 ya lo usó), `_sistema/hyperframes/`, `_sistema/graficos/DECIDIR.md`, `REVISAR.md`, gráficos de otros videos y la muestra del estilo (`estilos/graficos/<graficos>/muestra/`: comprueba la guía en G02, no es una plantilla; el estilo se lee en `guia.md` y `referencia/`, y cada video se dibuja desde cero para sus ideas, A-045).
+- `videos/<id>/visual-moments.json` (B06: la clave `grafico` de cada momento) y `videos/<id>/montaje/cortes.json` (las palabras con su segundo).
+- `videos/<id>/render/persona.mp4` (B10; en las ventanas de b-roll ya trae el b-roll, A-050).
+- `videos/<id>/video.md`: `estilo_graficos`, `marca`, `logo`, `formato`, `narracion`.
+- Con marca: `marcas/<dueño>/marca.json` y sus letras: los colores y las letras de los clips son los de la marca. Sin marca: los de `estilos/graficos/<graficos>/estilo.md` y `guia.md` (solo colores, letras y tono; la gramática de movimiento es la de motion-broll).
+- La herramienta: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\kit.py --ruta motion-broll` da su carpeta (`<MB>`): su `SKILL.md` (pasos 4 a 7 y "Style defaults", "Gotchas"), `reference/engine-api.md` y `examples/opus-aoe2/` (la vara de calidad), enteros.
+- `_sistema/graficos/FUNCIONES.md` (para qué está cada gráfico).
+- NO cargar: `_sistema/graficos/DIRIGIR.md` (era del motor anterior), `_sistema/hyperframes/`, gráficos de otros videos, la muestra del estilo.
 
 ## Proceso
 
-1. Los momentos con gráfico, en segundos del video: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\momentos_graficos.py videos\<id>\visual-moments.json videos\<id>\montaje\cortes.json videos\<id>\graficos\paquetes.json` (crea la carpeta). Si el estilo de edición lleva subtítulos (`formatos.<formato>.subtitulos` de su `style-system.json` existe y no dice `"activo": false`; A-041), sus bloques: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\subtitulos.py videos\<id>\montaje\cortes.json estilos\edicion\<edicion>\style-system.json <formato> videos\<id>\graficos\subtitulos.json`, con `--aislar <i,i,...>` (posición en `palabras` de `cortes.json`) para las palabras que van solas si el estilo lo pide y, si el estilo tiene `color_fuerte` o `peso_fuerte`, `--resaltar <i,i,...>` con la palabra fuerte de cada frase (la que carga la idea: un sustantivo, una cifra, el nombre de algo; una por frase como máximo). Cada gráfico trae su ventana, su función, su idea, lo que se dice y sus golpes (el segundo del video en que se dice cada palabra). Si sale con errores, se corrigen en `visual-moments.json` (B06) y se vuelve a correr.
-2. En segundo plano, apenas empieza la etapa (con `_sistema\herramientas\fondo.ps1`, log `videos\<id>\render\recorte.log`): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\recorte.py videos\<id>\render\persona.mp4 videos\<id>\render\recorte` (la persona recortada una sola vez, unos 7,5 min para 60 s; A-044). Mientras corre, se sigue con los pasos 3 a 5; las hojas del paso 6 lo necesitan terminado.
-3. Mirar: la referencia del estilo y una hoja de `persona.mp4` (un cuadro cada 2 s: `ffmpeg -v error -y -i videos\<id>\render\persona.mp4 -vf "fps=1/2,scale=180:-2,tile=10x3" -frames:v 1 videos\<id>\graficos\hoja-persona.jpg`): dónde está la cara, quién habla, qué trae quemado el material.
-3b. B-roll (A-050): las ventanas de `broll` de `paquetes.json`. En ellas el programa dibuja solo `fondo(t)` a pantalla completa (es el b-roll) y, si hay, los subtítulos: ni `persona(t)`, ni gráficos, ni fondos propios. Los controles de la persona y la variedad no miden esas ventanas.
-4. El plan: `videos\<id>\graficos\tomas.md`, como dice `DIRIGIR.md` ("El plan").
-5. El programa: `videos\<id>\graficos\index.html`, como dice `_sistema/motor/CONTEXT.md`, con el look de `guia.md` y las reglas de `DIRIGIR.md`: la persona recortada con `persona(t)` y `contorno(t)`, los textos con marco medidos con `_sistema/motor/texto.mjs`, y cada texto escrito en pantalla también en `videos\<id>\graficos\textos.json` (A-044). Con subtítulos, el programa los dibuja último en cada cuadro con `_sistema/motor/subtitulos.mjs` ("Subtítulos" en `_sistema/motor/CONTEXT.md`), a la altura que dice `tomas.md` para cada toma.
-6. Cuadros fijos y crítica propia: hoja con un cuadro 0,3 s después de cada golpe y uno en medio de cada gráfico (el comando de cuadros sueltos de `_sistema/motor/CONTEXT.md`, a `hoja-1.png`, `hoja-2.png`...), mirada como dice `DIRIGIR.md` ("La crítica propia"); las notas y los arreglos, en `graficos\revision.md`. Con subtítulos, además: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\textos_graficos.py videos\<id>\graficos\textos.json videos\<id>\graficos\subtitulos.json videos\<id>\graficos\textos-control.json`; cada `REPITE` se arregla en `index.html` y `textos.json` (el gráfico muestra otra cosa: la imagen, el dato, la relación) hasta que sale con código 0. Y la persona: el control de `_sistema/motor/CONTEXT.md` (`--control videos\<id>\graficos\control-persona.json`); cada `TAPADA` (un gráfico encima de la persona) y cada `CORTE` (el borde cortado de su cuadro a la vista) se arregla en `index.html` como dice `DIRIGIR.md`, hasta que sale con código 0 (A-045). Con ese control, la variedad (A-048): `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\variedad.py videos\<id>\graficos\control-persona.json videos\<id>\graficos\paquetes.json videos\<id>\graficos\variedad.json`; cada `REPITE` (un momento que se ve igual al anterior: la persona en el mismo lugar y tamaño y el mismo cuadro) se cambia en `index.html` hasta que sale con código 0. Cómo cambiarlo lo decide la composición de ese momento (otro tamaño o lugar de la persona, otro fondo, la persona fuera de su marco, un gráfico a pantalla completa...); la herramienta solo dice que se repite.
-7. El candidato: el comando de render de `_sistema/motor/CONTEXT.md` (`--recorte videos\<id>\render\recorte --compuesto videos\<id>\render\candidato.mp4`, con `--dur` = `duracion_s` de `paquetes.json` y, si el estilo de edición cierra con fundido a negro, `--fundido` = `animacion.fundido_final.s` de su `style-system.json`); si la consola dice `AVISO:`, se corta, se arregla lo lento de `seek` y se vuelve a lanzar; en segundo plano con `_sistema\herramientas\fondo.ps1` si tu consola corta antes (log `videos\<id>\graficos\render.log`; 1 a 5 min para un reel de 60 s). Después, una tira de 12 cuadros seguidos en cada golpe (comando en `_sistema/motor/CONTEXT.md`): lo que salta o se pisa se arregla en `index.html` y se vuelve a renderizar.
+1. `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\kit.py --verificar`. Si no da `OK`: BLOQUEO B10b con lo que dice ("corre el instalador del ICM": `INSTALAR.cmd`).
+2. Los momentos con gráfico en segundos del video: `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\momentos_graficos.py videos\<id>\visual-moments.json videos\<id>\montaje\cortes.json videos\<id>\graficos\paquetes.json`. Con subtítulos en el estilo de edición, sus bloques con `_sistema/herramientas/subtitulos.py` (como antes).
+3. El plan, `videos\<id>\graficos\clips.md`: la tabla del paso 4 de la SKILL.md de motion-broll, una fila por momento con gráfico (no se pide aprobación: la parada es B11). Reglas del ICM encima de las de la SKILL.md:
+   - Cada cutaway cubre la ventana de su momento; de 2 a 8 s (uno más largo se parte en dos ideas o se deja una parte a la persona); al menos 1,5 s de persona entre dos; ninguno en el primer segundo del video ni sobre una ventana de b-roll.
+   - Cada momento con gráfico de B06 tiene su cutaway, o una línea en `clips.md` que dice por qué no (y va al "Decidí yo" de B11).
+   - Un cambio de estado por golpe, en la palabra (tiempo del clip = segundo de la palabra − entrada del clip).
+   - Entrada y salida: una de `zoom`, `fundido`, `barrido`, `desenfoque` (las de `_sistema/herramientas/cutaways.py`), elegida por clip; `zoom` si no hay razón para otra.
+4. Los clips: un fragmento por momento en `videos\<id>\graficos\motion\clips\NN-nombre.html`, según `reference/engine-api.md` y los ejemplos, en el tamaño y los fps del video. Las letras de la marca o del estilo, en un `videos\<id>\graficos\motion\marca.css` (`@font-face` con las letras de `_sistema/fuentes/` o de la marca, y las clases); se arman con `python <MB>\engine\build.py videos\<id>\graficos\motion\dist videos\<id>\graficos\motion\clips\*.html --css videos\<id>\graficos\motion\marca.css` (con el Python del entorno del ICM).
+5. Stills y crítica propia: `node <MB>\engine\beats.js <clip.html> <hoja.png> <t1> <t2> ...` (con `NODE_PATH=<MB>\node_modules`), en cada golpe ya asentado y a mitad de cada transformación. Se mira cada hoja y se arregla, además de lo que pide la SKILL.md:
+   - nada a menos de 80 px de los bordes ni en los 300 px de abajo (la interfaz de los reels);
+   - ningún cuadro con una sola pieza chica en medio de un fondo vacío: la cámara acerca (zoom del motor) para que cada estado llene el cuadro;
+   - letras del texto principal de 90 px o más y ninguna de menos de 40;
+   - la escritura exacta (tildes, ñ, mayúsculas) de las palabras dichas.
+   Las notas y arreglos, en `videos\<id>\graficos\revision.md`.
+6. Render de cada clip: `node <MB>\engine\render.js <clip.html> videos\<id>\graficos\motion\out\NN-nombre.mp4 <fps del video>` (dos a la vez; con `_sistema/herramientas/fondo.ps1` si tu consola corta antes).
+7. Los clips en el video: `videos\<id>\graficos\cutaways.json` (archivo, desde, hasta, entrada, salida de cada clip) y `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\cutaways.py videos\<id>\render\persona.mp4 videos\<id>\graficos\cutaways.json videos\<id>\render\persona-graficos.mp4`.
+8. Subtítulos y fundido: un programa del motor reducido, `videos\<id>\graficos\index.html`, que dibuja `await fondo(t)` a pantalla completa y, si el estilo lleva subtítulos, los subtítulos con `_sistema/motor/subtitulos.mjs`, nunca dentro de una ventana de cutaway (el clip ya dice la idea). Render con el comando del candidato de `_sistema/motor/CONTEXT.md` con `--fondo videos\<id>\render\persona-graficos.mp4`, sin `--recorte`, con `--dur` y `--fundido` como antes. Sin subtítulos ni fundido: `candidato.mp4` = copia de `persona-graficos.mp4`.
+9. Una hoja de 12 cuadros del candidato y una tira en cada entrada y salida de cutaway; lo que salta se arregla.
 
 ### Sin voz (A-052)
 
-Con `narracion: texto` en `video.md`, el texto en pantalla es la narración:
-
-- Sin subtítulos aunque el estilo los lleve: no se corre `_sistema\herramientas\subtitulos.py` ni `_sistema\herramientas\textos_graficos.py`.
-- Los golpes de cada gráfico de `paquetes.json` son los golpes de texto del script bloqueado: cada uno se escribe en pantalla tal cual (su texto, sin cambiar ni agregar palabras), entra en su segundo y se lee entero antes de que entre el siguiente. Cómo se ve (las voces tipográficas, el tamaño, el lugar libre que deja la persona) lo deciden `guia.md` y `DIRIGIR.md`. En `tomas.md`, "qué se entiende sin sonido" es todo el video.
+Igual que antes: sin subtítulos; los golpes de texto del script bloqueado se escriben tal cual en los clips, en su segundo.
 
 ## Salidas
 
-- `videos/<id>/render/recorte/` (`alfa.mp4`, `contorno.mp4`, `recorte.json`; no van a git).
-- `videos/<id>/graficos/`: `paquetes.json`, `tomas.md`, `index.html`, `textos.json`, `textos-control.json`, `revision.md` y lo que el programa cargue (el logo, imágenes del material). Las hojas, las tiras y `.fondo/` no van a git.
-- `videos/<id>/render/candidato.mp4` (y `candidato.mp4.json`).
-- Sigue B10c (autoevaluación del candidato).
+- `videos/<id>/graficos/`: `paquetes.json`, `clips.md`, `motion/` (clips, dist, out; `out` y `dist` no van a git), `revision.md`, `cutaways.json`, `index.html`.
+- `videos/<id>/render/persona-graficos.mp4`, `videos/<id>/render/candidato.mp4`.
+- Sigue B10c.
 
 ## Revisión
 
-Sin parada de Pablo (la parada es B11; antes va B10c). Chequeo propio antes de seguir: el paso 1 con `OK`; `tomas.md` con la función de cada gráfico y qué se entiende sin sonido; la última vuelta de `revision.md` sin notas bajo 7; con subtítulos, `_sistema/herramientas/textos_graficos.py` con código 0; el control de la persona y `_sistema/herramientas/variedad.py` con código 0; el render sin `AVISO:`; el render termina en `OK` y el candidato dura lo que `duracion_s`.
+Sin parada de Pablo. Chequeo propio: `_sistema/herramientas/kit.py --verificar` con `OK`; cada momento con gráfico con su cutaway o su razón en `clips.md`; `_sistema/herramientas/cutaways.py` código 0; el candidato dura lo que `duracion_s`.
 
 ## Medido
+
+- 2026-12-02, prueba A-056 (38 s de un video real, sin el ICM alrededor): cinco cutaways de motion-broll, render de 52-59 s por clip con 4 subcuadros, unos 10 min y 1,58 USD de agente. Fallas vistas en esa prueba que son las reglas del paso 5: una píldora a 13 px del borde, cuadros con una sola píldora en mucho blanco, entrada y salida secas, un momento sin gráfico.
+- Hasta el 2026-12-02 (A-039) esta etapa escribía un solo programa del motor que dibujaba cada cuadro con la persona recortada (el texto está en la historia de git). Lo medido con ese motor sigue debajo; desde A-056 no aplica.
 
 - Hasta el 2026-10-08 esta etapa escribía un archivo HyperFrames por gráfico sobre un esqueleto, con controles de kit, bloques y capa (el texto está en la historia de git). Lo que se midió con ese motor sigue debajo; desde A-039 no aplica.
 

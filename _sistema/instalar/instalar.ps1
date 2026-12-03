@@ -1,5 +1,5 @@
 # Instalador del ICM (S-167): deja la carpeta lista en un Windows 10/11. Idempotente.
-# Uso: INSTALAR.cmd (doble clic), o instalar.ps1 [-Verificar] [-Solo programas,python,node,modelos,efectos,claves]
+# Uso: INSTALAR.cmd (doble clic), o instalar.ps1 [-Verificar] [-SinMusicaIA] [-Solo programas,python,node,modelos,efectos,kit,claves]
 # Solo ASCII en este archivo: Windows PowerShell 5.1 lee mal el UTF-8 sin BOM.
 param(
   [switch]$Verificar,
@@ -8,12 +8,16 @@ param(
   [string]$Raiz = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path,
   [string]$ArchivoModelos = (Join-Path $PSScriptRoot 'modelos.json'),
   [string]$CarpetaModelos,
+  [switch]$SinMusicaIA,    # el kit sin ACE-Step (musica local, lo mas pesado)
+  [string]$KitJson,
+  [string]$KitRaiz,        # carpeta del kit (para el test: no toca MG_ROOT de usuario)
   [string]$Log
 )
 $ErrorActionPreference = 'Continue'   # en PowerShell 5.1 el stderr de un programa con Stop corta el script; Paso y Corre lo manejan
 $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 if (-not $CarpetaModelos) { $CarpetaModelos = Join-Path $Raiz '_sistema\herramientas\modelos' }
+if (-not $KitJson) { $KitJson = Join-Path $Raiz '_sistema\kit\kit.json' }
 if (-not $Log) { $Log = Join-Path $Raiz ('_sistema\instalar\instalar-{0:yyyyMMdd-HHmmss}.log' -f (Get-Date)) }
 New-Item -ItemType Directory -Force (Split-Path $Log) | Out-Null
 $Py = Join-Path $Raiz '_sistema\herramientas\.venv\Scripts\python.exe'
@@ -129,7 +133,9 @@ Paso efectos 'Efectos de sonido' {
   (Test-Path $kit) -and -not (@((Get-Content $kit -Raw -Encoding UTF8 | ConvertFrom-Json).archivos.PSObject.Properties.Name) | Where-Object { -not (Test-Path (Join-Path $Raiz "sonidos\efectos\$_.wav")) })
 } { Corre $Py @((Join-Path $Raiz '_sistema\herramientas\sfx_kit.py'), (Join-Path $Raiz 'sonidos\efectos'), '--semilla', '7') }
 
-# f. Claves (.env): nunca se muestran ni van al log; no se pisan las que ya estan
+. (Join-Path $PSScriptRoot 'kit.ps1')   # f. kit de motion graphics (A-056)
+
+# g. Claves (.env): nunca se muestran ni van al log; no se pisan las que ya estan
 if (Quiero claves) {
   $env_ = Join-Path $Raiz '.env'
   foreach ($k in 'KIE_API', 'ATISTCH_API') {
@@ -147,7 +153,7 @@ if (Quiero claves) {
   }
 }
 
-# g. Prueba de humo (sin material de nadie)
+# h. Prueba de humo (sin material de nadie)
 function Humo($nombre, [scriptblock]$prueba) {
   $r = $false; try { $r = [bool](& $prueba) } catch { }
   if ($r) { Di 'OK' "$nombre responde" $nombre } else { Di 'X' "$nombre no responde" $nombre }

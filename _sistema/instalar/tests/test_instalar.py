@@ -184,3 +184,92 @@ class Gitignore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def git(carpeta, *args):
+    p = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-C", str(carpeta), *args],
+                       capture_output=True, text=True, encoding="utf-8")
+    assert p.returncode == 0, p.stderr
+    return p.stdout.strip()
+
+
+class Kit(unittest.TestCase):
+    """El paso "kit" con un repo git temporal como repo del kit y un instalador falso. No toca el registro."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="icm Ñandú "))
+        self.repo = self.tmp / "repo del kit"
+        self.repo.mkdir()
+        git(self.repo, "init", "-q")
+        (self.repo / "install.ps1").write_text(
+            'param([string]$Root, [string[]]$Only, [switch]$SkipHeavy)\n'
+            'Add-Content -Path (Join-Path $Root "llamadas.txt") -Value "Only=$Only" -Encoding UTF8\n'
+            'Write-Host "[OK] self falso"\n', encoding="utf-8")
+        (self.repo / "v.txt").write_text("1", encoding="utf-8")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-qm", "uno")
+        self.c1 = git(self.repo, "rev-parse", "HEAD")
+        (self.repo / "v.txt").write_text("2", encoding="utf-8")
+        git(self.repo, "commit", "-qam", "dos")
+        self.c2 = git(self.repo, "rev-parse", "HEAD")
+        self.raiz_kit = self.tmp / "Mis Documentos Edición" / "motion-graphics"
+        self.skill = self.raiz_kit / "skill"
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _correr(self, commit, *extra):
+        kj = self.tmp / "kit.json"
+        kj.write_text(json.dumps({"repo": str(self.repo), "commit": commit, "herramientas": {}}), encoding="utf-8")
+        return correr("-Solo", "kit", "-KitJson", str(kj), "-KitRaiz", str(self.raiz_kit),
+                      "-Log", str(self.tmp / "t.log"), *extra, raiz=self.tmp)
+
+    def llamadas(self):
+        f = self.raiz_kit / "llamadas.txt"
+        return f.read_text(encoding="utf-8").splitlines() if f.exists() else []
+
+    def test_clona_deja_el_commit_fijo_y_corre_el_instalador_del_kit(self):
+        _, salida = self._correr(self.c1)
+        self.assertEqual(git(self.skill, "rev-parse", "HEAD"), self.c1, salida)
+        self.assertEqual(self.llamadas(), ["Only=self,bart-motion-graphics,earshot,ace-step"], salida)
+
+    def test_segunda_corrida_no_clona_ni_hace_checkout(self):
+        self._correr(self.c1)
+        marca = self.skill / ".git" / "HEAD"
+        antes = marca.stat().st_mtime_ns
+        _, salida = self._correr(self.c1)
+        self.assertEqual(marca.stat().st_mtime_ns, antes, salida)
+        self.assertNotIn("clonando", salida)
+        self.assertNotIn("checkout", salida.lower())
+
+    def test_otro_commit_con_arbol_limpio_hace_checkout(self):
+        self._correr(self.c2)
+        self.assertEqual(git(self.skill, "rev-parse", "HEAD"), self.c2)
+        self._correr(self.c1)
+        self.assertEqual(git(self.skill, "rev-parse", "HEAD"), self.c1)
+
+    def test_con_cambios_sin_guardar_no_toca_nada(self):
+        self._correr(self.c2)
+        (self.skill / "v.txt").write_text("mio", encoding="utf-8")
+        codigo, salida = self._correr(self.c1)
+        self.assertIn("[X] kit: cambios sin guardar en", salida)
+        self.assertNotEqual(codigo, 0)
+        self.assertEqual(git(self.skill, "rev-parse", "HEAD"), self.c2)
+        self.assertEqual((self.skill / "v.txt").read_text(encoding="utf-8"), "mio")
+
+    def test_sin_musica_ia_el_only_no_lleva_ace_step(self):
+        self._correr(self.c1, "-SinMusicaIA")
+        self.assertEqual(self.llamadas(), ["Only=self,bart-motion-graphics,earshot"])
+
+    def test_repo_que_no_se_puede_clonar_da_X(self):
+        kj = self.tmp / "kit.json"
+        kj.write_text(json.dumps({"repo": str(self.tmp / "no existe"), "commit": self.c1}), encoding="utf-8")
+        codigo, salida = correr("-Solo", "kit", "-KitJson", str(kj), "-KitRaiz", str(self.raiz_kit),
+                                "-Log", str(self.tmp / "t.log"), raiz=self.tmp)
+        self.assertIn("[X] kit: no se pudo clonar", salida)
+        self.assertNotEqual(codigo, 0)
+
+    def test_verificar_en_este_pc_da_ok_kit(self):
+        codigo, salida = correr("-Verificar", "-Solo", "kit")
+        self.assertRegex(salida, r"\[OK\] kit [0-9a-f]{8}")
+        self.assertEqual(codigo, 0, salida)

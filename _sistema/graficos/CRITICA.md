@@ -28,6 +28,8 @@ Lo usa la etapa de autoevaluación (`etapas/B10c_critica/CONTEXT.md`) y, en su p
 | `legibilidad` | Un texto que hay que leer no se lee a tamaño de teléfono. |
 | `coherencia` | Lo que se ve no tiene que ver con lo que se dice en ese momento, o el principio o el final quedan cortados (la primera palabra o la última sin imagen, un cierre que dura menos de 1 s). |
 
+Los gráficos son cutaways a pantalla completa (A-056): que un cutaway tape a la persona no es `tapado` (lo es un subtítulo que tapa un texto del cutaway); una entrada o salida de cutaway sin transición, o un cuadro con una sola pieza chica en medio del vacío, sí son fallas (`salto` y `legibilidad`).
+
 Si algo que se ve no calza en ningún tipo, se marca el más parecido y en `que` se dice qué es.
 
 ## Qué se escribe
