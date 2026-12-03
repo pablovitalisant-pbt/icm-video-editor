@@ -1,0 +1,20 @@
+[
+  {
+    "nombre": "face_detection_yunet_2026may.onnx",
+    "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2026may.onnx",
+    "bytes": 229738,
+    "sha256": "EBAFCE4E3C118D6554634BE5C27AB333B4C047A9A8C3FAF1D7CF93101C22F0F0"
+  },
+  {
+    "nombre": "face_landmarker.task",
+    "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+    "bytes": 3758596,
+    "sha256": "64184E229B263107BC2B804C6625DB1341FF2BB731874B0BCC2FE6544E0BC9FF"
+  },
+  {
+    "nombre": "rvm_mobilenetv3.pth",
+    "url": "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3.pth",
+    "bytes": 15217721,
+    "sha256": "3C7C1D92033F7C38D6577C481D13A195D7D80A159B960F4F3119AC7B534CF4F8"
+  }
+]
