@@ -379,6 +379,16 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - Se adopta, por la prueba: los gráficos del video son cutaways de motion-broll a pantalla completa (de 1,5 a 5 s, en los momentos con gráfico que decide B06); entre ellos se ve la persona. Los subtítulos y el fundido final los sigue poniendo el motor del ICM sobre el video con los cutaways. Ya no se recorta a la persona para los gráficos. Lo que la prueba dejó por arreglar se vuelve regla del encargo: márgenes seguros, ningún cuadro con una sola pieza chica en medio del vacío, entrada y salida de cada cutaway con transición, y cada momento con gráfico cubierto.
 - Estado: en construcción. Sin probar: un video entero de punta a punta con esta ruta; cuánto pesan los modelos de ACE-Step.
 
+**A-057** (2026-12-03, Pablo) — El ICM se entrega a otras personas en un paquete de distribución sin la biblioteca de Pablo; la música se puede generar con ACE-Step. Completa A-056.
+- (Pablo) "El ICM lo van a instalar personas en sus propios computadores que no tienen acceso a nada de lo que yo tengo aquí." "Hay que eliminar del instalador todos los estilos. El usuario nuevo tendría que generar sus propios estilos antes de usar el ICM por primera vez." Sobre la pista de prueba de ACE-Step: "aprobado".
+- Se adopta:
+  - Un paquete de distribución (zip) que se arma desde la construcción con lo que está en git del ICM, sin `estilos/`, `marcas/`, `referencias/`, `videos/`, `Claude outputs/`, `.env`, ni archivos de terceros que no se pueden redistribuir sueltos (los originales de los efectos de Pixabay y Mixkit). Trae el kit de motion graphics en su versión fija dentro del paquete (como un `git bundle`), para que nadie necesite acceso a los repos de Pablo; las herramientas de terceros del kit se bajan de sus repos públicos al instalar.
+  - Con la biblioteca vacía, el inicio responde el bloqueo de "no hay estilos" y ofrece crearlos (A-040): es el primer paso de un usuario nuevo.
+  - Cada usuario pone sus propias claves (`.env`), su propia sesión de Flow y su propio agente (Claude, A-056).
+  - Los originales de los efectos salen de git (su licencia no deja redistribuir el archivo suelto, como ya decía `fuentes.json`): el instalador los baja de su `url` cuando se puede y, si no, usa la versión sintetizada.
+  - Música: cuando un video necesita música y no hay pista, se genera con ACE-Step del kit, local (unos 5 min por pista de 60 s en CPU; la primera vez baja 11 GB de modelos).
+- Estado: en construcción (S-169 a S-172).
+
 ## Historial de cambios
 
 - 2026-09-30 — Creación: A-001 a A-010.
@@ -427,3 +437,4 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-11-05 — A-054 el video final de un cliente del agente de ventas se copia en B12 a su carpeta de entrega (`entrega_andres` de `video.md`, que B01 saca por el hash del material).
 - 2026-11-05 — A-055 el agente de ventas y este ICM se coordinan por el pedido (`brief.md` y `cambios.md` del cliente): "edita / corrige el pedido de <negocio>", estado del pedido y entrega en su carpeta.
 - 2026-12-02 — A-056 los gráficos animados los hace el kit de motion graphics, instalado aparte y usado por su ruta en una versión fija; instalador de doble clic para el ICM y el kit.
+- 2026-12-03 — A-057 paquete de distribución sin la biblioteca de Pablo y con el kit adentro; originales de efectos fuera de git; música generada con ACE-Step.

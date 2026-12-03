@@ -50,8 +50,8 @@ videos/*/graficos/iconos/
 _sistema/hyperframes/iconos/iconos.svg
 sonidos/musica/*
 !sonidos/musica/pistas.json
-# Originales de los efectos (1,3 MB; algunos son de Pixabay, que no deja bajarlos por script): van a git
-!sonidos/efectos/originales/*
+# Originales de los efectos: su licencia no deja redistribuir el archivo suelto (A-057); el instalador los baja o usa el sintetizado
+sonidos/efectos/originales/
 _sistema/herramientas/modelos/*.task
 
 # Estilos que ofrece el ICM (A-042): sus imagenes de referencia y su muestra si van a git
