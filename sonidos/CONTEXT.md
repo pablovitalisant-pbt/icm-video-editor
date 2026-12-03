@@ -24,6 +24,8 @@ Hoy: 15 efectos. Sintetizados: `golpe_grave`, `drop`, `click`, `tics`, `cierre`.
 
 `_sistema\herramientas\.venv\Scripts\python.exe _sistema\herramientas\sfx_kit.py sonidos\efectos --semilla 7` → `OK 15 sonidos (10 de archivo)`. Si falta un original, el comando dice cuál y su `url`: va a `efectos/originales/` con el nombre de `archivo`. Los de Mixkit se bajan con `Invoke-WebRequest -UseBasicParsing -Uri <url> -OutFile sonidos\efectos\originales\<archivo>` (comprobado el 2026-10-04: su `url` responde). Los de Pixabay (`ping`, `whoosh`) los baja Pablo con el botón Descargar de su `pagina` (Pixabay corta las descargas por script).
 
+Desde A-057 (S-171) los originales no van a git (su licencia no deja redistribuir el archivo suelto): si falta uno, `_sistema/herramientas/sfx_kit.py` lo baja de su `url`; si no se puede (Pixabay corta las descargas por script), usa el sintetizado del mismo nombre si existe (`kit.json` lo dice en `origen`) y, si no, deja ese efecto fuera con un aviso `FALTA`. Con `--sin-red` no baja nada.
+
 ## Agregar o cambiar un efecto
 
 1. El archivo original, a `efectos/originales/`.

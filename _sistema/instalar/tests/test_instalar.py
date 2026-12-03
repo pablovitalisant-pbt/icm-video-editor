@@ -176,10 +176,10 @@ class Cmd(unittest.TestCase):
 
 
 class Gitignore(unittest.TestCase):
-    def test_originales_de_efectos_entran_a_git(self):
-        for n in ("a.mp3", "b.wav"):
-            r = subprocess.run(["git", "check-ignore", "-q", f"sonidos/efectos/originales/{n}"], cwd=RAIZ)
-            self.assertEqual(r.returncode, 1, n)
+    def test_originales_de_efectos_no_van_a_git(self):
+        r = subprocess.run(["git", "ls-files", "sonidos/efectos/originales"], cwd=RAIZ,
+                           capture_output=True, text=True)
+        self.assertEqual(r.stdout.strip(), "")
 
 
 if __name__ == "__main__":
@@ -214,15 +214,31 @@ class Kit(unittest.TestCase):
         self.c2 = git(self.repo, "rev-parse", "HEAD")
         self.raiz_kit = self.tmp / "Mis Documentos Edición" / "motion-graphics"
         self.skill = self.raiz_kit / "skill"
+        # Kit-Verifica corre kit.py con el Python del entorno: se pone una copia real en el ICM temporal
+        herramientas = self.tmp / "_sistema" / "herramientas"
+        (herramientas / ".venv" / "Scripts").mkdir(parents=True)
+        shutil.copy(RAIZ / "_sistema" / "herramientas" / ".venv" / "Scripts" / "python.exe",
+                    herramientas / ".venv" / "Scripts" / "python.exe")
+        shutil.copy(RAIZ / "_sistema" / "herramientas" / "kit.py", herramientas / "kit.py")
+        (self.tmp / "_sistema" / "kit").mkdir()
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def _correr(self, commit, *extra):
+    def _correr(self, commit, *extra, repo=None):
         kj = self.tmp / "kit.json"
-        kj.write_text(json.dumps({"repo": str(self.repo), "commit": commit, "herramientas": {}}), encoding="utf-8")
+        kj.write_text(json.dumps({"repo": str(repo or self.repo), "commit": commit, "herramientas": {}}),
+                      encoding="utf-8")
+        (self.tmp / "_sistema" / "kit" / "kit.json").write_text(
+            json.dumps({"repo": str(self.repo), "commit": commit, "herramientas": {}}), encoding="utf-8")
         return correr("-Solo", "kit", "-KitJson", str(kj), "-KitRaiz", str(self.raiz_kit),
                       "-Log", str(self.tmp / "t.log"), *extra, raiz=self.tmp)
+
+    def _bundle(self):
+        b = self.tmp / "_kit" / "motion-graphics-pbt.bundle"
+        b.parent.mkdir(parents=True, exist_ok=True)
+        git(self.repo, "bundle", "create", str(b), "--all")
+        return b
 
     def llamadas(self):
         f = self.raiz_kit / "llamadas.txt"
@@ -268,6 +284,30 @@ class Kit(unittest.TestCase):
                                 "-Log", str(self.tmp / "t.log"), raiz=self.tmp)
         self.assertIn("[X] kit: no se pudo clonar", salida)
         self.assertNotEqual(codigo, 0)
+
+    def test_con_bundle_clona_del_paquete_y_no_de_la_url(self):
+        self._bundle()
+        url_mala = self.tmp / "url que no existe"
+        codigo, salida = self._correr(self.c1, repo=url_mala)
+        self.assertEqual(codigo, 0, salida)
+        self.assertEqual(git(self.skill, "rev-parse", "HEAD"), self.c1, salida)
+        self.assertIn("[OK] kit %s (desde el paquete)" % self.c1[:8], salida)
+        self.assertNotIn("url que no existe", salida)
+        # idempotente: la segunda vez no vuelve a clonar
+        _, salida2 = self._correr(self.c1, repo=url_mala)
+        self.assertNotIn("clonando", salida2, salida2)
+
+    def test_kit_ya_clonado_trae_el_commit_del_bundle(self):
+        self._correr(self.c2)
+        (self.repo / "v.txt").write_text("3", encoding="utf-8")
+        git(self.repo, "commit", "-qam", "tres")
+        c3 = git(self.repo, "rev-parse", "HEAD")
+        self._bundle()
+        self.repo.rename(self.tmp / "repo que ya no esta")  # si va al remoto, falla
+        codigo, salida = self._correr(c3)
+        self.assertEqual(codigo, 0, salida)
+        self.assertEqual(git(self.skill, "rev-parse", "HEAD"), c3, salida)
+        self.assertIn("(desde el paquete)", salida)
 
     def test_verificar_en_este_pc_da_ok_kit(self):
         codigo, salida = correr("-Verificar", "-Solo", "kit")

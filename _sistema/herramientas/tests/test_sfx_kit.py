@@ -10,7 +10,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import numpy as np
@@ -248,25 +250,25 @@ class TestFuentesDeArchivo(unittest.TestCase):
             self.assertEqual((base / f"{nombre}.wav").read_bytes(),
                              (carpeta / f"{nombre}.wav").read_bytes(), nombre)
 
-    def test_f4_archivo_que_no_existe(self):
+    def test_f4_archivo_que_no_existe_se_sintetiza(self):
+        """S-171: sin el original (y sin red) un sonido base no tumba el kit: se usa el
+        sintetizado y `kit.json` lo dice en ese efecto."""
         carpeta = self.kit({"drop": {"archivo": "originales/no-esta.mp3",
                                      "descripcion": "d", "fuente": FUENTE}})
         (carpeta / "kit.json").write_text('{"previo": true}', encoding="utf-8")
-        antes = (carpeta / "kit.json").read_bytes()
-        r = corre(carpeta)
-        self.assertEqual(r.returncode, 1)
-        msg = r.stdout + r.stderr
-        self.assertIn("no-esta.mp3", msg)
-        self.assertIn(FUENTE["url"], msg)
-        self.assertEqual((carpeta / "kit.json").read_bytes(), antes, "pisó kit.json")
-        self.assertEqual(list(carpeta.glob("*.wav")), [], "escribió WAV")
+        r = corre(carpeta, "--sin-red")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+        self.assertNotIn("previo", kit)
+        self.assertEqual(kit["archivos"]["drop"]["origen"],
+                         "sintetizado (falta el original)")
+        self.assertEqual(
+            hashlib.sha256((carpeta / "drop.wav").read_bytes()).hexdigest(),
+            HASHES_SEMILLA_7["drop"], "no es el sintetizado de siempre")
+        self.assertFalse((carpeta / "originales" / "no-esta.mp3").exists())
 
     def test_f5_errores(self):
-        c = self.kit({"explosion": {"archivo": "originales/x.mp3", "descripcion": "d",
-                                    "fuente": FUENTE}})
-        self.assertEqual(corre(c).returncode, 1, "nombre fuera del kit")
-        self.assertEqual(list(c.glob("*.wav")), [])
-
+        # S-171: el original que falta ya no es error (test_g4b); quedan los otros.
         c = self.kit({"click": {"archivo": "originales/v.mp3", "descripcion": "d",
                                 "fuente": FUENTE}},
                      lambda x: (x / "originales" / "v.mp3").write_bytes(b""))
@@ -388,14 +390,12 @@ class TestKitGlobal(unittest.TestCase):
                                        msg=f"{nombre}: {info.duration:.4f} s")
 
     def test_g4_errores_dejan_la_carpeta_igual(self):
-        """Nombre inválido, archivo que falta y archivo corrupto: código 1, nada escrito."""
+        """Nombre inválido y archivo corrupto: código 1, nada escrito."""
         casos = [
             ("nombre inválido", {"Mi Sonido": {"archivo": "originales/x.wav", "fuente": FUENTE}},
              lambda c: ffmpeg_crea(c / "originales" / "x.wav",
                                    "sine=frequency=500:duration=0.3:sample_rate=48000"),
              "Mi Sonido"),
-            ("archivo que falta", {"pop": {"archivo": "originales/no-esta.wav",
-                                           "fuente": FUENTE}}, None, "no-esta.wav"),
             ("archivo corrupto", {"pop": {"archivo": "originales/roto.mp3",
                                           "fuente": FUENTE}},
              lambda c: (c / "originales" / "roto.mp3").write_bytes(b"no es audio"), "roto.mp3"),
@@ -411,6 +411,21 @@ class TestKitGlobal(unittest.TestCase):
                 self.assertEqual((carpeta / "kit.json").read_bytes(), antes, "pisó kit.json")
                 self.assertEqual(list(carpeta.glob("*.wav")), [], "escribió WAV")
 
+    def test_g4b_archivo_que_falta_avisa_y_sigue(self):
+        """S-171: si no baja y no hay sintetizado con ese nombre, ese efecto no entra,
+        se avisa `FALTA <nombre>: <url>` y el resto del kit se escribe (código 0)."""
+        carpeta = self.kit({"pop": {"archivo": "originales/no-esta.wav",
+                                    "fuente": FUENTE}})
+        (carpeta / "kit.json").write_text('{"previo": true}', encoding="utf-8")
+        r = corre(carpeta, "--sin-red")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(f"FALTA pop: {FUENTE['url']}", r.stdout + r.stderr)
+        kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+        self.assertNotIn("previo", kit)
+        self.assertNotIn("pop", kit["archivos"])
+        self.assertEqual(sorted(kit["archivos"]), sorted(NOMBRES))
+        self.assertEqual(len(list(carpeta.glob("*.wav"))), len(NOMBRES))
+        self.assertFalse((carpeta / "originales" / "no-esta.wav").exists())
 
     def test_g5_pico_en_golpe_llega_al_catalogo(self):
         """S-079: `"pico_en_golpe": true` en `fuentes.json` sale verdadero en `kit.json`; los
@@ -448,6 +463,146 @@ class TestKitGlobal(unittest.TestCase):
             with self.subTest(nombre):
                 self.assertEqual((con / f"{nombre}.wav").read_bytes(),
                                  (sin / f"{nombre}.wav").read_bytes(), nombre)
+
+
+class ServidorDePrueba:
+    """Servidor HTTP local mínimo: sirve un cuerpo fijo, o el estado de error pedido."""
+
+    def __init__(self, cuerpo=b"", estado=200):
+        self.cuerpo, self.estado, self.peticiones = cuerpo, estado, []
+        dueno = self
+
+        class Manejador(BaseHTTPRequestHandler):
+            def do_GET(self):
+                dueno.peticiones.append({k.lower(): v for k, v in self.headers.items()})
+                self.send_response(dueno.estado)
+                self.send_header("Content-Length", str(len(dueno.cuerpo)))
+                self.end_headers()
+                self.wfile.write(dueno.cuerpo)
+
+            def log_message(self, *args):
+                pass
+
+        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Manejador)
+        self.url = f"http://127.0.0.1:{self.httpd.server_port}/sonido.mp3"
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+
+    def cerrar(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+
+
+class TestOriginalesSinRedistribuir(unittest.TestCase):
+    """S-171: los originales de los efectos salen de git; el kit los baja de su `url`
+    cuando puede y, si no, usa el sintetizado del mismo nombre."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp(prefix="originales ~ ñ "))
+
+    def kit(self, entradas, nombre="kit"):
+        carpeta = self.dir / nombre
+        (carpeta / "originales").mkdir(parents=True)
+        (carpeta / "fuentes.json").write_text(
+            json.dumps(entradas, ensure_ascii=False), encoding="utf-8")
+        return carpeta
+
+    def test_s1_sin_red_cae_al_sintetizado_y_avisa_el_que_no_tiene(self):
+        carpeta = self.kit({
+            "ping": {"archivo": "originales/ping.mp3", "nivel_db": -11.0,
+                     "descripcion": "Ping de archivo", "fuente": FUENTE},
+            "dinero": {"archivo": "originales/100.mp3", "nivel_db": -9.0,
+                       "descripcion": "Dinero",
+                       "fuente": dict(FUENTE, url="https://ej/100.mp3")}})
+        r = corre(carpeta, "--sin-red")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("FALTA dinero: https://ej/100.mp3", r.stdout + r.stderr)
+
+        kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+        ping = kit["archivos"]["ping"]
+        self.assertEqual(ping["origen"], "sintetizado (falta el original)")
+        self.assertEqual(ping["nivel_db"], -11.0)
+        self.assertEqual(ping["descripcion"], "Ping de archivo")
+        self.assertEqual(
+            hashlib.sha256((carpeta / "ping.wav").read_bytes()).hexdigest(),
+            HASHES_SEMILLA_7["ping"], "no es el sintetizado de siempre")
+        self.assertNotIn("dinero", kit["archivos"])
+        self.assertFalse((carpeta / "dinero.wav").exists())
+        self.assertFalse((carpeta / "originales" / "100.mp3").exists())
+
+    def test_s2_baja_el_original_y_lo_usa(self):
+        ffmpeg_crea(self.dir / "tono.mp3",
+                    "sine=frequency=440:duration=0.4:sample_rate=44100")
+        servidor = ServidorDePrueba((self.dir / "tono.mp3").read_bytes())
+        try:
+            carpeta = self.kit({"whoosh": {
+                "archivo": "originales/w.mp3", "descripcion": "Bajado",
+                "fuente": dict(FUENTE, url=servidor.url)}}, "kit baja")
+            r = corre(carpeta)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            bajado = carpeta / "originales" / "w.mp3"
+            self.assertTrue(bajado.exists())
+            self.assertEqual(bajado.read_bytes(), (self.dir / "tono.mp3").read_bytes())
+
+            _, info = onda(carpeta, "whoosh")
+            self.assertAlmostEqual(info.duration, 0.4, delta=0.03)
+            kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+            self.assertNotIn("origen", kit["archivos"]["whoosh"])
+            self.assertEqual(kit["archivos"]["whoosh"]["fuente"]["url"], servidor.url)
+            agentes = [p.get("user-agent", "") for p in servidor.peticiones]
+            self.assertTrue(any("Mozilla" in a and "Chrome" in a for a in agentes),
+                            agentes)
+        finally:
+            servidor.cerrar()
+
+    def test_s3_si_el_servidor_niega_cae_al_sintetizado(self):
+        servidor = ServidorDePrueba(b"prohibido", estado=403)
+        try:
+            carpeta = self.kit({"ping": {
+                "archivo": "originales/ping.mp3",
+                "fuente": dict(FUENTE, url=servidor.url)}}, "kit 403")
+            r = corre(carpeta)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+            self.assertEqual(kit["archivos"]["ping"]["origen"],
+                             "sintetizado (falta el original)")
+            self.assertFalse((carpeta / "originales" / "ping.mp3").exists())
+        finally:
+            servidor.cerrar()
+
+    def test_s3b_si_baja_html_en_vez_del_sonido_cae_al_sintetizado(self):
+        # S-171: Cloudflare contesta 200 con una página; no es el sonido y no queda en originales.
+        servidor = ServidorDePrueba(b"<html>Just a moment...</html>")
+        try:
+            carpeta = self.kit({"whoosh": {
+                "archivo": "originales/whoosh.mp3",
+                "fuente": dict(FUENTE, url=servidor.url)}}, "kit html")
+            r = corre(carpeta)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+            self.assertEqual(kit["archivos"]["whoosh"]["origen"],
+                             "sintetizado (falta el original)")
+            izquierda = sorted(p.name for p in (carpeta / "originales").iterdir())
+            self.assertEqual(izquierda, [], "quedó un archivo que no es el original")
+        finally:
+            servidor.cerrar()
+
+    def test_s4_con_los_originales_el_kit_es_el_de_hoy(self):
+        efectos = RAIZ.parents[1] / "sonidos" / "efectos"
+        if not (efectos / "originales").is_dir() or not (efectos / "kit.json").exists():
+            self.skipTest("este PC no tiene los originales o el kit")
+        carpeta = self.dir / "kit con originales"
+        shutil.copytree(efectos / "originales", carpeta / "originales")
+        shutil.copy2(efectos / "fuentes.json", carpeta / "fuentes.json")
+        r = corre(carpeta, "--sin-red")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual((carpeta / "kit.json").read_bytes(),
+                         (efectos / "kit.json").read_bytes())
+        kit = json.loads((carpeta / "kit.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(kit["archivos"]), 15)
+        for nombre in kit["archivos"]:
+            with self.subTest(nombre):
+                self.assertEqual((carpeta / f"{nombre}.wav").read_bytes(),
+                                 (efectos / f"{nombre}.wav").read_bytes(), nombre)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,10 @@ corriente continua, más kit.json (tipo, duración, pico, banda, `mas_fuerte_en_
 
 S-079: una entrada de `fuentes.json` puede traer `"pico_en_golpe": true` (el sonido sube hacia
 su golpe y su punto más fuerte no está al principio); así lo lee `mezclar.py` para colocarlo.
+
+S-171: los originales (Pixabay, Mixkit) no van en git. Si falta uno, se baja de su `fuente.url`
+una vez; si no baja, un nombre de los 7 usa su sintetizado (`"origen"` lo dice en kit.json) y
+uno nuevo se omite con el aviso `FALTA <nombre>: <url>`. `--sin-red` no intenta bajar nada.
 """
 
 import argparse
@@ -26,6 +30,7 @@ import json
 import re
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +42,9 @@ NIVEL_DB = -14.0                           # nivel por defecto del catálogo, re
 
 NOMBRES = ("golpe_grave", "drop", "ping", "click", "tics", "whoosh", "cierre")
 PATRON = re.compile(r"^[a-z][a-z0-9_]*$")  # S-069: los nombres que acepta fuentes.json
+AGENTE = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")  # S-171: algunos servidores niegan otro
+ORIGEN_SINTETIZADO = "sintetizado (falta el original)"
 
 
 class ErrorSfx(Exception):
@@ -223,8 +231,33 @@ def _de_archivo(carpeta, entrada):
     return x / np.abs(x).max() * PICO
 
 
-def generar(carpeta, semilla=7):
-    """Escribe los 7 WAV y kit.json en la carpeta. Devuelve (archivos, cuántos de archivo)."""
+def _bajar(url, destino):
+    """S-171: baja `url` a `destino` una vez (30 s, User-Agent de navegador). Si falla la red o
+    lo que baja no es audio (Cloudflare contesta 200 con una página), lo deja como estaba y
+    devuelve False. Escribe a un `.parcial` y lo renombra: nunca deja un original a medias."""
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        pedido = urllib.request.Request(url, headers={"User-Agent": AGENTE})
+        with urllib.request.urlopen(pedido, timeout=30) as r:
+            datos = r.read()
+    except Exception:  # red, 403, Cloudflare, tiempo: se cae al sintetizado
+        return False
+    parcial = destino.with_name(destino.name + ".parcial")
+    try:
+        parcial.write_bytes(datos)
+        x = _decodificar(parcial)
+        valido = len(x) and float(np.abs(x).max()) > 0
+    except (OSError, ErrorSfx):
+        valido = False
+    if not valido:
+        parcial.unlink(missing_ok=True)
+        return False
+    parcial.replace(destino)
+    return True
+
+
+def generar(carpeta, semilla=7, red=True):
+    """Escribe los WAV y kit.json en la carpeta. Devuelve (archivos, cuántos de archivo)."""
     carpeta = Path(carpeta)
     fuentes = _leer_fuentes(carpeta)
     rng = np.random.default_rng(semilla)
@@ -233,29 +266,49 @@ def generar(carpeta, semilla=7):
     sintetizados = [nombre for nombre, _ in piezas]
     # S-069: los 7 sintetizados y, después, cualquier otro nombre de fuentes.json.
     orden = sintetizados + [n for n in fuentes if n not in sintetizados]
-    senales, meta = {}, {}
+    senales, meta, de_archivo = {}, {}, 0
     # Primero todo en memoria: si algo falla, no se escribe nada.
     for nombre, sintetizar in piezas:
         x, descripcion = sintetizar(rng)          # el rng se consume siempre, en el mismo orden
-        fuente = None
-        if nombre in fuentes:
-            x = _de_archivo(carpeta, fuentes[nombre])
-            descripcion = fuentes[nombre].get("descripcion", descripcion)
-            fuente = fuentes[nombre].get("fuente")
+        entrada = fuentes.get(nombre)
+        origen = None
+        if entrada:
+            descripcion = entrada.get("descripcion", descripcion)
+            ruta = carpeta / entrada["archivo"]
+            url = (entrada.get("fuente") or {}).get("url")
+            if not ruta.exists() and red and url:
+                _bajar(url, ruta)
+            if ruta.exists():
+                x = _de_archivo(carpeta, entrada)
+                de_archivo += 1
+            else:  # S-171: sin original y sin red, el sintetizado del mismo nombre
+                x = _cierra(x, fundido=nombre not in ("click", "tics"))
+                origen = ORIGEN_SINTETIZADO
         else:
             x = _cierra(x, fundido=nombre not in ("click", "tics"))
-        senales[nombre], meta[nombre] = x, (descripcion, fuente)
+        senales[nombre] = x
+        meta[nombre] = {"descripcion": descripcion,
+                        "fuente": entrada.get("fuente") if entrada else None,
+                        "origen": origen}
     for nombre in orden[len(piezas):]:
         entrada = fuentes[nombre]
+        ruta = carpeta / entrada["archivo"]
+        url = (entrada.get("fuente") or {}).get("url")
+        if not ruta.exists() and red and url:
+            _bajar(url, ruta)
+        if not ruta.exists():  # S-171: sin original ni sintetizado, se omite y se avisa
+            print(f"FALTA {nombre}: {url or entrada['archivo']}")
+            continue
         senales[nombre] = _de_archivo(carpeta, entrada)
-        meta[nombre] = (entrada.get("descripcion", f"Sonido de archivo: {nombre}"),
-                        entrada.get("fuente"))
+        meta[nombre] = {"descripcion": entrada.get("descripcion", f"Sonido de archivo: {nombre}"),
+                        "fuente": entrada.get("fuente"), "origen": None}
+        de_archivo += 1
+    orden = [n for n in orden if n in senales]
 
     carpeta.mkdir(parents=True, exist_ok=True)
     archivos = {}
     for nombre in orden:
         x = senales[nombre]
-        descripcion, fuente = meta[nombre]
         sf.write(str(carpeta / f"{nombre}.wav"), x, SR, subtype="PCM_24")
         entrada = {
             "tipo": nombre,
@@ -266,15 +319,17 @@ def generar(carpeta, semilla=7):
             "nivel_db": float(fuentes.get(nombre, {}).get("nivel_db", NIVEL_DB)),
             # S-079: si el sonido sube hacia su golpe (los sintetizados no), lo dice la entrada.
             "pico_en_golpe": bool(fuentes.get(nombre, {}).get("pico_en_golpe", False)),
-            "descripcion": descripcion,
+            "descripcion": meta[nombre]["descripcion"],
         }
-        if fuente:
-            entrada["fuente"] = fuente
+        if meta[nombre]["fuente"]:
+            entrada["fuente"] = meta[nombre]["fuente"]
+        if meta[nombre]["origen"]:
+            entrada["origen"] = meta[nombre]["origen"]
         archivos[nombre] = entrada
     (carpeta / "kit.json").write_text(
         json.dumps({"semilla": semilla, "sample_rate": SR, "archivos": archivos},
                    ensure_ascii=False, indent=2), encoding="utf-8")
-    return archivos, len(fuentes)
+    return archivos, de_archivo
 
 
 def main():
@@ -282,9 +337,11 @@ def main():
     p = argparse.ArgumentParser(description="Genera el kit de efectos de sonido del estilo (B11).")
     p.add_argument("carpeta")
     p.add_argument("--semilla", type=int, default=7, help="semilla de la síntesis (7 por defecto)")
+    p.add_argument("--sin-red", action="store_true",
+                   help="no baja originales que falten (S-171)")
     a = p.parse_args()
     try:
-        archivos, de_archivo = generar(a.carpeta, a.semilla)
+        archivos, de_archivo = generar(a.carpeta, a.semilla, red=not a.sin_red)
     except ErrorSfx as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
