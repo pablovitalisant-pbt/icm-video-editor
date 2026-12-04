@@ -164,6 +164,53 @@ class Caso(unittest.TestCase):
         self.assertIsNone(falla["commit_instalado"])
         self.assertTrue(falla["problemas"])
 
+    def test_9_perfil_ligero_no_exige_acestep(self):
+        base = self.tmp / "ligero"
+        herramientas = {"motion-broll": REL_HERRAMIENTA.as_posix(),
+                        "acestep": "repos/ACE-Step-1.5/.claude/skills/acestep"}
+        raiz, script = self.montar(base, herramientas=herramientas)
+        perfil = base / "perfil ñ.json"
+        perfil.write_text('{"perfil": "ligero", "musica_ia": false}',
+                          encoding="utf-8")
+        hecho = correr(script, "--verificar", "--raiz", str(raiz),
+                       "--perfil", str(perfil))
+        self.assertEqual(hecho.returncode, 0, hecho.stdout + hecho.stderr)
+        self.assertIn("OK kit ", hecho.stdout)
+        datos = json.loads(correr(script, "--json", "--raiz", str(raiz),
+                                  "--perfil", str(perfil)).stdout)
+        self.assertTrue(datos["ok"])
+        self.assertEqual(set(datos), {"ok", "raiz", "commit_fijo",
+                                      "commit_instalado", "herramientas",
+                                      "problemas"})
+
+        sin_perfil = correr(script, "--verificar", "--raiz", str(raiz))
+        self.assertEqual(sin_perfil.returncode, 1)
+        self.assertIn("FALTA acestep", sin_perfil.stdout)
+
+        con_musica = base / "perfil true.json"
+        con_musica.write_text('{"musica_ia": true}', encoding="utf-8")
+        falla = correr(script, "--verificar", "--raiz", str(raiz),
+                       "--perfil", str(con_musica))
+        self.assertEqual(falla.returncode, 1)
+        self.assertIn("FALTA acestep", falla.stdout)
+
+    def test_10_notas_del_perfil_en_las_etapas(self):
+        raiz = RAIZ.parents[1]
+        for nombre in ("B01_ingesta-video", "B09_voz-y-mezcla"):
+            texto = (raiz / "etapas" / nombre / "CONTEXT.md").read_text(
+                encoding="utf-8")
+            self.assertIn("perfil.json", texto, nombre)
+            self.assertIn("musica_ia: false", texto, nombre)
+
+        perfil = RAIZ.parent / "kit" / "perfil.json"
+        if not perfil.is_file():
+            self.skipTest(f"{perfil} lo crea el instalador (otra parte)")
+        crudo = perfil.read_bytes()
+        self.assertFalse(crudo.startswith(b"\xef\xbb\xbf"), "sin BOM")
+        datos = json.loads(crudo.decode("utf-8"))
+        self.assertIn("musica_ia", datos)
+        self.assertIsInstance(datos["musica_ia"], bool)
+
     def test_8_sin_git(self):
         vacio = self.tmp / "sin git"
         vacio.mkdir()

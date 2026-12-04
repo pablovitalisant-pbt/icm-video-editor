@@ -438,3 +438,8 @@ Los acuerdos A-004, A-005, A-006, A-007 y A-012 no están aquí: solo trataban d
 - 2026-11-05 — A-055 el agente de ventas y este ICM se coordinan por el pedido (`brief.md` y `cambios.md` del cliente): "edita / corrige el pedido de <negocio>", estado del pedido y entrega en su carpeta.
 - 2026-12-02 — A-056 los gráficos animados los hace el kit de motion graphics, instalado aparte y usado por su ruta en una versión fija; instalador de doble clic para el ICM y el kit.
 - 2026-12-03 — A-057 paquete de distribución sin la biblioteca de Pablo y con el kit adentro; originales de efectos fuera de git; música generada con ACE-Step.
+
+
+**A-058** (2026-12-04, Pablo) — Perfil "ligero" del ICM para un PC de 16 GB sin GPU y con OneDrive; vive en la rama `ligero`, la rama principal no cambia. Completa A-057.
+- (Pablo) "El PC de la persona a la que le voy a instalar hoy el ICM de seguro no cumple con los requisitos... haz una versión nueva del ICM (no lo modifiques la actual) que funcione perfectamente en esa máquina." Informe del PC: Windows 11 Home, 15,7 GB de RAM, Intel i7 de 4 núcleos sin GPU dedicada, OneDrive sincroniza Documentos y Escritorio, política de ejecución sin definir, sin Git, Node, FFmpeg, uv ni Claude Code, 26 Mbps.
+- Se adopta: `_sistema/kit/perfil.json` (`perfil`, `musica_ia`, `claude_code`); sin ese archivo todo es como antes. Con el perfil ligero: sin música con IA (`musica_ia.py` termina con código 3 y las etapas siguen sin música generada), el ICM se copia a `C:\ICM` y el kit va a `C:\ICM-kit` (fuera de OneDrive y de rutas largas), el instalador ajusta la política de ejecución del usuario, desbloquea los archivos, evita la suspensión y instala Claude Code. El zip sale con `empaquetar.ps1 -Perfil ligero` (nombre terminado en `-ligero`).

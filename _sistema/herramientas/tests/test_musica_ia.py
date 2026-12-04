@@ -367,6 +367,21 @@ class Caso(unittest.TestCase):
         self.assertTrue(salida.exists())
         self.assertTrue(esperar_health(5), "el servidor que ya estaba se apago")
 
+    def test_8_perfil_sin_musica_ia_termina_sin_generar_nada(self):
+        perfil = self.tmp / "perfil ligero.json"
+        perfil.write_text('{"perfil": "ligero", "musica_ia": false}',
+                          encoding="utf-8")
+        salida = self.tmp / "no creada" / "musica.wav"
+        hecho = self.correr(str(salida), "--duracion", "3",
+                            "--perfil", str(perfil))
+        self.assertEqual(hecho.returncode, 3, hecho.stdout + hecho.stderr)
+        self.assertIn(
+            "MUSICA_IA_NO: este equipo no genera musica con IA; usa una pista "
+            "de sonidos/musica o la que entregue la persona (A-052)",
+            hecho.stdout + hecho.stderr)
+        self.assertFalse(salida.parent.exists(), "no se crean carpetas")
+        self.assertFalse(puerto_abierto(), "no se levanta el servidor")
+
 
 if __name__ == "__main__":
     unittest.main()

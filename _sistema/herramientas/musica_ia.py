@@ -26,6 +26,16 @@ FUNDIDO = 1.5
 PROMPT = ("instrumental background music for a business reel, modern, uplifting, "
           "light electronic pop, soft synth pads, clean plucks, steady mid-tempo "
           "beat, optimistic, no vocals")
+PERFIL = Path(__file__).resolve().parents[1] / "kit" / "perfil.json"
+MENSAJE_NO = ("MUSICA_IA_NO: este equipo no genera musica con IA; usa una pista "
+              "de sonidos/musica o la que entregue la persona (A-052)")
+
+
+def _perfil(ruta=None):
+    try:
+        return json.loads(Path(ruta or PERFIL).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 
 def _json(url, cuerpo=None, tiempo=30):
@@ -135,7 +145,12 @@ def principal(argv=None):
     p.add_argument("--bpm", type=int, default=110)
     p.add_argument("--semilla", type=int)
     p.add_argument("--espera-max-min", type=float, default=45)
+    p.add_argument("--perfil")
     args = p.parse_args(argv)
+
+    if not _perfil(args.perfil).get("musica_ia", True):
+        print(MENSAJE_NO)
+        return 3
 
     salida = Path(args.salida)
     salida.parent.mkdir(parents=True, exist_ok=True)

@@ -16,6 +16,15 @@ import sys
 from pathlib import Path
 
 KIT_JSON = Path(__file__).resolve().parents[1] / "kit" / "kit.json"
+PERFIL_JSON = KIT_JSON.parent / "perfil.json"
+
+
+def perfil(ruta=None):
+    """El perfil del equipo (S-174); {} si falta o no es JSON."""
+    try:
+        return json.loads(Path(ruta or PERFIL_JSON).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 
 def documentos():
@@ -89,7 +98,7 @@ def _tiene_playwright(carpeta):
     return any(candidata.is_dir() for candidata in candidatas)
 
 
-def revisar(raiz):
+def revisar(raiz, sin_musica=False):
     try:
         kit = json.loads(KIT_JSON.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -129,7 +138,8 @@ def revisar(raiz):
     for nombre, relativa in kit.get("herramientas", {}).items():
         carpeta = raiz / Path(relativa)
         if not (carpeta / "SKILL.md").is_file():
-            problemas.append(f"FALTA {nombre}")
+            if not (sin_musica and nombre == "acestep"):
+                problemas.append(f"FALTA {nombre}")
             continue
         herramientas[nombre] = str(carpeta)
         if nombre == "motion-broll" and not _tiene_playwright(carpeta):
@@ -148,6 +158,7 @@ def principal(argv=None):
     grupo.add_argument("--ruta", metavar="HERRAMIENTA")
     grupo.add_argument("--json", action="store_true")
     analizador.add_argument("--raiz")
+    analizador.add_argument("--perfil")
     args = analizador.parse_args(argv)
     raiz = raiz_del_kit(args.raiz)
 
@@ -165,7 +176,7 @@ def principal(argv=None):
         print(carpeta.resolve())
         return 0
 
-    datos = revisar(raiz)
+    datos = revisar(raiz, sin_musica=not perfil(args.perfil).get("musica_ia", True))
     if args.json:
         print(json.dumps(datos, ensure_ascii=False, indent=2))
         return 0 if datos["ok"] else 1

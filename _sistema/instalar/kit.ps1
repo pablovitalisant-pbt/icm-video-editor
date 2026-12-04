@@ -26,7 +26,7 @@ function Kit-Instala($mg, $skill, $kj, $bundle) {
     } catch { Kit-Falla "no se pudo dejar el commit $($kj.commit.Substring(0, 8))"; return }
   }
   if (-not $KitRaiz -and [Environment]::GetEnvironmentVariable('MG_ROOT', 'User') -ne $mg) { [Environment]::SetEnvironmentVariable('MG_ROOT', $mg, 'User') }
-  $solo = 'self,bart-motion-graphics,earshot'; if (-not $SinMusicaIA) { $solo += ',ace-step' }
+  $solo = Kit-Solo
   $sal = & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File (Join-Path $skill 'install.ps1') -Root $mg -Only $solo 2>&1 | ForEach-Object { Write-Host $_; Add-Content -Path $Log -Value "$_" -Encoding UTF8; "$_" }
   $mal = @($sal | Where-Object { $_ -match '\bFAIL\b|^\s*\[X\]' })
   if ($mal) { Kit-Falla $mal[0].Trim() }
@@ -36,7 +36,9 @@ if (Quiero kit) {
   $bundle = Join-Path $Raiz '_kit\motion-graphics-pbt.bundle'
   $mg = $KitRaiz
   if (-not $mg) { $mg = [Environment]::GetEnvironmentVariable('MG_ROOT', 'User') }
-  if (-not $mg) { $mg = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'motion-graphics' }
+  $docs = [Environment]::GetFolderPath('MyDocuments')
+  if (-not $mg -and ($ligero -or (En-OneDrive $docs))) { $mg = Join-Path $env:SystemDrive 'ICM-kit' }   # fuera de OneDrive
+  if (-not $mg) { $mg = Join-Path $docs 'motion-graphics' }
   $antes = $falta.Count
   if (-not $Verificar) { Kit-Instala $mg (Join-Path $mg 'skill') $kj $bundle }
   if ($falta.Count -eq $antes) {
